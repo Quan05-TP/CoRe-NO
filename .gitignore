@@ -1,0 +1,34 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Large regenerable binary caches (bit-for-bit reproducible via benchmarks/ & cache/v3/rebuild_prior_audit.py)
+cache/*.pt
+cache/v3/*.pt
+cache/v3/main_source/
+cache/local_v2_*.json
+*.npy
+*.h5
+*.hdf5
+
+# LaTeX intermediate build artifacts (keep paper/main.tex, paper/main.pdf, figures, tables, styles)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/build_*.log
+paper/icml2026.zip
+paper/icml_style/
+
+# Archival pre-v3 large CSV caches & local download mirrors (kept on disk, excluded from remote git bloat)
+results/download.log
+results/lake_v2/nested_v2/
+results/lake_v2/nested_v3/cache_meta/
+.DS_Store
+Thumbs.db

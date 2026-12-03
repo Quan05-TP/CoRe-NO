@@ -1,0 +1,19 @@
+
+====================================================================
+=== RUNNING BENCHMARK: Bench1_ForcedConvDiff (3 SEEDS x 1000 STEPS) ===
+====================================================================
+  [CACHE HIT] Loaded Bench1_ForcedConvDiff.pt
+  PurePhysics          | ID RMSE=1.3595 Front=0.0676 ColF1=0.784 EvF1=0.630 | OOD RMSE=2.8470 Front=0.1083 ColF1=0.780
+    CoReNO seed 13 trained and evaluated
+    CoReNO seed 29 trained and evaluated
+    CoReNO seed 47 trained and evaluated
+  CoReNO               (106.2s) | ID 1s=1.1360±0.0271 (ens=1.0652) Front=0.0417 ColF1=0.748 EvF1=0.442 | OOD 1s=2.1600±0.0776 (ens=2.0377) Front=0.0972 ColF1=0.000
+    FNO_PriorResidual seed 13 trained and evaluated
+    FNO_PriorResidual seed 29 trained and evaluated
+    FNO_PriorResidual seed 47 trained and evaluated
+  FNO_PriorResidual    (64.4s) | ID 1s=1.1156±0.0220 (ens=1.0617) Front=0.0620 ColF1=0.772 EvF1=0.539 | OOD 1s=1.9996±0.0325 (ens=1.9478) Front=0.0969 ColF1=0.779
+    TCN_PriorResidual seed 13 trained and evaluated
+    TCN_PriorResidual seed 29 trained and evaluated
+    TCN_PriorResidual seed 47 trained and evaluated
+  TCN_PriorResidual    (52.6s) | ID 1s=1.1248±0.0331 (ens=1.0806) Front=0.0529 ColF1=0.775 EvF1=0.637 | OOD 1s=2.0523±0.0316 (ens=1.9725) Front=0.1021 ColF1=0.082
+    APHYNITY_Hybrid seed 13 trained and evaluated

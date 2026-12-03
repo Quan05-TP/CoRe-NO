@@ -1,0 +1,67 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-7.4.4, pluggy-1.0.0 -- D:\anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Gemini project\core_no_icml
+plugins: anyio-4.2.0
+collecting ... collected 5 items
+
+tests/test_coreno_invariants.py::test_exact_invariants [PASS] Float64 0-th moment conservation err = 3.553e-15
+[PASS] ProbConserv float64 conservation err = 3.553e-15
+[PASS] Strict diffeomorphism min(dphi)      = 5.4886e-03
+[PASS] Far-OOD lambda_sup                   = 1.554e-18
+[PASS] Far-OOD exact physics fallback err   = 6.040e-14
+
+--- Model Factory Forward/Backward & Param Parity ---
+  CoReNO                 | params= 1101.0K | loss=12.6898 | OK
+  Abl_StaticDistGate     | params= 1101.0K | loss=12.0311 | OK
+  Abl_wo_JSGate          | params= 1101.0K | loss=11.5413 | OK
+  CoReNO_v2_StaticGate   | params=  700.7K | loss=11.2446 | OK
+  Abl_wo_SupportGate     | params= 1101.0K | loss=12.3344 | OK
+  Abl_wo_Physics         | params= 1098.5K | loss=1.5443 | OK
+  Abl_wo_DiffeoHead      | params= 1101.0K | loss=11.9525 | OK
+  Abl_wo_HystGate        | params= 1101.0K | loss=12.2501 | OK
+  NaiveAdditiveHybrid    | params= 1101.0K | loss=11.1069 | OK
+  Abl_wo_Proto           | params= 1101.0K | loss=12.0127 | OK
+  Abl_wo_Warp            | params= 1101.0K | loss=12.1706 | OK
+  Abl_wo_OrthoProj       | params= 1101.0K | loss=11.8995 | OK
+  DeepONet_PriorResidual | params=  729.5K | loss=11.1051 | OK
+  FNO_PriorResidual      | params= 1020.5K | loss=10.6309 | OK
+  TCN_PriorResidual      | params=  675.1K | loss=11.2902 | OK
+  ProbConserv_LearnedMean | params=  675.3K | loss=10.6478 | OK
+  APHYNITY_SnapshotResidual | params=  789.2K | loss=16.3343 | OK
+  Localized_FNO_PriorResidual | params= 1105.7K | loss=11.1806 | OK
+  ProbConserv_FullPriorLearnedMean | params=  676.6K | loss=17.2394 | OK
+  APHYNITY_FullPrior     | params=  789.8K | loss=15.4745 | OK
+  TCN                    | params=  635.8K | loss=0.6318 | OK
+  TCN_MultiTask          | params=  673.7K | loss=1.3584 | OK
+  MambaSSM               | params=  633.2K | loss=0.6206 | OK
+  Mamba_MultiTask        | params=  690.8K | loss=1.3479 | OK
+  DeepONet               | params=  711.3K | loss=1.3397 | OK
+  FNO1D                  | params= 1019.5K | loss=1.3866 | OK
+  PatchTST               | params=  628.1K | loss=1.3433 | OK
+  PGNN_PhysLoss          | params=  673.7K | loss=2.8612 | OK
+  Localized_FNO          | params= 1104.8K | loss=1.5002 | OK
+  Operator_ProbConserv   | params=  675.0K | loss=10.4439 | OK
+  APHYNITY_Hybrid        | params=  789.2K | loss=14.7946 | OK
+
+[ALL UNIT TESTS PASSED ON cuda ]
+PASSED
+tests/test_coreno_invariants.py::test_regressions [PASS] One-switch models, prior channels, native queries, FD scale, NLL, Stefan endpoints, causal tamper, SHA-256 rejection and OOF coverage
+PASSED
+tests/test_coreno_invariants.py::test_hdf5_protocol diffsorp PurePhysics {'id': 0.001, 'ood_init_tail': 0.0008, 'ood_time_extrap': 0.002, 'ood_joint': 0.0018}
+diffsorp CoReNO {'id': 0.1024, 'ood_init_tail': 0.1004, 'ood_time_extrap': 0.101, 'ood_joint': 0.0994}
+diffsorp FNO_PriorResidual {'id': 0.8728, 'ood_init_tail': 0.7069, 'ood_time_extrap': 0.8706, 'ood_joint': 0.7327}
+diffsorp ProbConserv_LearnedMean {'id': 1.4159, 'ood_init_tail': 1.8898, 'ood_time_extrap': 1.4954, 'ood_joint': 1.9662}
+[PASS] Production HDF5 loaders, shared-IC Burgers split, stratified fold fits and all four DiffSorp evaluations (mock data)
+PASSED
+tests/test_coreno_invariants.py::test_v3_geometry_and_risk [PASS] Extreme bf16/fp32/fp64 registration, native 1024 queries, both flux gauges, risk decay and inversion-channel isolation
+PASSED
+tests/test_coreno_invariants.py::test_v31_hysteresis_probes_and_action PASSED
+
+============================== warnings summary ===============================
+tests/test_coreno_invariants.py::test_exact_invariants
+  D:\anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 5 passed, 1 warning in 23.33s ========================

@@ -1,0 +1,10 @@
+
+=== VERIFYING THEOREM 2 (Progressive OOD Shift Sweep & Support-Gate Risk Bound) ===
+T2 trained CoReNO
+T2 trained Abl_wo_SupportGate
+T2 trained Abl_StaticDistGate
+T2 trained APHYNITY_Hybrid
+T2 trained FNO_PriorResidual
+delta 0.0 {'mean_rmse': 0.965323995778439, 'p95_rmse': 1.9346869994712956, 'cvar10_rmse': 1.9813358127661365, 'lambda_sup': 0.9991617202758789, 'v_epist': 0.008837378583848476, 'signal_energy': 1.3370476961135864}
+delta 0.5 {'mean_rmse': 0.9576169132664667, 'p95_rmse': 1.7833683682339152, 'cvar10_rmse': 1.869495165456513, 'lambda_sup': 0.9985264539718628, 'v_epist': 0.007048755884170532, 'signal_energy': 1.1094567775726318}
+delta 1.0 {'mean_rmse': 1.0263904383609113, 'p95_rmse': 2.015936589974296, 'cvar10_rmse': 1.9802385618203648, 'lambda_sup': 0.9954296946525574, 'v_epist': 0.006832791958004236, 'signal_energy': 1.1052632331848145}

@@ -1,0 +1,141 @@
+{
+  "Bench1_ForcedConvDiff": {
+    "SquaredGate_beta0.65": {
+      "lam_id": 0.9895,
+      "lam_ood": 0.055,
+      "mean_dM_ood": 2.884,
+      "id_rmse": 1.0723,
+      "id_front": 0.0518,
+      "id_colF1": 0.7673,
+      "ood_rmse": 2.7367,
+      "ood_front": 0.1046,
+      "ood_colF1": 0.7794
+    },
+    "RadiusGate_beta0.35": {
+      "lam_id": 0.9975,
+      "lam_ood": 0.57,
+      "mean_dM_ood": 2.884,
+      "id_rmse": 1.0707,
+      "id_front": 0.0521,
+      "id_colF1": 0.7688,
+      "ood_rmse": 1.9725,
+      "ood_front": 0.0668,
+      "ood_colF1": 0.7549
+    },
+    "RadiusGate_beta0.20": {
+      "lam_id": 0.9985,
+      "lam_ood": 0.7181,
+      "mean_dM_ood": 2.884,
+      "id_rmse": 1.0707,
+      "id_front": 0.052,
+      "id_colF1": 0.7694,
+      "ood_rmse": 1.8314,
+      "ood_front": 0.0571,
+      "ood_colF1": 0.7451
+    },
+    "NoSupportGate_lam1": {
+      "lam_id": 1.0,
+      "lam_ood": 1.0,
+      "mean_dM_ood": 2.884,
+      "id_rmse": 1.0707,
+      "id_front": 0.052,
+      "id_colF1": 0.7694,
+      "ood_rmse": 1.7042,
+      "ood_front": 0.0437,
+      "ood_colF1": 0.6541
+    }
+  },
+  "Bench2_TwoPhaseStefan": {
+    "SquaredGate_beta0.65": {
+      "lam_id": 0.9887,
+      "lam_ood": 0.0012,
+      "mean_dM_ood": 3.684,
+      "id_rmse": 0.0878,
+      "id_front": 0.0724,
+      "id_colF1": 0.9662,
+      "ood_rmse": 2.2624,
+      "ood_front": 0.1064,
+      "ood_colF1": 0.4297
+    },
+    "RadiusGate_beta0.35": {
+      "lam_id": 0.9973,
+      "lam_ood": 0.4177,
+      "mean_dM_ood": 3.684,
+      "id_rmse": 0.0856,
+      "id_front": 0.0728,
+      "id_colF1": 0.9677,
+      "ood_rmse": 2.0336,
+      "ood_front": 0.094,
+      "ood_colF1": 0.541
+    },
+    "RadiusGate_beta0.20": {
+      "lam_id": 0.9984,
+      "lam_ood": 0.6056,
+      "mean_dM_ood": 3.684,
+      "id_rmse": 0.0855,
+      "id_front": 0.0727,
+      "id_colF1": 0.9672,
+      "ood_rmse": 1.9506,
+      "ood_front": 0.0929,
+      "ood_colF1": 0.5714
+    },
+    "NoSupportGate_lam1": {
+      "lam_id": 1.0,
+      "lam_ood": 1.0,
+      "mean_dM_ood": 3.684,
+      "id_rmse": 0.0855,
+      "id_front": 0.0728,
+      "id_colF1": 0.9667,
+      "ood_rmse": 1.8212,
+      "ood_front": 0.1146,
+      "ood_colF1": 0.6215
+    }
+  },
+  "Bench3_ForcedBurgers": {
+    "SquaredGate_beta0.65": {
+      "lam_id": 0.9948,
+      "lam_ood": 0.0254,
+      "mean_dM_ood": 2.767,
+      "id_rmse": 0.06,
+      "id_front": 0.0257,
+      "id_colF1": 0.9565,
+      "ood_rmse": 0.4326,
+      "ood_front": 0.3174,
+      "ood_colF1": 0.8211
+    },
+    "RadiusGate_beta0.35": {
+      "lam_id": 0.9987,
+      "lam_ood": 0.564,
+      "mean_dM_ood": 2.767,
+      "id_rmse": 0.0595,
+      "id_front": 0.0257,
+      "id_colF1": 0.9565,
+      "ood_rmse": 0.3746,
+      "ood_front": 0.121,
+      "ood_colF1": 0.8181
+    },
+    "RadiusGate_beta0.20": {
+      "lam_id": 0.9993,
+      "lam_ood": 0.7198,
+      "mean_dM_ood": 2.767,
+      "id_rmse": 0.0595,
+      "id_front": 0.0257,
+      "id_colF1": 0.9565,
+      "ood_rmse": 0.373,
+      "ood_front": 0.1128,
+      "ood_colF1": 0.7823
+    },
+    "NoSupportGate_lam1": {
+      "lam_id": 1.0,
+      "lam_ood": 1.0,
+      "mean_dM_ood": 2.767,
+      "id_rmse": 0.0595,
+      "id_front": 0.0257,
+      "id_colF1": 0.9565,
+      "ood_rmse": 0.3889,
+      "ood_front": 0.1137,
+      "ood_colF1": 0.6504
+    }
+  },
+  "elapsed_sec": 205.1
+}

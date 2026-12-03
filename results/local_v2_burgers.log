@@ -1,0 +1,14 @@
+
+====================================================================
+=== RUNNING BENCHMARK: Bench3_ForcedBurgers (3 SEEDS x 1000 STEPS) ===
+====================================================================
+  [CACHE HIT] Loaded Bench3_ForcedBurgers.pt
+  PurePhysics          | ID RMSE=0.3388 Front=0.2797 ColF1=0.776 EvF1=0.980 | OOD RMSE=0.4371 Front=0.3467 ColF1=0.820
+    CoReNO seed 13 trained and evaluated
+    CoReNO seed 29 trained and evaluated
+    CoReNO seed 47 trained and evaluated
+  CoReNO               (112.8s) | ID 1s=0.0621±0.0008 (ens=0.0566) Front=0.0246 ColF1=0.958 EvF1=0.994 | OOD 1s=0.3869±0.0171 (ens=0.3822) Front=0.1224 ColF1=0.812
+    FNO_PriorResidual seed 13 trained and evaluated
+    FNO_PriorResidual seed 29 trained and evaluated
+    FNO_PriorResidual seed 47 trained and evaluated
+  FNO_PriorResidual    (97.7s) | ID 1s=0.0611±0.0006 (ens=0.0560) Front=0.0271 ColF1=0.950 EvF1=0.990 | OOD 1s=0.3999±0.0108 (ens=0.3890) Front=0.1307 ColF1=0.608

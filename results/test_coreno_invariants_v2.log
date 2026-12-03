@@ -1,0 +1,42 @@
+[PASS] Float64 0-th moment conservation err = 1.776e-15
+[PASS] ProbConserv float64 conservation err = 3.553e-15
+[PASS] Strict diffeomorphism min(dphi)      = 2.6753e-04
+[PASS] Far-OOD lambda_sup                   = 0.000e+00
+[PASS] Far-OOD exact physics fallback err   = 6.395e-14
+
+--- Model Factory Forward/Backward & Param Parity ---
+  CoReNO                 | params=  700.7K | loss=11.4322 | OK
+  Abl_wo_SupportGate     | params=  700.7K | loss=11.4486 | OK
+  Abl_wo_Physics         | params=  698.8K | loss=1.3140 | OK
+  Abl_wo_DiffeoHead      | params=  700.7K | loss=11.4671 | OK
+  Abl_wo_HystGate        | params=  700.7K | loss=11.4615 | OK
+  NaiveAdditiveHybrid    | params=  700.7K | loss=9.9871 | OK
+  Abl_wo_Proto           | params=  700.7K | loss=11.4640 | OK
+  Abl_wo_Warp            | params=  700.7K | loss=11.4737 | OK
+  Abl_wo_OrthoProj       | params=  700.7K | loss=11.4655 | OK
+  DeepONet_PriorResidual | params=  729.5K | loss=11.3102 | OK
+  FNO_PriorResidual      | params= 1020.5K | loss=11.7665 | OK
+  TCN_PriorResidual      | params=  675.1K | loss=11.5794 | OK
+  ProbConserv_LearnedMean | params=  675.3K | loss=10.5350 | OK
+  APHYNITY_SnapshotResidual | params=  789.2K | loss=7.3528 | OK
+  TCN                    | params=  635.8K | loss=0.5909 | OK
+  TCN_MultiTask          | params=  673.7K | loss=1.2438 | OK
+  MambaSSM               | params=  633.2K | loss=0.5917 | OK
+  Mamba_MultiTask        | params=  690.8K | loss=1.2361 | OK
+  DeepONet               | params=  711.3K | loss=1.2151 | OK
+  FNO1D                  | params= 1019.5K | loss=1.3200 | OK
+D:\anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  PatchTST               | params=  628.1K | loss=1.3071 | OK
+  PGNN_PhysLoss          | params=  673.7K | loss=2.8082 | OK
+  Localized_FNO          | params= 1104.8K | loss=1.3619 | OK
+  Operator_ProbConserv   | params=  675.0K | loss=10.7881 | OK
+  APHYNITY_Hybrid        | params=  789.2K | loss=8.0131 | OK
+
+[ALL UNIT TESTS PASSED ON cuda ]
+[PASS] One-switch models, prior channels, native queries, FD scale, NLL, Stefan endpoints, causal tamper, SHA-256 rejection and OOF coverage
+diffsorp PurePhysics {'id': 0.0217, 'ood_init_tail': 0.0193, 'ood_time_extrap': 0.0173, 'ood_joint': 0.0154}
+diffsorp CoReNO {'id': 0.023, 'ood_init_tail': 0.0238, 'ood_time_extrap': 0.0323, 'ood_joint': 0.031}
+diffsorp FNO_PriorResidual {'id': 1.2398, 'ood_init_tail': 1.2905, 'ood_time_extrap': 1.3641, 'ood_joint': 1.4016}
+diffsorp ProbConserv_LearnedMean {'id': 0.896, 'ood_init_tail': 1.2674, 'ood_time_extrap': 0.8753, 'ood_joint': 1.2759}
+[PASS] Production HDF5 loaders, shared-IC Burgers split, stratified fold fits and all four DiffSorp evaluations (mock data)

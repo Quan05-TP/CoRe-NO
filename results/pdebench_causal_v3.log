@@ -1,0 +1,128 @@
+[PASS] Extreme bf16/fp32/fp64 registration, native 1024 queries, both flux gauges, risk decay and inversion-channel isolation
+[PASS] Float64 0-th moment conservation err = 3.553e-15
+[PASS] ProbConserv float64 conservation err = 3.553e-15
+[PASS] Strict diffeomorphism min(dphi)      = 5.3284e-03
+[PASS] Far-OOD lambda_sup                   = 1.911e-18
+[PASS] Far-OOD exact physics fallback err   = 6.040e-14
+
+--- Model Factory Forward/Backward & Param Parity ---
+  CoReNO                 | params= 1101.0K | loss=12.6898 | OK
+  Abl_StaticDistGate     | params= 1101.0K | loss=12.0311 | OK
+  Abl_wo_JSGate          | params= 1101.0K | loss=11.5413 | OK
+  CoReNO_v2_StaticGate   | params=  700.7K | loss=11.2446 | OK
+  Abl_wo_SupportGate     | params= 1101.0K | loss=12.3344 | OK
+  Abl_wo_Physics         | params= 1098.5K | loss=1.5444 | OK
+  Abl_wo_DiffeoHead      | params= 1101.0K | loss=11.9525 | OK
+  Abl_wo_HystGate        | params= 1101.0K | loss=12.2501 | OK
+  NaiveAdditiveHybrid    | params= 1101.0K | loss=11.1069 | OK
+  Abl_wo_Proto           | params= 1101.0K | loss=12.0127 | OK
+  Abl_wo_Warp            | params= 1101.0K | loss=12.1706 | OK
+  Abl_wo_OrthoProj       | params= 1101.0K | loss=11.8995 | OK
+  DeepONet_PriorResidual | params=  729.5K | loss=11.1045 | OK
+  FNO_PriorResidual      | params= 1020.5K | loss=10.6254 | OK
+  TCN_PriorResidual      | params=  675.1K | loss=11.2909 | OK
+  ProbConserv_LearnedMean | params=  675.3K | loss=10.6941 | OK
+  APHYNITY_SnapshotResidual | params=  789.2K | loss=16.2542 | OK
+  Localized_FNO_PriorResidual | params= 1105.7K | loss=11.1899 | OK
+  ProbConserv_FullPriorLearnedMean | params=  676.6K | loss=17.2744 | OK
+  APHYNITY_FullPrior     | params=  789.8K | loss=15.4624 | OK
+  TCN                    | params=  635.8K | loss=0.6290 | OK
+  TCN_MultiTask          | params=  673.7K | loss=1.3554 | OK
+  MambaSSM               | params=  633.2K | loss=0.6204 | OK
+  Mamba_MultiTask        | params=  690.8K | loss=1.3479 | OK
+  DeepONet               | params=  711.3K | loss=1.3402 | OK
+  FNO1D                  | params= 1019.5K | loss=1.3848 | OK
+/root/autodl-tmp/core_no_icml/core_no/models.py:823: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  PatchTST               | params=  628.1K | loss=1.3466 | OK
+  PGNN_PhysLoss          | params=  673.7K | loss=2.8633 | OK
+  Localized_FNO          | params= 1104.8K | loss=1.5014 | OK
+  Operator_ProbConserv   | params=  675.0K | loss=10.4462 | OK
+  APHYNITY_Hybrid        | params=  789.2K | loss=14.8378 | OK
+
+[ALL UNIT TESTS PASSED ON cuda ]
+[PASS] One-switch models, prior channels, native queries, FD scale, NLL, Stefan endpoints, causal tamper, SHA-256 rejection and OOF coverage
+diffsorp PurePhysics {'id': 0.001, 'ood_init_tail': 0.0008, 'ood_time_extrap': 0.002, 'ood_joint': 0.0018}
+diffsorp CoReNO {'id': 0.1261, 'ood_init_tail': 0.1245, 'ood_time_extrap': 0.1269, 'ood_joint': 0.1248}
+diffsorp FNO_PriorResidual {'id': 0.945, 'ood_init_tail': 0.7721, 'ood_time_extrap': 0.918, 'ood_joint': 0.7352}
+diffsorp ProbConserv_LearnedMean {'id': 1.157, 'ood_init_tail': 1.6545, 'ood_time_extrap': 1.18, 'ood_joint': 1.6762}
+[PASS] Production HDF5 loaders, shared-IC Burgers split, stratified fold fits and all four DiffSorp evaluations (mock data)
+  [] DONE in 6.5s | best_val=0.9478
+=== TESTING REMOTE RTX 5090 LAKE V3 SUITE LOCALLY ===
+Committed nested prior outer0
+Committed nested prior outer1
+Committed nested prior outer2
+Committed nested prior outer3
+Committed nested prior outer4
+Committed nested prior loco_europe
+Committed nested prior loco_southhem
+Committed nested prior compat_1125
+[PASS] Stage 1 produced and consumed four disjoint inner predictions and full-refit holdouts in eight mock suites
+[PASS] Eight nested split plans, deliberate leakage rejection, both turnover CI directions, depth quadrature
+  [SYNTAX OK] __init__.py
+  [SYNTAX OK] common_lake_v2.py
+  [SYNTAX OK] evaluate.py
+  [SYNTAX OK] nested.py
+  [SYNTAX OK] stage1_pde_cf_v2.py
+  [SYNTAX OK] stage2_3_fair_all_models_v2.py
+  [SYNTAX OK] stage4_loco_fair_v2.py
+  [SYNTAX OK] stage5_cluster_bootstrap_v2.py
+  [PASS] Exact Lon-Shift + Z_2 Hemisphere Reflection Invariance: max_diff = 0.0e+00 (shape=(200, 24))
+  [PASS] 2.5-deg Cell Cluster Bootstrap: n_clusters=25 delta=-0.1484 CI=[-0.1549, -0.1419]
+/root/autodl-tmp/core_no_icml/core_no/models.py:823: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  [PASS] All LakeV2 model shapes (14-ch met, 26-dim inv static, 30-dim support) forward+backward OK!
+=== ALL LAKE V3 LOCAL SMOKE TESTS PASSED 100%! ===
+diffsorp PurePhysics {'id': 0.0373, 'ood_init_tail': 0.0427, 'ood_time_extrap': 0.0539, 'ood_joint': 0.0583}
+diffsorp CoReNO {'id': 0.0053, 'ood_init_tail': 0.0061, 'ood_time_extrap': 0.0064, 'ood_joint': 0.0082}
+diffsorp FNO_PriorResidual {'id': 0.0092, 'ood_init_tail': 0.014, 'ood_time_extrap': 0.0105, 'ood_joint': 0.0171}
+diffsorp TCN_PriorResidual {'id': 0.0077, 'ood_init_tail': 0.0147, 'ood_time_extrap': 0.0126, 'ood_joint': 0.02}
+diffsorp APHYNITY_Hybrid {'id': 0.0091, 'ood_init_tail': 0.015, 'ood_time_extrap': 0.0105, 'ood_joint': 0.0181}
+diffsorp DeepONet_PriorResidual {'id': 0.0053, 'ood_init_tail': 0.0064, 'ood_time_extrap': 0.0063, 'ood_joint': 0.0081}
+diffsorp ProbConserv_LearnedMean {'id': 0.0066, 'ood_init_tail': 0.0094, 'ood_time_extrap': 0.0131, 'ood_joint': 0.0183}
+diffsorp Abl_StaticDistGate {'id': 0.0053, 'ood_init_tail': 0.007, 'ood_time_extrap': 0.0065, 'ood_joint': 0.0098}
+diffsorp Operator_ProbConserv {'id': 0.029, 'ood_init_tail': 0.0312, 'ood_time_extrap': 0.0458, 'ood_joint': 0.0488}
+diffsorp Localized_FNO {'id': 0.0125, 'ood_init_tail': 0.0234, 'ood_time_extrap': 0.0312, 'ood_joint': 0.0412}
+diffsorp FNO1D {'id': 0.0108, 'ood_init_tail': 0.0263, 'ood_time_extrap': 0.0291, 'ood_joint': 0.0427}
+diffsorp TCN_MultiTask {'id': 0.0106, 'ood_init_tail': 0.0219, 'ood_time_extrap': 0.0203, 'ood_joint': 0.0348}
+diffsorp DeepONet {'id': 0.0059, 'ood_init_tail': 0.0095, 'ood_time_extrap': 0.0168, 'ood_joint': 0.0229}
+diffsorp Abl_wo_SupportGate {'id': 0.0053, 'ood_init_tail': 0.0061, 'ood_time_extrap': 0.0065, 'ood_joint': 0.0082}
+diffsorp Abl_wo_HystGate {'id': 0.0053, 'ood_init_tail': 0.0061, 'ood_time_extrap': 0.0065, 'ood_joint': 0.0082}
+diffsorp Abl_wo_Warp {'id': 0.0054, 'ood_init_tail': 0.0064, 'ood_time_extrap': 0.0064, 'ood_joint': 0.0083}
+diffsorp Abl_wo_Proto {'id': 0.0053, 'ood_init_tail': 0.0061, 'ood_time_extrap': 0.0065, 'ood_joint': 0.0081}
+diffsorp Abl_wo_Physics {'id': 0.0091, 'ood_init_tail': 0.0114, 'ood_time_extrap': 0.0189, 'ood_joint': 0.0235}
+diffsorp Abl_wo_OrthoProj {'id': 0.0053, 'ood_init_tail': 0.0064, 'ood_time_extrap': 0.0065, 'ood_joint': 0.008}
+diffsorp Localized_FNO_PriorResidual {'id': 0.0099, 'ood_init_tail': 0.0159, 'ood_time_extrap': 0.0131, 'ood_joint': 0.0208}
+diffsorp APHYNITY_FullPrior {'id': 0.009, 'ood_init_tail': 0.0147, 'ood_time_extrap': 0.01, 'ood_joint': 0.0177}
+diffsorp ProbConserv_FullPriorLearnedMean {'id': 0.0066, 'ood_init_tail': 0.0124, 'ood_time_extrap': 0.0104, 'ood_joint': 0.0169}
+/root/autodl-tmp/core_no_icml/core_no/models.py:823: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+diffsorp PatchTST {'id': 0.023, 'ood_init_tail': 0.0299, 'ood_time_extrap': 0.0266, 'ood_joint': 0.0295}
+diffsorp Mamba_MultiTask {'id': 0.0108, 'ood_init_tail': 0.0278, 'ood_time_extrap': 0.0176, 'ood_joint': 0.0239}
+diffsorp PGNN_PhysLoss {'id': 0.0102, 'ood_init_tail': 0.0201, 'ood_time_extrap': 0.0205, 'ood_joint': 0.0326}
+burgers PurePhysics {'id': 0.0828, 'ood_nu': 0.2062}
+burgers CoReNO {'id': 0.0527, 'ood_nu': 0.1258}
+burgers FNO_PriorResidual {'id': 0.0536, 'ood_nu': 0.1369}
+burgers TCN_PriorResidual {'id': 0.0702, 'ood_nu': 0.1608}
+burgers APHYNITY_Hybrid {'id': 0.0551, 'ood_nu': 0.1418}
+burgers DeepONet_PriorResidual {'id': 0.0747, 'ood_nu': 0.1773}
+burgers ProbConserv_LearnedMean {'id': 0.1015, 'ood_nu': 0.164}
+burgers Abl_StaticDistGate {'id': 0.0527, 'ood_nu': 0.1202}
+burgers Operator_ProbConserv {'id': 0.1042, 'ood_nu': 0.166}
+burgers Localized_FNO {'id': 0.0668, 'ood_nu': 0.144}
+burgers FNO1D {'id': 0.0581, 'ood_nu': 0.1406}
+burgers TCN_MultiTask {'id': 0.1041, 'ood_nu': 0.1749}
+burgers DeepONet {'id': 0.1042, 'ood_nu': 0.1715}
+burgers Abl_wo_SupportGate {'id': 0.0532, 'ood_nu': 0.1254}
+burgers Abl_wo_HystGate {'id': 0.0519, 'ood_nu': 0.1285}
+burgers Abl_wo_Warp {'id': 0.0529, 'ood_nu': 0.1271}
+burgers Abl_wo_Proto {'id': 0.0527, 'ood_nu': 0.1265}
+burgers Abl_wo_Physics {'id': 0.4756, 'ood_nu': 0.5306}
+burgers Abl_wo_OrthoProj {'id': 0.0537, 'ood_nu': 0.1331}
+burgers Localized_FNO_PriorResidual {'id': 0.0546, 'ood_nu': 0.1361}
+burgers APHYNITY_FullPrior {'id': 0.0555, 'ood_nu': 0.1406}
+burgers ProbConserv_FullPriorLearnedMean {'id': 0.0686, 'ood_nu': 0.1575}
+burgers PatchTST {'id': 0.1099, 'ood_nu': 0.1696}
+burgers Mamba_MultiTask {'id': 0.1078, 'ood_nu': 0.1866}
+burgers PGNN_PhysLoss {'id': 0.1048, 'ood_nu': 0.1798}
+OFFICIAL_PDEBENCH_V3_COMPLETE

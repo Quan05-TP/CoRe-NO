@@ -1,0 +1,3036 @@
+{
+  "gate": {
+    "support_mode": "radius",
+    "support_beta": 0.35,
+    "support_eta": 0.05,
+    "support_quantile": 0.95
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "theorem1": {
+    "train_seed": 431,
+    "test_seed": 932,
+    "train_n": 8192,
+    "test_n": 4096,
+    "loss": "trapezoidal field MSE + binary cross entropy (same labels, batches and steps)",
+    "analytic_structured_peak_ratios": {
+      "0": 1.0,
+      "0.02": 0.9138115486202572,
+      "0.045": 0.7071067811865476,
+      "0.09": 0.4472135954999579,
+      "0.14": 0.30600918041312064
+    },
+    "models": {
+      "L2_baseline": {
+        "field_MSE": 0.03833281248807907,
+        "front_mae": 0.06715819984674454,
+        "peak_gradient_ratio": 0.46659785509109497,
+        "head_collapse": {
+          "TP": 1591,
+          "FP": 393,
+          "FN": 479,
+          "risk": 0.212890625,
+          "recall": 0.7685990338164251,
+          "F1": 0.7849037987173162
+        },
+        "field_collapse": {
+          "TP": 367,
+          "FP": 22,
+          "FN": 1703,
+          "risk": 0.421142578125,
+          "recall": 0.17729468599033815,
+          "F1": 0.29849532330215534
+        }
+      },
+      "OD_Head": {
+        "field_MSE": 0.03798532485961914,
+        "front_mae": 0.05564381927251816,
+        "peak_gradient_ratio": 0.40950635075569153,
+        "head_collapse": {
+          "TP": 1593,
+          "FP": 388,
+          "FN": 477,
+          "risk": 0.211181640625,
+          "recall": 0.7695652173913043,
+          "F1": 0.7864724759318686
+        },
+        "field_collapse": {
+          "TP": 623,
+          "FP": 45,
+          "FN": 1447,
+          "risk": 0.3642578125,
+          "recall": 0.30096618357487925,
+          "F1": 0.4550766983199416
+        },
+        "max_moment_error": 1.1920928955078125e-07
+      }
+    }
+  },
+  "theorem2": {
+    "ood_sweep": [
+      {
+        "delta": 0.0,
+        "PurePhysics_RMSE": 1.4560255592412463,
+        "mean_dM2": 0.8521405458450317,
+        "mean_lambda": 0.9991629123687744,
+        "CoReNO_RMSE": 1.1647315487746237,
+        "M_p": 38.0,
+        "L_p": 145.57301712036133,
+        "C_H": 254.57301712036133,
+        "max_sample_deviation": 3.512672064299375,
+        "max_sample_excess": -226.7122932367143,
+        "profiles_checked": 1728,
+        "Theo_Bound_RMSE": 255.8209349142972,
+        "Bound_Satisfied": true,
+        "Abl_wo_SupportGate_RMSE": 1.1636749342207962,
+        "TCN_MultiTask_RMSE": 1.4626325515966965,
+        "APHYNITY_SnapshotResidual_RMSE": 1.1572647773610627,
+        "FNO_PriorResidual_RMSE": 1.1989471512817345
+      },
+      {
+        "delta": 0.5,
+        "PurePhysics_RMSE": 1.3087594759943015,
+        "mean_dM2": 1.1728370189666748,
+        "mean_lambda": 0.9841167330741882,
+        "CoReNO_RMSE": 0.9741724736095182,
+        "M_p": 38.0,
+        "L_p": 173.46868896484375,
+        "C_H": 282.46868896484375,
+        "max_sample_deviation": 2.9690576186985944,
+        "max_sample_excess": -185.09733736371717,
+        "profiles_checked": 1728,
+        "Theo_Bound_RMSE": 279.5437220905021,
+        "Bound_Satisfied": true,
+        "Abl_wo_SupportGate_RMSE": 0.977443080685564,
+        "TCN_MultiTask_RMSE": 1.47500260798636,
+        "APHYNITY_SnapshotResidual_RMSE": 1.0584184980721483,
+        "FNO_PriorResidual_RMSE": 1.125669832256025
+      },
+      {
+        "delta": 1.0,
+        "PurePhysics_RMSE": 1.2620101828836523,
+        "mean_dM2": 2.131639003753662,
+        "mean_lambda": 0.9182394742965698,
+        "CoReNO_RMSE": 0.9804888758117589,
+        "M_p": 38.0,
+        "L_p": 208.5330753326416,
+        "C_H": 317.5330753326416,
+        "max_sample_deviation": 3.3968239521602657,
+        "max_sample_excess": -127.65806810670126,
+        "profiles_checked": 1728,
+        "Theo_Bound_RMSE": 294.7362035392071,
+        "Bound_Satisfied": true,
+        "Abl_wo_SupportGate_RMSE": 0.9930845584088799,
+        "TCN_MultiTask_RMSE": 1.7008246325781495,
+        "APHYNITY_SnapshotResidual_RMSE": 1.0862538361246596,
+        "FNO_PriorResidual_RMSE": 1.0690527904212765
+      },
+      {
+        "delta": 1.8,
+        "PurePhysics_RMSE": 1.2712536327213595,
+        "mean_dM2": 5.554854869842529,
+        "mean_lambda": 0.7314375638961792,
+        "CoReNO_RMSE": 0.9634918589948873,
+        "M_p": 38.0,
+        "L_p": 243.73848152160645,
+        "C_H": 352.73848152160645,
+        "max_sample_deviation": 2.5832014452560856,
+        "max_sample_excess": -49.08864610094968,
+        "profiles_checked": 1728,
+        "Theo_Bound_RMSE": 266.4215267474815,
+        "Bound_Satisfied": true,
+        "Abl_wo_SupportGate_RMSE": 0.9919209528319636,
+        "TCN_MultiTask_RMSE": 2.6442981685593545,
+        "APHYNITY_SnapshotResidual_RMSE": 1.1436171642250181,
+        "FNO_PriorResidual_RMSE": 1.0180584992603798
+      },
+      {
+        "delta": 2.8,
+        "PurePhysics_RMSE": 1.3396518995455595,
+        "mean_dM2": 13.555094718933105,
+        "mean_lambda": 0.5118216872215271,
+        "CoReNO_RMSE": 1.032974662546625,
+        "M_p": 38.0,
+        "L_p": 291.89222717285156,
+        "C_H": 400.89222717285156,
+        "max_sample_deviation": 1.6853843582933672,
+        "max_sample_excess": -27.622952262858426,
+        "profiles_checked": 1728,
+        "Theo_Bound_RMSE": 219.57445101109403,
+        "Bound_Satisfied": true,
+        "Abl_wo_SupportGate_RMSE": 0.9819949062260351,
+        "TCN_MultiTask_RMSE": 4.649906429044808,
+        "APHYNITY_SnapshotResidual_RMSE": 1.150974359889496,
+        "FNO_PriorResidual_RMSE": 1.052149305291341
+      },
+      {
+        "delta": 4.0,
+        "PurePhysics_RMSE": 1.3948338525559905,
+        "mean_dM2": 25.67538070678711,
+        "mean_lambda": 0.33174020051956177,
+        "CoReNO_RMSE": 1.1574934440018358,
+        "M_p": 38.0,
+        "L_p": 271.28429412841797,
+        "C_H": 380.28429412841797,
+        "max_sample_deviation": 1.0783007014655763,
+        "max_sample_excess": -16.872466249345393,
+        "profiles_checked": 1728,
+        "Theo_Bound_RMSE": 140.39041053836618,
+        "Bound_Satisfied": true,
+        "Abl_wo_SupportGate_RMSE": 1.0050333922015473,
+        "TCN_MultiTask_RMSE": 7.613440875046707,
+        "APHYNITY_SnapshotResidual_RMSE": 1.1657870547450346,
+        "FNO_PriorResidual_RMSE": 1.184104669535298
+      }
+    ],
+    "gain_definition": "prior MSE minus model MSE, trapezoidal",
+    "d_M_bins": [
+      {
+        "gain_ci95": {
+          "CoReNO": [
+            0.25423473844677624,
+            1.2791142080518838
+          ],
+          "Abl_wo_SupportGate": [
+            0.25963041946780935,
+            1.2751165160466962
+          ],
+          "TCN_MultiTask": [
+            -0.5090734373459911,
+            0.6343246491574666
+          ],
+          "APHYNITY_SnapshotResidual": [
+            0.28173816140487545,
+            1.4196399796662078
+          ],
+          "FNO_PriorResidual": [
+            0.26532552119624775,
+            1.2456345741669161
+          ]
+        },
+        "low": 0,
+        "high": 1,
+        "n": 45,
+        "mean_gain": {
+          "CoReNO": 0.733718481215005,
+          "Abl_wo_SupportGate": 0.7333860388139419,
+          "TCN_MultiTask": 0.0630332770333339,
+          "APHYNITY_SnapshotResidual": 0.7967341187994541,
+          "FNO_PriorResidual": 0.7040951374398255
+        }
+      },
+      {
+        "gain_ci95": {
+          "CoReNO": [
+            0.33070720745875254,
+            0.9734139521657523
+          ],
+          "Abl_wo_SupportGate": [
+            0.2855688656374017,
+            0.9574556241104494
+          ],
+          "TCN_MultiTask": [
+            -3.357920033139758,
+            -0.9715001390284664
+          ],
+          "APHYNITY_SnapshotResidual": [
+            -0.1849168966473564,
+            0.8367816486487157
+          ],
+          "FNO_PriorResidual": [
+            -0.10779866036348665,
+            0.866530577738932
+          ]
+        },
+        "low": 1,
+        "high": 2,
+        "n": 78,
+        "mean_gain": {
+          "CoReNO": 0.6517894819201432,
+          "Abl_wo_SupportGate": 0.6211665163027585,
+          "TCN_MultiTask": -2.1386330313585042,
+          "APHYNITY_SnapshotResidual": 0.3212735823188272,
+          "FNO_PriorResidual": 0.39648127380528736
+        }
+      },
+      {
+        "gain_ci95": {
+          "CoReNO": [
+            0.5206550623253132,
+            1.0552045977013262
+          ],
+          "Abl_wo_SupportGate": [
+            0.5116617321329053,
+            1.1805618161354958
+          ],
+          "TCN_MultiTask": [
+            -34.533893203912875,
+            -16.914763112095702
+          ],
+          "APHYNITY_SnapshotResidual": [
+            0.19021648286676815,
+            0.9017436664919435
+          ],
+          "FNO_PriorResidual": [
+            0.21197999098649853,
+            0.9575029585542862
+          ]
+        },
+        "low": 2,
+        "high": 4,
+        "n": 61,
+        "mean_gain": {
+          "CoReNO": 0.7642691729544789,
+          "Abl_wo_SupportGate": 0.8210356379421725,
+          "TCN_MultiTask": -25.88520783549299,
+          "APHYNITY_SnapshotResidual": 0.5213476979542191,
+          "FNO_PriorResidual": 0.5622666426400407
+        }
+      },
+      {
+        "gain_ci95": {
+          "CoReNO": [
+            0.42453233811591545,
+            0.8656518400340186
+          ],
+          "Abl_wo_SupportGate": [
+            0.4997150078048481,
+            1.5247306005391015
+          ],
+          "TCN_MultiTask": [
+            -51.524045942392576,
+            -27.412815642890365
+          ],
+          "APHYNITY_SnapshotResidual": [
+            0.18625777511960617,
+            1.1747135840950207
+          ],
+          "FNO_PriorResidual": [
+            0.348593319059961,
+            1.2404947386829084
+          ]
+        },
+        "low": 4,
+        "high": 8,
+        "n": 32,
+        "mean_gain": {
+          "CoReNO": 0.6247815418780075,
+          "Abl_wo_SupportGate": 0.9832374156408225,
+          "TCN_MultiTask": -38.911893488320324,
+          "APHYNITY_SnapshotResidual": 0.6472353737655234,
+          "FNO_PriorResidual": 0.7840224727413938
+        }
+      },
+      {
+        "gain_ci95": {},
+        "low": 8,
+        "high": null,
+        "n": 0,
+        "mean_gain": {}
+      }
+    ],
+    "paired_systems": [
+      {
+        "delta": 0.0,
+        "system": 0,
+        "d_M": 0.9329882264137268,
+        "gain": {
+          "CoReNO": 3.132993255770998,
+          "Abl_wo_SupportGate": 3.1012848038342606,
+          "TCN_MultiTask": 3.4832073062774085,
+          "APHYNITY_SnapshotResidual": 4.399563963197177,
+          "FNO_PriorResidual": 4.501212484788243
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 1,
+        "d_M": 1.078193187713623,
+        "gain": {
+          "CoReNO": 2.782462804017122,
+          "Abl_wo_SupportGate": 2.872831443287915,
+          "TCN_MultiTask": -10.690011104220098,
+          "APHYNITY_SnapshotResidual": -5.532571545053422,
+          "FNO_PriorResidual": -2.62251594779633
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 2,
+        "d_M": 0.8778476119041443,
+        "gain": {
+          "CoReNO": 0.42087795711738735,
+          "Abl_wo_SupportGate": 0.42740435851119213,
+          "TCN_MultiTask": 0.4859202740285939,
+          "APHYNITY_SnapshotResidual": 0.46980428379820643,
+          "FNO_PriorResidual": 0.6073681661887206
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 3,
+        "d_M": 0.8885214924812317,
+        "gain": {
+          "CoReNO": 2.0108290164517384,
+          "Abl_wo_SupportGate": 2.021450404438395,
+          "TCN_MultiTask": 0.7172428674726357,
+          "APHYNITY_SnapshotResidual": 1.9355363205961627,
+          "FNO_PriorResidual": 1.5410690564201701
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 4,
+        "d_M": 0.9869903922080994,
+        "gain": {
+          "CoReNO": -0.2829122217084233,
+          "Abl_wo_SupportGate": -0.2742450368364422,
+          "TCN_MultiTask": -0.031412988273281914,
+          "APHYNITY_SnapshotResidual": -0.2818816688369331,
+          "FNO_PriorResidual": -0.47981104942227776
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 5,
+        "d_M": 0.6943723559379578,
+        "gain": {
+          "CoReNO": 1.1981611839637167,
+          "Abl_wo_SupportGate": 1.199909636888816,
+          "TCN_MultiTask": 1.0578480371988124,
+          "APHYNITY_SnapshotResidual": 1.1389033311639787,
+          "FNO_PriorResidual": 1.1914743102616991
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 6,
+        "d_M": 1.0061396360397339,
+        "gain": {
+          "CoReNO": -2.374218321321845,
+          "Abl_wo_SupportGate": -2.34613920763863,
+          "TCN_MultiTask": 0.12708163718647106,
+          "APHYNITY_SnapshotResidual": -3.429565538075309,
+          "FNO_PriorResidual": -3.723409333824531
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 7,
+        "d_M": 0.8009966015815735,
+        "gain": {
+          "CoReNO": 0.3606637388615615,
+          "Abl_wo_SupportGate": 0.3609374543389526,
+          "TCN_MultiTask": -1.3964634113603767,
+          "APHYNITY_SnapshotResidual": 0.08045329963790505,
+          "FNO_PriorResidual": -0.2824925005735415
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 8,
+        "d_M": 0.9520546793937683,
+        "gain": {
+          "CoReNO": -3.038345259462348,
+          "Abl_wo_SupportGate": -2.984428918346964,
+          "TCN_MultiTask": -4.262847262783677,
+          "APHYNITY_SnapshotResidual": -3.3228590753477625,
+          "FNO_PriorResidual": -1.8977449754358258
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 9,
+        "d_M": 0.9171972274780273,
+        "gain": {
+          "CoReNO": 1.5737446387751524,
+          "Abl_wo_SupportGate": 1.578263916940512,
+          "TCN_MultiTask": 1.6381865616209295,
+          "APHYNITY_SnapshotResidual": 1.716745977733943,
+          "FNO_PriorResidual": 1.6069280024095323
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 10,
+        "d_M": 1.0317684412002563,
+        "gain": {
+          "CoReNO": 1.3002244628789497,
+          "Abl_wo_SupportGate": 1.3181212206453852,
+          "TCN_MultiTask": 2.000104027014943,
+          "APHYNITY_SnapshotResidual": 1.3851929854959042,
+          "FNO_PriorResidual": 0.567630370545376
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 11,
+        "d_M": 1.0497279167175293,
+        "gain": {
+          "CoReNO": -0.11931548082601275,
+          "Abl_wo_SupportGate": -0.1488190553582585,
+          "TCN_MultiTask": -2.894228326183977,
+          "APHYNITY_SnapshotResidual": 0.1202675288689205,
+          "FNO_PriorResidual": 0.14144782012698706
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 12,
+        "d_M": 0.9066166281700134,
+        "gain": {
+          "CoReNO": -0.08651498260819042,
+          "Abl_wo_SupportGate": -0.10414482859457526,
+          "TCN_MultiTask": -0.5228245148102413,
+          "APHYNITY_SnapshotResidual": 0.36150305704237234,
+          "FNO_PriorResidual": 0.28403549230090047
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 13,
+        "d_M": 1.0004302263259888,
+        "gain": {
+          "CoReNO": -2.3130686642141,
+          "Abl_wo_SupportGate": -2.289195420074071,
+          "TCN_MultiTask": -2.4191285872142743,
+          "APHYNITY_SnapshotResidual": -0.9531435704688184,
+          "FNO_PriorResidual": -1.8563162757041318
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 14,
+        "d_M": 0.9987578392028809,
+        "gain": {
+          "CoReNO": 0.32408185925186755,
+          "Abl_wo_SupportGate": 0.3111558411534057,
+          "TCN_MultiTask": 0.08453900509879479,
+          "APHYNITY_SnapshotResidual": -0.6368642555775248,
+          "FNO_PriorResidual": -1.0011858274587786
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 15,
+        "d_M": 0.8510423302650452,
+        "gain": {
+          "CoReNO": -0.8018407368938322,
+          "Abl_wo_SupportGate": -0.8032825454061442,
+          "TCN_MultiTask": -1.2763563131738647,
+          "APHYNITY_SnapshotResidual": 0.6071327987178483,
+          "FNO_PriorResidual": -0.43088657578104766
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 16,
+        "d_M": 1.0702488422393799,
+        "gain": {
+          "CoReNO": -0.11330060452751767,
+          "Abl_wo_SupportGate": -0.10399720848733414,
+          "TCN_MultiTask": -0.16548775018838588,
+          "APHYNITY_SnapshotResidual": 0.27939932605824763,
+          "FNO_PriorResidual": 0.1649866746991323
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 17,
+        "d_M": 1.0321714878082275,
+        "gain": {
+          "CoReNO": 1.6722845779694069,
+          "Abl_wo_SupportGate": 1.6503024598481402,
+          "TCN_MultiTask": 2.742314282698427,
+          "APHYNITY_SnapshotResidual": 2.696503846685679,
+          "FNO_PriorResidual": 2.3186200659498737
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 18,
+        "d_M": 0.7575586438179016,
+        "gain": {
+          "CoReNO": 1.7244242328399064,
+          "Abl_wo_SupportGate": 1.7281898573281158,
+          "TCN_MultiTask": 1.1544023160248367,
+          "APHYNITY_SnapshotResidual": 1.7073341249955993,
+          "FNO_PriorResidual": 1.4119360365781894
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 19,
+        "d_M": 0.8199827075004578,
+        "gain": {
+          "CoReNO": 1.1065055573679516,
+          "Abl_wo_SupportGate": 1.0776910036066498,
+          "TCN_MultiTask": 0.36754209115124364,
+          "APHYNITY_SnapshotResidual": 2.20502442527768,
+          "FNO_PriorResidual": 2.5766630778962756
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 20,
+        "d_M": 0.9255054593086243,
+        "gain": {
+          "CoReNO": 0.9769477661666451,
+          "Abl_wo_SupportGate": 0.9817850647888786,
+          "TCN_MultiTask": 1.1566505432786933,
+          "APHYNITY_SnapshotResidual": 1.4496911318364123,
+          "FNO_PriorResidual": 1.8247786671804638
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 21,
+        "d_M": 0.6747188568115234,
+        "gain": {
+          "CoReNO": 1.1841848748423907,
+          "Abl_wo_SupportGate": 1.183605711473447,
+          "TCN_MultiTask": 0.9605067006358,
+          "APHYNITY_SnapshotResidual": 1.2989376963846038,
+          "FNO_PriorResidual": 1.2778990985737122
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 22,
+        "d_M": 0.8834781646728516,
+        "gain": {
+          "CoReNO": 1.6148730428873055,
+          "Abl_wo_SupportGate": 1.5733772550584948,
+          "TCN_MultiTask": 0.04702103032343439,
+          "APHYNITY_SnapshotResidual": 1.7030887214701849,
+          "FNO_PriorResidual": 1.3343327436743841
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 23,
+        "d_M": 0.8277454972267151,
+        "gain": {
+          "CoReNO": 1.2132146513288549,
+          "Abl_wo_SupportGate": 1.2378537560272576,
+          "TCN_MultiTask": 0.7262430677348103,
+          "APHYNITY_SnapshotResidual": 1.9856237611929723,
+          "FNO_PriorResidual": 1.5912887970912581
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 24,
+        "d_M": 0.8324397206306458,
+        "gain": {
+          "CoReNO": 0.8715655458276217,
+          "Abl_wo_SupportGate": 0.8658255109587474,
+          "TCN_MultiTask": 0.964375362195085,
+          "APHYNITY_SnapshotResidual": 0.9458191730885792,
+          "FNO_PriorResidual": 0.2633887300161884
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 25,
+        "d_M": 0.8497897982597351,
+        "gain": {
+          "CoReNO": 1.4042864006243405,
+          "Abl_wo_SupportGate": 1.40371310319749,
+          "TCN_MultiTask": -0.17312978514723976,
+          "APHYNITY_SnapshotResidual": 1.3804636624267095,
+          "FNO_PriorResidual": 1.4022626688549211
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 26,
+        "d_M": 1.0559897422790527,
+        "gain": {
+          "CoReNO": 0.6321360831792602,
+          "Abl_wo_SupportGate": 0.6277968770420898,
+          "TCN_MultiTask": -0.17095478638015224,
+          "APHYNITY_SnapshotResidual": 0.5759812368565288,
+          "FNO_PriorResidual": 0.7276438173174856
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 27,
+        "d_M": 0.879387378692627,
+        "gain": {
+          "CoReNO": 0.7966456986565492,
+          "Abl_wo_SupportGate": 0.8084034128781914,
+          "TCN_MultiTask": 0.6600162330250905,
+          "APHYNITY_SnapshotResidual": 0.9731819662880961,
+          "FNO_PriorResidual": 0.7651638758395413
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 28,
+        "d_M": 0.9659535884857178,
+        "gain": {
+          "CoReNO": 2.900029104488907,
+          "Abl_wo_SupportGate": 2.897425467530285,
+          "TCN_MultiTask": 1.0565074833751082,
+          "APHYNITY_SnapshotResidual": 2.8550778435149624,
+          "FNO_PriorResidual": 2.8713916667551884
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 29,
+        "d_M": 1.0231995582580566,
+        "gain": {
+          "CoReNO": -0.16485439323941695,
+          "Abl_wo_SupportGate": -0.15717940595554028,
+          "TCN_MultiTask": -1.0046939776435568,
+          "APHYNITY_SnapshotResidual": 0.16929844949503092,
+          "FNO_PriorResidual": -0.19043325558026672
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 30,
+        "d_M": 0.8795542120933533,
+        "gain": {
+          "CoReNO": 5.673176939850232,
+          "Abl_wo_SupportGate": 5.649293600404248,
+          "TCN_MultiTask": 3.627911554297535,
+          "APHYNITY_SnapshotResidual": 6.473369996910644,
+          "FNO_PriorResidual": 5.4350037177551895
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 31,
+        "d_M": 0.7296690940856934,
+        "gain": {
+          "CoReNO": -1.1603239280297508,
+          "Abl_wo_SupportGate": -1.1385549193159037,
+          "TCN_MultiTask": -2.712527549914007,
+          "APHYNITY_SnapshotResidual": -0.9004974798269192,
+          "FNO_PriorResidual": -0.7622027576299871
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 32,
+        "d_M": 0.9945467114448547,
+        "gain": {
+          "CoReNO": 2.265283352377759,
+          "Abl_wo_SupportGate": 2.2604872215092517,
+          "TCN_MultiTask": 1.527244810975714,
+          "APHYNITY_SnapshotResidual": 2.210776801862657,
+          "FNO_PriorResidual": 2.0640077808649413
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 33,
+        "d_M": 0.9481791853904724,
+        "gain": {
+          "CoReNO": -0.3923317714693017,
+          "Abl_wo_SupportGate": -0.3853516168734988,
+          "TCN_MultiTask": -0.30163137352273744,
+          "APHYNITY_SnapshotResidual": -1.216500212529337,
+          "FNO_PriorResidual": -0.2671120418607422
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 34,
+        "d_M": 0.8783289790153503,
+        "gain": {
+          "CoReNO": -0.0418643795721522,
+          "Abl_wo_SupportGate": -0.04815774374940152,
+          "TCN_MultiTask": 0.6613907216426235,
+          "APHYNITY_SnapshotResidual": 0.811228814585563,
+          "FNO_PriorResidual": 0.5222166913527677
+        }
+      },
+      {
+        "delta": 0.0,
+        "system": 35,
+        "d_M": 0.8430707454681396,
+        "gain": {
+          "CoReNO": 1.2320845426798963,
+          "Abl_wo_SupportGate": 1.2177452836269957,
+          "TCN_MultiTask": 2.081233951805631,
+          "APHYNITY_SnapshotResidual": 2.444930733289897,
+          "FNO_PriorResidual": 1.0926624011254447
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 0,
+        "d_M": 1.2695749998092651,
+        "gain": {
+          "CoReNO": 2.2975518068909215,
+          "Abl_wo_SupportGate": 2.2555473373548574,
+          "TCN_MultiTask": 0.12709109951419292,
+          "APHYNITY_SnapshotResidual": 2.7190910229938776,
+          "FNO_PriorResidual": 3.19508841327508
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 1,
+        "d_M": 1.1204906702041626,
+        "gain": {
+          "CoReNO": 1.173682508328175,
+          "Abl_wo_SupportGate": 1.1923230173152575,
+          "TCN_MultiTask": -3.1515242248354034,
+          "APHYNITY_SnapshotResidual": -2.9096324613980937,
+          "FNO_PriorResidual": -4.821299828097376
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 2,
+        "d_M": 0.9369556307792664,
+        "gain": {
+          "CoReNO": 0.8693526277600764,
+          "Abl_wo_SupportGate": 0.8766104644147096,
+          "TCN_MultiTask": -1.3062282421314324,
+          "APHYNITY_SnapshotResidual": 0.9858415882689028,
+          "FNO_PriorResidual": 0.9450452455817914
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 3,
+        "d_M": 1.1563016176223755,
+        "gain": {
+          "CoReNO": 1.4262009803386224,
+          "Abl_wo_SupportGate": 1.4251502638173468,
+          "TCN_MultiTask": -3.5189149557989907,
+          "APHYNITY_SnapshotResidual": 1.4083637703119047,
+          "FNO_PriorResidual": 1.1165751551968404
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 4,
+        "d_M": 1.1217961311340332,
+        "gain": {
+          "CoReNO": 0.05015227456725236,
+          "Abl_wo_SupportGate": 0.05271092492316609,
+          "TCN_MultiTask": -0.015240556182483765,
+          "APHYNITY_SnapshotResidual": -0.7160975239697537,
+          "FNO_PriorResidual": -0.7740881896862021
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 5,
+        "d_M": 0.8290757536888123,
+        "gain": {
+          "CoReNO": 0.6313752706671811,
+          "Abl_wo_SupportGate": 0.6268514403143591,
+          "TCN_MultiTask": 0.1527355916527515,
+          "APHYNITY_SnapshotResidual": 0.5779894192633144,
+          "FNO_PriorResidual": 0.7674892152729148
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 6,
+        "d_M": 1.407187819480896,
+        "gain": {
+          "CoReNO": -0.29244952518870654,
+          "Abl_wo_SupportGate": -0.32677960848666815,
+          "TCN_MultiTask": -0.5098130580104535,
+          "APHYNITY_SnapshotResidual": -0.4793952027985194,
+          "FNO_PriorResidual": -0.6216252563663657
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 7,
+        "d_M": 0.7756889462471008,
+        "gain": {
+          "CoReNO": 0.715487808215531,
+          "Abl_wo_SupportGate": 0.7231856297103084,
+          "TCN_MultiTask": -1.0750746055781089,
+          "APHYNITY_SnapshotResidual": -0.11639628392263683,
+          "FNO_PriorResidual": 0.17391284791848446
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 8,
+        "d_M": 0.7444316744804382,
+        "gain": {
+          "CoReNO": -1.7281827294197332,
+          "Abl_wo_SupportGate": -1.6940409616721361,
+          "TCN_MultiTask": -1.5134036491173906,
+          "APHYNITY_SnapshotResidual": -1.5656153755885942,
+          "FNO_PriorResidual": -1.5582510062811348
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 9,
+        "d_M": 1.3015891313552856,
+        "gain": {
+          "CoReNO": 1.4102721285942426,
+          "Abl_wo_SupportGate": 1.4330603054083106,
+          "TCN_MultiTask": 1.1801541641131992,
+          "APHYNITY_SnapshotResidual": 1.6159224162415864,
+          "FNO_PriorResidual": 1.3815395731892657
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 10,
+        "d_M": 1.4283450841903687,
+        "gain": {
+          "CoReNO": 1.1409064661086745,
+          "Abl_wo_SupportGate": 1.2089916022228948,
+          "TCN_MultiTask": 1.047887566682431,
+          "APHYNITY_SnapshotResidual": 1.2357472414973258,
+          "FNO_PriorResidual": 0.11503344856913629
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 11,
+        "d_M": 1.3574320077896118,
+        "gain": {
+          "CoReNO": -0.11756265712847724,
+          "Abl_wo_SupportGate": -0.22318856646868754,
+          "TCN_MultiTask": -4.520738269371318,
+          "APHYNITY_SnapshotResidual": -0.9158467370924015,
+          "FNO_PriorResidual": -0.3556089518387741
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 12,
+        "d_M": 1.1112509965896606,
+        "gain": {
+          "CoReNO": 0.42864871767059726,
+          "Abl_wo_SupportGate": 0.41929287649997393,
+          "TCN_MultiTask": -0.18512575158432845,
+          "APHYNITY_SnapshotResidual": 0.4675589558351361,
+          "FNO_PriorResidual": 0.8503614118528312
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 13,
+        "d_M": 0.9530673027038574,
+        "gain": {
+          "CoReNO": -1.6965315993757877,
+          "Abl_wo_SupportGate": -1.6933130876028892,
+          "TCN_MultiTask": -7.2741213057603105,
+          "APHYNITY_SnapshotResidual": -0.4042507974700733,
+          "FNO_PriorResidual": -2.2789436126386335
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 14,
+        "d_M": 0.9984204173088074,
+        "gain": {
+          "CoReNO": 0.7054201178215201,
+          "Abl_wo_SupportGate": 0.7024089194612482,
+          "TCN_MultiTask": -0.7523351458651848,
+          "APHYNITY_SnapshotResidual": -0.3591628899076141,
+          "FNO_PriorResidual": 1.0117388694518057
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 15,
+        "d_M": 0.7967681884765625,
+        "gain": {
+          "CoReNO": 0.7892628571640999,
+          "Abl_wo_SupportGate": 0.7796220896556098,
+          "TCN_MultiTask": -0.9898206024808301,
+          "APHYNITY_SnapshotResidual": 0.8361497814323493,
+          "FNO_PriorResidual": -0.5060149767774741
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 16,
+        "d_M": 1.0446110963821411,
+        "gain": {
+          "CoReNO": 0.43143294609052907,
+          "Abl_wo_SupportGate": 0.43000887141346106,
+          "TCN_MultiTask": 0.39060140014597317,
+          "APHYNITY_SnapshotResidual": 0.30857530122661436,
+          "FNO_PriorResidual": 0.5149797870641397
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 17,
+        "d_M": 1.1124321222305298,
+        "gain": {
+          "CoReNO": 1.9248855920916756,
+          "Abl_wo_SupportGate": 1.9108960153451207,
+          "TCN_MultiTask": 2.8253183799440578,
+          "APHYNITY_SnapshotResidual": 2.850636233304369,
+          "FNO_PriorResidual": 2.4910254077199148
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 18,
+        "d_M": 0.9566090703010559,
+        "gain": {
+          "CoReNO": 0.9778957372756846,
+          "Abl_wo_SupportGate": 0.9748562617863475,
+          "TCN_MultiTask": 0.9473202526259289,
+          "APHYNITY_SnapshotResidual": 0.8856785306832508,
+          "FNO_PriorResidual": 0.9925136499439925
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 19,
+        "d_M": 1.0288702249526978,
+        "gain": {
+          "CoReNO": 0.8060773159117532,
+          "Abl_wo_SupportGate": 0.7938720218034009,
+          "TCN_MultiTask": 1.0762534627513067,
+          "APHYNITY_SnapshotResidual": 1.0872362782307983,
+          "FNO_PriorResidual": 1.809990703548036
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 20,
+        "d_M": 1.2198622226715088,
+        "gain": {
+          "CoReNO": 1.1645640967963315,
+          "Abl_wo_SupportGate": 1.095047790353851,
+          "TCN_MultiTask": -3.691675047051749,
+          "APHYNITY_SnapshotResidual": 2.145288770992395,
+          "FNO_PriorResidual": 2.6454738452131283
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 21,
+        "d_M": 0.9258254170417786,
+        "gain": {
+          "CoReNO": 0.8198181470426601,
+          "Abl_wo_SupportGate": 0.8175544084083839,
+          "TCN_MultiTask": 0.16710766461560997,
+          "APHYNITY_SnapshotResidual": 0.7412622416868381,
+          "FNO_PriorResidual": 0.6842874474304059
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 22,
+        "d_M": 0.8973779082298279,
+        "gain": {
+          "CoReNO": 1.2072475027837488,
+          "Abl_wo_SupportGate": 1.1760728302191146,
+          "TCN_MultiTask": 0.9773266569517017,
+          "APHYNITY_SnapshotResidual": 0.1667553212469468,
+          "FNO_PriorResidual": 0.5066289401650844
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 23,
+        "d_M": 0.9869782328605652,
+        "gain": {
+          "CoReNO": 1.660286406714005,
+          "Abl_wo_SupportGate": 1.6714196053525872,
+          "TCN_MultiTask": 1.86353599708489,
+          "APHYNITY_SnapshotResidual": 1.7454327911946688,
+          "FNO_PriorResidual": 1.8498764155231024
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 24,
+        "d_M": 1.0366050004959106,
+        "gain": {
+          "CoReNO": 0.8062564171061224,
+          "Abl_wo_SupportGate": 0.8043829571143334,
+          "TCN_MultiTask": 0.8138392461691378,
+          "APHYNITY_SnapshotResidual": 0.8383280947653521,
+          "FNO_PriorResidual": 0.3658494569888842
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 25,
+        "d_M": 0.7448280453681946,
+        "gain": {
+          "CoReNO": 1.0873242659090145,
+          "Abl_wo_SupportGate": 1.0864431343142311,
+          "TCN_MultiTask": -0.40439442651063323,
+          "APHYNITY_SnapshotResidual": 0.6954111847609736,
+          "FNO_PriorResidual": -0.06975073934013945
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 26,
+        "d_M": 1.5580707788467407,
+        "gain": {
+          "CoReNO": 0.7726513493748147,
+          "Abl_wo_SupportGate": 0.7372110755298199,
+          "TCN_MultiTask": -0.48672509892859966,
+          "APHYNITY_SnapshotResidual": 0.6225455228474761,
+          "FNO_PriorResidual": 1.0777370299012792
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 27,
+        "d_M": 1.0991101264953613,
+        "gain": {
+          "CoReNO": 1.2515130771263405,
+          "Abl_wo_SupportGate": 1.2500594663487241,
+          "TCN_MultiTask": 0.5296183610058197,
+          "APHYNITY_SnapshotResidual": 0.8934923072228546,
+          "FNO_PriorResidual": 1.0859948432848456
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 28,
+        "d_M": 1.1032949686050415,
+        "gain": {
+          "CoReNO": 1.554024532608409,
+          "Abl_wo_SupportGate": 1.5531076774452444,
+          "TCN_MultiTask": 9.362344848263167e-05,
+          "APHYNITY_SnapshotResidual": 1.6994390017808316,
+          "FNO_PriorResidual": 1.7010348461772702
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 29,
+        "d_M": 1.0084258317947388,
+        "gain": {
+          "CoReNO": -0.04135538636996124,
+          "Abl_wo_SupportGate": -0.04705396467501861,
+          "TCN_MultiTask": -1.9982966719092776,
+          "APHYNITY_SnapshotResidual": -0.06893844402857509,
+          "FNO_PriorResidual": -2.4958255750035527
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 30,
+        "d_M": 1.0647107362747192,
+        "gain": {
+          "CoReNO": 2.1302313528499788,
+          "Abl_wo_SupportGate": 2.1159914296718356,
+          "TCN_MultiTask": 0.4956653865518672,
+          "APHYNITY_SnapshotResidual": 1.7958221938251537,
+          "FNO_PriorResidual": 2.071038218158407
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 31,
+        "d_M": 0.8494672179222107,
+        "gain": {
+          "CoReNO": -0.180193637874093,
+          "Abl_wo_SupportGate": -0.17469954151840072,
+          "TCN_MultiTask": 0.17678295861955987,
+          "APHYNITY_SnapshotResidual": -0.07951579038555212,
+          "FNO_PriorResidual": -0.15675822549692667
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 32,
+        "d_M": 1.032928466796875,
+        "gain": {
+          "CoReNO": 3.205934624387112,
+          "Abl_wo_SupportGate": 3.2041093613389244,
+          "TCN_MultiTask": 2.901688861235122,
+          "APHYNITY_SnapshotResidual": 3.17643826024736,
+          "FNO_PriorResidual": 2.962966405926816
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 33,
+        "d_M": 0.878453254699707,
+        "gain": {
+          "CoReNO": -0.06195716991767367,
+          "Abl_wo_SupportGate": -0.06301600647622267,
+          "TCN_MultiTask": 0.4175489477328467,
+          "APHYNITY_SnapshotResidual": -1.3979094148344977,
+          "FNO_PriorResidual": -0.89474848236998
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 34,
+        "d_M": 1.131093144416809,
+        "gain": {
+          "CoReNO": 0.3368901266608539,
+          "Abl_wo_SupportGate": 0.34229584126338874,
+          "TCN_MultiTask": -0.3875505557701943,
+          "APHYNITY_SnapshotResidual": 0.2936467638981217,
+          "FNO_PriorResidual": 0.36773310823871846
+        }
+      },
+      {
+        "delta": 0.5,
+        "system": 35,
+        "d_M": 1.0080132484436035,
+        "gain": {
+          "CoReNO": -0.1588974735914051,
+          "Abl_wo_SupportGate": -0.16856184101423868,
+          "TCN_MultiTask": -0.9697152461788267,
+          "APHYNITY_SnapshotResidual": 0.5537672896066748,
+          "FNO_PriorResidual": -0.10512283056704157
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 0,
+        "d_M": 1.8058929443359375,
+        "gain": {
+          "CoReNO": 1.3263195139689055,
+          "Abl_wo_SupportGate": 1.3257422537328594,
+          "TCN_MultiTask": -1.1144948764236213,
+          "APHYNITY_SnapshotResidual": 1.3103901168398997,
+          "FNO_PriorResidual": 1.8232773100972903
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 1,
+        "d_M": 1.4045881032943726,
+        "gain": {
+          "CoReNO": 1.1608455293113435,
+          "Abl_wo_SupportGate": 1.1927240404359079,
+          "TCN_MultiTask": -4.055631663384545,
+          "APHYNITY_SnapshotResidual": -0.11012140420452687,
+          "FNO_PriorResidual": -2.1747332143174316
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 2,
+        "d_M": 1.1329799890518188,
+        "gain": {
+          "CoReNO": 0.8998028114735709,
+          "Abl_wo_SupportGate": 0.9027176183970343,
+          "TCN_MultiTask": -6.387898922375089,
+          "APHYNITY_SnapshotResidual": 0.8433258618902357,
+          "FNO_PriorResidual": 0.8593719593977904
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 3,
+        "d_M": 1.4995441436767578,
+        "gain": {
+          "CoReNO": 0.8014842847538072,
+          "Abl_wo_SupportGate": 0.8101411366856571,
+          "TCN_MultiTask": -10.877132219089424,
+          "APHYNITY_SnapshotResidual": 0.8377417296792239,
+          "FNO_PriorResidual": 0.28958357326380746
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 4,
+        "d_M": 1.3692007064819336,
+        "gain": {
+          "CoReNO": 0.17764545508442833,
+          "Abl_wo_SupportGate": 0.16456595207667882,
+          "TCN_MultiTask": -0.865109859976955,
+          "APHYNITY_SnapshotResidual": -0.7488585622277526,
+          "FNO_PriorResidual": -1.1104719473508753
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 5,
+        "d_M": 1.071090579032898,
+        "gain": {
+          "CoReNO": 0.4906254540988409,
+          "Abl_wo_SupportGate": 0.4883887216891838,
+          "TCN_MultiTask": -2.51203712300391,
+          "APHYNITY_SnapshotResidual": 0.23190904822911154,
+          "FNO_PriorResidual": 0.5962260937114782
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 6,
+        "d_M": 2.0459773540496826,
+        "gain": {
+          "CoReNO": -0.14436440274675713,
+          "Abl_wo_SupportGate": -0.2360892971661345,
+          "TCN_MultiTask": -1.673949134048937,
+          "APHYNITY_SnapshotResidual": 0.13637952755289862,
+          "FNO_PriorResidual": -0.3403739517295645
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 7,
+        "d_M": 0.97483891248703,
+        "gain": {
+          "CoReNO": -0.0598509044631132,
+          "Abl_wo_SupportGate": -0.0477172557642212,
+          "TCN_MultiTask": -1.2129428221704348,
+          "APHYNITY_SnapshotResidual": -0.9125508111062505,
+          "FNO_PriorResidual": 0.32201016613902805
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 8,
+        "d_M": 0.8461618423461914,
+        "gain": {
+          "CoReNO": -0.7111945823040479,
+          "Abl_wo_SupportGate": -0.718215506566939,
+          "TCN_MultiTask": 0.1377656413740921,
+          "APHYNITY_SnapshotResidual": -0.38203192767094496,
+          "FNO_PriorResidual": 0.059628824381256516
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 9,
+        "d_M": 1.8581199645996094,
+        "gain": {
+          "CoReNO": 1.3103194103241544,
+          "Abl_wo_SupportGate": 1.4409284556635111,
+          "TCN_MultiTask": -0.45071789541789986,
+          "APHYNITY_SnapshotResidual": 1.573008326907167,
+          "FNO_PriorResidual": 1.2536957136700175
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 10,
+        "d_M": 1.967642903327942,
+        "gain": {
+          "CoReNO": 0.9562118585158551,
+          "Abl_wo_SupportGate": 1.0791052871487135,
+          "TCN_MultiTask": -1.6652247166751988,
+          "APHYNITY_SnapshotResidual": 1.272972834088035,
+          "FNO_PriorResidual": 0.14565571958153042
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 11,
+        "d_M": 1.8946911096572876,
+        "gain": {
+          "CoReNO": 0.3382482851087684,
+          "Abl_wo_SupportGate": 0.011358847554548376,
+          "TCN_MultiTask": -3.7083670336670274,
+          "APHYNITY_SnapshotResidual": -1.0683750731777388,
+          "FNO_PriorResidual": -0.31193375488490305
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 12,
+        "d_M": 1.4407902956008911,
+        "gain": {
+          "CoReNO": 0.42882512865656297,
+          "Abl_wo_SupportGate": 0.43623219619757964,
+          "TCN_MultiTask": 0.10291944378266744,
+          "APHYNITY_SnapshotResidual": 0.07103757798584201,
+          "FNO_PriorResidual": 0.6251924395678078
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 13,
+        "d_M": 1.3538613319396973,
+        "gain": {
+          "CoReNO": -0.8995043411807074,
+          "Abl_wo_SupportGate": -0.9938558251511734,
+          "TCN_MultiTask": -3.3916429285513083,
+          "APHYNITY_SnapshotResidual": -0.13252702370393812,
+          "FNO_PriorResidual": -1.9010906893182922
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 14,
+        "d_M": 1.1648269891738892,
+        "gain": {
+          "CoReNO": -0.4770909119181565,
+          "Abl_wo_SupportGate": -0.5423773412013172,
+          "TCN_MultiTask": -4.507187760456108,
+          "APHYNITY_SnapshotResidual": -0.5604040964959087,
+          "FNO_PriorResidual": 0.3233814191707661
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 15,
+        "d_M": 0.9903616905212402,
+        "gain": {
+          "CoReNO": 0.465455888627186,
+          "Abl_wo_SupportGate": 0.46499463588518003,
+          "TCN_MultiTask": -0.04175468652481079,
+          "APHYNITY_SnapshotResidual": 0.4966488053772669,
+          "FNO_PriorResidual": 0.4063067896575942
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 16,
+        "d_M": 1.3580678701400757,
+        "gain": {
+          "CoReNO": 0.4799379168830309,
+          "Abl_wo_SupportGate": 0.5484302799324786,
+          "TCN_MultiTask": 0.44045225213698996,
+          "APHYNITY_SnapshotResidual": 0.6784866611407131,
+          "FNO_PriorResidual": 0.42801772848255815
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 17,
+        "d_M": 1.3096139430999756,
+        "gain": {
+          "CoReNO": 2.545815269644137,
+          "Abl_wo_SupportGate": 2.5846611254507676,
+          "TCN_MultiTask": 2.9624334818558515,
+          "APHYNITY_SnapshotResidual": 3.0881552009382918,
+          "FNO_PriorResidual": 2.6670883079160466
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 18,
+        "d_M": 1.266107439994812,
+        "gain": {
+          "CoReNO": 0.24611637510897907,
+          "Abl_wo_SupportGate": 0.24110395139270177,
+          "TCN_MultiTask": 0.4791417041398958,
+          "APHYNITY_SnapshotResidual": 0.06849074622273287,
+          "FNO_PriorResidual": 0.9049169266076307
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 19,
+        "d_M": 1.3418493270874023,
+        "gain": {
+          "CoReNO": 0.399678069817673,
+          "Abl_wo_SupportGate": 0.4031855367274739,
+          "TCN_MultiTask": -0.15954840630035957,
+          "APHYNITY_SnapshotResidual": -0.5099872182694775,
+          "FNO_PriorResidual": 1.106899568478351
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 20,
+        "d_M": 1.7899965047836304,
+        "gain": {
+          "CoReNO": 1.764378063106913,
+          "Abl_wo_SupportGate": 1.368592648628313,
+          "TCN_MultiTask": -5.213835165765381,
+          "APHYNITY_SnapshotResidual": 2.458314389393191,
+          "FNO_PriorResidual": 0.9354286758622187
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 21,
+        "d_M": 1.276407241821289,
+        "gain": {
+          "CoReNO": 0.32207960952959586,
+          "Abl_wo_SupportGate": 0.3135414658467786,
+          "TCN_MultiTask": -2.690172931546815,
+          "APHYNITY_SnapshotResidual": 0.22917941842021636,
+          "FNO_PriorResidual": 0.16787974355945612
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 22,
+        "d_M": 1.0858782529830933,
+        "gain": {
+          "CoReNO": 0.17428083929297414,
+          "Abl_wo_SupportGate": 0.1406498806048121,
+          "TCN_MultiTask": -2.425051182487273,
+          "APHYNITY_SnapshotResidual": -1.550576483420356,
+          "FNO_PriorResidual": 0.0646644853715467
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 23,
+        "d_M": 1.3185577392578125,
+        "gain": {
+          "CoReNO": 1.516564212053802,
+          "Abl_wo_SupportGate": 1.52795244610486,
+          "TCN_MultiTask": 1.50801253587325,
+          "APHYNITY_SnapshotResidual": 1.7283041025038341,
+          "FNO_PriorResidual": 1.0566104978790205
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 24,
+        "d_M": 1.3284616470336914,
+        "gain": {
+          "CoReNO": 0.6968916480311881,
+          "Abl_wo_SupportGate": 0.7005773736560871,
+          "TCN_MultiTask": -0.18952913743601987,
+          "APHYNITY_SnapshotResidual": 0.6194687749366355,
+          "FNO_PriorResidual": 0.29145133681688784
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 25,
+        "d_M": 0.8673483729362488,
+        "gain": {
+          "CoReNO": 1.3458755676621823,
+          "Abl_wo_SupportGate": 1.3457176313354644,
+          "TCN_MultiTask": 0.785652522804427,
+          "APHYNITY_SnapshotResidual": 1.1437097800534142,
+          "FNO_PriorResidual": 0.38566207846544404
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 26,
+        "d_M": 2.2677433490753174,
+        "gain": {
+          "CoReNO": 0.9308609729739038,
+          "Abl_wo_SupportGate": 0.9096383206419265,
+          "TCN_MultiTask": 0.9540312254208715,
+          "APHYNITY_SnapshotResidual": 0.7456567238388043,
+          "FNO_PriorResidual": 1.2230838659031027
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 27,
+        "d_M": 1.4236364364624023,
+        "gain": {
+          "CoReNO": 1.4155268086668926,
+          "Abl_wo_SupportGate": 1.392868767553642,
+          "TCN_MultiTask": -0.48734073475627343,
+          "APHYNITY_SnapshotResidual": 0.6782303964455544,
+          "FNO_PriorResidual": 1.0949723428612537
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 28,
+        "d_M": 1.543983817100525,
+        "gain": {
+          "CoReNO": 0.8576777612902852,
+          "Abl_wo_SupportGate": 0.8138797844275011,
+          "TCN_MultiTask": 1.102569324042897,
+          "APHYNITY_SnapshotResidual": 0.8855544774092312,
+          "FNO_PriorResidual": 1.1987239139695467
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 29,
+        "d_M": 1.3092399835586548,
+        "gain": {
+          "CoReNO": 0.7640934921415049,
+          "Abl_wo_SupportGate": 0.7847304354202094,
+          "TCN_MultiTask": 0.4485894445990894,
+          "APHYNITY_SnapshotResidual": 0.9626210502605151,
+          "FNO_PriorResidual": 0.5335220187477868
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 30,
+        "d_M": 1.3881111145019531,
+        "gain": {
+          "CoReNO": 0.4300336892346858,
+          "Abl_wo_SupportGate": 0.40323893159893637,
+          "TCN_MultiTask": 0.07267053403673406,
+          "APHYNITY_SnapshotResidual": -0.39863931558611637,
+          "FNO_PriorResidual": 1.178263836030161
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 31,
+        "d_M": 1.1375478506088257,
+        "gain": {
+          "CoReNO": 0.14879279791986397,
+          "Abl_wo_SupportGate": 0.1513530111051479,
+          "TCN_MultiTask": -0.16501491702852017,
+          "APHYNITY_SnapshotResidual": 0.2824550865549535,
+          "FNO_PriorResidual": -0.07582999513204204
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 32,
+        "d_M": 1.2623580694198608,
+        "gain": {
+          "CoReNO": 3.5377575166966424,
+          "Abl_wo_SupportGate": 3.5008307024104846,
+          "TCN_MultiTask": 0.7000794415625687,
+          "APHYNITY_SnapshotResidual": 3.474951942698048,
+          "FNO_PriorResidual": 2.9479796661220803
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 33,
+        "d_M": 1.009643793106079,
+        "gain": {
+          "CoReNO": -0.6705287584073928,
+          "Abl_wo_SupportGate": -0.6692793984059143,
+          "TCN_MultiTask": -0.7836414965313255,
+          "APHYNITY_SnapshotResidual": -2.300360004538636,
+          "FNO_PriorResidual": -1.3183765409845274
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 34,
+        "d_M": 1.813313603401184,
+        "gain": {
+          "CoReNO": 0.340648509918793,
+          "Abl_wo_SupportGate": 0.25114130145367003,
+          "TCN_MultiTask": -0.8092961886097919,
+          "APHYNITY_SnapshotResidual": 0.16587169335852203,
+          "FNO_PriorResidual": 0.37355423333705007
+        }
+      },
+      {
+        "delta": 1.0,
+        "system": 35,
+        "d_M": 1.3217970132827759,
+        "gain": {
+          "CoReNO": -0.5830532588650893,
+          "Abl_wo_SupportGate": -0.6591586996351153,
+          "TCN_MultiTask": -1.1116459963747554,
+          "APHYNITY_SnapshotResidual": -0.45042936488904445,
+          "FNO_PriorResidual": 0.16241084647153164
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 0,
+        "d_M": 2.9239330291748047,
+        "gain": {
+          "CoReNO": 0.5267863937823529,
+          "Abl_wo_SupportGate": 0.4525496062962325,
+          "TCN_MultiTask": -2.5443008932955706,
+          "APHYNITY_SnapshotResidual": -0.2632551291418483,
+          "FNO_PriorResidual": 0.7636668369612426
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 1,
+        "d_M": 2.008512496948242,
+        "gain": {
+          "CoReNO": 0.47840950128176446,
+          "Abl_wo_SupportGate": 0.5231172709407911,
+          "TCN_MultiTask": -15.320954458436987,
+          "APHYNITY_SnapshotResidual": 0.5968712380903419,
+          "FNO_PriorResidual": -0.7999675647345691
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 2,
+        "d_M": 1.5656524896621704,
+        "gain": {
+          "CoReNO": 0.8550605769015022,
+          "Abl_wo_SupportGate": 0.8524804731526857,
+          "TCN_MultiTask": -22.688652315320656,
+          "APHYNITY_SnapshotResidual": 0.4940604657369039,
+          "FNO_PriorResidual": 0.6505380067846792
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 3,
+        "d_M": 2.100184679031372,
+        "gain": {
+          "CoReNO": 0.19884592155427838,
+          "Abl_wo_SupportGate": 0.2071769850218853,
+          "TCN_MultiTask": -29.354532309739085,
+          "APHYNITY_SnapshotResidual": 0.2661912950373833,
+          "FNO_PriorResidual": -0.5208364214378732
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 4,
+        "d_M": 1.8661551475524902,
+        "gain": {
+          "CoReNO": 0.19631594564164026,
+          "Abl_wo_SupportGate": 0.16505454450267434,
+          "TCN_MultiTask": -5.357458163224709,
+          "APHYNITY_SnapshotResidual": -0.29536648710604696,
+          "FNO_PriorResidual": -1.2090769858362054
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 5,
+        "d_M": 1.5414981842041016,
+        "gain": {
+          "CoReNO": 0.33925832893310365,
+          "Abl_wo_SupportGate": 0.31869556662399856,
+          "TCN_MultiTask": -13.610650211405163,
+          "APHYNITY_SnapshotResidual": 0.001758331450937782,
+          "FNO_PriorResidual": 0.2612145500797839
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 6,
+        "d_M": 3.4528839588165283,
+        "gain": {
+          "CoReNO": -0.12732224283532928,
+          "Abl_wo_SupportGate": -0.4289395097864803,
+          "TCN_MultiTask": -6.155463774201834,
+          "APHYNITY_SnapshotResidual": -0.02719361251563232,
+          "FNO_PriorResidual": -0.30207522435466366
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 7,
+        "d_M": 1.4642400741577148,
+        "gain": {
+          "CoReNO": 0.11091907009001674,
+          "Abl_wo_SupportGate": 0.05759557102348489,
+          "TCN_MultiTask": -3.1538712095789676,
+          "APHYNITY_SnapshotResidual": -1.2141964131803062,
+          "FNO_PriorResidual": 0.534498853596498
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 8,
+        "d_M": 1.3953437805175781,
+        "gain": {
+          "CoReNO": 0.39983806732048216,
+          "Abl_wo_SupportGate": 0.38952316110870006,
+          "TCN_MultiTask": -0.5459018731187871,
+          "APHYNITY_SnapshotResidual": -0.46259901963335803,
+          "FNO_PriorResidual": 0.5279291716192059
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 9,
+        "d_M": 3.1626689434051514,
+        "gain": {
+          "CoReNO": 1.1948191221715134,
+          "Abl_wo_SupportGate": 1.6267708873833824,
+          "TCN_MultiTask": -9.062618117995642,
+          "APHYNITY_SnapshotResidual": 1.6295465566216396,
+          "FNO_PriorResidual": 1.1831760715043347
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 10,
+        "d_M": 3.1071128845214844,
+        "gain": {
+          "CoReNO": 0.793803715450576,
+          "Abl_wo_SupportGate": 1.0359446652989373,
+          "TCN_MultiTask": -12.9331429619494,
+          "APHYNITY_SnapshotResidual": 1.0374082300527263,
+          "FNO_PriorResidual": 0.14644238706117962
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 11,
+        "d_M": 3.221562623977661,
+        "gain": {
+          "CoReNO": 0.9231007895569713,
+          "Abl_wo_SupportGate": 0.5361985126953077,
+          "TCN_MultiTask": -0.14952532453452258,
+          "APHYNITY_SnapshotResidual": -0.5673378989005584,
+          "FNO_PriorResidual": 0.07546519893282272
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 12,
+        "d_M": 2.0766048431396484,
+        "gain": {
+          "CoReNO": 0.268487712216445,
+          "Abl_wo_SupportGate": 0.2522265425772546,
+          "TCN_MultiTask": -0.39950158347285525,
+          "APHYNITY_SnapshotResidual": -0.4563162217252255,
+          "FNO_PriorResidual": 0.5512924174900472
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 13,
+        "d_M": 2.3939878940582275,
+        "gain": {
+          "CoReNO": 0.3989929980316889,
+          "Abl_wo_SupportGate": 0.04011907418631503,
+          "TCN_MultiTask": -0.6732506239752883,
+          "APHYNITY_SnapshotResidual": 0.07940171905803652,
+          "FNO_PriorResidual": 0.44220192835792477
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 14,
+        "d_M": 1.671155571937561,
+        "gain": {
+          "CoReNO": 0.5069368459917277,
+          "Abl_wo_SupportGate": -0.29097904047596074,
+          "TCN_MultiTask": -1.3546305211175904,
+          "APHYNITY_SnapshotResidual": -0.009934740646680928,
+          "FNO_PriorResidual": -0.16152470102270652
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 15,
+        "d_M": 1.510959267616272,
+        "gain": {
+          "CoReNO": 0.18828068916552,
+          "Abl_wo_SupportGate": 0.16712272610856624,
+          "TCN_MultiTask": -0.21340172005174,
+          "APHYNITY_SnapshotResidual": -0.03424121707007482,
+          "FNO_PriorResidual": 0.012793625446442873
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 16,
+        "d_M": 2.54885196685791,
+        "gain": {
+          "CoReNO": 0.48026466843814736,
+          "Abl_wo_SupportGate": 0.4157885395469052,
+          "TCN_MultiTask": -3.479031718275934,
+          "APHYNITY_SnapshotResidual": 0.5059843223638811,
+          "FNO_PriorResidual": 0.4153471026492938
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 17,
+        "d_M": 1.7373104095458984,
+        "gain": {
+          "CoReNO": 2.6420974456110815,
+          "Abl_wo_SupportGate": 2.9160477980963706,
+          "TCN_MultiTask": 2.1779843354107187,
+          "APHYNITY_SnapshotResidual": 3.270090624293727,
+          "FNO_PriorResidual": 2.7572335215842134
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 18,
+        "d_M": 1.8705711364746094,
+        "gain": {
+          "CoReNO": 0.07758229873379412,
+          "Abl_wo_SupportGate": -0.024353391252773332,
+          "TCN_MultiTask": -1.9363892102444045,
+          "APHYNITY_SnapshotResidual": -0.40891916625827324,
+          "FNO_PriorResidual": 0.6929757355080772
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 19,
+        "d_M": 1.916448950767517,
+        "gain": {
+          "CoReNO": 0.07224513432816253,
+          "Abl_wo_SupportGate": 0.04613156695262618,
+          "TCN_MultiTask": -7.247461216181306,
+          "APHYNITY_SnapshotResidual": -1.42124400343479,
+          "FNO_PriorResidual": 0.4452826545880362
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 20,
+        "d_M": 3.099877119064331,
+        "gain": {
+          "CoReNO": 2.6891930745831245,
+          "Abl_wo_SupportGate": 2.4859105737774705,
+          "TCN_MultiTask": 0.15310601865233983,
+          "APHYNITY_SnapshotResidual": 3.001134809323213,
+          "FNO_PriorResidual": 1.607525972482965
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 21,
+        "d_M": 1.9012279510498047,
+        "gain": {
+          "CoReNO": -0.014463520372280839,
+          "Abl_wo_SupportGate": -0.08645496191159861,
+          "TCN_MultiTask": -13.502213394607365,
+          "APHYNITY_SnapshotResidual": -0.12073507458783857,
+          "FNO_PriorResidual": -0.21664515478478422
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 22,
+        "d_M": 1.5571775436401367,
+        "gain": {
+          "CoReNO": 0.28976480852335634,
+          "Abl_wo_SupportGate": 0.18014334112539385,
+          "TCN_MultiTask": -16.4930036790068,
+          "APHYNITY_SnapshotResidual": -1.6420738316654961,
+          "FNO_PriorResidual": 0.35224598729251905
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 23,
+        "d_M": 2.17608380317688,
+        "gain": {
+          "CoReNO": 1.3795413269188004,
+          "Abl_wo_SupportGate": 1.495907914370927,
+          "TCN_MultiTask": -0.7644454161155053,
+          "APHYNITY_SnapshotResidual": 1.604546117493256,
+          "FNO_PriorResidual": 1.0315326119648318
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 24,
+        "d_M": 1.867972731590271,
+        "gain": {
+          "CoReNO": 0.6051043770342092,
+          "Abl_wo_SupportGate": 0.6502581441133816,
+          "TCN_MultiTask": -5.675141196552059,
+          "APHYNITY_SnapshotResidual": 0.5303988322884291,
+          "FNO_PriorResidual": 0.15470065415237702
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 25,
+        "d_M": 1.316901683807373,
+        "gain": {
+          "CoReNO": 1.6961486203842187,
+          "Abl_wo_SupportGate": 1.6471613129722826,
+          "TCN_MultiTask": 1.2949462383986567,
+          "APHYNITY_SnapshotResidual": 1.475247136773629,
+          "FNO_PriorResidual": 1.806322796972127
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 26,
+        "d_M": 3.7715930938720703,
+        "gain": {
+          "CoReNO": 0.9424383099010445,
+          "Abl_wo_SupportGate": 1.2045642039556983,
+          "TCN_MultiTask": 0.20903775998709193,
+          "APHYNITY_SnapshotResidual": 1.1271235429400661,
+          "FNO_PriorResidual": 1.3818987135856047
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 27,
+        "d_M": 2.140423536300659,
+        "gain": {
+          "CoReNO": 1.6059286720414174,
+          "Abl_wo_SupportGate": 1.7038443957379472,
+          "TCN_MultiTask": -8.035888724190555,
+          "APHYNITY_SnapshotResidual": 1.0747274330684604,
+          "FNO_PriorResidual": 1.2417553747045946
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 28,
+        "d_M": 2.668606996536255,
+        "gain": {
+          "CoReNO": 1.0298785457545956,
+          "Abl_wo_SupportGate": 0.9046484409131561,
+          "TCN_MultiTask": 1.2676255068504458,
+          "APHYNITY_SnapshotResidual": 0.39751347316413543,
+          "FNO_PriorResidual": 1.4590378530225074
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 29,
+        "d_M": 2.153099536895752,
+        "gain": {
+          "CoReNO": 0.6437551570491314,
+          "Abl_wo_SupportGate": 0.6547167108668841,
+          "TCN_MultiTask": -2.4155888609352156,
+          "APHYNITY_SnapshotResidual": 0.7411020806702314,
+          "FNO_PriorResidual": 0.666624609714234
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 30,
+        "d_M": 2.0176608562469482,
+        "gain": {
+          "CoReNO": -0.04575852442396,
+          "Abl_wo_SupportGate": -0.17048440759697558,
+          "TCN_MultiTask": -4.9582747641791505,
+          "APHYNITY_SnapshotResidual": -1.084452926308636,
+          "FNO_PriorResidual": 0.6050067577409896
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 31,
+        "d_M": 1.7539857625961304,
+        "gain": {
+          "CoReNO": 0.12431715405249012,
+          "Abl_wo_SupportGate": 0.07132018467829769,
+          "TCN_MultiTask": -1.2420852345611315,
+          "APHYNITY_SnapshotResidual": 0.09180198743743,
+          "FNO_PriorResidual": 0.22037736790718823
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 32,
+        "d_M": 2.0014355182647705,
+        "gain": {
+          "CoReNO": 3.827239124509654,
+          "Abl_wo_SupportGate": 3.8286737254696868,
+          "TCN_MultiTask": 1.4532730389133885,
+          "APHYNITY_SnapshotResidual": 3.635592894415929,
+          "FNO_PriorResidual": 3.618086766832864
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 33,
+        "d_M": 1.4075998067855835,
+        "gain": {
+          "CoReNO": -0.9553027787540888,
+          "Abl_wo_SupportGate": -1.0621847588800903,
+          "TCN_MultiTask": -10.175849268206482,
+          "APHYNITY_SnapshotResidual": -2.1493997206830087,
+          "FNO_PriorResidual": -0.577673437977488
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 34,
+        "d_M": 3.3289318084716797,
+        "gain": {
+          "CoReNO": 0.6160934285300362,
+          "Abl_wo_SupportGate": 0.5348754355130912,
+          "TCN_MultiTask": 0.15691599063157494,
+          "APHYNITY_SnapshotResidual": 0.3017362145143088,
+          "FNO_PriorResidual": 0.6182532926481027
+        }
+      },
+      {
+        "delta": 1.8,
+        "system": 35,
+        "d_M": 1.9824355840682983,
+        "gain": {
+          "CoReNO": -0.19890824921533037,
+          "Abl_wo_SupportGate": -0.5427414116598784,
+          "TCN_MultiTask": -0.8138323437772476,
+          "APHYNITY_SnapshotResidual": -0.608850947638376,
+          "FNO_PriorResidual": 0.4315095374380355
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 0,
+        "d_M": 4.402842044830322,
+        "gain": {
+          "CoReNO": 0.20089427809267404,
+          "Abl_wo_SupportGate": -0.07596212374939218,
+          "TCN_MultiTask": -15.919987308892383,
+          "APHYNITY_SnapshotResidual": -0.7402672045972105,
+          "FNO_PriorResidual": 0.3154664643752351
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 1,
+        "d_M": 2.9950649738311768,
+        "gain": {
+          "CoReNO": 0.025173394520066648,
+          "Abl_wo_SupportGate": -0.0775023977981149,
+          "TCN_MultiTask": -45.08658532017899,
+          "APHYNITY_SnapshotResidual": 0.171279823134455,
+          "FNO_PriorResidual": -1.0518590162335504
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 2,
+        "d_M": 2.1502022743225098,
+        "gain": {
+          "CoReNO": 0.879974177574463,
+          "Abl_wo_SupportGate": 0.9411111329697232,
+          "TCN_MultiTask": -57.72536298682146,
+          "APHYNITY_SnapshotResidual": 0.5212098247728952,
+          "FNO_PriorResidual": 0.43114288194700273
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 3,
+        "d_M": 2.9036271572113037,
+        "gain": {
+          "CoReNO": 0.010015758841698311,
+          "Abl_wo_SupportGate": -0.06573734844677816,
+          "TCN_MultiTask": -67.47374336937331,
+          "APHYNITY_SnapshotResidual": 7.361176921911322e-05,
+          "FNO_PriorResidual": -1.0506206739262642
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 4,
+        "d_M": 2.5592169761657715,
+        "gain": {
+          "CoReNO": 0.20862901847930568,
+          "Abl_wo_SupportGate": 0.16048050566332214,
+          "TCN_MultiTask": -23.22395888359431,
+          "APHYNITY_SnapshotResidual": -0.07950698270831107,
+          "FNO_PriorResidual": -1.0724391331246776
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 5,
+        "d_M": 2.25992488861084,
+        "gain": {
+          "CoReNO": 0.3389543435773336,
+          "Abl_wo_SupportGate": 0.31171884195627814,
+          "TCN_MultiTask": -41.8248257794551,
+          "APHYNITY_SnapshotResidual": 0.116745819034264,
+          "FNO_PriorResidual": -0.0014738228219112897
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 6,
+        "d_M": 5.509124279022217,
+        "gain": {
+          "CoReNO": -0.018762765512608994,
+          "Abl_wo_SupportGate": -0.6615793086937136,
+          "TCN_MultiTask": -24.500044672727256,
+          "APHYNITY_SnapshotResidual": -0.3497514474155863,
+          "FNO_PriorResidual": -0.29908387396111014
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 7,
+        "d_M": 2.1398885250091553,
+        "gain": {
+          "CoReNO": 0.5597896213321732,
+          "Abl_wo_SupportGate": 0.5956116972114095,
+          "TCN_MultiTask": -17.941103398887254,
+          "APHYNITY_SnapshotResidual": -0.45925872108448007,
+          "FNO_PriorResidual": 0.38415201579235475
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 8,
+        "d_M": 2.2962141036987305,
+        "gain": {
+          "CoReNO": 0.7085313810153183,
+          "Abl_wo_SupportGate": 0.8260612652627559,
+          "TCN_MultiTask": -0.31915153063271984,
+          "APHYNITY_SnapshotResidual": -0.11142138001197822,
+          "FNO_PriorResidual": 0.8707524566985153
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 9,
+        "d_M": 5.104135990142822,
+        "gain": {
+          "CoReNO": 0.9179081157055201,
+          "Abl_wo_SupportGate": 1.8687397840433004,
+          "TCN_MultiTask": -34.57511574788083,
+          "APHYNITY_SnapshotResidual": 1.6981979645098786,
+          "FNO_PriorResidual": 1.1119387114215087
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 10,
+        "d_M": 4.540110111236572,
+        "gain": {
+          "CoReNO": 0.5924982820805076,
+          "Abl_wo_SupportGate": 1.0058082935262254,
+          "TCN_MultiTask": -42.430702169600984,
+          "APHYNITY_SnapshotResidual": 0.7364597494120649,
+          "FNO_PriorResidual": -0.041148393801531784
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 11,
+        "d_M": 5.127411365509033,
+        "gain": {
+          "CoReNO": 0.9091193368968414,
+          "Abl_wo_SupportGate": 1.1219808117516834,
+          "TCN_MultiTask": -2.2335318850085604,
+          "APHYNITY_SnapshotResidual": -0.03153494184668382,
+          "FNO_PriorResidual": 0.6423551735151476
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 12,
+        "d_M": 3.0642664432525635,
+        "gain": {
+          "CoReNO": 0.30789701901498207,
+          "Abl_wo_SupportGate": 0.2337460083026761,
+          "TCN_MultiTask": -3.350000614901577,
+          "APHYNITY_SnapshotResidual": -0.3831793054927471,
+          "FNO_PriorResidual": 0.5587052668556823
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 13,
+        "d_M": 4.096499919891357,
+        "gain": {
+          "CoReNO": 0.7217206289432188,
+          "Abl_wo_SupportGate": 0.5280119738628668,
+          "TCN_MultiTask": -2.15929305835924,
+          "APHYNITY_SnapshotResidual": 0.4555549045540381,
+          "FNO_PriorResidual": 0.9101960195704963
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 14,
+        "d_M": 2.606231689453125,
+        "gain": {
+          "CoReNO": 1.872218804525196,
+          "Abl_wo_SupportGate": 1.4541731204063717,
+          "TCN_MultiTask": 0.7439259272033687,
+          "APHYNITY_SnapshotResidual": 0.8263469963813885,
+          "FNO_PriorResidual": 2.030907296468881
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 15,
+        "d_M": 2.246371269226074,
+        "gain": {
+          "CoReNO": 0.09721532982728064,
+          "Abl_wo_SupportGate": 0.017524957057068438,
+          "TCN_MultiTask": -6.396112747273473,
+          "APHYNITY_SnapshotResidual": -0.2932565840417985,
+          "FNO_PriorResidual": -0.1343730952651974
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 16,
+        "d_M": 4.590530872344971,
+        "gain": {
+          "CoReNO": 0.7487812188012003,
+          "Abl_wo_SupportGate": 0.7351662876543354,
+          "TCN_MultiTask": -1.74187924692696,
+          "APHYNITY_SnapshotResidual": 0.48568972707783825,
+          "FNO_PriorResidual": 0.887731800545362
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 17,
+        "d_M": 2.3458263874053955,
+        "gain": {
+          "CoReNO": 2.28425420721157,
+          "Abl_wo_SupportGate": 2.930880788220389,
+          "TCN_MultiTask": -6.710932346464971,
+          "APHYNITY_SnapshotResidual": 3.158133202295731,
+          "FNO_PriorResidual": 2.507988097583086
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 18,
+        "d_M": 2.8472187519073486,
+        "gain": {
+          "CoReNO": 0.22240478059858734,
+          "Abl_wo_SupportGate": 0.003578911295761933,
+          "TCN_MultiTask": -15.806393415765276,
+          "APHYNITY_SnapshotResidual": -0.358809672713251,
+          "FNO_PriorResidual": 0.5089661420711112
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 19,
+        "d_M": 2.6589128971099854,
+        "gain": {
+          "CoReNO": 0.09248918072336638,
+          "Abl_wo_SupportGate": 0.054293416076103496,
+          "TCN_MultiTask": -29.478708182598723,
+          "APHYNITY_SnapshotResidual": -1.09397907144226,
+          "FNO_PriorResidual": 0.08809481308860517
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 20,
+        "d_M": 4.928187370300293,
+        "gain": {
+          "CoReNO": 2.4167286536858232,
+          "Abl_wo_SupportGate": 3.4654217784597616,
+          "TCN_MultiTask": 3.6768441277173474,
+          "APHYNITY_SnapshotResidual": 3.4504791003186788,
+          "FNO_PriorResidual": 3.2075520392152908
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 21,
+        "d_M": 2.794703245162964,
+        "gain": {
+          "CoReNO": 0.0065509672667122786,
+          "Abl_wo_SupportGate": -0.16139423435297134,
+          "TCN_MultiTask": -40.936184977922544,
+          "APHYNITY_SnapshotResidual": -0.18052065729756284,
+          "FNO_PriorResidual": -0.4902197800438504
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 22,
+        "d_M": 2.2140066623687744,
+        "gain": {
+          "CoReNO": 0.7132744748103087,
+          "Abl_wo_SupportGate": 0.6716878158883351,
+          "TCN_MultiTask": -49.54236734839494,
+          "APHYNITY_SnapshotResidual": -0.5529402817824376,
+          "FNO_PriorResidual": 0.6744739341477454
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 23,
+        "d_M": 3.8294589519500732,
+        "gain": {
+          "CoReNO": 1.2185660639207117,
+          "Abl_wo_SupportGate": 1.6816196271132517,
+          "TCN_MultiTask": -13.533858607994096,
+          "APHYNITY_SnapshotResidual": 1.4852381409005713,
+          "FNO_PriorResidual": 1.065977293422211
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 24,
+        "d_M": 2.673086166381836,
+        "gain": {
+          "CoReNO": 0.6772661171085582,
+          "Abl_wo_SupportGate": 0.8706419277616435,
+          "TCN_MultiTask": -23.985608958754238,
+          "APHYNITY_SnapshotResidual": 0.7470430144117518,
+          "FNO_PriorResidual": 0.09542862571867002
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 25,
+        "d_M": 2.095374345779419,
+        "gain": {
+          "CoReNO": 1.8759037230824225,
+          "Abl_wo_SupportGate": 1.9604384861516424,
+          "TCN_MultiTask": 0.919733829896186,
+          "APHYNITY_SnapshotResidual": 1.4818419609221305,
+          "FNO_PriorResidual": 1.963980145782216
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 26,
+        "d_M": 5.938350677490234,
+        "gain": {
+          "CoReNO": 0.6531548093767418,
+          "Abl_wo_SupportGate": 1.4343021708537689,
+          "TCN_MultiTask": -15.623459658866452,
+          "APHYNITY_SnapshotResidual": 1.3368685188859926,
+          "FNO_PriorResidual": 1.4711254986560582
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 27,
+        "d_M": 3.392345666885376,
+        "gain": {
+          "CoReNO": 1.4533400336602433,
+          "Abl_wo_SupportGate": 1.9993255811517117,
+          "TCN_MultiTask": -33.16326178313773,
+          "APHYNITY_SnapshotResidual": 1.600929302283194,
+          "FNO_PriorResidual": 1.3156967961279074
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 28,
+        "d_M": 4.3089280128479,
+        "gain": {
+          "CoReNO": 1.0423510082195153,
+          "Abl_wo_SupportGate": 1.2028513621391534,
+          "TCN_MultiTask": 2.1275970545443452,
+          "APHYNITY_SnapshotResidual": 0.6637999313826245,
+          "FNO_PriorResidual": 1.4600682516083545
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 29,
+        "d_M": 3.6807639598846436,
+        "gain": {
+          "CoReNO": 0.6357046467215177,
+          "Abl_wo_SupportGate": 0.7092962563166961,
+          "TCN_MultiTask": -17.345762264862817,
+          "APHYNITY_SnapshotResidual": 0.5880065471468287,
+          "FNO_PriorResidual": 0.5071371205575711
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 30,
+        "d_M": 3.0335500240325928,
+        "gain": {
+          "CoReNO": -0.003139600391303033,
+          "Abl_wo_SupportGate": -0.24847270093553767,
+          "TCN_MultiTask": -26.200456662983015,
+          "APHYNITY_SnapshotResidual": -0.9000204554160973,
+          "FNO_PriorResidual": 0.36569080499246276
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 31,
+        "d_M": 2.661388397216797,
+        "gain": {
+          "CoReNO": 0.2677060434679754,
+          "Abl_wo_SupportGate": 0.11217334032359588,
+          "TCN_MultiTask": -6.808488547042583,
+          "APHYNITY_SnapshotResidual": 0.05486615885638946,
+          "FNO_PriorResidual": 0.26058517060723757
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 32,
+        "d_M": 3.5823891162872314,
+        "gain": {
+          "CoReNO": 2.842004617455649,
+          "Abl_wo_SupportGate": 4.08971223624603,
+          "TCN_MultiTask": 2.9103976892020214,
+          "APHYNITY_SnapshotResidual": 3.7146487200655423,
+          "FNO_PriorResidual": 3.9416881708728266
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 33,
+        "d_M": 2.101771354675293,
+        "gain": {
+          "CoReNO": -0.20000065007292342,
+          "Abl_wo_SupportGate": -0.49238662688454954,
+          "TCN_MultiTask": -39.00438793385424,
+          "APHYNITY_SnapshotResidual": -1.1207396239967704,
+          "FNO_PriorResidual": -0.0706350251299858
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 34,
+        "d_M": 5.024560451507568,
+        "gain": {
+          "CoReNO": 0.682765951987803,
+          "Abl_wo_SupportGate": 0.9191468076706157,
+          "TCN_MultiTask": -5.269054758346735,
+          "APHYNITY_SnapshotResidual": 0.5020362650811926,
+          "FNO_PriorResidual": 0.8944230336968927
+        }
+      },
+      {
+        "delta": 2.8,
+        "system": 35,
+        "d_M": 3.0816612243652344,
+        "gain": {
+          "CoReNO": 0.2328171331891996,
+          "Abl_wo_SupportGate": -0.22975466479814102,
+          "TCN_MultiTask": -13.838827590044232,
+          "APHYNITY_SnapshotResidual": -0.22295449936182296,
+          "FNO_PriorResidual": 0.4949946368847294
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 0,
+        "d_M": 6.087697505950928,
+        "gain": {
+          "CoReNO": 0.09037243194260458,
+          "Abl_wo_SupportGate": -0.39052687808973663,
+          "TCN_MultiTask": -56.59743152800947,
+          "APHYNITY_SnapshotResidual": -0.83368015582765,
+          "FNO_PriorResidual": 0.055195266640165885
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 1,
+        "d_M": 4.337876796722412,
+        "gain": {
+          "CoReNO": -0.03382818818587203,
+          "Abl_wo_SupportGate": -0.331737729030625,
+          "TCN_MultiTask": -98.86790260715321,
+          "APHYNITY_SnapshotResidual": -0.03942084148823679,
+          "FNO_PriorResidual": -1.1272580091374687
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 2,
+        "d_M": 2.912747621536255,
+        "gain": {
+          "CoReNO": 0.9800939893808348,
+          "Abl_wo_SupportGate": 1.3098024296064483,
+          "TCN_MultiTask": -101.90469089141736,
+          "APHYNITY_SnapshotResidual": 0.9653286969689523,
+          "FNO_PriorResidual": 0.23470784150308224
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 3,
+        "d_M": 3.9245643615722656,
+        "gain": {
+          "CoReNO": 0.008619019060848653,
+          "Abl_wo_SupportGate": -0.15877872937438567,
+          "TCN_MultiTask": -111.01565034532554,
+          "APHYNITY_SnapshotResidual": -0.10256685240731944,
+          "FNO_PriorResidual": -1.2021803837685234
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 4,
+        "d_M": 3.553394317626953,
+        "gain": {
+          "CoReNO": 0.20296993443272768,
+          "Abl_wo_SupportGate": 0.15853192092017024,
+          "TCN_MultiTask": -67.53304289248207,
+          "APHYNITY_SnapshotResidual": -0.08362272529866237,
+          "FNO_PriorResidual": -0.9473959112021891
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 5,
+        "d_M": 3.3661911487579346,
+        "gain": {
+          "CoReNO": 0.35835584593392705,
+          "Abl_wo_SupportGate": 0.36176991596950403,
+          "TCN_MultiTask": -99.24264524888723,
+          "APHYNITY_SnapshotResidual": 0.21590733796478115,
+          "FNO_PriorResidual": -0.31705156919466376
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 6,
+        "d_M": 7.516168117523193,
+        "gain": {
+          "CoReNO": 0.020037288223668702,
+          "Abl_wo_SupportGate": -0.9654385336502781,
+          "TCN_MultiTask": -71.49441284687123,
+          "APHYNITY_SnapshotResidual": -0.6807267911663062,
+          "FNO_PriorResidual": -0.5211192379102143
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 7,
+        "d_M": 3.0596742630004883,
+        "gain": {
+          "CoReNO": 0.6326720248471601,
+          "Abl_wo_SupportGate": 0.8606009631282802,
+          "TCN_MultiTask": -59.809306212409716,
+          "APHYNITY_SnapshotResidual": 0.15169627087163182,
+          "FNO_PriorResidual": 0.16034428076673726
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 8,
+        "d_M": 3.518998861312866,
+        "gain": {
+          "CoReNO": 0.7325648124825769,
+          "Abl_wo_SupportGate": 1.1012162786819866,
+          "TCN_MultiTask": -13.838587969764589,
+          "APHYNITY_SnapshotResidual": 0.5632618808249134,
+          "FNO_PriorResidual": 0.8335418912561927
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 9,
+        "d_M": 6.7104949951171875,
+        "gain": {
+          "CoReNO": 0.6120512170411849,
+          "Abl_wo_SupportGate": 1.8296870989500909,
+          "TCN_MultiTask": -91.84384986734271,
+          "APHYNITY_SnapshotResidual": 1.469284769522745,
+          "FNO_PriorResidual": 0.6823019600332866
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 10,
+        "d_M": 5.929327487945557,
+        "gain": {
+          "CoReNO": 0.3443524136404649,
+          "Abl_wo_SupportGate": 0.7180693679488481,
+          "TCN_MultiTask": -97.98695069792927,
+          "APHYNITY_SnapshotResidual": 0.3973140685551226,
+          "FNO_PriorResidual": -0.4416084041442607
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 11,
+        "d_M": 6.668781280517578,
+        "gain": {
+          "CoReNO": 0.5355331737880104,
+          "Abl_wo_SupportGate": 0.8452583217575326,
+          "TCN_MultiTask": -28.58574635702944,
+          "APHYNITY_SnapshotResidual": -0.20316684965374643,
+          "FNO_PriorResidual": 0.8757166821092973
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 12,
+        "d_M": 4.33485746383667,
+        "gain": {
+          "CoReNO": 0.367252969144642,
+          "Abl_wo_SupportGate": 0.34705230879064636,
+          "TCN_MultiTask": -20.619129480099357,
+          "APHYNITY_SnapshotResidual": -0.11537563394729346,
+          "FNO_PriorResidual": 0.4599490551175757
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 13,
+        "d_M": 5.730686664581299,
+        "gain": {
+          "CoReNO": 0.6321023468985302,
+          "Abl_wo_SupportGate": 0.7885100107249957,
+          "TCN_MultiTask": -23.643965116884697,
+          "APHYNITY_SnapshotResidual": 0.660410440636097,
+          "FNO_PriorResidual": 0.93801791066347
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 14,
+        "d_M": 3.79876708984375,
+        "gain": {
+          "CoReNO": 1.643365486362983,
+          "Abl_wo_SupportGate": 1.9884736170456978,
+          "TCN_MultiTask": -15.279410355575061,
+          "APHYNITY_SnapshotResidual": 1.4012411364352426,
+          "FNO_PriorResidual": 2.045973897040765
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 15,
+        "d_M": 3.1779329776763916,
+        "gain": {
+          "CoReNO": 0.21605157446013665,
+          "Abl_wo_SupportGate": 0.14448213789608058,
+          "TCN_MultiTask": -33.12229681090935,
+          "APHYNITY_SnapshotResidual": -0.06603903693756595,
+          "FNO_PriorResidual": -0.1894101514104228
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 16,
+        "d_M": 6.642425537109375,
+        "gain": {
+          "CoReNO": 0.6467112154716517,
+          "Abl_wo_SupportGate": 1.0948378573863986,
+          "TCN_MultiTask": -4.6391420142162865,
+          "APHYNITY_SnapshotResidual": 0.38489053825700587,
+          "FNO_PriorResidual": 1.022073924561867
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 17,
+        "d_M": 3.185443878173828,
+        "gain": {
+          "CoReNO": 1.7559803582219533,
+          "Abl_wo_SupportGate": 2.824759004977384,
+          "TCN_MultiTask": -36.916725588145624,
+          "APHYNITY_SnapshotResidual": 2.8612507502192535,
+          "FNO_PriorResidual": 1.8118347656956182
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 18,
+        "d_M": 4.257980823516846,
+        "gain": {
+          "CoReNO": 0.32011641569266713,
+          "Abl_wo_SupportGate": 0.09299396615076162,
+          "TCN_MultiTask": -56.45726138617163,
+          "APHYNITY_SnapshotResidual": -0.17663511450520444,
+          "FNO_PriorResidual": 0.3885871710776037
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 19,
+        "d_M": 3.5665504932403564,
+        "gain": {
+          "CoReNO": 0.1598723676069647,
+          "Abl_wo_SupportGate": 0.17152881573932632,
+          "TCN_MultiTask": -80.18576534326445,
+          "APHYNITY_SnapshotResidual": -0.5758315650755846,
+          "FNO_PriorResidual": -0.21347857161018868
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 20,
+        "d_M": 6.419355869293213,
+        "gain": {
+          "CoReNO": 1.5962485561813482,
+          "Abl_wo_SupportGate": 3.9824345084554333,
+          "TCN_MultiTask": -11.217457978673039,
+          "APHYNITY_SnapshotResidual": 3.45294038706275,
+          "FNO_PriorResidual": 3.200943416939784
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 21,
+        "d_M": 4.095142364501953,
+        "gain": {
+          "CoReNO": 0.11711629150626181,
+          "Abl_wo_SupportGate": -0.04867750849253355,
+          "TCN_MultiTask": -98.21510681776766,
+          "APHYNITY_SnapshotResidual": -0.07332849806544843,
+          "FNO_PriorResidual": -0.6639899968280274
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 22,
+        "d_M": 3.0532853603363037,
+        "gain": {
+          "CoReNO": 1.041621859736196,
+          "Abl_wo_SupportGate": 1.4176749124889756,
+          "TCN_MultiTask": -85.35107746439319,
+          "APHYNITY_SnapshotResidual": 0.6123178111255295,
+          "FNO_PriorResidual": 0.792424705379247
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 23,
+        "d_M": 5.776159763336182,
+        "gain": {
+          "CoReNO": 0.820301642460152,
+          "Abl_wo_SupportGate": 1.7456230955284482,
+          "TCN_MultiTask": -50.99920214398412,
+          "APHYNITY_SnapshotResidual": 1.2974418555132452,
+          "FNO_PriorResidual": 0.782236897328052
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 24,
+        "d_M": 3.873896837234497,
+        "gain": {
+          "CoReNO": 0.666389078429067,
+          "Abl_wo_SupportGate": 1.1010138966973526,
+          "TCN_MultiTask": -68.31759306296719,
+          "APHYNITY_SnapshotResidual": 0.9886066341889276,
+          "FNO_PriorResidual": -0.03546674794073184
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 25,
+        "d_M": 3.2396347522735596,
+        "gain": {
+          "CoReNO": 1.6628982529062657,
+          "Abl_wo_SupportGate": 2.2562566953980068,
+          "TCN_MultiTask": -15.801179686619719,
+          "APHYNITY_SnapshotResidual": 1.9354295532259267,
+          "FNO_PriorResidual": 1.8413545985796027
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 26,
+        "d_M": 7.776592254638672,
+        "gain": {
+          "CoReNO": 0.3214567194797691,
+          "Abl_wo_SupportGate": 1.2912464772126389,
+          "TCN_MultiTask": -62.46931493730883,
+          "APHYNITY_SnapshotResidual": 0.8498474470808235,
+          "FNO_PriorResidual": 1.0896885786856456
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 27,
+        "d_M": 4.882970809936523,
+        "gain": {
+          "CoReNO": 1.0243344444778413,
+          "Abl_wo_SupportGate": 1.896226326204493,
+          "TCN_MultiTask": -81.45531745219876,
+          "APHYNITY_SnapshotResidual": 1.6835545988992744,
+          "FNO_PriorResidual": 1.1164179742683116
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 28,
+        "d_M": 6.039272308349609,
+        "gain": {
+          "CoReNO": 0.7217728307316177,
+          "Abl_wo_SupportGate": 1.3685251044335043,
+          "TCN_MultiTask": -12.863934484923272,
+          "APHYNITY_SnapshotResidual": 0.7068956830737935,
+          "FNO_PriorResidual": 1.4591389873596026
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 29,
+        "d_M": 5.616916656494141,
+        "gain": {
+          "CoReNO": 0.462340782089773,
+          "Abl_wo_SupportGate": 0.7068849697301243,
+          "TCN_MultiTask": -59.37725364931887,
+          "APHYNITY_SnapshotResidual": 0.45819033976709544,
+          "FNO_PriorResidual": 0.24217330433569462
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 30,
+        "d_M": 4.434544086456299,
+        "gain": {
+          "CoReNO": 0.07524826814342943,
+          "Abl_wo_SupportGate": -0.25267548566757325,
+          "TCN_MultiTask": -78.36375364499617,
+          "APHYNITY_SnapshotResidual": -0.6217536929754007,
+          "FNO_PriorResidual": 0.2484141392763337
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 31,
+        "d_M": 3.8462345600128174,
+        "gain": {
+          "CoReNO": 0.39807222684019,
+          "Abl_wo_SupportGate": 0.2737214757855195,
+          "TCN_MultiTask": -33.26050078424864,
+          "APHYNITY_SnapshotResidual": 0.10681039044813845,
+          "FNO_PriorResidual": 0.1810303979321725
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 32,
+        "d_M": 5.783570766448975,
+        "gain": {
+          "CoReNO": 1.545352195666963,
+          "Abl_wo_SupportGate": 4.123055682360726,
+          "TCN_MultiTask": -9.516618775141936,
+          "APHYNITY_SnapshotResidual": 3.493612835218372,
+          "FNO_PriorResidual": 3.365807890810874
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 33,
+        "d_M": 3.167142152786255,
+        "gain": {
+          "CoReNO": 0.22235786732156973,
+          "Abl_wo_SupportGate": -0.05386595329070798,
+          "TCN_MultiTask": -88.5707003791357,
+          "APHYNITY_SnapshotResidual": -0.36371698358505605,
+          "FNO_PriorResidual": 0.040150435642428706
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 34,
+        "d_M": 6.396193027496338,
+        "gain": {
+          "CoReNO": 0.5295500492891766,
+          "Abl_wo_SupportGate": 1.0184345888317947,
+          "TCN_MultiTask": -35.588991629960724,
+          "APHYNITY_SnapshotResidual": 0.4038213548048309,
+          "FNO_PriorResidual": 0.841217398045095
+        }
+      },
+      {
+        "delta": 4.0,
+        "system": 35,
+        "d_M": 4.764344692230225,
+        "gain": {
+          "CoReNO": 0.3774267581351211,
+          "Abl_wo_SupportGate": 0.059925913452024825,
+          "TCN_MultiTask": -55.72922088592198,
+          "APHYNITY_SnapshotResidual": -0.010117347627947379,
+          "FNO_PriorResidual": 0.5141894936502078
+        }
+      }
+    ],
+    "gate": {
+      "support_mode": "radius",
+      "support_beta": 0.35,
+      "support_eta": 0.05,
+      "support_quantile": 0.95
+    },
+    "stationary_summary_shift": {
+      "max_lambda_change": 0.0,
+      "target_rmse": 1.7293066232081273
+    }
+  },
+  "theorem3": {
+    "df_scaling": [
+      {
+        "df_eff": 4,
+        "all_three_empirical_weights_interior_fraction": 1.0,
+        "mean_train_cross_moment": -0.0015652242695786717,
+        "mean_test_cross_moment": -0.005864085275380517,
+        "df_over_n": 0.0114,
+        "theo_optimism_gap": 0.0302,
+        "emp_optimism_gap": 0.0459,
+        "g_star": 0.5384,
+        "g_IS_bias": 0.011,
+        "g_CF_bias": 0.0046,
+        "excess_risk_IS": 0.00321,
+        "excess_risk_CF": 0.00288
+      },
+      {
+        "df_eff": 16,
+        "all_three_empirical_weights_interior_fraction": 1.0,
+        "mean_train_cross_moment": -0.0037249879639451797,
+        "mean_test_cross_moment": 0.0014752962256238825,
+        "df_over_n": 0.0457,
+        "theo_optimism_gap": 0.1209,
+        "emp_optimism_gap": 0.1582,
+        "g_star": 0.5286,
+        "g_IS_bias": 0.0257,
+        "g_CF_bias": -0.0012,
+        "excess_risk_IS": 0.00417,
+        "excess_risk_CF": 0.00225
+      },
+      {
+        "df_eff": 48,
+        "all_three_empirical_weights_interior_fraction": 1.0,
+        "mean_train_cross_moment": 0.0030366135010659145,
+        "mean_test_cross_moment": 0.006161061079247597,
+        "df_over_n": 0.1371,
+        "theo_optimism_gap": 0.3627,
+        "emp_optimism_gap": 0.397,
+        "g_star": 0.507,
+        "g_IS_bias": 0.0728,
+        "g_CF_bias": -0.0105,
+        "excess_risk_IS": 0.01963,
+        "excess_risk_CF": 0.00359
+      },
+      {
+        "df_eff": 128,
+        "all_three_empirical_weights_interior_fraction": 1.0,
+        "mean_train_cross_moment": -0.006315966440138593,
+        "mean_test_cross_moment": -0.0051184819797594015,
+        "df_over_n": 0.3657,
+        "theo_optimism_gap": 0.9673,
+        "emp_optimism_gap": 1.2784,
+        "g_star": 0.429,
+        "g_IS_bias": 0.226,
+        "g_CF_bias": -0.0344,
+        "excess_risk_IS": 0.19104,
+        "excess_risk_CF": 0.00866
+      },
+      {
+        "df_eff": 256,
+        "all_three_empirical_weights_interior_fraction": 1.0,
+        "mean_train_cross_moment": 0.0015611212452212582,
+        "mean_test_cross_moment": -0.003594261594665071,
+        "df_over_n": 0.7314,
+        "theo_optimism_gap": 1.9346,
+        "emp_optimism_gap": 4.3899,
+        "g_star": 0.2497,
+        "g_IS_bias": 0.572,
+        "g_CF_bias": -0.1577,
+        "excess_risk_IS": 2.08128,
+        "excess_risk_CF": 0.15815
+      }
+    ],
+    "fit_loss": "half squared error",
+    "reported_risk": "full squared MSE",
+    "expected_first_order_optimism": "2 trace(H^-1 Sigma)/n",
+    "assumptions": "Independent zero-mean branch errors give unchanged cross moment 0. Interior population fusion optimum. Fixed df asymptotics; large df/n is a stress test.",
+    "coarse_PDE_fusion": {
+      "in_sample": {
+        "g": 0.954352821813517,
+        "prior_fit_mse": 2.3752684437322324,
+        "error_cross_moment": -1.571240343742418,
+        "heldout_fusion_mse": 2.9389195381893285
+      },
+      "inner_oof": {
+        "g": 0.9509386066631931,
+        "prior_fit_mse": 2.4947293287806827,
+        "error_cross_moment": -1.772578323252458,
+        "heldout_fusion_mse": 2.952797261586693
+      },
+      "independent": {
+        "g": 0.9532693423163205,
+        "prior_fit_mse": 2.408128570078532,
+        "error_cross_moment": -1.6400180292769575,
+        "heldout_fusion_mse": 2.880021261183903
+      }
+    }
+  },
+  "elapsed_sec": 561.1,
+  "ols_refresh_seconds": 1.1679265999991912
+}

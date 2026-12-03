@@ -1,0 +1,30 @@
+T1 held-out {'L2_baseline': {'field_MSE': 0.03833281248807907, 'front_mae': 0.06715819984674454, 'peak_gradient_ratio': 0.46659785509109497, 'head_collapse': {'TP': 1591, 'FP': 393, 'FN': 479, 'risk': 0.212890625, 'recall': 0.7685990338164251, 'F1': 0.7849037987173162}, 'field_collapse': {'TP': 367, 'FP': 22, 'FN': 1703, 'risk': 0.421142578125, 'recall': 0.17729468599033815, 'F1': 0.29849532330215534}}, 'OD_Head': {'field_MSE': 0.03798532485961914, 'front_mae': 0.05564381927251816, 'peak_gradient_ratio': 0.40950635075569153, 'head_collapse': {'TP': 1593, 'FP': 388, 'FN': 477, 'risk': 0.211181640625, 'recall': 0.7695652173913043, 'F1': 0.7864724759318686}, 'field_collapse': {'TP': 623, 'FP': 45, 'FN': 1447, 'risk': 0.3642578125, 'recall': 0.30096618357487925, 'F1': 0.4550766983199416}, 'max_moment_error': 1.1920928955078125e-07}}
+
+=== VERIFYING THEOREM 2 (Progressive OOD Shift Sweep & Support-Gate Risk Bound) ===
+T2 trained CoReNO
+T2 trained Abl_wo_SupportGate
+T2 trained TCN_MultiTask
+T2 trained APHYNITY_SnapshotResidual
+T2 trained FNO_PriorResidual
+  delta=0.0 | dM2=  0.85 lam=0.9992 | PurePhys=1.456 | CoReNO=1.165 | wo_SupGate=1.164 | TCN_MT=1.463 | BoundOK=True
+  delta=0.5 | dM2=  1.17 lam=0.9841 | PurePhys=1.309 | CoReNO=0.974 | wo_SupGate=0.977 | TCN_MT=1.475 | BoundOK=True
+  delta=1.0 | dM2=  2.13 lam=0.9182 | PurePhys=1.262 | CoReNO=0.980 | wo_SupGate=0.993 | TCN_MT=1.701 | BoundOK=True
+  delta=1.8 | dM2=  5.55 lam=0.7314 | PurePhys=1.271 | CoReNO=0.963 | wo_SupGate=0.992 | TCN_MT=2.644 | BoundOK=True
+  delta=2.8 | dM2= 13.56 lam=0.5118 | PurePhys=1.340 | CoReNO=1.033 | wo_SupGate=0.982 | TCN_MT=4.650 | BoundOK=True
+  delta=4.0 | dM2= 25.68 lam=0.3317 | PurePhys=1.395 | CoReNO=1.157 | wo_SupGate=1.005 | TCN_MT=7.613 | BoundOK=True
+
+=== VERIFYING THEOREM 3 (df_eff Scaling of In-Sample Overtrust & Cross-Fitting Debiasing) ===
+  df=  4 (df/n=0.011) | Optimism Theo=0.030 Emp=0.046 | g_IS_bias=+0.0110 vs g_CF_bias=+0.0046 | ExRisk IS=0.00321 vs CF=0.00288
+  df= 16 (df/n=0.046) | Optimism Theo=0.121 Emp=0.158 | g_IS_bias=+0.0257 vs g_CF_bias=-0.0012 | ExRisk IS=0.00417 vs CF=0.00225
+  df= 48 (df/n=0.137) | Optimism Theo=0.363 Emp=0.397 | g_IS_bias=+0.0728 vs g_CF_bias=-0.0105 | ExRisk IS=0.01963 vs CF=0.00359
+  df=128 (df/n=0.366) | Optimism Theo=0.967 Emp=1.278 | g_IS_bias=+0.2260 vs g_CF_bias=-0.0344 | ExRisk IS=0.19104 vs CF=0.00866
+  df=256 (df/n=0.731) | Optimism Theo=1.935 Emp=4.390 | g_IS_bias=+0.5720 vs g_CF_bias=-0.1577 | ExRisk IS=2.08127 vs CF=0.15813
+
+=== ALL 3 THEOREMS VERIFIED in 561.1s -> D:\Gemini project\core_no_icml\results\theorem_verification_report.json ===
+
+=== VERIFYING THEOREM 3 (df_eff Scaling of In-Sample Overtrust & Cross-Fitting Debiasing) ===
+  df=  4 (df/n=0.011) | Optimism Theo=0.030 Emp=0.046 | g_IS_bias=+0.0110 vs g_CF_bias=+0.0046 | ExRisk IS=0.00321 vs CF=0.00288
+  df= 16 (df/n=0.046) | Optimism Theo=0.121 Emp=0.158 | g_IS_bias=+0.0257 vs g_CF_bias=-0.0012 | ExRisk IS=0.00417 vs CF=0.00225
+  df= 48 (df/n=0.137) | Optimism Theo=0.363 Emp=0.397 | g_IS_bias=+0.0728 vs g_CF_bias=-0.0105 | ExRisk IS=0.01963 vs CF=0.00359
+  df=128 (df/n=0.366) | Optimism Theo=0.967 Emp=1.278 | g_IS_bias=+0.2260 vs g_CF_bias=-0.0344 | ExRisk IS=0.19104 vs CF=0.00866
+  df=256 (df/n=0.731) | Optimism Theo=1.935 Emp=4.390 | g_IS_bias=+0.5720 vs g_CF_bias=-0.1577 | ExRisk IS=2.08128 vs CF=0.15815

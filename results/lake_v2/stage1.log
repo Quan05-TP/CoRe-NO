@@ -1,0 +1,81 @@
+
+=== STAGE 1 V2: 5-FOLD CROSS-FITTED PDE_V5 (40 STEPS, lr=0.06) ===
+  [pde_v5_f0] step  1/40 | huber=2.0965 (best=2.0965) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 10.8s
+  [pde_v5_f0] step 21/40 | huber=1.6471 (best=1.6471) | c1=0.93 b_Ri=1.00 c_sw=0.98 | 154.2s
+  [pde_v5_f0] step 40/40 | huber=1.9142 (best=1.5388) | c1=0.99 b_Ri=1.00 c_sw=0.96 | 290.2s
+  Simulated 2,576 lakes (841,193 obs) in 149.9s
+  [pde_v5_f1] step  1/40 | huber=1.7659 (best=1.7659) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.5s
+  [pde_v5_f1] step 21/40 | huber=1.4936 (best=1.4568) | c1=0.82 b_Ri=1.04 c_sw=1.05 | 150.0s
+  [pde_v5_f1] step 40/40 | huber=1.5294 (best=1.4230) | c1=0.87 b_Ri=1.03 c_sw=1.03 | 285.1s
+  Simulated 2,664 lakes (878,348 obs) in 140.2s
+  [pde_v5_f2] step  1/40 | huber=2.0134 (best=2.0134) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.6s
+  [pde_v5_f2] step 21/40 | huber=1.8597 (best=1.6686) | c1=0.87 b_Ri=1.06 c_sw=0.98 | 149.9s
+  [pde_v5_f2] step 40/40 | huber=1.6672 (best=1.6194) | c1=0.95 b_Ri=1.05 c_sw=0.91 | 285.0s
+  Simulated 2,708 lakes (1,703,932 obs) in 137.7s
+  [pde_v5_f3] step  1/40 | huber=1.7321 (best=1.7321) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.5s
+  [pde_v5_f3] step 21/40 | huber=1.4725 (best=1.3447) | c1=0.84 b_Ri=1.02 c_sw=1.05 | 150.1s
+  [pde_v5_f3] step 40/40 | huber=1.4380 (best=1.3078) | c1=0.87 b_Ri=1.03 c_sw=1.02 | 285.9s
+  Simulated 2,622 lakes (1,049,256 obs) in 157.6s
+  [pde_v5_f4] step  1/40 | huber=1.9259 (best=1.9259) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.4s
+  [pde_v5_f4] step 21/40 | huber=1.6862 (best=1.6612) | c1=1.06 b_Ri=1.01 c_sw=1.00 | 149.6s
+  [pde_v5_f4] step 40/40 | huber=1.7126 (best=1.5322) | c1=1.19 b_Ri=0.99 c_sw=0.98 | 284.3s
+  Simulated 2,639 lakes (1,150,961 obs) in 159.6s
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== STAGE 1 V2: 5-FOLD CROSS-FITTED PDE_CLASSICAL (40 STEPS, lr=0.06) ===
+  [pde_classical_f0] step  1/40 | huber=2.1284 (best=2.1284) | c1=0.85 b_Ri=0.97 c_sw=0.87 | 5.9s
+  [pde_classical_f0] step 21/40 | huber=1.6967 (best=1.6967) | c1=0.85 b_Ri=0.97 c_sw=0.98 | 117.6s
+  [pde_classical_f0] step 40/40 | huber=1.9959 (best=1.6019) | c1=0.85 b_Ri=0.97 c_sw=0.97 | 223.4s
+  Simulated 2,576 lakes (841,193 obs) in 114.0s
+  [pde_classical_f1] step  1/40 | huber=1.8082 (best=1.8082) | c1=0.85 b_Ri=0.97 c_sw=0.87 | 6.2s
+  [pde_classical_f1] step 21/40 | huber=1.5428 (best=1.4866) | c1=0.85 b_Ri=0.97 c_sw=1.08 | 117.5s
+  [pde_classical_f1] step 40/40 | huber=1.5862 (best=1.4796) | c1=0.85 b_Ri=0.97 c_sw=1.07 | 223.5s
+  Simulated 2,664 lakes (878,348 obs) in 106.7s
+  [pde_classical_f2] step  1/40 | huber=2.0475 (best=2.0475) | c1=0.85 b_Ri=0.97 c_sw=0.87 | 5.9s
+  [pde_classical_f2] step 21/40 | huber=1.9341 (best=1.7470) | c1=0.85 b_Ri=0.97 c_sw=1.02 | 117.6s
+  [pde_classical_f2] step 40/40 | huber=1.8249 (best=1.7470) | c1=0.85 b_Ri=0.97 c_sw=0.97 | 223.4s
+  Simulated 2,708 lakes (1,703,932 obs) in 104.7s
+  [pde_classical_f3] step  1/40 | huber=1.7772 (best=1.7772) | c1=0.85 b_Ri=0.97 c_sw=0.87 | 5.9s
+  [pde_classical_f3] step 21/40 | huber=1.5132 (best=1.4424) | c1=0.85 b_Ri=0.97 c_sw=1.08 | 115.4s
+  [pde_classical_f3] step 40/40 | huber=1.5300 (best=1.3487) | c1=0.85 b_Ri=0.97 c_sw=1.04 | 220.5s
+  Simulated 2,622 lakes (1,049,256 obs) in 120.0s
+  [pde_classical_f4] step  1/40 | huber=1.9568 (best=1.9568) | c1=0.85 b_Ri=0.97 c_sw=0.87 | 6.1s
+  [pde_classical_f4] step 21/40 | huber=1.7810 (best=1.7341) | c1=0.85 b_Ri=0.97 c_sw=1.00 | 116.7s
+  [pde_classical_f4] step 40/40 | huber=1.8405 (best=1.6513) | c1=0.85 b_Ri=0.97 c_sw=1.00 | 221.5s
+  Simulated 2,639 lakes (1,150,961 obs) in 120.6s
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [PDEv5_loco_europe] step  1/40 | huber=2.1735 (best=2.1735) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.4s
+  [PDEv5_loco_europe] step 21/40 | huber=1.6140 (best=1.6140) | c1=0.93 b_Ri=1.04 c_sw=1.00 | 149.6s
+  [PDEv5_loco_europe] step 40/40 | huber=1.6513 (best=1.5215) | c1=1.00 b_Ri=1.03 c_sw=0.95 | 284.8s
+  Simulated 13,209 lakes (5,623,690 obs) in 362.7s
+  [PDEv5_loco_southhem] step  1/40 | huber=2.2778 (best=2.2778) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.5s
+  [PDEv5_loco_southhem] step 21/40 | huber=1.7474 (best=1.5541) | c1=0.91 b_Ri=1.08 c_sw=1.01 | 149.3s
+  [PDEv5_loco_southhem] step 40/40 | huber=1.5511 (best=1.5511) | c1=0.96 b_Ri=1.09 c_sw=0.98 | 282.6s
+  Simulated 13,209 lakes (5,623,690 obs) in 362.7s
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [PDEv5_compat_1125] step  1/40 | huber=1.8915 (best=1.8915) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.2s
+  [PDEv5_compat_1125] step 21/40 | huber=1.5485 (best=1.4953) | c1=0.89 b_Ri=1.02 c_sw=1.02 | 147.3s
+  [PDEv5_compat_1125] step 40/40 | huber=1.5914 (best=1.3213) | c1=0.94 b_Ri=1.01 c_sw=1.02 | 282.5s
+  Simulated 13,209 lakes (5,623,690 obs) in 356.6s
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+=== STAGE 1 V2 COMPLETE in 98.21 min ===

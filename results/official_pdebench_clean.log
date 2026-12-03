@@ -1,0 +1,48 @@
+[PDEBench-1D-DiffSorp] Loading /root/autodl-tmp/core_no_pdebench/data/1D_diff-sorp_NA_NA.h5 ...
+  Loaded shape=(1600, 101, 64) | t=[0.0..500.0] | range=[0.000, 1.000]
+  Cross-Fitted misspecified Linear Fickian D_eff = 1.65269e-04 (train RMSE=0.0383)
+
+====================================================================
+=== OFFICIAL PDEBENCH: PDEBench_1D_DiffSorp (3 SEEDS x 1500 STEPS) ===
+====================================================================
+  PurePhysics            | ID RMSE=0.03740 Front=0.0336 | OOD RMSE=0.05770 Front=0.0524
+  CoReNO                 (198.5s) | ID 1s=0.00077+-0.00006 ens=0.00060 Front=0.0023 | OOD 1s=0.01550+-0.00010 ens=0.01550 Front=0.0246 ColF1=0.000
+  Abl_wo_SupportGate     (196.6s) | ID 1s=0.00080+-0.00010 ens=0.00060 Front=0.0022 | OOD 1s=0.00647+-0.00042 ens=0.00600 Front=0.0241 ColF1=0.000
+  Abl_wo_Physics         (191.0s) | ID 1s=0.00187+-0.00021 ens=0.00120 Front=0.0029 | OOD 1s=0.00770+-0.00053 ens=0.00750 Front=0.0229 ColF1=0.000
+  Abl_wo_DiffeoHead      (165.1s) | ID 1s=0.00050+-0.00000 ens=0.00040 Front=0.0021 | OOD 1s=0.01433+-0.00021 ens=0.01440 Front=0.0210 ColF1=0.000
+  Abl_wo_HystGate        (158.3s) | ID 1s=0.00063+-0.00012 ens=0.00050 Front=0.0025 | OOD 1s=0.01493+-0.00035 ens=0.01490 Front=0.0238 ColF1=0.000
+  Operator_ProbConserv   (168.4s) | ID 1s=0.02840+-0.00000 ens=0.02840 Front=0.0361 | OOD 1s=0.04643+-0.00015 ens=0.04640 Front=0.4932 ColF1=0.000
+  Localized_FNO          (190.3s) | ID 1s=0.00180+-0.00017 ens=0.00130 Front=0.0033 | OOD 1s=0.01237+-0.00127 ens=0.01210 Front=0.0235 ColF1=0.000
+  APHYNITY_Hybrid        (148.4s) | ID 1s=0.00060+-0.00000 ens=0.00060 Front=0.0021 | OOD 1s=0.00577+-0.00060 ens=0.00570 Front=0.0214 ColF1=0.000
+  FNO1D                  (119.5s) | ID 1s=0.00247+-0.00025 ens=0.00190 Front=0.0059 | OOD 1s=0.01333+-0.00130 ens=0.01300 Front=0.0365 ColF1=0.000
+  DeepONet               (90.2s) | ID 1s=0.00100+-0.00000 ens=0.00090 Front=0.0214 | OOD 1s=0.00810+-0.00095 ens=0.00800 Front=0.0402 ColF1=0.000
+  TCN_MultiTask          (117.1s) | ID 1s=0.00147+-0.00006 ens=0.00120 Front=0.0165 | OOD 1s=0.00897+-0.00084 ens=0.00860 Front=0.0309 ColF1=0.000
+  Mamba_MultiTask        (203.1s) | ID 1s=0.00147+-0.00006 ens=0.00130 Front=0.0175 | OOD 1s=0.00933+-0.00110 ens=0.00910 Front=0.0309 ColF1=0.000
+/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  PatchTST               (136.6s) | ID 1s=0.00210+-0.00070 ens=0.00170 Front=0.0105 | OOD 1s=0.00737+-0.00126 ens=0.00670 Front=0.0296 ColF1=0.000
+  PGNN_PhysLoss          (123.1s) | ID 1s=0.00147+-0.00006 ens=0.00130 Front=0.0165 | OOD 1s=0.00890+-0.00052 ens=0.00860 Front=0.0323 ColF1=0.000
+[PDEBench-1D-Burgers-OOD-Nu] Loading official Nu={0.1, 0.01, 0.001} HDF5 ...
+  Loaded Nu=0.1 (920, 201, 64), Nu=0.01 (920, 201, 64), OOD Nu=0.001 (400, 201, 64)
+  Cross-Fitted Linear Burgers Prior: c_adv=1.0, nu_mult=1.0 (train RMSE=0.0261)
+
+====================================================================
+=== OFFICIAL PDEBENCH: PDEBench_1D_Burgers_OOD_Nu (3 SEEDS x 1500 STEPS) ===
+====================================================================
+  PurePhysics            | ID RMSE=0.10300 Front=0.2838 | OOD RMSE=0.35640 Front=0.3042
+  CoReNO                 (195.9s) | ID 1s=0.01663+-0.00029 ens=0.01590 Front=0.0293 | OOD 1s=0.09240+-0.00233 ens=0.08990 Front=0.1284 ColF1=0.825
+  Abl_wo_SupportGate     (193.4s) | ID 1s=0.01587+-0.00025 ens=0.01510 Front=0.0266 | OOD 1s=0.09247+-0.00278 ens=0.08980 Front=0.1217 ColF1=0.842
+  Abl_wo_Physics         (183.1s) | ID 1s=0.06440+-0.00240 ens=0.06140 Front=0.0801 | OOD 1s=0.15957+-0.00339 ens=0.15400 Front=0.1323 ColF1=0.805
+  Abl_wo_DiffeoHead      (167.4s) | ID 1s=0.01717+-0.00021 ens=0.01650 Front=0.0328 | OOD 1s=0.08833+-0.00087 ens=0.08630 Front=0.1239 ColF1=0.843
+  Abl_wo_HystGate        (158.3s) | ID 1s=0.01890+-0.00026 ens=0.01810 Front=0.0324 | OOD 1s=0.11657+-0.00542 ens=0.11280 Front=0.1540 ColF1=0.685
+  Operator_ProbConserv   (167.6s) | ID 1s=0.04520+-0.00044 ens=0.04360 Front=0.0922 | OOD 1s=0.13760+-0.00276 ens=0.12750 Front=0.1575 ColF1=0.776
+  Localized_FNO          (185.6s) | ID 1s=0.04677+-0.00166 ens=0.04400 Front=0.0810 | OOD 1s=0.15227+-0.00652 ens=0.14760 Front=0.1307 ColF1=0.829
+  APHYNITY_Hybrid        (145.4s) | ID 1s=0.02110+-0.00020 ens=0.02030 Front=0.0450 | OOD 1s=0.12453+-0.00751 ens=0.11400 Front=0.1523 ColF1=0.669
+  FNO1D                  (123.4s) | ID 1s=0.04950+-0.00235 ens=0.04750 Front=0.0823 | OOD 1s=0.15837+-0.00761 ens=0.15480 Front=0.1459 ColF1=0.836
+  DeepONet               (90.8s) | ID 1s=0.05350+-0.00095 ens=0.05270 Front=0.1117 | OOD 1s=0.15797+-0.00838 ens=0.15580 Front=0.1644 ColF1=0.756
+  TCN_MultiTask          (117.2s) | ID 1s=0.06277+-0.00318 ens=0.06090 Front=0.1061 | OOD 1s=0.17113+-0.01041 ens=0.16490 Front=0.1685 ColF1=0.722
+  Mamba_MultiTask        (204.8s) | ID 1s=0.05820+-0.00145 ens=0.05650 Front=0.1131 | OOD 1s=0.16743+-0.00917 ens=0.16370 Front=0.1625 ColF1=0.723
+  PatchTST               (137.8s) | ID 1s=0.06150+-0.00200 ens=0.05850 Front=0.0913 | OOD 1s=0.15397+-0.00534 ens=0.14880 Front=0.1763 ColF1=0.666
+  PGNN_PhysLoss          (121.3s) | ID 1s=0.06317+-0.00351 ens=0.06120 Front=0.1062 | OOD 1s=0.17060+-0.01250 ens=0.16400 Front=0.1783 ColF1=0.713
+
+=== ALL OFFICIAL PDEBENCH BENCHMARKS COMPLETE in 73.46 min -> /root/autodl-tmp/core_no_pdebench/results/official_pdebench_icml_report.json ===

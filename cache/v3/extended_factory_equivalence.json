@@ -1,0 +1,125 @@
+{
+  "protocol": "additional full-prior controls",
+  "original_source_sha256": {
+    "run_local_icml_benchmarks.py": "bb5d92a14b6dfca5edf0180733aed80bae7a9e5e4df116fffc211d0f789cebd7",
+    "core_no/__init__.py": "1f9fcbbe8a096c6359dac219ee2bcbd711b80ad38da29dcd1268cc1aac4c8bea",
+    "core_no/losses.py": "24ec20d01a5e5fc59ed7fb4d4facd0aef51cb9ee263968ea12f129e7b5ad6c17",
+    "core_no/models.py": "5a1cb36ebaa60602786f9ce6ca150b83a9975c03eaca6ce58bd38c4067e1e948",
+    "core_no/support_gate.py": "807d89587cb287e2ad73f558272d4cee6fef39689cdd0e816cfb58d73db912bb",
+    "benchmarks/__init__.py": "60f7f064d91c12f40d931f99d35c9d394f0ce96f1f7b88e57beef1bdd5892bc7",
+    "benchmarks/bench1_convdiff.py": "57d8ed9e26b3854498ebff2cce45bc39b6da6a13ce08fc432c64c376a788ad57",
+    "benchmarks/bench2_stefan.py": "9b8db7a535c444e562eb71522ca5393eb13d46d06ce71748b816cc92a4e4fd48",
+    "benchmarks/bench3_burgers_rd.py": "9e9ba63ca8987f5ac3800b07f0ae716e1c3bd6457c582714abc083d3c1a1dd38",
+    "benchmarks/common_bench.py": "c577aabd89644bb50efaa27f7e8a5f92963a1d582d4b90a1c6be7592d241f9c1"
+  },
+  "extended_source_sha256": {
+    "run_local_icml_benchmarks.py": "22edf2c2a040a0a270e48f3bf6ae12c3bf1be347c3d7c8446a4b3739e9edfb70",
+    "core_no/__init__.py": "1f9fcbbe8a096c6359dac219ee2bcbd711b80ad38da29dcd1268cc1aac4c8bea",
+    "core_no/losses.py": "24ec20d01a5e5fc59ed7fb4d4facd0aef51cb9ee263968ea12f129e7b5ad6c17",
+    "core_no/models.py": "7d8d62aebf5a41e51da0ecd26c31311ed784b9e1d997eb4058102b8bcfcf5f0d",
+    "core_no/support_gate.py": "807d89587cb287e2ad73f558272d4cee6fef39689cdd0e816cfb58d73db912bb",
+    "benchmarks/__init__.py": "60f7f064d91c12f40d931f99d35c9d394f0ce96f1f7b88e57beef1bdd5892bc7",
+    "benchmarks/bench1_convdiff.py": "57d8ed9e26b3854498ebff2cce45bc39b6da6a13ce08fc432c64c376a788ad57",
+    "benchmarks/bench2_stefan.py": "9b8db7a535c444e562eb71522ca5393eb13d46d06ce71748b816cc92a4e4fd48",
+    "benchmarks/bench3_burgers_rd.py": "9e9ba63ca8987f5ac3800b07f0ae716e1c3bd6457c582714abc083d3c1a1dd38",
+    "benchmarks/common_bench.py": "c577aabd89644bb50efaa27f7e8a5f92963a1d582d4b90a1c6be7592d241f9c1"
+  },
+  "comparison": "same initialization, same batch and dropout draws, CPU fp32, all tensor outputs",
+  "models": {
+    "CoReNO": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "FNO_PriorResidual": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "TCN_PriorResidual": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "APHYNITY_Hybrid": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "DeepONet_PriorResidual": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "ProbConserv_LearnedMean": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Abl_StaticDistGate": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "CoReNO_v2_StaticGate": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Operator_ProbConserv": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Localized_FNO": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "FNO1D": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "TCN_MultiTask": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "DeepONet": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Abl_wo_SupportGate": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Abl_wo_HystGate": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Abl_wo_Warp": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Abl_wo_Proto": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Abl_wo_Physics": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    },
+    "Abl_wo_OrthoProj": {
+      "initial_state_equal": true,
+      "train_forward_equal": true,
+      "eval_forward_equal": true
+    }
+  }
+}

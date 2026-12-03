@@ -1,0 +1,25 @@
+=== TESTING REMOTE RTX 5090 LAKE V2 SUITE LOCALLY ===
+Committed nested prior outer0
+Committed nested prior outer1
+Committed nested prior outer2
+Committed nested prior outer3
+Committed nested prior outer4
+Committed nested prior loco_europe
+Committed nested prior loco_southhem
+Committed nested prior compat_1125
+[PASS] Stage 1 produced and consumed four disjoint inner predictions and full-refit holdouts in eight mock suites
+[PASS] Eight nested split plans, deliberate leakage rejection, both turnover CI directions, depth quadrature
+  [SYNTAX OK] __init__.py
+  [SYNTAX OK] common_lake_v2.py
+  [SYNTAX OK] evaluate.py
+  [SYNTAX OK] nested.py
+  [SYNTAX OK] stage1_pde_cf_v2.py
+  [SYNTAX OK] stage2_3_fair_all_models_v2.py
+  [SYNTAX OK] stage4_loco_fair_v2.py
+  [SYNTAX OK] stage5_cluster_bootstrap_v2.py
+  [PASS] Exact Lon-Shift + Z_2 Hemisphere Reflection Invariance: max_diff = 0.0e+00 (shape=(200, 24))
+  [PASS] 2.5-deg Cell Cluster Bootstrap: n_clusters=25 delta=-0.1484 CI=[-0.1549, -0.1419]
+D:\anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [PASS] All LakeV2 model shapes (14-ch met, 26-dim inv static, 30-dim support) forward+backward OK!
+=== ALL LAKE V2 LOCAL SMOKE TESTS PASSED 100%! ===

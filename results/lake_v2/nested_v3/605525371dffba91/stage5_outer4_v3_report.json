@@ -1,0 +1,4578 @@
+{
+  "gate": {
+    "support_mode": "radius",
+    "support_beta": 0.35,
+    "support_eta": 0.05,
+    "support_quantile": 0.95
+  },
+  "interval": "pointwise paired two-sided percentile 95%; exploratory, unadjusted",
+  "primary": "CoReNO - FNO_PriorResidual, Tier-1 macro RMSE",
+  "suites": {
+    "outer4": {
+      "s13": {
+        "CoReNO_v2_StaticGate": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2098,
+            "delta": 0.0014,
+            "cluster_ci95": [
+              -0.0156,
+              0.02
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0244,
+              0.0267
+            ],
+            "lake_win_pct": 50.19
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.218,
+            "delta": -0.0228,
+            "cluster_ci95": [
+              -0.0567,
+              0.0069
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0515,
+              0.0056
+            ],
+            "lake_win_pct": 50.98
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5459,
+            "delta": 0.0434,
+            "cluster_ci95": [
+              0.0067,
+              0.0794
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0082,
+              0.0799
+            ],
+            "lake_win_pct": 41.93
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              177,
+              103,
+              233
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.5130434782608696,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.441686170754045,
+              0.5617730742539903
+            ],
+            "delta": 0.004962061905335435,
+            "cluster_ci95": [
+              -0.052548511369576785,
+              0.09409351397715757
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              177,
+              143,
+              233
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.4849315068493151,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.40658482142857144,
+              0.5387943502422343
+            ],
+            "delta": 0.011748440029834994,
+            "cluster_ci95": [
+              -0.04773893477992439,
+              0.10712507814352856
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "FNO_PriorResidual": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.1989,
+            "delta": 0.0122,
+            "cluster_ci95": [
+              -0.0187,
+              0.0447
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0173,
+              0.0407
+            ],
+            "lake_win_pct": 44.99
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1724,
+            "delta": 0.0227,
+            "cluster_ci95": [
+              -0.0052,
+              0.0515
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0038,
+              0.0493
+            ],
+            "lake_win_pct": 46.59
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5948,
+            "delta": -0.0055,
+            "cluster_ci95": [
+              -0.0358,
+              0.04
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0377,
+              0.0281
+            ],
+            "lake_win_pct": 50.92
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              162,
+              116,
+              248
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.47093023255813954,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.4030575094115316,
+              0.5279202382946493
+            ],
+            "delta": 0.0470753076080655,
+            "cluster_ci95": [
+              -0.017983889914935155,
+              0.13575774112474112
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              162,
+              139,
+              248
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.45569620253164556,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.3828115654904306,
+              0.5191701343452364
+            ],
+            "delta": 0.040983744347504514,
+            "cluster_ci95": [
+              -0.026643356579707973,
+              0.1371948445122705
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Localized_FNO_PriorResidual": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.1889,
+            "delta": 0.0222,
+            "cluster_ci95": [
+              -0.0104,
+              0.0506
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0036,
+              0.0488
+            ],
+            "lake_win_pct": 45.65
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1723,
+            "delta": 0.0228,
+            "cluster_ci95": [
+              -0.0026,
+              0.0518
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0033,
+              0.0492
+            ],
+            "lake_win_pct": 46.67
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.6338,
+            "delta": -0.0445,
+            "cluster_ci95": [
+              -0.0811,
+              -0.0013
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0824,
+              -0.0058
+            ],
+            "lake_win_pct": 53.08
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              161,
+              103,
+              249
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.47774480712166173,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.39587581412454176,
+              0.5857653898214161
+            ],
+            "delta": 0.040260733044543306,
+            "cluster_ci95": [
+              -0.06337932567186101,
+              0.13067424069362418
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              161,
+              128,
+              249
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.46065808297567956,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.37431629427624036,
+              0.5735090872518931
+            ],
+            "delta": 0.03602186390347051,
+            "cluster_ci95": [
+              -0.06038935283065351,
+              0.12074344705468922
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "TCN_PriorResidual": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.1579,
+            "delta": 0.0533,
+            "cluster_ci95": [
+              0.0186,
+              0.1004
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0237,
+              0.0846
+            ],
+            "lake_win_pct": 43.95
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1269,
+            "delta": 0.0683,
+            "cluster_ci95": [
+              0.0306,
+              0.1105
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0385,
+              0.0983
+            ],
+            "lake_win_pct": 43.79
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5092,
+            "delta": 0.0801,
+            "cluster_ci95": [
+              0.0438,
+              0.1411
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0405,
+              0.1212
+            ],
+            "lake_win_pct": 42.26
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              182,
+              99,
+              228
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.5267727930535456,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.45454545454545453,
+              0.5994750306454191
+            ],
+            "delta": -0.008767252887340593,
+            "cluster_ci95": [
+              -0.10202048765038309,
+              0.09410922063222953
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              182,
+              130,
+              228
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.5041551246537396,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.42205235985628076,
+              0.5823402490073646
+            ],
+            "delta": -0.007475177774589503,
+            "cluster_ci95": [
+              -0.09791606081781787,
+              0.09867817647375043
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "DeepONet_PriorResidual": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2131,
+            "delta": -0.002,
+            "cluster_ci95": [
+              -0.0313,
+              0.0283
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0295,
+              0.0261
+            ],
+            "lake_win_pct": 48.2
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1711,
+            "delta": 0.024,
+            "cluster_ci95": [
+              -0.0136,
+              0.0652
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0068,
+              0.0539
+            ],
+            "lake_win_pct": 47.96
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5738,
+            "delta": 0.0155,
+            "cluster_ci95": [
+              -0.0232,
+              0.0726
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0271,
+              0.0607
+            ],
+            "lake_win_pct": 49.25
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              146,
+              96,
+              264
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.44785276073619634,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.36772850455777284,
+              0.5198145800316957
+            ],
+            "delta": 0.0701527794300087,
+            "cluster_ci95": [
+              -0.024256284346585166,
+              0.18227321641137992
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              146,
+              126,
+              264
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.4281524926686217,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.34443722943722943,
+              0.5
+            ],
+            "delta": 0.06852745421052836,
+            "cluster_ci95": [
+              -0.018771006079302634,
+              0.18105609066305853
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "APHYNITY_Hybrid": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.1961,
+            "delta": 0.015,
+            "cluster_ci95": [
+              -0.0138,
+              0.0551
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0124,
+              0.0418
+            ],
+            "lake_win_pct": 45.65
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1746,
+            "delta": 0.0206,
+            "cluster_ci95": [
+              -0.0085,
+              0.0531
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0077,
+              0.0483
+            ],
+            "lake_win_pct": 46.4
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5815,
+            "delta": 0.0078,
+            "cluster_ci95": [
+              -0.0556,
+              0.0602
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0386,
+              0.0535
+            ],
+            "lake_win_pct": 47.42
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              168,
+              127,
+              242
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.4765957446808511,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.44332472392350414,
+              0.5098592617923016
+            ],
+            "delta": 0.04140979548535395,
+            "cluster_ci95": [
+              -0.022220030608091117,
+              0.1028475727489759
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              168,
+              154,
+              242
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.45901639344262296,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.4171411149825784,
+              0.4958137796420117
+            ],
+            "delta": 0.03766355343652711,
+            "cluster_ci95": [
+              -0.026262897702571175,
+              0.10228274534548629
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "APHYNITY_FullPrior": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.1678,
+            "delta": 0.0433,
+            "cluster_ci95": [
+              0.0097,
+              0.0711
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0182,
+              0.0687
+            ],
+            "lake_win_pct": 47.64
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1621,
+            "delta": 0.0331,
+            "cluster_ci95": [
+              0.0001,
+              0.0637
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0057,
+              0.0598
+            ],
+            "lake_win_pct": 48.6
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5941,
+            "delta": -0.0047,
+            "cluster_ci95": [
+              -0.0459,
+              0.0352
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0434,
+              0.0324
+            ],
+            "lake_win_pct": 45.42
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              165,
+              94,
+              245
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.49327354260089684,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.41587072765373223,
+              0.5756375032841647
+            ],
+            "delta": 0.024731997565308195,
+            "cluster_ci95": [
+              -0.06589313717267963,
+              0.12812972883820398
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              165,
+              115,
+              245
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.4782608695652174,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.39393706293706293,
+              0.5626606286710935
+            ],
+            "delta": 0.018419077313932664,
+            "cluster_ci95": [
+              -0.0659556001323,
+              0.12296017026955837
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "ProbConserv_LearnedMean": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2819,
+            "delta": -0.0707,
+            "cluster_ci95": [
+              -0.1085,
+              -0.0272
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.1054,
+              -0.0362
+            ],
+            "lake_win_pct": 57.84
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.2526,
+            "delta": -0.0575,
+            "cluster_ci95": [
+              -0.0939,
+              -0.0196
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0903,
+              -0.0252
+            ],
+            "lake_win_pct": 53.86
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5715,
+            "delta": 0.0178,
+            "cluster_ci95": [
+              -0.0342,
+              0.0609
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0248,
+              0.0623
+            ],
+            "lake_win_pct": 42.1
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              120,
+              73,
+              290
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.39800995024875624,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.3333333333333333,
+              0.45098039215686275
+            ],
+            "delta": 0.1199955899174488,
+            "cluster_ci95": [
+              0.05680273681854216,
+              0.18750625962744122
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              120,
+              86,
+              290
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.38961038961038963,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.31786081729379806,
+              0.44634040013974896
+            ],
+            "delta": 0.10706955726876044,
+            "cluster_ci95": [
+              0.04394468951406205,
+              0.17067820749254256
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          }
+        },
+        "ProbConserv_FullPriorLearnedMean": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2412,
+            "delta": -0.0301,
+            "cluster_ci95": [
+              -0.0753,
+              0.0183
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0626,
+              0.0028
+            ],
+            "lake_win_pct": 55.39
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1966,
+            "delta": -0.0014,
+            "cluster_ci95": [
+              -0.0394,
+              0.0365
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0344,
+              0.0304
+            ],
+            "lake_win_pct": 50.42
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5845,
+            "delta": 0.0049,
+            "cluster_ci95": [
+              -0.042,
+              0.0564
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0355,
+              0.0466
+            ],
+            "lake_win_pct": 47.75
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              141,
+              83,
+              269
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.444794952681388,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.3911397497433621,
+              0.47099778175575663
+            ],
+            "delta": 0.07321058748481701,
+            "cluster_ci95": [
+              0.01740550828214607,
+              0.14029813466564825
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              141,
+              106,
+              269
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.4292237442922374,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.37036435786435784,
+              0.45785918713025775
+            ],
+            "delta": 0.06745620258691265,
+            "cluster_ci95": [
+              0.008607438537762635,
+              0.1434876722027459
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          }
+        },
+        "Abl_StaticDistGate": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2344,
+            "delta": -0.0233,
+            "cluster_ci95": [
+              -0.0822,
+              0.0227
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0574,
+              0.0088
+            ],
+            "lake_win_pct": 47.83
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.191,
+            "delta": 0.0041,
+            "cluster_ci95": [
+              -0.0388,
+              0.049
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0239,
+              0.0316
+            ],
+            "lake_win_pct": 47.12
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5706,
+            "delta": 0.0187,
+            "cluster_ci95": [
+              -0.012,
+              0.0645
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0156,
+              0.0535
+            ],
+            "lake_win_pct": 47.25
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              182,
+              148,
+              228
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.4918918918918919,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.4451214988781935,
+              0.5220972905619878
+            ],
+            "delta": 0.026113648274313117,
+            "cluster_ci95": [
+              -0.0185525908885583,
+              0.08992674415392797
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              182,
+              185,
+              228
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.46846846846846846,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.41796729244402986,
+              0.5013147519072054
+            ],
+            "delta": 0.028211478410681612,
+            "cluster_ci95": [
+              -0.01875098342936316,
+              0.10000349650349644
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_SupportGate": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2178,
+            "delta": -0.0066,
+            "cluster_ci95": [
+              -0.0287,
+              0.0182
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0291,
+              0.0152
+            ],
+            "lake_win_pct": 49.91
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1965,
+            "delta": -0.0013,
+            "cluster_ci95": [
+              -0.0219,
+              0.0237
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0233,
+              0.021
+            ],
+            "lake_win_pct": 50.23
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.596,
+            "delta": -0.0066,
+            "cluster_ci95": [
+              -0.0526,
+              0.0338
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0439,
+              0.0295
+            ],
+            "lake_win_pct": 45.26
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              179,
+              122,
+              231
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.5035161744022504,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.4654722618360107,
+              0.5392376732303935
+            ],
+            "delta": 0.014489365763954654,
+            "cluster_ci95": [
+              -0.02130145053654435,
+              0.052497971721538916
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              179,
+              156,
+              231
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.48053691275167787,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.4357504867106822,
+              0.5178571428571429
+            ],
+            "delta": 0.0161430341274722,
+            "cluster_ci95": [
+              -0.01914997634969824,
+              0.06035595164907691
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_HystGate": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2205,
+            "delta": -0.0094,
+            "cluster_ci95": [
+              -0.0383,
+              0.0139
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0337,
+              0.0147
+            ],
+            "lake_win_pct": 50.85
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.2041,
+            "delta": -0.0089,
+            "cluster_ci95": [
+              -0.0336,
+              0.015
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0325,
+              0.0144
+            ],
+            "lake_win_pct": 51.4
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5959,
+            "delta": -0.0066,
+            "cluster_ci95": [
+              -0.0474,
+              0.0307
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0404,
+              0.026
+            ],
+            "lake_win_pct": 48.59
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              149,
+              108,
+              261
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.44677661169415295,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.4222222222222222,
+              0.4687516801075269
+            ],
+            "delta": 0.07122892847205209,
+            "cluster_ci95": [
+              0.016135583762092533,
+              0.12885057451162152
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              149,
+              129,
+              261
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.4331395348837209,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.4025157232704403,
+              0.4592596782302665
+            ],
+            "delta": 0.06354041199542915,
+            "cluster_ci95": [
+              0.007020902591035491,
+              0.12302880347616642
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_Warp": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.1804,
+            "delta": 0.0307,
+            "cluster_ci95": [
+              0.0014,
+              0.0572
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.007,
+              0.0544
+            ],
+            "lake_win_pct": 44.42
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1651,
+            "delta": 0.0301,
+            "cluster_ci95": [
+              0.0073,
+              0.0571
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0057,
+              0.0541
+            ],
+            "lake_win_pct": 45.65
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5747,
+            "delta": 0.0147,
+            "cluster_ci95": [
+              -0.0324,
+              0.0663
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0253,
+              0.0543
+            ],
+            "lake_win_pct": 46.26
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              176,
+              114,
+              234
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.5028571428571429,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.4287847298184205,
+              0.577675832916894
+            ],
+            "delta": 0.015148397309062145,
+            "cluster_ci95": [
+              -0.05800320794735367,
+              0.09143094411569054
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              176,
+              141,
+              234
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.48418156808803303,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.40453373457133324,
+              0.5644948692396777
+            ],
+            "delta": 0.012498378791117037,
+            "cluster_ci95": [
+              -0.05788456043089213,
+              0.09468690545320568
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_Proto": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2317,
+            "delta": -0.0206,
+            "cluster_ci95": [
+              -0.0873,
+              0.0232
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0573,
+              0.0136
+            ],
+            "lake_win_pct": 46.41
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.177,
+            "delta": 0.0182,
+            "cluster_ci95": [
+              -0.0229,
+              0.0542
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0097,
+              0.0452
+            ],
+            "lake_win_pct": 46.37
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5995,
+            "delta": -0.0101,
+            "cluster_ci95": [
+              -0.0496,
+              0.0378
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0488,
+              0.029
+            ],
+            "lake_win_pct": 49.42
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              171,
+              138,
+              239
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.4756606397774687,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.43548387096774194,
+              0.5004384938459874
+            ],
+            "delta": 0.04234490038873634,
+            "cluster_ci95": [
+              -0.00941936066299421,
+              0.10459094377454263
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              171,
+              171,
+              239
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.45478723404255317,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.4049837800262609,
+              0.4823908170407094
+            ],
+            "delta": 0.0418927128365969,
+            "cluster_ci95": [
+              -0.011149620876981056,
+              0.11414964163939696
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_OrthoProj": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.1902,
+            "delta": 0.021,
+            "cluster_ci95": [
+              -0.002,
+              0.05
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0018,
+              0.0432
+            ],
+            "lake_win_pct": 48.77
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1832,
+            "delta": 0.012,
+            "cluster_ci95": [
+              -0.0131,
+              0.038
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.012,
+              0.0363
+            ],
+            "lake_win_pct": 49.58
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5799,
+            "delta": 0.0095,
+            "cluster_ci95": [
+              -0.0258,
+              0.0639
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0264,
+              0.0439
+            ],
+            "lake_win_pct": 46.76
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              158,
+              103,
+              252
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.47093889716840537,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.4371348234114191,
+              0.4984498261355861
+            ],
+            "delta": 0.04706664299779967,
+            "cluster_ci95": [
+              0.005515639317090944,
+              0.09059120828427161
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              158,
+              133,
+              252
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.4507845934379458,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.4117647058823529,
+              0.48024340118219316
+            ],
+            "delta": 0.04589535344120427,
+            "cluster_ci95": [
+              0.0033865410152707667,
+              0.09753628079426806
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_Physics": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.2035,
+            "delta": 0.0076,
+            "cluster_ci95": [
+              -0.0523,
+              0.043
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0245,
+              0.0384
+            ],
+            "lake_win_pct": 50.28
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.1959,
+            "delta": -0.0007,
+            "cluster_ci95": [
+              -0.0575,
+              0.0396
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0337,
+              0.0322
+            ],
+            "lake_win_pct": 50.08
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.5761,
+            "delta": 0.0133,
+            "cluster_ci95": [
+              -0.0537,
+              0.0692
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0367,
+              0.0614
+            ],
+            "lake_win_pct": 47.25
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              200,
+              120,
+              210
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.547945205479452,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.49201192530453947,
+              0.6039222518275602
+            ],
+            "delta": -0.029939665313246988,
+            "cluster_ci95": [
+              -0.1026909465960763,
+              0.05038110071469411
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              200,
+              157,
+              210
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.5215123859191656,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.4576789224802083,
+              0.5852657252888318
+            ],
+            "delta": -0.02483243904001553,
+            "cluster_ci95": [
+              -0.09796517651765096,
+              0.05878954193630816
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "XGBHuber": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.1945,
+            "delta": 0.0166,
+            "cluster_ci95": [
+              -0.0537,
+              0.0606
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0176,
+              0.0508
+            ],
+            "lake_win_pct": 52.36
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.2359,
+            "delta": -0.0407,
+            "cluster_ci95": [
+              -0.1068,
+              0.0045
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0736,
+              -0.0079
+            ],
+            "lake_win_pct": 52.57
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 1.7505,
+            "delta": -0.1611,
+            "cluster_ci95": [
+              -0.2397,
+              -0.063
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.2245,
+              -0.1002
+            ],
+            "lake_win_pct": 64.23
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              55,
+              58,
+              355
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.21032504780114722,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.12783361970217638,
+              0.29118874773139747
+            ],
+            "delta": 0.3076804923650578,
+            "cluster_ci95": [
+              0.182494788785535,
+              0.43717634913844766
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              55,
+              69,
+              355
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.20599250936329588,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.1220318313352625,
+              0.29049020715394486
+            ],
+            "delta": 0.2906874375158542,
+            "cluster_ci95": [
+              0.1620391143113177,
+              0.42629948323210687
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          }
+        },
+        "PurePhysics": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 2.9334,
+            "delta": -0.7223,
+            "cluster_ci95": [
+              -0.8927,
+              -0.5973
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.8079,
+              -0.638
+            ],
+            "lake_win_pct": 77.79
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 2.9003,
+            "delta": -0.7052,
+            "cluster_ci95": [
+              -0.837,
+              -0.5895
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.7707,
+              -0.6424
+            ],
+            "lake_win_pct": 72.37
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 2.2573,
+            "delta": -0.6679,
+            "cluster_ci95": [
+              -0.7595,
+              -0.4881
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.7521,
+              -0.585
+            ],
+            "lake_win_pct": 79.03
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              157,
+              111,
+              253
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.4631268436578171,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.38852078485770536,
+              0.5532570690179386
+            ],
+            "delta": 0.05487869650838795,
+            "cluster_ci95": [
+              -0.03702135377348441,
+              0.14382061355096484
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              157,
+              142,
+              253
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.44287729196050774,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.3671490966845345,
+              0.5375731452641782
+            ],
+            "delta": 0.053802654918642334,
+            "cluster_ci95": [
+              -0.03620815078225069,
+              0.14640994212852576
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Classical_1D_PDE": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.2111,
+            "mean_B": 3.0764,
+            "delta": -0.8652,
+            "cluster_ci95": [
+              -1.025,
+              -0.7335
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.9577,
+              -0.7732
+            ],
+            "lake_win_pct": 78.45
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1951,
+            "mean_B": 3.0181,
+            "delta": -0.8229,
+            "cluster_ci95": [
+              -0.959,
+              -0.6933
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.8944,
+              -0.7546
+            ],
+            "lake_win_pct": 71.99
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5893,
+            "mean_B": 2.1083,
+            "delta": -0.5189,
+            "cluster_ci95": [
+              -0.6188,
+              -0.3344
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.605,
+              -0.4345
+            ],
+            "lake_win_pct": 72.71
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              187,
+              125,
+              223
+            ],
+            "counts_B": [
+              152,
+              132,
+              258
+            ],
+            "F1_A": 0.518005540166205,
+            "F1_B": 0.43804034582132567,
+            "F1_ci95_A": [
+              0.4576910905550146,
+              0.5752518045996307
+            ],
+            "F1_ci95_B": [
+              0.34419711644287915,
+              0.5324675324675324
+            ],
+            "delta": 0.07996519434487936,
+            "cluster_ci95": [
+              -0.026352963900629738,
+              0.20392652677279954
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              187,
+              156,
+              223
+            ],
+            "counts_B": [
+              152,
+              177,
+              258
+            ],
+            "F1_A": 0.49667994687915007,
+            "F1_B": 0.41136671177266576,
+            "F1_ci95_A": [
+              0.4300721005412081,
+              0.5604395604395604
+            ],
+            "F1_ci95_B": [
+              0.3108101931913632,
+              0.5109911170601119
+            ],
+            "delta": 0.08531323510648431,
+            "cluster_ci95": [
+              -0.023801874991412536,
+              0.2156377415264883
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        }
+      },
+      "ens3": {
+        "CoReNO_v2_StaticGate": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1252,
+            "delta": -0.0023,
+            "cluster_ci95": [
+              -0.0201,
+              0.0155
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0223,
+              0.0174
+            ],
+            "lake_win_pct": 50.38
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.1198,
+            "delta": -0.0146,
+            "cluster_ci95": [
+              -0.0437,
+              0.0128
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0372,
+              0.0078
+            ],
+            "lake_win_pct": 50.3
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5084,
+            "delta": 0.0381,
+            "cluster_ci95": [
+              0.0061,
+              0.0789
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0073,
+              0.0713
+            ],
+            "lake_win_pct": 38.6
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              177,
+              104,
+              233
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.5123010130246021,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.46588235294117647,
+              0.5450904719234784
+            ],
+            "delta": -0.022445940560833932,
+            "cluster_ci95": [
+              -0.0643098681128675,
+              0.025505730373078562
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              177,
+              133,
+              233
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.49166666666666664,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.4383561643835616,
+              0.5274725274725275
+            ],
+            "delta": -0.023522622345336974,
+            "cluster_ci95": [
+              -0.06274322683122736,
+              0.02481132065694079
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "FNO_PriorResidual": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.0996,
+            "delta": 0.0233,
+            "cluster_ci95": [
+              0.0058,
+              0.0493
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0016,
+              0.0451
+            ],
+            "lake_win_pct": 43.67
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0826,
+            "delta": 0.0226,
+            "cluster_ci95": [
+              0.0014,
+              0.0476
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0026,
+              0.0426
+            ],
+            "lake_win_pct": 44.78
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5487,
+            "delta": -0.0022,
+            "cluster_ci95": [
+              -0.0338,
+              0.0391
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0337,
+              0.0295
+            ],
+            "lake_win_pct": 45.59
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              162,
+              107,
+              248
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.47717231222385864,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4292844666504184,
+              0.5042021238875297
+            ],
+            "delta": 0.012682760239909496,
+            "cluster_ci95": [
+              -0.022015309428511935,
+              0.05723234789411254
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              162,
+              133,
+              248
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.4595744680851064,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.40963855421686746,
+              0.4871488874242852
+            ],
+            "delta": 0.008569576236223286,
+            "cluster_ci95": [
+              -0.02696952409007709,
+              0.05269619587986525
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Localized_FNO_PriorResidual": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.103,
+            "delta": 0.0199,
+            "cluster_ci95": [
+              -0.011,
+              0.0457
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0035,
+              0.043
+            ],
+            "lake_win_pct": 42.53
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0815,
+            "delta": 0.0237,
+            "cluster_ci95": [
+              0.0008,
+              0.0491
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0025,
+              0.0449
+            ],
+            "lake_win_pct": 43.87
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5539,
+            "delta": -0.0074,
+            "cluster_ci95": [
+              -0.0433,
+              0.0314
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0427,
+              0.0273
+            ],
+            "lake_win_pct": 45.92
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              168,
+              115,
+              242
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.48484848484848486,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4351581999927652,
+              0.5418570139110119
+            ],
+            "delta": 0.0050065876152832756,
+            "cluster_ci95": [
+              -0.05879849754521517,
+              0.05915717905905603
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              168,
+              140,
+              242
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.467966573816156,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.41249677835051546,
+              0.5303030303030303
+            ],
+            "delta": 0.00017747050517369356,
+            "cluster_ci95": [
+              -0.058970774847381155,
+              0.048245358455909826
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "TCN_PriorResidual": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.0753,
+            "delta": 0.0476,
+            "cluster_ci95": [
+              0.0202,
+              0.0863
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0241,
+              0.0709
+            ],
+            "lake_win_pct": 40.64
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0526,
+            "delta": 0.0527,
+            "cluster_ci95": [
+              0.0257,
+              0.083
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0297,
+              0.0752
+            ],
+            "lake_win_pct": 42.24
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.4841,
+            "delta": 0.0624,
+            "cluster_ci95": [
+              0.028,
+              0.1187
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0293,
+              0.0975
+            ],
+            "lake_win_pct": 41.1
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              182,
+              104,
+              228
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.5229885057471264,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4588390092879257,
+              0.5877001290054233
+            ],
+            "delta": -0.03313343328335827,
+            "cluster_ci95": [
+              -0.11676425631588463,
+              0.052489250280736685
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              182,
+              132,
+              228
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.5027624309392266,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.4287847298184205,
+              0.5717894774186681
+            ],
+            "delta": -0.0346183866178969,
+            "cluster_ci95": [
+              -0.11270967285786612,
+              0.049190611989563184
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "DeepONet_PriorResidual": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1361,
+            "delta": -0.0132,
+            "cluster_ci95": [
+              -0.0391,
+              0.0174
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0364,
+              0.0091
+            ],
+            "lake_win_pct": 49.53
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0983,
+            "delta": 0.0069,
+            "cluster_ci95": [
+              -0.0191,
+              0.0366
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0173,
+              0.031
+            ],
+            "lake_win_pct": 48.18
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5379,
+            "delta": 0.0085,
+            "cluster_ci95": [
+              -0.0283,
+              0.0674
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0291,
+              0.0464
+            ],
+            "lake_win_pct": 48.25
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              137,
+              86,
+              273
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.43285939968404424,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.3648337825696316,
+              0.5173214490564078
+            ],
+            "delta": 0.056995672779723894,
+            "cluster_ci95": [
+              -0.03454441866234578,
+              0.14023263848240689
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              137,
+              114,
+              273
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.4145234493192133,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.34267858309914384,
+              0.5016676166938203
+            ],
+            "delta": 0.053620595002116356,
+            "cluster_ci95": [
+              -0.0316507176498904,
+              0.1311347150977427
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "APHYNITY_Hybrid": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1116,
+            "delta": 0.0113,
+            "cluster_ci95": [
+              -0.0054,
+              0.038
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0068,
+              0.0291
+            ],
+            "lake_win_pct": 47.07
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.1003,
+            "delta": 0.005,
+            "cluster_ci95": [
+              -0.0136,
+              0.0243
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0138,
+              0.0238
+            ],
+            "lake_win_pct": 47.62
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5232,
+            "delta": 0.0232,
+            "cluster_ci95": [
+              -0.0118,
+              0.0614
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0111,
+              0.0559
+            ],
+            "lake_win_pct": 41.6
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              173,
+              97,
+              237
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.5088235294117647,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.48017558688573736,
+              0.5248868778280543
+            ],
+            "delta": -0.018968456947996537,
+            "cluster_ci95": [
+              -0.055050389630668176,
+              0.02411194131885665
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              173,
+              125,
+              237
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.4887005649717514,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.45255416705164925,
+              0.5066924169182742
+            ],
+            "delta": -0.02055652065042174,
+            "cluster_ci95": [
+              -0.05555087155954491,
+              0.023682972321756694
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "APHYNITY_FullPrior": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.099,
+            "delta": 0.0239,
+            "cluster_ci95": [
+              0.007,
+              0.0405
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0066,
+              0.0415
+            ],
+            "lake_win_pct": 46.5
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0785,
+            "delta": 0.0267,
+            "cluster_ci95": [
+              0.0085,
+              0.0435
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0091,
+              0.0444
+            ],
+            "lake_win_pct": 47.46
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5393,
+            "delta": 0.0071,
+            "cluster_ci95": [
+              -0.0425,
+              0.0411
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0292,
+              0.0401
+            ],
+            "lake_win_pct": 40.6
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              153,
+              93,
+              257
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.46646341463414637,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4141537275460643,
+              0.5198025254067257
+            ],
+            "delta": 0.02339165782962177,
+            "cluster_ci95": [
+              -0.045526815735506904,
+              0.09503235193492086
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              153,
+              116,
+              257
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.45066273932253315,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.39182107167319413,
+              0.5081352255418731
+            ],
+            "delta": 0.01748130499879652,
+            "cluster_ci95": [
+              -0.0476014814317575,
+              0.08917215982030169
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "ProbConserv_LearnedMean": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.198,
+            "delta": -0.0751,
+            "cluster_ci95": [
+              -0.1074,
+              -0.035
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.1042,
+              -0.0457
+            ],
+            "lake_win_pct": 58.79
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.1645,
+            "delta": -0.0593,
+            "cluster_ci95": [
+              -0.0935,
+              -0.0256
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0866,
+              -0.032
+            ],
+            "lake_win_pct": 54.01
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5272,
+            "delta": 0.0192,
+            "cluster_ci95": [
+              -0.0353,
+              0.0595
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0202,
+              0.0582
+            ],
+            "lake_win_pct": 38.44
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              131,
+              93,
+              279
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.41324921135646686,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.34180004035964934,
+              0.4655602655460137
+            ],
+            "delta": 0.07660586110730128,
+            "cluster_ci95": [
+              0.01587204308461852,
+              0.14660497953310675
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              131,
+              111,
+              279
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.401840490797546,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.32176587573721027,
+              0.4578321713821578
+            ],
+            "delta": 0.06630355352378364,
+            "cluster_ci95": [
+              0.007994544013421725,
+              0.13345232070563162
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          }
+        },
+        "ProbConserv_FullPriorLearnedMean": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1406,
+            "delta": -0.0177,
+            "cluster_ci95": [
+              -0.0458,
+              0.0182
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0427,
+              0.0075
+            ],
+            "lake_win_pct": 53.31
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.1029,
+            "delta": 0.0023,
+            "cluster_ci95": [
+              -0.0232,
+              0.0286
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0221,
+              0.0265
+            ],
+            "lake_win_pct": 49.74
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5341,
+            "delta": 0.0123,
+            "cluster_ci95": [
+              -0.0325,
+              0.0548
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0212,
+              0.0473
+            ],
+            "lake_win_pct": 43.09
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              131,
+              88,
+              279
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.4165341812400636,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.36964948440369333,
+              0.4576525278004122
+            ],
+            "delta": 0.07332089122370455,
+            "cluster_ci95": [
+              0.002896397038951278,
+              0.14051073891356233
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              131,
+              105,
+              279
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.4055727554179567,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.353843537414966,
+              0.450261780104712
+            ],
+            "delta": 0.06257128890337299,
+            "cluster_ci95": [
+              -0.006355245018702362,
+              0.1271357880748458
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_StaticDistGate": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1302,
+            "delta": -0.0073,
+            "cluster_ci95": [
+              -0.061,
+              0.0303
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0347,
+              0.018
+            ],
+            "lake_win_pct": 44.9
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0841,
+            "delta": 0.0212,
+            "cluster_ci95": [
+              -0.0136,
+              0.0543
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              0.0012,
+              0.041
+            ],
+            "lake_win_pct": 44.47
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5596,
+            "delta": -0.0132,
+            "cluster_ci95": [
+              -0.0481,
+              0.0197
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0462,
+              0.0165
+            ],
+            "lake_win_pct": 45.09
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              174,
+              115,
+              236
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.4978540772532189,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4479476998404443,
+              0.5258368227517164
+            ],
+            "delta": -0.007999004789450759,
+            "cluster_ci95": [
+              -0.0459499721349181,
+              0.03902775032987138
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              174,
+              143,
+              236
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.4786795048143054,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.4214707921056039,
+              0.5078554807612399
+            ],
+            "delta": -0.010535460492975712,
+            "cluster_ci95": [
+              -0.04435383259807192,
+              0.03624406232067348
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_SupportGate": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1229,
+            "delta": 0.0,
+            "cluster_ci95": [
+              -0.0278,
+              0.0183
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0168,
+              0.0161
+            ],
+            "lake_win_pct": 45.75
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0897,
+            "delta": 0.0155,
+            "cluster_ci95": [
+              -0.0027,
+              0.0351
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              0.0007,
+              0.0306
+            ],
+            "lake_win_pct": 45.42
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5407,
+            "delta": 0.0057,
+            "cluster_ci95": [
+              -0.0314,
+              0.0411
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0258,
+              0.0346
+            ],
+            "lake_win_pct": 40.77
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              159,
+              106,
+              251
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.4711111111111111,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4331020728951763,
+              0.5095075244380345
+            ],
+            "delta": 0.018743961352657046,
+            "cluster_ci95": [
+              -0.025900119174147865,
+              0.05363785359782764
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              159,
+              136,
+              251
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.451063829787234,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.41304270955045813,
+              0.48648862132274456
+            ],
+            "delta": 0.01708021453409564,
+            "cluster_ci95": [
+              -0.025709597578008947,
+              0.051885624187638334
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_HystGate": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1172,
+            "delta": 0.0057,
+            "cluster_ci95": [
+              -0.0167,
+              0.0217
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0095,
+              0.0205
+            ],
+            "lake_win_pct": 45.56
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0881,
+            "delta": 0.0171,
+            "cluster_ci95": [
+              -0.0008,
+              0.0351
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              0.0027,
+              0.0317
+            ],
+            "lake_win_pct": 45.84
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5623,
+            "delta": -0.0159,
+            "cluster_ci95": [
+              -0.0489,
+              0.0048
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0412,
+              0.0088
+            ],
+            "lake_win_pct": 42.43
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              148,
+              110,
+              262
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.4431137724550898,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.3992168305268133,
+              0.48684242556244556
+            ],
+            "delta": 0.04674130000867832,
+            "cluster_ci95": [
+              -0.003010945010476594,
+              0.09223201295922734
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              148,
+              135,
+              262
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.42712842712842713,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.378197983014862,
+              0.47058823529411764
+            ],
+            "delta": 0.04101561719290253,
+            "cluster_ci95": [
+              -0.007679841995863946,
+              0.08493895925429974
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_Warp": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1036,
+            "delta": 0.0193,
+            "cluster_ci95": [
+              -0.0003,
+              0.0379
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              0.0025,
+              0.0364
+            ],
+            "lake_win_pct": 43.86
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0913,
+            "delta": 0.0139,
+            "cluster_ci95": [
+              -0.0026,
+              0.033
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0026,
+              0.03
+            ],
+            "lake_win_pct": 45.08
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5171,
+            "delta": 0.0293,
+            "cluster_ci95": [
+              -0.0028,
+              0.0798
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0028,
+              0.0649
+            ],
+            "lake_win_pct": 39.27
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              172,
+              99,
+              238
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.5051395007342144,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4619277958616922,
+              0.5506498472846465
+            ],
+            "delta": -0.015284428270446293,
+            "cluster_ci95": [
+              -0.07074026074349113,
+              0.03926959761421189
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              172,
+              136,
+              238
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.479108635097493,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.424,
+              0.5300013661202185
+            ],
+            "delta": -0.010964590776163352,
+            "cluster_ci95": [
+              -0.06495095596404958,
+              0.046520798293728766
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_Proto": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1321,
+            "delta": -0.0092,
+            "cluster_ci95": [
+              -0.0645,
+              0.0237
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0369,
+              0.0164
+            ],
+            "lake_win_pct": 44.71
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0811,
+            "delta": 0.0241,
+            "cluster_ci95": [
+              -0.0093,
+              0.0543
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              0.0037,
+              0.044
+            ],
+            "lake_win_pct": 44.47
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5442,
+            "delta": 0.0023,
+            "cluster_ci95": [
+              -0.0328,
+              0.0547
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0357,
+              0.0408
+            ],
+            "lake_win_pct": 46.26
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              166,
+              117,
+              244
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.4790764790764791,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.44075829383886256,
+              0.5074136312750844
+            ],
+            "delta": 0.010778593387289037,
+            "cluster_ci95": [
+              -0.026791237250222255,
+              0.0475664157734361
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              166,
+              146,
+              244
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.4598337950138504,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.4144729096091878,
+              0.48971203492098037
+            ],
+            "delta": 0.008310249307479256,
+            "cluster_ci95": [
+              -0.028350386243203258,
+              0.04545940571443992
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_OrthoProj": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1056,
+            "delta": 0.0173,
+            "cluster_ci95": [
+              -0.0149,
+              0.0441
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0029,
+              0.0372
+            ],
+            "lake_win_pct": 44.14
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0795,
+            "delta": 0.0257,
+            "cluster_ci95": [
+              0.003,
+              0.049
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0084,
+              0.0433
+            ],
+            "lake_win_pct": 44.1
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.5554,
+            "delta": -0.0089,
+            "cluster_ci95": [
+              -0.0382,
+              0.0338
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0415,
+              0.0223
+            ],
+            "lake_win_pct": 45.76
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              159,
+              107,
+              251
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.47041420118343197,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4421052631578947,
+              0.4939923094901915
+            ],
+            "delta": 0.01944087128033617,
+            "cluster_ci95": [
+              -0.0227964539781897,
+              0.06630505498361651
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              159,
+              136,
+              251
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.451063829787234,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.4163819489147729,
+              0.47815550564100806
+            ],
+            "delta": 0.01708021453409564,
+            "cluster_ci95": [
+              -0.027567238706855984,
+              0.06546047102067089
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Abl_wo_Physics": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1058,
+            "delta": 0.0171,
+            "cluster_ci95": [
+              -0.0349,
+              0.047
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0117,
+              0.0446
+            ],
+            "lake_win_pct": 46.03
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.0894,
+            "delta": 0.0158,
+            "cluster_ci95": [
+              -0.0293,
+              0.0481
+            ],
+            "sig_win": false,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0109,
+              0.0426
+            ],
+            "lake_win_pct": 46.67
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.4809,
+            "delta": 0.0656,
+            "cluster_ci95": [
+              0.0215,
+              0.1089
+            ],
+            "sig_win": false,
+            "sig_loss": true,
+            "lake_ci95": [
+              0.0293,
+              0.1027
+            ],
+            "lake_win_pct": 37.27
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              194,
+              111,
+              216
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.5426573426573427,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.4927536231884058,
+              0.5766873736880268
+            ],
+            "delta": -0.05280227019357453,
+            "cluster_ci95": [
+              -0.08561682200214066,
+              -0.005473467528165836
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": true
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              194,
+              147,
+              216
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.5166444740346205,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.45454545454545453,
+              0.5567339183055976
+            ],
+            "delta": -0.04850042971329088,
+            "cluster_ci95": [
+              -0.07971276822871336,
+              0.0035263029270236296
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "XGBHuber": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.1805,
+            "delta": -0.0576,
+            "cluster_ci95": [
+              -0.1158,
+              -0.0219
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.0901,
+              -0.0249
+            ],
+            "lake_win_pct": 57.84
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.221,
+            "delta": -0.1158,
+            "cluster_ci95": [
+              -0.1738,
+              -0.0771
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.146,
+              -0.0857
+            ],
+            "lake_win_pct": 58.4
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 1.7595,
+            "delta": -0.2131,
+            "cluster_ci95": [
+              -0.2719,
+              -0.1113
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.2668,
+              -0.1587
+            ],
+            "lake_win_pct": 67.39
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              81,
+              61,
+              329
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.29347826086956524,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.23129251700680273,
+              0.34718141134679464
+            ],
+            "delta": 0.1963768115942029,
+            "cluster_ci95": [
+              0.10625867304998814,
+              0.2806393072508055
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              81,
+              69,
+              329
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.2892857142857143,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.22327682759889406,
+              0.3453241878546852
+            ],
+            "delta": 0.17885833003561535,
+            "cluster_ci95": [
+              0.09102405141032019,
+              0.2581863656851999
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": true,
+            "sig_loss": false
+          }
+        },
+        "PurePhysics": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 2.9334,
+            "delta": -0.8105,
+            "cluster_ci95": [
+              -0.9791,
+              -0.6847
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.8963,
+              -0.7273
+            ],
+            "lake_win_pct": 81.1
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 2.9003,
+            "delta": -0.7951,
+            "cluster_ci95": [
+              -0.9315,
+              -0.6778
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.8607,
+              -0.7343
+            ],
+            "lake_win_pct": 76.04
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 2.2573,
+            "delta": -0.7108,
+            "cluster_ci95": [
+              -0.803,
+              -0.5348
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.7949,
+              -0.6287
+            ],
+            "lake_win_pct": 80.87
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              157,
+              111,
+              253
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.4631268436578171,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.38852078485770536,
+              0.5532570690179386
+            ],
+            "delta": 0.02672822880595105,
+            "cluster_ci95": [
+              -0.0688712043498581,
+              0.10957768084001067
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              157,
+              142,
+              253
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.44287729196050774,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.3671490966845345,
+              0.5375731452641782
+            ],
+            "delta": 0.02526675236082193,
+            "cluster_ci95": [
+              -0.06981766437275073,
+              0.10649929170752968
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        },
+        "Classical_1D_PDE": {
+          "tier1_rmse": {
+            "n_lakes": 1058,
+            "n_clusters": 100,
+            "mean_A": 2.1229,
+            "mean_B": 3.0764,
+            "delta": -0.9535,
+            "cluster_ci95": [
+              -1.1144,
+              -0.8196
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -1.0463,
+              -0.8628
+            ],
+            "lake_win_pct": 82.04
+          },
+          "all_rmse": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "mean_A": 2.1052,
+            "mean_B": 3.0181,
+            "delta": -0.9129,
+            "cluster_ci95": [
+              -1.0517,
+              -0.78
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.9852,
+              -0.8447
+            ],
+            "lake_win_pct": 76.04
+          },
+          "tier2_zth": {
+            "n_lakes": 601,
+            "n_clusters": 64,
+            "mean_A": 1.5464,
+            "mean_B": 2.1083,
+            "delta": -0.5618,
+            "cluster_ci95": [
+              -0.6641,
+              -0.3828
+            ],
+            "sig_win": true,
+            "sig_loss": false,
+            "lake_ci95": [
+              -0.6474,
+              -0.4777
+            ],
+            "lake_win_pct": 73.38
+          },
+          "tier3a_turnover": {
+            "n_lakes": 134,
+            "n_clusters": 18,
+            "counts_A": [
+              169,
+              111,
+              241
+            ],
+            "counts_B": [
+              152,
+              132,
+              258
+            ],
+            "F1_A": 0.48985507246376814,
+            "F1_B": 0.43804034582132567,
+            "F1_ci95_A": [
+              0.44351308776648735,
+              0.5282555282555282
+            ],
+            "F1_ci95_B": [
+              0.34419711644287915,
+              0.5324675324675324
+            ],
+            "delta": 0.051814726642442466,
+            "cluster_ci95": [
+              -0.0525511642775454,
+              0.16543912698830412
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          },
+          "all_lake_strict_turnover": {
+            "n_lakes": 2642,
+            "n_clusters": 258,
+            "counts_A": [
+              169,
+              143,
+              241
+            ],
+            "counts_B": [
+              152,
+              177,
+              258
+            ],
+            "F1_A": 0.46814404432132967,
+            "F1_B": 0.41136671177266576,
+            "F1_ci95_A": [
+              0.4198888791888555,
+              0.5066666666666667
+            ],
+            "F1_ci95_B": [
+              0.3108101931913632,
+              0.5109911170601119
+            ],
+            "delta": 0.056777332548663906,
+            "cluster_ci95": [
+              -0.04817336997168903,
+              0.17205303147598458
+            ],
+            "valid_paired_draws": 10000,
+            "sig_win": false,
+            "sig_loss": false
+          }
+        }
+      }
+    }
+  }
+}

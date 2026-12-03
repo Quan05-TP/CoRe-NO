@@ -1,0 +1,56 @@
+
+====================================================================
+=== RUNNING BENCHMARK: Bench1_ForcedConvDiff (3 SEEDS x 1000 STEPS) ===
+====================================================================
+  [CACHE HIT] Loaded Bench1_ForcedConvDiff.pt
+  PurePhysics          | ID RMSE=1.3595 Front=0.0676 ColF1=0.784 EvF1=0.630 | OOD RMSE=2.8470 Front=0.1083 ColF1=0.780
+    Localized_FNO_PriorResidual seed 13 trained and evaluated
+    Localized_FNO_PriorResidual seed 29 trained and evaluated
+    Localized_FNO_PriorResidual seed 47 trained and evaluated
+  Localized_FNO_PriorResidual (219.2s) | ID 1s=1.1120±0.0173 (ens=1.0577) Front=0.0365 ColF1=0.753 EvF1=0.545 | OOD 1s=2.0283±0.1629 (ens=1.9409) Front=0.0901 ColF1=0.771
+    APHYNITY_FullPrior seed 13 trained and evaluated
+    APHYNITY_FullPrior seed 29 trained and evaluated
+    APHYNITY_FullPrior seed 47 trained and evaluated
+  APHYNITY_FullPrior   (153.6s) | ID 1s=1.1283±0.1007 (ens=1.0705) Front=0.0695 ColF1=0.746 EvF1=0.545 | OOD 1s=2.6324±0.6664 (ens=2.4135) Front=0.1069 ColF1=0.041
+    ProbConserv_FullPriorLearnedMean seed 13 trained and evaluated
+    ProbConserv_FullPriorLearnedMean seed 29 trained and evaluated
+    ProbConserv_FullPriorLearnedMean seed 47 trained and evaluated
+  ProbConserv_FullPriorLearnedMean (177.2s) | ID 1s=1.2195±0.0190 (ens=1.1645) Front=0.0537 ColF1=0.668 EvF1=0.312 | OOD 1s=2.2119±0.1368 (ens=2.1171) Front=0.1106 ColF1=0.010
+
+====================================================================
+=== RUNNING BENCHMARK: Bench2_TwoPhaseStefan (3 SEEDS x 1000 STEPS) ===
+====================================================================
+  [CACHE HIT] Loaded Bench2_TwoPhaseStefan.pt
+  PurePhysics          | ID RMSE=0.6546 Front=0.0954 ColF1=0.722 EvF1=0.685 | OOD RMSE=2.2633 Front=0.1065 ColF1=0.430
+    Localized_FNO_PriorResidual seed 13 trained and evaluated
+    Localized_FNO_PriorResidual seed 29 trained and evaluated
+    Localized_FNO_PriorResidual seed 47 trained and evaluated
+  Localized_FNO_PriorResidual (211.9s) | ID 1s=0.0869±0.0024 (ens=0.0822) Front=0.0710 ColF1=0.972 EvF1=0.972 | OOD 1s=1.7041±0.0417 (ens=1.6967) Front=0.0839 ColF1=0.639
+    APHYNITY_FullPrior seed 13 trained and evaluated
+    APHYNITY_FullPrior seed 29 trained and evaluated
+    APHYNITY_FullPrior seed 47 trained and evaluated
+  APHYNITY_FullPrior   (151.4s) | ID 1s=0.1123±0.0058 (ens=0.1032) Front=0.0712 ColF1=0.914 EvF1=0.956 | OOD 1s=1.6280±0.0200 (ens=1.6054) Front=0.1540 ColF1=0.769
+    ProbConserv_FullPriorLearnedMean seed 13 trained and evaluated
+    ProbConserv_FullPriorLearnedMean seed 29 trained and evaluated
+    ProbConserv_FullPriorLearnedMean seed 47 trained and evaluated
+  ProbConserv_FullPriorLearnedMean (176.7s) | ID 1s=0.2618±0.0012 (ens=0.2589) Front=0.1229 ColF1=0.958 EvF1=0.963 | OOD 1s=2.0488±0.0408 (ens=2.0421) Front=0.1171 ColF1=0.595
+
+====================================================================
+=== RUNNING BENCHMARK: Bench3_ForcedBurgers (3 SEEDS x 1000 STEPS) ===
+====================================================================
+  [CACHE HIT] Loaded Bench3_ForcedBurgers.pt
+  PurePhysics          | ID RMSE=0.3388 Front=0.2797 ColF1=0.776 EvF1=0.980 | OOD RMSE=0.4371 Front=0.3467 ColF1=0.820
+    Localized_FNO_PriorResidual seed 13 trained and evaluated
+    Localized_FNO_PriorResidual seed 29 trained and evaluated
+    Localized_FNO_PriorResidual seed 47 trained and evaluated
+  Localized_FNO_PriorResidual (207.5s) | ID 1s=0.0588±0.0008 (ens=0.0536) Front=0.0277 ColF1=0.950 EvF1=0.989 | OOD 1s=0.3870±0.0076 (ens=0.3772) Front=0.1316 ColF1=0.671
+    APHYNITY_FullPrior seed 13 trained and evaluated
+    APHYNITY_FullPrior seed 29 trained and evaluated
+    APHYNITY_FullPrior seed 47 trained and evaluated
+  APHYNITY_FullPrior   (148.5s) | ID 1s=0.0777±0.0012 (ens=0.0721) Front=0.0308 ColF1=0.944 EvF1=0.992 | OOD 1s=0.3884±0.0159 (ens=0.3724) Front=0.1141 ColF1=0.783
+    ProbConserv_FullPriorLearnedMean seed 13 trained and evaluated
+    ProbConserv_FullPriorLearnedMean seed 29 trained and evaluated
+    ProbConserv_FullPriorLearnedMean seed 47 trained and evaluated
+  ProbConserv_FullPriorLearnedMean (176.6s) | ID 1s=0.0661±0.0018 (ens=0.0618) Front=0.0274 ColF1=0.959 EvF1=0.994 | OOD 1s=0.4456±0.0182 (ens=0.3924) Front=0.1333 ColF1=0.772
+
+=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 27.09 min -> D:\Gemini project\core_no_icml\results\local_3benchmarks_full_prior_v3_report.json ===

@@ -1,0 +1,152 @@
+
+====================================================================
+=== RUNNING BENCHMARK: Bench1_ForcedConvDiff (3 SEEDS x 128 STEPS) ===
+====================================================================
+  [CACHE HIT] Loaded Bench1_ForcedConvDiff.pt
+  PurePhysics          | ID RMSE=1.3595 Front=0.0676 ColF1=0.784 EvF1=0.630 | OOD RMSE=2.8470 Front=0.1083 ColF1=0.780
+    CoReNO seed 13 trained and evaluated
+    CoReNO seed 29 trained and evaluated
+    CoReNO seed 47 trained and evaluated
+  CoReNO               (19.8s) | ID 1s=1.0682±0.0118 (ens=1.0364) Front=0.0514 ColF1=0.805 EvF1=0.539 | OOD 1s=1.9864±0.3300 (ens=1.9053) Front=0.0566 ColF1=0.161
+    CoReNO_v2_StaticGate seed 13 trained and evaluated
+    CoReNO_v2_StaticGate seed 29 trained and evaluated
+    CoReNO_v2_StaticGate seed 47 trained and evaluated
+  CoReNO_v2_StaticGate (10.1s) | ID 1s=1.0693±0.0196 (ens=1.0505) Front=0.0568 ColF1=0.815 EvF1=0.593 | OOD 1s=2.1153±0.1199 (ens=2.1002) Front=0.0719 ColF1=0.771
+    FNO_PriorResidual seed 13 trained and evaluated
+    FNO_PriorResidual seed 29 trained and evaluated
+    FNO_PriorResidual seed 47 trained and evaluated
+  FNO_PriorResidual    ( 8.3s) | ID 1s=1.0468±0.0299 (ens=1.0204) Front=0.0587 ColF1=0.789 EvF1=0.565 | OOD 1s=1.8633±0.0732 (ens=1.8342) Front=0.1081 ColF1=0.791
+    DeepONet_PriorResidual seed 13 trained and evaluated
+    DeepONet_PriorResidual seed 29 trained and evaluated
+    DeepONet_PriorResidual seed 47 trained and evaluated
+  DeepONet_PriorResidual ( 7.7s) | ID 1s=1.0884±0.0193 (ens=1.0754) Front=0.0667 ColF1=0.740 EvF1=0.529 | OOD 1s=2.1291±0.1657 (ens=2.0867) Front=0.1114 ColF1=0.076
+    APHYNITY_Hybrid seed 13 trained and evaluated
+    APHYNITY_Hybrid seed 29 trained and evaluated
+    APHYNITY_Hybrid seed 47 trained and evaluated
+  APHYNITY_Hybrid      ( 9.6s) | ID 1s=1.0410±0.0220 (ens=1.0234) Front=0.0555 ColF1=0.786 EvF1=0.565 | OOD 1s=1.8825±0.1168 (ens=1.8548) Front=0.0793 ColF1=0.787
+    Abl_StaticDistGate seed 13 trained and evaluated
+    Abl_StaticDistGate seed 29 trained and evaluated
+    Abl_StaticDistGate seed 47 trained and evaluated
+  Abl_StaticDistGate   (19.1s) | ID 1s=1.0777±0.0164 (ens=1.0461) Front=0.0473 ColF1=0.800 EvF1=0.562 | OOD 1s=2.0795±0.1646 (ens=2.0552) Front=0.0801 ColF1=0.717
+    Abl_wo_SupportGate seed 13 trained and evaluated
+    Abl_wo_SupportGate seed 29 trained and evaluated
+    Abl_wo_SupportGate seed 47 trained and evaluated
+  Abl_wo_SupportGate   (15.0s) | ID 1s=1.0793±0.0192 (ens=1.0457) Front=0.0460 ColF1=0.799 EvF1=0.562 | OOD 1s=1.8455±0.3188 (ens=1.7856) Front=0.0567 ColF1=0.098
+    Abl_wo_OrthoProj seed 13 trained and evaluated
+    Abl_wo_OrthoProj seed 29 trained and evaluated
+    Abl_wo_OrthoProj seed 47 trained and evaluated
+  Abl_wo_OrthoProj     (16.1s) | ID 1s=1.1154±0.0053 (ens=1.0836) Front=0.0544 ColF1=0.777 EvF1=0.494 | OOD 1s=1.9466±0.0527 (ens=1.8983) Front=0.0711 ColF1=0.016
+    TCN_PriorResidual seed 13 trained and evaluated
+    TCN_PriorResidual seed 29 trained and evaluated
+    TCN_PriorResidual seed 47 trained and evaluated
+  TCN_PriorResidual    ( 7.1s) | ID 1s=1.0906±0.0041 (ens=1.0774) Front=0.0576 ColF1=0.785 EvF1=0.587 | OOD 1s=2.2096±0.1089 (ens=2.1835) Front=0.1039 ColF1=0.125
+    ProbConserv_LearnedMean seed 13 trained and evaluated
+    ProbConserv_LearnedMean seed 29 trained and evaluated
+    ProbConserv_LearnedMean seed 47 trained and evaluated
+  ProbConserv_LearnedMean ( 9.4s) | ID 1s=1.6000±0.0149 (ens=1.5695) Front=0.2442 ColF1=0.237 EvF1=0.077 | OOD 1s=4.2433±0.4019 (ens=4.2028) Front=0.1928 ColF1=0.000
+    Localized_FNO seed 13 trained and evaluated
+    Localized_FNO seed 29 trained and evaluated
+    Localized_FNO seed 47 trained and evaluated
+  Localized_FNO        (11.8s) | ID 1s=1.8653±0.0206 (ens=1.8448) Front=0.0808 ColF1=0.763 EvF1=0.517 | OOD 1s=4.0794±0.2204 (ens=4.0349) Front=0.1844 ColF1=0.148
+
+====================================================================
+=== RUNNING BENCHMARK: Bench2_TwoPhaseStefan (3 SEEDS x 128 STEPS) ===
+====================================================================
+  [CACHE HIT] Loaded Bench2_TwoPhaseStefan.pt
+  PurePhysics          | ID RMSE=0.6546 Front=0.0954 ColF1=0.722 EvF1=0.685 | OOD RMSE=2.2633 Front=0.1065 ColF1=0.430
+    CoReNO seed 13 trained and evaluated
+    CoReNO seed 29 trained and evaluated
+    CoReNO seed 47 trained and evaluated
+  CoReNO               (16.7s) | ID 1s=0.1943±0.0050 (ens=0.1817) Front=0.0886 ColF1=0.907 EvF1=0.900 | OOD 1s=1.9368±0.0203 (ens=1.9288) Front=0.1350 ColF1=0.645
+    CoReNO_v2_StaticGate seed 13 trained and evaluated
+    CoReNO_v2_StaticGate seed 29 trained and evaluated
+    CoReNO_v2_StaticGate seed 47 trained and evaluated
+  CoReNO_v2_StaticGate (12.0s) | ID 1s=0.1910±0.0021 (ens=0.1821) Front=0.0597 ColF1=0.927 EvF1=0.900 | OOD 1s=2.0886±0.0034 (ens=2.0877) Front=0.1005 ColF1=0.520
+    FNO_PriorResidual seed 13 trained and evaluated
+    FNO_PriorResidual seed 29 trained and evaluated
+    FNO_PriorResidual seed 47 trained and evaluated
+  FNO_PriorResidual    ( 9.7s) | ID 1s=0.1904±0.0111 (ens=0.1821) Front=0.1697 ColF1=0.839 EvF1=0.847 | OOD 1s=1.8659±0.0108 (ens=1.8602) Front=0.1128 ColF1=0.592
+    DeepONet_PriorResidual seed 13 trained and evaluated
+    DeepONet_PriorResidual seed 29 trained and evaluated
+    DeepONet_PriorResidual seed 47 trained and evaluated
+  DeepONet_PriorResidual ( 9.8s) | ID 1s=0.1678±0.0056 (ens=0.1629) Front=0.0667 ColF1=0.926 EvF1=0.918 | OOD 1s=1.8511±0.0172 (ens=1.8495) Front=0.1056 ColF1=0.544
+    APHYNITY_Hybrid seed 13 trained and evaluated
+    APHYNITY_Hybrid seed 29 trained and evaluated
+    APHYNITY_Hybrid seed 47 trained and evaluated
+  APHYNITY_Hybrid      (13.7s) | ID 1s=0.3493±0.1063 (ens=0.3084) Front=0.0809 ColF1=0.758 EvF1=0.785 | OOD 1s=2.0407±0.0481 (ens=1.9946) Front=0.1025 ColF1=0.617
+    Abl_StaticDistGate seed 13 trained and evaluated
+    Abl_StaticDistGate seed 29 trained and evaluated
+    Abl_StaticDistGate seed 47 trained and evaluated
+  Abl_StaticDistGate   (19.0s) | ID 1s=0.2003±0.0091 (ens=0.1885) Front=0.0982 ColF1=0.907 EvF1=0.903 | OOD 1s=2.0901±0.0024 (ens=2.0887) Front=0.1102 ColF1=0.576
+    Abl_wo_SupportGate seed 13 trained and evaluated
+    Abl_wo_SupportGate seed 29 trained and evaluated
+    Abl_wo_SupportGate seed 47 trained and evaluated
+  Abl_wo_SupportGate   (16.9s) | ID 1s=0.2023±0.0027 (ens=0.1911) Front=0.0955 ColF1=0.909 EvF1=0.906 | OOD 1s=1.9438±0.0100 (ens=1.9350) Front=0.1453 ColF1=0.650
+    Abl_wo_OrthoProj seed 13 trained and evaluated
+    Abl_wo_OrthoProj seed 29 trained and evaluated
+    Abl_wo_OrthoProj seed 47 trained and evaluated
+  Abl_wo_OrthoProj     (16.9s) | ID 1s=0.2299±0.0302 (ens=0.2114) Front=0.1057 ColF1=0.897 EvF1=0.916 | OOD 1s=1.9400±0.0469 (ens=1.9287) Front=0.1142 ColF1=0.637
+    TCN_PriorResidual seed 13 trained and evaluated
+    TCN_PriorResidual seed 29 trained and evaluated
+    TCN_PriorResidual seed 47 trained and evaluated
+  TCN_PriorResidual    ( 8.5s) | ID 1s=0.2020±0.0036 (ens=0.1948) Front=0.0731 ColF1=0.840 EvF1=0.852 | OOD 1s=1.9250±0.0463 (ens=1.9207) Front=0.1089 ColF1=0.554
+    ProbConserv_LearnedMean seed 13 trained and evaluated
+    ProbConserv_LearnedMean seed 29 trained and evaluated
+    ProbConserv_LearnedMean seed 47 trained and evaluated
+  ProbConserv_LearnedMean (12.3s) | ID 1s=0.5007±0.0209 (ens=0.4935) Front=0.1440 ColF1=0.682 EvF1=0.612 | OOD 1s=3.2460±0.0633 (ens=3.2335) Front=0.1630 ColF1=0.114
+    Localized_FNO seed 13 trained and evaluated
+    Localized_FNO seed 29 trained and evaluated
+    Localized_FNO seed 47 trained and evaluated
+  Localized_FNO        (13.1s) | ID 1s=0.4403±0.0163 (ens=0.4218) Front=0.1417 ColF1=0.787 EvF1=0.791 | OOD 1s=4.9718±0.0931 (ens=4.9654) Front=0.2823 ColF1=0.235
+
+====================================================================
+=== RUNNING BENCHMARK: Bench3_ForcedBurgers (3 SEEDS x 128 STEPS) ===
+====================================================================
+  [CACHE HIT] Loaded Bench3_ForcedBurgers.pt
+  PurePhysics          | ID RMSE=0.3388 Front=0.2797 ColF1=0.776 EvF1=0.980 | OOD RMSE=0.4371 Front=0.3467 ColF1=0.820
+    CoReNO seed 13 trained and evaluated
+    CoReNO seed 29 trained and evaluated
+    CoReNO seed 47 trained and evaluated
+  CoReNO               (17.0s) | ID 1s=0.1806±0.0033 (ens=0.1772) Front=0.0624 ColF1=0.884 EvF1=0.990 | OOD 1s=0.3893±0.0145 (ens=0.3843) Front=0.1328 ColF1=0.780
+    CoReNO_v2_StaticGate seed 13 trained and evaluated
+    CoReNO_v2_StaticGate seed 29 trained and evaluated
+    CoReNO_v2_StaticGate seed 47 trained and evaluated
+  CoReNO_v2_StaticGate (11.2s) | ID 1s=0.1738±0.0075 (ens=0.1688) Front=0.0648 ColF1=0.871 EvF1=0.972 | OOD 1s=0.3875±0.0052 (ens=0.3854) Front=0.1083 ColF1=0.829
+    FNO_PriorResidual seed 13 trained and evaluated
+    FNO_PriorResidual seed 29 trained and evaluated
+    FNO_PriorResidual seed 47 trained and evaluated
+  FNO_PriorResidual    ( 9.6s) | ID 1s=0.2684±0.0040 (ens=0.2621) Front=0.1159 ColF1=0.779 EvF1=0.931 | OOD 1s=0.4376±0.0205 (ens=0.4192) Front=0.1997 ColF1=0.808
+    DeepONet_PriorResidual seed 13 trained and evaluated
+    DeepONet_PriorResidual seed 29 trained and evaluated
+    DeepONet_PriorResidual seed 47 trained and evaluated
+  DeepONet_PriorResidual ( 8.6s) | ID 1s=0.1813±0.0087 (ens=0.1768) Front=0.0722 ColF1=0.876 EvF1=0.988 | OOD 1s=0.4803±0.0086 (ens=0.4783) Front=0.1408 ColF1=0.343
+    APHYNITY_Hybrid seed 13 trained and evaluated
+    APHYNITY_Hybrid seed 29 trained and evaluated
+    APHYNITY_Hybrid seed 47 trained and evaluated
+  APHYNITY_Hybrid      ( 9.7s) | ID 1s=0.3026±0.0039 (ens=0.3006) Front=0.1670 ColF1=0.760 EvF1=0.907 | OOD 1s=0.4310±0.0081 (ens=0.4237) Front=0.2075 ColF1=0.810
+    Abl_StaticDistGate seed 13 trained and evaluated
+    Abl_StaticDistGate seed 29 trained and evaluated
+    Abl_StaticDistGate seed 47 trained and evaluated
+  Abl_StaticDistGate   (16.2s) | ID 1s=0.1868±0.0081 (ens=0.1823) Front=0.0612 ColF1=0.874 EvF1=0.989 | OOD 1s=0.3866±0.0078 (ens=0.3842) Front=0.1564 ColF1=0.797
+    Abl_wo_SupportGate seed 13 trained and evaluated
+    Abl_wo_SupportGate seed 29 trained and evaluated
+    Abl_wo_SupportGate seed 47 trained and evaluated
+  Abl_wo_SupportGate   (15.8s) | ID 1s=0.1874±0.0077 (ens=0.1830) Front=0.0606 ColF1=0.875 EvF1=0.991 | OOD 1s=0.3894±0.0161 (ens=0.3817) Front=0.1312 ColF1=0.767
+    Abl_wo_OrthoProj seed 13 trained and evaluated
+    Abl_wo_OrthoProj seed 29 trained and evaluated
+    Abl_wo_OrthoProj seed 47 trained and evaluated
+  Abl_wo_OrthoProj     (15.5s) | ID 1s=0.2030±0.0089 (ens=0.1990) Front=0.0698 ColF1=0.863 EvF1=0.986 | OOD 1s=0.3751±0.0199 (ens=0.3664) Front=0.1145 ColF1=0.755
+    TCN_PriorResidual seed 13 trained and evaluated
+    TCN_PriorResidual seed 29 trained and evaluated
+    TCN_PriorResidual seed 47 trained and evaluated
+  TCN_PriorResidual    ( 7.4s) | ID 1s=0.2920±0.0016 (ens=0.2899) Front=0.1353 ColF1=0.752 EvF1=0.938 | OOD 1s=0.4089±0.0057 (ens=0.4037) Front=0.3028 ColF1=0.740
+    ProbConserv_LearnedMean seed 13 trained and evaluated
+    ProbConserv_LearnedMean seed 29 trained and evaluated
+    ProbConserv_LearnedMean seed 47 trained and evaluated
+  ProbConserv_LearnedMean ( 8.7s) | ID 1s=0.2889±0.0161 (ens=0.2838) Front=0.1431 ColF1=0.716 EvF1=0.860 | OOD 1s=0.5957±0.0289 (ens=0.5873) Front=0.4790 ColF1=0.281
+    Localized_FNO seed 13 trained and evaluated
+    Localized_FNO seed 29 trained and evaluated
+    Localized_FNO seed 47 trained and evaluated
+  Localized_FNO        ( 9.6s) | ID 1s=0.2849±0.0056 (ens=0.2824) Front=0.1337 ColF1=0.750 EvF1=0.914 | OOD 1s=0.9300±0.0836 (ens=0.9237) Front=0.2058 ColF1=0.697
+
+=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 6.9 min -> D:\Gemini project\core_no_icml\results\local_3benchmarks_v3_report.json ===

@@ -1,0 +1,45 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-7.4.4, pluggy-1.0.0 -- D:\anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Gemini project\core_no_icml
+plugins: anyio-4.2.0
+collecting ... collected 8 items
+
+tests/test_lake_suite_locally.py::test_syntax_all_lake_scripts   [SYNTAX OK] __init__.py
+  [SYNTAX OK] common_lake_v2.py
+  [SYNTAX OK] evaluate.py
+  [SYNTAX OK] nested.py
+  [SYNTAX OK] stage1_pde_cf_v2.py
+  [SYNTAX OK] stage2_3_fair_all_models_v2.py
+  [SYNTAX OK] stage4_loco_fair_v2.py
+  [SYNTAX OK] stage5_cluster_bootstrap_v2.py
+PASSED
+tests/test_lake_suite_locally.py::test_exact_symmetry_invariance   [PASS] Exact Lon-Shift + Z_2 Hemisphere Reflection Invariance: max_diff = 0.0e+00 (shape=(200, 24))
+PASSED
+tests/test_lake_suite_locally.py::test_cluster_bootstrap_and_lake_model_shapes   [PASS] 2.5-deg Cell Cluster Bootstrap: n_clusters=25 delta=-0.1484 CI=[-0.1549, -0.1419]
+  [PASS] All LakeV2 model shapes (14-ch met, 26-dim inv static, 30-dim support) forward+backward OK!
+PASSED
+tests/test_lake_suite_locally.py::test_nested_group_audit [PASS] Eight nested split plans, deliberate leakage rejection, both turnover CI directions, depth quadrature
+PASSED
+tests/test_lake_suite_locally.py::test_nested_stage1_artifacts Committed nested prior outer0
+Committed nested prior outer1
+Committed nested prior outer2
+Committed nested prior outer3
+Committed nested prior outer4
+Committed nested prior loco_europe
+Committed nested prior loco_southhem
+Committed nested prior compat_1125
+[PASS] Stage 1 produced and consumed four disjoint inner predictions and full-refit holdouts in eight mock suites
+PASSED
+tests/test_lake_suite_locally.py::test_no_event_lake_enters_strict_f1 PASSED
+tests/test_lake_suite_locally.py::test_lake_fits_hysteresis_on_training_entities   [] DONE in 6.0s | best_val=0.9535
+PASSED
+tests/test_lake_suite_locally.py::test_v31_depth_weighted_probe_fields PASSED
+
+============================== warnings summary ===============================
+tests/test_lake_suite_locally.py::test_cluster_bootstrap_and_lake_model_shapes
+  D:\anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 8 passed, 1 warning in 16.86s ========================

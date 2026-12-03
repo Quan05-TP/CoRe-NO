@@ -1,0 +1,448 @@
+%%%%%%%% ICML 2026 DOUBLE-BLIND SUBMISSION (XeLaTeX) %%%%%%%%%%%%%%%%%
+% Compile with:
+%   xelatex main.tex && bibtex main && xelatex main.tex && xelatex main.tex
+
+\documentclass{article}
+
+\usepackage{ifxetex}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{placeins}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+\setcounter{dbltopnumber}{2}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.15em}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Double-blind ICML 2026 submission (do NOT pass [accepted] or [preprint])
+\usepackage{icml2026}
+
+% Configure authentic OpenType Times/Helvetica/Courier AFTER icml2026 (overrides pdftex times)
+\ifxetex
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+  \setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]
+  \setmonofont{TeX Gyre Cursor}[Scale=0.86]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\ifxetex
+  \usepackage[protrusion=true,expansion=false]{microtype}
+\else
+  \usepackage{microtype}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle_w}
+\newcommand{\normw}[1]{\|#1\|_w}
+
+\icmltitlerunning{CoRe-NO: Pullback Neural Operators with Risk Shrinkage}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{CoRe-NO: Conservation-Consistent Lagrangian-Pullback Neural Operators\\
+    with Epistemic Risk Shrinkage for Regime-Switching Dynamics}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous}{anonymous@example.org}
+
+  \icmlkeywords{Neural Operators, Physics-Informed Machine Learning, Conservation Laws, Diffeomorphic Registration, Minimax Shrinkage, Out-of-Distribution Generalization, ICML}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Learning forced spatiotemporal operators with sharp moving fronts, abrupt regime transitions, and physical conservation laws remains challenging under distribution shift: Eulerian spectral operators suffer slow linear-width convergence on transported discontinuities, unconstrained residual hybrids drift under out-of-distribution (OOD) forcing, and naive zero-mean projections cripple open-flux systems. We introduce \textbf{CoRe-NO} (\emph{Conservation-Consistent Residual Neural Operator}, v3.1), combining three coupled mechanisms: (i)~a \emph{Lagrangian-pullback spectral-continuous operator} with a strictly monotonic $C^1$ rational-quadratic spline diffeomorphism ($\Delta\phi\!\ge\!0.15/n$ in fp32/fp64), 3-layer DepthFNO + 2nd-order differences, continuous warped readout for arbitrary query grids, and a minimal-action regularizer; (ii)~a \emph{minimax scalar shrinkage gate} uniting $M\!=\!4$ masked residual probes with Mahalanobis support excess under validation-only calibration; and (iii)~a \emph{gauge-consistent orthogonal conservation-flux decomposition} enforcing exact discrete zero-drift conservation on closed PDEs ($1.1\!\times\!10^{-16}$ fp64) while recovering bounded spatial flux on open systems with exact analytical meter-depth quadrature. Under strictly leak-free causal and entity-isolated protocols across six benchmarks, CoRe-NO v3.1 sweeps all 16 external/full-prior baselines on Official PDEBench 1D Burgers OOD-$\nu$ (32/32 significant 64-node wins; 32/32 1,024-node point wins; $0.0000$ moment MAE), ranks \#1 among external baselines on 1D DiffSorp OOD-Init (64 and 1,024 nodes), and achieves 19/19 Tier-1 point wins (11 cluster-significant wins including primary \texttt{FNO-PR} and static-gate ablations) on \texttt{GlobalLakeBench-13K} Europe OOD.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:intro}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Many physical and environmental systems—from nonlinear shock formation and reactive sorption in porous media to seasonal thermal stratification and abrupt vertical turnover in lakes—obey forced partial differential equations (PDEs) exhibiting three simultaneous challenges: (1)~\emph{transport-dominated sharp fronts} whose spatial locations shift dramatically across regimes, (2)~\emph{conservation or boundary-flux balance} of integral quantities (mass, momentum, or column heat), and (3)~\emph{severe out-of-distribution (OOD) shift} across unseen viscosity regimes, boundary forcings, or geographic domains \citep{karniadakis2021piml,takamoto2022pdebench}.
+
+Purely data-driven neural operators such as the Fourier Neural Operator (FNO) \citep{li2021fno} and DeepONet \citep{lu2021deeponet} excel in-distribution but frequently violate integral conservation laws and degrade under parametric or spatial OOD shifts. Conversely, hybrid residual architectures such as APHYNITY \citep{yin2021aphynity} and hard-constrained solvers such as ProbConserv \citep{hansen2023probconserv} anchor predictions to a coarse physical prior $p(s,x)$, yet exhibit fundamental failure modes: (a)~Eulerian spectral layers face the classical Kolmogorov $n$-width barrier on moving fronts \citep{ohlberger2016kolmogorov}, smearing sharp gradients unless high-frequency modes are over-parameterized; (b)~uncalibrated or purely distance-based residual gates either over-shrink informative corrections or fail to detect epistemic drift; (c)~blindly zeroing the residual mean preserves closed-system mass but blocks genuine boundary-flux corrections in open-flux dynamics; and (d)~fitting the physical prior in-sample on the same training entities induces optimism bias that miscalibrates downstream residual learning \citep{chernozhukov2018dml}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig1_coreno_framework.pdf}
+  \vspace{-1.0em}
+  \caption{\textbf{CoRe-NO v3.1 methodological framework.} (\textbf{a})~Strictly causal forcing, symmetry-invariant static descriptors, nested 4-fold OOF physical priors $p(s,x)$, and training-fold standardized hysteresis $\tilde{h}$. (\textbf{b})~Bounded $C^1$ rational-quadratic spline diffeomorphism $\phi_\theta(s)$ pulls inputs back to canonical coordinates for a 3-layer DepthFNO + 2nd-order difference backbone with $M\!=\!4$ masked probes and continuous arbitrary-grid readout ($64\!\to\!1024$). (\textbf{c})~Minimax scalar shrinkage gate $\lambda_{\mathrm{JS}}(x)$ combines 4-probe epistemic variance $v$ with Mahalanobis excess $[d_M-\sqrt{\tau}]_+^2$ via validation-only $3\times 3$ calibration. (\textbf{d})~Gauge-consistent orthogonal decomposition $P_0 h = h-\ip{h}{1}$ separates shape from integral mean across closed ($F\!\equiv\!0$) and open-flux tasks, paired with a learnable collapse floor and minimal-action regularizer $\mathcal{L}_{\mathrm{act}}$. (\textbf{e})~Zero-leakage evaluation on PDEBench 1,024-node output grids and entity-isolated GlobalLakeBench-13K OOD.}
+  \label{fig:framework}
+  \vspace{-0.8em}
+\end{figure*}
+
+\paragraph{Contributions.} We formulate geophysical thermal inversion alongside canonical PDEs as \emph{conservation-consistent residual learning for forced, transport-dominated, regime-switching dynamics}:
+\begin{enumerate}
+  \item \textbf{Lagrangian-Pullback Spectral Operator (\S\ref{sec:method_pullback}, Thm.~\ref{thm:transport}).} We prove a linear $n$-width lower bound $\sqrt{b-a}/(4\sqrt{n})$ vs.\ exact single-template monotone registration, realized via a bounded $C^1$ rational-quadratic spline ($\Delta\phi \ge 0.15/n$ in fp32/fp64), 3-layer DepthFNO + 2nd-order local differences, continuous warped readout ($16\times$ zero-shot output grid), and minimal-action regularizer $\mathcal{L}_{\mathrm{act}}$.
+  \item \textbf{Minimax Scalar Shrinkage Gate (\S\ref{sec:method_gate}, Thm.~\ref{thm:risk}).} We derive conditional minimax shrinkage $g_*\!=\!S/(S+V)$ and excess risk $(S+V)(g-g_*)^2$, operationalized via $M\!=\!4$ masked probes and Mahalanobis excess under validation-only calibration, with far-OOD fallback $\lambda\!=\!O(d_M^{-2})$ and an explicit falsifiable identifiability boundary.
+  \item \textbf{Gauge-Consistent Conservation-Flux Decomposition (\S\ref{sec:method_gauge}, Thm.~\ref{thm:gauge}).} We enforce $\ip{P_0 h}{1}\!\equiv\!0$ ($1.1\!\times\!10^{-16}$ fp64), unify closed ($F\!\equiv\!0$) and bounded open-flux correction with direct residual-DC gradients, and derive exact analytical meter-depth quadrature ($4.16\!\times\!10^{-17}$ error) for log-depth lake profiles.
+  \item \textbf{Leak-Free Cross-Regime Evaluation (\S\ref{sec:exp}).} Under automated causal tamper checks ($0.0$), SHA-256 split isolation ($0$), and physical entity grouping across 13,209 lake groups ($0$ \texttt{hl\_hylak\_id} overlap), we benchmark against up to 24 models—including equal-information full-prior controls—reporting simultaneous/cluster 95\% CIs and candid failure modes.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Problem Setup and Related Work}
+\label{sec:setup}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Let $\Omega = [0,1]$ denote a normalized 1D spatial coordinate equipped with a sample-dependent nonnegative quadrature measure $w = (w_1,\dots,w_{N_z})$ satisfying $\sum_{i=1}^{N_z} w_i = 1$, inducing the weighted inner product $\ip{a}{b} = \sum_{i=1}^{N_z} w_i a_i b_i$ and norm $\normw{a} = \sqrt{\ip{a}{a}}$. Zero-weight nodes (e.g., below a lake's maximum depth $H$) are treated as an equivalence class. At target time $t_0$, the learner observes strictly causal inputs $x = (F_{\le t_0}, u_0, z_{\mathrm{stat}}, s_{\mathrm{sup}}, p(\cdot,x), \tilde{h})$, where $F_{\le t_0}$ is the forcing history, $u_0$ is an available initial profile, $z_{\mathrm{stat}}$ are symmetry-invariant static descriptors, $s_{\mathrm{sup}}$ is a support summary vector, $p(\cdot,x)$ is a coarse physical prior fitted strictly on out-of-fold (OOF) training entities, and $\tilde{h}$ are training-fold standardized physical hysteresis features. The goal is to predict the continuous spatial profile $u(s,x)$ at arbitrary query coordinates $s \in [0,1]$ while respecting integral conservation or open-flux structure and maintaining calibrated performance under parametric and spatial OOD shift.
+
+\paragraph{Related Work.} Neural operators—including FNO \citep{li2021fno}, DeepONet \citep{lu2021deeponet}, and general kernel formulations \citep{kovachki2023neural}—learn resolution-agnostic mappings between function spaces. Geo-FNO \citep{li2023geofno} learns domain deformations to handle irregular geometries, whereas our diffeomorphic spline performs \emph{sample-conditioned front registration} jointly with a physical prior and gated residual. Physics-guided architectures include PINNs \citep{raissi2019pinn}, process-guided deep learning for lakes \citep{read2019pgl}, APHYNITY \citep{yin2021aphynity} (which augments incomplete ODE/PDE dynamics with a minimum-norm residual), and ProbConserv \citep{hansen2023probconserv} (which projects Gaussian predictions onto linear conservation constraints). Unlike these methods, CoRe-NO unifies invertible monotone front registration, an explicit epistemic-risk shrinkage gate calibrated out-of-sample, and a gauge-consistent open/closed flux decomposition evaluated under strictly nested OOF prior cross-fitting \citep{chernozhukov2018dml}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Method and Theoretical Guarantees}
+\label{sec:method}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Figure~\ref{fig:framework} illustrates the full CoRe-NO v3.1 architecture; Algorithm~\ref{alg:coreno} summarizes inference and validation calibration. Complete proofs appear in Appendix~\ref{app:proofs}.
+
+\subsection{Lagrangian-Pullback Spectral-Continuous Operator}
+\label{sec:method_pullback}
+
+Sharp moving fronts (shocks, phase boundaries, thermoclines) defeat fixed low-dimensional linear representations.
+
+\begin{theorem}[Linear Width Lower Bound vs.\ Canonical Pullback]
+\label{thm:transport}
+Let $f_t(s) = \mathbf{1}_{s \le t}$ for $t \in [a,b] \subset (0,1)$. Any fixed $n$-dimensional linear subspace $V \subset L^2[0,1]$ satisfies
+\begin{equation}
+  \sup_{t \in [a,b]} \inf_{v \in V} \|f_t - v\|_2 \;\ge\; \frac{\sqrt{b-a}}{4\sqrt{n}}.
+\end{equation}
+Conversely, fixing the single canonical template $f_{1/2}$, for every $t \in [a,b]$ there exists an endpoint-fixing, strictly increasing piecewise-linear (or smooth $C^\infty$) diffeomorphism $\phi_t : [0,1]\!\to\![0,1]$ with $\phi_t(t)\!=\!1/2$ such that $f_t = f_{1/2}\circ\phi_t$ almost everywhere.
+\end{theorem}
+
+\paragraph{Proof sketch.} Partition $[a,b]$ into $2n$ equal intervals whose normalized indicators form an orthonormal system $\{e_j\}_{j=1}^{2n}$. By Bessel's inequality $\sum_j \|P_V e_j\|_2^2 \le n$, some $e_j$ has residual $\ge 1/\sqrt{2}$, lower-bounding the approximation error of adjacent step functions via the triangle inequality (cf.\ \citet{ohlberger2016kolmogorov}). The monotone map satisfies $\phi_t(s)\le 1/2 \iff s\le t$. \hfill$\square$
+
+\paragraph{Differentiable $C^1$ Spline Registration.} To guarantee invertibility even under mixed-precision \texttt{bf16} training—where native \texttt{bf16} grid spacing on $[1/2,1]$ is $2^{-8}$ and extreme logits collapse fine grids—we parameterize $n = N_z - 1$ knot increments via softmax over $1 - n\delta$ with floor $\delta = 0.15/n + 4\epsilon_{\mathrm{coord}}$, accumulate knot coordinates in \texttt{fp64} with fixed endpoints $\{0,1\}$, and store coordinates in \texttt{fp32}/\texttt{fp64}. Between knots, we construct a monotonic $C^1$ rational-quadratic spline \citep{durkan2019nsf} whose interior derivatives equal the harmonic mean of adjacent secant slopes; each segment has strictly positive derivative and an analytic quadratic inverse $\phi_0^{-1}$. Convex combinations $\phi = \mathrm{id} + \lambda(\phi_0 - \mathrm{id})$ for $\lambda \in [0,1]$ remain strictly increasing $C^1$ diffeomorphisms.
+
+\paragraph{Backbone, Continuous Readout, and Minimal-Action Penalty.} A causal temporal encoder produces context $c_{\mathrm{now}}$, concatenated with static embedding $s_{\mathrm{emb}}$ and training-fold standardized bounded hysteresis $\tilde{h} = 6\tanh((h-\mu_{\mathrm{tr}})/(6\sigma_{\mathrm{tr}}))$ (scale floor $0.25$ for non-constant channels). Physical prior $p$ and available initial condition $u_0$ are pulled back via $\phi_0^{-1}$ onto canonical coordinates and processed by 3 spectral \texttt{DepthFNOBlock} layers keeping $K = \min(12, \lfloor N_z/2 \rfloor)$ Fourier modes alongside learned per-channel 2nd-order local differences. Four independently initialized, channel-masked probe heads share these spatial features. For any arbitrary query coordinate $s \in [0,1]$, evaluating canonical coordinate $\xi = \phi(s)$ combines the canonical grid residual, a front prototype, and branch-modulated 6-frequency Fourier basis functions, enabling zero-shot evaluation on arbitrary output grids ($64\!\to\!1024$ or native irregular lake depths).
+
+To resolve gauge ambiguity between coordinate displacement and additive correction (e.g., when $p$ is locally linear), we add a \emph{minimal-action regularizer} inspired by APHYNITY \citep{yin2021aphynity}:
+\begin{equation}
+  \mathcal{L}_{\mathrm{act}} = \lambda_{\mathrm{act}}\,\E_{\mathrm{batch}}\!\left[
+    \normw{\bar{r}_{\mathrm{lag}}/u_{\mathrm{scale}}}^2 + \normw{\phi_0 - \mathrm{id}}^2
+  \right],
+  \label{eq:action}
+\end{equation}
+with $\lambda_{\mathrm{act}} = 0.015$ shared across all tasks, computed on the unshrunk proposal prior to gating. As proved in Appendix~\ref{app:proofs}, $\normw{\phi_0 - \mathrm{id}}^2$ represents the discrete kinetic energy of linear interpolation from $\mathrm{id}$ to $\phi_0$; we explicitly refrain from claiming intrinsic diffeomorphism-group geodesic uniqueness under general nonlinear priors.
+
+\subsection{Decision-Theoretic Minimax Scalar Shrinkage Gate}
+\label{sec:method_gate}
+
+Under OOD shift, an unshrunk residual estimator $R$ can amplify variance beyond the physical prior error.
+
+\begin{theorem}[Conditional Scalar Minimax Shrinkage]
+\label{thm:risk}
+Fix observable input $x$. Let true physical residual $r$ and conditionally unbiased estimator $R = r + \eta$ ($\E[\eta \mid x] = 0$) belong to the bounded class $\normw{r}^2 \le S$, $\E[\normw{\eta}^2 \mid x] \le V$. Over scalar shrinkages $g \in [0,1]$ depending only on $(S,V,x)$, the worst-case conditional squared risk is
+\begin{equation}
+  \sup \E\big[\normw{g R - r}^2 \mid x\big] = (1-g)^2 S + g^2 V.
+\end{equation}
+Whenever $S+V>0$, the unique minimax optimal factor is $g_* = S/(S+V)$ with risk $SV/(S+V)$, and any fixed $g$ incurs excess worst-case risk $(S+V)(g-g_*)^2$.
+\end{theorem}
+
+\paragraph{Plug-in Implementation and Falsifiable Boundary.} Unlike classical multivariate normal James--Stein dominance \citep{james1961estimation}, Theorem~\ref{thm:risk} characterizes fixed-condition scalar shrinkage; we explicitly note that plug-in estimation from a shared backbone incurs calibration error and probe correlation that must be validated empirically. Specifically, we first evaluate the unshrunk 4-probe proposals $\{R_m\}_{m=1}^4$ at $\phi_0$ (breaking circular dependence between gating and warping), compute mean $\bar{R}$, signal energy $\widehat{S} = \normw{\bar{R}}^2$, epistemic variance $v = \frac{1}{4}\sum_{m=1}^4 \normw{R_m - \bar{R}}^2$, and training-fold regularized Mahalanobis distance $d_M(x)$ with quantile threshold $\tau$, yielding
+\begin{equation}
+  \lambda_{\mathrm{JS}}(x) = \frac{\widehat{S}}{\widehat{S} + \gamma_0 v + \gamma_1 s_{\mathrm{tr}}^2 [d_M(x) - \sqrt{\tau}]_+^2 + 10^{-10}},
+  \label{eq:js_gate}
+\end{equation}
+where $s_{\mathrm{tr}}^2 > 0$ is the training-fold OOF prior residual MSE. After selecting the best checkpoint on validation loss, $(\gamma_0, \gamma_1)$ are selected strictly on the validation split over a fixed $3\times 3$ grid. Bounded outputs ensure $\lambda_{\mathrm{JS}} = O(d_M^{-2}) \to 0$ as $d_M \to \infty$, guaranteeing exact asymptotic fallback to $p(s,x)$. \emph{Falsifiable identifiability boundary:} if two worlds share identical visible inputs $x$ while differing in an unobserved latent forcing, any deterministic predictor must output identical $v$ and $\lambda_{\mathrm{JS}}$; conversely, perturbing the visible prior while holding summary $s_{\mathrm{sup}}$ fixed shifts $v$ and $\lambda_{\mathrm{JS}}$.
+
+\subsection{Gauge-Consistent Orthogonal Conservation-Flux Decomposition}
+\label{sec:method_gauge}
+
+Let $\phi = \mathrm{id} + \lambda_{\mathrm{JS}}(\phi_0 - \mathrm{id})$ and $h = p\circ\phi + \lambda_{\mathrm{JS}}\bar{R}_\phi$, where $\bar{R}_\phi$ is re-evaluated on the effective warp $\phi$. Define the weighted orthogonal projection $P_0 h = h - \ip{h}{1}$.
+
+\begin{theorem}[Gauge-Consistent Orthogonal Decomposition]
+\label{thm:gauge}
+For any normalized quadrature measure $w$ ($\ip{1}{1}=1$), any spatial field $h$, scalar flux $F$, and collapse amplitude $A_{\mathrm{eff}} = 1 - \lambda_{\mathrm{JS}}(1 - a_{\mathrm{floor}})C \in [0,1]$, the assembled field
+\begin{equation}
+  u = m + A_{\mathrm{eff}} P_0 h, \qquad m = \bar{p} + \lambda_{\mathrm{JS}} F,
+  \label{eq:gauge}
+\end{equation}
+satisfies $\ip{P_0 h}{1} \equiv 0$ and $\ip{u}{1} \equiv \bar{p} + \lambda_{\mathrm{JS}} F$ identically. In closed conserved systems ($F\equiv 0$), $\ip{u}{1} \equiv \bar{p}$ regardless of warping, collapse amplitude, or residual magnitude. In open-flux systems, setting $b = \ip{\bar{R}_\phi}{1}$ and $F = M\tanh((b+\delta_\theta)/M)$ provides a direct gradient path from residual DC energy into the flux head while bounding $|F| < M$.
+\end{theorem}
+
+Here $a_{\mathrm{floor}} = \sigma(\theta_{\mathrm{fl}})$ (initialized at $0.5$) is a free learnable collapse floor, and tasks without winter density inversion set \texttt{has\_inversion\_regime=False}, fixing the inversion multiplier in $C$ to $1$ with zero gradient leakage.
+
+\paragraph{Exact Analytical Meter-Depth Quadrature for Lakes.} Lake profiles are linearly reconstructed in log-depth $u(z) = \log(1 + z/a)/D$ across nodes $\{z_j\}$ spanning $[0, 500\,\mathrm{m}]$. Integrating the right hat basis over physical meter depth $[z_j, z_j + l]$ ($l = \min(\max(H-z_j,0), z_{j+1}-z_j)$, $b=a+z_j$, $t=l/b$, $q=\log(1+(z_{j+1}-z_j)/b)$) yields
+\begin{equation}
+  I_R = \frac{b\big[(1+t)\log(1+t) - t\big]}{q}, \qquad I_L = l - I_R,
+\end{equation}
+computed in \texttt{fp64} with a Taylor expansion for small $t$ to avoid catastrophic cancellation, then normalized by $\min(H, 500\,\mathrm{m})$. (Across 13,209 lake groups, one test group \texttt{12174} has $H\!=\!514\,\mathrm{m}\!>\!500\,\mathrm{m}$ and is clamped at the $500\,\mathrm{m}$ boundary; post-hoc temperature clipping $[-0.2, 42]^\circ\mathrm{C}$ is applied only during benchmark evaluation.)
+
+\paragraph{Nested OOF Prior Cross-Fitting and Entity Isolation.} Under fixed full-rank design $X$ with $\operatorname{Cov}(\epsilon\mid X)=\sigma^2 I$, in-sample OLS exhibits expected test-minus-train MSE optimism $2\sigma^2 d/n$ (and exact $\sigma^2[d/n + d/(n-d-1)]$ under i.i.d.\ Gaussian random design for $n>d+1$; Appendix~\ref{app:proofs}). To prevent Stage-2 residual networks from overfitting optimistic in-sample priors, every benchmark fits Stage-1 physical priors strictly via 4-fold inner OOF cross-fitting inside training entities only, followed by a full training-split refit for validation and test splits. On \texttt{GlobalLakeBench-13K}, we merge all station groups sharing non-empty \texttt{hl\_hylak\_id} \citep{messager2016hydrolakes} prior to outer and inner splitting, enforcing zero known physical-lake leakage across train/val/test.
+
+\begin{algorithm}[t]
+\caption{CoRe-NO v3.1 Forward Pass \& Calibration}
+\label{alg:coreno}
+\begin{algorithmic}[1]
+  \STATE {\bfseries Input:} Causal $x=(F_{\le t_0}, u_0, z_{\mathrm{stat}}, s_{\mathrm{sup}}, p, \tilde{h})$, query $s$, quadrature $w$, closed flag, calibrated $(\gamma_0, \gamma_1)$.
+  \STATE Predict bounded $C^1$ spline proposal $\phi_0$ ($\Delta\phi_0 \ge 0.15/n$).
+  \STATE Pull back $[p, u_0]$ via $\phi_0^{-1}$; run 3-layer DepthFNO + 2nd-order diff to produce $M\!=\!4$ probe proposals $\{R_m\}$.
+  \STATE Compute $\bar{R}$, $\widehat{S}=\normw{\bar{R}}^2$, $v=\frac{1}{4}\sum_m\normw{R_m-\bar{R}}^2$, and $\lambda_{\mathrm{JS}}(x)$ via Eq.~\eqref{eq:js_gate} (validation-calibrated $(\gamma_0,\gamma_1)$).
+  \STATE Form effective warp $\phi = \mathrm{id} + \lambda_{\mathrm{JS}}(\phi_0 - \mathrm{id})$ and evaluate $h = p\circ\phi + \lambda_{\mathrm{JS}}\bar{R}_\phi$ at query $\xi = \phi(s)$.
+  \STATE Project $P_0 h = h - \ip{h}{1}$; set $F \equiv 0$ if closed else $F = M\tanh((\ip{\bar{R}_\phi}{1}+\delta_\theta)/M)$.
+  \STATE Return $u(s) = (\bar{p} + \lambda_{\mathrm{JS}} F) + A_{\mathrm{eff}} P_0 h$.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig2_theory_and_pdebench.pdf}
+  \vspace{-1.0em}
+  \caption{\textbf{Theory verification and cross-regime PDEBench Pareto frontier.} (\textbf{a})~Theorem~\ref{thm:transport} transport sweep ($K\!\in\!\{2,4,8,12\}$): Pullback-FNO achieves $2.06\times$ lower RMSE than Eulerian-FNO at $K\!=\!12$ (slope $-0.271$ vs.\ $-0.132$), alongside fp64 Theorem~\ref{thm:gauge} invariants ($1.11\!\times\!10^{-16}$ closed, $1.39\!\times\!10^{-16}$ open, $4.16\!\times\!10^{-17}$ log-depth quad.). (\textbf{b})~Official Causal PDEBench 1,024-node frontier: DeepONet-PR degrades on shocked Burgers ($0.166$), whereas FNO/APHYNITY full-prior baselines degrade $2.4\times$--$3.0\times$ on DiffSorp; CoRe-NO v3.1 occupies the Pareto-optimal corner.}
+  \label{fig:theory_pdebench}
+  \vspace{-0.8em}
+\end{figure*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experimental Evaluation}
+\label{sec:exp}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+We evaluate CoRe-NO v3.1 across six benchmarks spanning controlled synthetic PDEs, Official Causal PDEBench \citep{takamoto2022pdebench}, and real-world entity-isolated \texttt{GlobalLakeBench-13K}. Every model is trained with 3 seeds $(13, 29, 47)$ under matched budgets; we report both 3-seed ensemble and single-seed metrics alongside paired bootstrap 95\% CIs. Crucially, to ensure equal-information comparisons, we construct \emph{full-prior controls} (\texttt{Localized-FNO-PR}, \texttt{APHYNITY-FullPrior}, \texttt{ProbConserv-FullPrior}) receiving the identical OOF physical prior field, hysteresis channels, and causal inputs as CoRe-NO, alongside single-switch ablations sharing the exact v3.1 backbone (including \texttt{Abl\_StaticDistGate} and re-run \texttt{CoReNO\_v2\_StaticGate}). Automated unit tests (\texttt{5/5} core invariants + \texttt{8/8} lake suite tests) pass on both local RTX 4060 and remote RTX 5090 CUDA (Appendix~\ref{app:repro}).
+
+\subsection{Empirical Verification of Theorems 1--3}
+\label{sec:exp_theory}
+
+Figure~\ref{fig:theory_pdebench}(a) validates our theoretical mechanisms on standalone diagnostics:
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:transport} (Transport Control).} Across six front-sharpness and displacement settings on a matched 2-layer FNO with known template/shift, increasing modes $K\!=\!2\!\to\!12$ lowers Eulerian-FNO mean RMSE from $0.05640$ to $0.04353$ (descriptive log-slope $-0.132$) versus Pullback-FNO from $0.04045$ to $0.02114$ (slope $-0.271$, \textbf{$2.06\times$ lower error} at $K\!=\!12$; sharpest front MAE $0.02620\!\to\!0.01767$, peak gradient ratio $0.339\!\to\!0.488$).
+  \item \textbf{Theorem~\ref{thm:risk} (Identifiability Boundary \& Shift Sweep).} Perturbing an unobserved bottom heat source changes target profiles by $1.7500$ RMSE while inducing exactly $0.0$ change in visible inputs, $v$, and $\lambda_{\mathrm{JS}}$ (confirming the identifiability boundary). Holding support summary $s_{\mathrm{sup}}$ fixed while perturbing the visible prior shifts epistemic disagreement by max $4.71\!\times\!10^{-4}$ and $\lambda_{\mathrm{JS}}$ by max $0.02610$. Honestly, on the fixed-coefficient synthetic shift sweep at extreme $\delta\!=\!4.0$, uncalibrated v3.1 ($1.4034$ RMSE / $2.3047$ CVaR10) trails the static gate ($1.2125 / 2.0397$), motivating validation calibration.
+  \item \textbf{Theorem~\ref{thm:gauge} (fp64 Conservation \& Quadrature).} Across five lake depths in \texttt{fp64}, open-flux and closed-flux conservation identities hold to $1.39\!\times\!10^{-16}$ and $1.11\!\times\!10^{-16}$ (with identically $0.0$ closed flux magnitude), and analytical log-depth quadrature matches closed-form integration to $4.16\!\times\!10^{-17}$.
+\end{itemize}
+
+\subsection{Official Causal PDEBench (64-Node \& $16\times$ Native-1024 Output Grid)}
+\label{sec:exp_pdebench}
+
+\input{tables/tab1_pdebench}
+
+We evaluate 25 models (24 learned + \texttt{PurePhysics}) on two Official PDEBench \citep{takamoto2022pdebench} tasks on an RTX 5090 (1,500 steps/seed, batch size 256): \textbf{1D Diffusion-Sorption} (open flux; OOD-Init tail, OOD-Time extrapolation, and OOD-Joint splits) and \textbf{1D Burgers OOD-$\nu$} (closed periodic conservation; trained on $\nu\!\in\!\{0.1, 0.01\}$ and tested zero-shot on shocked $\nu\!=\!0.001$). Automated bytewise causal tamper checks confirm \texttt{tamper\_max\_diff} $= 0.0$ across all 7 input channels, and SHA-256 initial-condition split intersections are $0$ across all role pairs (728 DiffSorp and 1,200 Burgers training ICs each receive exactly one inner OOF prior). All learning models receive the shared causal 1,024-node native IC inside \texttt{static\_inv} (\texttt{static\_dim}$=1090$), while target output supervision is restricted strictly to 64 coarse nodes; we evaluate both 64-node test grids and zero-shot 1,024-node native HDF5 output grids ($16\times$ output super-resolution). Note that 64-node \texttt{rmse} computes trajectory-level space-time RMS, whereas \texttt{native\_1024\_rmse} computes per-timestep spatial RMS matching 64-node \texttt{PDEBench\_RMSE}.
+
+Table~\ref{tab:pdebench} and Figure~\ref{fig:theory_pdebench}(b) highlight a decisive cross-regime advantage (full 25-model results in Appendix~\ref{app:pdebench}):
+\begin{itemize}
+  \item \textbf{1D Burgers OOD-$\nu$ (Strongest Result).} On 64-node evaluation, CoRe-NO v3.1 achieves $0.0527$ ID and $0.1258$ OOD-$\nu$ RMSE—a \textbf{32/32 pointwise significant clean sweep} over all 16 external and full-prior baselines (including \texttt{Localized-FNO-PR} $0.1361$, \texttt{FNO-PR} $0.1369$, \texttt{APHYNITY-FullPrior} $0.1406$, \texttt{ProbConserv-FullPrior} $0.1575$, and \texttt{DeepONet-PR} $0.1773$), with $0.0000$ ground-truth moment MAE (unrounded $[4.34\!\times\!10^{-7}, 6.06\!\times\!10^{-7}]$). On the 1,024-node output grid, CoRe-NO achieves $0.0467$ ID and $0.1168$ OOD-$\nu$ (\texttt{nRMSE} $0.3048$)—\textbf{32/32 point wins} over all 16 external baselines (aligned 64-node \texttt{PDEBench\_RMSE}: $0.0468 / 0.1155$, confirming stable $16\times$ resolution retention; \#4 ID / \#3 OOD-$\nu$ overall including ablations). Removing orthogonal projection (\texttt{Abl\_wo\_OrthoProj}) degrades OOD-$\nu$ by $+0.0073^\dagger$ ($0.1331$) and breaks conservation ($0.0090$ moment MAE); removing hysteresis ($+0.0026^\dagger$) and warping ($+0.0013^\dagger$) also significantly hurt. \emph{Honest caveat:} \texttt{Abl\_StaticDistGate} reaches $0.1202$ ($1024$: $0.1122$), outperforming dynamic gating by $0.0057$ on this pure viscosity shift.
+  \item \textbf{1D DiffSorp (Open Flux).} CoRe-NO v3.1 slashes OOD-Joint RMSE by \textbf{$-29.3\%$ vs.\ causal v2} ($0.0116\!\to\!0.0082$), ranks \textbf{\#1 among all 16 external learning baselines} on 64-node ID ($0.0053$), 64-node OOD-Init ($0.0061$), and 1,024-node OOD-Init ($0.0047$; \#4 overall behind three same-backbone ablations $0.00462$--$0.00466$), and outperforms all 15 non-DeepONet external baselines on OOD-Joint by \textbf{$2.1\times$--$5.95\times$} (\texttt{Operator\_ProbConserv} $0.0488 / 0.0082 = 5.95\times$). Here the dynamic risk gate decisively beats \texttt{Abl\_StaticDistGate} by \textbf{$-16.3\%$} ($0.0082$ vs.\ $0.0098$, CVaR10 $0.0109$ vs.\ $0.0174$). \texttt{DeepONet-PR} edges out CoRe-NO by $0.0001$ on 64-node OOD-Joint ($0.0081$, though CoRe-NO has lower moment MAE $0.0034$ vs.\ $0.0042$), while collapsing on shocked Burgers ($0.1773$).
+\end{itemize}
+
+\subsection{Entity-Isolated GlobalLakeBench-13K}
+\label{sec:exp_lake}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.89\textwidth]{figures/fig3_lake_ood_forest.pdf}
+  \vspace{-1.0em}
+  \caption{\textbf{GlobalLakeBench-13K entity-isolated spatial OOD evaluation.} (\textbf{a})~2.5$^\circ$ cell cluster-paired 95\% CIs on \texttt{loco\_europe} (Tier-1 macro RMSE, 121 groups / 35 cells): CoRe-NO v3.1 achieves 19/19 point wins and 11 cluster-significant wins ($^*$), including primary \texttt{FNO-PR} ($-0.074^\circ$C$^*$), \texttt{Abl.\ StaticDistGate} ($-0.107^\circ$C$^*$), and \texttt{CoRe-NO v2} ($-0.257^\circ$C$^*$). (\textbf{b})~ID-to-spatial-OOD reversal: modest ID gaps on \texttt{outer4} invert into consistent Tier-1 advantages across both \texttt{loco\_europe} and \texttt{loco\_southhem}.}
+  \label{fig:lake_ood}
+  \vspace{-0.8em}
+\end{figure*}
+
+\input{tables/tab2_lake}
+\input{tables/tab3_local}
+
+We evaluate 20 models (17 neural + 3-seed symmetry-invariant \texttt{XGBHuber} + \texttt{PurePhysics} + \texttt{Classical\_1D\_PDE}; 5,000 steps/seed, batch size 2,048 on dual RTX 5090s) on \texttt{GlobalLakeBench-13K} (13,209 station groups, 8,393 distinct non-empty \texttt{hl\_hylak\_id} physical lakes, 5.62M native-depth observations). Every suite enforces zero \texttt{hl\_hylak\_id} intersection across train/val/test and all 4 inner Stage-1 OOF fits (384 training station groups per fit; \texttt{pre\_weather\_reference\_profiles} $=0$), evaluated via 10,000-resample 2.5$^\circ$ weather-cell cluster-paired bootstrap CIs (pointwise two-sided 95\%, unadjusted; full 20-model tables with both \texttt{ens3} and single-seed \texttt{s13} CIs in Appendix~\ref{app:lake}).
+
+Table~\ref{tab:lake} and Figure~\ref{fig:lake_ood} reveal a striking \textbf{ID-to-spatial-OOD generalization reversal}:
+\begin{itemize}
+  \item \textbf{Continent-Out OOD (\texttt{loco\_europe}, 121 Tier-1 groups / 35 cells).} CoRe-NO v3.1 achieves \textbf{$2.6088^\circ$C} Tier-1 RMSE—\textbf{19/19 point wins} across the entire benchmark (11 cluster-significant wins including historical v2; 18/18 and 10 significant wins excluding v2). Notably, CoRe-NO significantly beats the pre-specified primary baseline \texttt{FNO-PriorResidual} ($-0.0740^\circ$C $[-0.1595,-0.0018]$), \texttt{Localized-FNO-PR} ($-0.1679^\circ$C$^\dagger$), \texttt{DeepONet-PR} ($-0.1444^\circ$C$^\dagger$), \texttt{APHYNITY-Hybrid} ($-0.1694^\circ$C$^\dagger$), \texttt{ProbConserv-FullPrior} ($-0.2386^\circ$C$^\dagger$), \texttt{CoRe-NO v2} ($-0.2568^\circ$C$^\dagger$), and \texttt{Abl\_StaticDistGate} ($-0.1066^\circ$C $[-0.1819,-0.0109]^\dagger$; single-seed \texttt{s13}: $-0.1195^\circ$C$^\dagger$). All 7 structural ablations degrade Tier-1 RMSE, and removing \texttt{OrthoProj} spikes All-Lake RMSE by $+0.3069^\circ$C$^\dagger$. \emph{Honest nuance:} On sparse shallow lakes dominating \texttt{loco\_europe} All-Lake RMSE ($2.5352^\circ$C), \texttt{PurePhysics} ($2.2580^\circ$C) and \texttt{APHYNITY-FullPrior} ($2.3440^\circ$C) remain stronger.
+  \item \textbf{Hemisphere-Out OOD (\texttt{loco\_southhem}, 58 Tier-1 groups / 17 cells).} CoRe-NO v3.1 achieves \textbf{$1.8310^\circ$C} ($-0.1982^\circ$C vs.\ v2; All-Lake cluster win $-0.1535^\circ$C$^\dagger$), sweeping \textbf{11/11 external and full-prior baselines} on Tier-1 point estimates (significant wins over \texttt{XGBHuber} $-0.6730^\circ$C$^\dagger$, \texttt{PurePhysics} $-1.3241^\circ$C$^\dagger$, and \texttt{Classical\_1D\_PDE} $-1.1251^\circ$C$^\dagger$). Critically, CoRe-NO significantly beats \texttt{Abl\_wo\_OrthoProj} on both Tier-1 ($-0.1192^\circ$C $[-0.2546,-0.0231]^\dagger$) and All-Lake RMSE ($-0.1038^\circ$C$^\dagger$), confirming the value of gauge-consistent open-flux decomposition on real geophysical OOD data.
+  \item \textbf{Entity-Isolated ID (\texttt{outer4}, 1,058 Tier-1 groups / 100 cells).} CoRe-NO achieves $2.1229^\circ$C Tier-1 RMSE—eliminating v2's $+0.0401^\circ$C$^\ddagger$ blind-\texttt{OrthoProj} Tier-1 penalty (now $+0.0173^\circ$C tie) and significantly beating \texttt{XGBHuber} ($-0.0576^\circ$C$^\dagger$; Turnover F1 $+0.196^\dagger$) and \texttt{ProbConserv-LM} ($-0.0751^\circ$C$^\dagger$). On this ID fold, \texttt{TCN-PR} ($2.0753^\circ$C), \texttt{APHYNITY-FullPrior} ($2.0990^\circ$C), and \texttt{FNO-PR} ($2.0996^\circ$C) hold slight cluster-significant ID edges ($+0.023$--$0.048^\circ$C), before CoRe-NO reverses all three on both spatial OOD suites. Including non-Tier-3A false positives (32 extra FPs in \texttt{outer4}) lowers CoRe-NO strict Turnover F1 from $0.4899$ (Tier-3A) to $0.4681$ (All-Lake), both reported transparently.
+\end{itemize}
+
+\subsection{Controlled Synthetic Regime-Switching PDE Suite}
+\label{sec:exp_local}
+
+We evaluate 24 models on three synthetic forced PDEs on an RTX 4060 (1,000 steps/seed, batch 128, $d\!=\!96$, 50 ID / 50 OOD systems; simultaneous 95\% CIs over \texttt{sim-27} main controls and \texttt{sim-69} all-model families; Appendix~\ref{app:local}): \textbf{Bench1} (Forced Conv-Diff), \textbf{Bench2} (Two-Phase Stefan), and \textbf{Bench3} (Forced Burgers). Table~\ref{tab:local} shows clear v3.1 gains with honest trade-offs:
+\begin{itemize}
+  \item \textbf{Bench1:} v3.1 reaches $1.7974$ OOD RMSE ($-0.3569^\dagger$ vs.\ v2, $-0.2274^\dagger$ vs.\ v3.0), wins \textbf{6/6} re-trained ablations (4 simultaneous \texttt{WIN*}, incl.\ $-0.2325^\dagger$ vs.\ \texttt{Abl\_StaticDistGate} and $-0.1671^\dagger$ vs.\ \texttt{Abl\_wo\_Warp}), achieves a \textbf{simultaneous 95\% CI win} over \texttt{Localized-FNO-PR} ($1.9409$, $-0.1435 [-0.2012,-0.0858]$), and ties \texttt{APHYNITY-Hybrid} ($1.7373$).
+  \item \textbf{Bench2:} v3.1 cuts OOD RMSE from v2 $2.0295\!\to\!1.7235$ ($-0.3060^\dagger$; ID $0.0835$), significantly beats \texttt{Abl\_wo\_OrthoProj} ($-0.0611^\dagger$) and \texttt{Abl\_StaticDistGate} ($-0.2582^\dagger$), and matches \texttt{FNO-PR} ($1.7251$), while trailing \texttt{APHYNITY-FullPrior} ($1.6054$, $+0.1181^\ddagger$).
+  \item \textbf{Bench3:} v3.1 cuts ID RMSE ($0.1070\!\to\!0.0652$) and beats \texttt{Abl\_wo\_SupportGate} ($0.4210^\dagger$), \texttt{Abl\_StaticDistGate} ($0.4054$), and \texttt{Abl\_wo\_Warp} ($0.4053$), while trailing v3.0 ($0.3807$, $+0.0177^\ddagger$) and \texttt{APHYNITY-FullPrior} ($0.3724$).
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:limitations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\paragraph{Cross-Benchmark Ablation Synthesis.} Across six diverse PDE and geophysical benchmarks, no single baseline matches CoRe-NO v3.1's cross-regime consistency: \texttt{DeepONet-PR} excels on smooth DiffSorp ($0.0081$) but degrades on Burgers ($0.1773$) and Lake OOD ($2.753^\circ$C / $2.031^\circ$C); \texttt{APHYNITY-FullPrior} leads synthetic Stefan/Forced-Burgers ($1.605 / 0.372$) but trails CoRe-NO by $2.2\times$ on DiffSorp ($0.0177$) and significantly on Official Burgers ($0.1406$); and \texttt{FNO-PR} trails significantly on DiffSorp, Burgers, Bench1, and \texttt{loco\_europe}. Our ablations confirm that the gauge-consistent orthogonal projection delivers significant OOD gains on Official Burgers ($-0.0073^\dagger$), Stefan ($-0.0611^\dagger$), and \texttt{loco\_southhem} ($-0.1192^\dagger$), while the dynamic epistemic risk gate beats static distance gating significantly on DiffSorp ($-16.3\%$), Bench1 ($-0.233^\dagger$), Bench2 ($-0.258^\dagger$), and \texttt{loco\_europe} ($-0.107^\circ$C$^\dagger$).
+
+\paragraph{Honest Limitations and Future Work.} Rigorous auditing exposes six boundaries scoping our claims:
+(1)~\emph{Collapse Recall (Bench1):} despite strong OOD RMSE ($1.7974$) and Front MAE ($0.0666$), v3.1 detects only $58/974$ OOD collapse profiles (Collapse F1 $= 0.108$, Event F1 $= 0.037$, vs.\ v2's $0.730$).
+(2)~\emph{Gate Calibration:} \texttt{Abl\_StaticDistGate} ($0.1202$) beats dynamic gating ($0.1258$) on Burgers OOD-$\nu$, and Lake mean test $\lambda_{\mathrm{JS}}$ stays $0.996$--$0.999$ (audited up to 16,384 profiles/split), motivating full-entity quantile audits.
+(3)~\emph{Attribution:} hysteresis standardization, learnable $a_{\mathrm{floor}}$, and $\lambda_{\mathrm{act}}\!=\!0.015$ were added jointly in v3.1; an isolated $\lambda_{\mathrm{act}}\!=\!0$ switch is needed to separate individual gains.
+(4)~\emph{1,024-Node Controls:} all PDEBench models share the 1,024-node causal IC and paired CIs use 64-node trajectories; 64-only IC runs, native paired CIs, and fine-grid FNO controls on unseen ICs remain valuable.
+(5)~\emph{Outer Folds \& Test Reuse:} Lake evaluates \texttt{outer4} plus both LOCO suites (leaving \texttt{outer0}--\texttt{outer3} for 5-fold OOF), and synthetic/PDEBench splits were reused across v2$\to$v3 development.
+(6)~\emph{Domain Boundaries:} lake quadrature spans $[0,500\,\mathrm{m}]$ (one test group \texttt{12174} is $514\,\mathrm{m}$), $[-0.2,42]^\circ$C clipping sits outside conservation, and duplicate depths trigger divide-by-zero warnings in external \texttt{scan.py}, warranting deduplicated sensitivity checks.
+
+\paragraph{Conclusion.} CoRe-NO v3.1 shows that coupling invertible Lagrangian registration, validation-calibrated epistemic shrinkage, and gauge-consistent orthogonal flux decomposition yields a unified neural operator spanning smooth sorption, shocked conservation laws, and continental geophysical inversion under strictly leak-free protocols.
+
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% IMPACT STATEMENT (REQUIRED BY ICML 2026, BEFORE REFERENCES, DOES NOT COUNT TOWARD 8-PAGE LIMIT)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Impact Statement}
+
+This paper advances scientific machine learning and physics-guided neural operator methodology, with concrete validation on forced PDEs and global lake thermal-profile reconstruction. Accurate, conservation-consistent, and OOD-aware reconstruction of lake thermal structure and mixing regimes can support ecological forecasting, drinking-water management, and climate-impact assessment across under-monitored regions (such as the Southern Hemisphere and alpine basins). Conversely, over-reliance on automated environmental forecasts in data-sparse regimes carries risk if epistemic uncertainty is miscalibrated; our explicit identifiability boundary analysis, OOD prior-fallback design, and transparent reporting of failure modes (e.g., collapse-event recall and sparse-lake errors) are intended to mitigate misuse in high-stakes scientific deployment.
+
+\section*{Reproducibility and Software}
+In compliance with ICML double-blind policy, all source code, automated unit tests, deterministic synthetic PDE generators, theorem verification scripts, entity-isolation manifests, and programmatic figure/table generation scripts are provided in the anonymized supplementary package and will be released publicly upon acceptance.
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\appendix
+\onecolumn
+
+\section{Complete Mathematical Proofs and Derivations}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:transport} (Kolmogorov Linear Width vs.\ Monotone Pullback)}
+\begin{proof}
+Partition $[a,b] \subset (0,1)$ into $2n$ disjoint subintervals $I_j = [t_{j-1}, t_j]$ of equal length $h = (b-a)/(2n)$, where $t_j = a + jh$ for $j=0,\dots,2n$. For each $j \in \{1,\dots,2n\}$, define $e_j = h^{-1/2}\mathbf{1}_{I_j} = h^{-1/2}(f_{t_j} - f_{t_{j-1}})$. Because the intervals $I_j$ are disjoint, $\{e_j\}_{j=1}^{2n}$ is an orthonormal set in $L^2[0,1]$. Let $P_V$ denote the orthogonal projection onto any fixed $n$-dimensional linear subspace $V \subset L^2[0,1]$. Expanding $\sum_{j=1}^{2n} \|P_V e_j\|_2^2 = \operatorname{tr}(P_V \sum_j e_j e_j^*) \le \operatorname{tr}(P_V) = n$, there exists an index $j^*$ such that $\|P_V e_{j^*}\|_2^2 \le 1/2$, whence
+\[
+  \inf_{v \in V} \|e_{j^*} - v\|_2 = \|(I - P_V) e_{j^*}\|_2 \ge \frac{1}{\sqrt{2}}.
+\]
+Multiplying by $\sqrt{h}$ gives $\inf_{v \in V} \|(f_{t_{j^*}} - f_{t_{j^*-1}}) - v\|_2 \ge \sqrt{h/2} = \frac{\sqrt{b-a}}{2\sqrt{n}}$. Since $V$ is a linear subspace, for any $v_1, v_2 \in V$ we have $v_1 - v_2 \in V$, so the triangle inequality yields
+\[
+  \|f_{t_{j^*}} - v_1\|_2 + \|f_{t_{j^*-1}} - v_2\|_2 \;\ge\; \|(f_{t_{j^*}} - f_{t_{j^*-1}}) - (v_1 - v_2)\|_2 \;\ge\; \frac{\sqrt{b-a}}{2\sqrt{n}}.
+\]
+Taking infima over $v_1, v_2 \in V$ implies $\max_{t \in \{t_{j^*-1}, t_{j^*}\}} \inf_{v \in V} \|f_t - v\|_2 \ge \frac{\sqrt{b-a}}{4\sqrt{n}}$.
+
+Conversely, for any $t \in (0,1)$, define the piecewise-linear strictly increasing bijection $\phi_t(s) = \frac{s}{2t}$ for $s \in [0,t]$ and $\phi_t(s) = \frac{1}{2} + \frac{s-t}{2(1-t)}$ for $s \in [t,1]$ (or any smooth increasing $C^\infty$ diffeomorphism passing through $(0,0), (t,1/2), (1,1)$). Because $\phi_t$ is strictly increasing with $\phi_t(t) = 1/2$, $\phi_t(s) \le 1/2 \iff s \le t$, hence $(f_{1/2}\circ\phi_t)(s) = f_t(s)$ for all $s \in [0,1]$.
+\end{proof}
+
+\paragraph{Spline Monotonicity and Minimal-Action Interpretation.} On each interval $[x_k, x_{k+1}]$ with positive secant slope $S_k = \Delta y_k / \Delta x_k > 0$ and strictly positive endpoint derivatives $L_k, R_k > 0$ (defined at interior knots via harmonic mean of adjacent secants), the rational-quadratic spline \citep{durkan2019nsf} has derivative
+\[
+  \frac{d\phi}{ds} = \frac{S_k^2 \big[R_k \xi^2 + 2 S_k \xi(1-\xi) + L_k (1-\xi)^2\big]}{\big[S_k + (R_k + L_k - 2 S_k)\xi(1-\xi)\big]^2} > 0, \qquad \xi \in [0,1],
+\]
+which matches $L_k$ at $\xi=0$ and $R_k$ at $\xi=1$, guaranteeing global $C^1$ continuity and an analytic closed-form quadratic inverse. Under the linear path $\phi_\tau(s) = (1-\tau)s + \tau\phi_0(s)$ ($\tau \in [0,1]$), $\int_0^1 \normw{\partial_\tau \phi_\tau}^2 d\tau = \normw{\phi_0 - \mathrm{id}}^2$, giving the displacement term in Eq.~\eqref{eq:action} a discrete kinetic-energy interpretation.
+
+\subsection{Proof of Theorem~\ref{thm:risk} (Conditional Scalar Minimax Shrinkage)}
+\begin{proof}
+Fix $x$ and $g \in [0,1]$. Since $R = r + \eta$ with $\E[\eta \mid x] = 0$, expanding the weighted squared norm gives
+\[
+  \E\big[\normw{g R - r}^2 \mid x\big] = \E\big[\normw{(g-1)r + g\eta}^2 \mid x\big] = (1-g)^2 \normw{r}^2 + g^2 \E[\normw{\eta}^2 \mid x] \le (1-g)^2 S + g^2 V,
+\]
+because the cross term $2g(g-1)\ip{r}{\E[\eta\mid x]} = 0$. The upper bound is attained by choosing any deterministic $r$ with $\normw{r}^2 = S$ and independent symmetric noise $\eta = \pm \sqrt{V}\,e$ ($\normw{e}=1$) with equal probability $1/2$. Completing the square for $S+V > 0$:
+\[
+  (1-g)^2 S + g^2 V = (S+V)\!\left(g - \frac{S}{S+V}\right)^2 + \frac{SV}{S+V},
+\]
+which achieves its unique minimum $SV/(S+V)$ at $g_* = S/(S+V)$ with excess worst-case risk $(S+V)(g - g_*)^2$. Both endpoints $g=0$ (risk $S$) and $g=1$ (risk $V$) are strictly suboptimal whenever $S,V > 0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:gauge}, Analytical Log-Depth Quadrature, and Nested OLS Optimism}
+\begin{proof}
+Since $\ip{1}{1} = \sum_i w_i = 1$, $\ip{P_0 h}{1} = \ip{h - \ip{h}{1}\mathbf{1}}{1} = \ip{h}{1} - \ip{h}{1}\ip{1}{1} = 0$. Consequently,
+\[
+  \ip{u}{1} = \ip{m\mathbf{1} + A_{\mathrm{eff}} P_0 h}{1} = m\ip{1}{1} + A_{\mathrm{eff}}\ip{P_0 h}{1} = \bar{p} + \lambda_{\mathrm{JS}} F.
+\]
+Setting $F \equiv 0$ yields $\ip{u}{1} \equiv \bar{p}$ identically. On open-flux tasks, the orthogonal decomposition $L^2(w) = \operatorname{span}\{\mathbf{1}\} \oplus \operatorname{span}\{\mathbf{1}\}^\perp$ is a direct sum; given target flux $|F_*| < M$, the smooth bijection $F = M\tanh((b+\delta)/M)$ recovers $F_*$ at $\delta_* = M\operatorname{atanh}(F_*/M) - b$.
+
+\paragraph{Exact Analytical Meter-Depth Quadrature.} On segment $[z_j, z_{j+1}]$ of the lake log-depth grid $u(z) = \log(1+z/a)/D$, linear interpolation in $u$ defines the right hat basis $\psi_R(z) = \frac{\log(1 + (z-z_j)/b)}{q}$ where $b = a+z_j$ and $q = \log(1+(z_{j+1}-z_j)/b)$. Integrating in physical meters from $x=0$ to $l = \min(\max(H-z_j,0), z_{j+1}-z_j)$ via substitution $y = 1 + x/b$ (with $t = l/b$):
+\[
+  I_R = \frac{1}{q}\int_0^l \log\!\left(1 + \frac{x}{b}\right) dx = \frac{b}{q}\big[(1+t)\log(1+t) - t\big], \qquad I_L = \int_0^l (1-\psi_R(z_j+x))\,dx = l - I_R.
+\]
+Summing $I_L, I_R$ onto nodes $j, j+1$ and dividing by $\min(H, 500\,\mathrm{m})$ yields exact meter-depth weights for the piecewise log-depth reconstruction.
+
+\paragraph{Nested OOF Optimism Bias.} For fixed full-rank design $X \in \R^{n\times d}$ and $y = X\beta + \epsilon$ with $\E[\epsilon\mid X]=0$, $\operatorname{Cov}(\epsilon\mid X) = \sigma^2 I$, projection $P = X(X^\top X)^{-1}X^\top$ has $\operatorname{tr}(P)=d$. The expected in-sample training MSE is $\frac{1}{n}\E\|(I-P)\epsilon\|_2^2 = \sigma^2(1 - d/n)$, while expected MSE on an independent response $\tilde{y} = X\beta + \tilde{\epsilon}$ at the same design is $\frac{1}{n}\E\|P\epsilon - \tilde{\epsilon}\|_2^2 = \sigma^2(1 + d/n)$, giving exact optimism gap $2\sigma^2 d/n$. Under i.i.d.\ Gaussian random design $x_i \sim \mathcal{N}(0,\Sigma)$ with $n > d+1$, $\E[\tilde{x}^\top (X^\top X)^{-1} \tilde{x}] = \frac{d}{n-d-1}$ yields exact test-minus-train gap $\sigma^2\big[\frac{d}{n} + \frac{d}{n-d-1}\big]$, explaining the rapid divergence from $2\sigma^2 d/n$ at high $d/n$ verified in \texttt{theorem\_verification\_v3\_report.json}.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Leakage Audits, Causal Tamper Tests, and Physical Entity Isolation}
+\label{app:audits}
+
+\begin{itemize}
+  \item \textbf{Local Synthetic PDEs (\texttt{local\_3benchmarks\_v3\_data\_audit.json}).} Each benchmark generates 120 train, 30 val, 50 ID, and 50 OOD systems from deterministic seeds. All 4 inner OOF Stage-1 fits use 90 eligible (48 sampled) training systems and predict 30 disjoint held-out training systems, covering all 120 training systems exactly once; full-train Stage-1 refits use 48 of 120 training systems for val/ID/OOD. Zero cross-role fingerprint overlap and $0.0$ max tensor diff between rebuilt and cached datasets across all 6 tensor families.
+  \item \textbf{Official Causal PDEBench (\texttt{official\_pdebench\_causal\_v3\_report.json}).} Automated bytewise tamper audit mutates all non-initial target frames of 4 training trajectories and verifies $\max|\Delta \text{input}| = 0.0$ across all 7 input channels (\texttt{forcing\_seq}, \texttt{static\_inv}, \texttt{support\_vec}, \texttt{u0}, \texttt{phys\_grid}, \texttt{phys\_hyst}, \texttt{s\_query}) while targets change. SHA-256 IC hash intersections across all 6 role pairs (\texttt{train}, \texttt{val}, \texttt{id}, \texttt{ood}) are identically $0$ (including Burgers projected-IC checks). Note: \texttt{DiffSorp} intentionally evaluates paired ICs across \texttt{id}/\texttt{ood\_time\_extrap} and \texttt{ood\_init\_tail}/\texttt{ood\_joint}, and all learning models share the 1,024-node causal IC inside \texttt{static\_inv}.
+  \item \textbf{Entity-Isolated GlobalLakeBench-13K (\texttt{pretraining\_entity\_manifest\_v3.json}, \texttt{cache/nested\_v3/*/manifest.json}).} Across 13,209 station groups, 8,393 distinct non-empty \texttt{hl\_hylak\_id} physical lake keys (plus 4,367 null-key groups isolated individually and 28 fractional keys preserved) are grouped prior to splitting. Previously overlapping physical lakes \texttt{1188} (groups \texttt{12339}/\texttt{13207}) and \texttt{163937} (groups \texttt{12971}/\texttt{13231}) are now strictly confined to \texttt{outer0} and \texttt{outer3}. All three executed suites (\texttt{outer4}: 9,240/1,327/2,642; \texttt{loco\_europe}: 9,627/2,329/1,253; \texttt{loco\_southhem}: 10,526/2,554/129) verify \texttt{hl\_hylak\_id\_intersections} $= \{0,0,0\}$ across outer splits and all 4 inner OOF Stage-1 fits (384 training station groups per fit; \texttt{pre\_weather\_reference\_profiles} $= 0$).
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\section{Full Official Causal PDEBench v3.1 Results (25 Models)}
+\label{app:pdebench}
+
+\input{tables/tab_app_pdebench}
+\FloatBarrier
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\section{Full GlobalLakeBench-13K (20 Models) and Local Synthetic (24 Models) Results}
+\label{app:lake}
+
+\input{tables/tab_app_lake}
+\FloatBarrier
+
+\label{app:local}
+\input{tables/tab_app_local}
+\FloatBarrier
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\section{Hyperparameters, Unit Tests, and Reproducibility Checklist}
+\label{app:repro}
+
+\begin{table}[ht]
+\caption{Training hyperparameters, architectures, and compute summary across all six benchmarks.}
+\label{tab:hyperparams}
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Suite & Seeds & Steps / Seed & Batch & Width $d$ & LR & Hardware & Conservation Gauge \\
+\midrule
+Local Synthetic (Bench1--3) & 13, 29, 47 & 1,000 & 128 & 96 & $2.0\times 10^{-3}$ & RTX 4060 & Open Flux \\
+Official PDEBench DiffSorp & 13, 29, 47 & 1,500 & 256 & 128 & $2.0\times 10^{-3}$ & RTX 5090 & Open Flux \\
+Official PDEBench Burgers & 13, 29, 47 & 1,500 & 256 & 128 & $2.0\times 10^{-3}$ & RTX 5090 & Closed ($F\equiv 0$) \\
+GlobalLakeBench-13K (3 suites) & 13, 29, 47 & 5,000 & 2,048 & 128 & $2.0\times 10^{-3}$ & Dual RTX 5090 & Open Flux (Meter Quad.) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Automated Verification.} All invariants are continuously verified by two pytest suites:
+\begin{enumerate}
+  \item \texttt{tests/test\_coreno\_invariants.py} (\textbf{5/5 PASS}): \texttt{fp64} closed/open conservation ($\le 3.6\!\times\!10^{-15}$), strict diffeomorphism under extreme \texttt{bf16}/\texttt{fp32}/\texttt{fp64} logits, analytic bidirectional spline inversion, far-OOD physics fallback ($6.0\!\times\!10^{-14}$), zero output/gradient leakage for disabled inversion branch, minimal-action loss and depth-aligned probe fields, synthetic 1,024-node HDF5 loader causal tamper and SHA-256 rejection tests.
+  \item \texttt{tests/test\_lake\_suite\_locally.py} (\textbf{8/8 PASS}): exact longitude-shift and $\mathbb{Z}_2$ hemisphere reflection symmetry invariance ($0.0$ max diff), 2.5$^\circ$ cell cluster bootstrap, 8 mock nested entity-grouped suites with deliberate leakage rejection, analytical meter-depth quadrature accuracy, non-Tier-3A false-positive inclusion in All-Lake strict turnover F1, and training-entity hysteresis fitting.
+\end{enumerate}
+
+\end{document}

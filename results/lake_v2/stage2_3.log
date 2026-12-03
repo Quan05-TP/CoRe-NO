@@ -1,0 +1,513 @@
+LakeV2GPUBundle ready in 4.5s | forcing_ch=14 static_dim=26 support_dim=30
+
+=== 5-FOLD FAIR 3-SEED OOF: CoReNO (steps=5000, bs=2048, lr=0.002) ===
+  [CoReNO_f0_s13] DONE in 197.7s | best_val=2.7019
+  [CoReNO_f1_s13] DONE in 196.9s | best_val=2.6095
+  [CoReNO_f2_s13] DONE in 198.6s | best_val=2.9454
+  [CoReNO_f3_s13] DONE in 197.1s | best_val=2.2464
+  [CoReNO_f4_s13] DONE in 196.6s | best_val=2.5795
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [CoReNO_f0_s29] DONE in 189.6s | best_val=2.7542
+  [CoReNO_f1_s29] DONE in 198.0s | best_val=2.6849
+  [CoReNO_f2_s29] DONE in 270.1s | best_val=2.9838
+  [CoReNO_f3_s29] DONE in 500.1s | best_val=2.3670
+  [CoReNO_f4_s29] DONE in 609.8s | best_val=2.5076
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [CoReNO_f0_s47] DONE in 283.5s | best_val=2.7298
+  [CoReNO_f1_s47] DONE in 200.1s | best_val=2.6354
+  [CoReNO_f2_s47] DONE in 199.7s | best_val=2.8442
+  [CoReNO_f3_s47] DONE in 243.4s | best_val=2.2555
+  [CoReNO_f4_s47] DONE in 209.4s | best_val=2.6469
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: TCN (steps=5000, bs=2048, lr=0.002) ===
+  [TCN_f0_s13] DONE in 148.8s | best_val=2.5672
+  [TCN_f1_s13] DONE in 138.3s | best_val=2.6054
+  [TCN_f2_s13] DONE in 135.3s | best_val=3.0921
+  [TCN_f3_s13] DONE in 123.4s | best_val=2.1980
+  [TCN_f4_s13] DONE in 125.7s | best_val=2.5046
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [TCN_f0_s29] DONE in 126.5s | best_val=2.5646
+  [TCN_f1_s29] DONE in 139.5s | best_val=2.6292
+  [TCN_f2_s29] DONE in 137.2s | best_val=2.9762
+  [TCN_f3_s29] DONE in 137.9s | best_val=2.3481
+  [TCN_f4_s29] DONE in 127.6s | best_val=2.5142
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [TCN_f0_s47] DONE in 126.3s | best_val=2.5246
+  [TCN_f1_s47] DONE in 125.0s | best_val=2.5214
+  [TCN_f2_s47] DONE in 122.4s | best_val=3.1662
+  [TCN_f3_s47] DONE in 121.8s | best_val=2.2167
+  [TCN_f4_s47] DONE in 126.8s | best_val=2.5857
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: TCN_MultiTask (steps=5000, bs=2048, lr=0.002) ===
+  [TCN_MultiTask_f0_s13] DONE in 173.8s | best_val=2.5695
+  [TCN_MultiTask_f1_s13] DONE in 172.9s | best_val=2.5877
+  [TCN_MultiTask_f2_s13] DONE in 171.9s | best_val=3.1057
+  [TCN_MultiTask_f3_s13] DONE in 173.7s | best_val=2.2313
+  [TCN_MultiTask_f4_s13] DONE in 172.0s | best_val=2.5563
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [TCN_MultiTask_f0_s29] DONE in 173.4s | best_val=2.6022
+  [TCN_MultiTask_f1_s29] DONE in 172.6s | best_val=2.5830
+  [TCN_MultiTask_f2_s29] DONE in 174.2s | best_val=2.9640
+  [TCN_MultiTask_f3_s29] DONE in 172.9s | best_val=2.2840
+  [TCN_MultiTask_f4_s29] DONE in 165.4s | best_val=2.5395
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [TCN_MultiTask_f0_s47] DONE in 173.7s | best_val=2.5643
+  [TCN_MultiTask_f1_s47] DONE in 167.8s | best_val=2.5258
+  [TCN_MultiTask_f2_s47] DONE in 171.3s | best_val=3.1873
+  [TCN_MultiTask_f3_s47] DONE in 171.6s | best_val=2.1387
+  [TCN_MultiTask_f4_s47] DONE in 172.2s | best_val=2.5936
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: Mamba_MultiTask (steps=5000, bs=2048, lr=0.002) ===
+  [Mamba_MultiTask_f0_s13] DONE in 239.9s | best_val=2.5882
+  [Mamba_MultiTask_f1_s13] DONE in 235.9s | best_val=2.5703
+  [Mamba_MultiTask_f2_s13] DONE in 229.4s | best_val=3.1472
+  [Mamba_MultiTask_f3_s13] DONE in 235.0s | best_val=2.2382
+  [Mamba_MultiTask_f4_s13] DONE in 239.6s | best_val=2.5309
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Mamba_MultiTask_f0_s29] DONE in 238.9s | best_val=2.5764
+  [Mamba_MultiTask_f1_s29] DONE in 235.1s | best_val=2.6580
+  [Mamba_MultiTask_f2_s29] DONE in 235.5s | best_val=3.1093
+  [Mamba_MultiTask_f3_s29] DONE in 237.0s | best_val=2.2503
+  [Mamba_MultiTask_f4_s29] DONE in 239.8s | best_val=2.5463
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Mamba_MultiTask_f0_s47] DONE in 234.8s | best_val=2.5417
+  [Mamba_MultiTask_f1_s47] DONE in 212.0s | best_val=2.5796
+  [Mamba_MultiTask_f2_s47] DONE in 219.3s | best_val=3.3399
+  [Mamba_MultiTask_f3_s47] DONE in 239.2s | best_val=2.2816
+  [Mamba_MultiTask_f4_s47] DONE in 271.3s | best_val=2.6687
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: DeepONet (steps=5000, bs=2048, lr=0.002) ===
+  [DeepONet_f0_s13] DONE in 143.9s | best_val=2.5559
+  [DeepONet_f1_s13] DONE in 140.4s | best_val=2.5704
+  [DeepONet_f2_s13] DONE in 140.9s | best_val=2.9968
+  [DeepONet_f3_s13] DONE in 140.0s | best_val=2.2817
+  [DeepONet_f4_s13] DONE in 140.3s | best_val=2.5013
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [DeepONet_f0_s29] DONE in 140.5s | best_val=2.5822
+  [DeepONet_f1_s29] DONE in 140.1s | best_val=2.5960
+  [DeepONet_f2_s29] DONE in 140.1s | best_val=2.8776
+  [DeepONet_f3_s29] DONE in 140.2s | best_val=2.2689
+  [DeepONet_f4_s29] DONE in 140.8s | best_val=2.5600
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [DeepONet_f0_s47] DONE in 168.4s | best_val=2.5574
+  [DeepONet_f1_s47] DONE in 143.4s | best_val=2.6100
+  [DeepONet_f2_s47] DONE in 159.7s | best_val=2.9614
+  [DeepONet_f3_s47] DONE in 166.2s | best_val=2.2838
+  [DeepONet_f4_s47] DONE in 166.4s | best_val=2.5850
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: FNO1D (steps=5000, bs=2048, lr=0.002) ===
+  [FNO1D_f0_s13] DONE in 123.5s | best_val=2.5567
+  [FNO1D_f1_s13] DONE in 125.7s | best_val=2.6169
+  [FNO1D_f2_s13] DONE in 123.7s | best_val=3.0483
+  [FNO1D_f3_s13] DONE in 122.7s | best_val=2.2338
+  [FNO1D_f4_s13] DONE in 121.1s | best_val=2.6090
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [FNO1D_f0_s29] DONE in 121.9s | best_val=2.5825
+  [FNO1D_f1_s29] DONE in 122.3s | best_val=2.6044
+  [FNO1D_f2_s29] DONE in 122.7s | best_val=3.0240
+  [FNO1D_f3_s29] DONE in 122.0s | best_val=2.3029
+  [FNO1D_f4_s29] DONE in 453.4s | best_val=2.7048
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [FNO1D_f0_s47] DONE in 670.1s | best_val=2.5529
+  [FNO1D_f1_s47] DONE in 661.6s | best_val=2.5704
+  [FNO1D_f2_s47] DONE in 226.9s | best_val=3.0810
+  [FNO1D_f3_s47] DONE in 157.7s | best_val=2.2357
+  [FNO1D_f4_s47] DONE in 381.8s | best_val=2.6642
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: PatchTST (steps=5000, bs=2048, lr=0.002) ===
+/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  [PatchTST_f0_s13] DONE in 554.8s | best_val=2.6001
+  [PatchTST_f1_s13] DONE in 355.6s | best_val=2.6717
+  [PatchTST_f2_s13] DONE in 703.9s | best_val=3.1645
+  [PatchTST_f3_s13] DONE in 726.4s | best_val=2.2488
+  [PatchTST_f4_s13] DONE in 698.4s | best_val=2.7230
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  [PatchTST_f0_s29] DONE in 657.5s | best_val=2.6504
+  [PatchTST_f1_s29] DONE in 705.0s | best_val=2.7452
+  [PatchTST_f2_s29] DONE in 696.3s | best_val=2.7872
+  [PatchTST_f3_s29] DONE in 136.3s | best_val=2.1806
+  [PatchTST_f4_s29] DONE in 127.1s | best_val=2.6260
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+  [PatchTST_f0_s47] DONE in 133.4s | best_val=2.5741
+  [PatchTST_f1_s47] DONE in 129.6s | best_val=2.6417
+  [PatchTST_f2_s47] DONE in 132.2s | best_val=3.0054
+  [PatchTST_f3_s47] DONE in 130.6s | best_val=2.2326
+  [PatchTST_f4_s47] DONE in 131.1s | best_val=2.7096
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: PGNN_PhysLoss (steps=5000, bs=2048, lr=0.002) ===
+  [PGNN_PhysLoss_f0_s13] DONE in 224.4s | best_val=2.6648
+  [PGNN_PhysLoss_f1_s13] DONE in 222.8s | best_val=2.6117
+  [PGNN_PhysLoss_f2_s13] DONE in 224.1s | best_val=2.9576
+  [PGNN_PhysLoss_f3_s13] DONE in 211.5s | best_val=2.1532
+  [PGNN_PhysLoss_f4_s13] DONE in 211.0s | best_val=2.5738
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [PGNN_PhysLoss_f0_s29] DONE in 250.2s | best_val=2.6282
+  [PGNN_PhysLoss_f1_s29] DONE in 263.1s | best_val=2.6051
+  [PGNN_PhysLoss_f2_s29] DONE in 261.3s | best_val=2.9967
+  [PGNN_PhysLoss_f3_s29] DONE in 260.2s | best_val=2.2223
+  [PGNN_PhysLoss_f4_s29] DONE in 259.7s | best_val=2.5046
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [PGNN_PhysLoss_f0_s47] DONE in 258.2s | best_val=2.6128
+  [PGNN_PhysLoss_f1_s47] DONE in 256.2s | best_val=2.5790
+  [PGNN_PhysLoss_f2_s47] DONE in 257.4s | best_val=3.1822
+  [PGNN_PhysLoss_f3_s47] DONE in 251.5s | best_val=2.1717
+  [PGNN_PhysLoss_f4_s47] DONE in 254.4s | best_val=2.6064
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: Abl_wo_SupportGate (steps=5000, bs=2048, lr=0.002) ===
+  [Abl_wo_SupportGate_f0_s13] DONE in 213.7s | best_val=2.6590
+  [Abl_wo_SupportGate_f1_s13] DONE in 221.1s | best_val=2.6641
+  [Abl_wo_SupportGate_f2_s13] DONE in 221.4s | best_val=2.9929
+  [Abl_wo_SupportGate_f3_s13] DONE in 217.7s | best_val=2.3110
+  [Abl_wo_SupportGate_f4_s13] DONE in 221.2s | best_val=2.5119
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Abl_wo_SupportGate_f0_s29] DONE in 222.3s | best_val=2.7569
+  [Abl_wo_SupportGate_f1_s29] DONE in 223.2s | best_val=2.6795
+  [Abl_wo_SupportGate_f2_s29] DONE in 212.7s | best_val=3.1013
+  [Abl_wo_SupportGate_f3_s29] DONE in 219.6s | best_val=2.2531
+  [Abl_wo_SupportGate_f4_s29] DONE in 224.3s | best_val=2.5232
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Abl_wo_SupportGate_f0_s47] DONE in 223.6s | best_val=2.6635
+  [Abl_wo_SupportGate_f1_s47] DONE in 221.5s | best_val=2.6634
+  [Abl_wo_SupportGate_f2_s47] DONE in 219.7s | best_val=2.8069
+  [Abl_wo_SupportGate_f3_s47] DONE in 219.6s | best_val=2.3259
+  [Abl_wo_SupportGate_f4_s47] DONE in 219.5s | best_val=2.6150
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: Abl_wo_Physics (steps=5000, bs=2048, lr=0.002) ===
+  [Abl_wo_Physics_f0_s13] DONE in 218.6s | best_val=2.5346
+  [Abl_wo_Physics_f1_s13] DONE in 217.2s | best_val=2.6712
+  [Abl_wo_Physics_f2_s13] DONE in 221.6s | best_val=3.0854
+  [Abl_wo_Physics_f3_s13] DONE in 222.8s | best_val=2.2568
+  [Abl_wo_Physics_f4_s13] DONE in 222.9s | best_val=2.6210
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Abl_wo_Physics_f0_s29] DONE in 221.1s | best_val=2.5721
+  [Abl_wo_Physics_f1_s29] DONE in 216.7s | best_val=2.5959
+  [Abl_wo_Physics_f2_s29] DONE in 201.8s | best_val=2.8943
+  [Abl_wo_Physics_f3_s29] DONE in 189.8s | best_val=2.2900
+  [Abl_wo_Physics_f4_s29] DONE in 199.2s | best_val=2.6079
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Abl_wo_Physics_f0_s47] DONE in 203.9s | best_val=2.5762
+  [Abl_wo_Physics_f1_s47] DONE in 197.7s | best_val=2.6061
+  [Abl_wo_Physics_f2_s47] DONE in 205.2s | best_val=2.8444
+  [Abl_wo_Physics_f3_s47] DONE in 204.0s | best_val=2.2394
+  [Abl_wo_Physics_f4_s47] DONE in 202.0s | best_val=2.6576
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: Abl_wo_DiffeoHead (steps=5000, bs=2048, lr=0.002) ===
+/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/lowering.py:2412: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+  warnings.warn(
+  [Abl_wo_DiffeoHead_f0_s13] DONE in 203.6s | best_val=2.6319
+  [Abl_wo_DiffeoHead_f1_s13] DONE in 192.1s | best_val=2.6795
+  [Abl_wo_DiffeoHead_f2_s13] DONE in 182.1s | best_val=2.7359
+  [Abl_wo_DiffeoHead_f3_s13] DONE in 165.6s | best_val=2.3019
+  [Abl_wo_DiffeoHead_f4_s13] DONE in 161.1s | best_val=2.6270
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Abl_wo_DiffeoHead_f0_s29] DONE in 194.6s | best_val=2.6520
+  [Abl_wo_DiffeoHead_f1_s29] DONE in 199.7s | best_val=2.6616
+  [Abl_wo_DiffeoHead_f2_s29] DONE in 196.2s | best_val=3.0762
+  [Abl_wo_DiffeoHead_f3_s29] DONE in 197.3s | best_val=2.3036
+  [Abl_wo_DiffeoHead_f4_s29] DONE in 199.1s | best_val=2.5664
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Abl_wo_DiffeoHead_f0_s47] DONE in 198.2s | best_val=2.6522
+  [Abl_wo_DiffeoHead_f1_s47] DONE in 199.4s | best_val=2.6225
+  [Abl_wo_DiffeoHead_f2_s47] DONE in 198.6s | best_val=2.8292
+  [Abl_wo_DiffeoHead_f3_s47] DONE in 199.4s | best_val=2.2386
+  [Abl_wo_DiffeoHead_f4_s47] DONE in 199.1s | best_val=2.5652
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: Abl_wo_HystGate (steps=5000, bs=2048, lr=0.002) ===
+  [Abl_wo_HystGate_f0_s13] DONE in 189.4s | best_val=2.7315
+  [Abl_wo_HystGate_f1_s13] DONE in 172.6s | best_val=2.7397
+  [Abl_wo_HystGate_f2_s13] DONE in 171.8s | best_val=2.9231
+  [Abl_wo_HystGate_f3_s13] DONE in 171.1s | best_val=2.2397
+  [Abl_wo_HystGate_f4_s13] DONE in 170.9s | best_val=2.5368
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Abl_wo_HystGate_f0_s29] DONE in 169.2s | best_val=2.7078
+  [Abl_wo_HystGate_f1_s29] DONE in 169.9s | best_val=2.6923
+  [Abl_wo_HystGate_f2_s29] DONE in 171.3s | best_val=2.9713
+  [Abl_wo_HystGate_f3_s29] DONE in 172.4s | best_val=2.3466
+  [Abl_wo_HystGate_f4_s29] DONE in 169.9s | best_val=2.5467
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [Abl_wo_HystGate_f0_s47] DONE in 172.0s | best_val=2.6643
+  [Abl_wo_HystGate_f1_s47] DONE in 173.3s | best_val=2.6115
+  [Abl_wo_HystGate_f2_s47] DONE in 172.3s | best_val=2.8054
+  [Abl_wo_HystGate_f3_s47] DONE in 169.9s | best_val=2.2765
+  [Abl_wo_HystGate_f4_s47] DONE in 172.8s | best_val=2.6371
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: NaiveAdditiveHybrid (steps=5000, bs=2048, lr=0.002) ===
+  [NaiveAdditiveHybrid_f0_s13] DONE in 162.9s | best_val=2.6164
+  [NaiveAdditiveHybrid_f1_s13] DONE in 143.0s | best_val=2.6866
+  [NaiveAdditiveHybrid_f2_s13] DONE in 149.4s | best_val=2.9573
+  [NaiveAdditiveHybrid_f3_s13] DONE in 155.8s | best_val=2.1856
+  [NaiveAdditiveHybrid_f4_s13] DONE in 159.6s | best_val=2.5036
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [NaiveAdditiveHybrid_f0_s29] DONE in 157.9s | best_val=2.6596
+  [NaiveAdditiveHybrid_f1_s29] DONE in 159.6s | best_val=2.6535
+  [NaiveAdditiveHybrid_f2_s29] DONE in 155.7s | best_val=2.9791
+  [NaiveAdditiveHybrid_f3_s29] DONE in 158.6s | best_val=2.2684
+  [NaiveAdditiveHybrid_f4_s29] DONE in 158.3s | best_val=2.5918
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+  [NaiveAdditiveHybrid_f0_s47] DONE in 159.3s | best_val=2.6178
+  [NaiveAdditiveHybrid_f1_s47] DONE in 146.7s | best_val=2.6364
+  [NaiveAdditiveHybrid_f2_s47] DONE in 150.8s | best_val=2.8076
+  [NaiveAdditiveHybrid_f3_s47] DONE in 159.2s | best_val=2.2258
+  [NaiveAdditiveHybrid_f4_s47] DONE in 159.3s | best_val=2.6252
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+
+=== 5-FOLD FAIR 3-SEED OOF: XGBHuber_Inv ===
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+  dz=np.diff(z);g=-np.diff(t)/dz
+=== STAGES 2 & 3 V2 COMPLETE in 740.03 min ===

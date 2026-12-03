@@ -1,0 +1,20 @@
+
+=== VERIFYING THEOREM 2 (Progressive OOD Shift Sweep & Support-Gate Risk Bound) ===
+T2 trained CoReNO
+T2 trained Abl_wo_SupportGate
+T2 trained Abl_StaticDistGate
+delta 0.0 {'mean_rmse': 0.978237972091962, 'p95_rmse': 2.006892320789204, 'cvar10_rmse': 2.010651206223227, 'lambda_sup': 0.9989150762557983, 'v_epist': 0.010326891206204891, 'signal_energy': 1.6979598999023438, 'action_residual': 0.016979597508907318, 'action_displacement': 0.0013134292094036937}
+delta 0.5 {'mean_rmse': 0.9598204639134185, 'p95_rmse': 1.7680114318966456, 'cvar10_rmse': 1.895649141140681, 'lambda_sup': 0.9979506134986877, 'v_epist': 0.008649365045130253, 'signal_energy': 1.4220588207244873, 'action_residual': 0.014220588840544224, 'action_displacement': 0.0016981145599856973}
+delta 1.0 {'mean_rmse': 1.03601298048437, 'p95_rmse': 2.069648254676432, 'cvar10_rmse': 2.0185353990499655, 'lambda_sup': 0.9940769672393799, 'v_epist': 0.008569754660129547, 'signal_energy': 1.4134492874145508, 'action_residual': 0.01413449365645647, 'action_displacement': 0.001902695861645043}
+delta 1.8 {'mean_rmse': 1.2210217570520827, 'p95_rmse': 2.0054620042252607, 'cvar10_rmse': 2.074426927604151, 'lambda_sup': 0.9822985529899597, 'v_epist': 0.009686732664704323, 'signal_energy': 1.5431305170059204, 'action_residual': 0.015431306324899197, 'action_displacement': 0.0018845455488190055}
+delta 2.8 {'mean_rmse': 1.3723124016224655, 'p95_rmse': 2.1900800101695057, 'cvar10_rmse': 2.1999659718978672, 'lambda_sup': 0.9559311866760254, 'v_epist': 0.01151701807975769, 'signal_energy': 1.6194097995758057, 'action_residual': 0.016194095835089684, 'action_displacement': 0.001847177860327065}
+delta 4.0 {'mean_rmse': 1.4034200549115357, 'p95_rmse': 2.1592564367656157, 'cvar10_rmse': 2.304743407509738, 'lambda_sup': 0.9091531038284302, 'v_epist': 0.01476738415658474, 'signal_energy': 1.529976725578308, 'action_residual': 0.015299766324460506, 'action_displacement': 0.001901894574984908}
+
+=== VERIFYING THEOREM 3 (df_eff Scaling of In-Sample Overtrust & Cross-Fitting Debiasing) ===
+  df=  4 (df/n=0.011) | Optimism Theo=0.030 Emp=0.046 | g_IS_bias=+0.0110 vs g_CF_bias=+0.0046 | ExRisk IS=0.00321 vs CF=0.00288
+  df= 16 (df/n=0.046) | Optimism Theo=0.121 Emp=0.158 | g_IS_bias=+0.0257 vs g_CF_bias=-0.0012 | ExRisk IS=0.00417 vs CF=0.00225
+  df= 48 (df/n=0.137) | Optimism Theo=0.363 Emp=0.397 | g_IS_bias=+0.0728 vs g_CF_bias=-0.0105 | ExRisk IS=0.01963 vs CF=0.00359
+  df=128 (df/n=0.366) | Optimism Theo=0.967 Emp=1.278 | g_IS_bias=+0.2260 vs g_CF_bias=-0.0344 | ExRisk IS=0.19104 vs CF=0.00866
+  df=256 (df/n=0.731) | Optimism Theo=1.935 Emp=4.390 | g_IS_bias=+0.5720 vs g_CF_bias=-0.1577 | ExRisk IS=2.08128 vs CF=0.15815
+
+=== ALL 3 THEOREMS VERIFIED in 488.1s -> D:\Gemini project\core_no_icml\results\theorem_verification_v3_report.json ===
