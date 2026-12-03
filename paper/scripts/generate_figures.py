@@ -83,10 +83,11 @@ def arrow(ax, x0, y0, x1, y1, color="#111827", lw=1.8, rad=0.0, ls="-", z=6, ms=
 
 
 def build_fig1_framework():
-    """Figure 1: Bento-card architectural flowchart of CoRe-NO v3.1 (zero ghosting/artifacts)."""
-    pde = json.loads((RES / "official_pdebench_causal_v3_report.json").read_text(encoding="utf-8"))
-    s5 = json.loads((RES / "lake_v2/nested_v3/stage5_cluster_bootstrap_v3_all3_report.json").read_text(encoding="utf-8"))
-    eu = json.loads((RES / "lake_v2/nested_v3/605525371dffba91/loco_europe.json").read_text(encoding="utf-8"))
+    """Figure 1: Bento-card architectural flowchart of CoRe-NO v3.2 (zero ghosting/artifacts)."""
+    pde = json.loads((RES / "official_pdebench_attribution_v32_report.json").read_text(encoding="utf-8"))
+    l_dir = RES / "lake_v2/nested_v32/605525371dffba91"
+    s5 = json.loads((l_dir / "stage5_cluster_bootstrap_v32_report.json").read_text(encoding="utf-8"))
+    eu = json.loads((l_dir / "loco_europe.json").read_text(encoding="utf-8"))
 
     fig = plt.figure(figsize=(14.0, 8.1), dpi=300)
     fig.patch.set_facecolor("#F3F5F8")
@@ -252,8 +253,8 @@ def build_fig1_framework():
 
     # Bottom formula box inside Panel c
     draw_box(ax, 0.558, 0.472, 0.188, 0.075,
-             "$\\lambda_{\\mathrm{JS}}=\\frac{\\widehat{S}}{\\widehat{S}+\\gamma_0 v+\\gamma_1 s_{\\mathrm{tr}}^2[d_M-\\sqrt{\\tau}]_+^2}$\nVal-only $3\\times 3$ $(\\gamma_0,\\gamma_1)$ calibration",
-             fc="#F5F3FF", ec="#7C3AED", fontsize=7.2, lw=1.05)
+             "$\\lambda_{\\mathrm{JS}}=\\frac{\\widehat{S}}{\\widehat{S}+\\gamma_0 v+\\gamma_1 s_{\\mathrm{tr}}^2[d_M-\\sqrt{\\tau}]_+^2}$\nVal-only $5\\times 4$ tail-aware ($\\gamma_1>0$)",
+             fc="#F5F3FF", ec="#7C3AED", fontsize=7.1, lw=1.05)
 
     # =====================================================================
     # PANEL d: Gauge-Consistent Orthogonal Conservation-Flux Assembly (Thm. 3)
@@ -334,57 +335,57 @@ def build_fig1_framework():
     # =====================================================================
     # Protocol Lock Box
     draw_box(ax, 0.788, 0.768, 0.186, 0.132,
-             "Zero-Leakage Protocol\n• Causal tamper = 0.0\n• SHA-256 overlap = 0\n• 13,209 Lake groups\n  entity-isolated (0 overlap)\n• 2.5° Cell Cluster 95% CI",
-             fc="#F8FAFC", ec="#334155", fontsize=7.2, lw=1.05)
+             "Zero-Leakage v3.2 Protocol\n• Causal tamper = 0.0\n• Fresh blind ICs (0 overlap)\n• 5-fold 13,209 Lake groups\n  entity-isolated (0 overlap)\n• 64/1024 & 2.5° Cluster CI",
+             fc="#F8FAFC", ec="#334155", fontsize=7.1, lw=1.05)
 
-    # Mini-chart 1: Official PDEBench Burgers OOD-Nu (1024-node native output grid)
+    # Mini-chart 1: Official PDEBench v3.2 Fresh-IC Burgers OOD-Nu (coarse64, 1024-node native)
     ax_e1 = fig.add_axes([0.822, 0.458, 0.146, 0.245])
-    bg = pde["benchmarks"]["PDEBench_1D_Burgers_OOD_Nu"]["models"]
-    b_labels = ["CoRe-NO\nv3.1", "FNO\nPR", "LocFNO\nPR", "APHYN.\nFullPr", "DeepON.\nPR", "Pure\nPhys."]
-    b_keys = ["CoReNO", "FNO_PriorResidual", "Localized_FNO_PriorResidual",
-              "APHYNITY_FullPrior", "DeepONet_PriorResidual", "PurePhysics"]
-    b_vals = [bg[k]["ensemble"]["ood_nu"]["native_1024_rmse"] for k in b_keys]
+    bg = pde["benchmarks"]["burgers"]["modes"]["coarse64"]["models"]
+    b_labels = ["CoRe-NO\nv3.2", "APHYN.\nFullPr*", "LocFNO\nPR*", "FNO-PR\nFineG*", "DeepON.\nPR*", "Pure\nPhys.*"]
+    b_keys = ["CoReNO", "APHYNITY_FullPrior", "Localized_FNO_PriorResidual",
+              "FNO_PriorResidual_FineGrid", "DeepONet_PriorResidual", "PurePhysics"]
+    b_vals = [bg[k]["ensemble"]["ood_nu"]["1024"]["summary"]["space_time_rmse"] for k in b_keys]
     y_pos = np.arange(len(b_labels))
     cols = ["#1D4ED8"] + ["#94A3B8"] * 4 + ["#CBD5E1"]
     bars = ax_e1.barh(y_pos, b_vals, color=cols, edgecolor="#1E293B", linewidth=0.6, height=0.66)
     ax_e1.set_yticks(y_pos)
-    ax_e1.set_yticklabels(b_labels, fontsize=6.4)
+    ax_e1.set_yticklabels(b_labels, fontsize=6.3)
     ax_e1.invert_yaxis()
-    ax_e1.set_xlim(0, 0.245)
-    ax_e1.set_xticks([0, 0.1, 0.2])
+    ax_e1.set_xlim(0, 0.315)
+    ax_e1.set_xticks([0, 0.15, 0.30])
     ax_e1.tick_params(axis="x", labelsize=6.3)
     ax_e1.set_facecolor("#F8FAFC")
     for sp in ("top", "right"):
         ax_e1.spines[sp].set_visible(False)
     for bar, v in zip(bars, b_vals):
-        ax_e1.text(v + 0.004, bar.get_y() + bar.get_height() / 2, f"{v:.3f}",
+        ax_e1.text(v + 0.005, bar.get_y() + bar.get_height() / 2, f"{v:.3f}",
                    va="center", fontsize=6.1, fontweight="bold" if v == b_vals[0] else "normal", color="#0F172A")
-    ax_e1.set_title("Burgers OOD-$\\nu$ (1024-node)", fontsize=7.6, fontweight="bold", pad=4, color="#0F172A")
-    ax_e1.set_xlabel("Native RMSE ($\\downarrow$)", fontsize=6.6, labelpad=1)
+    ax_e1.set_title("Burgers OOD-$\\nu$ (64→1024)", fontsize=7.5, fontweight="bold", pad=4, color="#0F172A")
+    ax_e1.set_xlabel("1024 stRMSE ($\\downarrow$, *WIN)", fontsize=6.4, labelpad=1)
 
-    # Mini-chart 2: GlobalLakeBench loco_europe Tier-1 OOD RMSE
+    # Mini-chart 2: GlobalLakeBench v3.2 loco_europe Tier-1 OOD RMSE
     ax_e2 = fig.add_axes([0.822, 0.100, 0.146, 0.255])
-    l_labels = ["CoRe-NO\nv3.1", "TCN\nPR", "FNO\nPR*", "Stat.\nGate*", "DeepON.\nPR*", "CoReNO\nv2*"]
+    l_labels = ["CoRe-NO\nv3.2", "TCN\nPR", "FNO\nPR", "DeepON.\nPR*", "LocFNO\nPR*", "APHYN.\nFullPr*"]
     l_keys = ["CoReNO", "TCN_PriorResidual", "FNO_PriorResidual",
-              "Abl_StaticDistGate", "DeepONet_PriorResidual", "CoReNO_v2_StaticGate"]
+              "DeepONet_PriorResidual", "Localized_FNO_PriorResidual", "APHYNITY_FullPrior"]
     l_vals = [eu[k]["ens3"]["tier1_temp"]["macro_rmse"] for k in l_keys]
     y2 = np.arange(len(l_labels))
     cols2 = ["#0F766E"] + ["#94A3B8"] * 5
     bars2 = ax_e2.barh(y2, l_vals, color=cols2, edgecolor="#1E293B", linewidth=0.6, height=0.66)
     ax_e2.set_yticks(y2)
-    ax_e2.set_yticklabels(l_labels, fontsize=6.4)
+    ax_e2.set_yticklabels(l_labels, fontsize=6.3)
     ax_e2.invert_yaxis()
-    ax_e2.set_xlim(2.30, 3.05)
-    ax_e2.set_xticks([2.4, 2.7, 3.0])
+    ax_e2.set_xlim(2.35, 2.98)
+    ax_e2.set_xticks([2.4, 2.7, 2.9])
     ax_e2.tick_params(axis="x", labelsize=6.3)
     ax_e2.set_facecolor("#F8FAFC")
     for sp in ("top", "right"):
         ax_e2.spines[sp].set_visible(False)
     for bar, v in zip(bars2, l_vals):
-        ax_e2.text(v + 0.015, bar.get_y() + bar.get_height() / 2, f"{v:.2f}",
+        ax_e2.text(v + 0.012, bar.get_y() + bar.get_height() / 2, f"{v:.2f}",
                    va="center", fontsize=6.1, fontweight="bold" if v == l_vals[0] else "normal", color="#0F172A")
-    ax_e2.set_title("Lake Europe OOD (Tier-1)", fontsize=7.6, fontweight="bold", pad=4, color="#0F172A")
-    ax_e2.set_xlabel("Macro RMSE °C ($\\downarrow$, *cluster WIN)", fontsize=6.3, labelpad=1)
+    ax_e2.set_title("Lake Europe OOD (Tier-1)", fontsize=7.5, fontweight="bold", pad=4, color="#0F172A")
+    ax_e2.set_xlabel("Macro RMSE °C ($\\downarrow$, *cluster)", fontsize=6.3, labelpad=1)
 
     fig.savefig(OUT / "fig1_coreno_framework.pdf", bbox_inches="tight", pad_inches=0.04)
     fig.savefig(OUT / "fig1_coreno_framework.png", dpi=350, bbox_inches="tight", pad_inches=0.04)
@@ -393,9 +394,9 @@ def build_fig1_framework():
 
 
 def build_fig2_theory_and_pdebench():
-    """Figure 2: (a) Theorem 1 Transport Convergence; (b) Cross-Regime Official PDEBench Pareto Frontier."""
+    """Figure 2: (a) Theorem 1 Transport Convergence; (b) Fresh-IC Official PDEBench v3.2 coarse64 Native-1024 Pareto."""
     thm = json.loads((RES / "theorem_verification_v3_report.json").read_text(encoding="utf-8"))
-    pde = json.loads((RES / "official_pdebench_causal_v3_report.json").read_text(encoding="utf-8"))
+    pde = json.loads((RES / "official_pdebench_attribution_v32_report.json").read_text(encoding="utf-8"))
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.15), dpi=300)
     fig.patch.set_facecolor("white")
@@ -437,43 +438,56 @@ def build_fig2_theory_and_pdebench():
              transform=ax1.transAxes, ha="right", va="top", fontsize=7.6,
              bbox=dict(boxstyle="round,pad=0.35", fc="#F8FAFC", ec="#94A3B8", lw=0.9))
 
-    # Panel (b): Official Causal PDEBench Cross-Regime Pareto (DiffSorp OOD-Joint vs Burgers OOD-Nu, Native 1024-node)
-    ds = pde["benchmarks"]["PDEBench_1D_DiffSorp"]["models"]
-    bg = pde["benchmarks"]["PDEBench_1D_Burgers_OOD_Nu"]["models"]
+    # Panel (b): Fresh-IC Official Causal PDEBench v3.2 Cross-Regime Pareto (coarse64, Native 1024-node stRMSE)
+    ds = pde["benchmarks"]["diffsorp"]["modes"]["coarse64"]["models"]
+    bg = pde["benchmarks"]["burgers"]["modes"]["coarse64"]["models"]
 
+    ax2.set_xscale("log")
+    # (key, label, color, marker, size, xytext_offset_in_data_coords)
     pts = [
-        ("CoReNO", "CoRe-NO v3.1", "#1D4ED8", "*", 230, (0.0005, -0.0085)),
-        ("DeepONet_PriorResidual", "DeepONet-PR", "#7C3AED", "D", 65, (0.0008, -0.004)),
-        ("FNO_PriorResidual", "FNO-PR", "#0F766E", "s", 65, (0.0008, -0.0055)),
-        ("APHYNITY_FullPrior", "APHYNITY-FullPrior", "#D97706", "^", 72, (0.0008, 0.0045)),
-        ("Localized_FNO_PriorResidual", "LocFNO-PR", "#059669", "P", 72, (0.0008, -0.0045)),
-        ("ProbConserv_FullPriorLearnedMean", "ProbConserv-FP", "#EC4899", "v", 70, (0.0008, 0.004)),
-        ("TCN_PriorResidual", "TCN-PR", "#64748B", "o", 60, (0.0008, -0.0045)),
-        ("FNO1D", "FNO-1D", "#94A3B8", "o", 52, (-0.006, 0.0065)),
-        ("DeepONet", "DeepONet", "#A855F7", "x", 65, (0.0008, -0.004)),
-        ("PurePhysics", "PurePhysics", "#DC2626", "X", 80, (-0.011, -0.009)),
+        ("CoReNO", "CoRe-NO v3.2", "#1D4ED8", "*", 250, (0.0082, 0.133)),
+        ("Abl_FixedLambda1", "Abl. Fixed $\\lambda\\!\\equiv\\!1$", "#6366F1", "h", 58, (0.0061, 0.174)),
+        ("Abl_StaticDistGate", "Abl. StaticGate", "#0284C7", "d", 62, (0.0102, 0.195)),
+        ("Abl_wo_OrthoProj", "Abl. w/o OrthoProj", "#64748B", "o", 56, (0.0061, 0.192)),
+        ("DeepONet_PriorResidual", "DeepONet-PR", "#7C3AED", "D", 68, (0.0115, 0.215)),
+        ("FNO_PriorResidual", "FNO-PR", "#0F766E", "s", 66, (0.0138, 0.184)),
+        ("FNO_PriorResidual_FineGrid", "FNO-PR-FineGrid", "#14B8A6", "s", 68, (0.0215, 0.175)),
+        ("Localized_FNO_PriorResidual", "LocFNO-PR", "#059669", "P", 74, (0.0225, 0.161)),
+        ("APHYNITY_FullPrior", "APHYNITY-FullPrior", "#D97706", "^", 74, (0.0205, 0.147)),
+        ("PurePhysics", "PurePhysics", "#DC2626", "X", 88, (0.0365, 0.258)),
     ]
 
-    for key, label, col, mk, sz, (dx, dy) in pts:
-        x = ds[key]["ensemble"]["ood_joint"]["native_1024_rmse"]
-        y = bg[key]["ensemble"]["ood_nu"]["native_1024_rmse"]
-        sc_kw = dict(c=col, marker=mk, s=sz, linewidths=0.9, zorder=5 if key == "CoReNO" else 4)
-        if mk != "x":
-            sc_kw["edgecolors"] = "#111827"
-        ax2.scatter(x, y, **sc_kw)
-        ax2.text(x + dx, y + dy, label, fontsize=7.9,
-                 fontweight="bold" if key == "CoReNO" else "normal",
-                 color="#1E3A8A" if key == "CoReNO" else "#1F2937", zorder=6)
+    for key, label, col, mk, sz, (tx, ty) in pts:
+        x = ds[key]["ensemble"]["ood_joint"]["1024"]["summary"]["space_time_rmse"]
+        y = bg[key]["ensemble"]["ood_nu"]["1024"]["summary"]["space_time_rmse"]
+        ax2.scatter(x, y, c=col, marker=mk, s=sz, linewidths=0.9, edgecolors="#111827",
+                    zorder=6 if key == "CoReNO" else 4)
+        if key in ("CoReNO", "DeepONet_PriorResidual", "PurePhysics"):
+            ax2.text(tx, ty, label, fontsize=7.8 if key == "CoReNO" else 7.6,
+                     fontweight="bold" if key == "CoReNO" else "normal",
+                     color="#1E3A8A" if key == "CoReNO" else "#1F2937",
+                     va="center", zorder=7)
+        else:
+            ax2.annotate(label, xy=(x, y), xytext=(tx, ty),
+                         arrowprops=dict(arrowstyle="-", color="#64748B", lw=0.75, shrinkA=1, shrinkB=3),
+                         fontsize=7.3, color="#1F2937", va="center", zorder=7)
 
-    ax2.annotate("Pareto-optimal\n(smooth + shock)", xy=(0.0066, 0.1168), xytext=(0.022, 0.106),
-                 arrowprops=dict(arrowstyle="->", color="#1D4ED8", lw=1.3),
-                 fontsize=8.3, fontweight="bold", color="#1D4ED8")
-    ax2.set_xlim(0.003, 0.062)
-    ax2.set_ylim(0.100, 0.212)
-    ax2.set_xlabel("1D DiffSorp OOD-Joint Native-1024 RMSE ($\\downarrow$)", fontsize=9.8, fontweight="bold")
-    ax2.set_ylabel("1D Burgers OOD-$\\nu$ Native-1024 RMSE ($\\downarrow$)", fontsize=9.8, fontweight="bold")
-    ax2.set_title("(b) Official Causal PDEBench Cross-Regime Frontier (1024-node)", fontsize=10.2, fontweight="bold", pad=8)
-    ax2.grid(True, ls=":", alpha=0.45)
+    cx = ds["CoReNO"]["ensemble"]["ood_joint"]["1024"]["summary"]["space_time_rmse"]
+    cy = bg["CoReNO"]["ensemble"]["ood_nu"]["1024"]["summary"]["space_time_rmse"]
+    ax2.annotate("Pareto-optimal corner\n(100% 64-only IC WIN*\nvs all external baselines)",
+                 xy=(cx, cy), xytext=(0.022, 0.128),
+                 arrowprops=dict(arrowstyle="->", color="#1D4ED8", lw=1.35),
+                 fontsize=7.7, fontweight="bold", color="#1D4ED8",
+                 bbox=dict(boxstyle="round,pad=0.25", fc="#EFF6FF", ec="#93C5FD", lw=0.8), zorder=8)
+    ax2.set_xlim(0.0058, 0.068)
+    ax2.set_ylim(0.122, 0.276)
+    ax2.set_xticks([0.008, 0.01, 0.015, 0.02, 0.03, 0.05])
+    ax2.get_xaxis().set_major_formatter(mpl.ticker.FormatStrFormatter("%.3f"))
+    ax2.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
+    ax2.set_xlabel("1D DiffSorp OOD-Joint (coarse64 → 1024 stRMSE, log scale $\\downarrow$)", fontsize=9.1, fontweight="bold")
+    ax2.set_ylabel("1D Burgers OOD-$\\nu$ (coarse64 → 1024 stRMSE, $\\downarrow$)", fontsize=9.1, fontweight="bold")
+    ax2.set_title("(b) Fresh-IC PDEBench v3.2 Frontier (Pure 64-Only IC → 1024)", fontsize=10.0, fontweight="bold", pad=8)
+    ax2.grid(True, which="both", ls=":", alpha=0.45)
 
     for a in (ax1, ax2):
         for sp in ("top", "right"):
@@ -487,30 +501,27 @@ def build_fig2_theory_and_pdebench():
 
 
 def build_fig3_lake_ood():
-    """Figure 3: (a) loco_europe cluster-paired 95% CI forest plot; (b) ID-to-OOD reversal across 3 Lake suites."""
-    s5 = json.loads((RES / "lake_v2/nested_v3/stage5_cluster_bootstrap_v3_all3_report.json").read_text(encoding="utf-8"))
-    o4 = json.loads((RES / "lake_v2/nested_v3/605525371dffba91/outer4.json").read_text(encoding="utf-8"))
-    eu = json.loads((RES / "lake_v2/nested_v3/605525371dffba91/loco_europe.json").read_text(encoding="utf-8"))
-    sh = json.loads((RES / "lake_v2/nested_v3/605525371dffba91/loco_southhem.json").read_text(encoding="utf-8"))
+    """Figure 3: (a) v3.2 loco_europe cluster-paired 95% CI forest plot; (b) 5-fold stacked OOF ID vs Spatial OOD reversal."""
+    l_dir = RES / "lake_v2/nested_v32/605525371dffba91"
+    s5 = json.loads((l_dir / "stage5_cluster_bootstrap_v32_report.json").read_text(encoding="utf-8"))
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.7), dpi=300, gridspec_kw={"width_ratios": [1.18, 1.0]})
     fig.patch.set_facecolor("white")
 
-    # Panel (a): Forest plot on loco_europe (Tier-1 Macro RMSE, CoReNO - Competitor)
+    # Panel (a): Forest plot on loco_europe (Tier-1 Macro RMSE, CoReNO - Competitor, v3.2)
     eu_ci = s5["suites"]["loco_europe"]["ens3"]
     comps = [
-        ("FNO_PriorResidual", "FNO-PriorResidual (Primary)"),
-        ("TCN_PriorResidual", "TCN-PriorResidual"),
-        ("APHYNITY_FullPrior", "APHYNITY-FullPrior"),
+        ("Abl_wo_Action", "Abl. w/o Action ($\\lambda_{\\mathrm{act}}=0$)"),
         ("Abl_StaticDistGate", "Abl. Static Distance Gate"),
-        ("XGBHuber", "XGBoost-Huber (Sym-Inv)"),
+        ("Abl_FixedLambda1", "Abl. Fixed $\\lambda\\equiv 1$"),
+        ("TCN_PriorResidual", "TCN-PriorResidual"),
+        ("Abl_wo_OrthoProj", "Abl. w/o OrthoProj"),
+        ("FNO_PriorResidual", "FNO-PriorResidual (Primary)"),
         ("DeepONet_PriorResidual", "DeepONet-PriorResidual"),
         ("Localized_FNO_PriorResidual", "Localized-FNO-PriorResidual"),
-        ("APHYNITY_Hybrid", "APHYNITY-Hybrid"),
-        ("Abl_wo_Physics", "Abl. w/o Physics Prior"),
-        ("ProbConserv_FullPriorLearnedMean", "ProbConserv-FullPrior"),
-        ("CoReNO_v2_StaticGate", "CoRe-NO v2 (Static Gate)"),
+        ("APHYNITY_FullPrior", "APHYNITY-FullPrior"),
         ("PurePhysics", "Pure Physics PDE"),
+        ("Classical_1D_PDE", "Classical 1D PDE"),
     ]
     y_idx = np.arange(len(comps))
     ax1.axvline(0.0, color="#334155", ls="--", lw=1.1, zorder=2)
@@ -519,7 +530,7 @@ def build_fig3_lake_ood():
         d = st["delta"]
         lo, hi = st["cluster_ci95"]
         win = st["sig_win"]
-        col = "#0F766E" if win else "#64748B"
+        col = "#0F766E" if win else ("#1D4ED8" if d < 0 else "#64748B")
         ax1.errorbar(d, i, xerr=[[d - lo], [hi - d]], fmt="o", color=col,
                      ecolor=col, elinewidth=1.8, capsize=3.2, ms=6.0, zorder=4)
         ax1.text(hi + 0.015, i, f"{d:+.3f}" + ("*" if win else ""),
@@ -528,39 +539,50 @@ def build_fig3_lake_ood():
     ax1.set_yticks(y_idx)
     ax1.set_yticklabels([c[1] for c in comps], fontsize=8.3)
     ax1.invert_yaxis()
-    ax1.set_xlim(-0.70, 0.24)
-    ax1.set_xlabel("$\\Delta$ Tier-1 Macro RMSE (°C): CoRe-NO v3.1 $-$ Baseline (negative = CoRe-NO wins)",
-                   fontsize=8.6, fontweight="bold")
-    ax1.set_title("(a) GlobalLakeBench Europe OOD: 2.5° Cell Cluster 95% CIs", fontsize=10.0, fontweight="bold", pad=8)
+    ax1.set_xlim(-0.74, 0.24)
+    ax1.set_xlabel("$\\Delta$ Tier-1 Macro RMSE (°C): CoRe-NO v3.2 $-$ Baseline (negative = CoRe-NO wins)",
+                   fontsize=8.5, fontweight="bold")
+    ax1.set_title("(a) GlobalLakeBench v3.2 Europe OOD: 2.5° Cell Cluster 95% CIs", fontsize=9.8, fontweight="bold", pad=8)
     ax1.grid(True, axis="x", ls=":", alpha=0.45)
 
-    # Panel (b): Grouped ID vs Spatial OOD Tier-1 RMSE relative to CoRe-NO v3.1 (Baseline - CoReNO, positive = CoReNO better!)
+    # Panel (b): Full 5-fold stacked OOF (13,209 groups) vs Spatial OOD Tier-1 RMSE relative to CoRe-NO v3.2
     models_b = [
-        ("CoReNO_v2_StaticGate", "CoReNO v2"),
-        ("FNO_PriorResidual", "FNO-PR"),
-        ("Localized_FNO_PriorResidual", "LocFNO-PR"),
+        ("FNO_PriorResidual", "FNO-PR\n(Primary)"),
         ("TCN_PriorResidual", "TCN-PR"),
+        ("Localized_FNO_PriorResidual", "LocFNO-PR"),
         ("DeepONet_PriorResidual", "DeepONet-PR"),
         ("APHYNITY_FullPrior", "APHYNITY-FP"),
-        ("Abl_wo_OrthoProj", "w/o OrthoProj"),
+        ("Abl_FixedLambda1", "Fixed $\\lambda\\!\\equiv\\!1$"),
+        ("Abl_wo_Action", "w/o Action"),
     ]
     x = np.arange(len(models_b))
     w = 0.25
-    d_o4 = [o4[k]["ens3"]["tier1_temp"]["macro_rmse"] - o4["CoReNO"]["ens3"]["tier1_temp"]["macro_rmse"] for k, _ in models_b]
-    d_eu = [eu[k]["ens3"]["tier1_temp"]["macro_rmse"] - eu["CoReNO"]["ens3"]["tier1_temp"]["macro_rmse"] for k, _ in models_b]
-    d_sh = [sh[k]["ens3"]["tier1_temp"]["macro_rmse"] - sh["CoReNO"]["ens3"]["tier1_temp"]["macro_rmse"] for k, _ in models_b]
+    all_ci = s5["suites"]["all_outer_folds"]["ens3"]
+    sh_ci = s5["suites"]["loco_southhem"]["ens3"]
+    # Baseline - CoReNO = -delta (positive = CoReNO better!)
+    d_5f = [-all_ci[k]["tier1_rmse"]["delta"] for k, _ in models_b]
+    d_eu = [-eu_ci[k]["tier1_rmse"]["delta"] for k, _ in models_b]
+    d_sh = [-sh_ci[k]["tier1_rmse"]["delta"] for k, _ in models_b]
 
     ax2.axhline(0.0, color="#1E293B", lw=1.0, zorder=2)
-    ax2.bar(x - w, d_o4, width=w, color="#94A3B8", edgecolor="#1E293B", lw=0.6, label="outer4 (ID)")
+    ax2.bar(x - w, d_5f, width=w, color="#94A3B8", edgecolor="#1E293B", lw=0.6, label="5-Fold OOF ID (13,209 grps)")
     ax2.bar(x, d_eu, width=w, color="#0F766E", edgecolor="#1E293B", lw=0.6, label="loco_europe (Continent OOD)")
-    ax2.bar(x + w, d_sh, width=w, color="#1D4ED8", edgecolor="#1E293B", lw=0.6, label="loco_southhem (Hemisphere OOD)")
+    ax2.bar(x + w, d_sh, width=w, color="#1D4ED8", edgecolor="#1E293B", lw=0.6, label="loco_southhem (Hem. OOD)")
     ax2.set_xticks(x)
-    ax2.set_xticklabels([m[1] for m in models_b], rotation=26, ha="right", fontsize=8.0)
-    ax2.set_ylabel("Baseline $-$ CoRe-NO v3.1 Tier-1 RMSE (°C)\n(positive = CoRe-NO v3.1 better)", fontsize=8.5, fontweight="bold")
-    ax2.set_title("(b) ID-to-Spatial-OOD Generalization Reversal", fontsize=10.0, fontweight="bold", pad=8)
-    ax2.set_ylim(-0.08, 0.30)
+    ax2.set_xticklabels([m[1] for m in models_b], rotation=24, ha="right", fontsize=7.8)
+    ax2.set_ylabel("Baseline $-$ CoRe-NO v3.2 Tier-1 RMSE (°C)\n(positive = CoRe-NO v3.2 better)", fontsize=8.4, fontweight="bold")
+    ax2.set_title("(b) 5-Fold Stacked OOF ID vs. Spatial OOD Generalization", fontsize=9.8, fontweight="bold", pad=8)
+    ax2.set_ylim(-0.105, 0.240)
     ax2.grid(True, axis="y", ls=":", alpha=0.45)
-    ax2.legend(frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.8, loc="upper right")
+    ax2.legend(frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.3, loc="upper left")
+
+    # Compact callout for Abl_wo_OrthoProj OOD significance in clean open middle-right whitespace
+    o_eu = -eu_ci["Abl_wo_OrthoProj"]["tier1_rmse"]["delta"]
+    o_sh = -sh_ci["Abl_wo_OrthoProj"]["tier1_rmse"]["delta"]
+    ax2.text(0.98, 0.72,
+             f"Abl. w/o OrthoProj OOD:\nEurope: {o_eu:+.3f}°C\nSouthHem: {o_sh:+.3f}°C*",
+             transform=ax2.transAxes, ha="right", va="top", fontsize=7.0,
+             bbox=dict(boxstyle="round,pad=0.28", fc="#FEF3C7", ec="#D97706", lw=0.85))
 
     for a in (ax1, ax2):
         for sp in ("top", "right"):

@@ -1,26 +1,28 @@
 \begin{table*}[t]
-\caption{Official Causal PDEBench v3.1 (3-seed ensemble; zero SHA-256 overlap; 7-channel tamper diff $=0.0$). Models receive 64-node target supervision and shared causal native ICs; \texttt{Nat1024} reports zero-shot 1,024-node output-grid RMSE (per-timestep spatial RMS, matching 64-node \texttt{PDEBench\_RMSE}). $^{\dagger}$/\,$\ddagger$ denote pointwise 95\% paired bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.1 on 64-node trajectory RMSE.}
+\caption{Official Causal PDEBench v3.2 Fresh-IC Attribution (\texttt{coarse64} mode: strictly 64-node ICs with zero 1,024-node IC access; 200 blind ICs/split; \texttt{archive\_intersection} $=0$ across 3,840 v3 ICs; \texttt{tamper\_max\_diff} $=0.0$). All metrics report aligned space-time trajectory RMS (\texttt{stRMSE}) on 64-node and zero-shot native 1,024-node output grids. $^{\dagger}$/\,$\ddagger$ denote 10,000-resample paired IC 95\% \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.2 on the corresponding resolution (64 or 1,024). Full \texttt{native1024} mode and archival 25-model v3.1 sweep appear in Appendix~\ref{app:pdebench}.}
 \label{tab:pdebench}
-\centering\scriptsize\renewcommand{\arraystretch}{0.92}
-\setlength{\tabcolsep}{3.2pt}
+\centering\scriptsize\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{2.8pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l|cccc|cccc}
 \toprule
-& \multicolumn{4}{c|}{\textbf{1D DiffSorp} (Open Flux)} & \multicolumn{4}{c}{\textbf{1D Burgers OOD-$\nu$} ($\nu\!\in\!\{0.1,0.01\}\!\to\!0.001$, Closed)} \\
-Model & ID (64) & OOD-Init (64/1024) & OOD-Joint (64/1024) & Mom. & ID (64/1024) & OOD-$\nu$ (64) & Nat1024 (nRMSE) & Mom. \\
+& \multicolumn{4}{c|}{\textbf{1D DiffSorp} (\texttt{coarse64}, Open Flux)} & \multicolumn{4}{c}{\textbf{1D Burgers OOD-$\nu$} (\texttt{coarse64}, $\nu\!\in\!\{0.1,0.01\}\!\to\!0.001$, Closed)} \\
+Model & ID (64/1024) & OOD-Init (64/1024) & OOD-Joint (64 / 1024) & CVaR10 (1024) & ID (64/1024) & OOD-$\nu$ (64) & OOD-$\nu$ (1024) & Mom. (64/1024) \\
 \midrule
-\textbf{CoRe-NO v3.1 (Ours)} & \textbf{0.0053} & \textbf{0.0061 / 0.0047} & \textbf{0.0082 / 0.0066} & 0.0034 & \textbf{0.0527 / 0.0467} & \textbf{0.1258} & \textbf{0.1168 (0.305)} & \textbf{0.0000} \\
-DeepONet-PriorResidual & 0.0053 & 0.0064 / 0.0048 & 0.0081 / 0.0066$^{\ddagger}$ & 0.0042 & 0.0747 / 0.0651 & 0.1773$^{\dagger}$ & 0.1661 (0.437) & 0.0015 \\
-FNO-PriorResidual & 0.0092 & 0.0140 / 0.0129 & 0.0171 / 0.0162$^{\dagger}$ & 0.0090 & 0.0536 / 0.0472 & 0.1369$^{\dagger}$ & 0.1243 (0.331) & 0.0089 \\
-Localized-FNO-PR & 0.0099 & 0.0159 / 0.0146 & 0.0208 / 0.0198$^{\dagger}$ & 0.0118 & 0.0546 / 0.0479 & 0.1361$^{\dagger}$ & 0.1271 (0.343) & 0.0075 \\
-APHYNITY-FullPrior & 0.0090 & 0.0147 / 0.0135 & 0.0177 / 0.0167$^{\dagger}$ & 0.0089 & 0.0555 / 0.0489 & 0.1406$^{\dagger}$ & 0.1301 (0.348) & 0.0104 \\
-ProbConserv-FullPrior & 0.0066 & 0.0124 / 0.0116 & 0.0169 / 0.0162$^{\dagger}$ & 0.0086 & 0.0686 / 0.0604 & 0.1575$^{\dagger}$ & 0.1468 (0.378) & 0.0122 \\
-PurePhysics (Prior Only) & 0.0373 & 0.0427 / 0.0415 & 0.0583 / 0.0578$^{\dagger}$ & 0.0455 & 0.0828 / 0.0705 & 0.2062$^{\dagger}$ & 0.1995 (0.513) & 0.0000 \\
+\textbf{CoRe-NO v3.2 (Ours)} & \textbf{0.0050 / 0.0033} & \textbf{0.0063 / 0.0050} & \textbf{0.0099} / \textbf{0.0088} & 0.0151 & \textbf{0.0364 / 0.0363} & \textbf{0.1463} & \textbf{0.1476} & 0.0000 / 0.0001 \\
+CoRe-NO (CoarseInterp) & 0.0050 / 0.0033 & 0.0063 / 0.0050 & 0.0099 / 0.0089$^{\dagger}$ & 0.0151 & 0.0364 / 0.0362 & 0.1463 & 0.1463$^{\ddagger}$ & 0.0000 / 0.0000 \\
+FNO-PriorResidual & 0.0077 / 0.0064 & 0.0107 / 0.0094 & 0.0145$^{\dagger}$ / 0.0135$^{\dagger}$ & 0.0212 & 0.0363 / 0.0361 & 0.1653$^{\dagger}$ & 0.1641$^{\dagger}$ & 0.0107 / 0.0107 \\
+FNO-PR-FineGrid (1024) & 0.0077 / 0.0086 & 0.0107 / 0.0117 & 0.0145$^{\dagger}$ / 0.0155$^{\dagger}$ & 0.0219 & 0.0363 / 0.0363 & 0.1653$^{\dagger}$ & 0.1643$^{\dagger}$ & 0.0107 / 0.0106 \\
+Localized-FNO-PR & 0.0109 / 0.0095 & 0.0133 / 0.0120 & 0.0167$^{\dagger}$ / 0.0157$^{\dagger}$ & 0.0228 & 0.0394 / 0.0392 & 0.1637$^{\dagger}$ & 0.1621$^{\dagger}$ & 0.0098 / 0.0098 \\
+APHYNITY-FullPrior & 0.0079 / 0.0065 & 0.0114 / 0.0101 & 0.0150$^{\dagger}$ / 0.0141$^{\dagger}$ & 0.0217 & 0.0386 / 0.0383 & 0.1613$^{\dagger}$ & 0.1600$^{\dagger}$ & 0.0129 / 0.0129 \\
+DeepONet-PriorResidual & 0.0051 / 0.0033 & 0.0066 / 0.0052 & 0.0112$^{\dagger}$ / 0.0100$^{\dagger}$ & 0.0170 & 0.0650 / 0.0649 & 0.2157$^{\dagger}$ & 0.2151$^{\dagger}$ & 0.0016 / 0.0015 \\
+PurePhysics (Prior Only) & 0.0376 / 0.0369 & 0.0431 / 0.0424 & 0.0588$^{\dagger}$ / 0.0584$^{\dagger}$ & 0.0877 & 0.0771 / 0.0771 & 0.2629$^{\dagger}$ & 0.2622$^{\dagger}$ & 0.0000 / 0.0000 \\
 \midrule
-Abl. StaticDistGate & 0.0053 & 0.0070 / 0.0057 & 0.0098 / 0.0085$^{\dagger}$ & 0.0050 & 0.0527 / 0.0467 & 0.1202$^{\ddagger}$ & 0.1122 (0.293) & 0.0000 \\
-Abl. w/o OrthoProj & 0.0053 & 0.0064 / 0.0049 & 0.0080 / 0.0065$^{\ddagger}$ & 0.0029 & 0.0537 / 0.0476 & 0.1331$^{\dagger}$ & 0.1230 (0.321) & 0.0090 \\
-Abl. w/o Warp & 0.0054 & 0.0064 / 0.0051 & 0.0083 / 0.0069$^{\dagger}$ & 0.0035 & 0.0529 / 0.0470 & 0.1271$^{\dagger}$ & 0.1173 (0.306) & 0.0000 \\
-Abl. w/o Physics & 0.0091 & 0.0114 / 0.0111 & 0.0235 / 0.0224$^{\dagger}$ & 0.0149 & 0.4756 / 0.4760 & 0.5306$^{\dagger}$ & 0.5311 (0.948) & 0.4982 \\
+Abl. StaticDistGate & 0.0050 / 0.0033 & 0.0072 / 0.0060 & 0.0112$^{\dagger}$ / 0.0102$^{\dagger}$ & 0.0199 & 0.0358 / 0.0357 & 0.1533$^{\dagger}$ & 0.1545$^{\dagger}$ & 0.0000 / 0.0001 \\
+Abl. Fixed $\lambda\!\equiv\!1$ & 0.0050 / 0.0033 & 0.0063 / 0.0049 & 0.0095$^{\ddagger}$ / 0.0083$^{\ddagger}$ & 0.0140 & 0.0364 / 0.0364 & 0.1495$^{\dagger}$ & 0.1507$^{\dagger}$ & 0.0000 / 0.0001 \\
+Abl. w/o Action ($\lambda_{\mathrm{act}}\!=\!0$) & 0.0050 / 0.0032 & 0.0061 / 0.0047 & 0.0095$^{\ddagger}$ / 0.0083$^{\ddagger}$ & 0.0141 & 0.0367 / 0.0366 & 0.1447$^{\ddagger}$ & 0.1460$^{\ddagger}$ & 0.0000 / 0.0001 \\
+Abl. w/o Warp & 0.0051 / 0.0034 & 0.0065 / 0.0051 & 0.0096$^{\ddagger}$ / 0.0085$^{\ddagger}$ & 0.0144 & 0.0360 / 0.0358 & 0.1525$^{\dagger}$ & 0.1523$^{\dagger}$ & 0.0000 / 0.0000 \\
+Abl. w/o OrthoProj & 0.0050 / 0.0033 & 0.0065 / 0.0051 & 0.0098$^{\ddagger}$ / 0.0086$^{\ddagger}$ & 0.0145 & 0.0373 / 0.0372 & 0.1542$^{\dagger}$ & 0.1553$^{\dagger}$ & 0.0090 / 0.0090 \\
 \bottomrule
 \end{tabular}%
 }

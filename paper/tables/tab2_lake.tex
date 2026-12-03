@@ -1,27 +1,27 @@
 \begin{table*}[t]
-\caption{GlobalLakeBench-13K Entity-Isolated Strictly Nested v3 (3-seed ensemble; zero \texttt{hl\_hylak\_id} overlap across all outer/inner splits; 2.5$^\circ$ weather-cell cluster-paired two-sided 95\% bootstrap CIs, unadjusted pointwise). $^{\dagger}$/\,$\ddagger$ indicate cluster-significant \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.1 vs.\ comparator on Tier-1 Macro RMSE ($^\circ$C).}
+\caption{GlobalLakeBench-13K v3.2 Complete 5-Fold Stacked OOF (\texttt{all\_outer\_folds}: all 13,209 station groups / 5,325 Tier-1 / 207 cells) and Spatial LOCO Suites (3-seed ensemble; zero \texttt{hl\_hylak\_id} overlap across all 5 outer \& inner splits; exact $H\!>\!500$\,m tail quadrature; deduplicated depth morphology with zero \texttt{scan.py} warnings). $^{\dagger}$/\,$\ddagger$ denote 2.5$^\circ$ weather-cell cluster-paired 95\% \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.2 on Tier-1 Macro RMSE ($^\circ$C). Per-fold results, full-entity gate audits (564,269 profiles), and archival 20-model v3.1 sweep appear in Appendix~\ref{app:lake}.}
 \label{tab:lake}
-\centering\scriptsize\renewcommand{\arraystretch}{0.92}
-\setlength{\tabcolsep}{3.2pt}
+\centering\scriptsize\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{l|ccc|cc|ccc}
+\begin{tabular}{l|cccc|ccc|cc}
 \toprule
-& \multicolumn{3}{c|}{\textbf{\texttt{loco\_europe}} (Continent OOD; 35 cells)} & \multicolumn{2}{c|}{\textbf{\texttt{loco\_southhem}} (Hem.\ OOD; 17 cells)} & \multicolumn{3}{c}{\textbf{\texttt{outer4}} (Entity-Isolated ID; 100 cells)} \\
-Model & Tier-1 & All RMSE & $z_{\mathrm{th}}$ (m) & Tier-1 & All RMSE & Tier-1 & All RMSE & T3A / All Turn F1 \\
+& \multicolumn{4}{c|}{\textbf{5-Fold Stacked OOF} (13,209 grps; 207 cells)} & \multicolumn{3}{c|}{\textbf{\texttt{loco\_europe}} (Continent OOD; 35 cells)} & \multicolumn{2}{c}{\textbf{\texttt{loco\_southhem}} (Hem.\ OOD; 17 cells)} \\
+Model & Tier-1 & All RMSE & $z_{\mathrm{th}}$ (m) & T3A / All F1 & Tier-1 & All RMSE & Turn F1 & Tier-1 & All RMSE \\
 \midrule
-\textbf{CoRe-NO v3.1 (Ours)} & \textbf{2.6088} & 2.5352 & 2.402 & \textbf{1.8310} & 1.8003 & \textbf{2.1229} & 2.1052 & 0.490 / 0.468 \\
-CoRe-NO v2 (Static Gate) & 2.8655$^{\dagger}$ & 2.4929 & 2.677 & 2.0292 & 1.9538 & 2.1252 & 2.1198 & 0.512 / 0.492 \\
-FNO-PriorResidual & 2.6827$^{\dagger}$ & 2.5292 & 2.538 & 1.8467 & 1.8233 & 2.0996$^{\ddagger}$ & 2.0826 & 0.477 / 0.460 \\
-Localized-FNO-PR & 2.7767$^{\dagger}$ & 2.5725 & 2.580 & 1.9097 & 1.8783 & 2.1030 & 2.0815 & 0.485 / 0.468 \\
-TCN-PriorResidual & 2.6781 & 2.6482 & 2.520 & 1.9340 & 1.8373 & 2.0753$^{\ddagger}$ & 2.0526 & 0.523 / 0.503 \\
-DeepONet-PriorResidual & 2.7532$^{\dagger}$ & 2.6841 & 2.540 & 2.0305 & 1.8560 & 2.1361 & 2.0983 & 0.433 / 0.414 \\
-APHYNITY-FullPrior & 2.6822 & 2.3440 & 2.345 & 1.8528 & 1.7933 & 2.0990$^{\ddagger}$ & 2.0785 & 0.467 / 0.451 \\
-ProbConserv-FullPrior & 2.8473$^{\dagger}$ & 2.7808 & 2.486 & 1.8420 & 1.8263 & 2.1406 & 2.1029 & 0.416 / 0.406 \\
-XGBoost-Huber (Sym-Inv) & 2.7245 & 2.3295 & 2.883 & 2.5041$^{\dagger}$ & 2.3399 & 2.1805$^{\dagger}$ & 2.2210 & 0.293 / 0.289 \\
-PurePhysics (Prior Only) & 3.0582$^{\dagger}$ & 2.2580 & 2.783 & 3.1551$^{\dagger}$ & 2.8886 & 2.9334$^{\dagger}$ & 2.9003 & 0.463 / 0.443 \\
+\textbf{CoRe-NO v3.2 (Ours)} & \textbf{2.1442} & 2.0873 & 1.543 & 0.590 / 0.569 & \textbf{2.6406} & 2.5626 & 0.475 & \textbf{1.8368} & 1.8266 \\
+FNO-PriorResidual & 2.1330$^{\ddagger}$ & 2.0755 & 1.556 & 0.586 / 0.566 & 2.7186 & 2.4775 & 0.340 & 1.8172 & 1.7867 \\
+TCN-PriorResidual & 2.1180$^{\ddagger}$ & 2.0722 & 1.525 & 0.584 / 0.566 & 2.6781 & 2.6482 & 0.481 & 2.0139 & 1.8483 \\
+Localized-FNO-PR & 2.1373 & 2.0868 & 1.565 & 0.570 / 0.552 & 2.7651$^{\dagger}$ & 2.5077 & 0.377 & 1.8360 & 1.8345 \\
+DeepONet-PriorResidual & 2.1464 & 2.1029 & 1.559 & 0.514 / 0.501 & 2.7531$^{\dagger}$ & 2.6841 & 0.481 & 2.0172 & 1.8132 \\
+APHYNITY-FullPrior & 2.1600$^{\dagger}$ & 2.1062 & 1.543 & 0.552 / 0.538 & 2.7680$^{\dagger}$ & 2.5543 & 0.340 & 1.8497 & 1.8322 \\
+PurePhysics (Prior Only) & 3.0755$^{\dagger}$ & 2.9985 & 2.179 & 0.537 / 0.497 & 3.0582$^{\dagger}$ & 2.2580 & 0.400 & 3.1551$^{\dagger}$ & 2.8886 \\
+Classical 1D PDE & 3.1891$^{\dagger}$ & 3.1099 & 2.000 & 0.542 / 0.490 & 3.1033$^{\dagger}$ & 2.2602 & 0.345 & 2.9561$^{\dagger}$ & 2.7480 \\
 \midrule
-Abl. StaticDistGate & 2.7154$^{\dagger}$ & 2.4761 & 2.451 & 1.8114 & 1.7947 & 2.1302 & 2.0841 & 0.498 / 0.479 \\
-Abl. w/o OrthoProj & 2.6217 & 2.8421 & 2.394 & 1.9503$^{\dagger}$ & 1.9041 & 2.1056 & 2.0795 & 0.470 / 0.451 \\
+Abl. StaticDistGate & 2.1474 & 2.0859 & 1.554 & 0.589 / 0.569 & 2.6335 & 2.4355 & 0.459 & 1.8392 & 1.8024 \\
+Abl. Fixed $\lambda\!\equiv\!1$ & 2.1458 & 2.0888 & 1.551 & 0.592 / 0.573 & 2.6576 & 2.3923 & 0.415 & 1.7516 & 1.7209 \\
+Abl. w/o Action ($\lambda_{\mathrm{act}}\!=\!0$) & 2.1395 & 2.0872 & 1.542 & 0.596 / 0.576 & 2.6235 & 2.3269 & 0.440 & 1.8674 & 1.8124 \\
+Abl. w/o OrthoProj & — & — & — & — & 2.6823 & 2.4579 & 0.444 & 1.9981$^{\dagger}$ & 1.9598 \\
 \bottomrule
 \end{tabular}%
 }

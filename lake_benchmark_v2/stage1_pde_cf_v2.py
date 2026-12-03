@@ -134,11 +134,11 @@ def main():
         tmp.write_text(json.dumps(audit,indent=2))
         tmp.replace(path)
         print("Committed nested prior",suite,flush=True)
-    report_dir = V2_DIR/"results"/"lake_v2"/"nested_v3"
+    report_dir = V2_DIR/"results"/"lake_v2"/"nested_v32"
     report_dir.mkdir(parents=True,exist_ok=True)
     summary = {name:json.loads((V2_DIR/"cache"/"nested_v3"/name/"manifest.json").read_text())
                for name in suites}
-    (report_dir/"stage1_pde_cf_v3_report.json").write_text(json.dumps(summary,indent=2))
+    (report_dir/"stage1_pde_cf_v32_report.json").write_text(json.dumps(summary,indent=2))
 
 
 if __name__=="__main__":

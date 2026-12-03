@@ -303,7 +303,7 @@ def _pack_phys_grid(u_phys: np.ndarray) -> np.ndarray:
 def build_benchmark2_stefan(
     n_train: int = 120, n_val: int = 30, n_id: int = 50, n_ood: int = 50,
     n_steps: int = 220, seq_len: int = 48, eval_stride: int = 2,
-    k_sparse: int = 12, k_folds_cf: int = 4, seed: int = 202, device=None,
+    k_sparse: int = 12, k_folds_cf: int = 4, seed: int = 202, device=None, test_seed: int | None = None,
 ) -> Dict:
     dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     eval_start = 56
@@ -312,8 +312,8 @@ def build_benchmark2_stefan(
     for sname, n_s, ood_f, sd in [
         ("train", n_train, False, seed + 1),
         ("val", n_val, False, seed + 2),
-        ("test_id", n_id, False, seed + 3),
-        ("test_ood", n_ood, True, seed + 4),
+        ("test_id", n_id, False, seed + 3 if test_seed is None else test_seed),
+        ("test_ood", n_ood, True, seed + 4 if test_seed is None else test_seed + 1),
     ]:
         forc, st, raw_p = _generate_stefan_forcing(n_s, n_steps, ood=ood_f, seed=sd)
         budget = {}

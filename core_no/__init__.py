@@ -1,5 +1,5 @@
 """CoRe-NO: Conservative Regime-Switching and Support-Gated Neural Operators."""
-from .support_gate import calibrate_risk, james_stein_gate, DEFAULT_GATE, add_gate_arguments, gate_config
+from .support_gate import audit_gate_reliability, calibrate_risk, james_stein_gate, DEFAULT_GATE, add_gate_arguments, gate_config
 from .support_gate import RegularizedMahalanobisSupportGate, SafeInvariantStaticEncoder
 from .models import (
     bounded_simplex_grid, CoReNO,
@@ -24,7 +24,7 @@ from .losses import (
 )
 
 __all__ = [
-    "calibrate_risk", "james_stein_gate", "bounded_simplex_grid", "DEFAULT_GATE", "add_gate_arguments", "gate_config",
+    "audit_gate_reliability", "calibrate_risk", "james_stein_gate", "bounded_simplex_grid", "DEFAULT_GATE", "add_gate_arguments", "gate_config",
     "RegularizedMahalanobisSupportGate",
     "SafeInvariantStaticEncoder",
     "CoReNO",

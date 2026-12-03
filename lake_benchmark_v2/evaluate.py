@@ -10,6 +10,14 @@ import numpy as np
 import pandas as pd
 import torch
 
+def morphology_profile(depth, observed, predicted):
+    """Sort depths and average replicate temperatures for shape/turnover metrics."""
+    if np.all(np.diff(depth) > 0):
+        return depth, observed, predicted
+    z, inv, count = np.unique(depth, return_inverse=True, return_counts=True)
+    return z, np.bincount(inv, weights=observed)/count, np.bincount(inv, weights=predicted)/count
+
+
 def evaluate_predictions_all_tiers(
     pred_temp: np.ndarray,
     packed: Dict[str, torch.Tensor],
@@ -18,6 +26,7 @@ def evaluate_predictions_all_tiers(
     eval_group_mask: np.ndarray,
     obs_subset_indices: Optional[np.ndarray] = None,
     return_per_group: bool = True,
+    deduplicate_depths: bool = True,
 ) -> Tuple[Dict, Optional[pd.DataFrame]]:
     """Exact GlobalLakeBench-13K multi-tier evaluator (ZERO 1-day dilution, 100% compatible with 11/25 event_stats!).
     pred_temp: float32 array aligned to packed['temp'] (all 5,623,690 obs) OR to eval profiles.
@@ -93,10 +102,17 @@ def evaluate_predictions_all_tiers(
             zv = z_all[lo:hi]
             tv = t_all[lo:hi]
             pv = pred_temp[lo:hi]
-            truth = scan_shape(zv, tv)
+            if deduplicate_depths:
+                zv, tv, pv = morphology_profile(zv, tv, pv)
+                truth = scan_shape(zv, tv)
+                pr = scan_shape(zv, pv) if truth is not None else None
+            else:
+                # Historical sensitivity only: preserve scan's IEEE values at duplicate depths.
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    truth = scan_shape(zv, tv)
+                    pr = scan_shape(zv, pv) if truth is not None else None
             if truth is None:
                 continue
-            pr = scan_shape(zv, pv)
             if pr is None:
                 pr = (False, float(zv[len(zv) // 2]), bool(np.ptp(pv) <= 1.0))
 

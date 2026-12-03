@@ -1,25 +1,26 @@
 \begin{table*}[t]
-\caption{Controlled Synthetic Regime-Switching PDE Suite v3.1 (3-seed ensemble; 50 ID / 50 OOD systems per task). $^{\dagger}$/\,$\ddagger$ denote simultaneous 95\% paired system bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.1 vs.\ comparator (\texttt{sim-27} for main 9 baseline controls; \texttt{sim-69} for ablations and historical versions). Note: Bench1 OOD Collapse F1 for CoRe-NO v3.1 is $0.108$ (see \S\ref{sec:limitations}).}
+\caption{Controlled Synthetic Regime-Switching PDE Confirmatory Blind Suite v3.2 (brand-new unseen test splits \texttt{test\_seed}$=902026$; 350/350 unique SHA-256; 3-seed ensemble). $^{\dagger}$/\,$\ddagger$ denote strict Bonferroni simultaneous max-$|t|$ 95\% paired system bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.2 on Fresh OOD RMSE. Both fresh and historical v3 splits appear in Appendix~\ref{app:local}.}
 \label{tab:local}
-\centering\scriptsize\renewcommand{\arraystretch}{0.92}
-\setlength{\tabcolsep}{3.2pt}
+\centering\scriptsize\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l|ccc|ccc|ccc}
 \toprule
-& \multicolumn{3}{c|}{\textbf{Bench1: Forced Conv-Diff}} & \multicolumn{3}{c|}{\textbf{Bench2: Two-Phase Stefan}} & \multicolumn{3}{c}{\textbf{Bench3: Forced Burgers}} \\
+& \multicolumn{3}{c|}{\textbf{Bench1: Forced Conv-Diff} (Fresh)} & \multicolumn{3}{c|}{\textbf{Bench2: Two-Phase Stefan} (Fresh)} & \multicolumn{3}{c}{\textbf{Bench3: Forced Burgers} (Fresh)} \\
 Model & ID & OOD & CVaR10 & ID & OOD & ColF1 / EvF1 & ID & OOD & CVaR10 \\
 \midrule
-\textbf{CoRe-NO v3.1 (Ours)} & \textbf{1.0661} & \textbf{1.7974} & 2.5791 & \textbf{0.0835} & \textbf{1.7235} & 0.677 / 0.825 & \textbf{0.0652} & \textbf{0.3984} & 0.4891 \\
-CoRe-NO v3.0 & 1.0715 & 2.0249$^{\dagger}$ & 2.7466 & 0.1078 & 1.7401$^{\dagger}$ & 0.573 / 0.754 & 0.1070 & 0.3807$^{\ddagger}$ & 0.4506 \\
-CoRe-NO v2 (Static Gate) & 1.0856 & 2.1544$^{\dagger}$ & 3.3144 & 0.0866 & 2.0295$^{\dagger}$ & 0.551 / 0.710 & 0.0566 & 0.3818$^{\ddagger}$ & 0.4526 \\
-Localized-FNO-PR & 1.0577 & 1.9409$^{\dagger}$ & 2.6577 & 0.0822 & 1.6967 & 0.639 / 0.783 & 0.0536 & 0.3772$^{\ddagger}$ & 0.4477 \\
-FNO-PriorResidual & 1.0617 & 1.9478$^{\dagger}$ & 2.6607 & 0.0868 & 1.7251 & 0.626 / 0.743 & 0.0560 & 0.3890 & 0.4745 \\
-APHYNITY-Hybrid & 1.0415 & 1.7373 & 2.3029 & 0.1005 & 1.6956 & 0.749 / 0.883 & 0.0730 & 0.3806$^{\ddagger}$ & 0.4555 \\
-APHYNITY-FullPrior & 1.0705 & 2.4135$^{\dagger}$ & 3.3350 & 0.1032 & 1.6054$^{\ddagger}$ & 0.769 / 0.866 & 0.0721 & 0.3724$^{\ddagger}$ & 0.4545 \\
+\textbf{CoRe-NO v3.2 (Ours)} & \textbf{0.9615} & \textbf{1.8440} & 2.6925 & \textbf{0.0843} & \textbf{1.5672} & 0.754 / 0.820 & \textbf{0.0636} & \textbf{0.4085} & 0.5042 \\
+FNO-PriorResidual & 0.9833 & 1.9102 & 2.6262 & 0.0881 & 1.5857 & 0.670 / 0.743 & 0.0551 & 0.4029 & 0.4859 \\
+Localized-FNO-PR & 0.9731 & 1.9441 & 2.6116 & 0.0837 & 1.5635 & 0.705 / 0.778 & 0.0518 & 0.3893$^{\ddagger}$ & 0.4622 \\
+APHYNITY-Hybrid & 1.0869 & 1.7186 & 2.3055 & 0.1042 & 1.5328 & 0.809 / 0.863 & 0.0707 & 0.3938 & 0.4781 \\
+APHYNITY-FullPrior & 1.0159 & 2.4919$^{\dagger}$ & 3.2696 & 0.1056 & 1.4545$^{\ddagger}$ & 0.803 / 0.854 & 0.0702 & 0.3840$^{\ddagger}$ & 0.4688 \\
+PurePhysics (Prior Only) & 1.6295 & 2.7308$^{\dagger}$ & 4.0714 & 0.6916 & 2.1359$^{\dagger}$ & 0.491 / 0.642 & 0.3260 & 0.4553$^{\dagger}$ & 0.5553 \\
 \midrule
-Abl. StaticDistGate & 1.0727 & 2.0299$^{\dagger}$ & 3.0687 & 0.0848 & 1.9816$^{\dagger}$ & 0.576 / 0.717 & 0.0657 & 0.4054 & 0.4879 \\
-Abl. w/o SupportGate & 1.1008 & 1.8909$^{\dagger}$ & 2.4520 & 0.0854 & 1.7061$^{\ddagger}$ & 0.730 / 0.834 & 0.0655 & 0.4210$^{\dagger}$ & 0.5193 \\
-Abl. w/o OrthoProj & 1.0673 & 1.8802 & 2.9368 & 0.0919 & 1.7846$^{\dagger}$ & 0.636 / 0.785 & 0.0682 & 0.3955 & 0.4724 \\
+Abl. StaticDistGate & 0.9934 & 2.0210$^{\dagger}$ & 3.0574 & 0.0857 & 1.8334$^{\dagger}$ & 0.622 / 0.692 & 0.0639 & 0.4216$^{\dagger}$ & 0.5215 \\
+Abl. Fixed $\lambda\!\equiv\!1$ & 0.9779 & 1.8676 & 2.4217 & 0.0853 & 1.5555 & 0.777 / 0.812 & 0.0639 & 0.4274$^{\dagger}$ & 0.5256 \\
+Abl. w/o Action ($\lambda_{\mathrm{act}}\!=\!0$) & 0.9489 & 1.8668 & 2.5727 & 0.0855 & 1.5545$^{\ddagger}$ & 0.740 / 0.781 & 0.0635 & 0.3983$^{\ddagger}$ & 0.4920 \\
+Abl. w/o Warp & 0.9756 & 1.9505 & 2.5782 & 0.0841 & 1.5274$^{\ddagger}$ & 0.799 / 0.841 & 0.0832 & 0.4097 & 0.5058 \\
+Abl. w/o OrthoProj & 1.0304 & 1.9134 & 2.7483 & 0.0924 & 1.6287$^{\dagger}$ & 0.696 / 0.797 & 0.0659 & 0.4098 & 0.4985 \\
 \bottomrule
 \end{tabular}%
 }

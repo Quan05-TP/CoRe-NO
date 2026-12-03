@@ -101,7 +101,7 @@ def test_cluster_bootstrap_and_lake_model_shapes():
     t_q = torch.randn(B, K, device=dev) * 5.0 + 12.0
     m_q = torch.ones(B, K, device=dev)
 
-    for nm in ("CoReNO", "TCN_MultiTask", "Mamba_MultiTask", "PGNN_PhysLoss", "DeepONet", "FNO1D", "PatchTST", "FNO_PriorResidual","TCN_PriorResidual",
+    for nm in ("CoReNO", "Abl_wo_Action", "Abl_FixedLambda1", "TCN_MultiTask", "Mamba_MultiTask", "PGNN_PhysLoss", "DeepONet", "FNO1D", "PatchTST", "FNO_PriorResidual","TCN_PriorResidual",
                "ProbConserv_LearnedMean","APHYNITY_SnapshotResidual","Abl_wo_HystGate","Abl_wo_Warp",
                "Abl_wo_Proto","Abl_wo_OrthoProj","Abl_wo_SupportGate","Abl_wo_Physics"):
         mdl = make_model(
@@ -217,6 +217,8 @@ def test_nested_stage1_artifacts():
         with patch.dict(sys.modules,{"common_data_eval":common,"stage1_pde_v5_oof":solver}),              patch.multiple(stage,UNI_DIR=folder,V2_DIR=folder,build_causal_lake_props=lambda *a:{},
                             extract_true_pde_params=lambda m:{},evaluate_predictions_all_tiers=lambda *a:({},bench)),              patch.object(sys,"argv",["stage1","--full_nested"]):
             stage.main()
+        assert (folder/"results/lake_v2/nested_v32/stage1_pde_cf_v32_report.json").is_file()
+        assert not (folder/"results/lake_v2/nested_v3").exists()
         for name in [*LOCO,*(f"outer{i}" for i in range(5))]:
             out = folder/"cache"/"nested_v3"/name
             record = json.loads((out/"manifest.json").read_text())
@@ -241,7 +243,12 @@ def test_no_event_lake_enters_strict_f1():
     from lake_benchmark_v2.evaluate import evaluate_predictions_all_tiers
     common = types.ModuleType("common_data_eval")
     common.EPOCH = datetime.date(2020,3,1)
-    common.scan_shape = lambda z,t: (np.ptp(t)>2,1.,np.ptp(t)<1)
+    scanned = []
+    def scan(z,t):
+        scanned.append((z.copy(),t.copy()))
+        gradient = -np.diff(t)/np.diff(z)
+        return np.ptp(t)>2,1.,np.ptp(t)<1
+    common.scan_shape = scan
     def stats(events):
         observed = int((events.kind=="observed").sum())
         predicted = len(events)-observed
@@ -251,7 +258,7 @@ def test_no_event_lake_enters_strict_f1():
     temps = np.array([[8.,6.,4.,2.],[5.,5.,5.,5.],[5.,5.,5.,5.],[5.,5.,5.,5.]],dtype="f4")
     pred = temps.copy()
     pred[2] = temps[0]
-    packed = dict(temp=torch.tensor(temps.ravel()),depth=torch.tensor(np.tile([0.,1.,3.,7.],4)),
+    packed = dict(temp=torch.tensor(temps.ravel()),depth=torch.tensor(np.tile([0.,1.,1.,7.],4)),
                   prof_group=torch.tensor([10,10,20,20]),prof_day=torch.tensor([0,5,0,5]),
                   prof_starts=torch.arange(0,16,4),prof_ends=torch.arange(4,17,4))
     bench = pd.DataFrame(dict(group=[10,20],max_h=7.,lat=40.,cell_idx=[1,2]))
@@ -261,6 +268,16 @@ def test_no_event_lake_enters_strict_f1():
         bench[key] = [True,False]
     with patch.dict(sys.modules,{"common_data_eval":common}):
         summary,groups = evaluate_predictions_all_tiers(pred.ravel(),packed,bench,{10:0,20:1},np.ones(2,bool))
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", RuntimeWarning)
+            assert all(np.all(np.diff(z)>0) for z,_ in scanned)
+            np.testing.assert_array_equal(scanned[0][1],[8.,5.,2.])
+            scanned.clear()
+            raw,_ = evaluate_predictions_all_tiers(pred.ravel(),packed,bench,{10:0,20:1},np.ones(2,bool),
+                                                    deduplicate_depths=False)
+            assert any((np.diff(z)==0).any() for z,_ in scanned)
+            assert raw["all_eval_groups"]["pooled_rmse"]==summary["all_eval_groups"]["pooled_rmse"]
     assert groups.turn_tp.tolist()==[1,0] and groups.turn_fp.tolist()==[0,1]
     assert summary["tier3a_turn_strict"]["turn_strict"]["F1"]==1.
     metric = cluster_turnover(groups,groups,n_boot=256,all_lakes=True)
@@ -327,6 +344,133 @@ def test_v31_depth_weighted_probe_fields():
     heads.square().mean().backward()
     assert model.mean_head[-1].weight.grad is None and model.gate_floor_raw.grad is None
     assert all(head.weight.grad.abs().sum() > 0 for head in model.probes)
+
+
+def test_v32_endpoint_quadrature():
+    from scipy.integrate import quad
+    z = torch.tensor([0.,1.,8.,71.,260.,500.],dtype=torch.float64)
+    nodal = np.array([.3,-.27,1.7,-.3,.5,-.8])
+    logz = np.log1p(z.numpy()/8)
+    # Integrate each log-linear segment in physical depth and append its flat bottom.
+    reference = sum(quad(lambda x:np.interp(np.log1p(x/8),logz,nodal),float(a),float(b))[0]
+                    for a,b in zip(z[:-1],z[1:]))
+    w500,w514 = depth_mean_weights(z,torch.tensor([500.,514.],dtype=z.dtype)).numpy()
+    assert abs(w514@nodal-(reference+14*nodal[-1])/514)<1e-15
+    np.testing.assert_allclose(w514*514-w500*500,[0,0,0,0,0,14],atol=4e-14)
+
+
+def test_v32_lake_full_profile_audit():
+    from types import SimpleNamespace
+    from lake_benchmark_v2.stage4_loco_fair_v2 import lake_gate_audit, device
+    from lake_benchmark_v2.stage2_3_fair_all_models_v2 import predict_lake_native
+    class Gate:
+        def eval(self):
+            return self
+        support_gate = SimpleNamespace(mahalanobis_sq=lambda x:x.square())
+        def __call__(self,*inputs,**kwargs):
+            return {"lambda_sup":1-inputs[2][:,0],"u_query":torch.zeros_like(kwargs["s_query"])}
+    n = 16389
+    ids = np.arange(n)
+    ends = np.cumsum(1+ids%3)
+    starts = np.r_[0,ends[:-1]]
+    e = np.repeat(ids%2,ends-starts)
+    bundle = SimpleNamespace(packed=dict(temp=torch.zeros(len(e)),depth=torch.ones(len(e)),prof_starts=torch.tensor(starts),
+                                         prof_ends=torch.tensor(ends)),bench=pd.DataFrame(
+                                         dict(group=[10,20],hl_hylak_id=[None,42.])),prof_gidx_np=ids%2,
+                             fetch_batch=lambda ix,st_dropout:(None,None,ix[:,None].float()/n),
+                             quadrature=lambda ix:None)
+    _, _, gates = predict_lake_native(Gate(),bundle,np.ones(n,bool),return_gate=True)
+    audit = lake_gate_audit(bundle,gates,e+2.,e.astype(float))
+    assert audit["n"]==n and audit["entity_summary"]["n"]==2
+    assert audit["entities"]["lake:42"]["n"]==n//2
+    assert audit["entities"]["group:10"]["residual_gain"]==2
+    assert np.isclose(audit["spearman"]["dM_radius"],1.)
+
+
+def test_v32_lake_fold_merge_and_primary_contrast(tmp_path):
+    import pytest
+    import json
+    from lake_benchmark_v2.nested import OUTER, parse_folds, writable_dir, atomic_json, suite_report, write_stage_index
+    from lake_benchmark_v2.stage5_cluster_bootstrap_v2 import bootstrap_report
+    from lake_benchmark_v2.stage4_loco_fair_v2 import LOCO_MODELS
+    from lake_benchmark_v2.stage2_3_fair_all_models_v2 import MULTITASK_SET, NEURAL_MODELS_V2
+    for models in (LOCO_MODELS, NEURAL_MODELS_V2, MULTITASK_SET):
+        assert {"Abl_wo_Action","Abl_FixedLambda1"}<=set(models)
+    assert parse_folds(",".join(OUTER))==list(OUTER)
+    for bad in ("outer2,outer2","outer5","../nested_v3"):
+        with pytest.raises(ValueError):
+            parse_folds(bad)
+    for tag in ("nested_v3","../nested_v3","nested_v32/../../nested_v3"):
+        with pytest.raises(ValueError):
+            writable_dir(tmp_path,{},1,4,.001,tag)
+    folder = writable_dir(tmp_path,{},1,4,.001,"nested_v32")
+    cache = tmp_path/"cache"/"nested_v3"
+    for i,name in enumerate([*OUTER,"loco_europe"]):
+        g = np.arange(3) + i*3
+        conf = dict(splits=dict(te_groups=g.tolist(),stage2_tr_groups=[j for j in range(15) if j not in g],
+                                va_groups=[]))
+        path = folder/(name+".json")
+        row = suite_report(path,conf,False)
+        row["CoReNO"]={"per_seed":{}}
+        atomic_json(path,row)
+        with pytest.raises(FileExistsError):
+            suite_report(path,conf,False)
+        with pytest.raises(ValueError):
+            suite_report(path,{"splits":{}},True)
+        row = suite_report(path,conf,True)
+        row["FNO_PriorResidual"]={"per_seed":{}}
+        atomic_json(path,row)
+        df = pd.DataFrame(dict(group=g,cell_idx=g%4,tier1_temp=True,tier2_thermocline=True,
+                               tier3a_turn_strict=True,rmse=1.,zth_mae=1.,turn_tp=1,turn_fp=0,turn_fn=0))
+        for m in ("PurePhysics","Classical_1D_PDE"):
+            df.to_csv(folder/f"per_group_{name}_{m}.csv",index=False)
+        for tag in ("ens3","s13"):
+            df.to_csv(folder/f"per_group_{name}_CoReNO_{tag}.csv",index=False)
+            df.assign(rmse=2.).to_csv(folder/f"per_group_{name}_FNO_PriorResidual_{tag}.csv",index=False)
+    write_stage_index(folder,True)
+    assert len(json.loads((folder/"stage2_3_fair_all_models_v32_report.json").read_text())["folds"])==5
+    report = bootstrap_report(folder,cache,n_boot=64)
+    assert report["outer_coverage"]==dict(primary_complete=True,missing_folds=[],missing_primary_models={})
+    assert set(report["primary_contrast"])=={*OUTER,"loco_europe","all_outer_folds"}
+    for result in report["primary_contrast"]["all_outer_folds"].values():
+        assert (result["total_station_groups"],result["total_weather_cells"])==(15,4)
+        assert result["cluster_ci95"]==[-1.,-1.]
+    assert not cache.exists()
+
+
+def test_v32_lake_suite_append_preserves_completed_models(tmp_path,monkeypatch):
+    import json
+    from types import SimpleNamespace
+    from lake_benchmark_v2 import stage4_loco_fair_v2 as stage
+    from lake_benchmark_v2.nested import result_dir
+    folder = tmp_path/"cache"/"nested_v3"/"outer0"
+    folder.mkdir(parents=True)
+    (folder/"manifest.json").write_text("{}")
+    for name in ("classical_obs","obs"):
+        np.save(folder/(name+".npy"),np.arange(3.))
+    trained = []
+    def train(model,*args,seed,**kw):
+        trained.append((model,seed))
+        return SimpleNamespace(validation={})
+    monkeypatch.setattr(stage,"V2_DIR",tmp_path)
+    monkeypatch.setattr(stage,"LakeV2GPUBundle",lambda *a,**kw:SimpleNamespace(
+        packed={"temp":torch.arange(3)},prof_gidx_np=np.arange(3),bench=None,g_to_idx=None))
+    monkeypatch.setattr(stage,"validate",lambda *args:None)
+    monkeypatch.setattr(stage,"plan",lambda *args:(np.array([1,0,0],bool),np.array([0,1,0],bool),np.array([0,0,1],bool),None))
+    monkeypatch.setattr(stage,"train_one_lake_model",train)
+    monkeypatch.setattr(stage,"predict_lake_native",lambda *args,**kw:(np.array([2]),np.array([1.])))
+    monkeypatch.setattr(stage,"evaluate_predictions_all_tiers",lambda *args,**kw:({"n":1},pd.DataFrame(dict(group=[2]))))
+    opts = dict(n_steps=1,batch_size=4,lr=.001,skip_xgb=True)
+    out = result_dir(tmp_path,{},1,4,.001,"nested_v32")
+    stage.run_suite_v2("outer0",{},["Abl_wo_Action"],**opts)
+    saved = {f.name:(f.read_bytes(),f.stat().st_mtime_ns) for f in out.iterdir() if "Abl_wo_Action" in f.name}
+    stage.run_suite_v2("outer0",{},["Abl_wo_Action","Abl_FixedLambda1"],merge_existing=True,**opts)
+    report = json.loads((out/"outer0.json").read_text())
+    assert trained==[(m,s) for m in ("Abl_wo_Action","Abl_FixedLambda1") for s in (13,29,47)]
+    assert {"Abl_wo_Action","Abl_FixedLambda1","PurePhysics"}<=report.keys()
+    for f,(content,stamp) in saved.items():
+        assert (out/f).read_bytes()==content and (out/f).stat().st_mtime_ns==stamp
+    assert not (tmp_path/"results"/"lake_v2"/"nested_v3").exists()
 
 
 if __name__ == "__main__":

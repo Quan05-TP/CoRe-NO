@@ -13,9 +13,7 @@ from typing import Dict, Optional
 import torch
 import torch.nn.functional as F
 
-from .models import interp_1d_uniform
-
-LAMBDA_ACT = 0.015
+from .models import LAMBDA_ACT, interp_1d_uniform
 
 def compute_coreno_loss(
     out: Dict[str, torch.Tensor],
@@ -41,7 +39,7 @@ def compute_coreno_loss(
     pred = out["u_query"] if out.get("u_query") is not None else interp_1d_uniform(out["u_grid"], s_query)
     w = mask if point_weights is None else (mask * point_weights)
     l_field = (F.smooth_l1_loss(pred, y_query, beta=huber_beta, reduction="none") * w).sum() / w.sum().clamp_min(1.0)
-    if "action_residual" in out:
+    if "action_residual" in out and out.get("use_action_loss", True):
         l_field = l_field + lambda_act * (out["action_residual"] + out["action_displacement"]).mean()
     if "probe_query" in out:
         probes = out["probe_query"]

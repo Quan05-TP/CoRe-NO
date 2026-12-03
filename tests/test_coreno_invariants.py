@@ -372,7 +372,7 @@ def test_v31_hysteresis_probes_and_action():
     torch.testing.assert_close(mu, training.double().mean(0))
     torch.testing.assert_close(sd, torch.tensor([1., .25, 2.], dtype=mu.dtype))
     torch.testing.assert_close(model.hyst_norm(test_hyst), 6*((test_hyst-mu)/(6*sd)).tanh())
-    assert "hyst_norm.mu" in model.state_dict() and model.gate_floor_raw.sigmoid().item() == .5
+    assert "hyst_norm.mu" in model.state_dict() and model.gate_floor_raw.item() == 0.0
 
     inputs = [torch.randn(*shape, dtype=mu.dtype) for shape in ((2, 6, 2), (2, 3), (2, 4), (2, 11, 4))]
     q = torch.tensor([[.02, .35, .89], [.17, .25, .95]], dtype=mu.dtype)
@@ -383,7 +383,7 @@ def test_v31_hysteresis_probes_and_action():
     nodes = torch.linspace(0, 1, model.nz, dtype=mu.dtype)
     w = trapezoidal_weights(model.nz, dtype=mu.dtype)
     out = model(*inputs, test_hyst, s_query=q)
-    assert (out["A_eff"] >= .5).all() and (out["A_eff"] < 1).all()
+    assert (out["A_eff"] >= model.gate_floor_raw.sigmoid()).all() and (out["A_eff"] < 1).all()
     torch.testing.assert_close(out["probe_query"].mean(1), out["u_query"])
     out["probe_query"].square().sum().backward()
     assert model.mean_head[-1].weight.grad is None and model.gate_floor_raw.grad is None
@@ -409,6 +409,229 @@ def test_v31_hysteresis_probes_and_action():
     torch.testing.assert_close(model(*inputs, None)["u_grid"], model(*inputs, mu.expand(2,-1))["u_grid"])
     torch.testing.assert_close(model.hyst_norm.mu, mu)
     torch.testing.assert_close(model.hyst_norm.sd, sd)
+
+
+def test_v32_single_switches_and_field_readouts():
+    from core_no import interp_1d_uniform
+    kwargs = dict(forcing_ch=2,static_dim=10,support_dim=3,nz=8,d=12,dilations=(1,),ic_channel=True)
+    args = [torch.randn(*shape) for shape in ((3,6,2),(3,10),(3,3),(3,8,4),(3,6))]
+    q = torch.linspace(0,1,127).expand(3,-1)
+    def make(name):
+        torch.manual_seed(29)
+        return make_model(name,**kwargs).eval()
+    model = make("CoReNO")
+    out = model(*args,s_query=q)
+    assert torch.equal(model(*args,s_query=q,coarse_interp_only=True)["u_query"],interp_1d_uniform(out["u_grid"],q))
+    assert not torch.allclose(out["u_query"],interp_1d_uniform(out["u_grid"],q))
+    for name in ("Abl_wo_Action","Abl_FixedLambda1"):
+        m = make(name)
+        assert m.state_dict().keys()==model.state_dict().keys()
+        assert all(torch.equal(x,y) for x,y in zip(m.state_dict().values(),model.state_dict().values()))
+        p = m(*args,s_query=q)
+        if name=="Abl_FixedLambda1":
+            assert torch.equal(p["lambda_sup"],torch.ones(3)) and len(m.probes)==4
+            assert torch.equal(p["phi_grid"],p["proposal_grid"]) and p["use_action_loss"]
+        else:
+            assert torch.equal(p["u_query"],out["u_query"]) and not m.use_action_loss and m.lambda_act==0.
+            fields = (q,torch.zeros_like(q),torch.ones_like(q))
+            delta = compute_coreno_loss(out,*fields)-compute_coreno_loss(p,*fields)
+            torch.testing.assert_close(delta,.015*(p["action_residual"]+p["action_displacement"]).mean())
+    # Collapse classifier head receives direct supervised gradients without distorting gate_bias/sharpness.
+    p = dict(out)
+    logits = torch.zeros(3,requires_grad=True)
+    p["collapse_logit"] = logits
+    labels = torch.tensor([1.,0.,1.])
+    loss = compute_coreno_loss(p,q,torch.zeros_like(q),torch.ones_like(q),lbl_struct=1-labels,lbl_collapse=labels)
+    g, = torch.autograd.grad(loss,logits)
+    assert (g[labels.bool()]<0).all() and (g[~labels.bool()]>0).all()
+    base,fine = make("FNO_PriorResidual"),make("FNO_PriorResidual_FineGrid")
+    sizes = []
+    hook = fine.fno3.register_forward_hook(lambda module,args,out:sizes.append(out.shape[-1]))
+    for coords in (q, q*126/127):
+        sizes.clear()
+        p = fine(*args,s_query=coords)
+        assert sizes==[8,127]
+        torch.testing.assert_close(p["u_grid"],base(*args)["u_grid"],atol=0,rtol=0)
+        assert not torch.allclose(p["u_query"],interp_1d_uniform(p["u_grid"],coords))
+        changed = fine(*args,s_query=coords,phys_grid_fine=torch.ones(3,127,4)*8,u0_fine=torch.ones(3,127))
+        assert not torch.allclose(changed["u_query"],p["u_query"])
+    sizes.clear()
+    p = fine(*args,s_query=q.square())
+    assert sizes==[8]
+    torch.testing.assert_close(p["u_query"],base(*args,s_query=q.square())["u_query"])
+    hook.remove()
+
+
+def test_v32_validation_tail_and_entity_reliability():
+    from core_no import calibrate_risk, audit_gate_reliability
+    model = CoReNO(2,3,4,d=8,nz=8,dilations=(1,))
+    def stats():
+        assert not model.training
+        a,b = model.risk_coefficients.tolist()
+        # The pure MSE winner leaves the highest-distance row poorly predicted.
+        errors = np.full(10, .5+(a-.25)**2+b*b)
+        if a==0:
+            errors[:] = [0.]*8+[2.,2.]
+        return errors, np.ones(10), np.arange(10)
+    result = calibrate_risk(model,stats)
+    assert model.training and len(model.validation["candidates"])==20
+    assert result["gamma_after"]==[.25,.000625]
+    # Strict Theorem 2 invariant: every candidate and selected gamma1 must be strictly positive.
+    assert result["gamma_after"][1] > 0 and all(r["gamma1"] > 0 for r in result["candidates"])
+    for r in result["candidates"]:
+        assert np.isclose(r["objective"],r["val_mse"]+.25*r["val_tail_mse"])
+    assert result["candidates"][0]["val_tail_mse"]==2
+    v = np.arange(8,dtype=float)
+    a = audit_gate_reliability(1-v/8,v+1,np.ones(8),v**2,np.repeat([1,2],4))
+    assert a["n"]==8 and a["entity_summary"]["n"]==2
+    assert all(np.isclose(x,1) for x in a["spearman"].values())
+    assert [r["residual_gain"] for r in a["gain_by_dM_quartile"]]==[.5,2.5,4.5,6.5]
+    assert set(a["lambda_JS"])==set("min p05 p10 p25 p50 p75 p90 p95 max mean std".split())
+    assert a["entities"]["1"]["residual_gain"]==np.sqrt(7.5)-1
+    assert audit_gate_reliability(np.ones(8),v,v,v)["spearman"]["prior_err"] is None
+
+
+def test_v32_confirmatory_hdf5(tmp_path):
+    import json
+    import h5py
+    from pdebench_official import run_pdebench_attribution_v32 as protocol
+    rng = np.random.default_rng(874)
+    ic = rng.normal(size=(40,1024)).astype("f4")
+    t = np.linspace(0,.24,5,dtype="f4")
+    arch = {}
+    for task in ("burgers","diffsorp"):
+        key = "PDEBench_1D_Burgers_OOD_Nu" if task=="burgers" else "PDEBench_1D_DiffSorp"
+        old = {k:[protocol.fingerprint(ic[i])] for i,k in enumerate(("train","val","id","ood_nu" if task=="burgers" else "ood_init_tail"))}
+        arch[key] = {"hash_audit":{"sha256":old}}
+    archive = tmp_path/"archive.json"
+    archive.write_text(json.dumps({"benchmarks":arch}))
+    for nu in (.1,.01,.001):
+        with h5py.File(tmp_path/f"1D_Burgers_Sols_Nu{nu}.hdf5","w") as f:
+            f["tensor"] = ic[:,None,:]*(1-t[None,:,None]*nu)
+            f["t-coordinate"] = t
+    with h5py.File(tmp_path/"1D_diff-sorp_NA_NA.h5","w") as f:
+        for i,initial in enumerate(ic):
+            group = f.create_group(f"{i:04d}")
+            group["grid/t"] = t
+            group["data"] = initial[None,:,None]+t[:,None,None]
+    from unittest.mock import patch
+    train = protocol.train_one_model
+    calls = []
+    def record(name,meta,*args):
+        calls.append((name,meta["static_dim"]))
+        return train(name,{**meta,"width":8},*args)
+    variants = ("CoReNO","CoReNO_CoarseInterp","FNO_PriorResidual","FNO_PriorResidual_FineGrid")
+    for task in ("burgers","diffsorp"):
+        calls.clear()
+        with patch.object(protocol,"train_one_model",record):
+            r = protocol.run_task(tmp_path,task,archive=archive,models=variants,seeds=[13],sizes=(8,4,4),
+                                  steps=1,batch=4,n_boot=128)
+        assert calls==[(m,d) for d in (66,1090) for m in ("CoReNO","FNO_PriorResidual_FineGrid")]
+        held = set(r["sha256"]["id"])
+        assert held.isdisjoint(r["sha256"]["train"]+r["sha256"]["val"]+list(protocol.archive_hashes(archive,task)))
+        for mode,report in r["modes"].items():
+            assert report["tamper_max_diff"]==0
+            fno, fine = [report["models"][m] for m in variants[-2:]]
+            assert fno["training_model"]==fine["training_model"]
+            assert fno["ensemble"]["id"]["64"]==fine["ensemble"]["id"]["64"]
+            assert fno["ensemble"]["id"]["1024"]!=fine["ensemble"]["id"]["1024"]
+            for other in variants[1:]:
+                ci = report["paired_ci95"][other]["ensemble"]["id"]
+                assert all(set(ci[n])==set(protocol.METRICS) for n in ("64","1024"))
+                aa = report["models"]["CoReNO"]["ensemble"]["id"]["1024"]
+                bb = report["models"][other]["ensemble"]["id"]["1024"]
+                d = np.asarray(aa["per_trajectory"]["space_time_rmse"])-bb["per_trajectory"]["space_time_rmse"]
+                idx = np.random.default_rng(2026).integers(4,size=(128,4))
+                np.testing.assert_allclose(ci["1024"]["space_time_rmse"]["ci95"],np.percentile(d[idx].mean(1),[2.5,97.5]))
+                moment = np.asarray(aa["per_trajectory"]["moment_mae"])-bb["per_trajectory"]["moment_mae"]
+                np.testing.assert_allclose(ci["1024"]["moment_mae"]["ci95"],np.percentile(moment[idx].mean(1),[2.5,97.5]))
+                er = [np.asarray(z["per_trajectory"]["space_time_rmse"])[idx].max(1) for z in (aa,bb)]
+                np.testing.assert_allclose(ci["1024"]["cvar10_rmse"]["ci95"],np.percentile(er[0]-er[1],[2.5,97.5]))
+                assert aa["summary"]["cvar10_rmse"]==np.mean(aa["per_trajectory"]["cvar10_rmse"])
+                if other=="CoReNO_CoarseInterp":
+                    assert ci["64"]["moment_mae"]["ci95"]==[0.,0.]
+            assert report["models"]["CoReNO"]["gate_reliability"][13]["id"]["1024"]["entity_summary"]["n"]==4
+    target = np.zeros((2,2,9))
+    undefined = protocol.trajectory_metrics(np.ones_like(target),target)
+    assert undefined["zero_norm_frames"]==4 and undefined["summary"]["nRMSE"] is None
+    ci = protocol.paired_ci(undefined,undefined,64)
+    assert ci["nRMSE"]["ci95"] is None and ci["space_time_rmse"]["ci95"]==[0.,0.]
+    # Alter unresolved frequencies without changing the 64-node input.
+    high = np.cos(2*np.pi*100*np.arange(1024)/1024)[None]
+    z = np.zeros_like(high)
+    for x in (z, high):
+        features = protocol.pack_inputs("burgers",x,t,np.array([1,2]),np.ones(1),(.5,1.),"coarse64")
+        np.testing.assert_allclose(features["static_inv"][...,2:],0.,atol=1e-12)
+        np.testing.assert_allclose(features["u0"],0.,atol=1e-12)
+
+
+def test_v32_system_splits_and_simultaneous_intervals(tmp_path):
+    import pytest
+    from run_local_v32_confirmatory import system_audit, simultaneous, save_report
+    def data(i):
+        return dict(static_inv=np.array([[[i]]]),forcing_seq=np.ones((1,2,3)))
+    assert len(system_audit({"train":data(1),"fresh":data(2)}))==2
+    with pytest.raises(ValueError):
+        system_audit({"val":data(1),"test":data(1)})
+    first = dict(system_rmse=[1.,2.,3.,4.],system_counts={k:[[1,0,0]]*4 for k in ("collapse","event")})
+    second = dict(first,system_rmse=[3.,4.,5.,6.])
+    out = simultaneous({"CoReNO":first, "PurePhysics":second},300)
+    assert out["intervals"]["CoReNO - PurePhysics"]["cvar10_rmse"]["ci95"]==[-2.,-2.]
+    assert out["intervals"]["CoReNO"]["event_F1"]["ci95"]==[1.,1.]
+    with pytest.raises(ValueError):
+        save_report(tmp_path/"archived_v31.json",{})
+    path = tmp_path/"measured_v32.json"
+    save_report(path,{"complete":True})
+    with pytest.raises(ValueError):
+        save_report(path,{"invalid":float("nan")})
+    assert path.read_text()=='{"complete": true}' and not list(tmp_path.glob("*.tmp"))
+
+
+def test_v32_local_builders_and_training_protocol(monkeypatch):
+    """Use each real forcing generator and packer, substituting cheap solvers."""
+    import importlib
+    import run_local_v32_confirmatory as suite
+    from unittest.mock import patch
+    class Prior:
+        def simulate(self, raw, device):
+            u = truth(raw,32,device)
+            return torch.from_numpy(u),torch.zeros((*u.shape[:2],6))
+
+    def truth(raw,nz_out,device,**kw):
+        field = next(v for v in raw.values() if v.ndim==2 and v.shape[1]==68)
+        return np.broadcast_to(field[...,None],(*field.shape,nz_out)).copy().astype("f4")
+
+    seeds = suite.confirmatory_seeds()
+    assert len(set(seeds.values()))==3 and all(s not in (902025,902026) for s in seeds.values())
+    for name,builder in suite.BUILDERS.items():
+        mod = importlib.import_module(builder.__module__)
+        fit, = [k for k in vars(mod) if k.startswith("fit_coarse_")]
+        simulate, = [k for k in vars(mod) if k.startswith("_simulate_true_")]
+        monkeypatch.setattr(mod,fit,lambda *a,**kw:Prior())
+        monkeypatch.setattr(mod,simulate,truth)
+        if hasattr(mod,"summarize_enthalpy"):
+            monkeypatch.setattr(mod,"summarize_enthalpy",lambda budget:{})
+        def build(seed):
+            return builder(n_train=8,n_val=4,n_id=4,n_ood=4,n_steps=68,seq_len=8,device=torch.device("cpu"),
+                           test_seed=seed)
+        old,fresh = build(None),build(seeds[name])
+        for k in ("train","val"):
+            for field in (*suite.INPUTS,"s_query","y_query"):
+                np.testing.assert_array_equal(old[k][field],fresh[k][field])
+        data = dict(train=fresh["train"],val=fresh["val"],fresh_id=fresh["test_id"],fresh_ood=fresh["test_ood"],
+                    v3_id=old["test_id"],v3_ood=old["test_ood"])
+        hashes = suite.system_audit(data)
+        assert len(set(sum(hashes.values(),[])))==28
+        if name.startswith("Bench1"):
+            meta = dict(fresh["meta"],width=8)
+            with patch.object(suite,"build_splits",return_value=(data,meta,hashes)):
+                r = suite.run_benchmark(name,seeds[name],("PurePhysics","CoReNO","Abl_wo_Action","Abl_FixedLambda1"),
+                                        [13],1,families=4,n_boot=32)
+            assert r["models"]["Abl_wo_Action"]["validation"][13]["lambda_act"]==0
+            assert r["models"]["Abl_FixedLambda1"]["validation"][13]["fixed_lambda_one"]
+            for split in ("fresh_id","fresh_ood","v3_id","v3_ood"):
+                assert r["simultaneous_ci95"][split]["ensemble"]["bonferroni_families"]==4
+                assert r["models"]["CoReNO"]["gate_reliability"][13][split]["entity_summary"]["n"]==4
 
 
 if __name__ == "__main__":

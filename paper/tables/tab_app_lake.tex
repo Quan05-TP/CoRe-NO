@@ -1,6 +1,49 @@
 \begin{table}[ht]
-\caption{Full 20-Model Entity-Isolated GlobalLakeBench \texttt{loco\_europe} (Continent-Out OOD, 121 Tier-1 groups / 35 weather cells).}
-\label{tab:app_loco_europe}
+\caption{GlobalLakeBench-13K v3.2 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 entity-isolated outer folds, the stacked 13,209-group OOF partition, and both spatial LOCO suites (2.5$^\circ$ weather-cell cluster 95\% CIs).}
+\label{tab:app_lake_primary}
+\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Suite & Groups & Tier-1 & Cells & \texttt{ens3} CoReNO / FNO-PR & \texttt{ens3} $\Delta$ [Cluster 95\% CI] & \texttt{s13} CoReNO / FNO-PR & \texttt{s13} $\Delta$ [Cluster 95\% CI] & Win\% (\texttt{ens3}) \\
+\midrule
+\texttt{outer0} & 2,577 & 1,051 & 107 & 2.1091 / 2.0975 & +0.0116 [-0.0133,+0.0327] tie & 2.1955 / 2.1810 & +0.0145 [-0.0113,+0.0433] tie & 46.0\% \\
+\texttt{outer1} & 2,662 & 1,086 & 95 & 2.1953 / 2.1937 & +0.0016 [-0.0185,+0.0193] tie & 2.3031 / 2.2645 & +0.0386 [-0.0087,+0.0863] tie & 48.1\% \\
+\texttt{outer2} & 2,706 & 1,079 & 106 & 2.1797 / 2.1653 & +0.0144 [-0.0063,+0.0317] tie & 2.2829 / 2.2518 & +0.0311 [-0.0023,+0.0610] tie & 47.3\% \\
+\texttt{outer3} & 2,622 & 1,051 & 107 & 2.1155 / 2.1063 & +0.0092 [-0.0087,+0.0385] tie & 2.2227 / 2.2076 & +0.0151 [-0.0130,+0.0558] tie & 47.5\% \\
+\texttt{outer4} & 2,642 & 1,058 & 100 & 2.1191 / 2.0996 & +0.0195 [-0.0020,+0.0536] tie & 2.2424 / 2.1989 & +0.0435 [+0.0054,+0.0965] LOSS* & 44.7\% \\
+\midrule
+\texttt{all\_outer\_folds} & 13,209 & 5,325 & 207 & 2.1442 / 2.1330 & +0.0112 [+0.0015,+0.0235] LOSS* & 2.2498 / 2.2212 & +0.0287 [+0.0131,+0.0463] LOSS* & 46.7\% \\
+\midrule
+\texttt{loco\_europe} & 1,253 & 121 & 35 & 2.6406 / 2.7186 & -0.0780 [-0.1644,+0.0055] tie & 2.7564 / 2.7500 & +0.0064 [-0.0865,+0.0959] tie & 55.4\% \\
+\texttt{loco\_southhem} & 129 & 58 & 17 & 1.8368 / 1.8172 & +0.0196 [-0.2600,+0.2737] tie & 1.9725 / 1.8325 & +0.1400 [-0.2082,+0.4693] tie & 43.1\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[ht]
+\caption{GlobalLakeBench-13K v3.2 Full-Entity Support-Gate Reliability Audit across all 564,269 held-out profiles (seed 13; zero 16,384 truncation).}
+\label{tab:app_lake_gate}
+\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+Suite & Test Profiles & Entities & $\lambda_{\mathrm{JS}}$ Mean & p05 & p50 & p95 & Calibrated $(\gamma_0,\gamma_1)$ & $\rho(1\!-\!\lambda, d_M)$ (Prof) & $\rho(1\!-\!\lambda, \text{Gain})$ (Ent) \\
+\midrule
+\texttt{outer0} & 91,831 & 2,496 & 0.9983 & 0.9938 & 0.9994 & 0.9999 & (1, 0.000625) & +0.153 & -0.179 \\
+\texttt{outer1} & 92,139 & 2,583 & 0.9938 & 0.9765 & 0.9986 & 0.9999 & (1, 0.04) & +0.306 & -0.247 \\
+\texttt{outer2} & 94,293 & 2,611 & 0.9947 & 0.9869 & 0.9993 & 0.9999 & (1, 0.04) & +0.315 & -0.195 \\
+\texttt{outer3} & 107,675 & 2,521 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & (0, 0.000625) & +0.387 & +0.023 \\
+\texttt{outer4} & 102,565 & 2,549 & 0.9997 & 0.9990 & 0.9999 & 1.0000 & (1, 0.000625) & +0.075 & -0.201 \\
+\texttt{loco\_europe} & 63,231 & 1,232 & 0.9986 & 0.9949 & 0.9997 & 1.0000 & (1, 0.000625) & +0.566 & -0.010 \\
+\texttt{loco\_southhem} & 12,535 & 123 & 0.9783 & 0.8989 & 0.9973 & 0.9998 & (1, 0.04) & +0.699 & +0.198 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[ht]
+\caption{Archival Broad 20-Model v3.1 GlobalLakeBench \texttt{loco\_europe} (Continent OOD, 121 Tier-1 / 35 cells).}
+\label{tab:app_v31_loco_europe}
 \centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
@@ -32,8 +75,8 @@ Abl\_wo\_Physics & 2.8286 (2.9768) & 3.0146 & 2.542 & -0.2198 [-0.4220,-0.0468] 
 \end{table}
 
 \begin{table}[ht]
-\caption{Full 20-Model Entity-Isolated GlobalLakeBench \texttt{loco\_southhem} (Hemisphere-Out OOD, 58 Tier-1 groups / 17 weather cells).}
-\label{tab:app_loco_southhem}
+\caption{Archival Broad 20-Model v3.1 GlobalLakeBench \texttt{loco\_southhem} (Hemisphere OOD, 58 Tier-1 / 17 cells).}
+\label{tab:app_v31_loco_southhem}
 \centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
@@ -59,39 +102,6 @@ Abl\_wo\_Warp & 1.8304 (1.9427) & 1.8059 & 4.412 & +0.0007 [-0.1714,+0.1171] tie
 Abl\_wo\_Proto & 1.8601 (1.9628) & 1.8477 & 5.084 & -0.0291 [-0.1801,+0.0900] tie & -0.0426 [-0.2128,+0.1292] tie & -0.0475 [-0.1184,+0.0197] tie \\
 Abl\_wo\_OrthoProj & 1.9503 (2.0706) & 1.9041 & 5.318 & -0.1192 [-0.2546,-0.0231] WIN* & -0.2968 [-0.5879,-0.1193] WIN* & -0.1038 [-0.1921,-0.0073] WIN* \\
 Abl\_wo\_Physics & 2.5133 (2.6553) & 2.2235 & 5.257 & -0.6823 [-1.3975,-0.2037] WIN* & -0.8258 [-1.6481,-0.2773] WIN* & -0.4232 [-0.7929,-0.1765] WIN* \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-\begin{table}[ht]
-\caption{Full 20-Model Entity-Isolated GlobalLakeBench \texttt{outer4} (Entity-Isolated ID, 1,058 Tier-1 groups / 100 weather cells).}
-\label{tab:app_outer4}
-\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
-\toprule
-Model & Tier-1 (\texttt{ens3} / \texttt{ss}) & All RMSE & $z_{\mathrm{th}}$ (m) & Cluster 95\% CI: Tier-1 (\texttt{ens3}) & Cluster 95\% CI: Tier-1 (\texttt{s13}) & Cluster 95\% CI: All (\texttt{ens3}) \\
-\midrule
-CoReNO & 2.1229 (2.2057) & 2.1052 & 1.546 & baseline & baseline & baseline \\
-CoReNO\_v2\_StaticGate & 2.1252 (2.2138) & 2.1198 & 1.508 & -0.0023 [-0.0201,+0.0155] tie & +0.0014 [-0.0156,+0.0200] tie & -0.0146 [-0.0437,+0.0128] tie \\
-FNO\_PriorResidual & 2.0996 (2.1922) & 2.0826 & 1.549 & +0.0233 [+0.0058,+0.0493] LOSS* & +0.0122 [-0.0187,+0.0447] tie & +0.0226 [+0.0014,+0.0476] LOSS* \\
-Localized\_FNO\_PriorResidual & 2.1030 (2.2025) & 2.0815 & 1.554 & +0.0199 [-0.0110,+0.0457] tie & +0.0222 [-0.0104,+0.0506] tie & +0.0237 [+0.0008,+0.0491] LOSS* \\
-TCN\_PriorResidual & 2.0753 (2.1578) & 2.0526 & 1.484 & +0.0476 [+0.0202,+0.0863] LOSS* & +0.0533 [+0.0186,+0.1004] LOSS* & +0.0527 [+0.0257,+0.0830] LOSS* \\
-DeepONet\_PriorResidual & 2.1361 (2.2098) & 2.0983 & 1.538 & -0.0132 [-0.0391,+0.0174] tie & -0.0020 [-0.0313,+0.0283] tie & +0.0069 [-0.0191,+0.0366] tie \\
-APHYNITY\_Hybrid & 2.1116 (2.2021) & 2.1003 & 1.523 & +0.0113 [-0.0054,+0.0380] tie & +0.0150 [-0.0138,+0.0551] tie & +0.0050 [-0.0136,+0.0243] tie \\
-APHYNITY\_FullPrior & 2.0990 (2.1828) & 2.0785 & 1.539 & +0.0239 [+0.0070,+0.0405] LOSS* & +0.0433 [+0.0097,+0.0711] LOSS* & +0.0267 [+0.0085,+0.0435] LOSS* \\
-ProbConserv\_LearnedMean & 2.1980 (2.2895) & 2.1645 & 1.527 & -0.0751 [-0.1074,-0.0350] WIN* & -0.0707 [-0.1085,-0.0272] WIN* & -0.0593 [-0.0935,-0.0256] WIN* \\
-ProbConserv\_FullPriorLearnedMean & 2.1406 (2.2348) & 2.1029 & 1.534 & -0.0177 [-0.0458,+0.0182] tie & -0.0301 [-0.0753,+0.0183] tie & +0.0023 [-0.0232,+0.0286] tie \\
-XGBHuber & 2.1805 (2.2277) & 2.2210 & 1.760 & -0.0576 [-0.1158,-0.0219] WIN* & +0.0166 [-0.0537,+0.0606] tie & -0.1158 [-0.1738,-0.0771] WIN* \\
-PurePhysics & 2.9334 & 2.9003 & 2.257 & -0.8105 [-0.9791,-0.6847] WIN* & -0.7223 [-0.8927,-0.5973] WIN* & -0.7951 [-0.9315,-0.6778] WIN* \\
-Classical\_1D\_PDE & 3.0764 & 3.0181 & 2.108 & -0.9535 [-1.1144,-0.8196] WIN* & -0.8652 [-1.0250,-0.7335] WIN* & -0.9129 [-1.0517,-0.7800] WIN* \\
-Abl\_StaticDistGate & 2.1302 (2.2322) & 2.0841 & 1.560 & -0.0073 [-0.0610,+0.0303] tie & -0.0233 [-0.0822,+0.0227] tie & +0.0212 [-0.0136,+0.0543] tie \\
-Abl\_wo\_SupportGate & 2.1229 (2.2284) & 2.0897 & 1.541 & +0.0000 [-0.0278,+0.0183] tie & -0.0066 [-0.0287,+0.0182] tie & +0.0155 [-0.0027,+0.0351] tie \\
-Abl\_wo\_HystGate & 2.1172 (2.2211) & 2.0881 & 1.562 & +0.0057 [-0.0167,+0.0217] tie & -0.0094 [-0.0383,+0.0139] tie & +0.0171 [-0.0008,+0.0351] tie \\
-Abl\_wo\_Warp & 2.1036 (2.1899) & 2.0913 & 1.517 & +0.0193 [-0.0003,+0.0379] tie & +0.0307 [+0.0014,+0.0572] LOSS* & +0.0139 [-0.0026,+0.0330] tie \\
-Abl\_wo\_Proto & 2.1321 (2.2315) & 2.0811 & 1.544 & -0.0092 [-0.0645,+0.0237] tie & -0.0206 [-0.0873,+0.0232] tie & +0.0241 [-0.0093,+0.0543] tie \\
-Abl\_wo\_OrthoProj & 2.1056 (2.2215) & 2.0795 & 1.555 & +0.0173 [-0.0149,+0.0441] tie & +0.0210 [-0.0020,+0.0500] tie & +0.0257 [+0.0030,+0.0490] LOSS* \\
-Abl\_wo\_Physics & 2.1058 (2.2173) & 2.0894 & 1.481 & +0.0171 [-0.0349,+0.0470] tie & +0.0076 [-0.0523,+0.0430] tie & +0.0158 [-0.0293,+0.0481] tie \\
 \bottomrule
 \end{tabular}%
 }

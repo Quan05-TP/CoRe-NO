@@ -18,7 +18,7 @@ if (BIG_DIR / "libs").exists() and str(BIG_DIR / "libs") not in sys.path:
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from core_no import add_gate_arguments, gate_config
-from lake_benchmark_v2.nested import result_dir, LOCO
+from lake_benchmark_v2.nested import result_dir, writable_dir, atomic_json, OUTER, LOCO
 import numpy as np
 import pandas as pd
 
@@ -125,54 +125,94 @@ def cluster_turnover(a,b,n_boot=10000,seed=2026,all_lakes=False):
                 sig_win=bool(delta and delta[0]>0),sig_loss=bool(delta and delta[1]<0))
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--entity_grouped",action="store_true",default=True,help="Physical entity isolation (always enabled in nested_v3)")
-    parser.add_argument("--n_steps",type=int,default=5000)
-    parser.add_argument("--batch_size",type=int,default=2048)
-    parser.add_argument("--lr",type=float,default=.002)
-    add_gate_arguments(parser)
-    args = parser.parse_args()
-    gate = gate_config(args)
-    folder = result_dir(V2_DIR,gate,args.n_steps,args.batch_size,args.lr)
-    out = {"gate":gate,"interval":"pointwise paired two-sided percentile 95%; exploratory, unadjusted",
-           "primary":"CoReNO - FNO_PriorResidual, Tier-1 macro RMSE","suites":{}}
-    stages = [folder/"stage2_3_fair_all_models_v3_report.json",folder/"stage4_loco_fair_v3_report.json"]
-    suites = []
-    if stages[0].exists():
-        suites += json.loads(stages[0].read_text())["outer_folds"]
-    if stages[1].exists():
-        suites += list(json.loads(stages[1].read_text()))
+def bootstrap_report(folder, cache, n_boot=10000):
+    suites = [s for s in (*OUTER,*LOCO) if (folder/(s+".json")).is_file()]
     if not suites:
-        raise FileNotFoundError("No completed nested stage reports in "+str(folder))
+        raise FileNotFoundError(f"No suite reports in {folder}")
+    out = dict(primary="CoReNO - FNO_PriorResidual, Tier-1 macro RMSE", primary_contrast={},
+               interval="paired weather-cell percentile 95%", n_resamples=n_boot, suites={})
+    expected_groups = set()
+    fold_settings = {}
+    missing = [s for s in OUTER if s not in suites]
+    out["outer_coverage"] = dict(missing_folds=missing, missing_primary_models={})
     def tables(suite,tag):
-        model_report = json.loads((folder/(suite+".json")).read_text())
+        report = json.loads((folder/(suite+".json")).read_text())
+        split = report["splits"]
+        expected = set(split["te_groups"])
+        if suite in OUTER:
+            expected_groups.update(expected.union(split["va_groups"],split["stage2_tr_groups"]))
+            fold_settings[suite] = {k:report.get(k) for k in ("version","gate","seeds","n_steps","batch_size","lr","deduplicate_depths")}
+            absent = [m for m in ("CoReNO","FNO_PriorResidual") if m not in report]
+            if absent:
+                out["outer_coverage"]["missing_primary_models"][suite] = absent
         mapping = {}
-        for model,values in model_report.items():
-            if not isinstance(values,dict) or "per_seed" not in values:
-                continue
-            file = folder/f"per_group_{suite}_{model}_{tag}.csv"
-            if file.exists():
-                mapping[model] = pd.read_csv(file)
+        for model,values in report.items():
+            if isinstance(values,dict) and "per_seed" in values:
+                mapping[model] = pd.read_csv(folder/f"per_group_{suite}_{model}_{tag}.csv")
         for model in ("PurePhysics","Classical_1D_PDE"):
-            mapping[model] = pd.read_csv(V2_DIR/"cache"/"nested_v3"/suite/(model+".csv"))
+            f = folder/f"per_group_{suite}_{model}.csv"
+            if not f.is_file():
+                f = cache/suite/(model+".csv")
+            mapping[model] = pd.read_csv(f)
+        for frame in mapping.values():
+            if frame.group.duplicated().any() or set(frame.group)!=expected:
+                raise ValueError(f"Missing or duplicate test groups in {suite}")
         return mapping
-    def compare(tables):
-        a = tables["CoReNO"]
-        return {m:dict(tier1_rmse=cluster_paired_bootstrap(a,b,"rmse",tier_col="tier1_temp"),
-                       all_rmse=cluster_paired_bootstrap(a,b,"rmse"),
-                       tier2_zth=cluster_paired_bootstrap(a,b,"zth_mae",tier_col="tier2_thermocline"),
-                       tier3a_turnover=cluster_turnover(a,b),all_lake_strict_turnover=cluster_turnover(a,b,all_lakes=True)) for m,b in tables.items() if m!="CoReNO"}
+
+    def record(suite,tag,tabs):
+        if "CoReNO" not in tabs:
+            return
+        a = tabs["CoReNO"]
+        comparisons = {m:dict(tier1_rmse=cluster_paired_bootstrap(a,b,"rmse",tier_col="tier1_temp",n_boot=n_boot),
+                               all_rmse=cluster_paired_bootstrap(a,b,"rmse",n_boot=n_boot),
+                               tier2_zth=cluster_paired_bootstrap(a,b,"zth_mae",tier_col="tier2_thermocline",n_boot=n_boot),
+                               tier3a_turnover=cluster_turnover(a,b,n_boot=n_boot),
+                               all_lake_strict_turnover=cluster_turnover(a,b,all_lakes=True,n_boot=n_boot))
+                       for m,b in tabs.items() if m!="CoReNO"}
+        out["suites"].setdefault(suite,{})[tag] = comparisons
+        if "FNO_PriorResidual" in comparisons:
+            out["primary_contrast"].setdefault(suite,{})[tag] = dict(
+                total_station_groups=len(a),total_weather_cells=int(a.cell_idx.nunique()),
+                **comparisons["FNO_PriorResidual"]["tier1_rmse"])
+
     for tag in ("s13","ens3"):
         grouped = {s:tables(s,tag) for s in suites}
         for suite,tabs in grouped.items():
-            if "CoReNO" in tabs:
-                out["suites"].setdefault(suite,{})[tag] = compare(tabs)
-        folds = [grouped[f"outer{i}"] for i in range(5) if f"outer{i}" in grouped]
-        if len(folds)==5 and all("CoReNO" in f for f in folds):
-            stacked = {m:pd.concat([f[m] for f in folds]) for m in set.intersection(*map(set,folds))}
-            out["suites"].setdefault("all_outer_folds",{})[tag] = compare(stacked)
-    (folder/"stage5_cluster_bootstrap_v3_report.json").write_text(json.dumps(out,indent=2,allow_nan=False))
+            record(suite, tag, tabs)
+        if all(s in grouped for s in OUTER):
+            folds = [grouped[s] for s in OUTER]
+            if any(v!=fold_settings[OUTER[0]] for v in fold_settings.values()):
+                raise ValueError("Cannot stack outer folds with different experimental settings")
+            stacked = {m:pd.concat([f[m] for f in folds],ignore_index=True) for m in set.intersection(*map(set,folds))}
+            groups = stacked["PurePhysics"].group
+            if groups.duplicated().any() or set(groups)!=expected_groups:
+                raise ValueError("Five outer holdouts do not partition the station groups")
+            record("all_outer_folds",tag,stacked)
+    out["outer_coverage"]["primary_complete"] = "all_outer_folds" in out["primary_contrast"]
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--entity_grouped",action="store_true",default=True)
+    parser.add_argument("--n_steps",type=int,default=5000)
+    parser.add_argument("--batch_size",type=int,default=2048)
+    parser.add_argument("--lr",type=float,default=.002)
+    parser.add_argument("--out_tag",help="Input result tag. Auto-detects nested_v32 then nested_v3")
+    add_gate_arguments(parser)
+    args = parser.parse_args()
+    gate = gate_config(args)
+    settings = (V2_DIR,gate,args.n_steps,args.batch_size,args.lr)
+    tag = args.out_tag
+    if tag is None:
+        candidate = result_dir(*settings,"nested_v32")
+        tag = "nested_v32" if any((candidate/(s+".json")).is_file() for s in (*OUTER,*LOCO)) else "nested_v3"
+    folder = result_dir(*settings,tag)
+    out = bootstrap_report(folder,V2_DIR/"cache"/"nested_v3")
+    out.update(gate=gate,input_tag=tag)
+    dest = writable_dir(*settings,"nested_v32" if tag=="nested_v3" else tag)
+    suffix = "_from_nested_v3" if tag=="nested_v3" else ""
+    atomic_json(dest/f"stage5_cluster_bootstrap_v32{suffix}_report.json",out)
 
 
 if __name__=="__main__":

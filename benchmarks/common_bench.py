@@ -132,7 +132,7 @@ def evaluate_pde_predictions(
     inv_check: bool = False,
     stefan: bool = False,
     ci_resamples: int = 0,
-    latent_heat=None, slab_length=None,
+    latent_heat=None, slab_length=None, return_system_counts=False,
 ) -> Tuple[Dict[str, float], np.ndarray]:
     """Unified multi-metric evaluation across all general PDE benchmarks.
     Returns (summary_dict, per_system_rmse_array).
@@ -211,6 +211,10 @@ def evaluate_pde_predictions(
              "event_TP": ev_tp, "event_FP": ev_fp, "event_FN": ev_fn,
              "PDEBench_RMSE": float(spatial_rmse.mean()),
              "nRMSE": float((spatial_rmse/norm).mean()) if np.all(norm > 0) else float("nan")}
+    if return_system_counts:
+        extra["system_counts"] = dict(collapse=np.stack([(tc & pc).sum(1), (~tc & pc).sum(1),
+                                                         (tc & ~pc).sum(1)], axis=1).tolist(),
+                                      event=event_counts.tolist())
     if stefan:
         # Liquid fraction sigmoid(T / 0.75) exceeds 1/2 exactly when T > 0.
         liquid_true, liquid_pred = u_true > 0, u_pred > 0

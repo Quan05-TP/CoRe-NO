@@ -39,7 +39,7 @@ ALL_MODELS = [
     "Abl_wo_SupportGate", "Abl_wo_HystGate", "Abl_wo_Warp", "Abl_wo_Proto",
     "Abl_wo_Physics", "Abl_wo_OrthoProj", *FULL_PRIOR_CONTROLS,
 ]
-MULTITASK_MODELS = set(ALL_MODELS) | {"CoReNO_v3", "Abl_wo_JSGate", "Abl_wo_DiffeoHead", "PGNN_PhysLoss", "PatchTST",
+MULTITASK_MODELS = set(ALL_MODELS) | {"Abl_wo_Action", "Abl_FixedLambda1", "FNO_PriorResidual_FineGrid", "CoReNO_v3", "Abl_wo_JSGate", "Abl_wo_DiffeoHead", "PGNN_PhysLoss", "PatchTST",
     "DeepONet_PriorResidual", "Mamba_MultiTask", "ProbConserv_LearnedMean", "APHYNITY_SnapshotResidual"}
 
 
@@ -140,7 +140,8 @@ def train_one_model(
     model.train()
 
     @torch.no_grad()
-    def validation_mse():
+    def validation_mse(profile_stats=False):
+        rows = []
         sq_err = 0.0
         tot = 0
         with torch.no_grad():
@@ -154,9 +155,13 @@ def train_one_model(
                     )
                 diff = ov["u_query"].float() - va_flat["y_query"][sl]
                 mask = va_flat["mask"][sl]
+                if profile_stats:
+                    d2 = model.support_gate.mahalanobis_sq(va_flat["support_vec"][sl]).flatten()
+                    rows.append(torch.stack(((diff.square()*mask).sum(1), mask.sum(1), d2)))
+                    continue
                 sq_err += float((diff.square()*mask).sum())
                 tot += float(mask.sum())
-        return sq_err / max(tot,1)
+        return torch.cat(rows, 1).cpu().numpy() if profile_stats else sq_err / max(tot,1)
 
     for step in range(1, n_steps + 1):
         idx = torch.tensor(rng.integers(0, M_tr, size=batch_size), device=device, dtype=torch.long)
@@ -200,9 +205,11 @@ def train_one_model(
     model.validation = dict(best_rmse=best_val,selection="masked query RMSE")
     if hasattr(model, "hyst_norm") and model.use_hyst_gate:
         model.validation["a_floor"] = float(model.gate_floor_raw.detach().sigmoid())
-    if hasattr(model,"risk_coefficients") and model.use_support_gate and not model.static_gate:
+    if hasattr(model, "lambda_act"):
+        model.validation.update(lambda_act=model.lambda_act, fixed_lambda_one=model.fixed_lambda_one)
+    if hasattr(model,"risk_coefficients") and model.use_support_gate and not model.static_gate and not model.fixed_lambda_one:
         if meta.get("calibrate_gate",True):
-            model.validation.update(calibrate_risk(model,validation_mse))
+            model.validation.update(calibrate_risk(model,lambda: validation_mse(profile_stats=True)))
         else:
             gamma = model.risk_coefficients.tolist()
             model.validation.update(method="fixed a priori",gamma_before=gamma,gamma_after=gamma,

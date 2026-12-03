@@ -12,6 +12,9 @@ import torch.nn.functional as F
 from .support_gate import BoundedFeatureNormalizer, james_stein_gate, RegularizedMahalanobisSupportGate, SafeInvariantStaticEncoder
 
 
+LAMBDA_ACT = 0.015
+
+
 def trapezoidal_weights(nz: int, device=None, dtype=torch.float32) -> torch.Tensor:
     """Normalized trapezoidal quadrature weights on uniform [0, 1] grid summing strictly to 1."""
     w = torch.ones(nz, device=device, dtype=dtype)
@@ -478,13 +481,15 @@ class CoReNO(CoReNOV2):
     def __init__(self, forcing_ch, static_dim, support_dim, phys_ch=4, hyst_dim=6, d=128,
                  nz=32, u_scale=10., u_shift=0., M_mean=12., M_shape=12., *,
                  ic_channel=False, conserved_zero_moment=False, has_inversion_regime=False,
-                 static_gate=False, gamma0=.0625, gamma1=.0025, **kwargs):
+                 static_gate=False, fixed_lambda_one=False, use_action_loss=True, gamma0=.0625, gamma1=.0025, **kwargs):
         super().__init__(forcing_ch, static_dim, support_dim, phys_ch, hyst_dim, d, nz,
                          u_scale, u_shift, M_mean, M_shape, **kwargs)
         self.ic_channel = ic_channel
         self.conserved_zero_moment = conserved_zero_moment
         self.has_inversion_regime = has_inversion_regime
         self.static_gate = static_gate
+        self.fixed_lambda_one = fixed_lambda_one
+        self.use_action_loss = use_action_loss
         self.hyst_norm = BoundedFeatureNormalizer(hyst_dim) if self.use_physics else None
         self.gate_floor_raw = nn.Parameter(torch.zeros(()))
         if gamma0 < 0 or gamma1 <= 0:
@@ -506,6 +511,10 @@ class CoReNO(CoReNOV2):
         nn.init.zeros_(self.mean_head[-1].weight)
         nn.init.zeros_(self.mean_head[-1].bias)
 
+    @property
+    def lambda_act(self):
+        return LAMBDA_ACT if self.use_action_loss else 0.0
+
     @torch.no_grad()
     def fit_support_and_stats(self, static_train, support_train, beta=None, phys_hyst_train=None):
         if self.hyst_norm is not None:
@@ -522,7 +531,7 @@ class CoReNO(CoReNOV2):
         self.train_residual_mse.copy_(scale.clamp_min(1e-10))
 
     def forward(self, forcing_seq, static_inv, support_vec=None, phys_grid=None,
-                phys_hyst=None, s_query=None, quad_weights=None):
+                phys_hyst=None, s_query=None, quad_weights=None, coarse_interp_only: bool = False):
         h = self.tcn(forcing_seq)
         now = h[..., -1]
         static = self.static_enc(static_inv)
@@ -571,7 +580,7 @@ class CoReNO(CoReNOV2):
         variance = ((probe_grid-residual[:,None]).square()*w[:,None]).sum(-1).mean(1,keepdim=True)
         signal = (residual.square()*w).sum(-1,keepdim=True)
         lam = torch.ones_like(signal)
-        if self.use_support_gate and support_vec is not None:
+        if self.use_support_gate and support_vec is not None and not self.fixed_lambda_one:
             if self.static_gate:
                 lam = self.support_gate(support_vec).to(dt)
             else:
@@ -598,7 +607,8 @@ class CoReNO(CoReNOV2):
         st,col,inv,tr = self.hyst_net(torch.cat(hyst,-1)).to(dt).unbind(1)
         amp = torch.ones_like(lam)
         if self.use_hyst_gate:
-            strength = ((col[:,None]-self.gate_bias)*F.softplus(self.gate_sharp_raw).clamp(.5,6)).sigmoid()
+            strength_logit = (col-self.gate_bias)*F.softplus(self.gate_sharp_raw).clamp(.5,6)
+            strength = strength_logit[:,None].sigmoid()
             if self.has_inversion_regime:
                 strength = strength*(1-.9*inv[:,None].sigmoid())
             amp = 1-lam*(1-self.gate_floor_raw.sigmoid())*strength
@@ -611,6 +621,12 @@ class CoReNO(CoReNOV2):
                    delta_flux=flux[:,0], proposal_grid=proposal, registered_residual=residual, v_epist=variance[:,0], signal_energy=signal[:,0],
                    action_residual=signal[:,0] / self.u_scale**2,
                    action_displacement=((proposal-s).square()*w).sum(-1))
+        out["use_action_loss"] = self.use_action_loss
+        if self.use_hyst_gate:
+            out["collapse_strength_logit"] = strength_logit
+        if s_query is not None and coarse_interp_only:
+            out["u_query"] = interp_1d_uniform(grid, s_query.to(dt))
+            return out
         if s_query is not None:
             q = s_query.to(dt).clamp(0.,1.)
             proposed_q = spline_coordinates(proposal,q) if self.use_warp else q
@@ -779,32 +795,54 @@ class FNO1DBaseline(_BaseNeuralBaseline):
     """Upgraded Fair 1D FNO: Full Causal Dilated TCN Context + 3-Layer Spectral Depth Operator."""
 
     def __init__(self, forcing_ch: int, static_dim: int, d: int = 128, nz: int = 32,
-                 u_shift: float = 0.0, multitask: bool = False, dropout: float = 0.08, dilations=(1, 2, 4, 8, 16, 32), phys_ch=0, hyst_dim=0, ic_channel=False):
+                 u_shift: float = 0.0, multitask: bool = False, dropout: float = 0.08, dilations=(1, 2, 4, 8, 16, 32), phys_ch=0, hyst_dim=0, ic_channel=False, fine_grid=False):
         super().__init__(static_dim, d, nz, u_shift, multitask)
         self.prior_residual = phys_ch > 0
         self.tcn = MultiScaleCausalTCN(forcing_ch, d=d, dilations=dilations, dropout=dropout)
         self.ic_channel = ic_channel
+        self.fine_grid = fine_grid
         self.lift = nn.Conv1d(2 * d + 1 + phys_ch + hyst_dim + int(ic_channel), d, 1)
         self.fno1 = DepthFNOBlock(d, modes=min(12, nz // 2))
         self.fno2 = DepthFNOBlock(d, modes=min(12, nz // 2))
         self.fno3 = DepthFNOBlock(d, modes=min(12, nz // 2))
         self.proj = nn.Conv1d(d, 1, 1)
 
-    def forward(self, forcing_seq, static_inv, support_vec=None, phys_grid=None, phys_hyst=None, s_query=None, quad_weights=None):
+    def forward(self, forcing_seq, static_inv, support_vec=None, phys_grid=None, phys_hyst=None, s_query=None, quad_weights=None,
+                phys_grid_fine=None, u0_fine=None):
         B = forcing_seq.shape[0]
         c_now = self.tcn(forcing_seq)[:, :, -1]
         s_emb = self.static_enc(static_inv, use_smooth_bound=True)
         ctx = torch.cat([c_now, s_emb], dim=-1)
-        s = self.s_grid.view(1, self.nz, 1).expand(B, -1, 1)
-        inputs = [ctx.unsqueeze(1).expand(B, self.nz, -1), s]
-        if self.prior_residual:
-            inputs.extend([phys_grid, phys_hyst[:, None].expand(-1, self.nz, -1)])
-        if self.ic_channel:
-            inputs.append(static_inv[:, -self.nz:].unsqueeze(-1))
-        x = torch.cat(inputs, dim=-1).transpose(1, 2)
-        x = self.fno3(self.fno2(self.fno1(self.lift(x))))
-        u_grid = self.proj(x).squeeze(1) + (phys_grid[:, :, 0] if self.prior_residual else self.u_shift)
-        return self._pack_out(u_grid, ctx, s_query)
+        nodes = self.s_grid.expand(B, -1)
+        coarse_ic = static_inv[:, -self.nz:] if self.ic_channel else None
+
+        def decode(coords, prior, ic):
+            n = coords.shape[1]
+            inputs = [ctx[:, None].expand(-1, n, -1), coords[..., None]]
+            if self.prior_residual:
+                inputs.extend([prior, phys_hyst[:, None].expand(-1, n, -1)])
+            if self.ic_channel:
+                inputs.append(ic.reshape(B, n, 1))
+            x = self.lift(torch.cat(inputs, -1).transpose(1, 2))
+            correction = self.proj(self.fno3(self.fno2(self.fno1(x)))).squeeze(1)
+            return correction + (prior[..., 0] if self.prior_residual else self.u_shift)
+
+        grid = decode(nodes, phys_grid, coarse_ic)
+        out = self._pack_out(grid, ctx, s_query)
+        if self.fine_grid and s_query is not None and s_query.shape[1] > self.nz:
+            # Support both endpoint-inclusive nodal grids and periodic j/N cells.
+            n = s_query.shape[1]
+            j = torch.arange(n, dtype=s_query.dtype, device=s_query.device)
+            if any(torch.allclose(s_query, j / denom, atol=2e-7, rtol=1e-6) for denom in (n-1, n)):
+                coords = s_query.to(nodes)
+                prior = phys_grid_fine.to(nodes) if phys_grid_fine is not None else None
+                if self.prior_residual and prior is None:
+                    prior = _sample_channels(phys_grid.transpose(1, 2), coords).transpose(1, 2)
+                ic = u0_fine.to(nodes) if u0_fine is not None else None
+                if self.ic_channel and ic is None:
+                    ic = interp_1d_uniform(coarse_ic, coords)
+                out["u_query"] = decode(coords, prior, ic)
+        return out
 
 
 class PatchTSTBaseline(_BaseNeuralBaseline):
@@ -1072,6 +1110,7 @@ def make_model(name: str, **kwargs) -> nn.Module:
     beta = kwargs.get("support_beta", 0.35)
 
     switches = {
+        "Abl_wo_Action": {"use_action_loss": False}, "Abl_FixedLambda1": {"fixed_lambda_one": True},
         "CoReNO": {}, "CoReNO_v3": {}, "Abl_StaticDistGate": {}, "CoReNO_v2_StaticGate": {}, "Abl_wo_JSGate": {"use_support_gate": False}, "Abl_wo_SupportGate": {"use_support_gate": False},
         "Abl_wo_Physics": {"use_physics": False}, "Abl_wo_HystGate": {"use_hyst_gate": False},
         "Abl_wo_Warp": {"use_warp": False}, "Abl_wo_DiffeoHead": {"use_warp": False},
@@ -1093,11 +1132,11 @@ def make_model(name: str, **kwargs) -> nn.Module:
     d_mamba = int(round(d * 1.75 / 8.0) * 8)
     if name == "TCN":
         return TCNBaseline(forcing_ch, static_dim, d_wide, nz, u_shift, multitask=False, dilations=dilations)
-    if name in ("TCN_PriorResidual", "FNO_PriorResidual"):
+    if name in ("TCN_PriorResidual", "FNO_PriorResidual", "FNO_PriorResidual_FineGrid"):
         cls, width = (TCNBaseline, d_wide) if name.startswith("TCN") else (FNO1DBaseline, d)
         return cls(forcing_ch, static_dim, width, nz, u_shift, multitask=True, dilations=dilations,
                    phys_ch=phys_ch, hyst_dim=hyst_dim,
-                   **({"ic_channel": kwargs.get("ic_channel", False)} if cls is FNO1DBaseline else {}))
+                   **({"ic_channel": kwargs.get("ic_channel", False), "fine_grid": name.endswith("_FineGrid")} if cls is FNO1DBaseline else {}))
     if name == "TCN_MultiTask":
         return TCNBaseline(forcing_ch, static_dim, d_wide, nz, u_shift, multitask=True, dilations=dilations)
     if name == "MambaSSM":

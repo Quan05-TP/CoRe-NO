@@ -1,10 +1,13 @@
 """Group-level plans shared by Stage 1, the second-stage trainers and their auditors."""
 import hashlib
 import json
+import re
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from filelock import FileLock
 
 LOCO = ("loco_europe", "loco_southhem", "compat_1125")
 
@@ -116,7 +119,54 @@ def validate(bench, suite, audit):
     assert full and full<=set(expected["stage2_tr_groups"]) and not full & hold
 
 
-def result_dir(root,gate,n_steps,batch_size,lr):
-    key = json.dumps([gate,n_steps,batch_size,lr],sort_keys=True).encode()
-    return Path(root)/"results"/"lake_v2"/"nested_v3"/hashlib.sha256(key).hexdigest()[:16]
+OUTER = tuple(f"outer{i}" for i in range(5))
 
+
+def parse_folds(value):
+    folds = value.split(",")
+    if not folds or set(folds)-set(OUTER) or len(folds)!=len(set(folds)):
+        raise ValueError("Expected distinct folds from outer0 through outer4")
+    return folds
+
+
+def atomic_json(path, report):
+    with NamedTemporaryFile("w", encoding="utf8", dir=path.parent, suffix=".v32.tmp", delete=False) as tmp:
+        json.dump(report, tmp, allow_nan=False)
+    Path(tmp.name).replace(path)
+
+
+def result_dir(root,gate,n_steps,batch_size,lr,out_tag="nested_v3"):
+    if out_tag != "nested_v3" and not re.fullmatch(r"nested_v32(?:_[A-Za-z0-9_-]+)?", out_tag):
+        raise ValueError("Invalid lake result tag")
+    key = json.dumps([gate,n_steps,batch_size,lr],sort_keys=True).encode()
+    return Path(root)/"results"/"lake_v2"/out_tag/hashlib.sha256(key).hexdigest()[:16]
+
+
+
+def writable_dir(root, gate, steps, batch, lr, out_tag):
+    if out_tag=="nested_v3":
+        raise ValueError("Archived nested_v3 is read-only")
+    folder = result_dir(root, gate, steps, batch, lr, out_tag)
+    if folder.resolve().parent != (Path(root)/"results"/"lake_v2").resolve()/out_tag:
+        raise ValueError("Resolved lake output escaped its tag")
+    folder.mkdir(parents=True,exist_ok=True)
+    return folder
+
+
+def suite_report(path, config, merge):
+    if not path.exists():
+        return dict(config)
+    if not merge:
+        raise FileExistsError(f"{path} exists; use --merge_existing to append models")
+    report = json.loads(path.read_text())
+    if any(report.get(k)!=v for k,v in config.items()):
+        raise ValueError("Suite configuration or split manifest differs")
+    return report
+
+
+def write_stage_index(folder, outer):
+    suites = OUTER if outer else LOCO
+    with FileLock(folder/"stage_index.v32.lock"):
+        reports = {s:json.loads((folder/(s+".json")).read_text()) for s in suites if (folder/(s+".json")).is_file()}
+        filename = "stage2_3_fair_all_models_v32_report.json" if outer else "stage4_loco_fair_v32_report.json"
+        atomic_json(folder/filename, dict(outer_folds=list(reports), folds=reports) if outer else reports)

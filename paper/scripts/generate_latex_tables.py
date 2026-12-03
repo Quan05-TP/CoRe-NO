@@ -1,4 +1,4 @@
-"""Programmatically generate LaTeX booktabs tables directly from verified CoRe-NO v3.1 JSON results.
+"""Programmatically generate LaTeX booktabs tables directly from verified CoRe-NO v3.2 & archival v3.1 JSON results.
 
 Guarantees 100% zero-discrepancy between raw JSON outputs and paper tables.
 """
@@ -17,12 +17,14 @@ def esc(s: str) -> str:
 
 
 SHORT = {
-    "CoReNO": r"\textbf{CoRe-NO v3.1 (Ours)}",
+    "CoReNO": r"\textbf{CoRe-NO v3.2 (Ours)}",
+    "CoReNO_CoarseInterp": "CoRe-NO (CoarseInterp)",
     "CoReNO_v3.0": "CoRe-NO v3.0",
     "CoReNO_v2_StaticGate": "CoRe-NO v2 (Static Gate)",
     "PurePhysics": "PurePhysics (Prior Only)",
     "Classical_1D_PDE": "Classical 1D PDE",
     "FNO_PriorResidual": "FNO-PriorResidual",
+    "FNO_PriorResidual_FineGrid": "FNO-PR-FineGrid (1024)",
     "Localized_FNO_PriorResidual": "Localized-FNO-PR",
     "TCN_PriorResidual": "TCN-PriorResidual",
     "DeepONet_PriorResidual": "DeepONet-PriorResidual",
@@ -40,6 +42,8 @@ SHORT = {
     "PGNN_PhysLoss": "PGNN-PhysLoss",
     "XGBHuber": "XGBoost-Huber (Sym-Inv)",
     "Abl_StaticDistGate": "Abl. StaticDistGate",
+    "Abl_FixedLambda1": r"Abl. Fixed $\lambda\!\equiv\!1$",
+    "Abl_wo_Action": r"Abl. w/o Action ($\lambda_{\mathrm{act}}\!=\!0$)",
     "Abl_wo_SupportGate": "Abl. w/o SupportGate",
     "Abl_wo_HystGate": "Abl. w/o HystGate",
     "Abl_wo_Warp": "Abl. w/o Warp",
@@ -49,86 +53,127 @@ SHORT = {
 }
 
 
+def sig_mark(ci95):
+    if ci95 is None:
+        return ""
+    if ci95[1] < 0:
+        return r"$^{\dagger}$"
+    if ci95[0] > 0:
+        return r"$^{\ddagger}$"
+    return ""
+
+
 def gen_tab1_pdebench():
-    pde = json.loads((RES / "official_pdebench_causal_v3_report.json").read_text(encoding="utf-8"))
-    ds = pde["benchmarks"]["PDEBench_1D_DiffSorp"]
-    bg = pde["benchmarks"]["PDEBench_1D_Burgers_OOD_Nu"]
+    pde32 = json.loads((RES / "official_pdebench_attribution_v32_report.json").read_text(encoding="utf-8"))
+    pde31 = json.loads((RES / "official_pdebench_causal_v3_report.json").read_text(encoding="utf-8"))
+
+    ds = pde32["benchmarks"]["diffsorp"]["modes"]["coarse64"]
+    bg = pde32["benchmarks"]["burgers"]["modes"]["coarse64"]
 
     selected = [
         "CoReNO",
-        "DeepONet_PriorResidual",
+        "CoReNO_CoarseInterp",
         "FNO_PriorResidual",
+        "FNO_PriorResidual_FineGrid",
         "Localized_FNO_PriorResidual",
         "APHYNITY_FullPrior",
-        "ProbConserv_FullPriorLearnedMean",
+        "DeepONet_PriorResidual",
         "PurePhysics",
         "Abl_StaticDistGate",
-        "Abl_wo_OrthoProj",
+        "Abl_FixedLambda1",
+        "Abl_wo_Action",
         "Abl_wo_Warp",
-        "Abl_wo_Physics",
+        "Abl_wo_OrthoProj",
     ]
 
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Official Causal PDEBench v3.1 (3-seed ensemble; zero SHA-256 overlap; 7-channel tamper diff $=0.0$). Models receive 64-node target supervision and shared causal native ICs; \texttt{Nat1024} reports zero-shot 1,024-node output-grid RMSE (per-timestep spatial RMS, matching 64-node \texttt{PDEBench\_RMSE}). $^{\dagger}$/\,$\ddagger$ denote pointwise 95\% paired bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.1 on 64-node trajectory RMSE.}",
+        r"\caption{Official Causal PDEBench v3.2 Fresh-IC Attribution (\texttt{coarse64} mode: strictly 64-node ICs with zero 1,024-node IC access; 200 blind ICs/split; \texttt{archive\_intersection} $=0$ across 3,840 v3 ICs; \texttt{tamper\_max\_diff} $=0.0$). All metrics report aligned space-time trajectory RMS (\texttt{stRMSE}) on 64-node and zero-shot native 1,024-node output grids. $^{\dagger}$/\,$\ddagger$ denote 10,000-resample paired IC 95\% \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.2 on the corresponding resolution (64 or 1,024). Full \texttt{native1024} mode and archival 25-model v3.1 sweep appear in Appendix~\ref{app:pdebench}.}",
         r"\label{tab:pdebench}",
-        r"\centering\scriptsize\renewcommand{\arraystretch}{0.92}",
-        r"\setlength{\tabcolsep}{3.2pt}",
+        r"\centering\scriptsize\renewcommand{\arraystretch}{0.90}",
+        r"\setlength{\tabcolsep}{2.8pt}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{l|cccc|cccc}",
         r"\toprule",
-        r"& \multicolumn{4}{c|}{\textbf{1D DiffSorp} (Open Flux)} & \multicolumn{4}{c}{\textbf{1D Burgers OOD-$\nu$} ($\nu\!\in\!\{0.1,0.01\}\!\to\!0.001$, Closed)} \\",
-        r"Model & ID (64) & OOD-Init (64/1024) & OOD-Joint (64/1024) & Mom. & ID (64/1024) & OOD-$\nu$ (64) & Nat1024 (nRMSE) & Mom. \\",
+        r"& \multicolumn{4}{c|}{\textbf{1D DiffSorp} (\texttt{coarse64}, Open Flux)} & \multicolumn{4}{c}{\textbf{1D Burgers OOD-$\nu$} (\texttt{coarse64}, $\nu\!\in\!\{0.1,0.01\}\!\to\!0.001$, Closed)} \\",
+        r"Model & ID (64/1024) & OOD-Init (64/1024) & OOD-Joint (64 / 1024) & CVaR10 (1024) & ID (64/1024) & OOD-$\nu$ (64) & OOD-$\nu$ (1024) & Mom. (64/1024) \\",
         r"\midrule",
     ]
-    for idx, m in enumerate(selected):
+    for m in selected:
         if m == "Abl_StaticDistGate":
             lines.append(r"\midrule")
         dm = ds["models"][m]["ensemble"]
         bm = bg["models"][m]["ensemble"]
-        # Significance marks vs CoReNO (64-node paired bootstrap)
-        ds_sig = ""
-        bg_sig = ""
-        if m != "CoReNO":
-            cv_d = ds["paired_rmse"][m]["ood_joint"]
-            if cv_d["sig_win"]:
-                ds_sig = r"$^{\dagger}$"
-            elif cv_d["sig_loss"]:
-                ds_sig = r"$^{\ddagger}$"
-            cv_b = bg["paired_rmse"][m]["ood_nu"]
-            if cv_b["sig_win"]:
-                bg_sig = r"$^{\dagger}$"
-            elif cv_b["sig_loss"]:
-                bg_sig = r"$^{\ddagger}$"
 
-        b_pref = r"\textbf{" if m == "CoReNO" else ""
-        b_suf = "}" if m == "CoReNO" else ""
+        ds_s64 = ds_s1024 = bg_s64 = bg_s1024 = ""
+        if m != "CoReNO":
+            ds_s64 = sig_mark(ds["paired_ci95"][m]["ensemble"]["ood_joint"]["64"]["space_time_rmse"]["ci95"])
+            ds_s1024 = sig_mark(ds["paired_ci95"][m]["ensemble"]["ood_joint"]["1024"]["space_time_rmse"]["ci95"])
+            bg_s64 = sig_mark(bg["paired_ci95"][m]["ensemble"]["ood_nu"]["64"]["space_time_rmse"]["ci95"])
+            bg_s1024 = sig_mark(bg["paired_ci95"][m]["ensemble"]["ood_nu"]["1024"]["space_time_rmse"]["ci95"])
+
+        bp = r"\textbf{" if m == "CoReNO" else ""
+        bs = "}" if m == "CoReNO" else ""
         row = (
             f"{SHORT[m]} & "
-            f"{b_pref}{dm['id']['rmse']:.4f}{b_suf} & "
-            f"{b_pref}{dm['ood_init_tail']['rmse']:.4f} / {dm['ood_init_tail']['native_1024_rmse']:.4f}{b_suf} & "
-            f"{b_pref}{dm['ood_joint']['rmse']:.4f} / {dm['ood_joint']['native_1024_rmse']:.4f}{b_suf}{ds_sig} & "
-            f"{dm['ood_joint']['moment_mae']:.4f} & "
-            f"{b_pref}{bm['id']['rmse']:.4f} / {bm['id']['native_1024_rmse']:.4f}{b_suf} & "
-            f"{b_pref}{bm['ood_nu']['rmse']:.4f}{b_suf}{bg_sig} & "
-            f"{b_pref}{bm['ood_nu']['native_1024_rmse']:.4f} ({bm['ood_nu']['native_1024_nRMSE']:.3f}){b_suf} & "
-            f"{b_pref}{bm['ood_nu']['moment_mae']:.4f}{b_suf} \\\\"
+            f"{bp}{dm['id']['64']['summary']['space_time_rmse']:.4f} / {dm['id']['1024']['summary']['space_time_rmse']:.4f}{bs} & "
+            f"{bp}{dm['ood_init_tail']['64']['summary']['space_time_rmse']:.4f} / {dm['ood_init_tail']['1024']['summary']['space_time_rmse']:.4f}{bs} & "
+            f"{bp}{dm['ood_joint']['64']['summary']['space_time_rmse']:.4f}{bs}{ds_s64} / {bp}{dm['ood_joint']['1024']['summary']['space_time_rmse']:.4f}{bs}{ds_s1024} & "
+            f"{dm['ood_joint']['1024']['summary']['cvar10_rmse']:.4f} & "
+            f"{bp}{bm['id']['64']['summary']['space_time_rmse']:.4f} / {bm['id']['1024']['summary']['space_time_rmse']:.4f}{bs} & "
+            f"{bp}{bm['ood_nu']['64']['summary']['space_time_rmse']:.4f}{bs}{bg_s64} & "
+            f"{bp}{bm['ood_nu']['1024']['summary']['space_time_rmse']:.4f}{bs}{bg_s1024} & "
+            f"{bm['ood_nu']['64']['summary']['moment_mae']:.4f} / {bm['ood_nu']['1024']['summary']['moment_mae']:.4f} \\\\"
         )
         lines.append(row)
     lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
     (OUT / "tab1_pdebench.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Full 25-model Appendix tables for DiffSorp & Burgers
+    # Appendix C: Full v3.2 native1024 + coarse64 detailed CI tables AND archival v3.1 25-model sweep
     app = []
-    for bk, title, tag in [
-        ("PDEBench_1D_DiffSorp", r"Full 25-Model Official Causal PDEBench 1D DiffSorp v3.1 Results (3-Seed Ensemble \& Paired 95\% CIs).", "app_diffsorp"),
-        ("PDEBench_1D_Burgers_OOD_Nu", r"Full 25-Model Official Causal PDEBench 1D Burgers OOD-$\nu$ v3.1 Results (3-Seed Ensemble \& Paired 95\% CIs).", "app_burgers"),
+    for task, tlabel, sp_key in [
+        ("diffsorp", "1D DiffSorp OOD-Joint", "ood_joint"),
+        ("burgers", r"1D Burgers OOD-$\nu$", "ood_nu"),
     ]:
-        b = pde["benchmarks"][bk]
+        for mode in ("coarse64", "native1024"):
+            mb = pde32["benchmarks"][task]["modes"][mode]
+            app.append(r"\begin{table}[ht]")
+            app.append(f"\\caption{{Official Causal PDEBench v3.2 Fresh-IC Attribution — {tlabel} (\\texttt{{{mode}}} mode; 3-seed ensemble, 200 blind ICs, 10,000-resample paired 95\\% CIs on both 64 and 1,024 nodes).}}")
+            app.append(f"\\label{{tab:app_v32_{task}_{mode}}}")
+            app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%")
+            app.append(r"\begin{tabular}{lccccccc}")
+            app.append(r"\toprule")
+            app.append(r"Model & 64 stRMSE & 1024 stRMSE & 1024 stepRMSE & 1024 Mom. & 1024 CVaR10 & $\Delta$64 [95\% CI] & $\Delta$1024 [95\% CI] \\")
+            app.append(r"\midrule")
+            for m in selected:
+                s64 = mb["models"][m]["ensemble"][sp_key]["64"]["summary"]
+                s1024 = mb["models"][m]["ensemble"][sp_key]["1024"]["summary"]
+                if m == "CoReNO":
+                    c64_s = c1024_s = "baseline"
+                else:
+                    c64 = mb["paired_ci95"][m]["ensemble"][sp_key]["64"]["space_time_rmse"]
+                    c1024 = mb["paired_ci95"][m]["ensemble"][sp_key]["1024"]["space_time_rmse"]
+                    def fci(c):
+                        st = "WIN*" if c["ci95"][1] < 0 else ("LOSS*" if c["ci95"][0] > 0 else "tie")
+                        return f"{c['delta']:+.4f} [{c['ci95'][0]:+.4f},{c['ci95'][1]:+.4f}] {st}"
+                    c64_s, c1024_s = fci(c64), fci(c1024)
+                app.append(
+                    f"{esc(m)} & {s64['space_time_rmse']:.5f} & {s1024['space_time_rmse']:.5f} & "
+                    f"{s1024['per_step_rmse']:.5f} & {s1024['moment_mae']:.5f} & {s1024['cvar10_rmse']:.5f} & "
+                    f"{c64_s} & {c1024_s} \\\\"
+                )
+            app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
+
+    # Archival 25-model v3.1 broad sweep (preserved cleanly!)
+    for bk, title, tag in [
+        ("PDEBench_1D_DiffSorp", r"Archival Broad 25-Model Official Causal PDEBench 1D DiffSorp v3.1 Sweep (3-Seed Ensemble).", "app_diffsorp_v31"),
+        ("PDEBench_1D_Burgers_OOD_Nu", r"Archival Broad 25-Model Official Causal PDEBench 1D Burgers OOD-$\nu$ v3.1 Sweep (3-Seed Ensemble).", "app_burgers_v31"),
+    ]:
+        b = pde31["benchmarks"][bk]
         app.append(r"\begin{table}[ht]")
         app.append(f"\\caption{{{title}}}")
         app.append(f"\\label{{tab:{tag}}}")
-        app.append(r"\centering\scriptsize\setlength{\tabcolsep}{3.2pt}\resizebox{\textwidth}{!}{%")
+        app.append(r"\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%")
         if bk == "PDEBench_1D_DiffSorp":
             app.append(r"\begin{tabular}{lrccccccc}")
             app.append(r"\toprule")
@@ -170,81 +215,125 @@ def gen_tab1_pdebench():
 
 
 def gen_tab2_lake():
-    hdir = RES / "lake_v2/nested_v3/605525371dffba91"
-    s5 = json.loads((RES / "lake_v2/nested_v3/stage5_cluster_bootstrap_v3_all3_report.json").read_text(encoding="utf-8"))
-    suites = {s: json.loads((hdir / f"{s}.json").read_text(encoding="utf-8")) for s in ("loco_europe", "loco_southhem", "outer4")}
+    l_dir = RES / "lake_v2/nested_v32/605525371dffba91"
+    s5 = json.loads((l_dir / "stage5_cluster_bootstrap_v32_report.json").read_text(encoding="utf-8"))
 
     selected = [
         "CoReNO",
-        "CoReNO_v2_StaticGate",
         "FNO_PriorResidual",
-        "Localized_FNO_PriorResidual",
         "TCN_PriorResidual",
+        "Localized_FNO_PriorResidual",
         "DeepONet_PriorResidual",
         "APHYNITY_FullPrior",
-        "ProbConserv_FullPriorLearnedMean",
-        "XGBHuber",
         "PurePhysics",
+        "Classical_1D_PDE",
         "Abl_StaticDistGate",
+        "Abl_FixedLambda1",
+        "Abl_wo_Action",
         "Abl_wo_OrthoProj",
     ]
 
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{GlobalLakeBench-13K Entity-Isolated Strictly Nested v3 (3-seed ensemble; zero \texttt{hl\_hylak\_id} overlap across all outer/inner splits; 2.5$^\circ$ weather-cell cluster-paired two-sided 95\% bootstrap CIs, unadjusted pointwise). $^{\dagger}$/\,$\ddagger$ indicate cluster-significant \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.1 vs.\ comparator on Tier-1 Macro RMSE ($^\circ$C).}",
+        r"\caption{GlobalLakeBench-13K v3.2 Complete 5-Fold Stacked OOF (\texttt{all\_outer\_folds}: all 13,209 station groups / 5,325 Tier-1 / 207 cells) and Spatial LOCO Suites (3-seed ensemble; zero \texttt{hl\_hylak\_id} overlap across all 5 outer \& inner splits; exact $H\!>\!500$\,m tail quadrature; deduplicated depth morphology with zero \texttt{scan.py} warnings). $^{\dagger}$/\,$\ddagger$ denote 2.5$^\circ$ weather-cell cluster-paired 95\% \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.2 on Tier-1 Macro RMSE ($^\circ$C). Per-fold results, full-entity gate audits (564,269 profiles), and archival 20-model v3.1 sweep appear in Appendix~\ref{app:lake}.}",
         r"\label{tab:lake}",
-        r"\centering\scriptsize\renewcommand{\arraystretch}{0.92}",
-        r"\setlength{\tabcolsep}{3.2pt}",
+        r"\centering\scriptsize\renewcommand{\arraystretch}{0.90}",
+        r"\setlength{\tabcolsep}{3.0pt}",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{l|ccc|cc|ccc}",
+        r"\begin{tabular}{l|cccc|ccc|cc}",
         r"\toprule",
-        r"& \multicolumn{3}{c|}{\textbf{\texttt{loco\_europe}} (Continent OOD; 35 cells)} & \multicolumn{2}{c|}{\textbf{\texttt{loco\_southhem}} (Hem.\ OOD; 17 cells)} & \multicolumn{3}{c}{\textbf{\texttt{outer4}} (Entity-Isolated ID; 100 cells)} \\",
-        r"Model & Tier-1 & All RMSE & $z_{\mathrm{th}}$ (m) & Tier-1 & All RMSE & Tier-1 & All RMSE & T3A / All Turn F1 \\",
+        r"& \multicolumn{4}{c|}{\textbf{5-Fold Stacked OOF} (13,209 grps; 207 cells)} & \multicolumn{3}{c|}{\textbf{\texttt{loco\_europe}} (Continent OOD; 35 cells)} & \multicolumn{2}{c}{\textbf{\texttt{loco\_southhem}} (Hem.\ OOD; 17 cells)} \\",
+        r"Model & Tier-1 & All RMSE & $z_{\mathrm{th}}$ (m) & T3A / All F1 & Tier-1 & All RMSE & Turn F1 & Tier-1 & All RMSE \\",
         r"\midrule",
     ]
     for m in selected:
         if m == "Abl_StaticDistGate":
             lines.append(r"\midrule")
-
-        def get_m(sname):
-            sd = suites[sname]
-            if m == "PurePhysics":
-                e = sd["PurePhysics"]
-            else:
-                e = sd[m]["ens3"]
-            sig = ""
-            if m != "CoReNO":
-                st = s5["suites"][sname]["ens3"][m]["tier1_rmse"]
-                if st["sig_win"]:
-                    sig = r"$^{\dagger}$"
-                elif st["sig_loss"]:
-                    sig = r"$^{\ddagger}$"
-            return e, sig
-
-        eu_e, eu_s = get_m("loco_europe")
-        sh_e, sh_s = get_m("loco_southhem")
-        o4_e, o4_s = get_m("outer4")
         bp = r"\textbf{" if m == "CoReNO" else ""
         bs = "}" if m == "CoReNO" else ""
-        t3_f = o4_e["tier3a_turn_strict"]["turn_strict"]["F1"]
-        al_f = o4_e["all_eval_groups"]["turn_strict"]["F1"]
-        row = (
-            f"{SHORT[m]} & "
-            f"{bp}{eu_e['tier1_temp']['macro_rmse']:.4f}{bs}{eu_s} & "
-            f"{eu_e['all_eval_groups']['macro_rmse']:.4f} & "
-            f"{eu_e['tier2_thermocline']['zth_mae_m']:.3f} & "
-            f"{bp}{sh_e['tier1_temp']['macro_rmse']:.4f}{bs}{sh_s} & "
-            f"{sh_e['all_eval_groups']['macro_rmse']:.4f} & "
-            f"{bp}{o4_e['tier1_temp']['macro_rmse']:.4f}{bs}{o4_s} & "
-            f"{o4_e['all_eval_groups']['macro_rmse']:.4f} & "
-            f"{t3_f:.3f} / {al_f:.3f} \\\\"
-        )
-        lines.append(row)
+
+        def get_s(suite):
+            comp = s5["suites"][suite]["ens3"]
+            if m == "CoReNO":
+                f = next(iter(comp.values()))
+                return (
+                    f["tier1_rmse"]["mean_A"], "", f["all_rmse"]["mean_A"],
+                    f["tier2_zth"]["mean_A"], f["tier3a_turnover"]["F1_A"], f["all_lake_strict_turnover"]["F1_A"]
+                )
+            if m not in comp:
+                return None
+            c = comp[m]
+            sig = r"$^{\dagger}$" if c["tier1_rmse"]["sig_win"] else (r"$^{\ddagger}$" if c["tier1_rmse"]["sig_loss"] else "")
+            return (
+                c["tier1_rmse"]["mean_B"], sig, c["all_rmse"]["mean_B"],
+                c["tier2_zth"]["mean_B"], c["tier3a_turnover"]["F1_B"], c["all_lake_strict_turnover"]["F1_B"]
+            )
+
+        a5 = get_s("all_outer_folds")
+        eu = get_s("loco_europe")
+        sh = get_s("loco_southhem")
+        if a5 is None:
+            c5 = r"— & — & — & —"
+        else:
+            c5 = f"{bp}{a5[0]:.4f}{bs}{a5[1]} & {a5[2]:.4f} & {a5[3]:.3f} & {a5[4]:.3f} / {a5[5]:.3f}"
+        ceu = f"{bp}{eu[0]:.4f}{bs}{eu[1]} & {eu[2]:.4f} & {eu[4]:.3f}"
+        csh = f"{bp}{sh[0]:.4f}{bs}{sh[1]} & {sh[2]:.4f}"
+        lines.append(f"{SHORT[m]} & {c5} & {ceu} & {csh} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
     (OUT / "tab2_lake.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Full 20-model Appendix tables for all 3 Lake suites (ens3 + s13 cluster CIs)
-    m_order = [
+    # Appendix D: Per-fold primary contrast + full-entity gate reliability audit + archival v3.1 20-model tables
+    app = []
+    # Table D1: Primary Contrast across all 5 outer folds + stacked + LOCO (ens3 & s13)
+    app.append(r"\begin{table}[ht]")
+    app.append(r"\caption{GlobalLakeBench-13K v3.2 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 entity-isolated outer folds, the stacked 13,209-group OOF partition, and both spatial LOCO suites (2.5$^\circ$ weather-cell cluster 95\% CIs).}")
+    app.append(r"\label{tab:app_lake_primary}")
+    app.append(r"\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%")
+    app.append(r"\begin{tabular}{lcccccccc}")
+    app.append(r"\toprule")
+    app.append(r"Suite & Groups & Tier-1 & Cells & \texttt{ens3} CoReNO / FNO-PR & \texttt{ens3} $\Delta$ [Cluster 95\% CI] & \texttt{s13} CoReNO / FNO-PR & \texttt{s13} $\Delta$ [Cluster 95\% CI] & Win\% (\texttt{ens3}) \\")
+    app.append(r"\midrule")
+    for s in ("outer0", "outer1", "outer2", "outer3", "outer4", "all_outer_folds", "loco_europe", "loco_southhem"):
+        if s in ("all_outer_folds", "loco_europe"):
+            app.append(r"\midrule")
+        re = s5["primary_contrast"][s]["ens3"]
+        rs = s5["primary_contrast"][s]["s13"]
+        def fpc(r):
+            st = "WIN*" if r["sig_win"] else ("LOSS*" if r["sig_loss"] else "tie")
+            return f"{r['delta']:+.4f} [{r['cluster_ci95'][0]:+.4f},{r['cluster_ci95'][1]:+.4f}] {st}"
+        app.append(
+            f"\\texttt{{{esc(s)}}} & {re['total_station_groups']:,} & {re['n_lakes']:,} & {re['n_clusters']} & "
+            f"{re['mean_A']:.4f} / {re['mean_B']:.4f} & {fpc(re)} & "
+            f"{rs['mean_A']:.4f} / {rs['mean_B']:.4f} & {fpc(rs)} & {re['lake_win_pct']:.1f}\\% \\\\"
+        )
+    app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
+
+    # Table D2: Full-Entity Gate Reliability Audit across all 7 Lake suites (564,269 profiles, zero truncation)
+    app.append(r"\begin{table}[ht]")
+    app.append(r"\caption{GlobalLakeBench-13K v3.2 Full-Entity Support-Gate Reliability Audit across all 564,269 held-out profiles (seed 13; zero 16,384 truncation).}")
+    app.append(r"\label{tab:app_lake_gate}")
+    app.append(r"\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%")
+    app.append(r"\begin{tabular}{lccccccccc}")
+    app.append(r"\toprule")
+    app.append(r"Suite & Test Profiles & Entities & $\lambda_{\mathrm{JS}}$ Mean & p05 & p50 & p95 & Calibrated $(\gamma_0,\gamma_1)$ & $\rho(1\!-\!\lambda, d_M)$ (Prof) & $\rho(1\!-\!\lambda, \text{Gain})$ (Ent) \\")
+    app.append(r"\midrule")
+    for s in ("outer0", "outer1", "outer2", "outer3", "outer4", "loco_europe", "loco_southhem"):
+        dj = json.loads((l_dir / f"{s}.json").read_text(encoding="utf-8"))
+        aud = dj["CoReNO_support_audit"]["13"]
+        val = dj["CoReNO"]["per_seed"]["s13"]["validation"]
+        lam = aud["lambda_JS"]; es = aud["entity_summary"]
+        g0, g1 = val["gamma_after"]
+        app.append(
+            f"\\texttt{{{esc(s)}}} & {aud['n']:,} & {es['n']:,} & {lam['mean']:.4f} & {lam['p05']:.4f} & "
+            f"{lam['p50']:.4f} & {lam['p95']:.4f} & ({g0:g}, {g1:g}) & "
+            f"{aud['spearman']['dM_radius']:+.3f} & {es['spearman']['residual_gain']:+.3f} \\\\"
+        )
+    app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
+
+    # Table D3: Archival v3.1 Broad 20-Model Sweep on loco_europe & loco_southhem
+    hdir31 = RES / "lake_v2/nested_v3/605525371dffba91"
+    s5_31 = json.loads((RES / "lake_v2/nested_v3/stage5_cluster_bootstrap_v3_all3_report.json").read_text(encoding="utf-8"))
+    m_order31 = [
         "CoReNO", "CoReNO_v2_StaticGate", "FNO_PriorResidual", "Localized_FNO_PriorResidual",
         "TCN_PriorResidual", "DeepONet_PriorResidual", "APHYNITY_Hybrid", "APHYNITY_FullPrior",
         "ProbConserv_LearnedMean", "ProbConserv_FullPriorLearnedMean", "XGBHuber",
@@ -252,84 +341,73 @@ def gen_tab2_lake():
         "Abl_StaticDistGate", "Abl_wo_SupportGate", "Abl_wo_HystGate", "Abl_wo_Warp",
         "Abl_wo_Proto", "Abl_wo_OrthoProj", "Abl_wo_Physics",
     ]
-    app = []
     for sname, stitle in [
-        ("loco_europe", r"Full 20-Model Entity-Isolated GlobalLakeBench \texttt{loco\_europe} (Continent-Out OOD, 121 Tier-1 groups / 35 weather cells)."),
-        ("loco_southhem", r"Full 20-Model Entity-Isolated GlobalLakeBench \texttt{loco\_southhem} (Hemisphere-Out OOD, 58 Tier-1 groups / 17 weather cells)."),
-        ("outer4", r"Full 20-Model Entity-Isolated GlobalLakeBench \texttt{outer4} (Entity-Isolated ID, 1,058 Tier-1 groups / 100 weather cells)."),
+        ("loco_europe", r"Archival Broad 20-Model v3.1 GlobalLakeBench \texttt{loco\_europe} (Continent OOD, 121 Tier-1 / 35 cells)."),
+        ("loco_southhem", r"Archival Broad 20-Model v3.1 GlobalLakeBench \texttt{loco\_southhem} (Hemisphere OOD, 58 Tier-1 / 17 cells)."),
     ]:
-        sd = suites[sname]
-        c_ens = s5["suites"][sname]["ens3"]
-        c_s13 = s5["suites"][sname]["s13"]
+        sd = json.loads((hdir31 / f"{sname}.json").read_text(encoding="utf-8"))
+        c_ens = s5_31["suites"][sname]["ens3"]
+        c_s13 = s5_31["suites"][sname]["s13"]
         app.append(r"\begin{table}[ht]")
         app.append(f"\\caption{{{stitle}}}")
-        app.append(f"\\label{{tab:app_{sname}}}")
+        app.append(f"\\label{{tab:app_v31_{sname}}}")
         app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%")
         app.append(r"\begin{tabular}{lcccccc}")
         app.append(r"\toprule")
         app.append(r"Model & Tier-1 (\texttt{ens3} / \texttt{ss}) & All RMSE & $z_{\mathrm{th}}$ (m) & Cluster 95\% CI: Tier-1 (\texttt{ens3}) & Cluster 95\% CI: Tier-1 (\texttt{s13}) & Cluster 95\% CI: All (\texttt{ens3}) \\")
         app.append(r"\midrule")
-        for m in m_order:
+        for m in m_order31:
             if m == "Classical_1D_PDE":
                 cm = c_ens["Classical_1D_PDE"]
-                t1_s = f"{cm['tier1_rmse']['mean_B']:.4f}"
-                al_s = f"{cm['all_rmse']['mean_B']:.4f}"
-                zt_s = f"{cm['tier2_zth']['mean_B']:.3f}"
+                t1_s, al_s, zt_s = f"{cm['tier1_rmse']['mean_B']:.4f}", f"{cm['all_rmse']['mean_B']:.4f}", f"{cm['tier2_zth']['mean_B']:.3f}"
             elif m == "PurePhysics":
                 e = sd["PurePhysics"]
-                t1_s = f"{e['tier1_temp']['macro_rmse']:.4f}"
-                al_s = f"{e['all_eval_groups']['macro_rmse']:.4f}"
-                zt_s = f"{e['tier2_thermocline']['zth_mae_m']:.3f}"
+                t1_s, al_s, zt_s = f"{e['tier1_temp']['macro_rmse']:.4f}", f"{e['all_eval_groups']['macro_rmse']:.4f}", f"{e['tier2_thermocline']['zth_mae_m']:.3f}"
             else:
-                v = sd[m]
-                e = v["ens3"]
+                v = sd[m]; e = v["ens3"]
                 ss_m = sum(v["per_seed"][f"s{s}"]["tier1_temp"]["macro_rmse"] for s in (13, 29, 47)) / 3.0
                 t1_s = f"{e['tier1_temp']['macro_rmse']:.4f} ({ss_m:.4f})"
-                al_s = f"{e['all_eval_groups']['macro_rmse']:.4f}"
-                zt_s = f"{e['tier2_thermocline']['zth_mae_m']:.3f}"
+                al_s, zt_s = f"{e['all_eval_groups']['macro_rmse']:.4f}", f"{e['tier2_thermocline']['zth_mae_m']:.3f}"
             if m == "CoReNO":
                 ci1 = ci2 = ci3 = "baseline"
             else:
                 def fci(obj):
                     st = "WIN*" if obj["sig_win"] else ("LOSS*" if obj["sig_loss"] else "tie")
                     return f"{obj['delta']:+.4f} [{obj['cluster_ci95'][0]:+.4f},{obj['cluster_ci95'][1]:+.4f}] {st}"
-                ci1 = fci(c_ens[m]["tier1_rmse"])
-                ci2 = fci(c_s13[m]["tier1_rmse"])
-                ci3 = fci(c_ens[m]["all_rmse"])
+                ci1, ci2, ci3 = fci(c_ens[m]["tier1_rmse"]), fci(c_s13[m]["tier1_rmse"]), fci(c_ens[m]["all_rmse"])
             app.append(f"{esc(m)} & {t1_s} & {al_s} & {zt_s} & {ci1} & {ci2} & {ci3} \\\\")
         app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
     (OUT / "tab_app_lake.tex").write_text("\n".join(app), encoding="utf-8")
 
 
 def gen_tab3_local():
-    loc = json.loads((RES / "local_3benchmarks_v31_report.json").read_text(encoding="utf-8"))
-    benches = loc["benchmarks"]
-    sim9 = loc["ood_simultaneous_inference"]["intervals"]
-    simall = loc["ood_all_model_simultaneous_inference"]["intervals"]
+    loc32 = json.loads((RES / "local_3benchmarks_v32_confirmatory_report.json").read_text(encoding="utf-8"))
+    benches = loc32["benchmarks"]
 
     selected = [
         "CoReNO",
-        "CoReNO_v3.0",
-        "CoReNO_v2_StaticGate",
-        "Localized_FNO_PriorResidual",
         "FNO_PriorResidual",
+        "Localized_FNO_PriorResidual",
         "APHYNITY_Hybrid",
         "APHYNITY_FullPrior",
+        "PurePhysics",
         "Abl_StaticDistGate",
-        "Abl_wo_SupportGate",
+        "Abl_FixedLambda1",
+        "Abl_wo_Action",
+        "Abl_wo_Warp",
         "Abl_wo_OrthoProj",
     ]
     bkeys = ["Bench1_ForcedConvDiff", "Bench2_TwoPhaseStefan", "Bench3_ForcedBurgers"]
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Controlled Synthetic Regime-Switching PDE Suite v3.1 (3-seed ensemble; 50 ID / 50 OOD systems per task). $^{\dagger}$/\,$\ddagger$ denote simultaneous 95\% paired system bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.1 vs.\ comparator (\texttt{sim-27} for main 9 baseline controls; \texttt{sim-69} for ablations and historical versions). Note: Bench1 OOD Collapse F1 for CoRe-NO v3.1 is $0.108$ (see \S\ref{sec:limitations}).}",
+        r"\caption{Controlled Synthetic Regime-Switching PDE Confirmatory Blind Suite v3.2 (brand-new unseen test splits \texttt{test\_seed}$=902026$; 350/350 unique SHA-256; 3-seed ensemble). $^{\dagger}$/\,$\ddagger$ denote strict Bonferroni simultaneous max-$|t|$ 95\% paired system bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.2 on Fresh OOD RMSE. Both fresh and historical v3 splits appear in Appendix~\ref{app:local}.}",
         r"\label{tab:local}",
-        r"\centering\scriptsize\renewcommand{\arraystretch}{0.92}",
-        r"\setlength{\tabcolsep}{3.2pt}",
+        r"\centering\scriptsize\renewcommand{\arraystretch}{0.90}",
+        r"\setlength{\tabcolsep}{3.0pt}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{l|ccc|ccc|ccc}",
         r"\toprule",
-        r"& \multicolumn{3}{c|}{\textbf{Bench1: Forced Conv-Diff}} & \multicolumn{3}{c|}{\textbf{Bench2: Two-Phase Stefan}} & \multicolumn{3}{c}{\textbf{Bench3: Forced Burgers}} \\",
+        r"& \multicolumn{3}{c|}{\textbf{Bench1: Forced Conv-Diff} (Fresh)} & \multicolumn{3}{c|}{\textbf{Bench2: Two-Phase Stefan} (Fresh)} & \multicolumn{3}{c}{\textbf{Bench3: Forced Burgers} (Fresh)} \\",
         r"Model & ID & OOD & CVaR10 & ID & OOD & ColF1 / EvF1 & ID & OOD & CVaR10 \\",
         r"\midrule",
     ]
@@ -340,21 +418,17 @@ def gen_tab3_local():
         bs = "}" if m == "CoReNO" else ""
         cells = []
         for bk in bkeys:
-            mo = benches[bk]["models"][m]
-            idr = mo["id_ens3"]["rmse"]
-            oor = mo["ood_ens3"]["rmse"]
-            cv10 = mo["ood_ens3"]["cvar10_rmse"]
+            e = benches[bk]["models"][m]["ensemble"]
+            idr = e["fresh_id"]["rmse"]
+            oor = e["fresh_ood"]["rmse"]
+            cv10 = e["fresh_ood"]["cvar10_rmse"]
             sig = ""
             if m != "CoReNO":
-                ci = sim9.get(bk, {}).get(m) or simall.get(bk, {}).get(m)
-                if ci:
-                    if ci["ci95"][1] < 0:
-                        sig = r"$^{\dagger}$"
-                    elif ci["ci95"][0] > 0:
-                        sig = r"$^{\ddagger}$"
+                ci = benches[bk]["simultaneous_ci95"]["fresh_ood"]["ensemble"]["intervals"]["CoReNO - " + m]["rmse"]["ci95"]
+                sig = sig_mark(ci)
             if bk == "Bench2_TwoPhaseStefan":
-                cf1 = mo["ood_ens3"]["collapse_F1"]
-                ef1 = mo["ood_ens3"]["event_F1"]
+                cf1 = e["fresh_ood"]["collapse_F1"]
+                ef1 = e["fresh_ood"]["event_F1"]
                 cells.append(f"{bp}{idr:.4f}{bs} & {bp}{oor:.4f}{bs}{sig} & {cf1:.3f} / {ef1:.3f}")
             else:
                 cells.append(f"{bp}{idr:.4f}{bs} & {bp}{oor:.4f}{bs}{sig} & {cv10:.4f}")
@@ -362,42 +436,38 @@ def gen_tab3_local():
     lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
     (OUT / "tab3_local.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Full Appendix table for Local 3 Benchmarks
+    # Appendix D Local: Full v3.2 Fresh + Historical v3 splits with simultaneous 95% CIs
     app = []
     for bk, label in [
         ("Bench1_ForcedConvDiff", "Bench1: Forced Convection-Diffusion"),
         ("Bench2_TwoPhaseStefan", "Bench2: Two-Phase Stefan Enthalpy"),
         ("Bench3_ForcedBurgers", "Bench3: Forced Burgers Reaction-Diffusion"),
     ]:
-        models = benches[bk]["models"]
+        bd = benches[bk]
+        ivf = bd["simultaneous_ci95"]["fresh_ood"]["ensemble"]["intervals"]
+        ivv = bd["simultaneous_ci95"]["v3_ood"]["ensemble"]["intervals"]
         app.append(r"\begin{table}[ht]")
-        app.append(f"\\caption{{Full 24-Model Local Synthetic Results — {label} (3-Seed Ensemble, Simultaneous 95\\% CIs).}}")
-        app.append(f"\\label{{tab:app_{bk.lower()}}}")
-        app.append(r"\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%")
+        app.append(f"\\caption{{Local Synthetic Confirmatory v3.2 Results — {label} (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\\% CIs on Fresh Blind and Historical v3 OOD Splits).}}")
+        app.append(f"\\label{{tab:app_v32_{bk.lower()}}}")
+        app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%")
         app.append(r"\begin{tabular}{lccccccc}")
         app.append(r"\toprule")
-        app.append(r"Model & ID RMSE & OOD RMSE & OOD P95 & OOD CVaR10 & Front MAE & ColF1 / EvF1 & $\Delta$ OOD [Sim.\ 95\% CI] \\")
+        app.append(r"Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & Fresh ColF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\")
         app.append(r"\midrule")
-        for m, mo in models.items():
-            id_m = mo["id_ens3"]
-            oo_m = mo["ood_ens3"]
+        for m in selected:
+            e = bd["models"][m]["ensemble"]
+            f1 = f"{e['fresh_ood']['collapse_F1']:.3f}" if isinstance(e["fresh_ood"].get("collapse_F1"), (int, float)) else "—"
             if m == "CoReNO":
-                ci_s = "baseline"
+                cf = cv = "baseline"
             else:
-                ci = sim9.get(bk, {}).get(m)
-                ft = "27"
-                if ci is None:
-                    ci = simall.get(bk, {}).get(m)
-                    ft = "69"
-                if ci:
-                    st = "WIN*" if ci["ci95"][1] < 0 else ("LOSS*" if ci["ci95"][0] > 0 else "tie")
-                    ci_s = f"{ci['delta']:+.4f} [{ci['ci95'][0]:+.4f},{ci['ci95'][1]:+.4f}] ({ft}) {st}"
-                else:
-                    ci_s = "—"
+                def fci(r):
+                    st = "WIN*" if r["ci95"][1] < 0 else ("LOSS*" if r["ci95"][0] > 0 else "tie")
+                    return f"{r['estimate']:+.4f} [{r['ci95'][0]:+.4f},{r['ci95'][1]:+.4f}] {st}"
+                cf = fci(ivf["CoReNO - " + m]["rmse"])
+                cv = fci(ivv["CoReNO - " + m]["rmse"])
             app.append(
-                f"{esc(m)} & {id_m['rmse']:.4f} & {oo_m['rmse']:.4f} & {oo_m['p95_rmse']:.4f} & "
-                f"{oo_m['cvar10_rmse']:.4f} & {oo_m['front_mae']:.4f} & "
-                f"{oo_m['collapse_F1']:.3f} / {oo_m['event_F1']:.3f} & {ci_s} \\\\"
+                f"{esc(m)} & {e['fresh_id']['rmse']:.4f} & {e['fresh_ood']['rmse']:.4f} & "
+                f"{e['v3_id']['rmse']:.4f} & {e['v3_ood']['rmse']:.4f} & {f1} & {cf} & {cv} \\\\"
             )
         app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
     (OUT / "tab_app_local.tex").write_text("\n".join(app), encoding="utf-8")
@@ -407,4 +477,4 @@ if __name__ == "__main__":
     gen_tab1_pdebench()
     gen_tab2_lake()
     gen_tab3_local()
-    print("[OK] Generated all main and appendix LaTeX tables in paper/tables/")
+    print("[OK] Generated all v3.2 main and appendix LaTeX tables in paper/tables/")

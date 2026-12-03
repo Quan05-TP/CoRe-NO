@@ -20,13 +20,15 @@ sys.path.insert(0, str(BIG_DIR))
 sys.path.insert(0, str(UNI_DIR / "scripts"))
 
 import pandas as pd
+from filelock import FileLock
 
 torch.set_float32_matmul_precision("high")
 torch.backends.cudnn.benchmark = True
 
 from lake_benchmark_v2.evaluate import evaluate_predictions_all_tiers
-from lake_benchmark_v2.nested import plan, validate, LOCO, result_dir
-from core_no import add_gate_arguments, gate_config
+from lake_benchmark_v2.nested import (plan, validate, LOCO, OUTER, entity_map, writable_dir,
+                                      atomic_json, suite_report, write_stage_index)
+from core_no import audit_gate_reliability, add_gate_arguments, gate_config
 from lake_benchmark_v2.common_lake_v2 import LakeV2GPUBundle
 from lake_benchmark_v2.stage2_3_fair_all_models_v2 import (
     train_one_lake_model, predict_lake_native, build_invariant_xgb_features,
@@ -36,7 +38,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 LOCO_MODELS = [
     "Localized_FNO_PriorResidual","APHYNITY_FullPrior","ProbConserv_FullPriorLearnedMean",
-    "CoReNO", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_HystGate",
+    "Abl_wo_Action", "Abl_FixedLambda1", "CoReNO", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_HystGate",
     "Abl_wo_Warp", "Abl_wo_Proto", "Abl_wo_OrthoProj", "Localized_FNO", "APHYNITY_Hybrid", "Abl_StaticDistGate", "ProbConserv_LearnedMean", "Operator_ProbConserv",
     "Abl_wo_SupportGate",
     "Abl_wo_Physics",
@@ -89,35 +91,70 @@ def run_xgb_single_split_v2(bundle: LakeV2GPUBundle, tr_m: np.ndarray, va_m: np.
     return pred
 
 
+def lake_gate_audit(bundle, profile_gates, prior, pred):
+    """Join the gates emitted at inference to the same profiles' native errors."""
+    ids, lam, d2 = profile_gates
+    starts, ends = (bundle.packed[k].numpy()[ids] for k in ("prof_starts","prof_ends"))
+    truth = bundle.packed["temp"].numpy()
+    def profile_rmse(values):
+        rmse = np.empty(len(ids))
+        lengths = ends-starts
+        for n in np.unique(lengths):
+            rows = np.flatnonzero(lengths==n)
+            for chunk in np.array_split(rows,max(1,(len(rows)*n+65535)//65536)):
+                ix = starts[chunk,None]+np.arange(n)
+                rmse[chunk] = np.sqrt(((values[ix].astype("f8")-truth[ix])**2).mean(1))
+        return rmse
+    entities = entity_map(bundle.bench)[bundle.prof_gidx_np[ids]]
+    return audit_gate_reliability(lam,profile_rmse(prior),profile_rmse(pred),d2,entities,
+                                  error_weights=ends-starts)
+
+
 def run_suite_v2(
     name, gate, models_to_run=LOCO_MODELS, n_steps=5000, batch_size=2048, lr=2e-3, skip_xgb=False,
+    out_tag="nested_v32", merge_existing=False, raw_depths=False,
 ):
+    if name not in (*OUTER,*LOCO):
+        raise ValueError("Unknown lake suite")
+    res_dir = writable_dir(V2_DIR,gate,n_steps,batch_size,lr,out_tag)
+    with FileLock(res_dir/(name+".v32.lock"), timeout=0):
+        return _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,
+                          res_dir,merge_existing,raw_depths)
+
+
+def _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,res_dir,merge_existing,raw_depths):
     pde_dir = V2_DIR/"cache"/"nested_v3"/name
     audit = json.loads((pde_dir/"manifest.json").read_text())
-    res_dir = result_dir(V2_DIR,gate,n_steps,batch_size,lr)
-    res_dir.mkdir(parents=True,exist_ok=True)
     bundle = LakeV2GPUBundle(pde_dir/"grid32.npy",pde_dir/"hyst6.npy",device=device)
     validate(bundle.bench,name,audit)
     tr_m,va_m,te_m,_ = plan(bundle.bench,name)
     rep_path = res_dir/(name+".json")
     n_obs = len(bundle.packed["temp"])
-    tr_prof_m = tr_m[bundle.prof_gidx_np]
     te_prof_m = te_m[bundle.prof_gidx_np]
     seeds = (13, 29, 47)
-    suite_res = {"gate":gate,"splits":audit,"seeds":list(seeds),"n_steps":n_steps,"batch_size":batch_size,"lr":lr}
+    config = dict(version="3.2",gate=gate,splits=audit,seeds=list(seeds),n_steps=n_steps,batch_size=batch_size,
+                  lr=lr,deduplicate_depths=not raw_depths)
+    suite_res = suite_report(rep_path, config, merge_existing)
 
-    # Pure PDE-v5
-    pde_obs = np.load(pde_dir / "obs.npy")
-    s_pde, gdf_p = evaluate_predictions_all_tiers(pde_obs, bundle.packed, bundle.bench, bundle.g_to_idx, te_m, return_per_group=True)
-    gdf_p.to_csv(res_dir / f"per_group_{name}_PurePhysics.csv", index=False)
-    suite_res["PurePhysics"] = s_pde
+    def evaluate(buf, return_per_group=True):
+        return evaluate_predictions_all_tiers(buf,bundle.packed,bundle.bench,bundle.g_to_idx,te_m,
+                                              return_per_group=return_per_group,deduplicate_depths=not raw_depths)
+    pde_obs = np.load(pde_dir / "obs.npy",mmap_mode="r")
+    for baseline in ("PurePhysics","Classical_1D_PDE"):
+        if baseline not in suite_res:
+            prior = pde_obs if baseline=="PurePhysics" else np.load(pde_dir/"classical_obs.npy",mmap_mode="r")
+            suite_res[baseline], groups = evaluate(prior)
+            groups.to_csv(res_dir/f"per_group_{name}_{baseline}.csv",index=False)
+            atomic_json(rep_path,suite_res)
 
     for mname in models_to_run:
+        if mname in suite_res:
+            continue
         if hasattr(torch, "_dynamo"):
             torch._dynamo.reset()
         preds = []
         per_seed_eval = {}
-        lam_tr_list, lam_te_list, dM2_te_list, dMrad_te_list = [], [], [], []
+        audits = {}
         for s in seeds:
             pred_p = res_dir / f"pred_{name}_{mname}_s{s}.npy"
             mdl = train_one_lake_model(
@@ -125,50 +162,30 @@ def run_suite_v2(
                 n_steps=n_steps, batch_size=batch_size, lr=lr,
                 tag=f"{name}_{mname}_s{s}", gate=gate,
             )
-            if mname == "CoReNO":
-                p_tr = torch.tensor(np.flatnonzero(tr_prof_m)[:16384], device=device, dtype=torch.long)
-                p_te = torch.tensor(np.flatnonzero(te_prof_m)[:16384], device=device, dtype=torch.long)
-                with torch.no_grad():
-                    def probe(ids):
-                        lam, radius2 = [], []
-                        for chunk in ids.split(256):
-                            inputs = bundle.fetch_batch(chunk,st_dropout=0.)
-                            out = mdl(*inputs,quad_weights=bundle.quadrature(chunk))
-                            lam.append(out["lambda_sup"])
-                            radius2.append(mdl.support_gate.mahalanobis_sq(inputs[2]))
-                        return torch.cat(lam),torch.cat(radius2)
-                    lt,_ = probe(p_tr)
-                    le,dM2 = probe(p_te)
-                    lam_tr_list.append(float(lt.mean()))
-                    lam_te_list.append(float(le.mean()))
-                    dM2_te_list.append(float(dM2.mean().item()))
-                    dMrad_te_list.append(float(dM2.clamp_min(0.0).sqrt().mean().item()))
-            oi, pr = predict_lake_native(mdl, bundle, te_prof_m)
+            prediction = predict_lake_native(mdl,bundle,te_prof_m,return_gate=mname=="CoReNO")
+            oi, pr = prediction[:2]
             buf = np.zeros(n_obs, dtype=np.float32); buf[oi] = pr
+            if mname == "CoReNO":
+                audits[str(s)] = lake_gate_audit(bundle,prediction[2],pde_obs,buf)
             np.save(pred_p, buf)
             preds.append(buf)
-            ss, gdf_s = evaluate_predictions_all_tiers(buf, bundle.packed, bundle.bench, bundle.g_to_idx, te_m, return_per_group=(s == seeds[0]))
+            ss, gdf_s = evaluate(buf, return_per_group=(s == seeds[0]))
             per_seed_eval[f"s{s}"] = dict(**ss,validation=mdl.validation)
             if s == seeds[0]:
                 gdf_s.to_csv(res_dir / f"per_group_{name}_{mname}_s{s}.csv", index=False)
 
-        if lam_te_list:
-            suite_res["CoReNO_support_audit"] = {
-                "train_mean_lambda": round(float(np.mean(lam_tr_list)), 4),
-                "test_mean_lambda": round(float(np.mean(lam_te_list)), 4),
-                "test_mean_dM2": round(float(np.mean(dM2_te_list)), 3),
-                "test_mean_dM_radius": round(float(np.mean(dMrad_te_list)), 3),
-            }
+        if audits:
+            suite_res["CoReNO_support_audit"] = audits
 
         ens = (preds[0] + preds[1] + preds[2]) / 3.0
         np.save(res_dir / f"pred_{name}_{mname}_ens3.npy", ens)
-        s_ens, gdf_e = evaluate_predictions_all_tiers(ens, bundle.packed, bundle.bench, bundle.g_to_idx, te_m, return_per_group=True)
+        s_ens, gdf_e = evaluate(ens, return_per_group=True)
         gdf_e.to_csv(res_dir / f"per_group_{name}_{mname}_ens3.csv", index=False)
         suite_res[mname] = {"per_seed": per_seed_eval, "ens3": s_ens}
-        rep_path.write_text(json.dumps(suite_res, indent=2))
+        atomic_json(rep_path,suite_res)
 
     # 3-seed Symmetry-Invariant XGBoost-Huber
-    if not skip_xgb:
+    if not skip_xgb and "XGBHuber" not in suite_res:
         xp = []
         x_per_seed = {}
         for s in seeds:
@@ -176,16 +193,16 @@ def run_suite_v2(
             pr_x = run_xgb_single_split_v2(bundle,tr_m,va_m,te_m,seed=s)
             np.save(xp_p,pr_x)
             xp.append(pr_x)
-            sxs, gdf = evaluate_predictions_all_tiers(pr_x, bundle.packed, bundle.bench, bundle.g_to_idx, te_m, return_per_group=(s==seeds[0]))
+            sxs, gdf = evaluate(pr_x, return_per_group=(s==seeds[0]))
             if s==seeds[0]:
                 gdf.to_csv(res_dir/f"per_group_{name}_XGBHuber_s13.csv",index=False)
             x_per_seed[f"s{s}"] = sxs
         x_ens = (xp[0] + xp[1] + xp[2]) / 3.0
         np.save(res_dir / f"pred_{name}_XGBHuber_ens3.npy", x_ens)
-        sx, gdf_x = evaluate_predictions_all_tiers(x_ens, bundle.packed, bundle.bench, bundle.g_to_idx, te_m, return_per_group=True)
+        sx, gdf_x = evaluate(x_ens, return_per_group=True)
         gdf_x.to_csv(res_dir / f"per_group_{name}_XGBHuber_ens3.csv", index=False)
         suite_res["XGBHuber"] = {"per_seed": x_per_seed, "ens3": sx}
-        rep_path.write_text(json.dumps(suite_res, indent=2))
+        atomic_json(rep_path,suite_res)
 
     del bundle
     torch.cuda.empty_cache()
@@ -201,6 +218,9 @@ def main():
     parser.add_argument("--suites", type=str, default="loco_europe,loco_southhem,compat_1125")
     parser.add_argument("--models", type=str, default="")
     parser.add_argument("--skip_xgb", action="store_true")
+    parser.add_argument("--out_tag",default="nested_v32")
+    parser.add_argument("--merge_existing",action="store_true")
+    parser.add_argument("--raw_depths",action="store_true")
     add_gate_arguments(parser)
     args = parser.parse_args()
     gate = gate_config(args)
@@ -209,9 +229,10 @@ def main():
         if name not in LOCO:
             raise ValueError(name)
         reports[name] = run_suite_v2(name,gate,args.models.split(",") if args.models else LOCO_MODELS,
-                                     args.n_steps,args.batch_size,args.lr,args.skip_xgb)
-    folder = result_dir(V2_DIR,gate,args.n_steps,args.batch_size,args.lr)
-    (folder/"stage4_loco_fair_v3_report.json").write_text(json.dumps(reports,indent=2))
+                                     args.n_steps,args.batch_size,args.lr,args.skip_xgb,
+                                     args.out_tag,args.merge_existing,args.raw_depths)
+    folder = writable_dir(V2_DIR,gate,args.n_steps,args.batch_size,args.lr,args.out_tag)
+    write_stage_index(folder, outer=False)
 
 
 if __name__=="__main__":

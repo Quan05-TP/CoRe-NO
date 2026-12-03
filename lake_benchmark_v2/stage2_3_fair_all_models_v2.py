@@ -32,13 +32,13 @@ from lake_benchmark_v2.common_lake_v2 import (
     LakeV2GPUBundle, depth_to_u, START_DAY, N_DAYS_GRID, Z_SCALE_LOG, U_DENOM,
 )
 from lake_benchmark_v2.evaluate import evaluate_predictions_all_tiers
-from lake_benchmark_v2.nested import result_dir
+from lake_benchmark_v2.nested import OUTER, parse_folds, writable_dir, write_stage_index
 from core_no import DEFAULT_GATE, add_gate_arguments, gate_config
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 NEURAL_MODELS_V2 = [
-    "Localized_FNO_PriorResidual","APHYNITY_FullPrior","ProbConserv_FullPriorLearnedMean",
+    "Abl_wo_Action", "Abl_FixedLambda1", "Localized_FNO_PriorResidual","APHYNITY_FullPrior","ProbConserv_FullPriorLearnedMean",
     "CoReNO", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_Warp", "Abl_wo_Proto", "Abl_wo_OrthoProj",
     "APHYNITY_Hybrid", "Localized_FNO", "Abl_StaticDistGate", "ProbConserv_LearnedMean", "Operator_ProbConserv",
     "TCN",
@@ -55,7 +55,7 @@ NEURAL_MODELS_V2 = [
 ]
 
 MULTITASK_SET = {
-    "Localized_FNO_PriorResidual","APHYNITY_FullPrior","ProbConserv_FullPriorLearnedMean",
+    "Abl_wo_Action", "Abl_FixedLambda1", "Localized_FNO_PriorResidual","APHYNITY_FullPrior","ProbConserv_FullPriorLearnedMean",
     "Abl_wo_JSGate", "CoReNO_v3", "CoReNO_v2_StaticGate",
     "Abl_wo_HystGate", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_Warp", "Abl_wo_Proto", "Abl_wo_OrthoProj",
     "DeepONet_PriorResidual", "FNO1D", "DeepONet", "PatchTST", "CoReNO", "TCN_MultiTask", "Mamba_MultiTask", "PGNN_PhysLoss",
@@ -65,7 +65,7 @@ MULTITASK_SET = {
 
 
 @torch.no_grad()
-def predict_lake_native(model: torch.nn.Module, bundle: LakeV2GPUBundle, prof_mask: np.ndarray, batch_size: int = 2048):
+def predict_lake_native(model: torch.nn.Module, bundle: LakeV2GPUBundle, prof_mask: np.ndarray, batch_size: int = 2048, return_gate=False):
     """Evaluate EVERY native observed depth (5.62M points, zero subsampling) on arbitrary query depths."""
     model.eval()
     p_ids = np.flatnonzero(prof_mask)
@@ -73,6 +73,7 @@ def predict_lake_native(model: torch.nn.Module, bundle: LakeV2GPUBundle, prof_ma
     ends = bundle.packed["prof_ends"].numpy()
     z_all = bundle.packed["depth"].numpy()
     oi, values = [], []
+    profile_rows, gates, distances = [], [], []
     # Group by ragged query length to evaluate the continuous DeepONet trunk at
     # exactly the same native depths as all grid-based decoders.
     for count in np.unique(ends[p_ids]-starts[p_ids]):
@@ -86,9 +87,19 @@ def predict_lake_native(model: torch.nn.Module, bundle: LakeV2GPUBundle, prof_ma
             inputs = bundle.fetch_batch(sub,st_dropout=0.)
             with torch.amp.autocast("cuda",dtype=torch.bfloat16,enabled=device.type=="cuda"):
                 out = model(*inputs,s_query=coords,quad_weights=bundle.quadrature(sub))
+            if return_gate:
+                profile_rows.append(rows)
+                gates.append(out["lambda_sup"].float().cpu().numpy())
+                distances.append(model.support_gate.mahalanobis_sq(inputs[2]).flatten().cpu().numpy())
             oi.append(idx.ravel())
             values.append(out["u_query"].float().clamp(-.2,42.).cpu().numpy().ravel())
-    return np.concatenate(oi),np.concatenate(values)
+    result = np.concatenate(oi),np.concatenate(values)
+    if return_gate:
+        rows = np.concatenate(profile_rows)
+        if not np.array_equal(np.sort(rows), p_ids):
+            raise ValueError("Incomplete profile gate coverage")
+        return (*result, (rows,np.concatenate(gates),np.concatenate(distances)))
+    return result
 
 
 def train_one_lake_model(
@@ -157,7 +168,8 @@ def train_one_lake_model(
     model.train()
 
     @torch.no_grad()
-    def validation_mse():
+    def validation_mse(profile_stats=False):
+        rows = []
         sq_err = cnt_err = 0.0
         with torch.no_grad():
             for k in range(0, len(va_sub), 2048):
@@ -169,9 +181,13 @@ def train_one_lake_model(
                 with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                     ov = model(ms, sv, spv, pg, ph, s_query=depth_to_u(zp), quad_weights=bundle.quadrature(vp))
                 pt = torch.clamp(ov["u_query"].float(), -0.2, 42.0)
+                if profile_stats:
+                    d2 = model.support_gate.mahalanobis_sq(spv).flatten()
+                    rows.append(torch.stack((((pt-tp).square()*mp).sum(1), mp.sum(1), d2)))
+                    continue
                 sq_err += float((((pt - tp) ** 2) * mp).sum().item())
                 cnt_err += float(mp.sum().item())
-        return sq_err/max(cnt_err,1.)
+        return torch.cat(rows, 1).cpu().numpy() if profile_stats else sq_err/max(cnt_err,1.)
 
     for step in range(1, n_steps + 1):
         if (step - 1) % 500 == 0:
@@ -238,8 +254,10 @@ def train_one_lake_model(
     model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
     model.eval()
     model.validation = dict(best_rmse=best_val)
-    if hasattr(model,"risk_coefficients") and model.use_support_gate and not model.static_gate:
-        model.validation.update(calibrate_risk(model,validation_mse))
+    if hasattr(model, "lambda_act"):
+        model.validation.update(lambda_act=model.lambda_act, fixed_lambda_one=model.fixed_lambda_one)
+    if hasattr(model,"risk_coefficients") and model.use_support_gate and not model.static_gate and not model.fixed_lambda_one:
+        model.validation.update(calibrate_risk(model,lambda: validation_mse(profile_stats=True)))
     print(f"  [{tag}] DONE in {time.time()-t0:.1f}s | best_val={best_val:.4f}", flush=True)
     return model
 
@@ -283,19 +301,21 @@ def main():
     parser.add_argument("--n_steps",type=int,default=5000)
     parser.add_argument("--batch_size",type=int,default=2048)
     parser.add_argument("--lr",type=float,default=.002)
+    parser.add_argument("--folds", help="Comma-separated outer folds (default all five)")
+    parser.add_argument("--out_tag", default="nested_v32")
+    parser.add_argument("--merge_existing", action="store_true")
+    parser.add_argument("--raw_depths", action="store_true", help="Historical morphology sensitivity")
     parser.add_argument("--models",default="")
     parser.add_argument("--skip_xgb",action="store_true")
     add_gate_arguments(parser)
     args = parser.parse_args()
     gate = gate_config(args)
     models = args.models.split(",") if args.models else NEURAL_MODELS_V2
-    folder = result_dir(V2_DIR,gate,args.n_steps,args.batch_size,args.lr)
-    reports = {}
-    for f in (range(5) if args.full_nested else [4]):
-        name = f"outer{f}"
-        reports[name] = run_suite_v2(name,gate,models,args.n_steps,args.batch_size,args.lr,args.skip_xgb)
-    report = dict(gate=gate,outer_folds=list(reports),folds=reports)
-    (folder/"stage2_3_fair_all_models_v3_report.json").write_text(json.dumps(report,indent=2))
+    folder = writable_dir(V2_DIR,gate,args.n_steps,args.batch_size,args.lr,args.out_tag)
+    for name in (parse_folds(args.folds) if args.folds else OUTER):
+        run_suite_v2(name,gate,models,args.n_steps,args.batch_size,args.lr,args.skip_xgb,
+                     args.out_tag,args.merge_existing,args.raw_depths)
+    write_stage_index(folder, outer=True)
 
 
 if __name__=="__main__":

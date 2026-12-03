@@ -84,8 +84,8 @@ def project_field(field, nz, task):
     return (field[..., lo] + (pos-lo)*(field[..., lo+1]-field[..., lo])).astype("f4")
 
 
-def solve_prior(task, u0, t, coef, cfg, nz):
-    initial = project_field(u0, nz, task)
+def solve_prior(task, u0, t, coef, cfg, nz, *, projected=False):
+    initial = u0 if projected else project_field(u0, nz, task)
     if task == "burgers":
         u = _solve_linear_burgers_prior(initial[:, :-1], t-t[0], coef, *cfg)
         return np.concatenate([u, u[..., :1]], axis=-1)
@@ -118,7 +118,7 @@ def solve_prior(task, u0, t, coef, cfg, nz):
     return np.stack(seq,axis=1)
 
 
-def causal_inputs(task, u0, t, ti, coef, cfg, nz, support_include_time=False):
+def causal_inputs(task, u0, t, ti, coef, cfg, nz, support_include_time=False, *, coarse_ic=False):
     n, nt = len(u0), len(ti)
     def repeat(x):
         return np.broadcast_to(x[:,None,:], (n,nt,x.shape[1]))
@@ -128,14 +128,14 @@ def causal_inputs(task, u0, t, ti, coef, cfg, nz, support_include_time=False):
     exog = np.concatenate([coords, scalar],axis=-1).astype("f4")
     # All branch encoders receive every native IC sample and the physical query
     # time. Spectral decoders additionally lift the same prior-resolution IC.
-    projected = project_field(u0,nz,task)
-    static = np.concatenate([exog, repeat(u0), repeat(projected)],axis=-1)
+    projected = u0 if coarse_ic else project_field(u0,nz,task)
+    static = np.concatenate([exog, repeat(projected)] if coarse_ic else [exog, repeat(u0), repeat(projected)],axis=-1)
     summary = np.stack([u0.mean(1), u0.std(1), u0.min(1), u0.max(1),
                         np.abs(np.diff(u0,axis=1)).mean(1)],axis=1)
     support = np.concatenate([scalar, repeat(summary)],axis=-1)
     if support_include_time:
         support = np.concatenate([support,coords],axis=-1)
-    pg, ph = _extract_phys_features(solve_prior(task,u0,t,coef,cfg,nz),1.0)
+    pg, ph = _extract_phys_features(solve_prior(task,u0,t,coef,cfg,nz,projected=coarse_ic),1.0)
     return dict(u0=repeat(u0), static_inv=static.astype("f4"), support_vec=support.astype("f4"),
                 forcing_seq=np.broadcast_to(exog[:,:,None,:],(n,nt,8,2)),
                 phys_grid=pg[:,ti], phys_hyst=ph[:,ti])
@@ -183,7 +183,7 @@ def hash_audit(by_split):
     return dict(sha256=hashes,intersection_sizes=intersections)
 
 
-def crossfit(task, tr, t, ti, nz, folds=4):
+def crossfit(task, tr, t, ti, nz, folds=4, *, projected=False):
     u0,y,coef,ids = tr
     candidates = (list(itertools.product((0.5,0.8,1.0,1.2),(0.5,1,2,4,8)))
                   if task=="burgers" else [(v,) for v in np.geomspace(1e-5,2e-3,18)])
@@ -193,7 +193,7 @@ def crossfit(task, tr, t, ti, nz, folds=4):
     for j,cfg in enumerate(candidates):
         for lo in range(0,len(u0),32):
             sl = slice(lo,lo+32)
-            prior = solve_prior(task,u0[sl],t[:max(ti)+1],coef[sl],cfg,nz)
+            prior = solve_prior(task,u0[sl],t[:max(ti)+1],coef[sl],cfg,nz,projected=projected)
             scores[sl,j] = np.mean((prior[:,ti]-y[sl][:,ti])**2,axis=(1,2))
     fids = np.empty(len(u0),int)
     rng = np.random.default_rng(494)

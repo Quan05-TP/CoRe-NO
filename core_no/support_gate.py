@@ -1,6 +1,7 @@
 """Training-fold Mahalanobis support gate and bounded static encoder."""
 from __future__ import annotations
 import math
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -12,24 +13,115 @@ def james_stein_gate(signal, variance, excess, train_scale, gamma0, gamma1):
     return signal/(signal + risk + 1e-10)
 
 
+def validation_risks(statistics):
+    """Pool masked SSE/counts over all rows and the highest-radius fifth."""
+    if np.isscalar(statistics):  # Legacy scalar-only validation callbacks.
+        return float(statistics), None
+    sse, counts, distance = np.asarray(statistics, dtype=np.float64)
+    valid = counts > 0
+    sse, counts, distance = sse[valid], counts[valid], distance[valid]
+    if not len(sse) or not np.isfinite([sse, counts, distance]).all():
+        raise ValueError("Empty or nonfinite validation statistics")
+    top = np.argsort(-distance, kind="stable")[:math.ceil(len(distance)/5)]
+    return float(sse.sum()/counts.sum()), float(sse[top].sum()/counts[top].sum())
+
+
 @torch.no_grad()
 def calibrate_risk(model, validation_mse):
-    """Select from a fixed positive-risk grid using the frozen validation checkpoint."""
+    """Evaluate a frozen checkpoint on validation profiles. Ties follow grid order."""
     initial = model.risk_coefficients.tolist()
-    candidates = [initial, *([a,b] for a in (.015625,.0625,.25) for b in (.000625,.0025,.01))]
-    risks = []
-    for a,b in dict.fromkeys(map(tuple,candidates)):
-        model.risk_coefficients.copy_(model.risk_coefficients.new_tensor([a,b]))
-        risk = float(validation_mse())
-        if not math.isfinite(risk):
+
+    def evaluate(pair):
+        model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(pair))
+        mse, tail = validation_risks(validation_mse())
+        objective = mse + (0.25 * tail if tail is not None else 0.)
+        if not math.isfinite(objective):
             raise ValueError("Nonfinite validation risk in gate calibration")
-        risks.append(dict(gamma0=a,gamma1=b,validation_mse=risk))
-    best = min(risks,key=lambda row:row["validation_mse"])
-    selected = [best["gamma0"],best["gamma1"]]
+        return dict(gamma0=pair[0], gamma1=pair[1], val_mse=mse, val_tail_mse=tail,
+                    validation_mse=mse, objective=objective)
+
+    was_training = model.training
+    model.eval()
+    try:
+        before = evaluate(initial)
+        # Strict Theorem-2-safe grid: gamma0 >= 0 (epistemic probe variance),
+        # gamma1 > 0 strictly (guarantees lim_{d_M -> inf} lambda_JS = 0 while
+        # preventing ID-tail noise from picking huge gamma1 that crushes moderate OOD).
+        rows = [evaluate((a,b)) for a in (0., .015625, .0625, .25, 1.) for b in (.000625, .0025, .01, .04)]
+    finally:
+        model.train(was_training)
+        model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(initial))
+    best = min(rows, key=lambda row: row["objective"])
+    selected = [best["gamma0"], best["gamma1"]]
     model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(selected))
-    return dict(method="frozen checkpoint, validation-only grid",gamma_before=initial,gamma_after=selected,
-                validation_mse_before=risks[0]["validation_mse"],validation_mse_after=best["validation_mse"],
-                candidates=risks,train_residual_mse=float(model.train_residual_mse))
+    report = dict(method="frozen validation-only grid", gamma_before=initial, gamma_after=selected,
+                  validation_mse_before=before["val_mse"], validation_mse_after=best["val_mse"],
+                  baseline=before, candidates=rows, train_residual_mse=float(model.train_residual_mse))
+    model.validation = {**getattr(model, "validation", {}), **report}
+    return report
+
+
+def audit_gate_reliability(lam, prior_err, model_err, dM2, entity_ids=None, *, error_weights=None):
+    """Audit profile RMSE gains and equally weighted entities. Undefined ranks are null."""
+    def array(x, dtype=None):
+        if torch.is_tensor(x):
+            x = x.detach().cpu().numpy()
+        return np.asarray(x, dtype=dtype).reshape(-1)
+
+    lam, prior, error, d2 = [array(x, np.float64)
+                             for x in (lam, prior_err, model_err, dM2)]
+    if not len(lam) or not all(len(x)==len(lam) for x in (prior, error, d2)):
+        raise ValueError("Expected nonempty aligned profile arrays")
+    if (not np.isfinite([lam, prior, error, d2]).all() or (d2 < 0).any() or
+            (lam < 0).any() or (lam > 1).any() or (prior < 0).any() or (error < 0).any()):
+        raise ValueError("Invalid profile statistics")
+    radius = np.sqrt(d2)
+
+    def distribution(x):
+        keys = ("min","p05","p10","p25","p50","p75","p90","p95","max")
+        return dict(zip(keys, np.percentile(x, [0,5,10,25,50,75,90,95,100]).tolist()),
+                    mean=float(x.mean()), std=float(x.std()))
+
+    def midranks(x):
+        _, inverse, counts = np.unique(x, return_inverse=True, return_counts=True)
+        return (np.cumsum(counts) - (counts-1)/2)[inverse]
+
+    def correlation(x, y):
+        if np.ptp(x)==0 or np.ptp(y)==0:
+            return None
+        return float(np.corrcoef(midranks(x), midranks(y))[0,1])
+
+    def summarize(l, p, e, r):
+        gain = p-e
+        # Tied radii stay in one stratum. Empty quartiles remain explicit.
+        bins = np.searchsorted(np.quantile(r,[.25,.5,.75]), r)
+        strata = []
+        for k in range(4):
+            keep = bins==k
+            strata.append(dict(n=int(keep.sum()), residual_gain=float(gain[keep].mean()) if keep.any() else None))
+        return dict(n=len(l), lambda_JS=distribution(l), dM_radius=distribution(r),
+                    gain_by_dM_quartile=strata, dM_quartile_edges=np.quantile(r,[0,.25,.5,.75,1]).tolist(),
+                    spearman=dict(dM_radius=correlation(1-l,r), prior_err=correlation(1-l,p), residual_gain=correlation(1-l,gain)))
+
+    report = summarize(lam, prior, error, radius)
+    if entity_ids is not None:
+        ids = array(entity_ids)
+        weights = np.ones_like(lam) if error_weights is None else array(error_weights)
+        if len(ids)!=len(lam) or len(weights)!=len(ids) or not np.isfinite(weights).all() or (weights<=0).any():
+            raise ValueError("Invalid entity ids or profile observation counts")
+        order = np.argsort(ids, kind="stable")
+        groups = np.split(order, np.flatnonzero(ids[order][1:]!=ids[order][:-1])+1)
+        entities = {}
+        means = []
+        for ix in groups:
+            p, e = (float(np.sqrt(np.average(x[ix]**2, weights=weights[ix]))) for x in (prior,error))
+            l, r = float(lam[ix].mean()), float(radius[ix].mean())
+            entities[str(ids[ix[0]])] = dict(n=len(ix), lambda_JS=distribution(lam[ix]), dM_radius=r,
+                                              prior_rmse=p, model_rmse=e, residual_gain=p-e,
+                                              spearman_distrust_gain=correlation(1-lam[ix],prior[ix]-error[ix]))
+            means.append((l,p,e,r))
+        report.update(entities=entities, entity_summary=summarize(*np.asarray(means).T))
+    return report
 
 
 class RegularizedMahalanobisSupportGate(nn.Module):

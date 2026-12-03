@@ -352,7 +352,7 @@ def _pack_phys_grid(u_phys: np.ndarray) -> np.ndarray:
 def build_benchmark1_convdiff(
     n_train: int = 120, n_val: int = 30, n_id: int = 50, n_ood: int = 50,
     n_steps: int = 240, seq_len: int = 48, eval_stride: int = 2,
-    k_sparse: int = 12, k_folds_cf: int = 4, seed: int = 101, device=None,
+    k_sparse: int = 12, k_folds_cf: int = 4, seed: int = 101, device=None, test_seed: int | None = None,
 ) -> Dict:
     """Build complete Benchmark 1 dataset with strictly Cross-Fitted physics priors."""
     dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -362,8 +362,8 @@ def build_benchmark1_convdiff(
     for sname, n_s, ood_f, sd in [
         ("train", n_train, False, seed + 1),
         ("val", n_val, False, seed + 2),
-        ("test_id", n_id, False, seed + 3),
-        ("test_ood", n_ood, True, seed + 4),
+        ("test_id", n_id, False, seed + 3 if test_seed is None else test_seed),
+        ("test_ood", n_ood, True, seed + 4 if test_seed is None else test_seed + 1),
     ]:
         forc, st, raw_p = _generate_forcing_and_params(n_s, n_steps, ood=ood_f, seed=sd)
         u_true = _simulate_true_pde(raw_p, nz_out=32, device=dev)
