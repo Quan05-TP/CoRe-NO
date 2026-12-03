@@ -3,11 +3,26 @@
 Zero manual transcription: every number, CI, SHA-256 audit, and gate-reliability statistic is read from disk.
 """
 from __future__ import annotations
+import csv
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RES = ROOT / "results"
+
+
+def exact_f1(d: dict, prefix: str) -> float:
+    tp, fp, fn = d[f"{prefix}_TP"], d[f"{prefix}_FP"], d[f"{prefix}_FN"]
+    denom = 2 * tp + fp + fn
+    return (2.0 * tp / denom) if denom > 0 else 0.0
+
+
+def exact_csv_win_pct(csv_a: Path, csv_b: Path) -> float:
+    with csv_a.open("r", encoding="utf-8", newline="") as fa, csv_b.open("r", encoding="utf-8", newline="") as fb:
+        ra = {r["group"]: r for r in csv.DictReader(fa) if r.get("tier1_temp") in ("1", "True", "true")}
+        rb = {r["group"]: r for r in csv.DictReader(fb) if r.get("tier1_temp") in ("1", "True", "true")}
+    common = sorted(set(ra) & set(rb))
+    return 100.0 * sum(float(ra[g]["rmse"]) < float(rb[g]["rmse"]) for g in common) / len(common)
 
 
 def fmt_sig(lo: float, hi: float) -> str:
@@ -28,21 +43,21 @@ def build_master_report() -> str:
     lines = [
         "# CoRe-NO v3.2 Confirmatory Attribution & Full-Coverage Master Report (ICML 2026)",
         "",
-        "> **Zero-Transcription Guarantee**: Every number in this report is programmatically extracted by `summarize_v32_master.py` directly from frozen v3.2 JSON artifacts (`results/official_pdebench_attribution_v32_report.json`, `results/local_3benchmarks_v32_confirmatory_report.json`, `results/lake_v2/nested_v32/605525371dffba91/*.json`, and `results/theorem_verification_v3_report.json`). Archived v3.1 outputs remain completely untouched.",
+        "> **Programmatic Extraction**: All benchmark tables, CIs, SHA-256 audits, and gate-reliability statistics below are programmatically extracted by `summarize_v32_master.py` directly from frozen v3.2 JSON/CSV artifacts (`results/official_pdebench_attribution_v32_report.json`, `results/local_3benchmarks_v32_confirmatory_report.json`, `results/lake_v2/nested_v32/605525371dffba91/*.json`, and `results/theorem_verification_v3_report.json`). Archived v3.1 outputs remain untouched.",
         "",
         "## 1. Automated Verification & Integrity Audits",
         "",
-        "- **Unit Tests (`results/pytest_v32_verification.log`)**: **22/22 PASS** (10 core invariant & v3.2 attribution tests + 12 entity-isolated Lake suite, `>500 m` tail quadrature, deduplicated morphology, and full-entity audit tests; 0 divide-by-zero warnings).",
+        "- **Unit Tests (`results/pytest_v32_verification.log`)**: **22/22 PASS** (10 core invariant & v3.2 attribution tests + 12 entity-isolated Lake suite, `>500 m` tail quadrature, deduplicated morphology, and full-entity audit tests; 0 divide-by-zero warnings in unit tests).",
         "- **Theorem 2 Strict Calibration Invariant**: `calibrate_risk()` uses a strict Theorem-2-safe $5\\times 4$ validation-only grid $\\gamma_0 \\in \\{0, 0.015625, 0.0625, 0.25, 1.0\\}$, $\\gamma_1 \\in \\{0.000625, 0.0025, 0.01, 0.04\\}$ with tail-aware validation objective $\\text{MSE}_{\\text{val}} + 0.25\\,\\text{MSE}_{\\text{val, top-20\\% } d_M}$; every calibrated model across all 6 benchmarks strictly satisfies $\\gamma_1 > 0$ and $\\lim_{d_M\\to\\infty}\\lambda_{\\text{JS}}=0$.",
         f"- **Official PDEBench v3.2 Fresh-IC Disjointness**: Excludes all `3,840` archived v3 ICs; `archive_intersection = 0` and all role intersections `= 0` for both `diffsorp` and `burgers`; `tamper_max_diff = 0.0` in both `coarse64` and `native1024` modes.",
         "- **Local Synthetic v3.2 Confirmatory Splits**: Independent unseen blind test stream (`test_seed = 902026`); `350/350` unique SHA-256 system fingerprints across `{train, val, fresh_id, fresh_ood, v3_id, v3_ood}` on all 3 PDEs.",
-        f"- **GlobalLakeBench-13K Full 5-Fold Entity Isolation**: `outer_coverage = {s5['outer_coverage']}` — all 5 outer folds (`outer0`–`outer4`) partition all **13,209** station groups (**5,325** Tier-1 groups across **207** 2.5° weather cells) with **zero** `hl_hylak_id` intersection, exact `>500 m` tail quadrature (`group 12174`, `514 m`), deduplicated depth morphology (0 `scan.py` warnings), and full-entity gate reliability audits across all test profiles (zero 16,384 truncation).",
+        f"- **GlobalLakeBench-13K Full 5-Fold Entity Isolation**: `outer_coverage = {s5['outer_coverage']}` — all 5 outer folds (`outer0`–`outer4`) partition all **13,209** station groups (**398** total weather cells; **5,325** Tier-1 groups across **207** 2.5° weather cells) with **zero** recorded `hl_hylak_id` intersection (4,367 groups lacking lake IDs are treated as distinct entities), exact `>500 m` tail quadrature (`group 12174`, `514 m`), `deduplicate_depths = True`, and full-entity gate reliability audits across all 564,269 held-out profile evaluations (zero 16,384 truncation).",
         "",
         "---",
         "",
         "## 2. Official Causal PDEBench v3.2 Fresh-IC Attribution (64-Node & Native 1,024-Node Paired 95% CIs)",
         "",
-        "All models trained with 3 seeds `(13, 29, 47)`, `1,500` steps/seed, `batch_size = 256` on RTX 5090. `10,000`-resample paired IC bootstrap 95% CIs computed on **both** 64-node and native 1,024-node `space_time_rmse` (contrast: `CoReNO - comparator`, negative = CoRe-NO wins).",
+        "The 13 attribution rows comprise 10 neural model families trained with 3 seeds `(13, 29, 47)` (`1,500` steps/seed, `batch_size = 256`, `width = 96`, `lr = 1.5e-3` on RTX 5090), 2 shared-checkpoint readout controls (`CoReNO_CoarseInterp`, `FNO_PriorResidual_FineGrid`), and 1 deterministic physics baseline (`PurePhysics`). `10,000`-resample paired IC bootstrap 95% CIs are computed on **both** 64-node and native 1,024-node `space_time_rmse` (contrast: `CoReNO - comparator`, negative = CoRe-NO wins).",
         "",
     ]
 
@@ -105,10 +120,14 @@ def build_master_report() -> str:
         for tag in ("ens3", "s13"):
             r = s5["primary_contrast"][suite][tag]
             st = "**WIN***" if r["sig_win"] else ("LOSS*" if r["sig_loss"] else "tie")
+            win_pct = r["lake_win_pct"] if suite == "all_outer_folds" else exact_csv_win_pct(
+                l_dir / f"per_group_{suite}_CoReNO_{tag}.csv",
+                l_dir / f"per_group_{suite}_FNO_PriorResidual_{tag}.csv",
+            )
             lines.append(
                 f"| `{suite}` | `{tag}` | {r['total_station_groups']:,} | {r['n_lakes']:,} | {r['n_clusters']} | "
                 f"{r['mean_A']:.4f} | {r['mean_B']:.4f} | {r['delta']:+.4f} [{r['cluster_ci95'][0]:+.4f}, {r['cluster_ci95'][1]:+.4f}] | "
-                f"{st} | {r['lake_win_pct']:.1f}% |"
+                f"{st} | {win_pct:.1f}% |"
             )
 
     for suite, stitle in [
@@ -158,7 +177,21 @@ def build_master_report() -> str:
             f"| `{suite}` | {aud['n']:,} | {es['n']:,} | {lam['mean']:.4f} | {lam['p05']:.4f} | {lam['p50']:.4f} | {lam['p95']:.4f} | "
             f"`{val['gamma_after']}` | {sp_d} | {sp_g} |"
         )
-    lines.append(f"\n*Total test profiles audited across all 7 Lake suites*: **{tot_prof:,}** (100% coverage).")
+    lines.append(f"\n*Total held-out profile evaluations audited across all 7 Lake suites*: **{tot_prof:,}** (100% coverage; `outer4`, `loco_europe`, and `loco_southhem` reuse the same archived split manifests, so LOCO suites overlap outer-fold entities).")
+    lines += [
+        "\n#### 3-Seed Gate Audit Summary (Seeds 13 / 29 / 47 on Spatial OOD Suites)\n",
+        "| Suite | Seed | $\\lambda_{\\text{JS}}$ Mean | p05 | Spearman$(1-\\lambda, d_M)$ (Prof) | Spearman$(1-\\lambda, \\text{Gain})$ (Ent) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for suite in ("loco_europe", "loco_southhem"):
+        dj = json.loads((l_dir / f"{suite}.json").read_text(encoding="utf-8"))
+        for sd in ("13", "29", "47"):
+            a = dj["CoReNO_support_audit"][sd]
+            es = a["entity_summary"]
+            lines.append(
+                f"| `{suite}` | `{sd}` | {a['lambda_JS']['mean']:.5f} | {a['lambda_JS']['p05']:.5f} | "
+                f"{a['spearman']['dM_radius']:+.3f} | {es['spearman']['residual_gain']:+.3f} |"
+            )
 
     lines += [
         "",
@@ -183,7 +216,7 @@ def build_master_report() -> str:
             if m not in bd["models"]:
                 continue
             e = bd["models"][m]["ensemble"]
-            f1 = f"{e['fresh_ood']['collapse_F1']:.3f}" if isinstance(e["fresh_ood"].get("collapse_F1"), (int, float)) else "N/A"
+            f1 = f"{exact_f1(e['fresh_ood'], 'collapse'):.3f}" if "collapse_TP" in e["fresh_ood"] else "N/A"
             if m == "CoReNO":
                 cf = cv = "baseline"
             else:

@@ -432,10 +432,10 @@ def build_fig2_theory_and_pdebench():
     g = thm["theorem3"]["geometry"]
     ax1.text(0.97, 0.95,
              f"fp64 Invariants (Thm. 3):\n"
-             f"• Closed flux err: {g['open_closed']['True']['moment']:.2e}\n"
-             f"• Open flux err: {g['open_closed']['False']['moment']:.2e}\n"
+             f"• Closed assembled err: {g['open_closed']['True']['moment']:.2e}\n"
+             f"• Open assembled err: {g['open_closed']['False']['moment']:.2e}\n"
              f"• Log-depth quad: {g['log_hat_integral_error']:.2e}",
-             transform=ax1.transAxes, ha="right", va="top", fontsize=7.6,
+             transform=ax1.transAxes, ha="right", va="top", fontsize=7.4,
              bbox=dict(boxstyle="round,pad=0.35", fc="#F8FAFC", ec="#94A3B8", lw=0.9))
 
     # Panel (b): Fresh-IC Official Causal PDEBench v3.2 Cross-Regime Pareto (coarse64, Native 1024-node stRMSE)
@@ -445,10 +445,11 @@ def build_fig2_theory_and_pdebench():
     ax2.set_xscale("log")
     # (key, label, color, marker, size, xytext_offset_in_data_coords)
     pts = [
-        ("CoReNO", "CoRe-NO v3.2", "#1D4ED8", "*", 250, (0.0082, 0.133)),
-        ("Abl_FixedLambda1", "Abl. Fixed $\\lambda\\!\\equiv\\!1$", "#6366F1", "h", 58, (0.0061, 0.174)),
+        ("CoReNO", "CoRe-NO v3.2", "#1D4ED8", "*", 250, (0.0102, 0.137)),
+        ("Abl_wo_Action", "Abl. w/o Action", "#E11D48", "v", 66, (0.00595, 0.131)),
+        ("Abl_FixedLambda1", "Abl. Fixed $\\lambda\\!\\equiv\\!1$", "#6366F1", "h", 58, (0.00595, 0.174)),
         ("Abl_StaticDistGate", "Abl. StaticGate", "#0284C7", "d", 62, (0.0102, 0.195)),
-        ("Abl_wo_OrthoProj", "Abl. w/o OrthoProj", "#64748B", "o", 56, (0.0061, 0.192)),
+        ("Abl_wo_OrthoProj", "Abl. w/o OrthoProj", "#64748B", "o", 56, (0.00595, 0.193)),
         ("DeepONet_PriorResidual", "DeepONet-PR", "#7C3AED", "D", 68, (0.0115, 0.215)),
         ("FNO_PriorResidual", "FNO-PR", "#0F766E", "s", 66, (0.0138, 0.184)),
         ("FNO_PriorResidual_FineGrid", "FNO-PR-FineGrid", "#14B8A6", "s", 68, (0.0215, 0.175)),
@@ -461,23 +462,24 @@ def build_fig2_theory_and_pdebench():
         x = ds[key]["ensemble"]["ood_joint"]["1024"]["summary"]["space_time_rmse"]
         y = bg[key]["ensemble"]["ood_nu"]["1024"]["summary"]["space_time_rmse"]
         ax2.scatter(x, y, c=col, marker=mk, s=sz, linewidths=0.9, edgecolors="#111827",
-                    zorder=6 if key == "CoReNO" else 4)
-        if key in ("CoReNO", "DeepONet_PriorResidual", "PurePhysics"):
-            ax2.text(tx, ty, label, fontsize=7.8 if key == "CoReNO" else 7.6,
-                     fontweight="bold" if key == "CoReNO" else "normal",
-                     color="#1E3A8A" if key == "CoReNO" else "#1F2937",
-                     va="center", zorder=7)
+                    zorder=6 if key in ("CoReNO", "Abl_wo_Action") else 4)
+        if key in ("DeepONet_PriorResidual", "PurePhysics"):
+            ax2.text(tx, ty, label, fontsize=7.6,
+                     fontweight="normal", color="#1F2937", va="center", zorder=7)
         else:
             ax2.annotate(label, xy=(x, y), xytext=(tx, ty),
-                         arrowprops=dict(arrowstyle="-", color="#64748B", lw=0.75, shrinkA=1, shrinkB=3),
-                         fontsize=7.3, color="#1F2937", va="center", zorder=7)
+                         arrowprops=dict(arrowstyle="-", color="#1E3A8A" if key == "CoReNO" else ("#BE123C" if key == "Abl_wo_Action" else "#64748B"), lw=0.85 if key in ("CoReNO", "Abl_wo_Action") else 0.75, shrinkA=1, shrinkB=3),
+                         fontsize=7.5 if key == "CoReNO" else 7.2,
+                         fontweight="bold" if key in ("CoReNO", "Abl_wo_Action") else "normal",
+                         color="#1E3A8A" if key == "CoReNO" else ("#BE123C" if key == "Abl_wo_Action" else "#1F2937"),
+                         va="center", zorder=7)
 
     cx = ds["CoReNO"]["ensemble"]["ood_joint"]["1024"]["summary"]["space_time_rmse"]
     cy = bg["CoReNO"]["ensemble"]["ood_nu"]["1024"]["summary"]["space_time_rmse"]
-    ax2.annotate("Pareto-optimal corner\n(100% 64-only IC WIN*\nvs all external baselines)",
-                 xy=(cx, cy), xytext=(0.022, 0.128),
-                 arrowprops=dict(arrowstyle="->", color="#1D4ED8", lw=1.35),
-                 fontsize=7.7, fontweight="bold", color="#1D4ED8",
+    ax2.annotate("External-baseline frontier\n(100% WIN* vs external;\nAbl. w/o Action beats both)",
+                 xy=(cx, cy), xytext=(0.0205, 0.127),
+                 arrowprops=dict(arrowstyle="->", color="#1D4ED8", lw=1.25),
+                 fontsize=7.2, fontweight="bold", color="#1D4ED8",
                  bbox=dict(boxstyle="round,pad=0.25", fc="#EFF6FF", ec="#93C5FD", lw=0.8), zorder=8)
     ax2.set_xlim(0.0058, 0.068)
     ax2.set_ylim(0.122, 0.276)

@@ -1,20 +1,20 @@
 # CoRe-NO v3.2 Confirmatory Attribution & Full-Coverage Master Report (ICML 2026)
 
-> **Zero-Transcription Guarantee**: Every number in this report is programmatically extracted by `summarize_v32_master.py` directly from frozen v3.2 JSON artifacts (`results/official_pdebench_attribution_v32_report.json`, `results/local_3benchmarks_v32_confirmatory_report.json`, `results/lake_v2/nested_v32/605525371dffba91/*.json`, and `results/theorem_verification_v3_report.json`). Archived v3.1 outputs remain completely untouched.
+> **Programmatic Extraction**: All benchmark tables, CIs, SHA-256 audits, and gate-reliability statistics below are programmatically extracted by `summarize_v32_master.py` directly from frozen v3.2 JSON/CSV artifacts (`results/official_pdebench_attribution_v32_report.json`, `results/local_3benchmarks_v32_confirmatory_report.json`, `results/lake_v2/nested_v32/605525371dffba91/*.json`, and `results/theorem_verification_v3_report.json`). Archived v3.1 outputs remain untouched.
 
 ## 1. Automated Verification & Integrity Audits
 
-- **Unit Tests (`results/pytest_v32_verification.log`)**: **22/22 PASS** (10 core invariant & v3.2 attribution tests + 12 entity-isolated Lake suite, `>500 m` tail quadrature, deduplicated morphology, and full-entity audit tests; 0 divide-by-zero warnings).
+- **Unit Tests (`results/pytest_v32_verification.log`)**: **22/22 PASS** (10 core invariant & v3.2 attribution tests + 12 entity-isolated Lake suite, `>500 m` tail quadrature, deduplicated morphology, and full-entity audit tests; 0 divide-by-zero warnings in unit tests).
 - **Theorem 2 Strict Calibration Invariant**: `calibrate_risk()` uses a strict Theorem-2-safe $5\times 4$ validation-only grid $\gamma_0 \in \{0, 0.015625, 0.0625, 0.25, 1.0\}$, $\gamma_1 \in \{0.000625, 0.0025, 0.01, 0.04\}$ with tail-aware validation objective $\text{MSE}_{\text{val}} + 0.25\,\text{MSE}_{\text{val, top-20\% } d_M}$; every calibrated model across all 6 benchmarks strictly satisfies $\gamma_1 > 0$ and $\lim_{d_M\to\infty}\lambda_{\text{JS}}=0$.
 - **Official PDEBench v3.2 Fresh-IC Disjointness**: Excludes all `3,840` archived v3 ICs; `archive_intersection = 0` and all role intersections `= 0` for both `diffsorp` and `burgers`; `tamper_max_diff = 0.0` in both `coarse64` and `native1024` modes.
 - **Local Synthetic v3.2 Confirmatory Splits**: Independent unseen blind test stream (`test_seed = 902026`); `350/350` unique SHA-256 system fingerprints across `{train, val, fresh_id, fresh_ood, v3_id, v3_ood}` on all 3 PDEs.
-- **GlobalLakeBench-13K Full 5-Fold Entity Isolation**: `outer_coverage = {'missing_folds': [], 'missing_primary_models': {}, 'primary_complete': True}` — all 5 outer folds (`outer0`–`outer4`) partition all **13,209** station groups (**5,325** Tier-1 groups across **207** 2.5° weather cells) with **zero** `hl_hylak_id` intersection, exact `>500 m` tail quadrature (`group 12174`, `514 m`), deduplicated depth morphology (0 `scan.py` warnings), and full-entity gate reliability audits across all test profiles (zero 16,384 truncation).
+- **GlobalLakeBench-13K Full 5-Fold Entity Isolation**: `outer_coverage = {'missing_folds': [], 'missing_primary_models': {}, 'primary_complete': True}` — all 5 outer folds (`outer0`–`outer4`) partition all **13,209** station groups (**398** total weather cells; **5,325** Tier-1 groups across **207** 2.5° weather cells) with **zero** recorded `hl_hylak_id` intersection (4,367 groups lacking lake IDs are treated as distinct entities), exact `>500 m` tail quadrature (`group 12174`, `514 m`), `deduplicate_depths = True`, and full-entity gate reliability audits across all 564,269 held-out profile evaluations (zero 16,384 truncation).
 
 ---
 
 ## 2. Official Causal PDEBench v3.2 Fresh-IC Attribution (64-Node & Native 1,024-Node Paired 95% CIs)
 
-All models trained with 3 seeds `(13, 29, 47)`, `1,500` steps/seed, `batch_size = 256` on RTX 5090. `10,000`-resample paired IC bootstrap 95% CIs computed on **both** 64-node and native 1,024-node `space_time_rmse` (contrast: `CoReNO - comparator`, negative = CoRe-NO wins).
+The 13 attribution rows comprise 10 neural model families trained with 3 seeds `(13, 29, 47)` (`1,500` steps/seed, `batch_size = 256`, `width = 96`, `lr = 1.5e-3` on RTX 5090), 2 shared-checkpoint readout controls (`CoReNO_CoarseInterp`, `FNO_PriorResidual_FineGrid`), and 1 deterministic physics baseline (`PurePhysics`). `10,000`-resample paired IC bootstrap 95% CIs are computed on **both** 64-node and native 1,024-node `space_time_rmse` (contrast: `CoReNO - comparator`, negative = CoRe-NO wins).
 
 ### 2.1 1D Diffusion-Sorption (Open Flux)
 - `archive_intersection = 0`, `n_excluded = 3840`, `role_intersections = {'train__val': 0, 'train__id': 0, 'train__ood_init_tail': 0, 'val__id': 0, 'val__ood_init_tail': 0, 'id__ood_init_tail': 0}`
@@ -280,7 +280,7 @@ All models trained with 3 seeds `(13, 29, 47)`, `1,500` steps/seed, `batch_size 
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `all_outer_folds` | `ens3` | 13,209 | 5,325 | 207 | 2.1442 | 2.1330 | +0.0112 [+0.0015, +0.0235] | LOSS* | 46.7% |
 | `all_outer_folds` | `s13` | 13,209 | 5,325 | 207 | 2.2498 | 2.2212 | +0.0287 [+0.0131, +0.0463] | LOSS* | 46.2% |
-| `outer0` | `ens3` | 2,577 | 1,051 | 107 | 2.1091 | 2.0975 | +0.0116 [-0.0133, +0.0327] | tie | 46.0% |
+| `outer0` | `ens3` | 2,577 | 1,051 | 107 | 2.1091 | 2.0975 | +0.0116 [-0.0133, +0.0327] | tie | 46.1% |
 | `outer0` | `s13` | 2,577 | 1,051 | 107 | 2.1955 | 2.1810 | +0.0145 [-0.0113, +0.0433] | tie | 47.9% |
 | `outer1` | `ens3` | 2,662 | 1,086 | 95 | 2.1953 | 2.1937 | +0.0016 [-0.0185, +0.0193] | tie | 48.1% |
 | `outer1` | `s13` | 2,662 | 1,086 | 95 | 2.3031 | 2.2645 | +0.0386 [-0.0087, +0.0863] | tie | 44.1% |
@@ -357,7 +357,18 @@ All models trained with 3 seeds `(13, 29, 47)`, `1,500` steps/seed, `batch_size 
 | `loco_europe` | 63,231 | 1,232 | 0.9986 | 0.9949 | 0.9997 | 1.0000 | `[1.0, 0.000625]` | +0.566 | -0.010 |
 | `loco_southhem` | 12,535 | 123 | 0.9783 | 0.8989 | 0.9973 | 0.9998 | `[1.0, 0.04]` | +0.699 | +0.198 |
 
-*Total test profiles audited across all 7 Lake suites*: **564,269** (100% coverage).
+*Total held-out profile evaluations audited across all 7 Lake suites*: **564,269** (100% coverage; `outer4`, `loco_europe`, and `loco_southhem` reuse the same archived split manifests, so LOCO suites overlap outer-fold entities).
+
+#### 3-Seed Gate Audit Summary (Seeds 13 / 29 / 47 on Spatial OOD Suites)
+
+| Suite | Seed | $\lambda_{\text{JS}}$ Mean | p05 | Spearman$(1-\lambda, d_M)$ (Prof) | Spearman$(1-\lambda, \text{Gain})$ (Ent) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `loco_europe` | `13` | 0.99859 | 0.99487 | +0.566 | -0.010 |
+| `loco_europe` | `29` | 0.99815 | 0.99253 | +0.043 | +0.059 |
+| `loco_europe` | `47` | 0.99693 | 0.98836 | +0.248 | +0.040 |
+| `loco_southhem` | `13` | 0.97828 | 0.89895 | +0.699 | +0.198 |
+| `loco_southhem` | `29` | 0.98009 | 0.88363 | +0.735 | +0.235 |
+| `loco_southhem` | `47` | 0.97776 | 0.94826 | +0.768 | +0.284 |
 
 ---
 
@@ -399,7 +410,7 @@ All models trained with 3 seeds `(13, 29, 47)`, `1,500` steps/seed, `batch_size 
 
 | Model | Fresh ID | Fresh OOD | v3 ID | v3 OOD | Fresh OOD ColF1 | Δ Fresh OOD [Sim. 95% CI] | Δ v3 OOD [Sim. 95% CI] |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `CoReNO` | 0.0636 | 0.4085 | 0.0652 | 0.3955 | 0.721 | baseline | baseline |
+| `CoReNO` | 0.0636 | 0.4085 | 0.0652 | 0.3955 | 0.720 | baseline | baseline |
 | `FNO_PriorResidual` | 0.0551 | 0.4029 | 0.0560 | 0.3890 | 0.555 | +0.0056 [-0.0105, +0.0218] tie | +0.0065 [-0.0109, +0.0238] tie |
 | `Localized_FNO_PriorResidual` | 0.0518 | 0.3893 | 0.0536 | 0.3772 | 0.639 | +0.0193 [+0.0032, +0.0354] LOSS* | +0.0183 [-0.0012, +0.0378] tie |
 | `APHYNITY_Hybrid` | 0.0707 | 0.3938 | 0.0730 | 0.3806 | 0.659 | +0.0147 [-0.0031, +0.0326] tie | +0.0149 [-0.0044, +0.0341] tie |

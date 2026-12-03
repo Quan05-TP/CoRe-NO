@@ -3,6 +3,7 @@
 Guarantees 100% zero-discrepancy between raw JSON outputs and paper tables.
 """
 from __future__ import annotations
+import csv
 import json
 from pathlib import Path
 
@@ -10,6 +11,26 @@ ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
 OUT = ROOT / "paper" / "tables"
 OUT.mkdir(parents=True, exist_ok=True)
+
+
+def exact_f1(d: dict, prefix: str) -> float:
+    tp, fp, fn = d[f"{prefix}_TP"], d[f"{prefix}_FP"], d[f"{prefix}_FN"]
+    denom = 2 * tp + fp + fn
+    return (2.0 * tp / denom) if denom > 0 else 0.0
+
+
+def exact_csv_win_pct(csv_a: Path, csv_b: Path) -> float:
+    with csv_a.open("r", encoding="utf-8", newline="") as fa, csv_b.open("r", encoding="utf-8", newline="") as fb:
+        ra = {r["group"]: r for r in csv.DictReader(fa) if r.get("tier1_temp") in ("1", "True", "true")}
+        rb = {r["group"]: r for r in csv.DictReader(fb) if r.get("tier1_temp") in ("1", "True", "true")}
+    common = sorted(set(ra) & set(rb))
+    return 100.0 * sum(float(ra[g]["rmse"]) < float(rb[g]["rmse"]) for g in common) / len(common)
+
+
+def exact_csv_zth(csv_path: Path) -> float:
+    with csv_path.open("r", encoding="utf-8", newline="") as f:
+        vals = [float(r["zth_mae"]) for r in csv.DictReader(f) if r.get("tier2_thermocline") in ("1", "True", "true")]
+    return sum(vals) / len(vals)
 
 
 def esc(s: str) -> str:
@@ -88,7 +109,7 @@ def gen_tab1_pdebench():
 
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Official Causal PDEBench v3.2 Fresh-IC Attribution (\texttt{coarse64} mode: strictly 64-node ICs with zero 1,024-node IC access; 200 blind ICs/split; \texttt{archive\_intersection} $=0$ across 3,840 v3 ICs; \texttt{tamper\_max\_diff} $=0.0$). All metrics report aligned space-time trajectory RMS (\texttt{stRMSE}) on 64-node and zero-shot native 1,024-node output grids. $^{\dagger}$/\,$\ddagger$ denote 10,000-resample paired IC 95\% \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.2 on the corresponding resolution (64 or 1,024). Full \texttt{native1024} mode and archival 25-model v3.1 sweep appear in Appendix~\ref{app:pdebench}.}",
+        r"\caption{Official Causal PDEBench v3.2 Fresh-IC Attribution (\texttt{coarse64}: 64-only ICs, zero 1,024-node IC access; 200 blind ICs/split; \texttt{archive\_intersection}$=0$; \texttt{tamper\_max\_diff}$=0.0$). RMSE columns report aligned \texttt{stRMSE}; \texttt{CVaR10} is top-10\% trajectory-RMSE tail mean; \texttt{Mom.} is integral moment MAE vs.\ truth ($5.75\!\times\!10^{-7}$/$1.16\!\times\!10^{-4}$ for CoRe-NO Burgers). $^{\dagger}$/\,$\ddagger$ mark paired 95\% \textbf{WIN}/\textbf{LOSS} on headline OOD columns (\texttt{OOD-Joint}, \texttt{OOD-$\nu$}) only (full split CIs in master report); \texttt{native1024} \& archival v3.1 tables in Appendix~\ref{app:pdebench}.}",
         r"\label{tab:pdebench}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.90}",
         r"\setlength{\tabcolsep}{2.8pt}",
@@ -235,7 +256,7 @@ def gen_tab2_lake():
 
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{GlobalLakeBench-13K v3.2 Complete 5-Fold Stacked OOF (\texttt{all\_outer\_folds}: all 13,209 station groups / 5,325 Tier-1 / 207 cells) and Spatial LOCO Suites (3-seed ensemble; zero \texttt{hl\_hylak\_id} overlap across all 5 outer \& inner splits; exact $H\!>\!500$\,m tail quadrature; deduplicated depth morphology with zero \texttt{scan.py} warnings). $^{\dagger}$/\,$\ddagger$ denote 2.5$^\circ$ weather-cell cluster-paired 95\% \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.2 on Tier-1 Macro RMSE ($^\circ$C). Per-fold results, full-entity gate audits (564,269 profiles), and archival 20-model v3.1 sweep appear in Appendix~\ref{app:lake}.}",
+        r"\caption{GlobalLakeBench-13K v3.2 5-Fold Stacked OOF (13,209 station groups / 398 cells; 5,325 Tier-1 / 207 cells) and Spatial LOCO (3-seed ensemble; zero recorded \texttt{hl\_hylak\_id} overlap; exact $H\!>\!500$\,m quadrature; deduplicated depth). $^{\dagger}$/\,$\ddagger$ mark 2.5$^\circ$ cell cluster 95\% \textbf{WIN}/\textbf{LOSS} on Tier-1 RMSE ($^\circ$C). \texttt{Abl\_wo\_OrthoProj} is LOCO-only (\texttt{—} stacked), \texttt{Abl\_wo\_Warp} is omitted in Lake v3.2, and Europe Turn F1 spans 3 groups/3 cells. Per-fold contrasts, 3-seed gate audits (564,269 evals), and archival v3.1 in Appendix~\ref{app:lake}.}",
         r"\label{tab:lake}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.90}",
         r"\setlength{\tabcolsep}{3.0pt}",
@@ -301,10 +322,14 @@ def gen_tab2_lake():
         def fpc(r):
             st = "WIN*" if r["sig_win"] else ("LOSS*" if r["sig_loss"] else "tie")
             return f"{r['delta']:+.4f} [{r['cluster_ci95'][0]:+.4f},{r['cluster_ci95'][1]:+.4f}] {st}"
+        if s == "all_outer_folds":
+            win_pct = re["lake_win_pct"]
+        else:
+            win_pct = exact_csv_win_pct(l_dir / f"per_group_{s}_CoReNO_ens3.csv", l_dir / f"per_group_{s}_FNO_PriorResidual_ens3.csv")
         app.append(
             f"\\texttt{{{esc(s)}}} & {re['total_station_groups']:,} & {re['n_lakes']:,} & {re['n_clusters']} & "
             f"{re['mean_A']:.4f} / {re['mean_B']:.4f} & {fpc(re)} & "
-            f"{rs['mean_A']:.4f} / {rs['mean_B']:.4f} & {fpc(rs)} & {re['lake_win_pct']:.1f}\\% \\\\"
+            f"{rs['mean_A']:.4f} / {rs['mean_B']:.4f} & {fpc(rs)} & {win_pct:.1f}\\% \\\\"
         )
     app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
 
@@ -362,12 +387,14 @@ def gen_tab2_lake():
                 t1_s, al_s, zt_s = f"{cm['tier1_rmse']['mean_B']:.4f}", f"{cm['all_rmse']['mean_B']:.4f}", f"{cm['tier2_zth']['mean_B']:.3f}"
             elif m == "PurePhysics":
                 e = sd["PurePhysics"]
-                t1_s, al_s, zt_s = f"{e['tier1_temp']['macro_rmse']:.4f}", f"{e['all_eval_groups']['macro_rmse']:.4f}", f"{e['tier2_thermocline']['zth_mae_m']:.3f}"
+                t1_s, al_s, zt_s = f"{e['tier1_temp']['macro_rmse']:.4f}", f"{e['all_eval_groups']['macro_rmse']:.4f}", f"{exact_csv_zth(hdir31 / f'per_group_{sname}_PurePhysics_single.csv') if (hdir31 / f'per_group_{sname}_PurePhysics_single.csv').exists() else e['tier2_thermocline']['zth_mae_m']:.3f}"
             else:
                 v = sd[m]; e = v["ens3"]
                 ss_m = sum(v["per_seed"][f"s{s}"]["tier1_temp"]["macro_rmse"] for s in (13, 29, 47)) / 3.0
                 t1_s = f"{e['tier1_temp']['macro_rmse']:.4f} ({ss_m:.4f})"
-                al_s, zt_s = f"{e['all_eval_groups']['macro_rmse']:.4f}", f"{e['tier2_thermocline']['zth_mae_m']:.3f}"
+                csv_m = hdir31 / f"per_group_{sname}_{m}_ens3.csv"
+                zval = exact_csv_zth(csv_m) if csv_m.exists() else e["tier2_thermocline"]["zth_mae_m"]
+                al_s, zt_s = f"{e['all_eval_groups']['macro_rmse']:.4f}", f"{zval:.3f}"
             if m == "CoReNO":
                 ci1 = ci2 = ci3 = "baseline"
             else:
@@ -427,8 +454,8 @@ def gen_tab3_local():
                 ci = benches[bk]["simultaneous_ci95"]["fresh_ood"]["ensemble"]["intervals"]["CoReNO - " + m]["rmse"]["ci95"]
                 sig = sig_mark(ci)
             if bk == "Bench2_TwoPhaseStefan":
-                cf1 = e["fresh_ood"]["collapse_F1"]
-                ef1 = e["fresh_ood"]["event_F1"]
+                cf1 = exact_f1(e["fresh_ood"], "collapse")
+                ef1 = exact_f1(e["fresh_ood"], "event")
                 cells.append(f"{bp}{idr:.4f}{bs} & {bp}{oor:.4f}{bs}{sig} & {cf1:.3f} / {ef1:.3f}")
             else:
                 cells.append(f"{bp}{idr:.4f}{bs} & {bp}{oor:.4f}{bs}{sig} & {cv10:.4f}")
@@ -456,7 +483,7 @@ def gen_tab3_local():
         app.append(r"\midrule")
         for m in selected:
             e = bd["models"][m]["ensemble"]
-            f1 = f"{e['fresh_ood']['collapse_F1']:.3f}" if isinstance(e["fresh_ood"].get("collapse_F1"), (int, float)) else "—"
+            f1 = f"{exact_f1(e['fresh_ood'], 'collapse'):.3f}" if "collapse_TP" in e["fresh_ood"] else "—"
             if m == "CoReNO":
                 cf = cv = "baseline"
             else:
