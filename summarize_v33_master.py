@@ -53,7 +53,7 @@ def build_master_report() -> str:
         "- **Core v3.3 Innovations Verified**: Scale-invariant tangential-normal gauge disentanglement (limiting radial gradient dot product `< 1e-13` at `eps=1e-16`; finite-`eps=1e-8` production bound `2*eps*a^2/(D+eps)^2`), pre-saturation zero-mean centered anchored Epinet probes (`sum_m f_m^(0) == 0` in logit space prior to bounded `tanh` saturation, deterministic non-collapsing `eval()` variance), open-flux warp mean coupling, active-support depth-masked Lake warping, periodic Sobolev-damped 1D continuous readout, and 2D piecewise-$C^1$ (bi-Lipschitz) lower-triangular spline homeomorphism (`det(D Phi) > 0` a.e., closed-form sequential inverse `< 1e-12`, fp64 2D conservation `< 1e-14` at both 16²->64² and 32²->128²).",
         f"- **Official PDEBench 1D v3.3**: Excludes all `3,840` archived v3 ICs (reuses the v3.2 1,840-IC split; `archive_intersection = 0`, all role intersections `= 0`, `tamper_max_diff = 0.0` in both `coarse64` and `native1024`).",
         f"- **Official PDEBench 2D Shallow-Water (`2D_rdb_NA_NA.h5`)**: `coarse32 -> 128x128`, `role_intersections = {pde2['role_intersections']}`, `tamper_max_diff = {pde2['tamper_max_diff']}`, 12 attribution rows (9 trained 2D neural families × 3 seeds + 2 shared-checkpoint readouts + PurePhysics2D). Note: all 3 CoReNO2D seeds selected `(gamma0, gamma1) = (0, 0.000625)` (flat validation objective across `gamma1`, grid-order tie-break).",
-        f"- **GlobalLakeBench-13K Complete 5-Fold + LOCO v3.3**: `outer_coverage = {s5['outer_coverage']}`, complete 13-model roster including `Abl_wo_OrthoProj` and `Abl_wo_Warp` across ALL 5 outer folds (`outer0`–`outer4`) and both LOCO suites, 0 recorded `hl_hylak_id` overlap, exact `>500 m` tail quadrature, `deduplicate_depths = True`, 564,269 held-out profile audits (note: `loco_southhem` v3.3 used Server 1's identically-split Stage-1 OOF prior cache; `splits.metrics` inside `loco_southhem.json` matches all v3.3 CSVs identically).",
+        f"- **GlobalLakeBench-13K Complete 5-Fold + LOCO v3.3**: `outer_coverage = {s5['outer_coverage']}`, complete 13-model roster including `Abl_wo_OrthoProj` and `Abl_wo_Warp` across ALL 5 outer folds (`outer0`–`outer4`) and both LOCO suites, 0 recorded `hl_hylak_id` overlap, exact `>500 m` tail quadrature, `deduplicate_depths = True`, 564,269 held-out profile audits (note: `loco_southhem` v3.3 used Server 1's identically-split Stage-1 OOF prior cache; split identifiers match identically and both prior summaries in `splits.metrics` agree with their v3.3 CSV aggregates at reported precision, while all 13 models are evaluated from the frozen v3.3 per-group CSVs).",
         "",
         "---",
         "",
@@ -76,7 +76,7 @@ def build_master_report() -> str:
             mb = tb["modes"][mode]
             lines.append(f"#### Mode: `{mode}` (`tamper_max_diff = {mb['tamper_max_diff']}`)")
             for sp in mb["models"]["CoReNO"]["ensemble"].keys():
-                lines.append(f"\n**Split `{sp}` (3-seed ensemble, 200 blind ICs)**:\n")
+                lines.append(f"\n**Split `{sp}` (3-seed ensemble, 200 held-out ICs [v3.2 split disjoint from v3])**:\n")
                 lines.append("| Model | 64 stRMSE | 64 Mom | 1024 stRMSE | 1024 stepRMSE | 1024 Mom | 1024 CVaR10 | Δ64 [95% CI] | Δ1024 [95% CI] |")
                 lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
                 for m in pde_order:
@@ -115,7 +115,7 @@ def build_master_report() -> str:
     ]
     for idx_sp, sp in enumerate(("id", "ood_init_tail", "ood_time_extrap", "ood_joint"), start=1):
         n_ic = len(pde2["models"]["CoReNO2D"]["ensemble"][sp]["32"]["per_trajectory"]["space_time_rmse"])
-        lines.append(f"### 3.{idx_sp} Split `{sp}` (3-Seed Ensemble, {n_ic} Unique Blind 2D ICs)\n")
+        lines.append(f"### 3.{idx_sp} Split `{sp}` (3-Seed Ensemble, {n_ic} Unique Held-Out 2D ICs)\n")
         lines.append("| Model | 32×32 stRMSE | 32×32 Mom | 128×128 stRMSE | 128×128 Mom | 128×128 CVaR10 | Δ32 [95% CI] | Δ128 [95% CI] |")
         lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         for m in m2d_order:
@@ -162,12 +162,13 @@ def build_master_report() -> str:
                 f"{st} | {win_pct:.1f}% |"
             )
 
+    lines.append("\n### 4.2 Complete 13-Model Suite Results (Zero Missing Ablations)")
     for idx_l, (suite, stitle) in enumerate([
         ("all_outer_folds", "Stacked 5-Fold OOF (`all_outer_folds`, 13,209 groups / 398 total cells; 5,325 Tier-1 / 207 cells)"),
         ("loco_europe", "Continent-Out OOD (`loco_europe`, 1,253 groups / 125 total cells; 121 Tier-1 / 35 cells)"),
         ("loco_southhem", "Hemisphere-Out OOD (`loco_southhem`, 129 groups / 27 total cells; 58 Tier-1 / 17 cells)"),
     ], start=1):
-        lines += [f"\n### 4.2.{idx_l} {stitle}\n"]
+        lines += [f"\n#### 4.2.{idx_l} {stitle}\n"]
         lines.append("| Model | Tier-1 RMSE (°C) | Δ Tier-1 [Cluster 95% CI] | All-Lake RMSE (°C) | Δ All [Cluster 95% CI] | Thermocline $z_{\\text{th}}$ (m) | Turn F1 (T3A / All) |")
         lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
         comp = s5["suites"][suite]["ens3"]
@@ -211,12 +212,12 @@ def build_master_report() -> str:
                 f"`({g0:g}, {g1:g}, {tm:g})` | {sp_d} | {sp_g} |"
             )
 
-    # Section 5: Local Synthetic Confirmatory Blind Suite v3.3
+    # Section 5: Local Synthetic Held-Out Suite v3.3
     lines += [
         "",
         "---",
         "",
-        "## 5. Local Synthetic Confirmatory Blind Suite v3.3 (`test_seed = 902026`, Simultaneous Bonferroni 95% CIs)",
+        "## 5. Local Synthetic Held-Out Suite v3.3 (`test_seed = 902026`, Reused from v3.2 & Stage-1 Diagnostics; Simultaneous Bonferroni 95% CIs)",
         "",
     ]
     loc_order = [

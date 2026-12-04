@@ -1,33 +1,68 @@
 """Automated Paper-to-Raw-JSON Cross-Artifact Consistency Auditor (CoRe-NO v3.3 CI Gate).
 
-Mechanically enforces every check from strict ICML 2026 read-only experimental auditing:
-  1. Verifies all v3.3 raw JSON reports exist, have status=='complete', zero archive/role
-     intersections, tamper_max_diff==0.0, and strictly gamma1 > 0 across every calibrated model.
+Mechanically enforces end-to-end zero-drift consistency across all v3.3 artifacts (read-only safe):
+  1. Verifies all frozen v3.3 JSON reports exist, have status=='complete', zero archive/role
+     intersections, tamper_max_diff==0.0, 2D_rdb dedup (919/1,000 removed, 81 retained,
+     duplicate_t50_max_diff==0.0), and strictly gamma1 > 0 across every calibrated model.
   2. Verifies 5-fold Lake outer partition covers all 13,209 station groups with 0 hl_hylak_id
-     overlap, deduplicate_depths==True, zero missing ablations (incl. Abl_wo_OrthoProj &
+     overlap, deduplicate_depths==True, complete 13-model coverage (incl. Abl_wo_OrthoProj &
      Abl_wo_Warp on all 5 outer folds + 2 LOCO suites), and 564,269 full-entity profile audits.
-  3. Verifies exact single-rounding match (no double-rounding drift!) across all LaTeX tables
-     and the master report for F1 scores (from raw TP/FP/FN) and Lake win% (from CSVs).
-  4. Verifies hyperparameter table in paper/main.tex matches actual trainer code defaults.
-  5. Verifies Figure 2b plots ALL required controls (including Abl_wo_Action) with zero omissions.
-  6. Verifies paper/main.pdf compiles cleanly with an EXACT 8-page main body (Impact Statement
-     starts on Page 9) and zero double-blind author leaks.
+  3. Recomputes ALL 7 LaTeX tables and ICML_CoReNO_v33_Master_Report.md purely in memory from
+     raw frozen JSONs/CSVs (zero disk writes) and asserts exact character-for-character parity
+     against every committed file, PLUS directly verifies single-rounded F1 & CSV win% cells.
+  4. Verifies figure generator plots required controls (Abl_wo_Action, Abl2D_wo_Action,
+     Abl_StaticDistGate), hyperparameter lr=1.5e-3 in paper/main.tex, zero double-blind leaks,
+     and zero stale overclaim/blind-label wording across paper/tables/master report/loader.
+  5. Requires paper/main.pdf to exist and verifies exact 8-page main body (Conclusion on Page 8,
+     Impact Statement starting on Page 9, 18 pages total).
 """
 from __future__ import annotations
 import csv
 import json
-import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROOT / "paper" / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "paper" / "scripts"))
+
+
+class _MemFile:
+    def __init__(self, store: dict[str, str], name: str):
+        self._store = store
+        self._name = name
+
+    def write_text(self, text: str, encoding: str = "utf-8"):
+        self._store[self._name] = text
+
+
+class _MemDir:
+    def __init__(self, store: dict[str, str]):
+        self._store = store
+
+    def __truediv__(self, name: str) -> _MemFile:
+        return _MemFile(self._store, name)
+
+
+def _norm(text: str) -> str:
+    return text.replace("\r\n", "\n").rstrip("\n")
 
 
 def exact_f1(d: dict, prefix: str) -> float:
     tp, fp, fn = d[f"{prefix}_TP"], d[f"{prefix}_FP"], d[f"{prefix}_FN"]
     den = 2 * tp + fp + fn
     return (2.0 * tp / den) if den > 0 else 0.0
+
+
+def exact_csv_win_pct(csv_a: Path, csv_b: Path) -> float:
+    with csv_a.open("r", encoding="utf-8", newline="") as fa, csv_b.open("r", encoding="utf-8", newline="") as fb:
+        ra = {r["group"]: r for r in csv.DictReader(fa) if r.get("tier1_temp") in ("1", "True", "true")}
+        rb = {r["group"]: r for r in csv.DictReader(fb) if r.get("tier1_temp") in ("1", "True", "true")}
+    common = sorted(set(ra) & set(rb))
+    return 100.0 * sum(float(ra[g]["rmse"]) < float(rb[g]["rmse"]) for g in common) / len(common)
 
 
 def audit_all() -> int:
@@ -40,9 +75,10 @@ def audit_all() -> int:
         else:
             print(f"[PASS] {msg}")
 
-    # 1. Local Synthetic Confirmatory v3.3
+    # 1. Local Synthetic Held-Out v3.3
     loc_p = RES / "local_3benchmarks_v33_confirmatory_report.json"
     check(loc_p.is_file(), f"Local v3.3 report exists: {loc_p.name}")
+    loc = None
     if loc_p.is_file():
         loc = json.loads(loc_p.read_text(encoding="utf-8"))
         check(loc.get("status") == "complete", "Local v3.3 status == complete")
@@ -88,11 +124,12 @@ def audit_all() -> int:
     l_root = RES / "lake_v2" / "nested_v33"
     s5_candidates = list(l_root.glob("*/stage5_cluster_bootstrap_v33_report.json")) if l_root.exists() else []
     check(len(s5_candidates) == 1, f"Lake v3.3 Stage 5 bootstrap report exists ({len(s5_candidates)} found)")
+    s5 = None
+    l_dir = None
     if s5_candidates:
         l_dir = s5_candidates[0].parent
         s5 = json.loads(s5_candidates[0].read_text(encoding="utf-8"))
         check(s5["outer_coverage"].get("primary_complete") is True, "Lake v3.3: primary_complete == True")
-        # Complete ablation matrix: Abl_wo_OrthoProj AND Abl_wo_Warp present on all_outer_folds + LOCO!
         for suite in ("all_outer_folds", "loco_europe", "loco_southhem"):
             ms = set(s5["suites"][suite]["ens3"].keys())
             for req in ("FNO_PriorResidual", "Abl_StaticDistGate", "Abl_FixedLambda1", "Abl_wo_Action", "Abl_wo_Warp", "Abl_wo_OrthoProj"):
@@ -109,46 +146,73 @@ def audit_all() -> int:
             tot_prof += dj["CoReNO_support_audit"]["13"]["n"]
         check(tot_prof == 564269, f"Lake v3.3 total full-entity profile audits == 564,269 (got {tot_prof})")
 
-    # 5. Paper, Tables, Master Report & Figure numerical cross-artifact checks
+    # 5. Exact In-Memory Canonical Reproduction of ALL 7 LaTeX Tables & Master Report (Zero-Drift Guarantee)
+    import generate_latex_tables as glt
+    import summarize_v33_master as svm
+
+    mem_tables: dict[str, str] = {}
+    orig_out = glt.OUT
+    try:
+        glt.OUT = _MemDir(mem_tables)
+        glt.gen_tab1_pdebench()
+        glt.gen_tab2_lake()
+        glt.gen_tab3_local()
+    finally:
+        glt.OUT = orig_out
+
+    expected_table_names = (
+        "tab1_pdebench.tex",
+        "tab_pdebench_2d.tex",
+        "tab_app_pdebench.tex",
+        "tab2_lake.tex",
+        "tab_app_lake.tex",
+        "tab3_local.tex",
+        "tab_app_local.tex",
+    )
+    for tname in expected_table_names:
+        tpath = ROOT / "paper" / "tables" / tname
+        check(tpath.is_file(), f"LaTeX table exists: {tname}")
+        if tpath.is_file():
+            disk_txt = _norm(tpath.read_text(encoding="utf-8"))
+            canon_txt = _norm(mem_tables[tname])
+            check(disk_txt == canon_txt, f"LaTeX table exact cell-for-cell match with raw JSON/CSV: {tname}")
+
+    master_p = ROOT / "ICML_CoReNO_v33_Master_Report.md"
+    check(master_p.is_file(), f"Master report exists: {master_p.name}")
+    if master_p.is_file():
+        disk_master = _norm(master_p.read_text(encoding="utf-8"))
+        canon_master = _norm(svm.build_master_report())
+        check(disk_master == canon_master, "ICML_CoReNO_v33_Master_Report.md exact byte-for-byte match with raw JSON/CSV")
+
+    # Direct spot checks on single-rounded Lake Turn F1, CSV Win%, and zero missing ablations
+    if s5 is not None and l_dir is not None:
+        t2_txt = (ROOT / "paper" / "tables" / "tab2_lake.tex").read_text(encoding="utf-8")
+        check(" & — & " not in t2_txt and "Abl. w/o Warp" in t2_txt and "Abl. w/o OrthoProj" in t2_txt,
+              "Table 2 (Lake v3.3) has ZERO missing cells (incl. Abl_wo_Warp & Abl_wo_OrthoProj)")
+        a5_first = next(iter(s5["suites"]["all_outer_folds"]["ens3"].values()))
+        t3a_f1 = a5_first["tier3a_turnover"]["F1_A"]
+        all_f1 = a5_first["all_lake_strict_turnover"]["F1_A"]
+        coreno_row = [ln for ln in t2_txt.splitlines() if "CoRe-NO v3.3 (Ours)" in ln]
+        check(len(coreno_row) == 1 and f"{t3a_f1:.3f} / {all_f1:.3f}" in coreno_row[0],
+              f"Table 2 CoReNO row exact single-rounded Turn F1 ({t3a_f1:.3f} / {all_f1:.3f})")
+        tapp_lake = (ROOT / "paper" / "tables" / "tab_app_lake.tex").read_text(encoding="utf-8")
+        eu_win = exact_csv_win_pct(
+            l_dir / "per_group_loco_europe_CoReNO_ens3.csv",
+            l_dir / "per_group_loco_europe_FNO_PriorResidual_ens3.csv",
+        )
+        eu_row = [ln for ln in tapp_lake.splitlines() if r"\texttt{loco\_europe}" in ln and "1,253" in ln]
+        check(len(eu_row) == 1 and f"{eu_win:.1f}\\%" in eu_row[0],
+              f"Appendix Lake primary contrast exact CSV Win% for loco_europe ({eu_win:.1f}%)")
+
+    # 6. Figures, Main TeX Hygiene, Provenance Wording & Mandatory Exact-8-Page PDF Check
     fig_src = (ROOT / "paper" / "scripts" / "generate_figures.py").read_text(encoding="utf-8")
     check('"Abl_wo_Action"' in fig_src and '"Abl2D_wo_Action"' in fig_src and '"Abl_StaticDistGate"' in fig_src,
           "Figures explicitly plot all ablation controls (incl. Abl_wo_Action, Abl2D_wo_Action, Abl_StaticDistGate)")
-    tab1_p = ROOT / "paper" / "tables" / "tab1_pdebench.tex"
-    tab2d_p = ROOT / "paper" / "tables" / "tab_pdebench_2d.tex"
-    tab2_p = ROOT / "paper" / "tables" / "tab2_lake.tex"
-    tab3_p = ROOT / "paper" / "tables" / "tab3_local.tex"
-    master_p = ROOT / "ICML_CoReNO_v33_Master_Report.md"
-    for p_req in (tab1_p, tab2d_p, tab2_p, tab3_p, master_p):
-        check(p_req.is_file(), f"Required generated artifact exists: {p_req.name}")
-    if tab1_p.is_file() and pde1_p.is_file():
-        t1_txt = tab1_p.read_text(encoding="utf-8")
-        ds_oj = p1["benchmarks"]["diffsorp"]["modes"]["coarse64"]["models"]["CoReNO"]["ensemble"]["ood_joint"]["1024"]["summary"]["space_time_rmse"]
-        bg_on = p1["benchmarks"]["burgers"]["modes"]["coarse64"]["models"]["CoReNO"]["ensemble"]["ood_nu"]["1024"]["summary"]["space_time_rmse"]
-        check(f"{ds_oj:.5f}" in t1_txt and f"{bg_on:.4f}" in t1_txt,
-              f"tab1_pdebench.tex matches frozen 1D JSON headlines ({ds_oj:.5f}, {bg_on:.4f})")
-    if tab2d_p.is_file() and pde2_p.is_file():
-        t2d_txt = tab2d_p.read_text(encoding="utf-8")
-        oj32 = p2["models"]["CoReNO2D"]["ensemble"]["ood_joint"]["32"]["summary"]["space_time_rmse"]
-        oj128 = p2["models"]["CoReNO2D"]["ensemble"]["ood_joint"]["128"]["summary"]["space_time_rmse"]
-        check(f"{oj32:.5f}" in t2d_txt and f"{oj128:.5f}" in t2d_txt,
-              f"tab_pdebench_2d.tex matches frozen 2D JSON headlines ({oj32:.5f}, {oj128:.5f})")
-    if tab2_p.is_file() and s5_candidates:
-        t2_txt = tab2_p.read_text(encoding="utf-8")
-        check(" & — & " not in t2_txt and "Abl. w/o Warp" in t2_txt and "Abl. w/o OrthoProj" in t2_txt,
-              "Table 2 (Lake v3.3) has ZERO missing cells (incl. Abl_wo_Warp & Abl_wo_OrthoProj)")
-        s5_t1 = s5["primary_contrast"]["all_outer_folds"]["ens3"]["mean_A"]
-        eu_t1 = s5["primary_contrast"]["loco_europe"]["ens3"]["mean_A"]
-        sh_t1 = s5["primary_contrast"]["loco_southhem"]["ens3"]["mean_A"]
-        check(f"{s5_t1:.4f}" in t2_txt and f"{eu_t1:.4f}" in t2_txt and f"{sh_t1:.4f}" in t2_txt,
-              f"tab2_lake.tex matches frozen Lake Stage-5 headlines ({s5_t1:.4f}, {eu_t1:.4f}, {sh_t1:.4f})")
-    if tab3_p.is_file() and loc_p.is_file():
-        t3_txt = tab3_p.read_text(encoding="utf-8")
-        b1_o = loc["benchmarks"]["Bench1_ForcedConvDiff"]["models"]["CoReNO"]["ensemble"]["fresh_ood"]["rmse"]
-        b2_o = loc["benchmarks"]["Bench2_TwoPhaseStefan"]["models"]["CoReNO"]["ensemble"]["fresh_ood"]["rmse"]
-        b3_o = loc["benchmarks"]["Bench3_ForcedBurgers"]["models"]["CoReNO"]["ensemble"]["fresh_ood"]["rmse"]
-        check(f"{b1_o:.4f}" in t3_txt and f"{b2_o:.4f}" in t3_txt and f"{b3_o:.4f}" in t3_txt,
-              f"tab3_local.tex matches frozen Local v3.3 headlines ({b1_o:.4f}, {b2_o:.4f}, {b3_o:.4f})")
+    check(r"g_\\varepsilon" in fig_src and r"\\tau_{\\mathrm{m}}\\sqrt{\\tau}" in fig_src,
+          "Figure 1 displays exact production g_eps(r) and tau_m*sqrt(tau) gate threshold")
+
     tex_p = ROOT / "paper" / "main.tex"
+    check(tex_p.is_file(), "Paper source paper/main.tex exists")
     if tex_p.is_file():
         tex = tex_p.read_text(encoding="utf-8")
         check("github.com/" not in tex.lower() and "root@" not in tex.lower() and "autodl" not in tex.lower(),
@@ -157,19 +221,40 @@ def audit_all() -> int:
               "Paper main.tex updated cleanly to v3.3 (zero stale CoRe-NO v3.2 headers or blank monospace dashes)")
         check("1.5\\times 10^{-3}" in tex, "Paper hyperparam table lists accurate lr=1.5e-3 for 1D/2D/Local PDE trainers")
         check("tab_pdebench_2d" in tex, "Paper main.tex includes Official PDEBench 2D table")
+
+    # Zero stale "blind" / ">98%" overclaim wording across all public paper/table/report/loader artifacts
+    stale_targets = [
+        ROOT / "paper" / "main.tex",
+        ROOT / "paper" / "tables" / "tab_app_pdebench.tex",
+        ROOT / "paper" / "tables" / "tab_app_local.tex",
+        ROOT / "ICML_CoReNO_v33_Master_Report.md",
+        ROOT / "pdebench_official" / "run_pdebench_2d_v33.py",
+    ]
+    stale_phrases = ("Fresh Blind", "200 blind ICs", "Confirmatory Blind Suite", ">98%")
+    found_stale = []
+    for spath in stale_targets:
+        if spath.is_file():
+            txt = spath.read_text(encoding="utf-8")
+            for ph in stale_phrases:
+                if ph in txt:
+                    found_stale.append(f"{spath.name}: '{ph}'")
+    check(len(found_stale) == 0, f"Zero stale blind/leakage wording across paper, tables, report & 2D loader (found: {found_stale})")
+
+    # Mandatory PDF verification (fails immediately if PDF is missing or pagination drifts!)
     pdf_p = ROOT / "paper" / "main.pdf"
+    check(pdf_p.is_file(), "Compiled manuscript paper/main.pdf exists (mandatory)")
     if pdf_p.is_file():
         import pymupdf
         doc = pymupdf.open(str(pdf_p))
         p8 = doc[7].get_text("text")
         p9 = doc[8].get_text("text")
-        check("Impact Statement" not in p8 and "Impact Statement" in p9,
+        check("Impact Statement" not in p8 and "Impact Statement" in p9 and len(doc) == 18,
               f"Paper main.pdf has EXACT 8-page main body (Impact Statement starts on Page 9; total={len(doc)} pages)")
 
     if errors:
         print(f"\n[AUDIT FAILED] {len(errors)} discrepancies found!")
         return 1
-    print("\n[AUDIT PASSED] 0 discrepancies across checked v3.3 JSON invariants, headline table numbers, figures, and PDF layout!")
+    print("\n[AUDIT PASSED] 0 discrepancies across ALL raw JSONs/CSVs, all 7 LaTeX tables, Master Report, figures, and exact 8-page PDF!")
     return 0
 
 

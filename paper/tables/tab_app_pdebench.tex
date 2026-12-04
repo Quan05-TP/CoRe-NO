@@ -1,5 +1,5 @@
 \begin{table}[ht]
-\caption{Official Causal PDEBench 1D v3.3 Fresh-IC Attribution — 1D DiffSorp OOD-Joint (\texttt{coarse64} mode; 3-seed ensemble, 200 blind ICs, 10,000-resample paired 95\% CIs on both 64 and 1,024 nodes).}
+\caption{Official Causal PDEBench 1D v3.3 Fresh-from-v3 IC Attribution — 1D DiffSorp OOD-Joint (\texttt{coarse64} mode; 3-seed ensemble, 200 held-out ICs [v3.2 split disjoint from v3], 10,000-resample paired 95\% CIs on both 64 and 1,024 nodes).}
 \label{tab:app_v33_diffsorp_coarse64}
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
@@ -25,7 +25,7 @@ Abl\_wo\_OrthoProj & 0.00888 & 0.00766 & 0.00742 & 0.0041 & 0.01257 & +0.00003 [
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 1D v3.3 Fresh-IC Attribution — 1D DiffSorp OOD-Joint (\texttt{native1024} mode; 3-seed ensemble, 200 blind ICs, 10,000-resample paired 95\% CIs on both 64 and 1,024 nodes).}
+\caption{Official Causal PDEBench 1D v3.3 Fresh-from-v3 IC Attribution — 1D DiffSorp OOD-Joint (\texttt{native1024} mode; 3-seed ensemble, 200 held-out ICs [v3.2 split disjoint from v3], 10,000-resample paired 95\% CIs on both 64 and 1,024 nodes).}
 \label{tab:app_v33_diffsorp_native1024}
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
@@ -51,7 +51,7 @@ Abl\_wo\_OrthoProj & 0.00765 & 0.00628 & 0.00625 & 0.0025 & 0.00757 & +0.00008 [
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 1D v3.3 Fresh-IC Attribution — 1D Burgers OOD-$\nu$ (\texttt{coarse64} mode; 3-seed ensemble, 200 blind ICs, 10,000-resample paired 95\% CIs on both 64 and 1,024 nodes).}
+\caption{Official Causal PDEBench 1D v3.3 Fresh-from-v3 IC Attribution — 1D Burgers OOD-$\nu$ (\texttt{coarse64} mode; 3-seed ensemble, 200 held-out ICs [v3.2 split disjoint from v3], 10,000-resample paired 95\% CIs on both 64 and 1,024 nodes).}
 \label{tab:app_v33_burgers_coarse64}
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
@@ -77,7 +77,7 @@ Abl\_wo\_OrthoProj & 0.15519 & 0.15626 & 0.14864 & 0.0112 & 0.35096 & -0.00976 [
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 1D v3.3 Fresh-IC Attribution — 1D Burgers OOD-$\nu$ (\texttt{native1024} mode; 3-seed ensemble, 200 blind ICs, 10,000-resample paired 95\% CIs on both 64 and 1,024 nodes).}
+\caption{Official Causal PDEBench 1D v3.3 Fresh-from-v3 IC Attribution — 1D Burgers OOD-$\nu$ (\texttt{native1024} mode; 3-seed ensemble, 200 held-out ICs [v3.2 split disjoint from v3], 10,000-resample paired 95\% CIs on both 64 and 1,024 nodes).}
 \label{tab:app_v33_burgers_native1024}
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
@@ -103,7 +103,7 @@ Abl\_wo\_OrthoProj & 0.15436 & 0.15559 & 0.14839 & 0.0122 & 0.34988 & -0.00480 [
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 2D v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, deduplicated 81 unique trajectories, \texttt{coarse32}$\to$128$\times$128) — ID (12 unseen interior radii).}
+\caption{Official Causal PDEBench 2D v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, deduplicated 81 unique-IC radii, \texttt{coarse32}$\to$128$\times$128) — ID (12 unseen interior radii).}
 \label{tab:app_v33_2d_id}
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
@@ -128,7 +128,7 @@ Abl2D\_wo\_OrthoProj & 0.00175 & $4.5\!\times\!10^{-5}$ & 0.01885 & 0.0018 & 0.0
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 2D v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, deduplicated 81 unique trajectories, \texttt{coarse32}$\to$128$\times$128) — OOD-Init-Tail (24 unseen extreme radii).}
+\caption{Official Causal PDEBench 2D v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, deduplicated 81 unique-IC radii, \texttt{coarse32}$\to$128$\times$128) — OOD-Init-Tail (24 unseen extreme radii).}
 \label{tab:app_v33_2d_ood_init_tail}
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
@@ -153,7 +153,7 @@ Abl2D\_wo\_OrthoProj & 0.00413 & $1.6\!\times\!10^{-4}$ & 0.01880 & 0.0019 & 0.0
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 2D v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, deduplicated 81 unique trajectories, \texttt{coarse32}$\to$128$\times$128) — OOD-Time Extrapolation ($t\in[0.56,0.98]$).}
+\caption{Official Causal PDEBench 2D v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, deduplicated 81 unique-IC radii, \texttt{coarse32}$\to$128$\times$128) — OOD-Time Extrapolation ($t\in[0.56,0.98]$).}
 \label{tab:app_v33_2d_ood_time_extrap}
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
@@ -178,7 +178,7 @@ Abl2D\_wo\_OrthoProj & 0.03271 & 0.0064 & 0.03309 & 0.0054 & 0.03600 & -0.00031 
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 2D v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, deduplicated 81 unique trajectories, \texttt{coarse32}$\to$128$\times$128) — OOD-Joint (24 extreme radii $\times$ future time).}
+\caption{Official Causal PDEBench 2D v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, deduplicated 81 unique-IC radii, \texttt{coarse32}$\to$128$\times$128) — OOD-Joint (24 extreme radii $\times$ future time).}
 \label{tab:app_v33_2d_ood_joint}
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}

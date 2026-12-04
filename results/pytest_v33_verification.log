@@ -38,4 +38,4 @@ tests/test_lake_suite_locally.py::test_cluster_bootstrap_and_lake_model_shapes
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 25 passed, 2 warnings in 69.63s (0:01:09) ==================
+================== 25 passed, 2 warnings in 75.56s (0:01:15) ==================

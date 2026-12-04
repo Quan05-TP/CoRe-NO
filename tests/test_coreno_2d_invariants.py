@@ -19,8 +19,9 @@ from core_no import (
 
 
 def test_2d_triangular_diffeomorphism_exact_inverse_and_jacobian():
-    """Verify Theorem 4: det(D Phi) > 0 everywhere under extreme bf16/fp32/fp64 logits,
-    and exact closed-form analytic inverse Phi^{-1}(Phi(x, y)) == (x, y) to < 1e-13 in fp64.
+    """Verify Theorem 4: det(D Phi) > 0 a.e. (and on all non-seam interior query points)
+    under extreme bf16/fp32/fp64 logits, and exact closed-form analytic inverse
+    Phi^{-1}(Phi(x, y)) == (x, y) to < 1e-12 in fp64 (empirical ~5e-14).
     """
     torch.manual_seed(2026)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")

@@ -210,7 +210,7 @@ def build_fig1_framework():
     ax_c1.plot(dm, lam_curve, color="#7C3AED", lw=2.0)
     ax_c1.fill_between(dm, 0, lam_curve, color="#DDD6FE", alpha=0.45)
     ax_c1.axvline(1.0, color="#DC2626", ls="--", lw=1.0)
-    ax_c1.text(1.08, 0.22, "$\\sqrt{\\tau}$", fontsize=7.5, fontweight="bold", color="#DC2626")
+    ax_c1.text(1.06, 0.22, "$\\tau_{\\mathrm{m}}\\sqrt{\\tau}$", fontsize=7.2, fontweight="bold", color="#DC2626")
     ax_c1.text(2.50, 0.74, "$\\lambda_{\\mathrm{JS}}\\to 0$\n(Prior)", fontsize=6.7, fontweight="bold", color="#5B21B6", ha="center")
     ax_c1.set_xlim(0, 3.5); ax_c1.set_ylim(0, 1.08)
     ax_c1.set_xticks([]); ax_c1.set_yticks([0, 0.5, 1.0])
@@ -220,8 +220,8 @@ def build_fig1_framework():
     ax_c1.set_ylabel("$\\lambda_{\\mathrm{JS}}$", fontsize=7.0, labelpad=1)
 
     draw_box(ax, 0.558, 0.472, 0.188, 0.075,
-             "$\\lambda_{\\mathrm{JS}}=\\frac{\\widehat{S}}{\\widehat{S}+\\gamma_0 v+\\gamma_1 s_{\\mathrm{tr}}^2[d_M-\\sqrt{\\tau}]_+^2}$\nVal-only tail-aware ($\\gamma_1>0$)",
-             fc="#F5F3FF", ec="#7C3AED", fontsize=7.0, lw=1.05)
+             "$\\lambda_{\\mathrm{JS}}=\\frac{\\widehat{S}}{\\widehat{S}+\\gamma_0 v+\\gamma_1 s_{\\mathrm{tr}}^2[d_M-\\tau_{\\mathrm{m}}\\sqrt{\\tau}]_+^2}$\nVal-only tail-aware ($\\gamma_1>0$)",
+             fc="#F5F3FF", ec="#7C3AED", fontsize=6.8, lw=1.05)
 
     # PANEL d
     gx, gy, gw, gh = 0.032, 0.118, 0.064, 0.210
@@ -270,7 +270,7 @@ def build_fig1_framework():
     ax.plot([0.690, 0.690, 0.214, 0.214], [0.154, 0.056, 0.056, 0.152], color="#111827", lw=1.6, zorder=5)
     arrow(ax, 0.214, 0.120, 0.214, 0.154, lw=1.6)
     ax.text(0.452, 0.066,
-            "Tangential-Normal Gauge (Prop. 1): $\\mathcal{L}_{\\mathrm{gauge}} = \\lambda_{\\mathrm{act}} s[\\frac{1}{2}\\cos^2_w(\\Delta_p, r) + \\|\\Phi_0-\\mathrm{id}\\|_w^2 + \\frac{1}{4}\\|\\Delta\\Phi_0\\|^2]$",
+            "Tangential-Normal Gauge (Prop. 1): $\\mathcal{L}_{\\mathrm{gauge}} = \\lambda_{\\mathrm{act}} s[\\frac{1}{2}g_\\varepsilon(r) + \\|\\Phi_0-\\mathrm{id}\\|_w^2 + \\frac{1}{4}\\mathcal{S}_{\\mathrm{diff}}(\\Phi_0)]$",
             fontsize=7.0, fontweight="bold", color="#111827", ha="center", va="bottom",
             bbox=dict(boxstyle="round,pad=0.22", fc="#F8FAFC", ec="#94A3B8", lw=0.8), zorder=6)
 

@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
 OUT = ROOT / "paper" / "tables"
-OUT.mkdir(parents=True, exist_ok=True)
+if not OUT.exists():
+    OUT.mkdir(parents=True, exist_ok=True)
 
 
 def exact_f1(d: dict, prefix: str) -> float:
@@ -229,7 +230,7 @@ def gen_tab1_pdebench():
         for mode in ("coarse64", "native1024"):
             mb = pde33["benchmarks"][task]["modes"][mode]
             app.append(r"\begin{table}[ht]")
-            app.append(f"\\caption{{Official Causal PDEBench 1D v3.3 Fresh-IC Attribution — {tlabel} (\\texttt{{{mode}}} mode; 3-seed ensemble, 200 blind ICs, 10,000-resample paired 95\\% CIs on both 64 and 1,024 nodes).}}")
+            app.append(f"\\caption{{Official Causal PDEBench 1D v3.3 Fresh-from-v3 IC Attribution — {tlabel} (\\texttt{{{mode}}} mode; 3-seed ensemble, 200 held-out ICs [v3.2 split disjoint from v3], 10,000-resample paired 95\\% CIs on both 64 and 1,024 nodes).}}")
             app.append(f"\\label{{tab:app_v33_{task}_{mode}}}")
             app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%")
             app.append(r"\begin{tabular}{lccccccc}")
@@ -262,7 +263,7 @@ def gen_tab1_pdebench():
         ("ood_joint", "OOD-Joint (24 extreme radii $\\times$ future time)"),
     ]:
         app.append(r"\begin{table}[ht]")
-        app.append(f"\\caption{{Official Causal PDEBench 2D v3.3 (\\texttt{{2D\\_rdb\\_NA\\_NA.h5}}, deduplicated 81 unique trajectories, \\texttt{{coarse32}}$\\to$128$\\times$128) — {spt}.}}")
+        app.append(f"\\caption{{Official Causal PDEBench 2D v3.3 (\\texttt{{2D\\_rdb\\_NA\\_NA.h5}}, deduplicated 81 unique-IC radii, \\texttt{{coarse32}}$\\to$128$\\times$128) — {spt}.}}")
         app.append(f"\\label{{tab:app_v33_2d_{sp}}}")
         app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%")
         app.append(r"\begin{tabular}{lccccccc}")
@@ -575,7 +576,7 @@ def gen_tab3_local():
         ivf = bd["simultaneous_ci95"]["fresh_ood"]["ensemble"]["intervals"]
         ivv = bd["simultaneous_ci95"]["v3_ood"]["ensemble"]["intervals"]
         app.append(r"\begin{table}[ht]")
-        app.append(f"\\caption{{Local Synthetic Confirmatory v3.3 Results — {label} (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\\% CIs on Fresh Blind and Historical v3 OOD Splits).}}")
+        app.append(f"\\caption{{Local Synthetic Held-Out Suite v3.3 — {label} (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\\% CIs on Fresh-from-v3 Held-Out [shared with v3.2 and Stage-1 diagnostics] and Historical v3 OOD Splits).}}")
         app.append(f"\\label{{tab:app_v33_{bk.lower()}}}")
         app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%")
         app.append(r"\begin{tabular}{lccccccc}")

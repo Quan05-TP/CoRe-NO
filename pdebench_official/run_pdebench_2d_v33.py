@@ -217,11 +217,12 @@ def paired_ci_2d(a: dict, b: dict, n_boot: int = 10000, seed: int = 2026) -> dic
 def load_2d_rdb(h5_path: Path, sizes=(37, 8, 12, 24), seed: int = 2026):
     """Load Official PDEBench 2D_rdb_NA_NA.h5 with strict SHA-256 deduplication & radius-tail OOD split.
 
-    Scientific audit finding: Official 2D_rdb_NA_NA.h5 stores 1,000 trajectories, of which 919 are
-    bit-for-bit identical duplicates (only 81 distinct discretized initial disks on the 128x128 grid,
-    each evolving identically at t>0). Naive random splits leak >98% of test trajectories into train.
-    We strictly deduplicate on both native 128x128 and coarse 32x32 SHA-256 hashes (retaining all 81
-    unique trajectories) and construct an exact radius-extrapolation split:
+    Scientific audit finding: Official 2D_rdb_NA_NA.h5 stores 1,000 trajectories, of which 919
+    share duplicate native/coarse initial-condition SHA-256 hashes (leaving 81 distinct discretized
+    initial disks on the 128x128 grid; native-IC matches verified identical at t=50 with
+    duplicate_t50_max_diff = 0.0). Naive random splits leak duplicate-IC trajectories across train
+    and test. We strictly deduplicate on both native 128x128 and coarse 32x32 SHA-256 hashes
+    (retaining all 81 unique-IC radii) and construct an exact radius-extrapolation split:
       - ood_init_tail (24): 12 smallest + 12 largest initial disk radii (strictly outside train support)
       - interior (57): deterministic shuffle into train=37, val=8, id=12.
     """
