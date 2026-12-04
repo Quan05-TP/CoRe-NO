@@ -49,11 +49,11 @@ def build_master_report() -> str:
         "",
         "## 1. Automated Verification & Integrity Audits",
         "",
-        "- **Unit Tests (`results/pytest_v33_verification.log`)**: **25/25 PASS** (10 core 1D invariants + 3 2D triangular diffeomorphism & exact 2D conservation invariants + 12 Lake entity-isolation/quadrature/deduplication tests).",
-        "- **Core v3.3 Innovations Verified**: Zero-bias tangential-normal gauge disentanglement (radial gradient dot product `< 1e-13`), zero-mean centered anchored Epinet probes (deterministic non-collapsing `eval()` variance with zero mean bias), open-flux warp mean coupling, active-support depth-masked Lake warping, periodic Sobolev-damped continuous readout, and 2D lower-triangular $C^1$ rational-quadratic spline diffeomorphism (`det(D Phi) > 0`, analytic inverse `< 1e-12`, fp64 2D conservation `< 1e-14`).",
-        f"- **Official PDEBench 1D v3.3**: Excludes all `3,840` archived v3 ICs (`archive_intersection = 0`, all role intersections `= 0`, `tamper_max_diff = 0.0` in both `coarse64` and `native1024`).",
-        f"- **Official PDEBench 2D Shallow-Water (`2D_rdb_NA_NA.h5`)**: `coarse32 -> 128x128`, `role_intersections = {pde2['role_intersections']}`, `tamper_max_diff = {pde2['tamper_max_diff']}`, 12 attribution rows (9 trained 2D neural families × 3 seeds + 2 shared-checkpoint readouts + PurePhysics2D).",
-        f"- **GlobalLakeBench-13K Complete 5-Fold + LOCO v3.3**: `outer_coverage = {s5['outer_coverage']}`, complete 13-model roster including `Abl_wo_OrthoProj` and `Abl_wo_Warp` across ALL 5 outer folds (`outer0`–`outer4`) and both LOCO suites, 0 recorded `hl_hylak_id` overlap, exact `>500 m` tail quadrature, `deduplicate_depths = True`, 564,269 held-out profile audits.",
+        "- **Unit Tests (`results/pytest_v33_verification.log`)**: **25/25 PASS** (10 core 1D invariants + 3 2D triangular map & exact 2D conservation invariants [16²->64² and 32²->128²] + 12 Lake entity-isolation/quadrature/deduplication tests).",
+        "- **Core v3.3 Innovations Verified**: Scale-invariant tangential-normal gauge disentanglement (limiting radial gradient dot product `< 1e-13` at `eps=1e-16`; finite-`eps=1e-8` production bound `2*eps*a^2/(D+eps)^2`), pre-saturation zero-mean centered anchored Epinet probes (`sum_m f_m^(0) == 0` in logit space prior to bounded `tanh` saturation, deterministic non-collapsing `eval()` variance), open-flux warp mean coupling, active-support depth-masked Lake warping, periodic Sobolev-damped 1D continuous readout, and 2D piecewise-$C^1$ (bi-Lipschitz) lower-triangular spline homeomorphism (`det(D Phi) > 0` a.e., closed-form sequential inverse `< 1e-12`, fp64 2D conservation `< 1e-14` at both 16²->64² and 32²->128²).",
+        f"- **Official PDEBench 1D v3.3**: Excludes all `3,840` archived v3 ICs (reuses the v3.2 1,840-IC split; `archive_intersection = 0`, all role intersections `= 0`, `tamper_max_diff = 0.0` in both `coarse64` and `native1024`).",
+        f"- **Official PDEBench 2D Shallow-Water (`2D_rdb_NA_NA.h5`)**: `coarse32 -> 128x128`, `role_intersections = {pde2['role_intersections']}`, `tamper_max_diff = {pde2['tamper_max_diff']}`, 12 attribution rows (9 trained 2D neural families × 3 seeds + 2 shared-checkpoint readouts + PurePhysics2D). Note: all 3 CoReNO2D seeds selected `(gamma0, gamma1) = (0, 0.000625)` (flat validation objective across `gamma1`, grid-order tie-break).",
+        f"- **GlobalLakeBench-13K Complete 5-Fold + LOCO v3.3**: `outer_coverage = {s5['outer_coverage']}`, complete 13-model roster including `Abl_wo_OrthoProj` and `Abl_wo_Warp` across ALL 5 outer folds (`outer0`–`outer4`) and both LOCO suites, 0 recorded `hl_hylak_id` overlap, exact `>500 m` tail quadrature, `deduplicate_depths = True`, 564,269 held-out profile audits (note: `loco_southhem` v3.3 used Server 1's identically-split Stage-1 OOF prior cache; `splits.metrics` inside `loco_southhem.json` matches all v3.3 CSVs identically).",
         "",
         "---",
         "",
@@ -105,7 +105,7 @@ def build_master_report() -> str:
         "",
         "## 3. Official Causal PDEBench 2D v3.3: 2D Shallow-Water Radial Dam-Break (`2D_rdb_NA_NA.h5`, `coarse32 -> 128×128`)",
         "",
-        f"12 attribution rows = 9 trained 2D neural families (3 seeds `(13, 29, 47)`, `{pde2['n_steps']}` steps/seed, `batch_size = {pde2['batch_size']}`, `width = {pde2['width']}`, `lr = {pde2['lr']}`) + 2 shared-checkpoint readouts (`CoReNO2D_CoarseInterp`, `FNO2D_PriorResidual_FineGrid`) + `PurePhysics2D`. `tamper_max_diff = {pde2['tamper_max_diff']}`, `role_intersections = {pde2['role_intersections']}`. **Strict SHA-256 Deduplication Audit**: removes `{dd['duplicates_removed']:,}/{dd['raw_trajectories']:,}` bit-for-bit duplicate trajectories (`duplicate_t50_max_diff = {dd['duplicate_t50_max_diff']}`), retaining all `{dd['unique_trajectories']}` unique radii (`train={dd['split_sizes']['train']}, val={dd['split_sizes']['val']}, id={dd['split_sizes']['id']}, ood_init_tail={dd['split_sizes']['ood_init_tail']}`).",
+        f"12 attribution rows = 9 trained 2D neural families (3 seeds `(13, 29, 47)`, `{pde2['n_steps']}` steps/seed, `batch_size = {pde2['batch_size']}`, `width = {pde2['width']}`, `lr = {pde2['lr']}`) + 2 shared-checkpoint readouts (`CoReNO2D_CoarseInterp`, `FNO2D_PriorResidual_FineGrid`) + `PurePhysics2D`. `tamper_max_diff = {pde2['tamper_max_diff']}`, `role_intersections = {pde2['role_intersections']}`. **Strict SHA-256 IC Deduplication Audit**: removes `{dd['duplicates_removed']:,}/{dd['raw_trajectories']:,}` duplicate-IC trajectories (`duplicate_t50_max_diff = {dd['duplicate_t50_max_diff']}` across native-IC matches at `t=50`), retaining all `{dd['unique_trajectories']}` unique radii (`train={dd['split_sizes']['train']}, val={dd['split_sizes']['val']}, id={dd['split_sizes']['id']}, ood_init_tail={dd['split_sizes']['ood_init_tail']}`).",
         "",
     ]
     m2d_order = [
@@ -113,9 +113,9 @@ def build_master_report() -> str:
         "APHYNITY2D_FullPrior", "DeepONet2D_PriorResidual",
         "Abl2D_StaticDistGate", "Abl2D_FixedLambda1", "Abl2D_wo_Action", "Abl2D_wo_Warp", "Abl2D_wo_OrthoProj", "PurePhysics2D",
     ]
-    for sp in ("id", "ood_init_tail", "ood_time_extrap", "ood_joint"):
+    for idx_sp, sp in enumerate(("id", "ood_init_tail", "ood_time_extrap", "ood_joint"), start=1):
         n_ic = len(pde2["models"]["CoReNO2D"]["ensemble"][sp]["32"]["per_trajectory"]["space_time_rmse"])
-        lines.append(f"### 3. Split `{sp}` (3-Seed Ensemble, {n_ic} Unique Blind 2D ICs)\n")
+        lines.append(f"### 3.{idx_sp} Split `{sp}` (3-Seed Ensemble, {n_ic} Unique Blind 2D ICs)\n")
         lines.append("| Model | 32×32 stRMSE | 32×32 Mom | 128×128 stRMSE | 128×128 Mom | 128×128 CVaR10 | Δ32 [95% CI] | Δ128 [95% CI] |")
         lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         for m in m2d_order:
@@ -162,12 +162,12 @@ def build_master_report() -> str:
                 f"{st} | {win_pct:.1f}% |"
             )
 
-    for suite, stitle in [
+    for idx_l, (suite, stitle) in enumerate([
         ("all_outer_folds", "Stacked 5-Fold OOF (`all_outer_folds`, 13,209 groups / 398 total cells; 5,325 Tier-1 / 207 cells)"),
-        ("loco_europe", "Continent-Out OOD (`loco_europe`, 1,253 groups / 121 Tier-1 / 35 cells)"),
-        ("loco_southhem", "Hemisphere-Out OOD (`loco_southhem`, 129 groups / 58 Tier-1 / 17 cells)"),
-    ]:
-        lines += [f"\n### 4.2 {stitle}\n"]
+        ("loco_europe", "Continent-Out OOD (`loco_europe`, 1,253 groups / 125 total cells; 121 Tier-1 / 35 cells)"),
+        ("loco_southhem", "Hemisphere-Out OOD (`loco_southhem`, 129 groups / 27 total cells; 58 Tier-1 / 17 cells)"),
+    ], start=1):
+        lines += [f"\n### 4.2.{idx_l} {stitle}\n"]
         lines.append("| Model | Tier-1 RMSE (°C) | Δ Tier-1 [Cluster 95% CI] | All-Lake RMSE (°C) | Δ All [Cluster 95% CI] | Thermocline $z_{\\text{th}}$ (m) | Turn F1 (T3A / All) |")
         lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
         comp = s5["suites"][suite]["ens3"]

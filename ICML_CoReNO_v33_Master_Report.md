@@ -4,11 +4,11 @@
 
 ## 1. Automated Verification & Integrity Audits
 
-- **Unit Tests (`results/pytest_v33_verification.log`)**: **25/25 PASS** (10 core 1D invariants + 3 2D triangular diffeomorphism & exact 2D conservation invariants + 12 Lake entity-isolation/quadrature/deduplication tests).
-- **Core v3.3 Innovations Verified**: Zero-bias tangential-normal gauge disentanglement (radial gradient dot product `< 1e-13`), zero-mean centered anchored Epinet probes (deterministic non-collapsing `eval()` variance with zero mean bias), open-flux warp mean coupling, active-support depth-masked Lake warping, periodic Sobolev-damped continuous readout, and 2D lower-triangular $C^1$ rational-quadratic spline diffeomorphism (`det(D Phi) > 0`, analytic inverse `< 1e-12`, fp64 2D conservation `< 1e-14`).
-- **Official PDEBench 1D v3.3**: Excludes all `3,840` archived v3 ICs (`archive_intersection = 0`, all role intersections `= 0`, `tamper_max_diff = 0.0` in both `coarse64` and `native1024`).
-- **Official PDEBench 2D Shallow-Water (`2D_rdb_NA_NA.h5`)**: `coarse32 -> 128x128`, `role_intersections = 0`, `tamper_max_diff = 0.0`, 12 attribution rows (9 trained 2D neural families × 3 seeds + 2 shared-checkpoint readouts + PurePhysics2D).
-- **GlobalLakeBench-13K Complete 5-Fold + LOCO v3.3**: `outer_coverage = {'missing_folds': [], 'missing_primary_models': {}, 'primary_complete': True}`, complete 13-model roster including `Abl_wo_OrthoProj` and `Abl_wo_Warp` across ALL 5 outer folds (`outer0`–`outer4`) and both LOCO suites, 0 recorded `hl_hylak_id` overlap, exact `>500 m` tail quadrature, `deduplicate_depths = True`, 564,269 held-out profile audits.
+- **Unit Tests (`results/pytest_v33_verification.log`)**: **25/25 PASS** (10 core 1D invariants + 3 2D triangular map & exact 2D conservation invariants [16²->64² and 32²->128²] + 12 Lake entity-isolation/quadrature/deduplication tests).
+- **Core v3.3 Innovations Verified**: Scale-invariant tangential-normal gauge disentanglement (limiting radial gradient dot product `< 1e-13` at `eps=1e-16`; finite-`eps=1e-8` production bound `2*eps*a^2/(D+eps)^2`), pre-saturation zero-mean centered anchored Epinet probes (`sum_m f_m^(0) == 0` in logit space prior to bounded `tanh` saturation, deterministic non-collapsing `eval()` variance), open-flux warp mean coupling, active-support depth-masked Lake warping, periodic Sobolev-damped 1D continuous readout, and 2D piecewise-$C^1$ (bi-Lipschitz) lower-triangular spline homeomorphism (`det(D Phi) > 0` a.e., closed-form sequential inverse `< 1e-12`, fp64 2D conservation `< 1e-14` at both 16²->64² and 32²->128²).
+- **Official PDEBench 1D v3.3**: Excludes all `3,840` archived v3 ICs (reuses the v3.2 1,840-IC split; `archive_intersection = 0`, all role intersections `= 0`, `tamper_max_diff = 0.0` in both `coarse64` and `native1024`).
+- **Official PDEBench 2D Shallow-Water (`2D_rdb_NA_NA.h5`)**: `coarse32 -> 128x128`, `role_intersections = 0`, `tamper_max_diff = 0.0`, 12 attribution rows (9 trained 2D neural families × 3 seeds + 2 shared-checkpoint readouts + PurePhysics2D). Note: all 3 CoReNO2D seeds selected `(gamma0, gamma1) = (0, 0.000625)` (flat validation objective across `gamma1`, grid-order tie-break).
+- **GlobalLakeBench-13K Complete 5-Fold + LOCO v3.3**: `outer_coverage = {'missing_folds': [], 'missing_primary_models': {}, 'primary_complete': True}`, complete 13-model roster including `Abl_wo_OrthoProj` and `Abl_wo_Warp` across ALL 5 outer folds (`outer0`–`outer4`) and both LOCO suites, 0 recorded `hl_hylak_id` overlap, exact `>500 m` tail quadrature, `deduplicate_depths = True`, 564,269 held-out profile audits (note: `loco_southhem` v3.3 used Server 1's identically-split Stage-1 OOF prior cache; `splits.metrics` inside `loco_southhem.json` matches all v3.3 CSVs identically).
 
 ---
 
@@ -250,9 +250,9 @@
 
 ## 3. Official Causal PDEBench 2D v3.3: 2D Shallow-Water Radial Dam-Break (`2D_rdb_NA_NA.h5`, `coarse32 -> 128×128`)
 
-12 attribution rows = 9 trained 2D neural families (3 seeds `(13, 29, 47)`, `1200` steps/seed, `batch_size = 64`, `width = 48`, `lr = 0.0015`) + 2 shared-checkpoint readouts (`CoReNO2D_CoarseInterp`, `FNO2D_PriorResidual_FineGrid`) + `PurePhysics2D`. `tamper_max_diff = 0.0`, `role_intersections = 0`. **Strict SHA-256 Deduplication Audit**: removes `919/1,000` bit-for-bit duplicate trajectories (`duplicate_t50_max_diff = 0.0`), retaining all `81` unique radii (`train=37, val=8, id=12, ood_init_tail=24`).
+12 attribution rows = 9 trained 2D neural families (3 seeds `(13, 29, 47)`, `1200` steps/seed, `batch_size = 64`, `width = 48`, `lr = 0.0015`) + 2 shared-checkpoint readouts (`CoReNO2D_CoarseInterp`, `FNO2D_PriorResidual_FineGrid`) + `PurePhysics2D`. `tamper_max_diff = 0.0`, `role_intersections = 0`. **Strict SHA-256 IC Deduplication Audit**: removes `919/1,000` duplicate-IC trajectories (`duplicate_t50_max_diff = 0.0` across native-IC matches at `t=50`), retaining all `81` unique radii (`train=37, val=8, id=12, ood_init_tail=24`).
 
-### 3. Split `id` (3-Seed Ensemble, 12 Unique Blind 2D ICs)
+### 3.1 Split `id` (3-Seed Ensemble, 12 Unique Blind 2D ICs)
 
 | Model | 32×32 stRMSE | 32×32 Mom | 128×128 stRMSE | 128×128 Mom | 128×128 CVaR10 | Δ32 [95% CI] | Δ128 [95% CI] |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -269,7 +269,7 @@
 | `Abl2D_wo_OrthoProj` | 0.00175 | 4.47e-05 | 0.01885 | 1.80e-03 | 0.02130 | +0.00001 [+0.00000, +0.00003] LOSS* | +0.00011 [+0.00007, +0.00015] LOSS* |
 | `PurePhysics2D` | 0.02323 | 2.17e-09 | 0.02982 | 1.96e-03 | 0.03209 | -0.02147 [-0.02236, -0.02039] **WIN*** | -0.01086 [-0.01120, -0.01046] **WIN*** |
 
-### 3. Split `ood_init_tail` (3-Seed Ensemble, 24 Unique Blind 2D ICs)
+### 3.2 Split `ood_init_tail` (3-Seed Ensemble, 24 Unique Blind 2D ICs)
 
 | Model | 32×32 stRMSE | 32×32 Mom | 128×128 stRMSE | 128×128 Mom | 128×128 CVaR10 | Δ32 [95% CI] | Δ128 [95% CI] |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -286,7 +286,7 @@
 | `Abl2D_wo_OrthoProj` | 0.00413 | 1.56e-04 | 0.01880 | 1.86e-03 | 0.02431 | -0.00013 [-0.00016, -0.00010] **WIN*** | -0.00005 [-0.00016, +0.00006] tie |
 | `PurePhysics2D` | 0.02140 | 1.88e-09 | 0.02781 | 1.79e-03 | 0.03458 | -0.01739 [-0.01933, -0.01543] **WIN*** | -0.00906 [-0.00983, -0.00827] **WIN*** |
 
-### 3. Split `ood_time_extrap` (3-Seed Ensemble, 12 Unique Blind 2D ICs)
+### 3.3 Split `ood_time_extrap` (3-Seed Ensemble, 12 Unique Blind 2D ICs)
 
 | Model | 32×32 stRMSE | 32×32 Mom | 128×128 stRMSE | 128×128 Mom | 128×128 CVaR10 | Δ32 [95% CI] | Δ128 [95% CI] |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -303,7 +303,7 @@
 | `Abl2D_wo_OrthoProj` | 0.03271 | 6.40e-03 | 0.03309 | 5.45e-03 | 0.03600 | -0.00031 [-0.00068, +0.00011] tie | +0.00009 [-0.00027, +0.00050] tie |
 | `PurePhysics2D` | 0.03854 | 2.50e-09 | 0.03842 | 2.00e-03 | 0.04167 | -0.00614 [-0.00660, -0.00570] **WIN*** | -0.00524 [-0.00562, -0.00490] **WIN*** |
 
-### 3. Split `ood_joint` (3-Seed Ensemble, 24 Unique Blind 2D ICs)
+### 3.4 Split `ood_joint` (3-Seed Ensemble, 24 Unique Blind 2D ICs)
 
 | Model | 32×32 stRMSE | 32×32 Mom | 128×128 stRMSE | 128×128 Mom | 128×128 CVaR10 | Δ32 [95% CI] | Δ128 [95% CI] |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -345,7 +345,7 @@
 | `loco_southhem` | `ens3` | 129 | 58 | 17 | 1.8494 | 1.8762 | -0.0269 [-0.2051, +0.1711] | tie | 55.2% |
 | `loco_southhem` | `s13` | 129 | 58 | 17 | 1.9832 | 1.9719 | +0.0113 [-0.1703, +0.1601] | tie | 43.1% |
 
-### 4.2 Stacked 5-Fold OOF (`all_outer_folds`, 13,209 groups / 398 total cells; 5,325 Tier-1 / 207 cells)
+### 4.2.1 Stacked 5-Fold OOF (`all_outer_folds`, 13,209 groups / 398 total cells; 5,325 Tier-1 / 207 cells)
 
 | Model | Tier-1 RMSE (°C) | Δ Tier-1 [Cluster 95% CI] | All-Lake RMSE (°C) | Δ All [Cluster 95% CI] | Thermocline $z_{\text{th}}$ (m) | Turn F1 (T3A / All) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -363,7 +363,7 @@
 | `PurePhysics` | 3.0755 | -0.9274 [-1.0603, -0.8127] **WIN*** | 2.9985 | -0.9131 [-1.0241, -0.8007] **WIN*** | 2.1789 | 0.5372 / 0.4971 |
 | `Classical_1D_PDE` | 3.1891 | -1.0411 [-1.1731, -0.9199] **WIN*** | 3.1099 | -1.0245 [-1.1452, -0.8981] **WIN*** | 1.9997 | 0.5417 / 0.4903 |
 
-### 4.2 Continent-Out OOD (`loco_europe`, 1,253 groups / 121 Tier-1 / 35 cells)
+### 4.2.2 Continent-Out OOD (`loco_europe`, 1,253 groups / 125 total cells; 121 Tier-1 / 35 cells)
 
 | Model | Tier-1 RMSE (°C) | Δ Tier-1 [Cluster 95% CI] | All-Lake RMSE (°C) | Δ All [Cluster 95% CI] | Thermocline $z_{\text{th}}$ (m) | Turn F1 (T3A / All) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -381,7 +381,7 @@
 | `PurePhysics` | 3.0582 | -0.3777 [-0.6071, -0.0857] **WIN*** | 2.2580 | +0.3074 [+0.1302, +0.4667] LOSS* | 2.7831 | 0.4000 / 0.4000 |
 | `Classical_1D_PDE` | 3.1033 | -0.4228 [-0.6755, -0.1462] **WIN*** | 2.2602 | +0.3052 [+0.1240, +0.4700] LOSS* | 2.7874 | 0.3448 / 0.3448 |
 
-### 4.2 Hemisphere-Out OOD (`loco_southhem`, 129 groups / 58 Tier-1 / 17 cells)
+### 4.2.3 Hemisphere-Out OOD (`loco_southhem`, 129 groups / 27 total cells; 58 Tier-1 / 17 cells)
 
 | Model | Tier-1 RMSE (°C) | Δ Tier-1 [Cluster 95% CI] | All-Lake RMSE (°C) | Δ All [Cluster 95% CI] | Thermocline $z_{\text{th}}$ (m) | Turn F1 (T3A / All) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

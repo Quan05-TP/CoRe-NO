@@ -109,22 +109,52 @@ def audit_all() -> int:
             tot_prof += dj["CoReNO_support_audit"]["13"]["n"]
         check(tot_prof == 564269, f"Lake v3.3 total full-entity profile audits == 564,269 (got {tot_prof})")
 
-    # 5. Paper, Tables & Figure consistency checks
+    # 5. Paper, Tables, Master Report & Figure numerical cross-artifact checks
     fig_src = (ROOT / "paper" / "scripts" / "generate_figures.py").read_text(encoding="utf-8")
-    check('"Abl_wo_Action"' in fig_src and '"Abl2D_wo_Action"' in fig_src,
-          "Figure 2 explicitly plots Abl_wo_Action (1D) and Abl2D_wo_Action (2D)")
+    check('"Abl_wo_Action"' in fig_src and '"Abl2D_wo_Action"' in fig_src and '"Abl_StaticDistGate"' in fig_src,
+          "Figures explicitly plot all ablation controls (incl. Abl_wo_Action, Abl2D_wo_Action, Abl_StaticDistGate)")
+    tab1_p = ROOT / "paper" / "tables" / "tab1_pdebench.tex"
+    tab2d_p = ROOT / "paper" / "tables" / "tab_pdebench_2d.tex"
     tab2_p = ROOT / "paper" / "tables" / "tab2_lake.tex"
-    if tab2_p.is_file():
+    tab3_p = ROOT / "paper" / "tables" / "tab3_local.tex"
+    master_p = ROOT / "ICML_CoReNO_v33_Master_Report.md"
+    for p_req in (tab1_p, tab2d_p, tab2_p, tab3_p, master_p):
+        check(p_req.is_file(), f"Required generated artifact exists: {p_req.name}")
+    if tab1_p.is_file() and pde1_p.is_file():
+        t1_txt = tab1_p.read_text(encoding="utf-8")
+        ds_oj = p1["benchmarks"]["diffsorp"]["modes"]["coarse64"]["models"]["CoReNO"]["ensemble"]["ood_joint"]["1024"]["summary"]["space_time_rmse"]
+        bg_on = p1["benchmarks"]["burgers"]["modes"]["coarse64"]["models"]["CoReNO"]["ensemble"]["ood_nu"]["1024"]["summary"]["space_time_rmse"]
+        check(f"{ds_oj:.5f}" in t1_txt and f"{bg_on:.4f}" in t1_txt,
+              f"tab1_pdebench.tex matches frozen 1D JSON headlines ({ds_oj:.5f}, {bg_on:.4f})")
+    if tab2d_p.is_file() and pde2_p.is_file():
+        t2d_txt = tab2d_p.read_text(encoding="utf-8")
+        oj32 = p2["models"]["CoReNO2D"]["ensemble"]["ood_joint"]["32"]["summary"]["space_time_rmse"]
+        oj128 = p2["models"]["CoReNO2D"]["ensemble"]["ood_joint"]["128"]["summary"]["space_time_rmse"]
+        check(f"{oj32:.5f}" in t2d_txt and f"{oj128:.5f}" in t2d_txt,
+              f"tab_pdebench_2d.tex matches frozen 2D JSON headlines ({oj32:.5f}, {oj128:.5f})")
+    if tab2_p.is_file() and s5_candidates:
         t2_txt = tab2_p.read_text(encoding="utf-8")
         check(" & — & " not in t2_txt and "Abl. w/o Warp" in t2_txt and "Abl. w/o OrthoProj" in t2_txt,
               "Table 2 (Lake v3.3) has ZERO missing cells (incl. Abl_wo_Warp & Abl_wo_OrthoProj)")
-    tab2d_p = ROOT / "paper" / "tables" / "tab_pdebench_2d.tex"
-    check(tab2d_p.is_file(), "Table tab_pdebench_2d.tex exists for Official PDEBench 2D v3.3")
+        s5_t1 = s5["primary_contrast"]["all_outer_folds"]["ens3"]["mean_A"]
+        eu_t1 = s5["primary_contrast"]["loco_europe"]["ens3"]["mean_A"]
+        sh_t1 = s5["primary_contrast"]["loco_southhem"]["ens3"]["mean_A"]
+        check(f"{s5_t1:.4f}" in t2_txt and f"{eu_t1:.4f}" in t2_txt and f"{sh_t1:.4f}" in t2_txt,
+              f"tab2_lake.tex matches frozen Lake Stage-5 headlines ({s5_t1:.4f}, {eu_t1:.4f}, {sh_t1:.4f})")
+    if tab3_p.is_file() and loc_p.is_file():
+        t3_txt = tab3_p.read_text(encoding="utf-8")
+        b1_o = loc["benchmarks"]["Bench1_ForcedConvDiff"]["models"]["CoReNO"]["ensemble"]["fresh_ood"]["rmse"]
+        b2_o = loc["benchmarks"]["Bench2_TwoPhaseStefan"]["models"]["CoReNO"]["ensemble"]["fresh_ood"]["rmse"]
+        b3_o = loc["benchmarks"]["Bench3_ForcedBurgers"]["models"]["CoReNO"]["ensemble"]["fresh_ood"]["rmse"]
+        check(f"{b1_o:.4f}" in t3_txt and f"{b2_o:.4f}" in t3_txt and f"{b3_o:.4f}" in t3_txt,
+              f"tab3_local.tex matches frozen Local v3.3 headlines ({b1_o:.4f}, {b2_o:.4f}, {b3_o:.4f})")
     tex_p = ROOT / "paper" / "main.tex"
     if tex_p.is_file():
         tex = tex_p.read_text(encoding="utf-8")
-        check("Quan05" not in tex and "root@" not in tex.lower() and "autodl" not in tex.lower(), "Paper main.tex has 0 double-blind leaks")
-        check("CoRe-NO v3.2" not in tex and "\\texttt{—}" not in tex, "Paper main.tex updated cleanly to v3.3 (zero stale CoRe-NO v3.2 headers or blank monospace dashes)")
+        check("github.com/" not in tex.lower() and "root@" not in tex.lower() and "autodl" not in tex.lower(),
+              "Paper main.tex has 0 repository/host double-blind leaks")
+        check("CoRe-NO v3.2" not in tex and "\\texttt{—}" not in tex,
+              "Paper main.tex updated cleanly to v3.3 (zero stale CoRe-NO v3.2 headers or blank monospace dashes)")
         check("1.5\\times 10^{-3}" in tex, "Paper hyperparam table lists accurate lr=1.5e-3 for 1D/2D/Local PDE trainers")
         check("tab_pdebench_2d" in tex, "Paper main.tex includes Official PDEBench 2D table")
     pdf_p = ROOT / "paper" / "main.pdf"
@@ -139,7 +169,7 @@ def audit_all() -> int:
     if errors:
         print(f"\n[AUDIT FAILED] {len(errors)} discrepancies found!")
         return 1
-    print("\n[AUDIT PASSED] 0 discrepancies across all v3.3 raw JSONs, tables, figures, and PDF!")
+    print("\n[AUDIT PASSED] 0 discrepancies across checked v3.3 JSON invariants, headline table numbers, figures, and PDF layout!")
     return 0
 
 

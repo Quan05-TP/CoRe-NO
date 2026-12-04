@@ -133,7 +133,7 @@ def gen_tab1_pdebench():
 
     lines = [
         r"\begin{table*}[t]",
-        f"\\caption{{Official Causal PDEBench 1D v3.3 Fresh-IC Attribution (\\texttt{{coarse64}}: 64-only ICs, zero 1,024-node IC access; 200 blind ICs/split; \\texttt{{archive\\_intersection}}$=0$; \\texttt{{tamper\\_max\\_diff}}$=0.0$). RMSE columns report aligned \\texttt{{stRMSE}}; \\texttt{{CVaR10}} is top-10\\% tail mean; \\texttt{{Mom.}} is integral moment MAE vs.\\ truth ({fmt_sci(cm64)}/{fmt_sci(cm1024)} for CoRe-NO Burgers). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 10,000-resample paired 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} on headline OOD columns (\\texttt{{OOD-Joint}}, \\texttt{{OOD-$\\nu$}}); \\texttt{{native1024}} \\& archival v3.1 tables in Appendix~\\ref{{app:pdebench}}.}}",
+        f"\\caption{{Official Causal PDEBench 1D v3.3 Fresh-from-v3 Attribution (\\texttt{{coarse64}}: 64-only ICs, zero 1,024-node IC access; 200 held-out ICs/split reusing the v3.2 1,840-IC partition disjoint from 3,840 archived v3 ICs; \\texttt{{archive\\_intersection}}$=0$; \\texttt{{tamper\\_max\\_diff}}$=0.0$). RMSE columns report aligned \\texttt{{stRMSE}}; \\texttt{{CVaR10}} is top-10\\% tail mean; \\texttt{{Mom.}} is integral moment MAE vs.\\ truth ({fmt_sci(cm64)}/{fmt_sci(cm1024)} for CoRe-NO Burgers). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 10,000-resample paired 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} on headline OOD columns (\\texttt{{OOD-Joint}}, \\texttt{{OOD-$\\nu$}}); \\texttt{{native1024}} \\& archival v3.1 tables in Appendix~\\ref{{app:pdebench}}.}}",
         r"\label{tab:pdebench}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.88}",
         r"\setlength{\tabcolsep}{2.6pt}",
@@ -189,7 +189,7 @@ def gen_tab1_pdebench():
     dd = pde2d["deduplication"]
     t2d = [
         r"\begin{table*}[t]",
-        f"\\caption{{Official Causal PDEBench 2D Shallow-Water Radial Dam-Break v3.3 (\\texttt{{2D\\_rdb\\_NA\\_NA.h5}}, \\texttt{{coarse32}}$\\to$128$\\times$128 zero-shot; strict SHA-256 deduplication removes {dd['duplicates_removed']:,}/{dd['raw_trajectories']:,} bit-for-bit duplicate trajectories, leaving all {dd['unique_trajectories']} unique radii: train={dd['split_sizes']['train']}, val={dd['split_sizes']['val']}, ID={dd['split_sizes']['id']}, OOD-Radius-Tail={dd['split_sizes']['ood_init_tail']}; \\texttt{{tamper\\_max\\_diff}}$=0.0$). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 10,000-resample paired 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} of CoRe-NO 2D; full 4-split CIs in Appendix~\\ref{{app:pdebench}}.}}",
+        f"\\caption{{Official Causal PDEBench 2D Shallow-Water Radial Dam-Break v3.3 (\\texttt{{2D\\_rdb\\_NA\\_NA.h5}}, \\texttt{{coarse32}}$\\to$128$\\times$128 zero-shot; strict dual-resolution SHA-256 IC deduplication removes {dd['duplicates_removed']:,}/{dd['raw_trajectories']:,} duplicate-IC trajectories with verified \\texttt{{duplicate\\_t50\\_max\\_diff}}$=0.0$ across native-IC matches, leaving all {dd['unique_trajectories']} unique radii: train={dd['split_sizes']['train']}, val={dd['split_sizes']['val']}, ID={dd['split_sizes']['id']}, OOD-Radius-Tail={dd['split_sizes']['ood_init_tail']}; \\texttt{{tamper\\_max\\_diff}}$=0.0$). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 10,000-resample paired 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} of CoRe-NO 2D; full 4-split CIs in Appendix~\\ref{{app:pdebench}}.}}",
         r"\label{tab:pdebench2d}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.88}",
         r"\setlength{\tabcolsep}{2.8pt}",
@@ -360,14 +360,14 @@ def gen_tab2_lake():
 
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{GlobalLakeBench-13K v3.3 Complete 5-Fold Stacked OOF (13,209 station groups / 398 cells; 5,325 Tier-1 / 207 cells) and Spatial LOCO (3-seed ensemble; zero recorded \texttt{hl\_hylak\_id} overlap; exact $H\!>\!500$\,m quadrature; deduplicated depth; \textbf{zero missing ablations}—all 5 single-switch ablations including \texttt{Abl\_wo\_Warp} and \texttt{Abl\_wo\_OrthoProj} evaluated across all 5 outer folds + 2 LOCO suites). $^{\dagger}$/\,$^{\ddagger}$ mark 2.5$^\circ$ cell cluster 95\% \textbf{WIN}/\textbf{LOSS} on Tier-1 RMSE ($^\circ$C). Per-fold contrasts, 3-seed gate audits (564,269 evals), and archival v3.1 in Appendix~\ref{app:lake}.}",
+        r"\caption{GlobalLakeBench-13K v3.3 Complete 5-Fold Stacked OOF (13,209 station groups / 398 total cells; 5,325 Tier-1 / 207 Tier-1 cells) and Spatial LOCO (\texttt{loco\_europe}: 1,253 grps / 125 total, 121 Tier-1 / 35 cells; \texttt{loco\_southhem}: 129 grps / 27 total, 58 Tier-1 / 17 cells; 3-seed ensemble; zero recorded \texttt{hl\_hylak\_id} overlap; exact $H\!>\!500$\,m quadrature; deduplicated depth; \textbf{zero missing ablations} across all 5 outer folds + 2 LOCO suites). $^{\dagger}$/\,$^{\ddagger}$ mark 2.5$^\circ$ cell cluster 95\% \textbf{WIN}/\textbf{LOSS} on Tier-1 RMSE ($^\circ$C). Per-fold contrasts, 3-seed gate audits (564,269 evals), and archival v3.1 in Appendix~\ref{app:lake}.}",
         r"\label{tab:lake}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.88}",
         r"\setlength{\tabcolsep}{2.8pt}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{l|cccc|ccc|cc}",
         r"\toprule",
-        r"& \multicolumn{4}{c|}{\textbf{5-Fold Stacked OOF} (13,209 grps; 207 cells)} & \multicolumn{3}{c|}{\textbf{\texttt{loco\_europe}} (Continent OOD; 35 cells)} & \multicolumn{2}{c}{\textbf{\texttt{loco\_southhem}} (Hem.\ OOD; 17 cells)} \\",
+        r"& \multicolumn{4}{c|}{\textbf{5-Fold Stacked OOF} (13,209 grps; 398/207 cells)} & \multicolumn{3}{c|}{\textbf{\texttt{loco\_europe}} (125/35 cells)} & \multicolumn{2}{c}{\textbf{\texttt{loco\_southhem}} (27/17 cells)} \\",
         r"Model & Tier-1 & All RMSE & $z_{\mathrm{th}}$ (m) & T3A / All F1 & Tier-1 & All RMSE & Turn F1 & Tier-1 & All RMSE \\",
         r"\midrule",
     ]
@@ -528,7 +528,7 @@ def gen_tab3_local():
     bkeys = ["Bench1_ForcedConvDiff", "Bench2_TwoPhaseStefan", "Bench3_ForcedBurgers"]
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Controlled Synthetic Regime-Switching PDE Confirmatory Blind Suite v3.3 (unseen test splits \texttt{test\_seed}$=902026$; 350/350 unique SHA-256; 3-seed ensemble). $^{\dagger}$/\,$^{\ddagger}$ denote strict Bonferroni simultaneous max-$|t|$ 95\% paired system bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.3 on Fresh OOD RMSE (note \textbf{5/5 simultaneous ablation sweep} on Bench1). Fresh and historical v3 splits appear in Appendix~\ref{app:local}.}",
+        r"\caption{Controlled Synthetic Regime-Switching PDE Evaluation Suite v3.3 (held-out fresh-from-v3 test splits \texttt{test\_seed}$=902026$ shared with v3.2 and Stage-1 diagnostics; 350/350 unique SHA-256; 3-seed ensemble). $^{\dagger}$/\,$^{\ddagger}$ denote strict Bonferroni simultaneous max-$|t|$ 95\% paired system bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.3 on Fresh OOD RMSE (5/5 simultaneous ablation sweep on Bench1). Fresh and historical v3 splits appear in Appendix~\ref{app:local}.}",
         r"\label{tab:local}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.88}",
         r"\setlength{\tabcolsep}{2.8pt}",

@@ -6,6 +6,7 @@ Figures generated (all vector PDF + high-DPI PNG for visual QA):
   3. paper/figures/fig3_lake_ood_forest.{pdf,png} — GlobalLakeBench-13K v3.3 complete 13-model cluster-CI forest + 5-fold vs Spatial OOD
 """
 from __future__ import annotations
+import csv
 import json
 from pathlib import Path
 import numpy as np
@@ -95,11 +96,11 @@ def build_fig1_framework():
     draw_card(ax, 0.012, 0.455, 0.256, 0.525, "a", "Causal Inputs & OOF Prior",
               "Zero-leakage forcing, IC & nested physics")
     draw_card(ax, 0.284, 0.455, 0.246, 0.525, "b", "Pullback Spectral Operator",
-              "1D/2D C¹ diffeo & centered Epinet (Thm. 1,4)")
+              "1D C¹ / 2D pw-C¹ map & Epinet (Thm. 1,4)")
     draw_card(ax, 0.546, 0.455, 0.212, 0.525, "c", "Epistemic Risk Gate",
               "Minimax shrinkage $\\lambda_{\\mathrm{JS}}(x)$ (Thm. 2)")
     draw_card(ax, 0.012, 0.020, 0.746, 0.410, "d", "Gauge-Consistent Orthogonal Conservation-Flux Assembly (Thm. 3 & Prop. 1)",
-              "Exact projection $\\langle P_0 h, 1\\rangle_w \\equiv 0$, open/closed flux router & zero-bias tangential-normal gauge")
+              "Exact projection $\\langle P_0 h, 1\\rangle_w \\equiv 0$, open/closed flux router & scale-invariant tangential-normal gauge")
     draw_card(ax, 0.774, 0.020, 0.214, 0.960, "e", "Leak-Free Evaluation",
               "1D + 2D PDE & 13K Lakes")
 
@@ -161,7 +162,7 @@ def build_fig1_framework():
              fc="#F0FDFA", ec="#0D9488", fontsize=7.0, lw=1.0)
 
     draw_box(ax, 0.300, 0.625, 0.214, 0.105,
-             "DepthFNO (1D) / FNO2D Backbone\n+ Zero-Mean Centered Anchored Epinet\n+ Sobolev-Damped Continuous Readout",
+             "DepthFNO (1D) / FNO2D Backbone\n+ Pre-Sat. Centered Anchored Epinet\n+ 1D Sobolev & 2D Warped Readout",
              fc="#E2E8F0", ec="#334155", fontsize=7.3, bold=True, lw=1.2)
 
     ax_b2 = fig.add_axes([0.305, 0.482, 0.102, 0.095])
@@ -180,7 +181,7 @@ def build_fig1_framework():
     ax_b2.set_title("Centered Epinet", fontsize=7.0, fontweight="bold", pad=2)
 
     draw_box(ax, 0.422, 0.478, 0.098, 0.105,
-             "Arbitrary Query\n64 $\\to$ 1024 (1D)\n32 $\\to$ 128² (2D)\n& Native Depth",
+             "Arbitrary Query\n64 $\\to$ 1024 (1D)\n32² $\\to$ 128² (2D)\n& Native Depth",
              fc="#FEF3C7", ec="#D97706", fontsize=7.0, lw=1.0)
 
     arrow(ax, 0.398, 0.825, 0.410, 0.825, lw=1.4)
@@ -200,8 +201,8 @@ def build_fig1_framework():
         ax.add_patch(rect)
     ax.text(0.668, 0.824, "$R_1,\\dots,R_4$", fontsize=8.0, fontweight="bold", color="#FFFFFF",
             ha="center", va="center", zorder=8)
-    ax.text(0.652, 0.778, "Mean $\\bar{R}$ ($\\sum \\tilde{f}_m^{(0)}\\equiv 0$)\nVar $v=\\frac{1}{4}\\sum\\|R_m-\\bar{R}\\|_w^2$",
-            fontsize=6.9, color="#1E293B", ha="center", va="top", zorder=6)
+    ax.text(0.652, 0.778, "Pre-Sat. Centered ($\\sum \\tilde{f}_m^{(0)}\\equiv 0$)\nVar $v=\\frac{1}{4}\\sum\\|R_m-\\bar{R}\\|_w^2$",
+            fontsize=6.7, color="#1E293B", ha="center", va="top", zorder=6)
 
     ax_c1 = fig.add_axes([0.568, 0.585, 0.168, 0.125])
     dm = np.linspace(0, 3.5, 120)
@@ -265,12 +266,12 @@ def build_fig1_framework():
     arrow(ax, 0.567, 0.165, 0.583, 0.207, lw=1.6)
     arrow(ax, 0.621, 0.222, 0.634, 0.222, lw=1.8)
 
-    # Bottom Zero-Bias Tangential-Normal Gauge Feedback Loop (Prop. 1)
+    # Bottom Scale-Invariant Tangential-Normal Gauge Feedback Loop (Prop. 1)
     ax.plot([0.690, 0.690, 0.214, 0.214], [0.154, 0.056, 0.056, 0.152], color="#111827", lw=1.6, zorder=5)
     arrow(ax, 0.214, 0.120, 0.214, 0.154, lw=1.6)
     ax.text(0.452, 0.066,
-            "Zero-Bias Tangential-Normal Gauge (Prop. 1): $\\mathcal{L}_{\\mathrm{gauge}} = \\lambda_{\\mathrm{act}} s\\,[\\frac{1}{2}\\cos^2_w(\\Delta_p, r) + \\|\\Phi_0 - \\mathrm{id}\\|_w^2]$,  $\\langle r, \\nabla_w \\cos^2_w \\rangle_w \\equiv 0$",
-            fontsize=7.2, fontweight="bold", color="#111827", ha="center", va="bottom",
+            "Tangential-Normal Gauge (Prop. 1): $\\mathcal{L}_{\\mathrm{gauge}} = \\lambda_{\\mathrm{act}} s[\\frac{1}{2}\\cos^2_w(\\Delta_p, r) + \\|\\Phi_0-\\mathrm{id}\\|_w^2 + \\frac{1}{4}\\|\\Delta\\Phi_0\\|^2]$",
+            fontsize=7.0, fontweight="bold", color="#111827", ha="center", va="bottom",
             bbox=dict(boxstyle="round,pad=0.22", fc="#F8FAFC", ec="#94A3B8", lw=0.8), zorder=6)
 
     # Inter-panel connectors
@@ -381,8 +382,8 @@ def build_fig2_theory_and_pdebench():
     ax1.text(0.97, 0.96,
              f"Verified fp64 Invariants:\n"
              f"• 1D closed / open: {g['open_closed']['True']['moment']:.1e} / {g['open_closed']['False']['moment']:.1e}\n"
-             f"• 2D triang. cons. / inv.: <1e-14 / <1e-12\n"
-             f"• Radial gauge bias: <1e-13",
+             f"• 2D pw-C¹ cons. / inv.: <1e-14 / <1e-12\n"
+             f"• Gauge limit (eps=1e-16): <1e-13",
              transform=ax1.transAxes, ha="right", va="top", fontsize=6.7,
              bbox=dict(boxstyle="round,pad=0.30", fc="#F8FAFC", ec="#94A3B8", lw=0.85))
 
@@ -424,7 +425,7 @@ def build_fig2_theory_and_pdebench():
 
     cx = ds["CoReNO"]["ensemble"]["ood_joint"]["1024"]["summary"]["space_time_rmse"]
     cy = bg["CoReNO"]["ensemble"]["ood_nu"]["1024"]["summary"]["space_time_rmse"]
-    ax2.text(0.97, 0.84, "v3.3 Pareto Frontier:\n• -13.8% DiffSorp vs v3.2\n• 100% WIN* vs external\n• Beats Abl. w/o Gauge\n  on Burgers (64 & 1024)*",
+    ax2.text(0.97, 0.84, "v3.3 Pareto Frontier:\n• -13.7% DiffSorp vs v3.2\n• 100% WIN* vs external\n• Reverses Abl. w/o Gauge\n  on coarse64 Burgers*",
              transform=ax2.transAxes, ha="right", va="top",
              fontsize=6.6, fontweight="bold", color="#1E3A8A",
              bbox=dict(boxstyle="round,pad=0.30", fc="#EFF6FF", ec="#93C5FD", lw=0.85), zorder=8)
@@ -493,12 +494,26 @@ def build_fig2_theory_and_pdebench():
     print("[OK] Saved fig2_theory_and_pdebench.{pdf,png}")
 
 
+def exact_csv_tier1_delta(l_dir: Path, suite: str, model_b: str) -> float:
+    """Compute exact unrounded Tier-1 macro RMSE delta (CoReNO - model_b) directly from per-group CSVs."""
+    def load(name: str):
+        p = l_dir / f"per_group_{suite}_{name}_ens3.csv"
+        if not p.exists():
+            p = l_dir / f"per_group_{suite}_{name}.csv"
+        with p.open("r", encoding="utf-8", newline="") as f:
+            return {r["group"]: float(r["rmse"]) for r in csv.DictReader(f) if r.get("tier1_temp") in ("1", "True", "true")}
+    ra, rb = load("CoReNO"), load(model_b)
+    common = sorted(set(ra) & set(rb))
+    return float(np.mean([ra[g] - rb[g] for g in common]))
+
+
 def build_fig3_lake_ood():
     """Figure 3: Complete v3.3 13-model loco_europe cluster-CI forest + 5-fold stacked OOF vs Spatial OOD."""
     s5_path = next((RES / "lake_v2" / "nested_v33").glob("*/stage5_cluster_bootstrap_v33_report.json"))
+    l_dir = s5_path.parent
     s5 = json.loads(s5_path.read_text(encoding="utf-8"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.85), dpi=300, gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.85), dpi=300, gridspec_kw={"width_ratios": [1.12, 1.05]})
     fig.patch.set_facecolor("white")
 
     eu_ci = s5["suites"]["loco_europe"]["ens3"]
@@ -516,14 +531,15 @@ def build_fig3_lake_ood():
         ("PurePhysics", "Pure Physics PDE"),
         ("Classical_1D_PDE", "Classical 1D PDE"),
     ]
-    # Sort by delta descending so visual order is clean
-    comps = sorted(comps, key=lambda c: eu_ci[c[0]]["tier1_rmse"]["delta"], reverse=True)
+    # Sort by exact unrounded CSV delta descending so visual order and single-rounding are exact
+    exact_d = {k: exact_csv_tier1_delta(l_dir, "loco_europe", k) for k, _ in comps}
+    comps = sorted(comps, key=lambda c: exact_d[c[0]], reverse=True)
     y_idx = np.arange(len(comps))
     ax1.axvline(0.0, color="#334155", ls="--", lw=1.1, zorder=2)
     min_lo, max_hi = 0.0, 0.0
     for i, (k, lab) in enumerate(comps):
         st = eu_ci[k]["tier1_rmse"]
-        d = st["delta"]
+        d = exact_d[k]
         lo, hi = st["cluster_ci95"]
         min_lo = min(min_lo, lo); max_hi = max(max_hi, hi)
         win = st["sig_win"]
@@ -548,27 +564,28 @@ def build_fig3_lake_ood():
         ("Localized_FNO_PriorResidual", "LocFNO-PR"),
         ("DeepONet_PriorResidual", "DeepONet-PR"),
         ("APHYNITY_FullPrior", "APHYNITY-FP"),
+        ("Abl_StaticDistGate", "StaticGate"),
         ("Abl_FixedLambda1", "Fixed $\\lambda\\!\\equiv\\!1$"),
         ("Abl_wo_Action", "w/o Gauge"),
         ("Abl_wo_Warp", "w/o Warp"),
         ("Abl_wo_OrthoProj", "w/o Ortho"),
     ]
     x = np.arange(len(models_b))
-    w = 0.26
+    w = 0.255
     all_ci = s5["suites"]["all_outer_folds"]["ens3"]
     sh_ci = s5["suites"]["loco_southhem"]["ens3"]
     d_5f = [-all_ci[k]["tier1_rmse"]["delta"] for k, _ in models_b]
-    d_eu = [-eu_ci[k]["tier1_rmse"]["delta"] for k, _ in models_b]
-    d_sh = [-sh_ci[k]["tier1_rmse"]["delta"] for k, _ in models_b]
+    d_eu = [-exact_d[k] for k, _ in models_b]
+    d_sh = [-exact_csv_tier1_delta(l_dir, "loco_southhem", k) for k, _ in models_b]
 
     ax2.axhline(0.0, color="#1E293B", lw=1.0, zorder=2)
     ax2.bar(x - w, d_5f, width=w, color="#94A3B8", edgecolor="#1E293B", lw=0.6, label="5-Fold OOF ID (13,209 grps)")
     ax2.bar(x, d_eu, width=w, color="#0F766E", edgecolor="#1E293B", lw=0.6, label="loco_europe (Continent OOD)")
     ax2.bar(x + w, d_sh, width=w, color="#1D4ED8", edgecolor="#1E293B", lw=0.6, label="loco_southhem (Hem. OOD)")
     ax2.set_xticks(x)
-    ax2.set_xticklabels([m[1] for m in models_b], rotation=28, ha="right", fontsize=7.5)
+    ax2.set_xticklabels([m[1] for m in models_b], rotation=28, ha="right", fontsize=7.3)
     ax2.set_ylabel("Baseline $-$ CoRe-NO v3.3 Tier-1 RMSE (°C)\n(positive = CoRe-NO v3.3 better)", fontsize=8.3, fontweight="bold")
-    ax2.set_title("(b) Complete 5-Fold Stacked OOF vs. Spatial OOD (Zero Missing)", fontsize=9.4, fontweight="bold", pad=8)
+    ax2.set_title("(b) Complete 5-Fold Stacked OOF vs. Spatial OOD (All 10 Neural)", fontsize=9.3, fontweight="bold", pad=8)
     lo_y = min(min(d_5f), min(d_eu), min(d_sh)) - 0.03
     hi_y = max(max(d_5f), max(d_eu), max(d_sh)) + 0.065
     ax2.set_ylim(lo_y, hi_y)
