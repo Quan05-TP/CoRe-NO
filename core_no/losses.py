@@ -39,13 +39,21 @@ def compute_coreno_loss(
     pred = out["u_query"] if out.get("u_query") is not None else interp_1d_uniform(out["u_grid"], s_query)
     w = mask if point_weights is None else (mask * point_weights)
     l_field = (F.smooth_l1_loss(pred, y_query, beta=huber_beta, reduction="none") * w).sum() / w.sum().clamp_min(1.0)
-    if "action_residual" in out and out.get("use_action_loss", True):
+    if "gauge_ortho" in out and out.get("use_action_loss", True) and lambda_act > 0.0:
+        # Scale-consistent zero-bias tangential-normal gauge loss (Proposition 1):
+        # matches the smooth-L1 data loss scale via frozen training OOF prior MSE,
+        # without ever biasing the residual amplitude ||r||_w.
+        tr_mse = out.get("train_residual_mse", pred.new_tensor(1.0)).to(pred.dtype)
+        sigma_r = tr_mse.clamp_min(1e-10).sqrt()
+        loss_scale = torch.minimum(sigma_r, tr_mse / (2.0 * huber_beta)).clamp(1e-4, 2.0)
+        l_field = l_field + lambda_act * loss_scale * (0.5 * out["gauge_ortho"] + out["gauge_warp"]).mean()
+    elif "action_residual" in out and out.get("use_action_loss", True) and lambda_act > 0.0:
         l_field = l_field + lambda_act * (out["action_residual"] + out["action_displacement"]).mean()
     if "probe_query" in out:
         probes = out["probe_query"]
         bag = torch.empty_like(probes[:, :, :1]).exponential_() * w[:, None]
         errors = F.smooth_l1_loss(probes, y_query[:, None].expand_as(probes), beta=huber_beta, reduction="none")
-        l_field = l_field + .10*(bag*errors).sum()/bag.sum().clamp_min(1.)
+        l_field = l_field + .12*(bag*errors).sum()/bag.sum().clamp_min(1.)
     if not use_multitask:
         return l_field
 

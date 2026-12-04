@@ -27,9 +27,11 @@ paper/icml2026.zip
 paper/icml_style/
 paper/compile.log
 
-# Large uncompressed JSON (committed as 28 MB .json.gz and auto-decompressed by reproduce_all.py)
+# Large uncompressed JSONs (committed as ~28-29 MB .json.gz and auto-decompressed by reproduce_all.py)
 results/official_pdebench_attribution_v32_report.json
+results/official_pdebench_attribution_v33_report.json
 results/lake_v2/nested_v32/*/*.lock
+results/lake_v2/nested_v33/*/*.lock
 
 # Archival pre-v3 large CSV caches & local download mirrors (kept on disk, excluded from remote git bloat)
 results/download.log

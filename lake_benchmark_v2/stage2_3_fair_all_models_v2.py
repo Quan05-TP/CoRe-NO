@@ -155,8 +155,8 @@ def train_one_lake_model(
             count += mask.sum()
         model.train_residual_mse.copy_((ss/count.clamp_min(1)).clamp_min(1e-10))
 
-    # Compile training forward/backward with Triton/Inductor (unwrapped `model` stays intact for state_dict & eval)
-    train_model = torch.compile(model) if hasattr(torch, "compile") and device.type == "cuda" else model
+    # Run eager mode by default on CUDA: complex FFT operators in DepthFNO trigger Inductor fallbacks/PassManager errors on sm_120.
+    train_model = model
 
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=2e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=n_steps, eta_min=lr * 0.04)
@@ -257,7 +257,7 @@ def train_one_lake_model(
     if hasattr(model, "lambda_act"):
         model.validation.update(lambda_act=model.lambda_act, fixed_lambda_one=model.fixed_lambda_one)
     if hasattr(model,"risk_coefficients") and model.use_support_gate and not model.static_gate and not model.fixed_lambda_one:
-        model.validation.update(calibrate_risk(model,lambda: validation_mse(profile_stats=True)))
+        model.validation.update(calibrate_risk(model, lambda: validation_mse(profile_stats=True), tau_mults=(0.75, 0.88, 1.0)))
     print(f"  [{tag}] DONE in {time.time()-t0:.1f}s | best_val={best_val:.4f}", flush=True)
     return model
 

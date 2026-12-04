@@ -1,41 +1,41 @@
 \begin{table}[ht]
-\caption{GlobalLakeBench-13K v3.2 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 entity-isolated outer folds, the stacked 13,209-group OOF partition, and both spatial LOCO suites (2.5$^\circ$ weather-cell cluster 95\% CIs).}
+\caption{GlobalLakeBench-13K v3.3 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 entity-isolated outer folds, the stacked 13,209-group OOF partition, and both spatial LOCO suites (2.5$^\circ$ weather-cell cluster 95\% CIs).}
 \label{tab:app_lake_primary}
 \centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccc}
 \toprule
 Suite & Groups & Tier-1 & Cells & \texttt{ens3} CoReNO / FNO-PR & \texttt{ens3} $\Delta$ [Cluster 95\% CI] & \texttt{s13} CoReNO / FNO-PR & \texttt{s13} $\Delta$ [Cluster 95\% CI] & Win\% (\texttt{ens3}) \\
 \midrule
-\texttt{outer0} & 2,577 & 1,051 & 107 & 2.1091 / 2.0975 & +0.0116 [-0.0133,+0.0327] tie & 2.1955 / 2.1810 & +0.0145 [-0.0113,+0.0433] tie & 46.1\% \\
-\texttt{outer1} & 2,662 & 1,086 & 95 & 2.1953 / 2.1937 & +0.0016 [-0.0185,+0.0193] tie & 2.3031 / 2.2645 & +0.0386 [-0.0087,+0.0863] tie & 48.1\% \\
-\texttt{outer2} & 2,706 & 1,079 & 106 & 2.1797 / 2.1653 & +0.0144 [-0.0063,+0.0317] tie & 2.2829 / 2.2518 & +0.0311 [-0.0023,+0.0610] tie & 47.3\% \\
-\texttt{outer3} & 2,622 & 1,051 & 107 & 2.1155 / 2.1063 & +0.0092 [-0.0087,+0.0385] tie & 2.2227 / 2.2076 & +0.0151 [-0.0130,+0.0558] tie & 47.5\% \\
-\texttt{outer4} & 2,642 & 1,058 & 100 & 2.1191 / 2.0996 & +0.0195 [-0.0020,+0.0536] tie & 2.2424 / 2.1989 & +0.0435 [+0.0054,+0.0965] LOSS* & 44.7\% \\
+\texttt{outer0} & 2,577 & 1,051 & 107 & 2.1101 / 2.0998 & +0.0103 [-0.0110,+0.0323] tie & 2.1918 / 2.1689 & +0.0229 [-0.0034,+0.0520] tie & 46.9\% \\
+\texttt{outer1} & 2,662 & 1,086 & 95 & 2.2067 / 2.1758 & +0.0310 [+0.0142,+0.0444] LOSS* & 2.3252 / 2.2636 & +0.0616 [+0.0167,+0.1003] LOSS* & 43.0\% \\
+\texttt{outer2} & 2,706 & 1,079 & 106 & 2.1900 / 2.1653 & +0.0247 [+0.0024,+0.0466] LOSS* & 2.2806 / 2.2518 & +0.0288 [-0.0034,+0.0561] tie & 46.7\% \\
+\texttt{outer3} & 2,622 & 1,051 & 107 & 2.1212 / 2.1063 & +0.0150 [-0.0067,+0.0437] tie & 2.2170 / 2.2076 & +0.0094 [-0.0304,+0.0578] tie & 47.4\% \\
+\texttt{outer4} & 2,642 & 1,058 & 100 & 2.1094 / 2.1078 & +0.0015 [-0.0174,+0.0338] tie & 2.1922 / 2.1994 & -0.0073 [-0.0365,+0.0266] tie & 45.9\% \\
 \midrule
-\texttt{all\_outer\_folds} & 13,209 & 5,325 & 207 & 2.1442 / 2.1330 & +0.0112 [+0.0015,+0.0235] LOSS* & 2.2498 / 2.2212 & +0.0287 [+0.0131,+0.0463] LOSS* & 46.7\% \\
+\texttt{all\_outer\_folds} & 13,209 & 5,325 & 207 & 2.1481 / 2.1314 & +0.0166 [+0.0087,+0.0266] LOSS* & 2.2420 / 2.2187 & +0.0233 [+0.0099,+0.0384] LOSS* & 46.0\% \\
 \midrule
-\texttt{loco\_europe} & 1,253 & 121 & 35 & 2.6406 / 2.7186 & -0.0780 [-0.1644,+0.0055] tie & 2.7564 / 2.7500 & +0.0064 [-0.0865,+0.0959] tie & 55.4\% \\
-\texttt{loco\_southhem} & 129 & 58 & 17 & 1.8368 / 1.8172 & +0.0196 [-0.2600,+0.2737] tie & 1.9725 / 1.8325 & +0.1400 [-0.2082,+0.4693] tie & 43.1\% \\
+\texttt{loco\_europe} & 1,253 & 121 & 35 & 2.6805 / 2.7433 & -0.0628 [-0.1646,+0.0211] tie & 2.7767 / 2.8303 & -0.0536 [-0.2383,+0.0806] tie & 45.5\% \\
+\texttt{loco\_southhem} & 129 & 58 & 17 & 1.8494 / 1.8762 & -0.0269 [-0.2051,+0.1711] tie & 1.9832 / 1.9719 & +0.0113 [-0.1703,+0.1601] tie & 55.2\% \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{GlobalLakeBench-13K v3.2 Full-Entity Support-Gate Reliability Audit across all 564,269 held-out profiles (seed 13; zero 16,384 truncation).}
+\caption{GlobalLakeBench-13K v3.3 Full-Entity Support-Gate Reliability Audit across all 564,269 held-out profiles (seed 13 detailed + 3-seed $\lambda_{\mathrm{JS}}$ mean range; zero 16,384 truncation).}
 \label{tab:app_lake_gate}
-\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%
+\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccccc}
 \toprule
-Suite & Test Profiles & Entities & $\lambda_{\mathrm{JS}}$ Mean & p05 & p50 & p95 & Calibrated $(\gamma_0,\gamma_1)$ & $\rho(1\!-\!\lambda, d_M)$ (Prof) & $\rho(1\!-\!\lambda, \text{Gain})$ (Ent) \\
+Suite & Test Profiles & Entities & $\lambda_{\mathrm{JS}}$ Mean (3-seed) & p05 & p50 & Calibrated $(\gamma_0,\gamma_1,\tau_{\mathrm{m}})$ & $\rho(1\!-\!\lambda, d_M)$ (Prof) & $\rho(1\!-\!\lambda, \text{Gain})$ (Ent) \\
 \midrule
-\texttt{outer0} & 91,831 & 2,496 & 0.9983 & 0.9938 & 0.9994 & 0.9999 & (1, 0.000625) & +0.153 & -0.179 \\
-\texttt{outer1} & 92,139 & 2,583 & 0.9938 & 0.9765 & 0.9986 & 0.9999 & (1, 0.04) & +0.306 & -0.247 \\
-\texttt{outer2} & 94,293 & 2,611 & 0.9947 & 0.9869 & 0.9993 & 0.9999 & (1, 0.04) & +0.315 & -0.195 \\
-\texttt{outer3} & 107,675 & 2,521 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & (0, 0.000625) & +0.387 & +0.023 \\
-\texttt{outer4} & 102,565 & 2,549 & 0.9997 & 0.9990 & 0.9999 & 1.0000 & (1, 0.000625) & +0.075 & -0.201 \\
-\texttt{loco\_europe} & 63,231 & 1,232 & 0.9986 & 0.9949 & 0.9997 & 1.0000 & (1, 0.000625) & +0.566 & -0.010 \\
-\texttt{loco\_southhem} & 12,535 & 123 & 0.9783 & 0.8989 & 0.9973 & 0.9998 & (1, 0.04) & +0.699 & +0.198 \\
+\texttt{outer0} & 91,831 & 2,496 & 0.9711 [0.9648,0.9711] & 0.8746 & 0.9912 & (1, 0.000625, 1) & +0.235 & -0.209 \\
+\texttt{outer1} & 92,139 & 2,583 & 0.9692 [0.9611,0.9749] & 0.8735 & 0.9889 & (1, 0.000625, 1) & +0.143 & -0.305 \\
+\texttt{outer2} & 94,293 & 2,611 & 0.9530 [0.9485,0.9536] & 0.8160 & 0.9798 & (1, 0.04, 0.75) & +0.264 & -0.211 \\
+\texttt{outer3} & 107,675 & 2,521 & 0.9653 [0.9653,0.9709] & 0.8610 & 0.9867 & (1, 0.000625, 1) & +0.104 & -0.284 \\
+\texttt{outer4} & 102,565 & 2,549 & 0.9655 [0.9587,0.9669] & 0.8630 & 0.9878 & (1, 0.000625, 1) & +0.149 & -0.184 \\
+\texttt{loco\_europe} & 63,231 & 1,232 & 0.9456 [0.9456,0.9563] & 0.8151 & 0.9697 & (1, 0.000625, 1) & +0.011 & +0.068 \\
+\texttt{loco\_southhem} & 12,535 & 123 & 0.9157 [0.9059,0.9290] & 0.6965 & 0.9509 & (1, 0.04, 0.75) & +0.335 & -0.064 \\
 \bottomrule
 \end{tabular}%
 }

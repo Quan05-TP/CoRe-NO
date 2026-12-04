@@ -22,12 +22,32 @@ from .losses import (
     compute_probconserv_loss,
     compute_aphynity_loss,
 )
+from .models_2d import (
+    CoReNO2D,
+    FNO2DPriorResidualBaseline,
+    APHYNITY2DFullPriorBaseline,
+    DeepONet2DPriorResidualBaseline,
+    compute_coreno_2d_loss,
+    make_model_2d,
+    quadrature_weights_2d,
+    triangular_diffeo_2d_grid,
+    triangular_diffeo_2d_points,
+)
 
 __all__ = [
     "audit_gate_reliability", "calibrate_risk", "james_stein_gate", "bounded_simplex_grid", "DEFAULT_GATE", "add_gate_arguments", "gate_config",
     "RegularizedMahalanobisSupportGate",
     "SafeInvariantStaticEncoder",
     "CoReNO",
+    "CoReNO2D",
+    "FNO2DPriorResidualBaseline",
+    "APHYNITY2DFullPriorBaseline",
+    "DeepONet2DPriorResidualBaseline",
+    "compute_coreno_2d_loss",
+    "make_model_2d",
+    "quadrature_weights_2d",
+    "triangular_diffeo_2d_grid",
+    "triangular_diffeo_2d_points",
     "TCNBaseline",
     "MambaSSMBaseline",
     "DeepONetBaseline",

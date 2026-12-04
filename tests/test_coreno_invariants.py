@@ -396,11 +396,37 @@ def test_v31_hysteresis_probes_and_action():
     torch.testing.assert_close(out["action_residual"], ((ref["registered_residual"]/2).square()*w).sum(1))
     torch.testing.assert_close(out["action_displacement"], ((ref["phi_grid"]-nodes).square()*w).sum(1))
     args = (out, q, torch.zeros_like(q), torch.ones_like(q))
+    from core_no.models import LAMBDA_ACT
+    tr_mse = out["train_residual_mse"]
+    loss_scale = torch.minimum(tr_mse.sqrt(), tr_mse / 1.0).clamp(1e-4, 2.0)
+    expected_gauge = LAMBDA_ACT * loss_scale * (0.5 * out["gauge_ortho"] + out["gauge_warp"]).mean()
     for multitask in (True, False):
         extra = compute_coreno_loss(*args, use_multitask=multitask) - compute_coreno_loss(*args, use_multitask=multitask, lambda_act=0)
-        torch.testing.assert_close(extra, .015*(out["action_residual"]+out["action_displacement"]).mean())
+        torch.testing.assert_close(extra, expected_gauge)
     extra.backward()
     assert model.warp_head[-1].weight.grad.abs().sum() > 0 and model.probes[0].weight.grad.abs().sum() > 0
+    # Zero-bias radial orthogonality check (Proposition 1): scaling residual r -> 2r leaves cosine^2 invariant!
+    r_test = torch.randn(4, 11, dtype=torch.float64, requires_grad=True)
+    dp_test = torch.randn(4, 11, dtype=torch.float64)
+    g_orth = ((dp_test * r_test * w).sum(-1).square()) / (((dp_test.square() * w).sum(-1)) * ((r_test.square() * w).sum(-1)) + 1e-16)
+    g_grad, = torch.autograd.grad(g_orth.sum(), r_test)
+    # PyTorch autograd returns Euclidean d(g)/d(r_i) = w_i * (grad_w g)_i, so Euler's theorem gives sum_i r_i * d(g)/d(r_i) == 0!
+    radial_dot = (r_test * g_grad).sum(-1).abs().max().item()
+    assert radial_dot < 1e-13, f"Tangential-normal gauge must have zero radial shrinkage bias, got {radial_dot}"
+    # Active-support masked lake warp: dead trailing nodes (w=0) stay exact identity phi(s_i)==s_i!
+    w_shallow = torch.zeros(2, 11, dtype=torch.float64)
+    w_shallow[0, :5] = 0.2
+    w_shallow[1, :8] = 0.125
+    out_sh = model(*inputs, test_hyst, quad_weights=w_shallow)
+    torch.testing.assert_close(out_sh["proposal_grid"][0, 4:], nodes[4:], atol=1e-12, rtol=0)
+    torch.testing.assert_close(out_sh["proposal_grid"][1, 7:], nodes[7:], atol=1e-12, rtol=0)
+    assert (out_sh["proposal_grid"].diff() >= .15 / 10 - 1e-12).all()
+    # Deterministic non-collapsing Epinet variance at eval()!
+    model.eval()
+    v1 = model(*inputs, test_hyst)["v_epist"]
+    v2 = model(*inputs, test_hyst)["v_epist"]
+    torch.testing.assert_close(v1, v2, rtol=0, atol=0)
+    assert (v1 > 0).all(), f"Eval-mode Epinet epistemic variance collapsed: {v1}"
     lo = model(*inputs, test_hyst)["A_eff"]
     with torch.no_grad():
         model.gate_floor_raw.fill_(3.)
@@ -435,7 +461,10 @@ def test_v32_single_switches_and_field_readouts():
             assert torch.equal(p["u_query"],out["u_query"]) and not m.use_action_loss and m.lambda_act==0.
             fields = (q,torch.zeros_like(q),torch.ones_like(q))
             delta = compute_coreno_loss(out,*fields)-compute_coreno_loss(p,*fields)
-            torch.testing.assert_close(delta,.015*(p["action_residual"]+p["action_displacement"]).mean())
+            from core_no.models import LAMBDA_ACT
+            tr_mse = p["train_residual_mse"]
+            l_scale = torch.minimum(tr_mse.sqrt(), tr_mse / 1.0).clamp(1e-4, 2.0)
+            torch.testing.assert_close(delta, LAMBDA_ACT * l_scale * (0.5 * p["gauge_ortho"] + p["gauge_warp"]).mean())
     # Collapse classifier head receives direct supervised gradients without distorting gate_bias/sharpness.
     p = dict(out)
     logits = torch.zeros(3,requires_grad=True)

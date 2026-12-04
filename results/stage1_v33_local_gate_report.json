@@ -1,0 +1,195 @@
+{
+  "device": "cuda",
+  "Bench1_ForcedConvDiff": {
+    "metrics": {
+      "CoReNO": {
+        "ood_rmse": 2.0941,
+        "ood_cvar10": 3.092513394307324,
+        "collapse_F1": 0.4526
+      },
+      "Abl_wo_Action": {
+        "ood_rmse": 2.2282,
+        "ood_cvar10": 3.2161502544555356,
+        "collapse_F1": 0.0554
+      },
+      "Abl_FixedLambda1": {
+        "ood_rmse": 2.2378,
+        "ood_cvar10": 3.170677133933167,
+        "collapse_F1": 0.141
+      },
+      "Abl_StaticDistGate": {
+        "ood_rmse": 2.2696,
+        "ood_cvar10": 3.3490106113589624,
+        "collapse_F1": 0.4338
+      },
+      "FNO_PriorResidual": {
+        "ood_rmse": 2.0458,
+        "ood_cvar10": 2.7578670488540458,
+        "collapse_F1": 0.7639
+      },
+      "APHYNITY_FullPrior": {
+        "ood_rmse": 1.9992,
+        "ood_cvar10": 2.7389509404296897,
+        "collapse_F1": 0.748
+      }
+    },
+    "epinet": {
+      "v_id": 0.029183989390730858,
+      "v_ood": 0.07184401899576187,
+      "ratio": 2.461761414242437,
+      "lam_id": 0.9987826347351074,
+      "lam_ood": 0.8096196055412292,
+      "gamma": [
+        0.0,
+        0.04
+      ]
+    }
+  },
+  "Bench2_TwoPhaseStefan": {
+    "metrics": {
+      "CoReNO": {
+        "ood_rmse": 1.6764,
+        "ood_cvar10": 2.499830776420553,
+        "collapse_F1": 0.6488
+      },
+      "Abl_wo_Action": {
+        "ood_rmse": 1.6941,
+        "ood_cvar10": 2.528701760504166,
+        "collapse_F1": 0.6224
+      },
+      "Abl_FixedLambda1": {
+        "ood_rmse": 1.6796,
+        "ood_cvar10": 2.5169044625508015,
+        "collapse_F1": 0.6492
+      },
+      "Abl_StaticDistGate": {
+        "ood_rmse": 1.9083,
+        "ood_cvar10": 2.7704865277656117,
+        "collapse_F1": 0.5898
+      },
+      "FNO_PriorResidual": {
+        "ood_rmse": 1.6046,
+        "ood_cvar10": 2.261112128678208,
+        "collapse_F1": 0.6698
+      },
+      "APHYNITY_FullPrior": {
+        "ood_rmse": 1.5852,
+        "ood_cvar10": 2.3123474503282853,
+        "collapse_F1": 0.7695
+      }
+    },
+    "epinet": {
+      "v_id": 0.004489994142204523,
+      "v_ood": 0.0281930360943079,
+      "ratio": 6.279080818681318,
+      "lam_id": 0.9966343641281128,
+      "lam_ood": 0.9793052673339844,
+      "gamma": [
+        0.015625,
+        0.000625
+      ]
+    }
+  },
+  "Bench3_ForcedBurgers": {
+    "metrics": {
+      "CoReNO": {
+        "ood_rmse": 0.4195,
+        "ood_cvar10": 0.528497880366385,
+        "collapse_F1": 0.6853
+      },
+      "Abl_wo_Action": {
+        "ood_rmse": 0.4194,
+        "ood_cvar10": 0.5345543268717593,
+        "collapse_F1": 0.6515
+      },
+      "Abl_FixedLambda1": {
+        "ood_rmse": 0.3994,
+        "ood_cvar10": 0.4905140287267282,
+        "collapse_F1": 0.7268
+      },
+      "Abl_StaticDistGate": {
+        "ood_rmse": 0.3979,
+        "ood_cvar10": 0.49323943042178653,
+        "collapse_F1": 0.7649
+      },
+      "FNO_PriorResidual": {
+        "ood_rmse": 0.3744,
+        "ood_cvar10": 0.465865330499674,
+        "collapse_F1": 0.6747
+      },
+      "APHYNITY_FullPrior": {
+        "ood_rmse": 0.4237,
+        "ood_cvar10": 0.5319084283139384,
+        "collapse_F1": 0.5947
+      }
+    },
+    "epinet": {
+      "v_id": 0.0008285692892968655,
+      "v_ood": 0.03750798851251602,
+      "ratio": 45.268378875526246,
+      "lam_id": 0.995043158531189,
+      "lam_ood": 0.8764234185218811,
+      "gamma": [
+        0.25,
+        0.000625
+      ]
+    }
+  },
+  "Gate_2D_RadialShock": {
+    "CoReNO2D": {
+      "rmse32": 0.14366179704666138,
+      "rmse128": 0.13746771216392517,
+      "mom32": 6.755193737717491e-08,
+      "mom128": 5.4637592228345966e-08
+    },
+    "CoReNO2D_CoarseInterp": {
+      "rmse32": 0.14366179704666138,
+      "rmse128": 0.135750874876976,
+      "mom32": 6.755193737717491e-08,
+      "mom128": 0.002482548588886857
+    },
+    "Abl2D_wo_Action": {
+      "rmse32": 0.14738842844963074,
+      "rmse128": 0.140469029545784,
+      "mom32": 7.152557657263969e-08,
+      "mom128": 5.662441537879204e-08
+    },
+    "Abl2D_wo_Warp": {
+      "rmse32": 0.1491307020187378,
+      "rmse128": 0.14304839074611664,
+      "mom32": 4.172325418494438e-08,
+      "mom128": 6.556511067401516e-08
+    },
+    "Abl2D_wo_OrthoProj": {
+      "rmse32": 0.1764039844274521,
+      "rmse128": 0.17170162498950958,
+      "mom32": 0.023729173466563225,
+      "mom128": 0.02099296823143959
+    },
+    "Abl2D_FixedLambda1": {
+      "rmse32": 0.1456323266029358,
+      "rmse128": 0.140252485871315,
+      "mom32": 7.549922287353183e-08,
+      "mom128": 6.258488127741657e-08
+    },
+    "FNO2D_PriorResidual": {
+      "rmse32": 0.17778632044792175,
+      "rmse128": 0.17195633053779602,
+      "mom32": 0.014762270264327526,
+      "mom128": 0.008889399468898773
+    },
+    "FNO2D_PriorResidual_FineGrid": {
+      "rmse32": 0.17778632044792175,
+      "rmse128": 0.17671310901641846,
+      "mom32": 0.014762270264327526,
+      "mom128": 0.008125835098326206
+    },
+    "APHYNITY2D_FullPrior": {
+      "rmse32": 0.17777623236179352,
+      "rmse128": 0.1719105839729309,
+      "mom32": 0.019696876406669617,
+      "mom128": 0.0134513471275568
+    }
+  },
+  "elapsed_sec": 590.5
+}

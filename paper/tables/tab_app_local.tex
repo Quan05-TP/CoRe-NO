@@ -1,70 +1,70 @@
 \begin{table}[ht]
-\caption{Local Synthetic Confirmatory v3.2 Results — Bench1: Forced Convection-Diffusion (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Fresh Blind and Historical v3 OOD Splits).}
-\label{tab:app_v32_bench1_forcedconvdiff}
+\caption{Local Synthetic Confirmatory v3.3 Results — Bench1: Forced Convection-Diffusion (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Fresh Blind and Historical v3 OOD Splits).}
+\label{tab:app_v33_bench1_forcedconvdiff}
 \centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & Fresh ColF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
 \midrule
-CoReNO & 0.9615 & 1.8440 & 1.0661 & 1.8230 & 0.162 & baseline & baseline \\
-FNO\_PriorResidual & 0.9833 & 1.9102 & 1.0617 & 1.9478 & 0.758 & -0.0663 [-0.2327,+0.1001] tie & -0.1248 [-0.2294,-0.0202] WIN* \\
-Localized\_FNO\_PriorResidual & 0.9731 & 1.9441 & 1.0577 & 1.9409 & 0.737 & -0.1001 [-0.2750,+0.0747] tie & -0.1180 [-0.2307,-0.0052] WIN* \\
-APHYNITY\_Hybrid & 1.0869 & 1.7186 & 1.0415 & 1.7373 & 0.760 & +0.1254 [-0.1069,+0.3576] tie & +0.0856 [-0.0814,+0.2527] tie \\
-APHYNITY\_FullPrior & 1.0159 & 2.4919 & 1.0705 & 2.4135 & 0.044 & -0.6479 [-1.2064,-0.0894] WIN* & -0.5905 [-1.0375,-0.1435] WIN* \\
-PurePhysics & 1.6295 & 2.7308 & 1.3595 & 2.8470 & 0.763 & -0.8868 [-1.1531,-0.6205] WIN* & -1.0240 [-1.2574,-0.7905] WIN* \\
-Abl\_StaticDistGate & 0.9934 & 2.0210 & 1.0727 & 2.0299 & 0.372 & -0.1770 [-0.2920,-0.0621] WIN* & -0.2069 [-0.2998,-0.1141] WIN* \\
-Abl\_FixedLambda1 & 0.9779 & 1.8676 & 1.1077 & 1.8545 & 0.080 & -0.0236 [-0.2111,+0.1639] tie & -0.0316 [-0.1789,+0.1157] tie \\
-Abl\_wo\_Action & 0.9489 & 1.8668 & 1.0615 & 1.8342 & 0.092 & -0.0228 [-0.1108,+0.0652] tie & -0.0113 [-0.0900,+0.0675] tie \\
-Abl\_wo\_Warp & 0.9756 & 1.9505 & 1.0793 & 1.9156 & 0.037 & -0.1065 [-0.2183,+0.0053] tie & -0.0926 [-0.1906,+0.0054] tie \\
-Abl\_wo\_OrthoProj & 1.0304 & 1.9134 & 1.0676 & 1.8967 & 0.063 & -0.0694 [-0.2117,+0.0729] tie & -0.0738 [-0.1835,+0.0359] tie \\
+CoReNO & 0.9871 & 1.8009 & 1.0708 & 1.7814 & 0.054 & baseline & baseline \\
+FNO\_PriorResidual & 0.9833 & 1.9102 & 1.0617 & 1.9478 & 0.758 & -0.1093 [-0.2789,+0.0602] tie & -0.1664 [-0.3018,-0.0310] WIN* \\
+Localized\_FNO\_PriorResidual & 0.9731 & 1.9441 & 1.0577 & 1.9409 & 0.737 & -0.1432 [-0.3150,+0.0286] tie & -0.1595 [-0.2899,-0.0292] WIN* \\
+APHYNITY\_Hybrid & 1.0869 & 1.7186 & 1.0415 & 1.7373 & 0.760 & +0.0823 [-0.1558,+0.3204] tie & +0.0441 [-0.1590,+0.2471] tie \\
+APHYNITY\_FullPrior & 1.0159 & 2.4919 & 1.0705 & 2.4135 & 0.044 & -0.6909 [-1.2299,-0.1519] WIN* & -0.6321 [-1.0888,-0.1755] WIN* \\
+PurePhysics & 1.6295 & 2.7308 & 1.3595 & 2.8470 & 0.763 & -0.9298 [-1.2172,-0.6424] WIN* & -1.0656 [-1.3258,-0.8054] WIN* \\
+Abl\_StaticDistGate & 1.0035 & 2.1790 & 1.0475 & 2.2066 & 0.319 & -0.3781 [-0.5642,-0.1920] WIN* & -0.4253 [-0.5944,-0.2561] WIN* \\
+Abl\_FixedLambda1 & 0.9842 & 1.9310 & 1.0724 & 1.9061 & 0.014 & -0.1300 [-0.2098,-0.0502] WIN* & -0.1247 [-0.1884,-0.0610] WIN* \\
+Abl\_wo\_Action & 1.0190 & 2.0409 & 1.0780 & 2.0549 & 0.317 & -0.2399 [-0.4124,-0.0674] WIN* & -0.2735 [-0.4158,-0.1312] WIN* \\
+Abl\_wo\_Warp & 0.9949 & 1.9836 & 1.0780 & 1.9543 & 0.329 & -0.1826 [-0.2526,-0.1127] WIN* & -0.1729 [-0.2509,-0.0950] WIN* \\
+Abl\_wo\_OrthoProj & 1.0411 & 2.0169 & 1.0622 & 2.0443 & 0.118 & -0.2159 [-0.3627,-0.0691] WIN* & -0.2629 [-0.3846,-0.1412] WIN* \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Local Synthetic Confirmatory v3.2 Results — Bench2: Two-Phase Stefan Enthalpy (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Fresh Blind and Historical v3 OOD Splits).}
-\label{tab:app_v32_bench2_twophasestefan}
+\caption{Local Synthetic Confirmatory v3.3 Results — Bench2: Two-Phase Stefan Enthalpy (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Fresh Blind and Historical v3 OOD Splits).}
+\label{tab:app_v33_bench2_twophasestefan}
 \centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & Fresh ColF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
 \midrule
-CoReNO & 0.0843 & 1.5672 & 0.0835 & 1.7235 & 0.754 & baseline & baseline \\
-FNO\_PriorResidual & 0.0881 & 1.5857 & 0.0868 & 1.7251 & 0.670 & -0.0185 [-0.0609,+0.0239] tie & -0.0016 [-0.0409,+0.0376] tie \\
-Localized\_FNO\_PriorResidual & 0.0837 & 1.5635 & 0.0822 & 1.6967 & 0.705 & +0.0038 [-0.0409,+0.0485] tie & +0.0267 [-0.0155,+0.0689] tie \\
-APHYNITY\_Hybrid & 0.1042 & 1.5328 & 0.1005 & 1.6956 & 0.809 & +0.0344 [-0.0122,+0.0811] tie & +0.0279 [-0.0204,+0.0762] tie \\
-APHYNITY\_FullPrior & 0.1056 & 1.4545 & 0.1032 & 1.6054 & 0.803 & +0.1128 [+0.0770,+0.1486] LOSS* & +0.1181 [+0.0750,+0.1612] LOSS* \\
-PurePhysics & 0.6916 & 2.1359 & 0.6546 & 2.2633 & 0.491 & -0.5687 [-0.7015,-0.4358] WIN* & -0.5398 [-0.6714,-0.4082] WIN* \\
-Abl\_StaticDistGate & 0.0857 & 1.8334 & 0.0848 & 1.9816 & 0.622 & -0.2662 [-0.3534,-0.1790] WIN* & -0.2582 [-0.3517,-0.1646] WIN* \\
-Abl\_FixedLambda1 & 0.0853 & 1.5555 & 0.0841 & 1.7167 & 0.777 & +0.0117 [-0.0009,+0.0244] tie & +0.0067 [-0.0070,+0.0205] tie \\
-Abl\_wo\_Action & 0.0855 & 1.5545 & 0.0848 & 1.7107 & 0.740 & +0.0128 [+0.0087,+0.0168] LOSS* & +0.0128 [+0.0080,+0.0175] LOSS* \\
-Abl\_wo\_Warp & 0.0841 & 1.5274 & 0.0829 & 1.6729 & 0.799 & +0.0398 [+0.0184,+0.0613] LOSS* & +0.0506 [+0.0280,+0.0731] LOSS* \\
-Abl\_wo\_OrthoProj & 0.0924 & 1.6287 & 0.0919 & 1.8021 & 0.696 & -0.0614 [-0.1218,-0.0011] WIN* & -0.0786 [-0.1480,-0.0092] WIN* \\
+CoReNO & 0.0856 & 1.6280 & 0.0853 & 1.8037 & 0.742 & baseline & baseline \\
+FNO\_PriorResidual & 0.0881 & 1.5857 & 0.0868 & 1.7251 & 0.670 & +0.0423 [-0.0386,+0.1231] tie & +0.0786 [-0.0034,+0.1606] tie \\
+Localized\_FNO\_PriorResidual & 0.0837 & 1.5635 & 0.0822 & 1.6967 & 0.705 & +0.0645 [-0.0298,+0.1588] tie & +0.1070 [+0.0105,+0.2034] LOSS* \\
+APHYNITY\_Hybrid & 0.1042 & 1.5328 & 0.1005 & 1.6956 & 0.809 & +0.0952 [+0.0486,+0.1418] LOSS* & +0.1081 [+0.0413,+0.1749] LOSS* \\
+APHYNITY\_FullPrior & 0.1056 & 1.4545 & 0.1032 & 1.6054 & 0.803 & +0.1735 [+0.0968,+0.2502] LOSS* & +0.1983 [+0.1044,+0.2923] LOSS* \\
+PurePhysics & 0.6916 & 2.1359 & 0.6546 & 2.2633 & 0.491 & -0.5079 [-0.6168,-0.3991] WIN* & -0.4596 [-0.5495,-0.3696] WIN* \\
+Abl\_StaticDistGate & 0.0872 & 1.8802 & 0.0862 & 2.0285 & 0.604 & -0.2523 [-0.3239,-0.1807] WIN* & -0.2248 [-0.2940,-0.1556] WIN* \\
+Abl\_FixedLambda1 & 0.0861 & 1.6105 & 0.0851 & 1.7825 & 0.757 & +0.0174 [+0.0062,+0.0287] LOSS* & +0.0212 [+0.0109,+0.0314] LOSS* \\
+Abl\_wo\_Action & 0.0859 & 1.6327 & 0.0854 & 1.8087 & 0.733 & -0.0047 [-0.0141,+0.0046] tie & -0.0050 [-0.0132,+0.0032] tie \\
+Abl\_wo\_Warp & 0.0840 & 1.5703 & 0.0828 & 1.7306 & 0.815 & +0.0577 [+0.0090,+0.1064] LOSS* & +0.0731 [+0.0212,+0.1249] LOSS* \\
+Abl\_wo\_OrthoProj & 0.0931 & 1.6334 & 0.0917 & 1.7985 & 0.735 & -0.0054 [-0.0390,+0.0282] tie & +0.0052 [-0.0287,+0.0391] tie \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Local Synthetic Confirmatory v3.2 Results — Bench3: Forced Burgers Reaction-Diffusion (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Fresh Blind and Historical v3 OOD Splits).}
-\label{tab:app_v32_bench3_forcedburgers}
+\caption{Local Synthetic Confirmatory v3.3 Results — Bench3: Forced Burgers Reaction-Diffusion (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Fresh Blind and Historical v3 OOD Splits).}
+\label{tab:app_v33_bench3_forcedburgers}
 \centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & Fresh ColF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
 \midrule
-CoReNO & 0.0636 & 0.4085 & 0.0652 & 0.3955 & 0.720 & baseline & baseline \\
-FNO\_PriorResidual & 0.0551 & 0.4029 & 0.0560 & 0.3890 & 0.555 & +0.0056 [-0.0105,+0.0218] tie & +0.0065 [-0.0109,+0.0238] tie \\
-Localized\_FNO\_PriorResidual & 0.0518 & 0.3893 & 0.0536 & 0.3772 & 0.639 & +0.0193 [+0.0032,+0.0354] LOSS* & +0.0183 [-0.0012,+0.0378] tie \\
-APHYNITY\_Hybrid & 0.0707 & 0.3938 & 0.0730 & 0.3806 & 0.659 & +0.0147 [-0.0031,+0.0326] tie & +0.0149 [-0.0044,+0.0341] tie \\
-APHYNITY\_FullPrior & 0.0702 & 0.3840 & 0.0721 & 0.3724 & 0.746 & +0.0245 [+0.0101,+0.0389] LOSS* & +0.0231 [+0.0081,+0.0380] LOSS* \\
-PurePhysics & 0.3260 & 0.4553 & 0.3388 & 0.4371 & 0.792 & -0.0467 [-0.0644,-0.0290] WIN* & -0.0417 [-0.0612,-0.0222] WIN* \\
-Abl\_StaticDistGate & 0.0639 & 0.4216 & 0.0657 & 0.4053 & 0.783 & -0.0131 [-0.0233,-0.0028] WIN* & -0.0098 [-0.0194,-0.0003] WIN* \\
-Abl\_FixedLambda1 & 0.0639 & 0.4274 & 0.0656 & 0.4151 & 0.719 & -0.0188 [-0.0244,-0.0133] WIN* & -0.0196 [-0.0257,-0.0136] WIN* \\
-Abl\_wo\_Action & 0.0635 & 0.3983 & 0.0651 & 0.3869 & 0.746 & +0.0103 [+0.0080,+0.0125] LOSS* & +0.0086 [+0.0067,+0.0105] LOSS* \\
-Abl\_wo\_Warp & 0.0832 & 0.4097 & 0.0839 & 0.4006 & 0.705 & -0.0011 [-0.0118,+0.0095] tie & -0.0051 [-0.0144,+0.0042] tie \\
-Abl\_wo\_OrthoProj & 0.0659 & 0.4098 & 0.0682 & 0.3958 & 0.757 & -0.0013 [-0.0108,+0.0082] tie & -0.0004 [-0.0104,+0.0097] tie \\
+CoReNO & 0.0626 & 0.4212 & 0.0645 & 0.4032 & 0.770 & baseline & baseline \\
+FNO\_PriorResidual & 0.0551 & 0.4029 & 0.0560 & 0.3890 & 0.555 & +0.0183 [-0.0025,+0.0390] tie & +0.0142 [-0.0066,+0.0351] tie \\
+Localized\_FNO\_PriorResidual & 0.0518 & 0.3893 & 0.0536 & 0.3772 & 0.639 & +0.0319 [+0.0142,+0.0496] LOSS* & +0.0261 [+0.0068,+0.0454] LOSS* \\
+APHYNITY\_Hybrid & 0.0707 & 0.3938 & 0.0730 & 0.3806 & 0.659 & +0.0274 [+0.0105,+0.0442] LOSS* & +0.0226 [+0.0031,+0.0422] LOSS* \\
+APHYNITY\_FullPrior & 0.0702 & 0.3840 & 0.0721 & 0.3724 & 0.746 & +0.0371 [+0.0196,+0.0547] LOSS* & +0.0308 [+0.0125,+0.0491] LOSS* \\
+PurePhysics & 0.3260 & 0.4553 & 0.3388 & 0.4371 & 0.792 & -0.0341 [-0.0470,-0.0212] WIN* & -0.0339 [-0.0485,-0.0193] WIN* \\
+Abl\_StaticDistGate & 0.0626 & 0.4163 & 0.0638 & 0.3999 & 0.777 & +0.0049 [-0.0029,+0.0127] tie & +0.0033 [-0.0036,+0.0102] tie \\
+Abl\_FixedLambda1 & 0.0623 & 0.4277 & 0.0635 & 0.4127 & 0.713 & -0.0066 [-0.0124,-0.0007] WIN* & -0.0095 [-0.0159,-0.0030] WIN* \\
+Abl\_wo\_Action & 0.0622 & 0.4180 & 0.0641 & 0.4019 & 0.757 & +0.0031 [-0.0012,+0.0074] tie & +0.0013 [-0.0037,+0.0062] tie \\
+Abl\_wo\_Warp & 0.0644 & 0.4044 & 0.0649 & 0.3929 & 0.751 & +0.0168 [+0.0074,+0.0261] LOSS* & +0.0103 [+0.0005,+0.0201] LOSS* \\
+Abl\_wo\_OrthoProj & 0.0664 & 0.4171 & 0.0683 & 0.4032 & 0.734 & +0.0041 [-0.0060,+0.0142] tie & +0.0001 [-0.0099,+0.0100] tie \\
 \bottomrule
 \end{tabular}%
 }

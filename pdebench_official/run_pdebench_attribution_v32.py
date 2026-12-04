@@ -363,7 +363,8 @@ def main():
     a = p.parse_args()
     validate_report_path(a.out_json)
     seeds = list(map(int,a.seeds.split(",")))
-    report = dict(version="3.2",status="in_progress",seeds=seeds,n_steps=a.n_steps,batch_size=a.batch_size,
+    ver = "3.3" if "v33" in a.out_json.stem else "3.2"
+    report = dict(version=ver,status="in_progress",seeds=seeds,n_steps=a.n_steps,batch_size=a.batch_size,
                   source_sha256={**source_digests(),Path(__file__).name:digest(__file__),
                                  "run_pdebench_icml.py":digest(Path(__file__).with_name("run_pdebench_icml.py")),
                                  "run_local_v32_confirmatory.py":digest(ROOT/"run_local_v32_confirmatory.py")},

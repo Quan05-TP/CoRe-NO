@@ -132,7 +132,8 @@ def _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,res_dir,me
     n_obs = len(bundle.packed["temp"])
     te_prof_m = te_m[bundle.prof_gidx_np]
     seeds = (13, 29, 47)
-    config = dict(version="3.2",gate=gate,splits=audit,seeds=list(seeds),n_steps=n_steps,batch_size=batch_size,
+    ver = "3.3" if "nested_v33" in str(res_dir) else "3.2"
+    config = dict(version=ver,gate=gate,splits=audit,seeds=list(seeds),n_steps=n_steps,batch_size=batch_size,
                   lr=lr,deduplicate_depths=not raw_depths)
     suite_res = suite_report(rep_path, config, merge_existing)
 

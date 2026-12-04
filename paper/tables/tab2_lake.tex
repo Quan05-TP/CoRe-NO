@@ -1,27 +1,28 @@
 \begin{table*}[t]
-\caption{GlobalLakeBench-13K v3.2 5-Fold Stacked OOF (13,209 station groups / 398 cells; 5,325 Tier-1 / 207 cells) and Spatial LOCO (3-seed ensemble; zero recorded \texttt{hl\_hylak\_id} overlap; exact $H\!>\!500$\,m quadrature; deduplicated depth). $^{\dagger}$/\,$\ddagger$ mark 2.5$^\circ$ cell cluster 95\% \textbf{WIN}/\textbf{LOSS} on Tier-1 RMSE ($^\circ$C). \texttt{Abl\_wo\_OrthoProj} is LOCO-only (\texttt{—} stacked), \texttt{Abl\_wo\_Warp} is omitted in Lake v3.2, and Europe Turn F1 spans 3 groups/3 cells. Per-fold contrasts, 3-seed gate audits (564,269 evals), and archival v3.1 in Appendix~\ref{app:lake}.}
+\caption{GlobalLakeBench-13K v3.3 Complete 5-Fold Stacked OOF (13,209 station groups / 398 cells; 5,325 Tier-1 / 207 cells) and Spatial LOCO (3-seed ensemble; zero recorded \texttt{hl\_hylak\_id} overlap; exact $H\!>\!500$\,m quadrature; deduplicated depth; \textbf{zero missing ablations}—all 5 single-switch ablations including \texttt{Abl\_wo\_Warp} and \texttt{Abl\_wo\_OrthoProj} evaluated across all 5 outer folds + 2 LOCO suites). $^{\dagger}$/\,$^{\ddagger}$ mark 2.5$^\circ$ cell cluster 95\% \textbf{WIN}/\textbf{LOSS} on Tier-1 RMSE ($^\circ$C). Per-fold contrasts, 3-seed gate audits (564,269 evals), and archival v3.1 in Appendix~\ref{app:lake}.}
 \label{tab:lake}
-\centering\scriptsize\renewcommand{\arraystretch}{0.90}
-\setlength{\tabcolsep}{3.0pt}
+\centering\scriptsize\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{2.8pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l|cccc|ccc|cc}
 \toprule
 & \multicolumn{4}{c|}{\textbf{5-Fold Stacked OOF} (13,209 grps; 207 cells)} & \multicolumn{3}{c|}{\textbf{\texttt{loco\_europe}} (Continent OOD; 35 cells)} & \multicolumn{2}{c}{\textbf{\texttt{loco\_southhem}} (Hem.\ OOD; 17 cells)} \\
 Model & Tier-1 & All RMSE & $z_{\mathrm{th}}$ (m) & T3A / All F1 & Tier-1 & All RMSE & Turn F1 & Tier-1 & All RMSE \\
 \midrule
-\textbf{CoRe-NO v3.2 (Ours)} & \textbf{2.1442} & 2.0873 & 1.543 & 0.590 / 0.569 & \textbf{2.6406} & 2.5626 & 0.475 & \textbf{1.8368} & 1.8266 \\
-FNO-PriorResidual & 2.1330$^{\ddagger}$ & 2.0755 & 1.556 & 0.586 / 0.566 & 2.7186 & 2.4775 & 0.340 & 1.8172 & 1.7867 \\
-TCN-PriorResidual & 2.1180$^{\ddagger}$ & 2.0722 & 1.525 & 0.584 / 0.566 & 2.6781 & 2.6482 & 0.481 & 2.0139 & 1.8483 \\
-Localized-FNO-PR & 2.1373 & 2.0868 & 1.565 & 0.570 / 0.552 & 2.7651$^{\dagger}$ & 2.5077 & 0.377 & 1.8360 & 1.8345 \\
-DeepONet-PriorResidual & 2.1464 & 2.1029 & 1.559 & 0.514 / 0.501 & 2.7531$^{\dagger}$ & 2.6841 & 0.481 & 2.0172 & 1.8132 \\
-APHYNITY-FullPrior & 2.1600$^{\dagger}$ & 2.1062 & 1.543 & 0.552 / 0.538 & 2.7680$^{\dagger}$ & 2.5543 & 0.340 & 1.8497 & 1.8322 \\
-PurePhysics (Prior Only) & 3.0755$^{\dagger}$ & 2.9985 & 2.179 & 0.537 / 0.497 & 3.0582$^{\dagger}$ & 2.2580 & 0.400 & 3.1551$^{\dagger}$ & 2.8886 \\
-Classical 1D PDE & 3.1891$^{\dagger}$ & 3.1099 & 2.000 & 0.542 / 0.490 & 3.1033$^{\dagger}$ & 2.2602 & 0.345 & 2.9561$^{\dagger}$ & 2.7480 \\
+\textbf{CoRe-NO v3.3 (Ours)} & \textbf{2.1481} & 2.0854 & 1.566 & 0.593 / 0.572 & \textbf{2.6805} & 2.5654 & 0.476 & \textbf{1.8494} & 1.7910 \\
+FNO-PriorResidual & 2.1314$^{\ddagger}$ & 2.0742 & 1.559 & 0.581 / 0.561 & 2.7433 & 2.7510 & 0.340 & 1.8762 & 1.8298 \\
+TCN-PriorResidual & 2.1149$^{\ddagger}$ & 2.0669 & 1.527 & 0.578 / 0.561 & 2.6666 & 2.5407 & 0.449 & 2.0347 & 1.8657 \\
+Localized-FNO-PR & 2.1380 & 2.0885 & 1.571 & 0.575 / 0.557 & 2.7133 & 2.6583 & 0.415 & 1.8982 & 1.8199 \\
+DeepONet-PriorResidual & 2.1380 & 2.1004 & 1.565 & 0.510 / 0.497 & 2.7770$^{\dagger}$ & 2.7526 & 0.353 & 2.1612 & 1.9452 \\
+APHYNITY-FullPrior & 2.1761$^{\dagger}$ & 2.1174 & 1.541 & 0.550 / 0.535 & 2.8193$^{\dagger}$ & 2.4726 & 0.356 & 1.8395 & 1.8105 \\
+PurePhysics (Prior Only) & 3.0755$^{\dagger}$ & 2.9985 & 2.179 & 0.537 / 0.497 & 3.0582$^{\dagger}$ & 2.2580 & 0.400 & 3.1555$^{\dagger}$ & 2.8924 \\
+Classical 1D PDE & 3.1891$^{\dagger}$ & 3.1099 & 2.000 & 0.542 / 0.490 & 3.1033$^{\dagger}$ & 2.2602 & 0.345 & 2.9669$^{\dagger}$ & 2.7549 \\
 \midrule
-Abl. StaticDistGate & 2.1474 & 2.0859 & 1.554 & 0.589 / 0.569 & 2.6335 & 2.4355 & 0.459 & 1.8392 & 1.8024 \\
-Abl. Fixed $\lambda\!\equiv\!1$ & 2.1458 & 2.0888 & 1.551 & 0.592 / 0.573 & 2.6576 & 2.3923 & 0.415 & 1.7516 & 1.7209 \\
-Abl. w/o Action ($\lambda_{\mathrm{act}}\!=\!0$) & 2.1395 & 2.0872 & 1.542 & 0.596 / 0.576 & 2.6235 & 2.3269 & 0.440 & 1.8674 & 1.8124 \\
-Abl. w/o OrthoProj & — & — & — & — & 2.6823 & 2.4579 & 0.444 & 1.9981$^{\dagger}$ & 1.9598 \\
+Abl. StaticDistGate & 2.1551 & 2.0896 & 1.560 & 0.592 / 0.572 & 2.6124$^{\ddagger}$ & 2.5266 & 0.452 & 1.8941 & 1.8295 \\
+Abl. Fixed $\lambda\!\equiv\!1$ & 2.1505 & 2.0880 & 1.571 & 0.591 / 0.573 & 2.6900 & 2.3939 & 0.475 & 1.8230 & 1.7804 \\
+Abl. w/o Gauge ($\lambda_{\mathrm{act}}\!=\!0$) & 2.1481 & 2.0912 & 1.561 & 0.590 / 0.569 & 2.6557 & 2.4547 & 0.462 & 1.9639$^{\dagger}$ & 1.9056 \\
+Abl. w/o Warp & 2.1364$^{\ddagger}$ & 2.0833 & 1.535 & 0.583 / 0.564 & 2.6614 & 2.5541 & 0.388 & 1.9304 & 1.8490 \\
+Abl. w/o OrthoProj & 2.1677$^{\dagger}$ & 2.1085 & 1.553 & 0.588 / 0.568 & 2.5992$^{\ddagger}$ & 2.5055 & 0.415 & 1.8612 & 1.8115 \\
 \bottomrule
 \end{tabular}%
 }

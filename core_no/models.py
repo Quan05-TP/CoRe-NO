@@ -12,7 +12,7 @@ import torch.nn.functional as F
 from .support_gate import BoundedFeatureNormalizer, james_stein_gate, RegularizedMahalanobisSupportGate, SafeInvariantStaticEncoder
 
 
-LAMBDA_ACT = 0.015
+LAMBDA_ACT = 0.003
 
 
 def trapezoidal_weights(nz: int, device=None, dtype=torch.float32) -> torch.Tensor:
@@ -419,14 +419,31 @@ class CoReNOV2(nn.Module):
         }
 
 
-def bounded_simplex_grid(logits):
-    """Endpoint-fixed warp nodes. Coordinate storage is at least fp32, also under AMP."""
+def bounded_simplex_grid(logits, active_end=None):
+    """Endpoint-fixed warp nodes. Coordinate storage is at least fp32, also under AMP.
+    If `active_end` (LongTensor of shape (B,) in [1, n]) is supplied, only intervals
+    [0, active_end) warp while dead trailing intervals [active_end, n) stay exact identity 1/n.
+    """
     n = logits.shape[-1]
     dtype = torch.float64 if logits.dtype == torch.float64 else torch.float32
     # Reserve rounding slack in two adjacent coordinates (including the fixed endpoint).
     floor = .15 / n + 4 * torch.finfo(dtype).eps
     if n * floor >= 1:
         raise ValueError("Grid exceeds coordinate precision")
+    if active_end is not None:
+        idx = torch.arange(n, device=logits.device).unsqueeze(0)
+        ae = active_end.to(device=logits.device, dtype=torch.long).clamp(1, n).unsqueeze(1)
+        active_mask = idx < ae
+        masked = torch.where(active_mask, logits.double(), torch.full_like(logits, -1e9, dtype=torch.float64))
+        probs = masked.softmax(-1) * active_mask.double()
+        probs = probs / probs.sum(-1, keepdim=True).clamp_min(1e-12)
+        span = ae.double() / float(n)
+        avail = (span - ae.double() * floor).clamp_min(0.0)
+        dx = torch.where(active_mask, floor + avail * probs, torch.full_like(probs, 1.0 / float(n)))
+        interior = dx.cumsum(-1)[..., :-1]
+        if dtype == torch.float64:
+            interior = interior.clamp(0., 1.).cummax(-1).values
+        return F.pad(F.pad(interior, (1, 0)), (0, 1), value=1.).to(dtype)
     mass = logits.double().softmax(-1).cumsum(-1)[..., :-1]
     if dtype == torch.float64:
         # A long rounded prefix can exceed one even with a normalized softmax.
@@ -476,16 +493,20 @@ def _sample_channels(field, coord):
 
 
 class CoReNO(CoReNOV2):
-    """Registered spectral operator with an open/closed flux gauge and four risk probes."""
+    """Registered spectral operator with open/closed flux gauge, zero-bias tangential-normal
+    gauge disentanglement, active-support warping, and deterministic anchored Epinet probes (v3.3).
+    """
 
     def __init__(self, forcing_ch, static_dim, support_dim, phys_ch=4, hyst_dim=6, d=128,
                  nz=32, u_scale=10., u_shift=0., M_mean=12., M_shape=12., *,
                  ic_channel=False, conserved_zero_moment=False, has_inversion_regime=False,
+                 periodic_domain: Optional[bool] = None,
                  static_gate=False, fixed_lambda_one=False, use_action_loss=True, gamma0=.0625, gamma1=.0025, **kwargs):
         super().__init__(forcing_ch, static_dim, support_dim, phys_ch, hyst_dim, d, nz,
                          u_scale, u_shift, M_mean, M_shape, **kwargs)
         self.ic_channel = ic_channel
         self.conserved_zero_moment = conserved_zero_moment
+        self.periodic_domain = bool(conserved_zero_moment) if periodic_domain is None else bool(periodic_domain)
         self.has_inversion_regime = has_inversion_regime
         self.static_gate = static_gate
         self.fixed_lambda_one = fixed_lambda_one
@@ -495,15 +516,41 @@ class CoReNO(CoReNOV2):
         if gamma0 < 0 or gamma1 <= 0:
             raise ValueError("Risk coefficients require gamma0 >= 0 and gamma1 > 0")
         self.register_buffer("risk_coefficients", torch.tensor([gamma0,gamma1],dtype=torch.float64))
+        self.register_buffer("tau_mult", torch.tensor(1.0, dtype=torch.float64))
         self.register_buffer("train_residual_mse", torch.tensor(1.))
         ctx_dim = 2*d + hyst_dim*int(self.use_physics)
-        self.depth_in = nn.Conv1d(ctx_dim+3+phys_ch*int(self.use_physics)+int(ic_channel), d, 1)
+        raw_local_ch = 3 + phys_ch*int(self.use_physics) + int(ic_channel)
+        self.depth_in = nn.Conv1d(ctx_dim + raw_local_ch, d, 1)
         del self.fno1, self.fno2, self.shape_resid
         self.blocks = nn.Sequential(*(DepthFNOBlock(d, min(12, nz//2), local_difference=True) for _ in range(3)))
         self.probes = nn.ModuleList(nn.Linear(d, 1) for _ in range(4))
         for probe in self.probes:
             nn.init.normal_(probe.weight, std=.08/math.sqrt(d))
             nn.init.zeros_(probe.bias)
+        # Deterministic subspace masks (87.5% channel coverage per probe, active in train & eval!)
+        masks = torch.ones(4, d)
+        chunk = max(1, d // 8)
+        for m in range(4):
+            lo, hi = m * chunk, min(d, (m + 1) * chunk)
+            if hi > lo and (d - (hi - lo)) > 0:
+                masks[m, lo:hi] = 0.0
+                masks[m] *= float(d) / float(d - (hi - lo))
+        self.register_buffer("probe_masks", masks)
+        # Frozen zero-mean-centered anchored randomized-prior Epinet heads:
+        # sum_m tilde_f_m^(0) == 0 identically -> ZERO bias on mean prediction bar_R,
+        # while guaranteeing non-collapsing deterministic OOD variance v_epist at eval()!
+        self.prior_scale = 0.04
+        self.prior_probes = nn.ModuleList([
+            nn.Sequential(nn.Conv1d(raw_local_ch, 16, 1), nn.Tanh(), nn.Conv1d(16, 1, 1))
+            for _ in range(4)
+        ])
+        for p_net in self.prior_probes:
+            for layer in p_net:
+                if isinstance(layer, nn.Conv1d):
+                    nn.init.normal_(layer.weight, std=1.0 / math.sqrt(layer.in_channels))
+                    nn.init.normal_(layer.bias, std=0.1)
+            for param in p_net.parameters():
+                param.requires_grad_(False)
         self.coord_head = nn.Linear(ctx_dim, 12)
         nn.init.zeros_(self.coord_head.weight)
         nn.init.zeros_(self.coord_head.bias)
@@ -546,30 +593,49 @@ class CoReNO(CoReNOV2):
         s = torch.linspace(0, 1, self.nz, dtype=dt, device=h.device).expand(len(h), -1)
         w = self._quad_weights(h.device, dt) if quad_weights is None else quad_weights.to(dt)
         w = w / w.sum(-1, keepdim=True)
-        phi = bounded_simplex_grid(self.warp_head(ctx_p)) if self.use_warp else s
+        active_end = None
+        if quad_weights is not None and self.use_warp and (w[:, -1] <= 1e-12).any():
+            nz_idx = torch.arange(self.nz, device=h.device).unsqueeze(0)
+            active_end = torch.where(w > 1e-12, nz_idx, torch.zeros_like(nz_idx)).amax(dim=-1).clamp(1, self.nz - 1)
+        phi = bounded_simplex_grid(self.warp_head(ctx_p), active_end=active_end) if self.use_warp else s
         prior = phys_grid[..., 0].to(dt) if self.use_physics else torch.full_like(s, self.u_shift)
         # Canonical nodes xi carry physical covariates sampled at s=phi^{-1}(xi).
         inverse = spline_coordinates(phi,s,inverse=True) if self.use_warp else s
         warped = interp_1d_uniform(prior, phi)
-        features = [ctx_p.unsqueeze(-1).expand(-1,-1,self.nz), s[:,None], phi[:,None],
-                    ((warped-self.u_shift)/self.u_scale)[:,None]]
+        warped_proposal = warped
+        local_feats = [s[:,None], phi[:,None], ((warped-self.u_shift)/self.u_scale)[:,None]]
         if self.use_physics:
             normalized = torch.cat([((prior-self.u_shift)/self.u_scale).unsqueeze(-1), phys_grid[...,1:]], -1)
-            features.append(_sample_channels(normalized.transpose(1,2), inverse))
+            local_feats.append(_sample_channels(normalized.transpose(1,2), inverse))
         if self.ic_channel:
-            features.append(_sample_channels(static_inv[:,None,-self.nz:], inverse))
+            local_feats.append(_sample_channels(static_inv[:,None,-self.nz:], inverse))
+        raw_local = torch.cat(local_feats, 1).to(ctx_p.dtype)
+        features = [ctx_p.unsqueeze(-1).expand(-1,-1,self.nz), raw_local]
         z = self.blocks(self.depth_in(torch.cat(features,1).to(ctx_p.dtype))).transpose(1,2)
-        # One random feature mask per sample and head, shared across spatial nodes.
-        probes = torch.cat([head(F.dropout1d(z.transpose(1,2), .08, self.training).transpose(1,2))
-                            for head in self.probes],-1).transpose(1,2).to(dt)
-        probes = self.M_shape * (self.u_scale/self.M_shape * probes).tanh()
+        # Deterministic subspace + zero-mean-centered anchored Epinet probes (non-collapsing in eval, zero mean bias!)
+        base_list, anchor_list = [], []
+        raw_local_det = raw_local.detach()
+        for m, (head, p_net) in enumerate(zip(self.probes, self.prior_probes)):
+            zm = z * self.probe_masks[m].to(z.dtype)
+            if self.training:
+                zm = F.dropout1d(zm.transpose(1,2), .05, True).transpose(1,2)
+            base_list.append(head(zm))
+            with torch.no_grad():
+                anchor_list.append(p_net(raw_local_det).transpose(1,2) * self.prior_scale)
+        base_all = torch.cat(base_list, -1).transpose(1,2).to(dt)      # (B, 4, Nz)
+        anchor_all = torch.cat(anchor_list, -1).transpose(1,2).to(dt)  # (B, 4, Nz)
+        anchor_centered = anchor_all - anchor_all.mean(dim=1, keepdim=True)
+        probes = self.M_shape * (self.u_scale/self.M_shape * (base_all + anchor_centered)).tanh()
         coeff = self.coord_head(ctx_p).to(dt).tanh()*self.M_shape/12
         params = self.front_head(ctx).to(dt) if self.use_proto else None
-        frequencies = torch.arange(1,7, device=h.device, dtype=dt)*math.pi
+        k_harm = torch.arange(1, 7, device=h.device, dtype=dt)
+        frequencies = k_harm * (2.0 * math.pi if self.periodic_domain else math.pi)
+        sobolev_decay = (1.0 / k_harm.square()) if self.periodic_domain else (1.0 / k_harm)
+        decay_pair = torch.cat([sobolev_decay, sobolev_decay], -1)
 
         def continuous(xi):
             angle = xi.unsqueeze(-1)*frequencies
-            val = (torch.cat([angle.sin(),angle.cos()],-1)*coeff[:,None]).sum(-1)
+            val = (torch.cat([angle.sin(),angle.cos()],-1)*(coeff*decay_pair)[:,None]).sum(-1)
             if params is not None:
                 amp, loc, width = params.split(1,1)
                 val = val + self.M_shape*amp.tanh()*(1-2*((xi-loc.sigmoid())/(.015+.20*width.sigmoid())).sigmoid())
@@ -577,6 +643,7 @@ class CoReNO(CoReNOV2):
 
         probe_grid = _sample_channels(probes, phi) + continuous(phi)[:,None]
         residual = probe_grid.mean(1)
+        res_proposal = residual
         variance = ((probe_grid-residual[:,None]).square()*w[:,None]).sum(-1).mean(1,keepdim=True)
         signal = (residual.square()*w).sum(-1,keepdim=True)
         lam = torch.ones_like(signal)
@@ -584,8 +651,9 @@ class CoReNO(CoReNOV2):
             if self.static_gate:
                 lam = self.support_gate(support_vec).to(dt)
             else:
+                tau_eff = self.support_gate.tau.sqrt() * self.tau_mult.to(self.support_gate.tau.dtype)
                 excess = (self.support_gate.mahalanobis_sq(support_vec).sqrt()
-                          - self.support_gate.tau.sqrt()).relu() if self.support_gate._fitted else 0.
+                          - tau_eff).relu() if self.support_gate._fitted else 0.
                 lam = james_stein_gate(signal, variance, excess, self.train_residual_mse, *self.risk_coefficients.unbind())
         # The ungated proposal above estimates risk. Apply trust to displacement
         # and sample every field on the same effective map, including between nodes.
@@ -599,8 +667,12 @@ class CoReNO(CoReNOV2):
         raw_mean = (residual*w).sum(-1,keepdim=True)
         pooled = (_sample_channels(z.transpose(1,2),phi)*w[:,None]).sum(-1)
         flux_in = torch.cat([ctx_p, pooled, prior_mean/self.u_scale, warped_mean/self.u_scale],-1)
-        flux = (torch.zeros_like(raw_mean) if self.conserved_zero_moment else
-                self.M_mean*((raw_mean+self.mean_head(flux_in.to(ctx_p.dtype)))/self.M_mean).tanh())
+        if self.conserved_zero_moment:
+            flux = torch.zeros_like(raw_mean)
+        else:
+            # Open-flux DC baseline includes natural warp-induced integral shift (zero DC cancellation tax).
+            dc_base = raw_mean + (warped_mean - prior_mean)
+            flux = self.M_mean*((dc_base+self.mean_head(flux_in.to(ctx_p.dtype)))/self.M_mean).tanh()
         mean = prior_mean + lam*flux
         lags = [now-h[...,max(0,h.shape[-1]-1-lag)] for lag in self.hyst_lags]
         hyst = [now,*lags,static] + ([hyst_features] if self.use_physics else [])
@@ -615,12 +687,23 @@ class CoReNO(CoReNOV2):
         center = warped_mean + lam*raw_mean if self.use_ortho_proj else prior_mean
         psi = warped + lam*residual - center
         grid = mean + amp*psi
+        # Zero-bias tangential-normal gauge disentanglement (Proposition 1):
+        # cosine^2(<Delta_phi p, r>_w) has ZERO radial shrinkage bias on ||r||_w!
+        delta_p = warped_proposal - prior
+        dp_norm2 = (delta_p.square() * w).sum(-1)
+        r_norm2 = (res_proposal.square() * w).sum(-1)
+        ip_dp_r = (delta_p * res_proposal * w).sum(-1)
+        gauge_ortho = ip_dp_r.square() / (dp_norm2 * r_norm2 + 1e-8)
+        disp = proposal - s
+        gauge_warp = (disp.square() * w).sum(-1) + 0.25 * disp.diff(dim=-1).square().mean(-1)
         out = dict(u_grid=grid, u_query=None, u_bar=mean[:,0], psi_grid=psi, phi_grid=phi,
                    lambda_sup=lam[:,0], A_eff=amp[:,0], struct_logit=st, collapse_logit=col,
                    inv_logit=inv, trans_logit=tr, has_inversion_regime=self.has_inversion_regime,
                    delta_flux=flux[:,0], proposal_grid=proposal, registered_residual=residual, v_epist=variance[:,0], signal_energy=signal[:,0],
                    action_residual=signal[:,0] / self.u_scale**2,
-                   action_displacement=((proposal-s).square()*w).sum(-1))
+                   action_displacement=((proposal-s).square()*w).sum(-1),
+                   gauge_ortho=gauge_ortho, gauge_warp=gauge_warp,
+                   train_residual_mse=self.train_residual_mse.to(dt))
         out["use_action_loss"] = self.use_action_loss
         if self.use_hyst_gate:
             out["collapse_strength_logit"] = strength_logit
@@ -1119,7 +1202,7 @@ def make_model(name: str, **kwargs) -> nn.Module:
     }
     if name in switches:
         cls = CoReNOV2 if name == "CoReNO_v2_StaticGate" else CoReNO
-        extra = {} if cls is CoReNOV2 else {k: kwargs[k] for k in ("ic_channel","conserved_zero_moment","has_inversion_regime","gamma0","gamma1") if k in kwargs}
+        extra = {} if cls is CoReNOV2 else {k: kwargs[k] for k in ("ic_channel","conserved_zero_moment","has_inversion_regime","periodic_domain","gamma0","gamma1") if k in kwargs}
         if cls is CoReNO:
             extra["static_gate"] = name == "Abl_StaticDistGate"
         return cls(forcing_ch, static_dim, support_dim, phys_ch, hyst_dim, d, nz,

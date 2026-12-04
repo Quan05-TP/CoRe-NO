@@ -22,8 +22,8 @@ INPUTS = ("forcing_seq", "static_inv", "support_vec", "phys_grid", "phys_hyst")
 
 def validate_report_path(path):
     path = Path(path)
-    if "v32" not in path.stem or "nested_v3" in {part.casefold() for part in path.resolve().parts} or path.is_symlink():
-        raise ValueError("Expected a dedicated v32 output file")
+    if not any(tok in path.stem for tok in ("v32", "v33")) or "nested_v3" in {part.casefold() for part in path.resolve().parts} or path.is_symlink():
+        raise ValueError("Expected a dedicated v32/v33 output file")
     return path
 
 
@@ -203,6 +203,7 @@ def main():
     parser.add_argument("--models", default=",".join(MODELS))
     parser.add_argument("--benchmarks", help="Comma-separated benchmark names")
     parser.add_argument("--n_steps", type=int)
+    parser.add_argument("--out_json", type=Path, help="Optional dedicated v32/v33 output report path")
     args = parser.parse_args()
     names = list(dict.fromkeys(["PurePhysics", *args.models.split(",")]))
     if set(names)-set(MODELS):
@@ -211,10 +212,11 @@ def main():
     seeds = [13] if args.quick else [13,29,47]
     steps = args.n_steps or (384 if args.quick else 1000)
     test_seed = 902025 if args.quick else 902026
-    report = dict(version="3.2", status="in_progress", test_seed=test_seed, seeds=seeds, n_steps=steps,
-                  quick=args.quick, source_sha256={**source_digests(),Path(__file__).name:digest(__file__)}, benchmarks={})
     suffix = "_quick" if args.quick else ""
-    path = ROOT/"results"/f"local_3benchmarks_v32_confirmatory{suffix}_report.json"
+    path = args.out_json or (ROOT/"results"/f"local_3benchmarks_v32_confirmatory{suffix}_report.json")
+    ver = "3.3" if "v33" in path.stem else "3.2"
+    report = dict(version=ver, status="in_progress", test_seed=test_seed, seeds=seeds, n_steps=steps,
+                  quick=args.quick, source_sha256={**source_digests(),Path(__file__).name:digest(__file__)}, benchmarks={})
     streams = dict.fromkeys(benches,test_seed) if args.quick else confirmatory_seeds(test_seed)
     report["simultaneous_family"] = "All requested tasks, splits, model levels and contrasts, and four metrics, separately per estimator"
     for name in benches:

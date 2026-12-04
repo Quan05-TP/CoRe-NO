@@ -27,34 +27,49 @@ def validation_risks(statistics):
 
 
 @torch.no_grad()
-def calibrate_risk(model, validation_mse):
+def calibrate_risk(model, validation_mse, tau_mults=(1.0,)):
     """Evaluate a frozen checkpoint on validation profiles. Ties follow grid order."""
     initial = model.risk_coefficients.tolist()
+    has_tm = hasattr(model, "tau_mult")
+    init_tm = float(model.tau_mult.item()) if has_tm else 1.0
 
-    def evaluate(pair):
+    def evaluate(pair, tm):
         model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(pair))
+        if has_tm:
+            model.tau_mult.fill_(float(tm))
         mse, tail = validation_risks(validation_mse())
         objective = mse + (0.25 * tail if tail is not None else 0.)
         if not math.isfinite(objective):
             raise ValueError("Nonfinite validation risk in gate calibration")
-        return dict(gamma0=pair[0], gamma1=pair[1], val_mse=mse, val_tail_mse=tail,
+        return dict(gamma0=pair[0], gamma1=pair[1], tau_mult=float(tm), val_mse=mse, val_tail_mse=tail,
                     validation_mse=mse, objective=objective)
 
     was_training = model.training
     model.eval()
     try:
-        before = evaluate(initial)
+        before = evaluate(initial, init_tm)
         # Strict Theorem-2-safe grid: gamma0 >= 0 (epistemic probe variance),
         # gamma1 > 0 strictly (guarantees lim_{d_M -> inf} lambda_JS = 0 while
         # preventing ID-tail noise from picking huge gamma1 that crushes moderate OOD).
-        rows = [evaluate((a,b)) for a in (0., .015625, .0625, .25, 1.) for b in (.000625, .0025, .01, .04)]
+        tms = tuple(tau_mults) if has_tm else (1.0,)
+        rows = [
+            evaluate((a, b), tm)
+            for tm in tms
+            for a in (0., .015625, .0625, .25, 1.)
+            for b in (.000625, .0025, .01, .04)
+        ]
     finally:
         model.train(was_training)
         model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(initial))
+        if has_tm:
+            model.tau_mult.fill_(init_tm)
     best = min(rows, key=lambda row: row["objective"])
     selected = [best["gamma0"], best["gamma1"]]
     model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(selected))
+    if has_tm:
+        model.tau_mult.fill_(float(best["tau_mult"]))
     report = dict(method="frozen validation-only grid", gamma_before=initial, gamma_after=selected,
+                  tau_mult_after=float(best["tau_mult"]),
                   validation_mse_before=before["val_mse"], validation_mse_after=best["val_mse"],
                   baseline=before, candidates=rows, train_residual_mse=float(model.train_residual_mse))
     model.validation = {**getattr(model, "validation", {}), **report}
