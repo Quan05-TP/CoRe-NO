@@ -536,9 +536,10 @@ class CoReNO(CoReNOV2):
                 masks[m, lo:hi] = 0.0
                 masks[m] *= float(d) / float(d - (hi - lo))
         self.register_buffer("probe_masks", masks)
-        # Frozen zero-mean-centered anchored randomized-prior Epinet heads:
-        # sum_m tilde_f_m^(0) == 0 identically -> ZERO bias on mean prediction bar_R,
-        # while guaranteeing non-collapsing deterministic OOD variance v_epist at eval()!
+        # Frozen pre-saturation zero-mean-centered anchored randomized-prior Epinet heads:
+        # sum_m tilde_f_m^(0) == 0 identically in pre-saturation logit space (zero shift in
+        # the unsaturated linear limit; O(alpha_p) in general under tanh saturation), while
+        # providing non-collapsing deterministic eval()-mode probe dispersion v_epist.
         self.prior_scale = 0.04
         self.prior_probes = nn.ModuleList([
             nn.Sequential(nn.Conv1d(raw_local_ch, 16, 1), nn.Tanh(), nn.Conv1d(16, 1, 1))
@@ -687,8 +688,9 @@ class CoReNO(CoReNOV2):
         center = warped_mean + lam*raw_mean if self.use_ortho_proj else prior_mean
         psi = warped + lam*residual - center
         grid = mean + amp*psi
-        # Zero-bias tangential-normal gauge disentanglement (Proposition 1):
-        # cosine^2(<Delta_phi p, r>_w) has ZERO radial shrinkage bias on ||r||_w!
+        # Scale-invariant tangential-normal gauge disentanglement (Proposition 1):
+        # g_0 has exact zero radial shrinkage bias as eps -> 0+ (finite-eps radial derivative
+        # 2*eps*a^2/(D+eps)^2 >= 0 vanishes when D >> eps = 1e-8).
         delta_p = warped_proposal - prior
         dp_norm2 = (delta_p.square() * w).sum(-1)
         r_norm2 = (res_proposal.square() * w).sum(-1)

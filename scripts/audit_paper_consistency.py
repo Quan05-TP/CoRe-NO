@@ -48,7 +48,7 @@ class _MemDir:
 
 
 def _norm(text: str) -> str:
-    return text.replace("\r\n", "\n").rstrip("\n")
+    return text.replace("\r\n", "\n")
 
 
 def exact_f1(d: dict, prefix: str) -> float:
@@ -222,11 +222,11 @@ def audit_all() -> int:
         check("1.5\\times 10^{-3}" in tex, "Paper hyperparam table lists accurate lr=1.5e-3 for 1D/2D/Local PDE trainers")
         check("tab_pdebench_2d" in tex, "Paper main.tex includes Official PDEBench 2D table")
 
-    # Zero stale "blind" / ">98%" overclaim wording across all public paper/table/report/loader artifacts
+    # Zero stale "blind" / ">98%" overclaim wording across ALL public paper/table/report/loader artifacts
     stale_targets = [
         ROOT / "paper" / "main.tex",
-        ROOT / "paper" / "tables" / "tab_app_pdebench.tex",
-        ROOT / "paper" / "tables" / "tab_app_local.tex",
+        *sorted((ROOT / "paper" / "tables").glob("*.tex")),
+        ROOT / "paper" / "scripts" / "generate_latex_tables.py",
         ROOT / "ICML_CoReNO_v33_Master_Report.md",
         ROOT / "pdebench_official" / "run_pdebench_2d_v33.py",
     ]
@@ -238,9 +238,9 @@ def audit_all() -> int:
             for ph in stale_phrases:
                 if ph in txt:
                     found_stale.append(f"{spath.name}: '{ph}'")
-    check(len(found_stale) == 0, f"Zero stale blind/leakage wording across paper, tables, report & 2D loader (found: {found_stale})")
+    check(len(found_stale) == 0, f"Zero stale blind/leakage wording across paper, all tables, generator, report & 2D loader (found: {found_stale})")
 
-    # Mandatory PDF verification (fails immediately if PDF is missing or pagination drifts!)
+    # Mandatory PDF + Build Log verification (fails immediately if missing, pagination drifts, or TeX errors/overfulls exist!)
     pdf_p = ROOT / "paper" / "main.pdf"
     check(pdf_p.is_file(), "Compiled manuscript paper/main.pdf exists (mandatory)")
     if pdf_p.is_file():
@@ -248,8 +248,15 @@ def audit_all() -> int:
         doc = pymupdf.open(str(pdf_p))
         p8 = doc[7].get_text("text")
         p9 = doc[8].get_text("text")
-        check("Impact Statement" not in p8 and "Impact Statement" in p9 and len(doc) == 18,
-              f"Paper main.pdf has EXACT 8-page main body (Impact Statement starts on Page 9; total={len(doc)} pages)")
+        check("Conclusion." in p8 and "Impact Statement" not in p8 and "Impact Statement" in p9 and len(doc) == 18,
+              f"Paper main.pdf has EXACT 8-page main body (Conclusion on Page 8, Impact Statement on Page 9; total={len(doc)} pages)")
+    log_p = ROOT / "paper" / "main.log"
+    check(log_p.is_file(), "XeLaTeX build log paper/main.log exists (mandatory)")
+    if log_p.is_file():
+        log_lines = log_p.read_text(encoding="utf-8", errors="ignore").splitlines()
+        n_err = sum(1 for ln in log_lines if ln.startswith("!"))
+        n_ovf = sum(1 for ln in log_lines if "Overfull" in ln)
+        check(n_err == 0 and n_ovf == 0, f"XeLaTeX build log clean: errors={n_err}, overfull={n_ovf}")
 
     if errors:
         print(f"\n[AUDIT FAILED] {len(errors)} discrepancies found!")

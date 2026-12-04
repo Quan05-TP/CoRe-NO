@@ -10,8 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
 OUT = ROOT / "paper" / "tables"
-if not OUT.exists():
-    OUT.mkdir(parents=True, exist_ok=True)
 
 
 def exact_f1(d: dict, prefix: str) -> float:
@@ -603,6 +601,7 @@ def gen_tab3_local():
 
 
 if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
     gen_tab1_pdebench()
     gen_tab3_local()
     if list((RES / "lake_v2" / "nested_v33").glob("*/stage5_cluster_bootstrap_v33_report.json")):

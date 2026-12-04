@@ -220,8 +220,8 @@ def build_fig1_framework():
     ax_c1.set_ylabel("$\\lambda_{\\mathrm{JS}}$", fontsize=7.0, labelpad=1)
 
     draw_box(ax, 0.558, 0.472, 0.188, 0.075,
-             "$\\lambda_{\\mathrm{JS}}=\\frac{\\widehat{S}}{\\widehat{S}+\\gamma_0 v+\\gamma_1 s_{\\mathrm{tr}}^2[d_M-\\tau_{\\mathrm{m}}\\sqrt{\\tau}]_+^2}$\nVal-only tail-aware ($\\gamma_1>0$)",
-             fc="#F5F3FF", ec="#7C3AED", fontsize=6.8, lw=1.05)
+             "$\\lambda_{\\mathrm{JS}}=\\frac{\\widehat{S}}{\\widehat{S}+\\gamma_0 v+\\gamma_1 s_{\\mathrm{tr}}^2[d_M-\\tau_{\\mathrm{m}}\\sqrt{\\tau}]_+^2+10^{-10}}$\nVal-only tail-aware ($\\gamma_1>0$)",
+             fc="#F5F3FF", ec="#7C3AED", fontsize=6.4, lw=1.05)
 
     # PANEL d
     gx, gy, gw, gh = 0.032, 0.118, 0.064, 0.210
