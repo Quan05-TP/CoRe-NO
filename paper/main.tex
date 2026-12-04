@@ -101,11 +101,11 @@ Data-driven neural operators such as FNO \citep{li2021fno} and DeepONet \citep{l
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/fig1_coreno_framework.pdf}
-  \vspace{-1.1em}
-  \caption{\textbf{CoRe-NO v3.3 methodological framework.} (\textbf{a})~Strictly causal forcing, symmetry-invariant descriptors, nested 4-fold OOF physical priors $p$, and training-fold standardized hysteresis $\tilde{h}$. (\textbf{b})~1D $C^1$ and 2D piecewise-$C^1$ lower-triangular rational-quadratic spline maps ($\det D\Phi\!>\!0$ a.e., active-support lake masking) pull inputs to canonical coordinates for DepthFNO/FNO2D + pre-saturation centered anchored Epinet probes and continuous/warped readout ($64\!\to\!1024$ 1D; $32^2\!\to\!128^2$ 2D). (\textbf{c})~Minimax scalar shrinkage gate $\lambda_{\mathrm{JS}}(x)$ combines Epinet variance $v$ with Mahalanobis excess $[d_M-\tau_{\mathrm{m}}\sqrt{\tau}]_+^2$ under validation-only calibration ($\gamma_1\!>\!0$). (\textbf{d})~Gauge-consistent orthogonal decomposition $P_0 h = h-\ip{h}{1}$ unifies closed ($F\!\equiv\!0$) and open-flux tasks, regularized by the scale-invariant tangential-normal gauge (Prop.~\ref{prop:gauge_bias}). (\textbf{e})~Zero-leakage 1D+2D PDEBench (incl.\ \texttt{2D\_rdb} 1,000$\to$81 IC dedup) and 5-fold entity-isolated Lake evaluation.}
+  \includegraphics[width=0.73\textwidth]{figures/fig1_coreno_framework.pdf}
+  \vspace{-1.2em}
+  \caption{\textbf{CoRe-NO v3.3 framework.} (\textbf{a})~Causal forcing, invariant descriptors, nested 4-fold OOF priors $p$, and standardized hysteresis $\tilde{h}$. (\textbf{b})~1D $C^1$ / 2D piecewise-$C^1$ lower-triangular spline maps ($\det D\Phi\!>\!0$ a.e., active-support masking) + DepthFNO/FNO2D, pre-saturation centered Epinet probes, and $64\!\to\!1024$ / $32^2\!\to\!128^2$ readout. (\textbf{c})~Minimax shrinkage $\lambda_{\mathrm{JS}}(x)$ with Mahalanobis excess $[d_M-\tau_{\mathrm{m}}\sqrt{\tau}]_+^2$ ($\gamma_1\!>\!0$). (\textbf{d})~Orthogonal conservation-flux assembly $P_0 h=h-\ip{h}{1}$ and tangential-normal gauge (Prop.~\ref{prop:gauge_bias}). (\textbf{e})~Zero-leakage 1D+2D PDEBench (\texttt{2D\_rdb} 1,000$\to$81 IC dedup) and 5-fold Lake evaluation.}
   \label{fig:framework}
-  \vspace{-0.7em}
+  \vspace{-0.9em}
 \end{figure*}
 
 \paragraph{Contributions.} We unify 1D/2D canonical PDEs and geophysical thermal inversion as \emph{conservation-consistent pullback residual learning}:
@@ -123,7 +123,7 @@ Data-driven neural operators such as FNO \citep{li2021fno} and DeepONet \citep{l
 
 Let $\Omega = [0,1]^D$ ($D\!\in\!\{1,2\}$) carry a sample-dependent nonnegative quadrature measure $w$ ($\sum_i w_i = 1$) inducing $\ip{a}{b}=\sum_i w_i a_i b_i$ and $\normw{a}=\sqrt{\ip{a}{a}}$; zero-weight nodes (e.g., below a lake's maximum depth $H$) form an equivalence class. At target time $t_0$, the learner observes strictly causal inputs $x = (F_{\le t_0}, u_0, z_{\mathrm{stat}}, s_{\mathrm{sup}}, p(\cdot,x), \tilde{h})$, where $p$ is a coarse physical prior cross-fitted strictly on out-of-fold (OOF) training entities and $\tilde{h}$ are training-fold standardized hysteresis features. The goal is to predict $u(s,x)$ on arbitrary continuous query grids $s\in\Omega$ while preserving integral invariants and calibrated OOD generalization.
 
-\paragraph{Related Work.} Neural operators—FNO \citep{li2021fno}, DeepONet \citep{lu2021deeponet}, and general operator frameworks \citep{kovachki2023neural}—learn resolution-agnostic maps, while Geo-FNO \citep{li2023geofno} deforms irregular domains; our 1D/2D splines instead perform \emph{invertible sample-conditioned front registration} coupled with an OOF prior and risk gate. Physics-guided models include PINNs \citep{raissi2019pinn}, process-guided lake networks \citep{read2019pgl}, APHYNITY \citep{yin2021aphynity}, and ProbConserv \citep{hansen2023probconserv}. Unlike prior hybrids, CoRe-NO v3.3 combines exact 1D/2D triangular spline warps, scale-invariant tangential-normal gauge disentanglement, anchored Epinet uncertainty \citep{osband2023epistemic}, out-of-sample minimax shrinkage, and nested OOF cross-fitting \citep{chernozhukov2018dml}.
+\paragraph{Related Work.} Neural operators—FNO \citep{li2021fno}, DeepONet \citep{lu2021deeponet}, and general operator frameworks \citep{kovachki2023neural}—learn resolution-agnostic maps, while Geo-FNO \citep{li2023geofno} deforms irregular geometries; our splines instead perform \emph{invertible sample-conditioned front registration} coupled with an OOF prior and risk gate. Physics-guided models include PINNs \citep{raissi2019pinn}, process-guided lake networks \citep{read2019pgl}, APHYNITY \citep{yin2021aphynity}, and ProbConserv \citep{hansen2023probconserv}. CoRe-NO v3.3 unites 1D/2D spline warps, tangential-normal gauge disentanglement, anchored Epinet uncertainty \citep{osband2023epistemic}, minimax shrinkage, and nested OOF cross-fitting \citep{chernozhukov2018dml}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Method and Theoretical Guarantees}
@@ -144,10 +144,10 @@ Let $f_t(s) = \mathbf{1}_{s \le t}$ for $t \in [a,b] \subset (0,1)$. Any fixed $
 
 \paragraph{Scale-Invariant Tangential-Normal Gauge Disentanglement.} Penalizing raw residual energy $\lambda_{\mathrm{act}}\normw{r}^2$ resolves warp--residual ambiguity only by introducing radial shrinkage gradient $2\lambda_{\mathrm{act}} r$ that biases valid OOF corrections on smooth PDEs. Let $\Delta_p = p\circ\Phi_0 - p$ denote the tangent displacement produced by coordinate warping and $r = \bar{r}_{\mathrm{lag}}$ the additive residual. We replace raw-norm shrinkage with the scale-matched \emph{tangential-normal gauge}:
 \begin{equation}
-  \mathcal{L}_{\mathrm{gauge}} = \lambda_{\mathrm{act}}\,s_{\mathrm{loss}}\,\E\!\left[\tfrac{1}{2}\,g_\varepsilon(r) + \normw{\Phi_0 - \mathrm{id}}^2 + \tfrac{1}{4}\normw{\Delta(\Phi_0-\mathrm{id})}^2\right],
+  \mathcal{L}_{\mathrm{gauge}} \!=\! \lambda_{\mathrm{act}} s_{\mathrm{loss}} \E\!\left[\tfrac{1}{2}g_\varepsilon(r) \!+\! \normw{\Phi_0\!-\!\mathrm{id}}^2 \!+\! \tfrac{1}{4}\normw{\Delta\Phi_0}^2\right],
   \label{eq:gauge_loss}
 \end{equation}
-where $g_\varepsilon(r) = \ip{\Delta_p}{r}^2 / (\normw{\Delta_p}^2\normw{r}^2 + \varepsilon)$, $\Delta(\Phi_0-\mathrm{id})$ denotes discrete spatial differences of warp displacement, $\lambda_{\mathrm{act}}\!=\!0.003$, $\varepsilon\!=\!10^{-8}$ in production, and $s_{\mathrm{loss}} = \mathrm{clip}(\min(\sigma_r, s_{\mathrm{tr}}^2/(2\beta)), 10^{-4}, 2.0)$ matches the Huber field-loss scale.
+where $g_\varepsilon(r) = \ip{\Delta_p}{r}^2 / (\normw{\Delta_p}^2\normw{r}^2 + \varepsilon)$, $\Delta\Phi_0$ denotes spatial differences of $\Phi_0-\mathrm{id}$, $\lambda_{\mathrm{act}}\!=\!0.003$, $\varepsilon\!=\!10^{-8}$, and $s_{\mathrm{loss}} = \mathrm{clip}(\min(\sigma_r, s_{\mathrm{tr}}^2/(2\beta)), 10^{-4}, 2.0)$.
 \begin{proposition}[Zero-Bias Radial Limit \& Finite-$\varepsilon$ Bound]
 \label{prop:gauge_bias}
 For any nonzero $\Delta_p, r \in L^2(w)$, the limiting functional $g_0(r) = \ip{\Delta_p}{r}^2 / (\normw{\Delta_p}^2 \normw{r}^2)$ is scale-invariant ($g_0(cr)=g_0(r)$ for $c>0$) and satisfies Euler's radial orthogonality identity $\ip{r}{\nabla_w g_0(r)} \equiv 0$. Under finite smoothing $\varepsilon>0$, the exact radial derivative is $\ip{r}{\nabla_w g_\varepsilon(r)} = 2\varepsilon\,\ip{\Delta_p}{r}^2 / (\normw{\Delta_p}^2\normw{r}^2 + \varepsilon)^2 \ge 0$, vanishing as $\varepsilon\!\to\!0^+$ ($<10^{-13}$ at $\varepsilon\!=\!10^{-16}$) and negligible whenever $\normw{\Delta_p}\normw{r} \gg \sqrt{\varepsilon}=10^{-4}$.
@@ -208,11 +208,11 @@ Let $\phi_x:[0,1]\!\to\![0,1]$ be a strictly increasing $C^1$ rational-quadratic
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.91\textwidth]{figures/fig2_theory_and_pdebench.pdf}
-  \vspace{-1.1em}
-  \caption{\textbf{Theory verification and Official Causal PDEBench 1D + 2D v3.3 frontiers.} (\textbf{a})~Theorem~\ref{thm:transport} sweep ($K\!\in\!\{2,4,8,12\}$): Pullback-FNO cuts RMSE $2.06\times$ vs.\ Eulerian-FNO at $K\!=\!12$ (slope $-0.271$ vs.\ $-0.132$), alongside verified fp64 invariants (1D closed/open $1.1/1.4\!\times\!10^{-16}$, 2D conservation $<10^{-14}$, gauge limit $<10^{-13}$ at $\varepsilon\!=\!10^{-16}$). (\textbf{b})~Official 1D PDEBench v3.3 \texttt{coarse64}$\to$1024 frontier: CoRe-NO v3.3 drops DiffSorp $-13.7\%$ vs.\ v3.2, sweeps 100\% of external baselines, and reverses \texttt{Abl\_wo\_Action} on \texttt{coarse64} Burgers ($^*$). (\textbf{c})~Official 2D PDEBench v3.3 (\texttt{2D\_rdb}, $32^2\!\to\!128^2$ OOD-Joint) accuracy vs.\ 2D mass conservation: CoRe-NO 2D achieves $2.7\!\times\!10^{-8}$ conservation (55,500$\times$–176,100$\times$ tighter than non-projected models) while sweeping all external 2D baselines, \texttt{Abl2D\_wo\_Warp}, and \texttt{Abl2D\_wo\_Action}.}
+  \includegraphics[width=0.89\textwidth]{figures/fig2_theory_and_pdebench.pdf}
+  \vspace{-1.2em}
+  \caption{\textbf{Theory verification and Official PDEBench 1D + 2D v3.3 frontiers.} (\textbf{a})~Theorem~\ref{thm:transport} sweep ($K\!\in\!\{2,4,8,12\}$): Pullback-FNO cuts RMSE $2.06\times$ vs.\ Eulerian-FNO at $K\!=\!12$ (slope $-0.271$ vs.\ $-0.132$) with fp64 invariants (1D $1.1/1.4\!\times\!10^{-16}$, 2D $<10^{-14}$, gauge limit $<10^{-13}$ at $\varepsilon\!=\!10^{-16}$). (\textbf{b})~1D PDEBench v3.3 \texttt{coarse64}$\to$1024: DiffSorp $-13.7\%$ vs.\ v3.2, 100\% external sweep, reverses \texttt{Abl\_wo\_Action} on \texttt{coarse64} Burgers ($^*$). (\textbf{c})~2D PDEBench v3.3 (\texttt{2D\_rdb}, $32^2\!\to\!128^2$ OOD-Joint): $2.7\!\times\!10^{-8}$ 2D conservation ($55,500\times$–$176,100\times$ tighter) while sweeping external 2D baselines, \texttt{Abl2D\_wo\_Warp}, and \texttt{Abl2D\_wo\_Action}.}
   \label{fig:theory_pdebench}
-  \vspace{-0.7em}
+  \vspace{-0.9em}
 \end{figure*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -251,11 +251,11 @@ Table~\ref{tab:pdebench2d} and Figure~\ref{fig:theory_pdebench}(c) confirm genui
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/fig3_lake_ood_forest.pdf}
-  \vspace{-1.1em}
-  \caption{\textbf{GlobalLakeBench-13K v3.3 complete 13-model evaluation (zero missing ablations).} (\textbf{a})~2.5$^\circ$ cell cluster 95\% CIs on \texttt{loco\_europe} (Tier-1 RMSE, 121 groups / 35 cells; single-rounded directly from CSVs), including both \texttt{Abl\_wo\_Warp} and \texttt{Abl\_wo\_OrthoProj}: CoRe-NO v3.3 wins significantly ($^*$) vs.\ \texttt{DeepONet-PR}, \texttt{APHYNITY-FP}, and physics priors, with $-0.063^\circ$C (CI crossing zero) on Tier-1 and $-0.186^\circ$C$^*$ on All-Lake vs.\ \texttt{FNO-PR}. (\textbf{b})~Complete 5-fold stacked OOF (13,209 groups) vs.\ spatial OOD across all 10 neural comparators/ablations: CoRe-NO beats \texttt{Abl\_wo\_OrthoProj} stacked ($-0.020^\circ$C$^*$) and \texttt{Abl\_wo\_Action} on \texttt{loco\_southhem} ($-0.115^\circ$C$^*$).}
+  \includegraphics[width=0.73\textwidth]{figures/fig3_lake_ood_forest.pdf}
+  \vspace{-1.2em}
+  \caption{\textbf{GlobalLakeBench-13K v3.3 complete 13-model evaluation (zero missing ablations).} (\textbf{a})~2.5$^\circ$ cell cluster 95\% CIs on \texttt{loco\_europe} (Tier-1 RMSE, 121 grps / 35 cells; CSV single-rounded): significant wins ($^*$) vs.\ \texttt{DeepONet-PR}, \texttt{APHYNITY-FP}, and priors, with $-0.063^\circ$C Tier-1 (CI crossing zero) and $-0.186^\circ$C$^*$ All-Lake vs.\ \texttt{FNO-PR}. (\textbf{b})~5-fold stacked OOF (13,209 grps) vs.\ spatial OOD across all 10 neural comparators/ablations: wins vs.\ \texttt{Abl\_wo\_OrthoProj} stacked ($-0.020^\circ$C$^*$) and \texttt{Abl\_wo\_Action} on \texttt{loco\_southhem} ($-0.115^\circ$C$^*$).}
   \label{fig:lake_ood}
-  \vspace{-0.7em}
+  \vspace{-0.9em}
 \end{figure*}
 
 \input{tables/tab2_lake}
