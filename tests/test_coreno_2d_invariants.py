@@ -142,6 +142,7 @@ def test_2d_model_factory_and_single_switch_parity():
         "Abl2D_wo_OrthoProj",
         "FNO2D_PriorResidual",
         "FNO2D_PriorResidual_FineGrid",
+        "Transolver2D_PriorResidual",
         "APHYNITY2D_FullPrior",
         "DeepONet2D_PriorResidual",
     )
@@ -162,4 +163,71 @@ def test_2d_model_factory_and_single_switch_parity():
         alt = make_model_2d(sw, **kw).to(dev).eval()
         assert base.state_dict().keys() == alt.state_dict().keys()
         assert all(torch.equal(a, b) for a, b in zip(base.state_dict().values(), alt.state_dict().values()))
-    print("[PASS] All 10 2D models forward/backward + all-5 factory switch state-dict parity OK")
+    print("[PASS] All 11 2D models (incl. Transolver2D_PriorResidual) forward/backward + all-5 switch parity OK")
+
+
+def test_2d_global_c1_seam_continuity_active_heads_and_multichannel():
+    """Verify v4.0 global C^1 continuity of d(phi_y)/dx across EVERY interior control seam x_j,
+    strictly non-zero Step-0 gradients on 2D continuous Fourier head & Eulerian dual-path,
+    and exact fp64 2-channel conservation (for 2D_diff-react).
+    """
+    torch.manual_seed(404)
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    # 1. Global C^1 seam continuity of d(phi_y)/dx across all Kc-2 interior control seams
+    B, n_knots, Kc = 3, 10, 6
+    x_logits = torch.randn(B, n_knots - 1, device=dev, dtype=torch.float64) * 2.5
+    y_table = torch.randn(B, Kc, n_knots - 1, device=dev, dtype=torch.float64) * 2.5
+    seams = torch.arange(1, Kc - 1, device=dev, dtype=torch.float64) / (Kc - 1)
+    qy = torch.linspace(0.15, 0.85, len(seams), device=dev, dtype=torch.float64).unsqueeze(0).expand(B, -1)
+    grads_x = []
+    for delta in (-1e-8, 1e-8):
+        qx = (seams + delta).unsqueeze(0).expand(B, -1).clone().requires_grad_(True)
+        _, eta = triangular_diffeo_2d_points(x_logits, y_table, qx, qy, inverse=False)
+        gx, = torch.autograd.grad(eta.sum(), qx)
+        grads_x.append(gx)
+    max_seam_jump = (grads_x[0] - grads_x[1]).abs().max().item()
+    assert max_seam_jump < 1e-5, f"2D Cubic Hermite map failed global C^1 continuity at seams: jump={max_seam_jump}"
+
+    # 2. Strictly non-zero Step-0 gradients on coord_head, cont_gate, eul_probes, eul_mix, dw3, local_gate
+    m = CoReNO2D(
+        static_dim=6, support_dim=8, phys_ch=4, out_ch=2, d=16, grid_size=16,
+        n_knots=8, n_cond_x=4, conserved_zero_moment=False, cell_centered=True,
+    ).double().to(dev)
+    m.fit_support_and_stats(
+        torch.randn(64, 6, device=dev, dtype=torch.float64),
+        torch.randn(64, 8, device=dev, dtype=torch.float64),
+    )
+    u0 = torch.randn(2, 2, 16, 16, device=dev, dtype=torch.float64)
+    phys = torch.randn(2, 4, 16, 16, device=dev, dtype=torch.float64)
+    st = torch.randn(2, 6, device=dev, dtype=torch.float64)
+    sup = torch.randn(2, 8, device=dev, dtype=torch.float64)
+    y = torch.randn(2, 2, 16, 16, device=dev, dtype=torch.float64)
+    out = m(u0, phys, st, sup, query_shape=(32, 32))
+    loss = compute_coreno_2d_loss(out, y)
+    loss.backward()
+    assert m.coord_head.weight.grad.abs().sum().item() > 0, "2D coord_head deadlocked!"
+    assert m.cont_gate.grad.abs().item() > 0, "2D cont_gate deadlocked!"
+    assert m.blocks[0].blk.slice_proj.weight.grad.abs().sum().item() > 0, "2D canonical PhysicsAttention[0] deadlocked!"
+    assert m.blocks[1].dw3.weight.grad.abs().sum().item() > 0, "2D dw3 deadlocked!"
+    assert m.blocks[1].local_gate.grad.abs().sum().item() > 0, "2D local_gate deadlocked!"
+    assert m.blocks[2].blk.slice_proj.weight.grad.abs().sum().item() > 0, "2D canonical PhysicsAttention[2] deadlocked!"
+
+    # 3. Exact 2-channel fp64 open-flux conservation (<1e-14) on both 16x16 and 32x32
+    m.eval()
+    with torch.no_grad():
+        out_eval = m(u0, phys, st, sup, query_shape=(32, 32))
+        wc = quadrature_weights_2d(16, 16, cell_centered=True, device=dev, dtype=torch.float64)
+        wf = quadrature_weights_2d(32, 32, cell_centered=True, device=dev, dtype=torch.float64)
+        p_mean = (phys[:, :2] * wc).sum(dim=(-2, -1))
+        expected = p_mean + out_eval["lambda_sup"].unsqueeze(-1) * out_eval["delta_flux"]
+        err_c = ((out_eval["u_grid"] * wc).sum(dim=(-2, -1)) - expected).abs().max().item()
+        err_f = ((out_eval["u_query"] * wf).sum(dim=(-2, -1)) - expected).abs().max().item()
+        assert err_c < 1e-14 and err_f < 1e-14, f"2-channel 2D conservation error: c={err_c}, f={err_f}"
+        # Excess-variance floor calibration removes ID shrinkage cleanly
+        m.fit_epistemic_baseline(out_eval["v_epist"])
+        assert m.train_epist_median.item() > 0
+        m.var_floor_mult.fill_(1.0)
+        out_vf = m(u0, phys, st, sup)
+        assert (out_vf["lambda_sup"] >= out_eval["lambda_sup"] - 1e-12).all()
+    print(f"[PASS] 2D Global C^1 seam jump={max_seam_jump:.2e}, active heads/gates, 2-ch conservation err=({err_c:.2e}, {err_f:.2e})")

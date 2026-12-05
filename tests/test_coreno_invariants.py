@@ -663,6 +663,57 @@ def test_v32_local_builders_and_training_protocol(monkeypatch):
                 assert r["models"]["CoReNO"]["gate_reliability"][13][split]["entity_summary"]["n"]==4
 
 
+def test_v40_dual_path_excess_gate_and_transolver():
+    """Verify v4.0 1D dual-path non-zero step-0 gradients, excess-variance gate, and Transolver_PriorResidual."""
+    torch.manual_seed(401)
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    kw = dict(forcing_ch=4, static_dim=18, support_dim=6, phys_ch=4, hyst_dim=6, d=32, nz=16, dilations=(1, 2), ic_channel=True)
+    m = make_model("CoReNO", **kw).double().to(dev)
+    m.fit_support_and_stats(
+        torch.randn(64, 18, device=dev, dtype=torch.float64),
+        torch.randn(64, 6, device=dev, dtype=torch.float64),
+    )
+    f = torch.randn(4, 8, 4, device=dev, dtype=torch.float64)
+    st = torch.randn(4, 18, device=dev, dtype=torch.float64)
+    sup = torch.randn(4, 6, device=dev, dtype=torch.float64)
+    pg = torch.randn(4, 16, 4, device=dev, dtype=torch.float64)
+    ph = torch.randn(4, 6, device=dev, dtype=torch.float64)
+    sq = torch.linspace(0, 1, 32, device=dev, dtype=torch.float64).expand(4, -1)
+    yq = torch.randn(4, 32, device=dev, dtype=torch.float64)
+    mk = torch.ones_like(yq)
+
+    out = m(f, st, sup, pg, ph, s_query=sq)
+    loss = compute_coreno_loss(out, sq, yq, mk, use_multitask=False)
+    loss.backward()
+    assert m.blocks[0].diff_weight.grad.abs().sum().item() > 0, "1D spectral local stencil deadlocked!"
+    assert m.blocks[1].net[0].weight.grad.abs().sum().item() > 0, "1D canonical pointwise FFN deadlocked!"
+    assert m.warp_head[-1].weight.grad.abs().sum().item() > 0, "1D regularized warp_head deadlocked!"
+
+    m.eval()
+    with torch.no_grad():
+        o0 = m(f, st, sup, pg, ph, s_query=sq)
+        m.fit_epistemic_baseline(o0["v_epist"])
+        assert m.train_epist_median.item() > 0
+        m.var_floor_mult.fill_(1.0)
+        o1 = m(f, st, sup, pg, ph, s_query=sq)
+        assert (o1["lambda_sup"] >= o0["lambda_sup"] - 1e-12).all()
+        # Far-OOD fallback still holds with var_floor_mult=1.0
+        sup_far = torch.full_like(sup, 1e11)
+        ofar = m(f, st * 50.0, sup_far, pg, ph, s_query=sq)
+        assert ofar["lambda_sup"].max().item() < 1e-12
+        assert (ofar["u_grid"] - pg[..., 0]).abs().max().item() < 1e-12
+
+    # Transolver_PriorResidual forward/backward + arbitrary query shape
+    tr = make_model("Transolver_PriorResidual", **kw).to(dev)
+    tr.fit_support_and_stats(torch.randn(32, 18, device=dev), torch.randn(32, 6, device=dev))
+    ot = tr(f.float(), st.float(), sup.float(), pg.float(), ph.float(), s_query=sq.float())
+    assert ot["u_grid"].shape == (4, 16) and ot["u_query"].shape == (4, 32)
+    lt = compute_coreno_loss(ot, sq.float(), yq.float(), mk.float(), use_multitask=False)
+    lt.backward()
+    assert torch.isfinite(lt).item()
+    print("[PASS] v4.0 1D Dual-Path, Excess-Variance Gate, Far-OOD Fallback, and Transolver_PriorResidual OK")
+
+
 if __name__ == "__main__":
     test_v31_hysteresis_probes_and_action()
     test_v3_geometry_and_risk()

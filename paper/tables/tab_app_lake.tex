@@ -1,41 +1,41 @@
 \begin{table}[ht]
-\caption{GlobalLakeBench-13K v3.3 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 entity-isolated outer folds, the stacked 13,209-group OOF partition, and both spatial LOCO suites (2.5$^\circ$ weather-cell cluster 95\% CIs).}
+\caption{GlobalLakeBench-13K v4.0 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 entity-isolated outer folds, the stacked 13,209-group OOF partition, and both spatial LOCO suites on a single unified host cache (2.5$^\circ$ weather-cell cluster 95\% CIs).}
 \label{tab:app_lake_primary}
 \centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccc}
 \toprule
 Suite & Groups & Tier-1 & Cells & \texttt{ens3} CoReNO / FNO-PR & \texttt{ens3} $\Delta$ [Cluster 95\% CI] & \texttt{s13} CoReNO / FNO-PR & \texttt{s13} $\Delta$ [Cluster 95\% CI] & Win\% (\texttt{ens3}) \\
 \midrule
-\texttt{outer0} & 2,577 & 1,051 & 107 & 2.1101 / 2.0998 & +0.0103 [-0.0110,+0.0323] tie & 2.1918 / 2.1689 & +0.0229 [-0.0034,+0.0520] tie & 46.9\% \\
-\texttt{outer1} & 2,662 & 1,086 & 95 & 2.2067 / 2.1758 & +0.0310 [+0.0142,+0.0444] LOSS* & 2.3252 / 2.2636 & +0.0616 [+0.0167,+0.1003] LOSS* & 43.0\% \\
-\texttt{outer2} & 2,706 & 1,079 & 106 & 2.1900 / 2.1653 & +0.0247 [+0.0024,+0.0466] LOSS* & 2.2806 / 2.2518 & +0.0288 [-0.0034,+0.0561] tie & 46.7\% \\
-\texttt{outer3} & 2,622 & 1,051 & 107 & 2.1212 / 2.1063 & +0.0150 [-0.0067,+0.0437] tie & 2.2170 / 2.2076 & +0.0094 [-0.0304,+0.0578] tie & 47.4\% \\
-\texttt{outer4} & 2,642 & 1,058 & 100 & 2.1094 / 2.1078 & +0.0015 [-0.0174,+0.0338] tie & 2.1922 / 2.1994 & -0.0073 [-0.0365,+0.0266] tie & 45.9\% \\
+\texttt{outer0} & 2,577 & 1,051 & 107 & 2.1019 / 2.1058 & -0.0039 [-0.0306,+0.0204] tie & 2.1886 / 2.1816 & +0.0071 [-0.0241,+0.0336] tie & 48.7\% \\
+\texttt{outer1} & 2,662 & 1,086 & 95 & 2.2051 / 2.1773 & +0.0278 [+0.0062,+0.0477] LOSS* & 2.2860 / 2.2564 & +0.0296 [-0.0223,+0.0823] tie & 44.0\% \\
+\texttt{outer2} & 2,706 & 1,079 & 106 & 2.1789 / 2.1663 & +0.0126 [-0.0097,+0.0366] tie & 2.2701 / 2.2683 & +0.0018 [-0.0317,+0.0394] tie & 50.0\% \\
+\texttt{outer3} & 2,622 & 1,051 & 107 & 2.1278 / 2.1136 & +0.0141 [-0.0092,+0.0448] tie & 2.2292 / 2.2101 & +0.0191 [-0.0091,+0.0542] tie & 45.2\% \\
+\texttt{outer4} & 2,642 & 1,058 & 100 & 2.0977 / 2.0937 & +0.0040 [-0.0161,+0.0316] tie & 2.1851 / 2.1812 & +0.0038 [-0.0240,+0.0339] tie & 46.8\% \\
 \midrule
-\texttt{all\_outer\_folds} & 13,209 & 5,325 & 207 & 2.1481 / 2.1314 & +0.0166 [+0.0087,+0.0266] LOSS* & 2.2420 / 2.2187 & +0.0233 [+0.0099,+0.0384] LOSS* & 46.0\% \\
+\texttt{all\_outer\_folds} & 13,209 & 5,325 & 207 & 2.1428 / 2.1318 & +0.0110 [+0.0033,+0.0210] LOSS* & 2.2323 / 2.2200 & +0.0123 [-0.0028,+0.0281] tie & 46.9\% \\
 \midrule
-\texttt{loco\_europe} & 1,253 & 121 & 35 & 2.6805 / 2.7433 & -0.0628 [-0.1646,+0.0211] tie & 2.7767 / 2.8303 & -0.0536 [-0.2383,+0.0806] tie & 45.5\% \\
-\texttt{loco\_southhem} & 129 & 58 & 17 & 1.8494 / 1.8762 & -0.0269 [-0.2051,+0.1711] tie & 1.9832 / 1.9719 & +0.0113 [-0.1703,+0.1601] tie & 55.2\% \\
+\texttt{loco\_europe} & 1,253 & 121 & 35 & 2.6139 / 2.7079 & -0.0941 [-0.1812,-0.0017] WIN* & 2.6969 / 2.8699 & -0.1729 [-0.3265,-0.0108] WIN* & 55.4\% \\
+\texttt{loco\_southhem} & 129 & 58 & 17 & 1.9413 / 1.8348 & +0.1065 [-0.0680,+0.2572] tie & 1.9753 / 1.9292 & +0.0460 [-0.1641,+0.2210] tie & 39.7\% \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{GlobalLakeBench-13K v3.3 Full-Entity Support-Gate Reliability Audit across all 564,269 held-out profiles (seed 13 detailed + 3-seed $\lambda_{\mathrm{JS}}$ mean range; zero 16,384 truncation).}
+\caption{GlobalLakeBench-13K v4.0 Full-Entity Support-Gate Reliability Audit across all 564,269 held-out profiles (seed 13 detailed + 3-seed $\lambda_{\mathrm{JS}}$ mean range; calibrated $(\gamma_0,\gamma_1,\tau_{\mathrm{m}},\eta_v)$).}
 \label{tab:app_lake_gate}
-\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
+\centering\scriptsize\setlength{\tabcolsep}{2.7pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccccc}
 \toprule
-Suite & Test Profiles & Entities & $\lambda_{\mathrm{JS}}$ Mean (3-seed) & p05 & p50 & Calibrated $(\gamma_0,\gamma_1,\tau_{\mathrm{m}})$ & $\rho(1\!-\!\lambda, d_M)$ (Prof) & $\rho(1\!-\!\lambda, \text{Gain})$ (Ent) \\
+Suite & Test Profiles & Entities & $\lambda_{\mathrm{JS}}$ Mean (3-seed) & p05 & p50 & Calibrated $(\gamma_0,\gamma_1,\tau_{\mathrm{m}},\eta_v)$ & $\rho(1\!-\!\lambda, d_M)$ (Prof) & $\rho(1\!-\!\lambda, \text{Gain})$ (Ent) \\
 \midrule
-\texttt{outer0} & 91,831 & 2,496 & 0.9711 [0.9648,0.9711] & 0.8746 & 0.9912 & (1, 0.000625, 1) & +0.235 & -0.209 \\
-\texttt{outer1} & 92,139 & 2,583 & 0.9692 [0.9611,0.9749] & 0.8735 & 0.9889 & (1, 0.000625, 1) & +0.143 & -0.305 \\
-\texttt{outer2} & 94,293 & 2,611 & 0.9530 [0.9485,0.9536] & 0.8160 & 0.9798 & (1, 0.04, 0.75) & +0.264 & -0.211 \\
-\texttt{outer3} & 107,675 & 2,521 & 0.9653 [0.9653,0.9709] & 0.8610 & 0.9867 & (1, 0.000625, 1) & +0.104 & -0.284 \\
-\texttt{outer4} & 102,565 & 2,549 & 0.9655 [0.9587,0.9669] & 0.8630 & 0.9878 & (1, 0.000625, 1) & +0.149 & -0.184 \\
-\texttt{loco\_europe} & 63,231 & 1,232 & 0.9456 [0.9456,0.9563] & 0.8151 & 0.9697 & (1, 0.000625, 1) & +0.011 & +0.068 \\
-\texttt{loco\_southhem} & 12,535 & 123 & 0.9157 [0.9059,0.9290] & 0.6965 & 0.9509 & (1, 0.04, 0.75) & +0.335 & -0.064 \\
+\texttt{outer0} & 91,831 & 2,496 & 0.9662 [0.9662,0.9705] & 0.8746 & 0.9843 & (1, 0.000625, 1, 0) & +0.219 & -0.222 \\
+\texttt{outer1} & 92,139 & 2,583 & 0.9646 [0.9646,0.9701] & 0.8385 & 0.9899 & (1, 0.04, 0.75, 0) & +0.390 & -0.282 \\
+\texttt{outer2} & 94,293 & 2,611 & 0.9560 [0.9514,0.9735] & 0.8138 & 0.9832 & (1, 0.04, 0.75, 0) & +0.328 & -0.247 \\
+\texttt{outer3} & 107,675 & 2,521 & 0.9782 [0.9660,0.9932] & 0.9166 & 0.9910 & (1, 0.000625, 1, 0) & +0.080 & -0.287 \\
+\texttt{outer4} & 102,565 & 2,549 & 0.9725 [0.9630,0.9739] & 0.8886 & 0.9903 & (1, 0.000625, 1, 0) & +0.119 & -0.210 \\
+\texttt{loco\_europe} & 63,231 & 1,232 & 0.9474 [0.9411,0.9595] & 0.7959 & 0.9760 & (1, 0.000625, 1, 0) & -0.015 & +0.013 \\
+\texttt{loco\_southhem} & 12,535 & 123 & 0.9254 [0.9254,0.9384] & 0.7377 & 0.9612 & (1, 0.04, 0.75, 0) & +0.277 & +0.012 \\
 \bottomrule
 \end{tabular}%
 }

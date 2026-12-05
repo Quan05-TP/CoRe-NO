@@ -1,0 +1,37 @@
+  [v4.0 Bench1_ForcedConvDiff] PurePhysics                  | params=   0.0K | Fresh ID=1.3658 OOD=2.7241 ColF1=0.698 | v3 OOD=2.8470
+  [v4.0 Bench1_ForcedConvDiff] CoReNO                       | params= 919.9K | Fresh ID=0.9620 OOD=1.7615 ColF1=0.009 | v3 OOD=1.8327
+  [v4.0 Bench1_ForcedConvDiff] Transolver_PriorResidual     | params= 503.6K | Fresh ID=0.9304 OOD=2.0112 ColF1=0.056 | v3 OOD=2.0695
+  [v4.0 Bench1_ForcedConvDiff] Localized_FNO_PriorResidual  | params=1105.6K | Fresh ID=0.9104 OOD=1.8855 ColF1=0.685 | v3 OOD=1.9409
+  [v4.0 Bench1_ForcedConvDiff] FNO_PriorResidual            | params=1020.4K | Fresh ID=0.9262 OOD=1.9011 ColF1=0.698 | v3 OOD=1.9478
+  [v4.0 Bench1_ForcedConvDiff] APHYNITY_Hybrid              | params= 789.1K | Fresh ID=0.9124 OOD=1.7918 ColF1=0.693 | v3 OOD=1.7373
+  [v4.0 Bench1_ForcedConvDiff] APHYNITY_FullPrior           | params= 789.7K | Fresh ID=0.9324 OOD=2.4185 ColF1=0.053 | v3 OOD=2.4135
+  [v4.0 Bench1_ForcedConvDiff] Abl_StaticDistGate           | params= 919.9K | Fresh ID=0.9487 OOD=1.9990 ColF1=0.217 | v3 OOD=2.0816
+  [v4.0 Bench1_ForcedConvDiff] Abl_FixedLambda1             | params= 919.9K | Fresh ID=0.9422 OOD=1.8083 ColF1=0.000 | v3 OOD=1.8864
+  [v4.0 Bench1_ForcedConvDiff] Abl_wo_Action                | params= 919.9K | Fresh ID=0.9593 OOD=1.8571 ColF1=0.040 | v3 OOD=1.9537
+  [v4.0 Bench1_ForcedConvDiff] Abl_wo_Warp                  | params= 919.9K | Fresh ID=0.9238 OOD=1.9732 ColF1=0.070 | v3 OOD=2.0424
+  [v4.0 Bench1_ForcedConvDiff] Abl_wo_OrthoProj             | params= 919.9K | Fresh ID=0.9195 OOD=1.8474 ColF1=0.148 | v3 OOD=1.9382
+  [v4.0 Bench2_TwoPhaseStefan] PurePhysics                  | params=   0.0K | Fresh ID=0.6578 OOD=2.1450 ColF1=0.479 | v3 OOD=2.2633
+  [v4.0 Bench2_TwoPhaseStefan] CoReNO                       | params= 919.9K | Fresh ID=0.0907 OOD=1.6019 ColF1=0.643 | v3 OOD=1.7744
+  [v4.0 Bench2_TwoPhaseStefan] Transolver_PriorResidual     | params= 503.6K | Fresh ID=0.0854 OOD=1.4507 ColF1=0.732 | v3 OOD=1.6462
+  [v4.0 Bench2_TwoPhaseStefan] Localized_FNO_PriorResidual  | params=1105.6K | Fresh ID=0.0841 OOD=1.5235 ColF1=0.661 | v3 OOD=1.6967
+  [v4.0 Bench2_TwoPhaseStefan] FNO_PriorResidual            | params=1020.4K | Fresh ID=0.0886 OOD=1.5523 ColF1=0.637 | v3 OOD=1.7251
+  [v4.0 Bench2_TwoPhaseStefan] APHYNITY_Hybrid              | params= 789.1K | Fresh ID=0.1031 OOD=1.5165 ColF1=0.780 | v3 OOD=1.6956
+  [v4.0 Bench2_TwoPhaseStefan] APHYNITY_FullPrior           | params= 789.7K | Fresh ID=0.1063 OOD=1.4369 ColF1=0.791 | v3 OOD=1.6054
+  [v4.0 Bench2_TwoPhaseStefan] Abl_StaticDistGate           | params= 919.9K | Fresh ID=0.0917 OOD=1.9042 ColF1=0.547 | v3 OOD=2.0442
+  [v4.0 Bench2_TwoPhaseStefan] Abl_FixedLambda1             | params= 919.9K | Fresh ID=0.0908 OOD=1.6293 ColF1=0.621 | v3 OOD=1.7978
+  [v4.0 Bench2_TwoPhaseStefan] Abl_wo_Action                | params= 919.9K | Fresh ID=0.0906 OOD=1.6071 ColF1=0.630 | v3 OOD=1.7812
+  [v4.0 Bench2_TwoPhaseStefan] Abl_wo_Warp                  | params= 919.9K | Fresh ID=0.0878 OOD=1.5515 ColF1=0.714 | v3 OOD=1.7307
+  [v4.0 Bench2_TwoPhaseStefan] Abl_wo_OrthoProj             | params= 919.9K | Fresh ID=0.0972 OOD=1.6488 ColF1=0.641 | v3 OOD=1.8290
+  [v4.0 Bench3_ForcedBurgers] PurePhysics                  | params=   0.0K | Fresh ID=0.3247 OOD=0.4645 ColF1=0.776 | v3 OOD=0.4371
+  [v4.0 Bench3_ForcedBurgers] CoReNO                       | params= 919.8K | Fresh ID=0.0650 OOD=0.4222 ColF1=0.718 | v3 OOD=0.4052
+  [v4.0 Bench3_ForcedBurgers] Transolver_PriorResidual     | params= 503.5K | Fresh ID=0.0569 OOD=0.4058 ColF1=0.602 | v3 OOD=0.3885
+  [v4.0 Bench3_ForcedBurgers] Localized_FNO_PriorResidual  | params=1105.5K | Fresh ID=0.0527 OOD=0.3918 ColF1=0.567 | v3 OOD=0.3772
+  [v4.0 Bench3_ForcedBurgers] FNO_PriorResidual            | params=1020.3K | Fresh ID=0.0554 OOD=0.4032 ColF1=0.505 | v3 OOD=0.3890
+  [v4.0 Bench3_ForcedBurgers] APHYNITY_Hybrid              | params= 789.0K | Fresh ID=0.0709 OOD=0.3953 ColF1=0.585 | v3 OOD=0.3806
+  [v4.0 Bench3_ForcedBurgers] APHYNITY_FullPrior           | params= 789.6K | Fresh ID=0.0704 OOD=0.3868 ColF1=0.695 | v3 OOD=0.3724
+  [v4.0 Bench3_ForcedBurgers] Abl_StaticDistGate           | params= 919.8K | Fresh ID=0.0642 OOD=0.4273 ColF1=0.744 | v3 OOD=0.4045
+  [v4.0 Bench3_ForcedBurgers] Abl_FixedLambda1             | params= 919.8K | Fresh ID=0.0639 OOD=0.4307 ColF1=0.693 | v3 OOD=0.4150
+  [v4.0 Bench3_ForcedBurgers] Abl_wo_Action                | params= 919.8K | Fresh ID=0.0649 OOD=0.4252 ColF1=0.706 | v3 OOD=0.4075
+  [v4.0 Bench3_ForcedBurgers] Abl_wo_Warp                  | params= 919.8K | Fresh ID=0.0695 OOD=0.4144 ColF1=0.730 | v3 OOD=0.3946
+  [v4.0 Bench3_ForcedBurgers] Abl_wo_OrthoProj             | params= 919.8K | Fresh ID=0.0693 OOD=0.4310 ColF1=0.670 | v3 OOD=0.4154
+[OK] Saved complete v4.0 Local report -> results\local_3benchmarks_v40_confirmatory_report.json

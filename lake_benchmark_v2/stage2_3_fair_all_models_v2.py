@@ -39,7 +39,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 NEURAL_MODELS_V2 = [
     "Abl_wo_Action", "Abl_FixedLambda1", "Localized_FNO_PriorResidual","APHYNITY_FullPrior","ProbConserv_FullPriorLearnedMean",
-    "CoReNO", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_Warp", "Abl_wo_Proto", "Abl_wo_OrthoProj",
+    "CoReNO", "Transolver_PriorResidual", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_Warp", "Abl_wo_Proto", "Abl_wo_OrthoProj",
     "APHYNITY_Hybrid", "Localized_FNO", "Abl_StaticDistGate", "ProbConserv_LearnedMean", "Operator_ProbConserv",
     "TCN",
     "TCN_MultiTask",
@@ -56,7 +56,7 @@ NEURAL_MODELS_V2 = [
 
 MULTITASK_SET = {
     "Abl_wo_Action", "Abl_FixedLambda1", "Localized_FNO_PriorResidual","APHYNITY_FullPrior","ProbConserv_FullPriorLearnedMean",
-    "Abl_wo_JSGate", "CoReNO_v3", "CoReNO_v2_StaticGate",
+    "Abl_wo_JSGate", "CoReNO_v3", "CoReNO_v2_StaticGate", "Transolver_PriorResidual",
     "Abl_wo_HystGate", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_Warp", "Abl_wo_Proto", "Abl_wo_OrthoProj",
     "DeepONet_PriorResidual", "FNO1D", "DeepONet", "PatchTST", "CoReNO", "TCN_MultiTask", "Mamba_MultiTask", "PGNN_PhysLoss",
     "Localized_FNO", "Abl_StaticDistGate", "ProbConserv_LearnedMean", "Operator_ProbConserv", "APHYNITY_Hybrid",
@@ -256,8 +256,21 @@ def train_one_lake_model(
     model.validation = dict(best_rmse=best_val)
     if hasattr(model, "lambda_act"):
         model.validation.update(lambda_act=model.lambda_act, fixed_lambda_one=model.fixed_lambda_one)
+    if hasattr(model, "fit_epistemic_baseline") and model.use_support_gate and not model.static_gate and not model.fixed_lambda_one:
+        with torch.no_grad():
+            n_eb = min(16384, len(tr_p_ids))
+            eb_ids = torch.tensor(rng.choice(tr_p_ids, size=n_eb, replace=False), device=device, dtype=torch.long)
+            v_chunks = []
+            for k in range(0, n_eb, 2048):
+                vp = eb_ids[k:k+2048]
+                ms, sv, spv, pg, ph = bundle.fetch_batch(vp, st_dropout=0.0)
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                    ov_tr = model(ms, sv, spv, pg, ph, quad_weights=bundle.quadrature(vp))
+                v_chunks.append(ov_tr["v_epist"].float())
+            model.fit_epistemic_baseline(torch.cat(v_chunks))
+            model.validation["train_epist_median"] = float(model.train_epist_median.item())
     if hasattr(model,"risk_coefficients") and model.use_support_gate and not model.static_gate and not model.fixed_lambda_one:
-        model.validation.update(calibrate_risk(model, lambda: validation_mse(profile_stats=True), tau_mults=(0.75, 0.88, 1.0)))
+        model.validation.update(calibrate_risk(model, lambda: validation_mse(profile_stats=True), tau_mults=(0.75, 0.88, 1.0), var_floor_mults=(0.0, 0.5, 1.0)))
     print(f"  [{tag}] DONE in {time.time()-t0:.1f}s | best_val={best_val:.4f}", flush=True)
     return model
 
@@ -307,6 +320,7 @@ def main():
     parser.add_argument("--raw_depths", action="store_true", help="Historical morphology sensitivity")
     parser.add_argument("--models",default="")
     parser.add_argument("--skip_xgb",action="store_true")
+    parser.add_argument("--no_save_preds",action="store_true")
     add_gate_arguments(parser)
     args = parser.parse_args()
     gate = gate_config(args)
@@ -314,7 +328,7 @@ def main():
     folder = writable_dir(V2_DIR,gate,args.n_steps,args.batch_size,args.lr,args.out_tag)
     for name in (parse_folds(args.folds) if args.folds else OUTER):
         run_suite_v2(name,gate,models,args.n_steps,args.batch_size,args.lr,args.skip_xgb,
-                     args.out_tag,args.merge_existing,args.raw_depths)
+                     args.out_tag,args.merge_existing,args.raw_depths,save_preds=not args.no_save_preds)
     write_stage_index(folder, outer=True)
 
 

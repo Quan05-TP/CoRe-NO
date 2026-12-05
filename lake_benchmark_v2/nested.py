@@ -136,7 +136,7 @@ def atomic_json(path, report):
 
 
 def result_dir(root,gate,n_steps,batch_size,lr,out_tag="nested_v3"):
-    if out_tag != "nested_v3" and not re.fullmatch(r"nested_v3[23](?:_[A-Za-z0-9_-]+)?", out_tag):
+    if out_tag != "nested_v3" and not re.fullmatch(r"nested_v(?:3[23]|40)(?:_[A-Za-z0-9_-]+)?", out_tag):
         raise ValueError("Invalid lake result tag")
     key = json.dumps([gate,n_steps,batch_size,lr],sort_keys=True).encode()
     return Path(root)/"results"/"lake_v2"/out_tag/hashlib.sha256(key).hexdigest()[:16]

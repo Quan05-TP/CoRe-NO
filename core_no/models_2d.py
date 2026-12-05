@@ -22,7 +22,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from .models import LAMBDA_ACT, bounded_simplex_grid, spline_coordinates
+from .models import LAMBDA_ACT, PhysicsAttention1DBlock, bounded_simplex_grid, spline_coordinates
 from .support_gate import (
     RegularizedMahalanobisSupportGate,
     SafeInvariantStaticEncoder,
@@ -46,17 +46,40 @@ def quadrature_weights_2d(
 
 
 def _interp_y_logits(y_table: torch.Tensor, x_coords: torch.Tensor) -> torch.Tensor:
-    """Smoothly interpolate conditional y-knot logits along x in [0, 1].
+    """Global C^1 Monotone Fritsch-Carlson PCHIP Cubic Hermite interpolation of conditional y-knot logits along x in [0, 1].
     y_table: (B, Kc, ny-1), x_coords: (B, Wq) -> returns (B, Wq, ny-1).
+    Guarantees continuous value AND continuous dL/dx across every interior control seam x_j,
+    zero cubic overshoot on extreme OOD, and global C^1 diffeomorphism Phi(x, y) = (phi_x(x), phi_y(y | x)).
     """
     B, Kc, ny_m1 = y_table.shape
+    d_sec = y_table[:, 1:] - y_table[:, :-1]  # (B, Kc-1, ny-1)
+    m = torch.zeros_like(y_table)
+    m[:, 0] = d_sec[:, 0]
+    m[:, -1] = d_sec[:, -1]
+    if Kc > 2:
+        d_l, d_r = d_sec[:, :-1], d_sec[:, 1:]
+        same = (d_l * d_r) > 0.0
+        s = d_l + d_r
+        denom = s.abs().clamp_min(1e-12) * torch.where(s >= 0.0, 1.0, -1.0)
+        m[:, 1:-1] = torch.where(same, 2.0 * d_l * d_r / denom, torch.zeros_like(d_l))
     pos = x_coords.clamp(0.0, 1.0) * (Kc - 1)
     lo = pos.long().clamp(0, Kc - 2)
     hi = lo + 1
-    w = (pos - lo.to(x_coords.dtype)).unsqueeze(-1)
+    t = (pos - lo.to(x_coords.dtype)).unsqueeze(-1)
+    t2 = t * t
+    t3 = t2 * t
+    h00 = 2.0 * t3 - 3.0 * t2 + 1.0
+    h10 = t3 - 2.0 * t2 + t
+    h01 = -2.0 * t3 + 3.0 * t2
+    h11 = t3 - t2
     idx_lo = lo.unsqueeze(-1).expand(-1, -1, ny_m1)
     idx_hi = hi.unsqueeze(-1).expand(-1, -1, ny_m1)
-    return y_table.gather(1, idx_lo) * (1.0 - w) + y_table.gather(1, idx_hi) * w
+    return (
+        h00 * y_table.gather(1, idx_lo)
+        + h10 * m.gather(1, idx_lo)
+        + h01 * y_table.gather(1, idx_hi)
+        + h11 * m.gather(1, idx_hi)
+    )
 
 
 def triangular_diffeo_2d_grid(
@@ -158,6 +181,13 @@ class DepthFNO2DBlock(nn.Module):
         self.w2_re = nn.Parameter(torch.randn(d, d, modes_y, modes_x) * scale)
         self.w2_im = nn.Parameter(torch.randn(d, d, modes_y, modes_x) * scale)
         self.lap_weight = nn.Parameter(torch.zeros(1, d, 1, 1)) if local_laplacian else None
+        if local_laplacian:
+            self.dw3 = nn.Conv2d(d, d, kernel_size=3, padding=1, groups=d, padding_mode="replicate")
+            nn.init.normal_(self.dw3.weight, std=0.02 / 3.0)
+            nn.init.zeros_(self.dw3.bias)
+            self.local_gate = nn.Parameter(torch.full((1, d, 1, 1), 0.1))
+        else:
+            self.dw3 = self.local_gate = None
         self.pw = nn.Conv2d(d, d, kernel_size=1)
         self.norm = nn.GroupNorm(min(8, d), d)
 
@@ -177,8 +207,22 @@ class DepthFNO2DBlock(nn.Module):
         if self.lap_weight is not None:
             xp = F.pad(x, (1, 1, 1, 1), mode="replicate")
             lap = xp[:, :, 2:, 1:-1] + xp[:, :, :-2, 1:-1] + xp[:, :, 1:-1, 2:] + xp[:, :, 1:-1, :-2] - 4.0 * x
-            spec = spec + self.lap_weight * lap
+            spec = spec + self.lap_weight * lap + self.local_gate.tanh() * self.dw3(x)
         return self.norm(x + F.gelu(spec + self.pw(x)))
+
+
+class PhysicsAttention2DBlock(nn.Module):
+    """2D wrapper around linear-complexity Physics-Attention (G physical slices over H*W canonical tokens)."""
+
+    def __init__(self, d: int, n_slices: int = 24, n_heads: int = 4, dropout: float = 0.05):
+        super().__init__()
+        self.blk = PhysicsAttention1DBlock(d, n_slices=n_slices, n_heads=n_heads, dropout=dropout)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        B, C, H, W = x.shape
+        tok = x.permute(0, 2, 3, 1).reshape(B, H * W, C)
+        out = self.blk(tok)
+        return out.reshape(B, H, W, C).permute(0, 3, 1, 2)
 
 
 class _SpatialSummaryEncoder(nn.Module):
@@ -257,6 +301,8 @@ class CoReNO2D(nn.Module):
 
         self.register_buffer("risk_coefficients", torch.tensor([gamma0, gamma1], dtype=torch.float64))
         self.register_buffer("tau_mult", torch.tensor(1.0, dtype=torch.float64))
+        self.register_buffer("var_floor_mult", torch.tensor(0.0, dtype=torch.float64))
+        self.register_buffer("train_epist_median", torch.tensor(0.0, dtype=torch.float64))
         self.register_buffer("train_residual_mse", torch.tensor(1.0))
 
         self.static_enc = SafeInvariantStaticEncoder(static_dim, d)
@@ -266,24 +312,30 @@ class CoReNO2D(nn.Module):
         self.field_enc = _SpatialSummaryEncoder(phys_ch + out_ch, d)
         ctx_dim = 2 * d
 
-        # Triangular 2D spline parameter heads (zero-init -> starts at exact identity map!)
-        self.warp_x_head = nn.Sequential(nn.Linear(ctx_dim, d), nn.GELU(), nn.Linear(d, n_knots - 1))
+        # Regularized triangular 2D global C^1 spline parameter heads (zero-init -> exact identity at step 0!)
+        self.warp_x_head = nn.Sequential(
+            nn.Linear(ctx_dim, d), nn.LayerNorm(d), nn.GELU(), nn.Dropout(0.10), nn.Linear(d, n_knots - 1)
+        )
         self.warp_y_head = nn.Sequential(
-            nn.Linear(ctx_dim, d), nn.GELU(), nn.Linear(d, n_cond_x * (n_knots - 1))
+            nn.Linear(ctx_dim, d), nn.LayerNorm(d), nn.GELU(), nn.Dropout(0.10), nn.Linear(d, n_cond_x * (n_knots - 1))
         )
         nn.init.zeros_(self.warp_x_head[-1].weight)
         nn.init.zeros_(self.warp_x_head[-1].bias)
         nn.init.zeros_(self.warp_y_head[-1].weight)
         nn.init.zeros_(self.warp_y_head[-1].bias)
 
-        # Canonical 2D spectral-local operator backbone
+        # Pure canonical 2D Physics-Attention + Spectral hybrid operator backbone (~220K params, ZERO coordinate mixing!)
         # Local features: [x, y, phi_x, phi_y, warped_norm(out_ch), pulled_phys(phys_ch), pulled_u0(out_ch)]
         raw_local_ch = 4 + 2 * out_ch + phys_ch
         self.lift = nn.Conv2d(ctx_dim + raw_local_ch, d, kernel_size=1)
-        modes = min(8, grid_size // 2)
-        self.blocks = nn.Sequential(*(DepthFNO2DBlock(d, modes_x=modes, modes_y=modes) for _ in range(3)))
+        modes = min(4, grid_size // 2)
+        self.blocks = nn.Sequential(
+            PhysicsAttention2DBlock(d, n_slices=24, n_heads=4, dropout=0.05),
+            DepthFNO2DBlock(d, modes_x=modes, modes_y=modes, local_laplacian=True),
+            PhysicsAttention2DBlock(d, n_slices=24, n_heads=4, dropout=0.05),
+        )
 
-        # 4 Deterministic-Subspace + Anchored Randomized-Prior Epinet 2D probes
+        # 4 Deterministic-Subspace + Anchored Randomized-Prior Epinet 2D probes (pure canonical!)
         self.probes = nn.ModuleList(nn.Conv2d(d, out_ch, kernel_size=1) for _ in range(4))
         for p in self.probes:
             nn.init.normal_(p.weight, std=0.06 / math.sqrt(d))
@@ -310,11 +362,11 @@ class CoReNO2D(nn.Module):
             for param in p_net.parameters():
                 param.requires_grad_(False)
 
-        # Smooth low-frequency 2D continuous refinement head (Sobolev-damped + learnable zero-init gate)
-        self.n_modes_cont = 3  # 3x3 sin/cos tensor modes -> 36 coeffs per channel
+        # Active Sobolev-damped 2D continuous refinement head (non-zero step-0 gradient on BOTH head & gate!)
+        self.n_modes_cont = 4  # 4x4 sin/cos tensor modes -> 64 coeffs per channel
         self.coord_head = nn.Linear(ctx_dim, out_ch * 4 * self.n_modes_cont * self.n_modes_cont)
-        self.cont_gate = nn.Parameter(torch.zeros(()))
-        nn.init.zeros_(self.coord_head.weight)
+        self.cont_gate = nn.Parameter(torch.tensor(0.1))
+        nn.init.normal_(self.coord_head.weight, std=0.03 / math.sqrt(ctx_dim))
         nn.init.zeros_(self.coord_head.bias)
 
         # Open-flux mean head (unused when conserved_zero_moment=True)
@@ -335,6 +387,14 @@ class CoReNO2D(nn.Module):
     def fit_residual_scale(self, prior_grid: torch.Tensor, y_grid: torch.Tensor):
         scale = (prior_grid - y_grid).square().mean()
         self.train_residual_mse.copy_(scale.clamp_min(1e-10))
+
+    @torch.no_grad()
+    def fit_epistemic_baseline(self, v_train: torch.Tensor):
+        """Record training-fold median epistemic probe variance (strictly training-only)."""
+        v = v_train.detach().to(torch.float64).reshape(-1)
+        v = v[torch.isfinite(v)]
+        if v.numel() > 0:
+            self.train_epist_median.copy_(v.median().clamp_min(0.0))
 
     def _continuous_2d(self, ctx: torch.Tensor, xi: torch.Tensor, eta: torch.Tensor) -> torch.Tensor:
         """Sobolev-damped smooth 2D continuous basis evaluated at arbitrary (xi, eta): (B, Hq, Wq)."""
@@ -386,9 +446,17 @@ class CoReNO2D(nn.Module):
         gy = torch.linspace(0.0, 1.0, H, device=dev, dtype=dt).view(1, H, 1).expand(B, H, W)
 
         # 1. Triangular 2D C1 spline proposal Phi_0 and analytic inverse Phi_0^{-1}
+        # Support-envelope contraction: smoothly damps 2D warp logits toward identity outside training support (dM > tau)
+        # while keeping Phi_0^{-1}(Phi_0(x,y)) == (x,y) identically at all radii!
         if self.use_warp:
             x_logits = self.warp_x_head(ctx).to(dt)
             y_table = self.warp_y_head(ctx).to(dt).view(B, self.n_cond_x, self.n_knots - 1)
+            if self.use_support_gate and support_vec is not None and not self.fixed_lambda_one and not self.static_gate and self.support_gate._fitted:
+                tau_w = self.support_gate.tau.sqrt() * self.tau_mult.to(self.support_gate.tau.dtype)
+                exc_w = (self.support_gate.mahalanobis_sq(support_vec).sqrt() - tau_w).relu().to(dt)
+                w_env = torch.exp(-0.5 * exc_w.square())
+                x_logits = x_logits * w_env
+                y_table = y_table * w_env.unsqueeze(-1)
             phi_x0, phi_y0 = triangular_diffeo_2d_grid(x_logits, y_table, H, W, inverse=False)
             inv_x0, inv_y0 = triangular_diffeo_2d_grid(x_logits, y_table, H, W, inverse=True)
         else:
@@ -417,7 +485,7 @@ class CoReNO2D(nn.Module):
         ctx_map = ctx.view(B, -1, 1, 1).expand(-1, -1, H, W)
         z = self.blocks(self.lift(torch.cat([ctx_map, raw_local], dim=1)))  # (B, d, H, W)
 
-        # 3. Four deterministic-subspace + zero-mean-centered anchored Epinet 2D probes
+        # 3. Four deterministic-subspace + pre-saturation centered Epinet 2D probes (pure canonical!)
         base_list, anchor_list = [], []
         raw_det = raw_local.detach()
         for m, (head, p_net) in enumerate(zip(self.probes, self.prior_probes)):
@@ -458,9 +526,10 @@ class CoReNO2D(nn.Module):
                     if self.support_gate._fitted
                     else 0.0
                 )
-                lam = james_stein_gate(signal, variance, excess, self.train_residual_mse, *self.risk_coefficients.unbind())
+                v_floor = (self.var_floor_mult * self.train_epist_median).to(dt)
+                lam = james_stein_gate(signal, variance, excess, self.train_residual_mse, *self.risk_coefficients.unbind(), var_floor=v_floor)
 
-        # 6. Apply effective lower-triangular diffeomorphism Phi_eff = (1 - lam)*id + lam*Phi_0
+        # 6. Apply effective lower-triangular global C^1 diffeomorphism Phi_eff = (1 - lam)*id + lam*Phi_0
         if self.use_warp and self.use_support_gate and support_vec is not None:
             phi_x, phi_y = triangular_diffeo_2d_grid(x_logits, y_table, H, W, inverse=False, lam=lam)
             warped = sample_2d_field(prior, phi_x, phi_y)
@@ -501,7 +570,7 @@ class CoReNO2D(nn.Module):
         disp_y = phi_y0 - gy
         gauge_warp = (
             ((disp_x.square() + disp_y.square()).unsqueeze(1) * w2d).sum(dim=(-3, -2, -1))
-            + 0.25 * (disp_x.diff(dim=-1).square().mean(dim=(-2, -1)) + disp_y.diff(dim=-2).square().mean(dim=(-2, -1)))
+            + 0.50 * (disp_x.diff(dim=-1).square().mean(dim=(-2, -1)) + disp_y.diff(dim=-2).square().mean(dim=(-2, -1)))
         )
 
         out = dict(
@@ -674,6 +743,60 @@ class DeepONet2DPriorResidualBaseline(nn.Module):
         return dict(u_grid=u_grid, u_query=u_query)
 
 
+class Transolver2DPriorResidualBaseline(nn.Module):
+    """Equal-Prior 2D Transolver Baseline (Physics-Attention Neural Operator, Wu et al., ICML 2024).
+    Linear-complexity O(H*W*G) slice-attention over 2D mesh tokens, supporting native zero-shot
+    fine-grid evaluation (32x32 -> 128x128) on identical full-prior inputs.
+    """
+
+    def __init__(self, static_dim: int, phys_ch: int = 4, out_ch: int = 1, d: int = 48,
+                 grid_size: int = 32, u_scale: float = 1.0, u_shift: float = 1.0, n_slices: int = 32):
+        super().__init__()
+        self.d = d
+        self.out_ch = out_ch
+        self.u_scale = float(u_scale)
+        self.u_shift = float(u_shift)
+        self.static_enc = SafeInvariantStaticEncoder(static_dim, d)
+        self.lift = nn.Linear(d + 2 + phys_ch + out_ch, d)
+        self.blocks = nn.ModuleList([PhysicsAttention1DBlock(d, n_slices=n_slices, n_heads=4, dropout=0.05) for _ in range(3)])
+        self.proj = nn.Linear(d, out_ch)
+        nn.init.zeros_(self.proj.weight)
+        nn.init.zeros_(self.proj.bias)
+
+    @torch.no_grad()
+    def fit_support_and_stats(self, static_train: torch.Tensor, support_train: torch.Tensor = None, beta=None) -> dict:
+        self.static_enc.fit_stats(static_train)
+        return {}
+
+    def _decode(self, s_ctx: torch.Tensor, prior: torch.Tensor, phys_n: torch.Tensor, u0_n: torch.Tensor) -> torch.Tensor:
+        B, _, H, W = prior.shape
+        gx = torch.linspace(0.0, 1.0, W, device=prior.device, dtype=prior.dtype).view(1, 1, 1, W).expand(B, 1, H, W)
+        gy = torch.linspace(0.0, 1.0, H, device=prior.device, dtype=prior.dtype).view(1, 1, H, 1).expand(B, 1, H, W)
+        s_map = s_ctx.view(B, self.d, 1, 1).expand(-1, -1, H, W)
+        x = torch.cat([s_map, gx, gy, phys_n, u0_n], dim=1).permute(0, 2, 3, 1).reshape(B, H * W, -1)
+        x = self.lift(x)
+        for blk in self.blocks:
+            x = blk(x)
+        delta = self.proj(x).reshape(B, H, W, self.out_ch).permute(0, 3, 1, 2) * self.u_scale
+        return prior + delta
+
+    def forward(self, u0_grid, phys_grid, static_inv, support_vec=None, query_shape=None, coarse_interp_only=False):
+        B, _, H, W = u0_grid.shape
+        s_ctx = self.static_enc(static_inv)
+        prior = phys_grid[:, : self.out_ch]
+        phys_n = torch.cat([(prior - self.u_shift) / self.u_scale, phys_grid[:, self.out_ch :]], dim=1)
+        u0_n = (u0_grid - self.u_shift) / self.u_scale
+        u_grid = self._decode(s_ctx, prior, phys_n, u0_n)
+        u_query = u_grid
+        if query_shape is not None and tuple(query_shape) != (H, W):
+            Hq, Wq = int(query_shape[0]), int(query_shape[1])
+            p_hi = F.interpolate(prior, size=(Hq, Wq), mode="bilinear", align_corners=True)
+            pn_hi = F.interpolate(phys_n, size=(Hq, Wq), mode="bilinear", align_corners=True)
+            u0_hi = F.interpolate(u0_n, size=(Hq, Wq), mode="bilinear", align_corners=True)
+            u_query = self._decode(s_ctx, p_hi, pn_hi, u0_hi)
+        return dict(u_grid=u_grid, u_query=u_query)
+
+
 def compute_coreno_2d_loss(
     out: Dict[str, torch.Tensor],
     y_target: torch.Tensor,
@@ -742,6 +865,8 @@ def make_model_2d(name: str, **kwargs) -> nn.Module:
         return FNO2DPriorResidualBaseline(**base_kw, fine_grid=True)
     if name == "APHYNITY2D_FullPrior":
         return APHYNITY2DFullPriorBaseline(**base_kw, fine_grid=False)
+    if name == "Transolver2D_PriorResidual":
+        return Transolver2DPriorResidualBaseline(**base_kw)
     if name == "DeepONet2D_PriorResidual":
         d_kw = {k: base_kw[k] for k in ("static_dim", "phys_ch", "out_ch", "u_scale", "u_shift") if k in base_kw}
         d_kw["d"] = int(round(kwargs.get("d", 48) * 1.5 / 8) * 8)

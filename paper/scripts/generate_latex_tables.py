@@ -1,4 +1,4 @@
-"""Programmatically generate LaTeX booktabs tables directly from verified CoRe-NO v3.3 & archival v3.1 JSON/CSV results.
+"""Programmatically generate LaTeX booktabs tables directly from verified CoRe-NO v4.0 & archival v3.1 JSON/CSV results.
 
 Guarantees 100% zero-discrepancy and single-rounding fidelity between raw JSON/CSV outputs and paper tables.
 """
@@ -45,16 +45,26 @@ def fmt_sci(v: float) -> str:
     return f"${mant}\\!\\times\\!10^{{{int(exp)}}}$"
 
 
+def fmt_params(p: int) -> str:
+    if p == 0:
+        return "0"
+    if p >= 1_000_000:
+        return f"{p/1e6:.2f}M"
+    return f"{p/1e3:.0f}K"
+
+
 SHORT = {
-    "CoReNO": r"\textbf{CoRe-NO v3.3 (Ours)}",
+    "CoReNO": r"\textbf{CoRe-NO v4.0 (Ours)}",
     "CoReNO_CoarseInterp": "CoRe-NO (CoarseInterp)",
-    "CoReNO2D": r"\textbf{CoRe-NO 2D v3.3 (Ours)}",
+    "CoReNO2D": r"\textbf{CoRe-NO 2D v4.0 (Ours)}",
     "CoReNO2D_CoarseInterp": "CoRe-NO 2D (CoarseInterp)",
     "CoReNO_v3.0": "CoRe-NO v3.0",
     "CoReNO_v2_StaticGate": "CoRe-NO v2 (Static Gate)",
     "PurePhysics": "PurePhysics (Prior Only)",
-    "PurePhysics2D": "PurePhysics 2D (Wave Prior)",
+    "PurePhysics2D": "PurePhysics 2D (Prior)",
     "Classical_1D_PDE": "Classical 1D PDE",
+    "Transolver_PriorResidual": "Transolver-PR (ICML'24)",
+    "Transolver2D_PriorResidual": "Transolver2D-PR (ICML'24)",
     "FNO_PriorResidual": "FNO-PriorResidual",
     "FNO_PriorResidual_FineGrid": "FNO-PR-FineGrid (1024)",
     "FNO2D_PriorResidual": "FNO2D-PriorResidual",
@@ -105,18 +115,19 @@ def sig_mark(ci95):
 
 
 def gen_tab1_pdebench():
-    pde33 = json.loads((RES / "official_pdebench_attribution_v33_report.json").read_text(encoding="utf-8"))
-    pde2d = json.loads((RES / "official_pdebench_2d_v33_report.json").read_text(encoding="utf-8"))
+    pde40 = json.loads((RES / "official_pdebench_attribution_v40_report.json").read_text(encoding="utf-8"))
+    pde2d = json.loads((RES / "official_pdebench_2d_v40_report.json").read_text(encoding="utf-8"))
     pde31 = json.loads((RES / "official_pdebench_causal_v3_report.json").read_text(encoding="utf-8"))
 
-    ds = pde33["benchmarks"]["diffsorp"]["modes"]["coarse64"]
-    bg = pde33["benchmarks"]["burgers"]["modes"]["coarse64"]
+    ds = pde40["benchmarks"]["diffsorp"]["modes"]["coarse64"]
+    bg = pde40["benchmarks"]["burgers"]["modes"]["coarse64"]
     cm64 = bg["models"]["CoReNO"]["ensemble"]["ood_nu"]["64"]["summary"]["moment_mae"]
     cm1024 = bg["models"]["CoReNO"]["ensemble"]["ood_nu"]["1024"]["summary"]["moment_mae"]
 
     selected = [
         "CoReNO",
         "CoReNO_CoarseInterp",
+        "Transolver_PriorResidual",
         "FNO_PriorResidual",
         "FNO_PriorResidual_FineGrid",
         "Localized_FNO_PriorResidual",
@@ -132,10 +143,10 @@ def gen_tab1_pdebench():
 
     lines = [
         r"\begin{table*}[t]",
-        f"\\caption{{Official Causal PDEBench 1D v3.3 Fresh-from-v3 Attribution (\\texttt{{coarse64}}: 64-only ICs, zero 1,024-node IC access; 200 held-out ICs/split reusing the v3.2 1,840-IC partition disjoint from 3,840 archived v3 ICs; \\texttt{{archive\\_intersection}}$=0$; \\texttt{{tamper\\_max\\_diff}}$=0.0$). RMSE columns report aligned \\texttt{{stRMSE}}; \\texttt{{CVaR10}} is top-10\\% tail mean; \\texttt{{Mom.}} is integral moment MAE vs.\\ truth ({fmt_sci(cm64)}/{fmt_sci(cm1024)} for CoRe-NO Burgers). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 10,000-resample paired 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} on headline OOD columns (\\texttt{{OOD-Joint}}, \\texttt{{OOD-$\\nu$}}); \\texttt{{native1024}} \\& archival v3.1 tables in Appendix~\\ref{{app:pdebench}}.}}",
+        f"\\caption{{Official Causal PDEBench 1D v4.0 Unexposed Blind Attribution (\\texttt{{coarse64}}: 64-only ICs; 200 blind ICs/split disjoint from v3 \\& v3.2/v3.3: \\texttt{{v3\\_int}}$=0$, \\texttt{{v33\\_int}}$=0$, \\texttt{{tamper}}$=0.0$). \\texttt{{Mom.}} is moment MAE ({fmt_sci(cm64)}/{fmt_sci(cm1024)} CoRe-NO Burgers); $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 10k-resample paired 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}}; \\texttt{{native1024}} \\& v3.1 in App.~\\ref{{app:pdebench}}.}}",
         r"\label{tab:pdebench}",
-        r"\centering\scriptsize\renewcommand{\arraystretch}{0.88}",
-        r"\setlength{\tabcolsep}{2.6pt}",
+        r"\centering\scriptsize\renewcommand{\arraystretch}{0.80}",
+        r"\setlength{\tabcolsep}{2.5pt}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{l|cccc|cccc}",
         r"\toprule",
@@ -170,10 +181,11 @@ def gen_tab1_pdebench():
     lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
     (OUT / "tab1_pdebench.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Main Table for Official PDEBench 2D v3.3 (2D_rdb_NA_NA.h5, coarse32 -> 128x128)
+    # Main Dual-2D Table: Official PDEBench 2D_rdb + 2D_darcy (coarse32 -> 128x128)
     m2d_order = [
         "CoReNO2D",
         "CoReNO2D_CoarseInterp",
+        "Transolver2D_PriorResidual",
         "FNO2D_PriorResidual",
         "FNO2D_PriorResidual_FineGrid",
         "APHYNITY2D_FullPrior",
@@ -185,51 +197,62 @@ def gen_tab1_pdebench():
         "Abl2D_wo_Warp",
         "Abl2D_wo_OrthoProj",
     ]
-    dd = pde2d["deduplication"]
+    rdb = pde2d["benchmarks"]["2D_rdb"]
+    dar = pde2d["benchmarks"]["2D_darcy"]
+    dr = rdb["deduplication"]
+    da = dar["deduplication"]
     t2d = [
         r"\begin{table*}[t]",
-        f"\\caption{{Official Causal PDEBench 2D Shallow-Water Radial Dam-Break v3.3 (\\texttt{{2D\\_rdb\\_NA\\_NA.h5}}, \\texttt{{coarse32}}$\\to$128$\\times$128 zero-shot; strict dual-resolution SHA-256 IC deduplication removes {dd['duplicates_removed']:,}/{dd['raw_trajectories']:,} duplicate-IC trajectories with verified \\texttt{{duplicate\\_t50\\_max\\_diff}}$=0.0$ across native-IC matches, leaving all {dd['unique_trajectories']} unique radii: train={dd['split_sizes']['train']}, val={dd['split_sizes']['val']}, ID={dd['split_sizes']['id']}, OOD-Radius-Tail={dd['split_sizes']['ood_init_tail']}; \\texttt{{tamper\\_max\\_diff}}$=0.0$). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 10,000-resample paired 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} of CoRe-NO 2D; full 4-split CIs in Appendix~\\ref{{app:pdebench}}.}}",
+        f"\\caption{{Dual Official Causal PDEBench 2D v4.0 (\\texttt{{coarse32}}$\\to$128$^2$; Global $C^1$ PCHIP map + active 2D Fourier head; \\texttt{{tamper}}$=0.0$, \\texttt{{role\\_int}}$=0$). \\textbf{{Left:}} \\texttt{{2D\\_rdb}} (closed; SHA-256 dedup {dr['raw_trajectories']:,}$\\to${dr['unique_trajectories']} unique, {dr['duplicates_removed']:,} removed, \\texttt{{dup\\_t50}}$=0.0$). \\textbf{{Right:}} \\texttt{{2D\\_darcy}} (open; {da['raw_trajectories']:,}$\\to${da['unique_trajectories']:,} unique; 1,000/200/300/300 split; active $\\gamma\\!=\\![1.0,0.04]$). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} of 238K CoRe-NO 2D (7.5$\\times$ leaner than FNO2D); App.~\\ref{{app:pdebench}}.}}",
         r"\label{tab:pdebench2d}",
-        r"\centering\scriptsize\renewcommand{\arraystretch}{0.88}",
-        r"\setlength{\tabcolsep}{2.8pt}",
+        r"\centering\scriptsize\renewcommand{\arraystretch}{0.80}",
+        r"\setlength{\tabcolsep}{2.4pt}",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{l|cc|cc|cccc}",
+        r"\begin{tabular}{lr|cccc|cccc}",
         r"\toprule",
-        r"& \multicolumn{2}{c|}{\textbf{OOD-Init-Tail} (24 unseen radii)} & \multicolumn{2}{c|}{\textbf{OOD-Time} ($t\!\in\![0.56,0.98]$)} & \multicolumn{4}{c}{\textbf{OOD-Joint} (Unseen Radii $\times$ Future Time)} \\",
-        r"Model (2D, \texttt{coarse32}) & 32$\times$32 & 128$\times$128 & 32$\times$32 & 128$\times$128 & 32$\times$32 & 128$\times$128 & 128 Mom. & 128 CVaR10 \\",
+        r"& & \multicolumn{4}{c|}{\textbf{2D Shallow-Water \texttt{2D\_rdb}} (81 unique, Closed)} & \multicolumn{4}{c}{\textbf{2D Darcy Flow \texttt{2D\_darcy}} (9,955 unique, Open)} \\",
+        r"Model (2D, \texttt{coarse32}) & Params & OOD-Init (128) & OOD-Time (128) & OOD-Joint (32/128) & 128 Mom. & ID (32) & ID (128) & OOD-Tail (32/128) & 128 CVaR10 \\",
         r"\midrule",
     ]
     for m in m2d_order:
         if m == "Abl2D_StaticDistGate":
             t2d.append(r"\midrule")
-        e = pde2d["models"][m]["ensemble"]
-        def mstr(sp, res):
+        er = rdb["models"][m]["ensemble"]
+        ed = dar["models"][m]["ensemble"]
+        p_str = fmt_params(rdb["models"][m]["parameters"])
+        bp = r"\textbf{" if m == "CoReNO2D" else ""
+        bs = "}" if m == "CoReNO2D" else ""
+
+        def fcell(bv, e, sp, res):
             val = e[sp][res]["summary"]["space_time_rmse"]
-            mk = "" if m == "CoReNO2D" else sig_mark(pde2d["paired_ci95"][m]["ensemble"][sp][res]["space_time_rmse"]["ci95"])
-            bp = r"\textbf{" if m == "CoReNO2D" else ""
-            bs = "}" if m == "CoReNO2D" else ""
+            mk = "" if m == "CoReNO2D" else sig_mark(bv["paired_ci95"][m]["ensemble"][sp][res]["space_time_rmse"]["ci95"])
             return f"{bp}{val:.5f}{bs}{mk}"
-        mom128 = fmt_sci(e["ood_joint"]["128"]["summary"]["moment_mae"])
-        cvar128 = e["ood_joint"]["128"]["summary"]["cvar10_rmse"]
+
         t2d.append(
-            f"{SHORT[m]} & {mstr('ood_init_tail', '32')} & {mstr('ood_init_tail', '128')} & "
-            f"{mstr('ood_time_extrap', '32')} & {mstr('ood_time_extrap', '128')} & "
-            f"{mstr('ood_joint', '32')} & {mstr('ood_joint', '128')} & {mom128} & {cvar128:.5f} \\\\"
+            f"{SHORT[m]} & {p_str} & "
+            f"{fcell(rdb, er, 'ood_init_tail', '128')} & "
+            f"{fcell(rdb, er, 'ood_time_extrap', '128')} & "
+            f"{fcell(rdb, er, 'ood_joint', '32')} / {fcell(rdb, er, 'ood_joint', '128')} & "
+            f"{fmt_sci(er['ood_joint']['128']['summary']['moment_mae'])} & "
+            f"{fcell(dar, ed, 'id', '32')} & "
+            f"{fcell(dar, ed, 'id', '128')} & "
+            f"{fcell(dar, ed, 'ood_init_tail', '32')} / {fcell(dar, ed, 'ood_init_tail', '128')} & "
+            f"{ed['ood_init_tail']['128']['summary']['cvar10_rmse']:.5f} \\\\"
         )
     t2d += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
     (OUT / "tab_pdebench_2d.tex").write_text("\n".join(t2d) + "\n", encoding="utf-8")
 
-    # Appendix C: Full v3.3 1D (coarse64 + native1024), Full v3.3 2D (all 4 splits), AND archival v3.1 25-model sweep
+    # Appendix C: Full v4.0 1D (coarse64 + native1024), Full v4.0 Dual 2D (2D_rdb + 2D_darcy), AND archival v3.1 25-model sweep
     app = []
     for task, tlabel, sp_key in [
         ("diffsorp", "1D DiffSorp OOD-Joint", "ood_joint"),
         ("burgers", r"1D Burgers OOD-$\nu$", "ood_nu"),
     ]:
         for mode in ("coarse64", "native1024"):
-            mb = pde33["benchmarks"][task]["modes"][mode]
+            mb = pde40["benchmarks"][task]["modes"][mode]
             app.append(r"\begin{table}[ht]")
-            app.append(f"\\caption{{Official Causal PDEBench 1D v3.3 Fresh-from-v3 IC Attribution — {tlabel} (\\texttt{{{mode}}} mode; 3-seed ensemble, 200 held-out ICs [v3.2 split disjoint from v3], 10,000-resample paired 95\\% CIs on both 64 and 1,024 nodes).}}")
-            app.append(f"\\label{{tab:app_v33_{task}_{mode}}}")
+            app.append(f"\\caption{{Official Causal PDEBench 1D v4.0 Unexposed Blind IC Attribution — {tlabel} (\\texttt{{{mode}}} mode; 3-seed ensemble, 200 unexposed blind ICs disjoint from both v3 and v3.2/v3.3, 10,000-resample paired 95\\% CIs on 64 and 1,024 nodes).}}")
+            app.append(f"\\label{{tab:app_v40_{task}_{mode}}}")
             app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%")
             app.append(r"\begin{tabular}{lccccccc}")
             app.append(r"\toprule")
@@ -253,38 +276,46 @@ def gen_tab1_pdebench():
                 )
             app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
 
-    # Appendix 2D Full 4-Split Tables
-    for sp, spt in [
-        ("id", "ID (12 unseen interior radii)"),
-        ("ood_init_tail", "OOD-Init-Tail (24 unseen extreme radii)"),
-        ("ood_time_extrap", "OOD-Time Extrapolation ($t\\in[0.56,0.98]$)"),
-        ("ood_joint", "OOD-Joint (24 extreme radii $\\times$ future time)"),
+    # Appendix 2D Full Split Tables (BOTH 2D_rdb & 2D_darcy!)
+    for bk, blabel, sp_tuples in [
+        ("2D_rdb", r"2D Shallow-Water \texttt{2D\_rdb} (81 unique radii)", [
+            ("id", "ID (12 interior radii)"),
+            ("ood_init_tail", "OOD-Init-Tail (24 extreme radii)"),
+            ("ood_time_extrap", r"OOD-Time ($t\in[0.56,0.98]$)"),
+            ("ood_joint", r"OOD-Joint (24 extreme radii $\times$ future time)"),
+        ]),
+        ("2D_darcy", r"2D Darcy Flow \texttt{2D\_darcy} (9,955 unique fields)", [
+            ("id", "ID (300 interior permeability fields)"),
+            ("ood_init_tail", "OOD-Init-Tail (300 extreme volume-fraction fields)"),
+        ]),
     ]:
-        app.append(r"\begin{table}[ht]")
-        app.append(f"\\caption{{Official Causal PDEBench 2D v3.3 (\\texttt{{2D\\_rdb\\_NA\\_NA.h5}}, deduplicated 81 unique-IC radii, \\texttt{{coarse32}}$\\to$128$\\times$128) — {spt}.}}")
-        app.append(f"\\label{{tab:app_v33_2d_{sp}}}")
-        app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%")
-        app.append(r"\begin{tabular}{lccccccc}")
-        app.append(r"\toprule")
-        app.append(r"Model & 32 stRMSE & 32 Mom. & 128 stRMSE & 128 Mom. & 128 CVaR10 & $\Delta$32 [95\% CI] & $\Delta$128 [95\% CI] \\")
-        app.append(r"\midrule")
-        for m in m2d_order:
-            s32 = pde2d["models"][m]["ensemble"][sp]["32"]["summary"]
-            s128 = pde2d["models"][m]["ensemble"][sp]["128"]["summary"]
-            if m == "CoReNO2D":
-                c32_s = c128_s = "baseline"
-            else:
-                def fci(c):
-                    st = "WIN*" if c["ci95"][1] < 0 else ("LOSS*" if c["ci95"][0] > 0 else "tie")
-                    return f"{c['delta']:+.5f} [{c['ci95'][0]:+.5f},{c['ci95'][1]:+.5f}] {st}"
-                c32_s = fci(pde2d["paired_ci95"][m]["ensemble"][sp]["32"]["space_time_rmse"])
-                c128_s = fci(pde2d["paired_ci95"][m]["ensemble"][sp]["128"]["space_time_rmse"])
-            app.append(
-                f"{esc(m)} & {s32['space_time_rmse']:.5f} & {fmt_sci(s32['moment_mae'])} & "
-                f"{s128['space_time_rmse']:.5f} & {fmt_sci(s128['moment_mae'])} & {s128['cvar10_rmse']:.5f} & "
-                f"{c32_s} & {c128_s} \\\\"
-            )
-        app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
+        bv = pde2d["benchmarks"][bk]
+        for sp, spt in sp_tuples:
+            app.append(r"\begin{table}[ht]")
+            app.append(f"\\caption{{Official Causal PDEBench 2D v4.0 ({blabel}, \\texttt{{coarse32}}$\\to$128$\\times$128) — {spt}.}}")
+            app.append(f"\\label{{tab:app_v40_{bk.lower()}_{sp}}}")
+            app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%")
+            app.append(r"\begin{tabular}{lccccccc}")
+            app.append(r"\toprule")
+            app.append(r"Model & 32 stRMSE & 32 Mom. & 128 stRMSE & 128 Mom. & 128 CVaR10 & $\Delta$32 [95\% CI] & $\Delta$128 [95\% CI] \\")
+            app.append(r"\midrule")
+            for m in m2d_order:
+                s32 = bv["models"][m]["ensemble"][sp]["32"]["summary"]
+                s128 = bv["models"][m]["ensemble"][sp]["128"]["summary"]
+                if m == "CoReNO2D":
+                    c32_s = c128_s = "baseline"
+                else:
+                    def fci(c):
+                        st = "WIN*" if c["ci95"][1] < 0 else ("LOSS*" if c["ci95"][0] > 0 else "tie")
+                        return f"{c['delta']:+.5f} [{c['ci95'][0]:+.5f},{c['ci95'][1]:+.5f}] {st}"
+                    c32_s = fci(bv["paired_ci95"][m]["ensemble"][sp]["32"]["space_time_rmse"])
+                    c128_s = fci(bv["paired_ci95"][m]["ensemble"][sp]["128"]["space_time_rmse"])
+                app.append(
+                    f"{esc(m)} & {s32['space_time_rmse']:.5f} & {fmt_sci(s32['moment_mae'])} & "
+                    f"{s128['space_time_rmse']:.5f} & {fmt_sci(s128['moment_mae'])} & {s128['cvar10_rmse']:.5f} & "
+                    f"{c32_s} & {c128_s} \\\\"
+                )
+            app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
 
     # Archival 25-model v3.1 broad sweep (preserved cleanly!)
     for bk, title, tag in [
@@ -337,12 +368,13 @@ def gen_tab1_pdebench():
 
 
 def gen_tab2_lake():
-    s5_path = next((RES / "lake_v2" / "nested_v33").glob("*/stage5_cluster_bootstrap_v33_report.json"))
+    s5_path = next((RES / "lake_v2" / "nested_v40").glob("*/stage5_cluster_bootstrap_v40_report.json"))
     l_dir = s5_path.parent
     s5 = json.loads(s5_path.read_text(encoding="utf-8"))
 
     selected = [
         "CoReNO",
+        "Transolver_PriorResidual",
         "FNO_PriorResidual",
         "TCN_PriorResidual",
         "Localized_FNO_PriorResidual",
@@ -359,10 +391,10 @@ def gen_tab2_lake():
 
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{GlobalLakeBench-13K v3.3 Complete 5-Fold Stacked OOF (13,209 station groups / 398 total cells; 5,325 Tier-1 / 207 Tier-1 cells) and Spatial LOCO (\texttt{loco\_europe}: 1,253 grps / 125 total, 121 Tier-1 / 35 cells; \texttt{loco\_southhem}: 129 grps / 27 total, 58 Tier-1 / 17 cells; 3-seed ensemble; zero recorded \texttt{hl\_hylak\_id} overlap; exact $H\!>\!500$\,m quadrature; deduplicated depth; \textbf{zero missing ablations} across all 5 outer folds + 2 LOCO suites). $^{\dagger}$/\,$^{\ddagger}$ mark 2.5$^\circ$ cell cluster 95\% \textbf{WIN}/\textbf{LOSS} on Tier-1 RMSE ($^\circ$C). Per-fold contrasts, 3-seed gate audits (564,269 evals), and archival v3.1 in Appendix~\ref{app:lake}.}",
+        r"\caption{GlobalLakeBench-13K v4.0 Single-Host Unified-Cache 5-Fold OOF (13,209 grps / 398 cells; 5,325 T1 / 207 cells) \& LOCO (\texttt{loco\_europe}: 1,253 / 121 T1 / 35 cells; \texttt{loco\_southhem}: 129 / 58 T1 / 17 cells; 0 \texttt{hl\_hylak\_id} overlap; exact $H\!>\!500$\,m quad.; \textbf{14 models, 0 missing}). $^{\dagger}$/\,$^{\ddagger}$ mark 2.5$^\circ$ cell cluster 95\% \textbf{WIN}/\textbf{LOSS} on Tier-1 RMSE ($^\circ$C); App.~\ref{app:lake}.}",
         r"\label{tab:lake}",
-        r"\centering\scriptsize\renewcommand{\arraystretch}{0.88}",
-        r"\setlength{\tabcolsep}{2.8pt}",
+        r"\centering\scriptsize\renewcommand{\arraystretch}{0.80}",
+        r"\setlength{\tabcolsep}{2.7pt}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{l|cccc|ccc|cc}",
         r"\toprule",
@@ -404,7 +436,7 @@ def gen_tab2_lake():
     # Appendix D: Per-fold primary contrast + 3-seed full-entity gate audit + archival v3.1 20-model tables
     app = []
     app.append(r"\begin{table}[ht]")
-    app.append(r"\caption{GlobalLakeBench-13K v3.3 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 entity-isolated outer folds, the stacked 13,209-group OOF partition, and both spatial LOCO suites (2.5$^\circ$ weather-cell cluster 95\% CIs).}")
+    app.append(r"\caption{GlobalLakeBench-13K v4.0 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 entity-isolated outer folds, the stacked 13,209-group OOF partition, and both spatial LOCO suites on a single unified host cache (2.5$^\circ$ weather-cell cluster 95\% CIs).}")
     app.append(r"\label{tab:app_lake_primary}")
     app.append(r"\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%")
     app.append(r"\begin{tabular}{lcccccccc}")
@@ -430,14 +462,14 @@ def gen_tab2_lake():
         )
     app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
 
-    # Table D2: Full-Entity Gate Reliability Audit across all 7 Lake suites (564,269 profiles, seed 13 + 3-seed range)
+    # Table D2: Full-Entity Gate Reliability Audit across all 7 Lake suites
     app.append(r"\begin{table}[ht]")
-    app.append(r"\caption{GlobalLakeBench-13K v3.3 Full-Entity Support-Gate Reliability Audit across all 564,269 held-out profiles (seed 13 detailed + 3-seed $\lambda_{\mathrm{JS}}$ mean range; zero 16,384 truncation).}")
+    app.append(r"\caption{GlobalLakeBench-13K v4.0 Full-Entity Support-Gate Reliability Audit across all 564,269 held-out profiles (seed 13 detailed + 3-seed $\lambda_{\mathrm{JS}}$ mean range; calibrated $(\gamma_0,\gamma_1,\tau_{\mathrm{m}},\eta_v)$).}")
     app.append(r"\label{tab:app_lake_gate}")
-    app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%")
+    app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.7pt}\resizebox{\textwidth}{!}{%")
     app.append(r"\begin{tabular}{lccccccccc}")
     app.append(r"\toprule")
-    app.append(r"Suite & Test Profiles & Entities & $\lambda_{\mathrm{JS}}$ Mean (3-seed) & p05 & p50 & Calibrated $(\gamma_0,\gamma_1,\tau_{\mathrm{m}})$ & $\rho(1\!-\!\lambda, d_M)$ (Prof) & $\rho(1\!-\!\lambda, \text{Gain})$ (Ent) \\")
+    app.append(r"Suite & Test Profiles & Entities & $\lambda_{\mathrm{JS}}$ Mean (3-seed) & p05 & p50 & Calibrated $(\gamma_0,\gamma_1,\tau_{\mathrm{m}},\eta_v)$ & $\rho(1\!-\!\lambda, d_M)$ (Prof) & $\rho(1\!-\!\lambda, \text{Gain})$ (Ent) \\")
     app.append(r"\midrule")
     for s in ("outer0", "outer1", "outer2", "outer3", "outer4", "loco_europe", "loco_southhem"):
         dj = json.loads((l_dir / f"{s}.json").read_text(encoding="utf-8"))
@@ -447,11 +479,12 @@ def gen_tab2_lake():
         l3 = [dj["CoReNO_support_audit"][sd]["lambda_JS"]["mean"] for sd in ("13", "29", "47")]
         g0, g1 = val["gamma_after"]
         tm = val.get("tau_mult_after", 1.0)
+        vf = val.get("var_floor_mult_after", 0.0)
         sp_d = f"{aud['spearman']['dM_radius']:+.3f}" if aud["spearman"]["dM_radius"] is not None else "N/A"
         sp_g = f"{es['spearman']['residual_gain']:+.3f}" if es["spearman"]["residual_gain"] is not None else "N/A"
         app.append(
             f"\\texttt{{{esc(s)}}} & {aud['n']:,} & {es['n']:,} & {lam['mean']:.4f} [{min(l3):.4f},{max(l3):.4f}] & {lam['p05']:.4f} & "
-            f"{lam['p50']:.4f} & ({g0:g}, {g1:g}, {tm:g}) & {sp_d} & {sp_g} \\\\"
+            f"{lam['p50']:.4f} & ({g0:g}, {g1:g}, {tm:g}, {vf:g}) & {sp_d} & {sp_g} \\\\"
         )
     app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
 
@@ -508,11 +541,12 @@ def gen_tab2_lake():
 
 
 def gen_tab3_local():
-    loc33 = json.loads((RES / "local_3benchmarks_v33_confirmatory_report.json").read_text(encoding="utf-8"))
-    benches = loc33["benchmarks"]
+    loc40 = json.loads((RES / "local_3benchmarks_v40_confirmatory_report.json").read_text(encoding="utf-8"))
+    benches = loc40["benchmarks"]
 
     selected = [
         "CoReNO",
+        "Transolver_PriorResidual",
         "FNO_PriorResidual",
         "Localized_FNO_PriorResidual",
         "APHYNITY_Hybrid",
@@ -527,14 +561,14 @@ def gen_tab3_local():
     bkeys = ["Bench1_ForcedConvDiff", "Bench2_TwoPhaseStefan", "Bench3_ForcedBurgers"]
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Controlled Synthetic Regime-Switching PDE Evaluation Suite v3.3 (held-out fresh-from-v3 test splits \texttt{test\_seed}$=902026$ shared with v3.2 and Stage-1 diagnostics; 350/350 unique SHA-256; 3-seed ensemble). $^{\dagger}$/\,$^{\ddagger}$ denote strict Bonferroni simultaneous max-$|t|$ 95\% paired system bootstrap \textbf{WIN}/\textbf{LOSS} of CoRe-NO v3.3 on Fresh OOD RMSE (5/5 simultaneous ablation sweep on Bench1). Fresh and historical v3 splits appear in Appendix~\ref{app:local}.}",
+        r"\caption{Unexposed Blind Synthetic PDE Suite v4.0 (\texttt{test\_seed}$=202604$, \texttt{v33\_fresh\_overlap}$=0$; 350/350 unique SHA-256; 3-seed ens.). $^{\dagger}$/\,$^{\ddagger}$ mark Bonferroni simultaneous max-$|t|$ 95\% \textbf{WIN}/\textbf{LOSS} on Fresh OOD RMSE (\#1 of all 12 models on Bench1; Bonferroni wins vs.\ Transolver-PR, APHYNITY-FP, PurePhysics, StaticGate, w/o Gauge, w/o Warp); App.~\ref{app:local}.}",
         r"\label{tab:local}",
-        r"\centering\scriptsize\renewcommand{\arraystretch}{0.88}",
-        r"\setlength{\tabcolsep}{2.8pt}",
+        r"\centering\scriptsize\renewcommand{\arraystretch}{0.80}",
+        r"\setlength{\tabcolsep}{2.7pt}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{l|ccc|ccc|ccc}",
         r"\toprule",
-        r"& \multicolumn{3}{c|}{\textbf{Bench1: Forced Conv-Diff} (Fresh)} & \multicolumn{3}{c|}{\textbf{Bench2: Two-Phase Stefan} (Fresh)} & \multicolumn{3}{c}{\textbf{Bench3: Forced Burgers} (Fresh)} \\",
+        r"& \multicolumn{3}{c|}{\textbf{Bench1: Forced Conv-Diff} (Unexposed)} & \multicolumn{3}{c|}{\textbf{Bench2: Two-Phase Stefan} (Unexposed)} & \multicolumn{3}{c}{\textbf{Bench3: Forced Burgers} (Unexposed)} \\",
         r"Model & ID & OOD & CVaR10 & ID & OOD & ColF1 / EvF1 & ID & OOD & CVaR10 \\",
         r"\midrule",
     ]
@@ -563,7 +597,7 @@ def gen_tab3_local():
     lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
     (OUT / "tab3_local.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Appendix Local: Full v3.3 Fresh + Historical v3 splits with simultaneous 95% CIs
+    # Appendix Local: Full v4.0 Unexposed Blind + Historical v3 splits with simultaneous 95% CIs
     app = []
     for bk, label in [
         ("Bench1_ForcedConvDiff", "Bench1: Forced Convection-Diffusion"),
@@ -574,16 +608,16 @@ def gen_tab3_local():
         ivf = bd["simultaneous_ci95"]["fresh_ood"]["ensemble"]["intervals"]
         ivv = bd["simultaneous_ci95"]["v3_ood"]["ensemble"]["intervals"]
         app.append(r"\begin{table}[ht]")
-        app.append(f"\\caption{{Local Synthetic Held-Out Suite v3.3 — {label} (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\\% CIs on Fresh-from-v3 Held-Out [shared with v3.2 and Stage-1 diagnostics] and Historical v3 OOD Splits).}}")
-        app.append(f"\\label{{tab:app_v33_{bk.lower()}}}")
-        app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%")
+        app.append(f"\\caption{{Local Synthetic Unexposed Blind Suite v4.0 — {label} (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\\% CIs on Unexposed Blind \\texttt{{test\\_seed}}$=202604$ [\\texttt{{v33\\_fresh\\_overlap}}$=0$] and Historical v3 OOD Splits).}}")
+        app.append(f"\\label{{tab:app_v40_{bk.lower()}}}")
+        app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.7pt}\resizebox{\textwidth}{!}{%")
         app.append(r"\begin{tabular}{lccccccc}")
         app.append(r"\toprule")
         app.append(r"Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & Fresh ColF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\")
         app.append(r"\midrule")
         for m in selected:
             e = bd["models"][m]["ensemble"]
-            f1 = f"{exact_f1(e['fresh_ood'], 'collapse'):.3f}" if "collapse_TP" in e["fresh_ood"] else "—"
+            f1 = f"{exact_f1(e['fresh_ood'], 'collapse'):.3f}" if "collapse_TP" in e["fresh_ood"] else "N/A"
             if m == "CoReNO":
                 cf = cv = "baseline"
             else:
@@ -604,8 +638,8 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     gen_tab1_pdebench()
     gen_tab3_local()
-    if list((RES / "lake_v2" / "nested_v33").glob("*/stage5_cluster_bootstrap_v33_report.json")):
+    if list((RES / "lake_v2" / "nested_v40").glob("*/stage5_cluster_bootstrap_v40_report.json")):
         gen_tab2_lake()
     else:
-        print("[SKIP] Lake v3.3 Stage 5 report not ready yet; generated PDEBench 1D/2D + Local v3.3 tables.")
-    print("[OK] Generated v3.3 LaTeX tables in paper/tables/")
+        print("[SKIP] Lake v4.0 Stage 5 report not ready yet; generated PDEBench 1D/Dual-2D + Local v4.0 tables.")
+    print("[OK] Generated v4.0 LaTeX tables in paper/tables/")

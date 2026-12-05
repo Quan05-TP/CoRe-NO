@@ -7,10 +7,11 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
-def james_stein_gate(signal, variance, excess, train_scale, gamma0, gamma1):
-    """Plug-in scalar shrinkage, conditional on sample signal and estimated risk."""
-    risk = gamma0*variance + gamma1*train_scale*excess**2
-    return signal/(signal + risk + 1e-10)
+def james_stein_gate(signal, variance, excess, train_scale, gamma0, gamma1, var_floor=0.0):
+    """Plug-in scalar shrinkage, conditional on sample signal and excess epistemic risk."""
+    var_excess = (variance - var_floor).clamp_min(0.0) if torch.is_tensor(variance) else max(0.0, variance - var_floor)
+    risk = gamma0 * var_excess + gamma1 * train_scale * excess**2
+    return signal / (signal + risk + 1e-10)
 
 
 def validation_risks(statistics):
@@ -27,34 +28,40 @@ def validation_risks(statistics):
 
 
 @torch.no_grad()
-def calibrate_risk(model, validation_mse, tau_mults=(1.0,)):
+def calibrate_risk(model, validation_mse, tau_mults=(1.0,), var_floor_mults=(0.0,)):
     """Evaluate a frozen checkpoint on validation profiles. Ties follow grid order."""
     initial = model.risk_coefficients.tolist()
     has_tm = hasattr(model, "tau_mult")
     init_tm = float(model.tau_mult.item()) if has_tm else 1.0
+    has_vf = hasattr(model, "var_floor_mult")
+    init_vf = float(model.var_floor_mult.item()) if has_vf else 0.0
 
-    def evaluate(pair, tm):
+    def evaluate(pair, tm, vf):
         model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(pair))
         if has_tm:
             model.tau_mult.fill_(float(tm))
+        if has_vf:
+            model.var_floor_mult.fill_(float(vf))
         mse, tail = validation_risks(validation_mse())
         objective = mse + (0.25 * tail if tail is not None else 0.)
         if not math.isfinite(objective):
             raise ValueError("Nonfinite validation risk in gate calibration")
-        return dict(gamma0=pair[0], gamma1=pair[1], tau_mult=float(tm), val_mse=mse, val_tail_mse=tail,
-                    validation_mse=mse, objective=objective)
+        return dict(gamma0=pair[0], gamma1=pair[1], tau_mult=float(tm), var_floor_mult=float(vf),
+                    val_mse=mse, val_tail_mse=tail, validation_mse=mse, objective=objective)
 
     was_training = model.training
     model.eval()
     try:
-        before = evaluate(initial, init_tm)
-        # Strict Theorem-2-safe grid: gamma0 >= 0 (epistemic probe variance),
+        before = evaluate(initial, init_tm, init_vf)
+        # Strict Theorem-2-safe grid: gamma0 >= 0 (excess epistemic probe variance),
         # gamma1 > 0 strictly (guarantees lim_{d_M -> inf} lambda_JS = 0 while
         # preventing ID-tail noise from picking huge gamma1 that crushes moderate OOD).
         tms = tuple(tau_mults) if has_tm else (1.0,)
+        vfs = tuple(var_floor_mults) if has_vf else (0.0,)
         rows = [
-            evaluate((a, b), tm)
+            evaluate((a, b), tm, vf)
             for tm in tms
+            for vf in vfs
             for a in (0., .015625, .0625, .25, 1.)
             for b in (.000625, .0025, .01, .04)
         ]
@@ -63,13 +70,18 @@ def calibrate_risk(model, validation_mse, tau_mults=(1.0,)):
         model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(initial))
         if has_tm:
             model.tau_mult.fill_(init_tm)
+        if has_vf:
+            model.var_floor_mult.fill_(init_vf)
     best = min(rows, key=lambda row: row["objective"])
     selected = [best["gamma0"], best["gamma1"]]
     model.risk_coefficients.copy_(model.risk_coefficients.new_tensor(selected))
     if has_tm:
         model.tau_mult.fill_(float(best["tau_mult"]))
+    if has_vf:
+        model.var_floor_mult.fill_(float(best["var_floor_mult"]))
     report = dict(method="frozen validation-only grid", gamma_before=initial, gamma_after=selected,
                   tau_mult_after=float(best["tau_mult"]),
+                  var_floor_mult_after=float(best["var_floor_mult"]),
                   validation_mse_before=before["val_mse"], validation_mse_after=best["val_mse"],
                   baseline=before, candidates=rows, train_residual_mse=float(model.train_residual_mse))
     model.validation = {**getattr(model, "validation", {}), **report}

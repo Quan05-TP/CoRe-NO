@@ -9,7 +9,9 @@ cache/*.pt
 cache/v3/*.pt
 cache/v3/main_source/
 cache/local_v2_*.json
+cache/v40_1d_bundles/
 *.npy
+*.npz
 *.h5
 *.hdf5
 
@@ -30,8 +32,10 @@ paper/compile.log
 # Large uncompressed JSONs (committed as ~28-29 MB .json.gz and auto-decompressed by reproduce_all.py)
 results/official_pdebench_attribution_v32_report.json
 results/official_pdebench_attribution_v33_report.json
+results/official_pdebench_attribution_v40_report.json
 results/lake_v2/nested_v32/*/*.lock
 results/lake_v2/nested_v33/*/*.lock
+results/lake_v2/nested_v40/*/*.lock
 
 # Archival pre-v3 large CSV caches & local download mirrors (kept on disk, excluded from remote git bloat)
 results/download.log

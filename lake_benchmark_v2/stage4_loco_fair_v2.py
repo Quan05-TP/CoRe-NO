@@ -38,7 +38,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 LOCO_MODELS = [
     "Localized_FNO_PriorResidual","APHYNITY_FullPrior","ProbConserv_FullPriorLearnedMean",
-    "Abl_wo_Action", "Abl_FixedLambda1", "CoReNO", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_HystGate",
+    "Abl_wo_Action", "Abl_FixedLambda1", "CoReNO", "Transolver_PriorResidual", "FNO_PriorResidual", "TCN_PriorResidual", "Abl_wo_HystGate",
     "Abl_wo_Warp", "Abl_wo_Proto", "Abl_wo_OrthoProj", "Localized_FNO", "APHYNITY_Hybrid", "Abl_StaticDistGate", "ProbConserv_LearnedMean", "Operator_ProbConserv",
     "Abl_wo_SupportGate",
     "Abl_wo_Physics",
@@ -112,17 +112,17 @@ def lake_gate_audit(bundle, profile_gates, prior, pred):
 
 def run_suite_v2(
     name, gate, models_to_run=LOCO_MODELS, n_steps=5000, batch_size=2048, lr=2e-3, skip_xgb=False,
-    out_tag="nested_v32", merge_existing=False, raw_depths=False,
+    out_tag="nested_v32", merge_existing=False, raw_depths=False, save_preds=True,
 ):
     if name not in (*OUTER,*LOCO):
         raise ValueError("Unknown lake suite")
     res_dir = writable_dir(V2_DIR,gate,n_steps,batch_size,lr,out_tag)
     with FileLock(res_dir/(name+".v32.lock"), timeout=0):
         return _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,
-                          res_dir,merge_existing,raw_depths)
+                          res_dir,merge_existing,raw_depths,save_preds=save_preds)
 
 
-def _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,res_dir,merge_existing,raw_depths):
+def _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,res_dir,merge_existing,raw_depths,save_preds=True):
     pde_dir = V2_DIR/"cache"/"nested_v3"/name
     audit = json.loads((pde_dir/"manifest.json").read_text())
     bundle = LakeV2GPUBundle(pde_dir/"grid32.npy",pde_dir/"hyst6.npy",device=device)
@@ -132,7 +132,7 @@ def _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,res_dir,me
     n_obs = len(bundle.packed["temp"])
     te_prof_m = te_m[bundle.prof_gidx_np]
     seeds = (13, 29, 47)
-    ver = "3.3" if "nested_v33" in str(res_dir) else "3.2"
+    ver = "4.0" if "nested_v40" in str(res_dir) else ("3.3" if "nested_v33" in str(res_dir) else "3.2")
     config = dict(version=ver,gate=gate,splits=audit,seeds=list(seeds),n_steps=n_steps,batch_size=batch_size,
                   lr=lr,deduplicate_depths=not raw_depths)
     suite_res = suite_report(rep_path, config, merge_existing)
@@ -168,7 +168,8 @@ def _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,res_dir,me
             buf = np.zeros(n_obs, dtype=np.float32); buf[oi] = pr
             if mname == "CoReNO":
                 audits[str(s)] = lake_gate_audit(bundle,prediction[2],pde_obs,buf)
-            np.save(pred_p, buf)
+            if save_preds:
+                np.save(pred_p, buf)
             preds.append(buf)
             ss, gdf_s = evaluate(buf, return_per_group=(s == seeds[0]))
             per_seed_eval[f"s{s}"] = dict(**ss,validation=mdl.validation)
@@ -179,7 +180,8 @@ def _run_suite(name,gate,models_to_run,n_steps,batch_size,lr,skip_xgb,res_dir,me
             suite_res["CoReNO_support_audit"] = audits
 
         ens = (preds[0] + preds[1] + preds[2]) / 3.0
-        np.save(res_dir / f"pred_{name}_{mname}_ens3.npy", ens)
+        if save_preds:
+            np.save(res_dir / f"pred_{name}_{mname}_ens3.npy", ens)
         s_ens, gdf_e = evaluate(ens, return_per_group=True)
         gdf_e.to_csv(res_dir / f"per_group_{name}_{mname}_ens3.csv", index=False)
         suite_res[mname] = {"per_seed": per_seed_eval, "ens3": s_ens}
@@ -222,6 +224,7 @@ def main():
     parser.add_argument("--out_tag",default="nested_v32")
     parser.add_argument("--merge_existing",action="store_true")
     parser.add_argument("--raw_depths",action="store_true")
+    parser.add_argument("--no_save_preds",action="store_true")
     add_gate_arguments(parser)
     args = parser.parse_args()
     gate = gate_config(args)
@@ -231,7 +234,7 @@ def main():
             raise ValueError(name)
         reports[name] = run_suite_v2(name,gate,args.models.split(",") if args.models else LOCO_MODELS,
                                      args.n_steps,args.batch_size,args.lr,args.skip_xgb,
-                                     args.out_tag,args.merge_existing,args.raw_depths)
+                                     args.out_tag,args.merge_existing,args.raw_depths,save_preds=not args.no_save_preds)
     folder = writable_dir(V2_DIR,gate,args.n_steps,args.batch_size,args.lr,args.out_tag)
     write_stage_index(folder, outer=False)
 

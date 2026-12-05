@@ -39,7 +39,7 @@ ALL_MODELS = [
     "Abl_wo_SupportGate", "Abl_wo_HystGate", "Abl_wo_Warp", "Abl_wo_Proto",
     "Abl_wo_Physics", "Abl_wo_OrthoProj", *FULL_PRIOR_CONTROLS,
 ]
-MULTITASK_MODELS = set(ALL_MODELS) | {"Abl_wo_Action", "Abl_FixedLambda1", "FNO_PriorResidual_FineGrid", "CoReNO_v3", "Abl_wo_JSGate", "Abl_wo_DiffeoHead", "PGNN_PhysLoss", "PatchTST",
+MULTITASK_MODELS = set(ALL_MODELS) | {"Transolver_PriorResidual", "Abl_wo_Action", "Abl_FixedLambda1", "FNO_PriorResidual_FineGrid", "CoReNO_v3", "Abl_wo_JSGate", "Abl_wo_DiffeoHead", "PGNN_PhysLoss", "PatchTST",
     "DeepONet_PriorResidual", "Mamba_MultiTask", "ProbConserv_LearnedMean", "APHYNITY_SnapshotResidual"}
 
 
@@ -207,9 +207,23 @@ def train_one_model(
         model.validation["a_floor"] = float(model.gate_floor_raw.detach().sigmoid())
     if hasattr(model, "lambda_act"):
         model.validation.update(lambda_act=model.lambda_act, fixed_lambda_one=model.fixed_lambda_one)
+    if hasattr(model, "fit_epistemic_baseline") and model.use_support_gate and not model.static_gate and not model.fixed_lambda_one:
+        with torch.no_grad():
+            n_eb = min(4096, M_tr)
+            eb_idx = torch.tensor(rng.choice(M_tr, size=n_eb, replace=False), device=device, dtype=torch.long)
+            v_chunks = []
+            for k in range(0, n_eb, 512):
+                sl = eb_idx[k:k+512]
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+                    ov_tr = model(tr_flat["forcing_seq"][sl], tr_flat["static_inv"][sl], tr_flat["support_vec"][sl],
+                                  tr_flat["phys_grid"][sl], tr_flat["phys_hyst"][sl])
+                v_chunks.append(ov_tr["v_epist"].float())
+            model.fit_epistemic_baseline(torch.cat(v_chunks))
+            model.validation["train_epist_median"] = float(model.train_epist_median.item())
     if hasattr(model,"risk_coefficients") and model.use_support_gate and not model.static_gate and not model.fixed_lambda_one:
         if meta.get("calibrate_gate",True):
-            model.validation.update(calibrate_risk(model,lambda: validation_mse(profile_stats=True)))
+            vf_grid = (0.0, 0.5, 1.0) if meta.get("use_var_floor_grid", False) else (0.0,)
+            model.validation.update(calibrate_risk(model, lambda: validation_mse(profile_stats=True), var_floor_mults=vf_grid))
         else:
             gamma = model.risk_coefficients.tolist()
             model.validation.update(method="fixed a priori",gamma_before=gamma,gamma_after=gamma,

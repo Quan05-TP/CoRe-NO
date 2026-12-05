@@ -1,27 +1,28 @@
 \begin{table*}[t]
-\caption{Official Causal PDEBench 2D Shallow-Water Radial Dam-Break v3.3 (\texttt{2D\_rdb\_NA\_NA.h5}, \texttt{coarse32}$\to$128$\times$128 zero-shot; strict dual-resolution SHA-256 IC deduplication removes 919/1,000 duplicate-IC trajectories with verified \texttt{duplicate\_t50\_max\_diff}$=0.0$ across native-IC matches, leaving all 81 unique radii: train=37, val=8, ID=12, OOD-Radius-Tail=24; \texttt{tamper\_max\_diff}$=0.0$). $^{\dagger}$/\,$^{\ddagger}$ mark 10,000-resample paired 95\% \textbf{WIN}/\textbf{LOSS} of CoRe-NO 2D; full 4-split CIs in Appendix~\ref{app:pdebench}.}
+\caption{Dual Official Causal PDEBench 2D v4.0 (\texttt{coarse32}$\to$128$^2$; Global $C^1$ PCHIP map + active 2D Fourier head; \texttt{tamper}$=0.0$, \texttt{role\_int}$=0$). \textbf{Left:} \texttt{2D\_rdb} (closed; SHA-256 dedup 1,000$\to$81 unique, 919 removed, \texttt{dup\_t50}$=0.0$). \textbf{Right:} \texttt{2D\_darcy} (open; 10,000$\to$9,955 unique; 1,000/200/300/300 split; active $\gamma\!=\![1.0,0.04]$). $^{\dagger}$/\,$^{\ddagger}$ mark 95\% \textbf{WIN}/\textbf{LOSS} of 238K CoRe-NO 2D (7.5$\times$ leaner than FNO2D); App.~\ref{app:pdebench}.}
 \label{tab:pdebench2d}
-\centering\scriptsize\renewcommand{\arraystretch}{0.88}
-\setlength{\tabcolsep}{2.8pt}
+\centering\scriptsize\renewcommand{\arraystretch}{0.80}
+\setlength{\tabcolsep}{2.4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{l|cc|cc|cccc}
+\begin{tabular}{lr|cccc|cccc}
 \toprule
-& \multicolumn{2}{c|}{\textbf{OOD-Init-Tail} (24 unseen radii)} & \multicolumn{2}{c|}{\textbf{OOD-Time} ($t\!\in\![0.56,0.98]$)} & \multicolumn{4}{c}{\textbf{OOD-Joint} (Unseen Radii $\times$ Future Time)} \\
-Model (2D, \texttt{coarse32}) & 32$\times$32 & 128$\times$128 & 32$\times$32 & 128$\times$128 & 32$\times$32 & 128$\times$128 & 128 Mom. & 128 CVaR10 \\
+& & \multicolumn{4}{c|}{\textbf{2D Shallow-Water \texttt{2D\_rdb}} (81 unique, Closed)} & \multicolumn{4}{c}{\textbf{2D Darcy Flow \texttt{2D\_darcy}} (9,955 unique, Open)} \\
+Model (2D, \texttt{coarse32}) & Params & OOD-Init (128) & OOD-Time (128) & OOD-Joint (32/128) & 128 Mom. & ID (32) & ID (128) & OOD-Tail (32/128) & 128 CVaR10 \\
 \midrule
-\textbf{CoRe-NO 2D v3.3 (Ours)} & \textbf{0.00401} & \textbf{0.01875} & \textbf{0.03239} & \textbf{0.03318} & \textbf{0.02905} & \textbf{0.03010} & $2.7\!\times\!10^{-8}$ & 0.03650 \\
-CoRe-NO 2D (CoarseInterp) & 0.00401 & 0.02015$^{\dagger}$ & 0.03239 & 0.03406$^{\dagger}$ & 0.02905 & 0.03105$^{\dagger}$ & 0.0015 & 0.03719 \\
-FNO2D-PriorResidual & 0.00392 & 0.02050$^{\dagger}$ & 0.03188$^{\ddagger}$ & 0.03520$^{\dagger}$ & 0.02976 & 0.03225$^{\dagger}$ & 0.0017 & 0.03697 \\
-FNO2D-PR-FineGrid (128) & 0.00392 & 0.01820$^{\ddagger}$ & 0.03188$^{\ddagger}$ & 0.03551$^{\dagger}$ & 0.02976 & 0.03261$^{\dagger}$ & 0.0020 & 0.03736 \\
-APHYNITY2D-FullPrior & 0.00451$^{\dagger}$ & 0.02065$^{\dagger}$ & 0.03232 & 0.03498$^{\dagger}$ & 0.03040$^{\dagger}$ & 0.03232$^{\dagger}$ & 0.0026 & 0.03725 \\
-DeepONet2D-PR & 0.01481$^{\dagger}$ & 0.02407$^{\dagger}$ & 0.03844$^{\dagger}$ & 0.03940$^{\dagger}$ & 0.03290$^{\dagger}$ & 0.03411$^{\dagger}$ & 0.0020 & 0.04476 \\
-PurePhysics 2D (Wave Prior) & 0.02140$^{\dagger}$ & 0.02781$^{\dagger}$ & 0.03854$^{\dagger}$ & 0.03842$^{\dagger}$ & 0.03484$^{\dagger}$ & 0.03519$^{\dagger}$ & 0.0018 & 0.04370 \\
+\textbf{CoRe-NO 2D v4.0 (Ours)} & 238K & \textbf{0.01838} & \textbf{0.03265} & \textbf{0.02860} / \textbf{0.02995} & $2.4\!\times\!10^{-8}$ & \textbf{0.00372} & \textbf{0.00780} & \textbf{0.01680} / \textbf{0.01986} & 0.09907 \\
+CoRe-NO 2D (CoarseInterp) & 238K & 0.01997$^{\dagger}$ & 0.03316$^{\dagger}$ & 0.02860 / 0.03054$^{\dagger}$ & 0.0018 & 0.00372 & 0.00968$^{\dagger}$ & 0.01680 / 0.02061$^{\dagger}$ & 0.09072 \\
+Transolver2D-PR (ICML'24) & 51K & 0.01769$^{\ddagger}$ & 0.03034$^{\ddagger}$ & 0.02218$^{\ddagger}$ / 0.02738$^{\ddagger}$ & 0.0022 & 0.00397 & 0.01026$^{\dagger}$ & 0.01680 / 0.02059 & 0.08857 \\
+FNO2D-PriorResidual & 1.78M & 0.02043$^{\dagger}$ & 0.03550$^{\dagger}$ & 0.03091$^{\dagger}$ / 0.03319$^{\dagger}$ & 0.0031 & 0.00423$^{\dagger}$ & 0.00966$^{\dagger}$ & 0.01789$^{\dagger}$ / 0.02084$^{\dagger}$ & 0.09598 \\
+FNO2D-PR-FineGrid (128) & 1.78M & 0.01809 & 0.03590$^{\dagger}$ & 0.03091$^{\dagger}$ / 0.03373$^{\dagger}$ & 0.0033 & 0.00423$^{\dagger}$ & 0.00983$^{\dagger}$ & 0.01789$^{\dagger}$ / 0.02090$^{\dagger}$ & 0.09589 \\
+APHYNITY2D-FullPrior & 1.78M & 0.02047$^{\dagger}$ & 0.03541$^{\dagger}$ & 0.03084$^{\dagger}$ / 0.03301$^{\dagger}$ & 0.0032 & 0.00420$^{\dagger}$ & 0.00971$^{\dagger}$ & 0.01792$^{\dagger}$ / 0.02084$^{\dagger}$ & 0.09653 \\
+DeepONet2D-PR & 79K & 0.02326$^{\dagger}$ & 0.03857$^{\dagger}$ & 0.03302$^{\dagger}$ / 0.03380$^{\dagger}$ & $5.8\!\times\!10^{-4}$ & 0.00434$^{\dagger}$ & 0.01008$^{\dagger}$ & 0.01683 / 0.02028 & 0.08864 \\
+PurePhysics 2D (Prior) & 0 & 0.02781$^{\dagger}$ & 0.03842$^{\dagger}$ & 0.03484$^{\dagger}$ / 0.03519$^{\dagger}$ & 0.0018 & 0.00694$^{\dagger}$ & 0.01145$^{\dagger}$ & 0.02022$^{\dagger}$ / 0.02168$^{\dagger}$ & 0.10604 \\
 \midrule
-Abl2D StaticDistGate & 0.00422$^{\dagger}$ & 0.01878$^{\dagger}$ & 0.03107$^{\ddagger}$ & 0.03156$^{\ddagger}$ & 0.02750$^{\ddagger}$ & 0.02835$^{\ddagger}$ & $2.5\!\times\!10^{-8}$ & 0.03493 \\
-Abl2D Fixed $\lambda\!\equiv\!1$ & 0.00399 & 0.01876 & 0.03213$^{\ddagger}$ & 0.03285$^{\ddagger}$ & 0.02825$^{\ddagger}$ & 0.02941$^{\ddagger}$ & $2.6\!\times\!10^{-8}$ & 0.03559 \\
-Abl2D w/o Gauge ($\lambda_{\mathrm{act}}\!=\!0$) & 0.00401$^{\dagger}$ & 0.01872$^{\ddagger}$ & 0.03261$^{\dagger}$ & 0.03329$^{\dagger}$ & 0.02933$^{\dagger}$ & 0.03028$^{\dagger}$ & $2.6\!\times\!10^{-8}$ & 0.03687 \\
-Abl2D w/o 2D Warp & 0.00394$^{\ddagger}$ & 0.02025$^{\dagger}$ & 0.03053$^{\ddagger}$ & 0.03394$^{\dagger}$ & 0.02882 & 0.03166$^{\dagger}$ & $2.6\!\times\!10^{-8}$ & 0.03713 \\
-Abl2D w/o OrthoProj & 0.00413$^{\dagger}$ & 0.01880 & 0.03271 & 0.03309 & 0.02962$^{\dagger}$ & 0.03026 & 0.0047 & 0.03745 \\
+Abl2D StaticDistGate & 238K & 0.01827$^{\ddagger}$ & 0.03208$^{\ddagger}$ & 0.02877 / 0.03014 & $2.6\!\times\!10^{-8}$ & 0.00365 & 0.00781 & 0.01824$^{\dagger}$ / 0.02114$^{\dagger}$ & 0.11175 \\
+Abl2D Fixed $\lambda\!\equiv\!1$ & 238K & 0.01820$^{\ddagger}$ & 0.03311 & 0.02980$^{\dagger}$ / 0.03117$^{\dagger}$ & $2.4\!\times\!10^{-8}$ & 0.00366 & 0.00776 & 0.01624$^{\ddagger}$ / 0.01902$^{\ddagger}$ & 0.09252 \\
+Abl2D w/o Gauge ($\lambda_{\mathrm{act}}\!=\!0$) & 238K & 0.01832$^{\ddagger}$ & 0.03266 & 0.02818$^{\ddagger}$ / 0.02953$^{\ddagger}$ & $2.5\!\times\!10^{-8}$ & 0.00374 & 0.00770$^{\ddagger}$ & 0.01698 / 0.02023$^{\dagger}$ & 0.10220 \\
+Abl2D w/o 2D Warp & 238K & 0.02001$^{\dagger}$ & 0.02803$^{\ddagger}$ & 0.01952$^{\ddagger}$ / 0.02513$^{\ddagger}$ & $2.6\!\times\!10^{-8}$ & 0.00373 & 0.00786 & 0.01701 / 0.01989 & 0.10190 \\
+Abl2D w/o OrthoProj & 238K & 0.01874$^{\dagger}$ & 0.03211 & 0.02541$^{\ddagger}$ / 0.02823$^{\ddagger}$ & 0.0044 & 0.00402$^{\dagger}$ & 0.01013$^{\dagger}$ & 0.01829$^{\dagger}$ / 0.02149$^{\dagger}$ & 0.10038 \\
 \bottomrule
 \end{tabular}%
 }

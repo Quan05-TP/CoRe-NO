@@ -68,7 +68,9 @@ class MultiScaleCausalTCN(nn.Module):
 
 
 class DepthFNOBlock(nn.Module):
-    """1D Spectral Convolution (Fourier Neural Operator) block along spatial coordinate s."""
+    """1D Spectral Convolution (Fourier Neural Operator) block along spatial coordinate s,
+    optionally augmented with a 2nd-order local difference stencil.
+    """
 
     def __init__(self, d: int, modes: int = 12, local_difference=False):
         super().__init__()
@@ -91,8 +93,26 @@ class DepthFNOBlock(nn.Module):
         spec = torch.fft.irfft(out_f, n=x.shape[-1], dim=-1).to(x.dtype)
         if self.diff_weight is not None:
             padded = F.pad(x, (1, 1), mode='replicate')
-            spec = spec + self.diff_weight * (padded[..., 2:] + padded[..., :-2] - 2*x)
+            spec = spec + self.diff_weight * (padded[..., 2:] + padded[..., :-2] - 2 * x)
         h = x + F.gelu(spec + self.pw(x))
+        return self.norm(h.transpose(1, 2)).transpose(1, 2)
+
+
+class _PointwiseFFNBlock(nn.Module):
+    """Canonical pointwise coordinate-MLP block (zero cross-node Gibbs ringing across dead/padded depths)."""
+
+    def __init__(self, d: int, dropout: float = 0.05):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Conv1d(d, 2 * d, kernel_size=1),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Conv1d(2 * d, d, kernel_size=1),
+        )
+        self.norm = nn.LayerNorm(d)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = x + self.net(x)
         return self.norm(h.transpose(1, 2)).transpose(1, 2)
 
 
@@ -493,8 +513,9 @@ def _sample_channels(field, coord):
 
 
 class CoReNO(CoReNOV2):
-    """Registered spectral operator with open/closed flux gauge, zero-bias tangential-normal
-    gauge disentanglement, active-support warping, and deterministic anchored Epinet probes (v3.3).
+    """Registered canonical hybrid spectral-coordinate operator with open/closed flux gauge,
+    zero-bias tangential-normal gauge disentanglement, active-support warping, and deterministic
+    anchored Epinet probes with training-baseline excess-variance gating (v4.0).
     """
 
     def __init__(self, forcing_ch, static_dim, support_dim, phys_ch=4, hyst_dim=6, d=128,
@@ -517,12 +538,26 @@ class CoReNO(CoReNOV2):
             raise ValueError("Risk coefficients require gamma0 >= 0 and gamma1 > 0")
         self.register_buffer("risk_coefficients", torch.tensor([gamma0,gamma1],dtype=torch.float64))
         self.register_buffer("tau_mult", torch.tensor(1.0, dtype=torch.float64))
+        self.register_buffer("var_floor_mult", torch.tensor(0.0, dtype=torch.float64))
+        self.register_buffer("train_epist_median", torch.tensor(0.0, dtype=torch.float64))
         self.register_buffer("train_residual_mse", torch.tensor(1.))
         ctx_dim = 2*d + hyst_dim*int(self.use_physics)
-        raw_local_ch = 3 + phys_ch*int(self.use_physics) + int(ic_channel)
+        # Regularized diffeomorphic warp head (zero-init on final linear -> exact identity at step 0!)
+        self.warp_head = nn.Sequential(
+            nn.Linear(ctx_dim, d), nn.LayerNorm(d), nn.GELU(), nn.Dropout(0.10), nn.Linear(d, nz - 1)
+        )
+        nn.init.zeros_(self.warp_head[-1].weight)
+        nn.init.zeros_(self.warp_head[-1].bias)
+        # Pure canonical hybrid spectral + pointwise-FFN trunk with smooth Fourier depth coordinates
+        raw_local_ch = 7 + phys_ch*int(self.use_physics) + int(ic_channel)
         self.depth_in = nn.Conv1d(ctx_dim + raw_local_ch, d, 1)
         del self.fno1, self.fno2, self.shape_resid
-        self.blocks = nn.Sequential(*(DepthFNOBlock(d, min(12, nz//2), local_difference=True) for _ in range(3)))
+        modes_1d = min(12, nz // 2)
+        self.blocks = nn.Sequential(
+            DepthFNOBlock(d, modes_1d, local_difference=True),
+            _PointwiseFFNBlock(d, dropout=0.05),
+            DepthFNOBlock(d, modes_1d, local_difference=True),
+        )
         self.probes = nn.ModuleList(nn.Linear(d, 1) for _ in range(4))
         for probe in self.probes:
             nn.init.normal_(probe.weight, std=.08/math.sqrt(d))
@@ -578,6 +613,14 @@ class CoReNO(CoReNOV2):
         scale = ((prior_at_queries-y).square()*mask).sum()/mask.sum().clamp_min(1)
         self.train_residual_mse.copy_(scale.clamp_min(1e-10))
 
+    @torch.no_grad()
+    def fit_epistemic_baseline(self, v_train: torch.Tensor):
+        """Record training-fold median epistemic probe variance (strictly training-only) for excess-variance gating."""
+        v = v_train.detach().to(torch.float64).reshape(-1)
+        v = v[torch.isfinite(v)]
+        if v.numel() > 0:
+            self.train_epist_median.copy_(v.median().clamp_min(0.0))
+
     def forward(self, forcing_seq, static_inv, support_vec=None, phys_grid=None,
                 phys_hyst=None, s_query=None, quad_weights=None, coarse_interp_only: bool = False):
         h = self.tcn(forcing_seq)
@@ -604,27 +647,33 @@ class CoReNO(CoReNOV2):
         inverse = spline_coordinates(phi,s,inverse=True) if self.use_warp else s
         warped = interp_1d_uniform(prior, phi)
         warped_proposal = warped
-        local_feats = [s[:,None], phi[:,None], ((warped-self.u_shift)/self.u_scale)[:,None]]
+        # Pure canonical features with smooth Fourier coordinates (100% coordinate-frame consistent!)
+        local_feats = [
+            s[:, None],
+            (math.pi * s).sin()[:, None], (math.pi * s).cos()[:, None],
+            (2.0 * math.pi * s).sin()[:, None], (2.0 * math.pi * s).cos()[:, None],
+            phi[:, None],
+            ((warped - self.u_shift) / self.u_scale)[:, None],
+        ]
         if self.use_physics:
             normalized = torch.cat([((prior-self.u_shift)/self.u_scale).unsqueeze(-1), phys_grid[...,1:]], -1)
-            local_feats.append(_sample_channels(normalized.transpose(1,2), inverse))
+            local_feats.append(_sample_channels(normalized.transpose(1, 2), inverse))
         if self.ic_channel:
-            local_feats.append(_sample_channels(static_inv[:,None,-self.nz:], inverse))
+            local_feats.append(_sample_channels(static_inv[:, None, -self.nz:], inverse))
         raw_local = torch.cat(local_feats, 1).to(ctx_p.dtype)
-        features = [ctx_p.unsqueeze(-1).expand(-1,-1,self.nz), raw_local]
-        z = self.blocks(self.depth_in(torch.cat(features,1).to(ctx_p.dtype))).transpose(1,2)
-        # Deterministic subspace + zero-mean-centered anchored Epinet probes (non-collapsing in eval, zero mean bias!)
+        z = self.blocks(self.depth_in(torch.cat([ctx_p.unsqueeze(-1).expand(-1, -1, self.nz), raw_local], 1).to(ctx_p.dtype))).transpose(1, 2)
+        # Deterministic subspace + pre-saturation centered Epinet probes (pure canonical!)
         base_list, anchor_list = [], []
         raw_local_det = raw_local.detach()
         for m, (head, p_net) in enumerate(zip(self.probes, self.prior_probes)):
             zm = z * self.probe_masks[m].to(z.dtype)
             if self.training:
-                zm = F.dropout1d(zm.transpose(1,2), .05, True).transpose(1,2)
+                zm = F.dropout1d(zm.transpose(1, 2), .05, True).transpose(1, 2)
             base_list.append(head(zm))
             with torch.no_grad():
-                anchor_list.append(p_net(raw_local_det).transpose(1,2) * self.prior_scale)
-        base_all = torch.cat(base_list, -1).transpose(1,2).to(dt)      # (B, 4, Nz)
-        anchor_all = torch.cat(anchor_list, -1).transpose(1,2).to(dt)  # (B, 4, Nz)
+                anchor_list.append(p_net(raw_local_det).transpose(1, 2) * self.prior_scale)
+        base_all = torch.cat(base_list, -1).transpose(1, 2).to(dt)      # (B, 4, Nz)
+        anchor_all = torch.cat(anchor_list, -1).transpose(1, 2).to(dt)  # (B, 4, Nz)
         anchor_centered = anchor_all - anchor_all.mean(dim=1, keepdim=True)
         probes = self.M_shape * (self.u_scale/self.M_shape * (base_all + anchor_centered)).tanh()
         coeff = self.coord_head(ctx_p).to(dt).tanh()*self.M_shape/12
@@ -642,7 +691,7 @@ class CoReNO(CoReNOV2):
                 val = val + self.M_shape*amp.tanh()*(1-2*((xi-loc.sigmoid())/(.015+.20*width.sigmoid())).sigmoid())
             return val
 
-        probe_grid = _sample_channels(probes, phi) + continuous(phi)[:,None]
+        probe_grid = _sample_channels(probes, phi) + continuous(phi)[:, None]
         residual = probe_grid.mean(1)
         res_proposal = residual
         variance = ((probe_grid-residual[:,None]).square()*w[:,None]).sum(-1).mean(1,keepdim=True)
@@ -655,14 +704,15 @@ class CoReNO(CoReNOV2):
                 tau_eff = self.support_gate.tau.sqrt() * self.tau_mult.to(self.support_gate.tau.dtype)
                 excess = (self.support_gate.mahalanobis_sq(support_vec).sqrt()
                           - tau_eff).relu() if self.support_gate._fitted else 0.
-                lam = james_stein_gate(signal, variance, excess, self.train_residual_mse, *self.risk_coefficients.unbind())
+                v_floor = (self.var_floor_mult * self.train_epist_median).to(dt)
+                lam = james_stein_gate(signal, variance, excess, self.train_residual_mse, *self.risk_coefficients.unbind(), var_floor=v_floor)
         # The ungated proposal above estimates risk. Apply trust to displacement
         # and sample every field on the same effective map, including between nodes.
         proposal = phi
         if self.use_warp and self.use_support_gate and support_vec is not None:
             phi = (s.double()+lam.double()*(proposal.double()-s.double())).to(dt)
             warped = interp_1d_uniform(prior, phi)
-            residual = interp_1d_uniform(probes.mean(1),phi) + continuous(phi)
+            residual = interp_1d_uniform(probes.mean(1), phi) + continuous(phi)
         prior_mean = (prior*w).sum(-1,keepdim=True)
         warped_mean = (warped*w).sum(-1,keepdim=True)
         raw_mean = (residual*w).sum(-1,keepdim=True)
@@ -697,7 +747,7 @@ class CoReNO(CoReNOV2):
         ip_dp_r = (delta_p * res_proposal * w).sum(-1)
         gauge_ortho = ip_dp_r.square() / (dp_norm2 * r_norm2 + 1e-8)
         disp = proposal - s
-        gauge_warp = (disp.square() * w).sum(-1) + 0.25 * disp.diff(dim=-1).square().mean(-1)
+        gauge_warp = (disp.square() * w).sum(-1) + 0.50 * disp.diff(dim=-1).square().mean(-1)
         out = dict(u_grid=grid, u_query=None, u_bar=mean[:,0], psi_grid=psi, phi_grid=phi,
                    lambda_sup=lam[:,0], A_eff=amp[:,0], struct_logit=st, collapse_logit=col,
                    inv_logit=inv, trans_logit=tr, has_inversion_regime=self.has_inversion_regime,
@@ -1176,6 +1226,85 @@ class APHYNITYHybridBaseline(_BaseNeuralBaseline):
         return out
 
 
+class PhysicsAttention1DBlock(nn.Module):
+    """Physics-Attention block (Transolver, Wu et al., ICML 2024): slices mesh tokens into G
+    learnable physical states, applies multi-head self-attention across slices, and deslices back.
+    """
+
+    def __init__(self, d: int, n_slices: int = 16, n_heads: int = 4, dropout: float = 0.05):
+        super().__init__()
+        assert d % n_heads == 0
+        self.d = d
+        self.n_slices = n_slices
+        self.n_heads = n_heads
+        self.head_dim = d // n_heads
+        self.norm1 = nn.LayerNorm(d)
+        self.in_proj = nn.Linear(d, d)
+        self.slice_proj = nn.Linear(self.head_dim, n_slices)
+        self.temperature = nn.Parameter(torch.full((1, n_heads, 1, 1), 0.5))
+        self.qkv = nn.Linear(self.head_dim, 3 * self.head_dim, bias=False)
+        self.out_proj = nn.Linear(d, d)
+        self.norm2 = nn.LayerNorm(d)
+        self.ffn = nn.Sequential(nn.Linear(d, 2 * d), nn.GELU(), nn.Dropout(dropout), nn.Linear(2 * d, d))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # x: (B, N, d)
+        B, N, d = x.shape
+        H, Dh, G = self.n_heads, self.head_dim, self.n_slices
+        h = self.in_proj(self.norm1(x)).view(B, N, H, Dh).transpose(1, 2)  # (B, H, N, Dh)
+        temp = self.temperature.clamp(0.1, 2.0)
+        sw = F.softmax(self.slice_proj(h) / temp, dim=-1)  # (B, H, N, G)
+        # Aggregate mesh tokens into G physical slices (normalized)
+        sw_sum = sw.sum(dim=2, keepdim=True).clamp_min(1e-6)  # (B, H, 1, G)
+        slices = torch.einsum("bhng,bhnd->bhgd", sw, h) / sw_sum.transpose(-1, -2)  # (B, H, G, Dh)
+        # Multi-head self-attention over physical slices
+        q, k, v = self.qkv(slices).chunk(3, dim=-1)
+        attn = F.softmax(torch.matmul(q, k.transpose(-1, -2)) / math.sqrt(Dh), dim=-1)
+        slices_out = torch.matmul(attn, v)  # (B, H, G, Dh)
+        # Deslice back to mesh tokens
+        out = torch.einsum("bhng,bhgd->bhnd", sw, slices_out).transpose(1, 2).reshape(B, N, d)
+        x = x + self.out_proj(out)
+        return x + self.ffn(self.norm2(x))
+
+
+class Transolver1DBaseline(_BaseNeuralBaseline):
+    """Equal-Prior 1D Transolver Baseline (Physics-Attention Neural Operator, ICML 2024)
+    with full causal TCN forcing encoder, identical OOF physical prior residual, and arbitrary-grid readout.
+    """
+
+    def __init__(self, forcing_ch: int, static_dim: int, d: int = 128, nz: int = 32,
+                 u_shift: float = 0.0, multitask: bool = True, dropout: float = 0.08,
+                 dilations=(1, 2, 4, 8, 16, 32), phys_ch: int = 4, hyst_dim: int = 6,
+                 ic_channel: bool = False, n_slices: int = 16):
+        super().__init__(static_dim, d, nz, u_shift, multitask)
+        self.prior_residual = phys_ch > 0
+        self.ic_channel = ic_channel
+        self.tcn = MultiScaleCausalTCN(forcing_ch, d=d, dilations=dilations, dropout=dropout)
+        self.lift = nn.Linear(2 * d + 5 + phys_ch + hyst_dim + int(ic_channel), d)
+        self.blocks = nn.ModuleList([PhysicsAttention1DBlock(d, n_slices=n_slices, n_heads=4, dropout=dropout) for _ in range(3)])
+        self.proj = nn.Linear(d, 1)
+        nn.init.zeros_(self.proj.weight)
+        nn.init.zeros_(self.proj.bias)
+
+    def forward(self, forcing_seq, static_inv, support_vec=None, phys_grid=None, phys_hyst=None, s_query=None, quad_weights=None):
+        B = forcing_seq.shape[0]
+        c_now = self.tcn(forcing_seq)[:, :, -1]
+        s_emb = self.static_enc(static_inv, use_smooth_bound=True)
+        ctx = torch.cat([c_now, s_emb], dim=-1)
+        s = self.s_grid.view(1, self.nz, 1).expand(B, -1, 1)
+        sf = torch.cat([s, torch.sin(math.pi * s), torch.cos(math.pi * s), torch.sin(2 * math.pi * s), torch.cos(2 * math.pi * s)], dim=-1)
+        inputs = [ctx.unsqueeze(1).expand(B, self.nz, -1), sf]
+        if self.prior_residual:
+            inputs.extend([phys_grid, phys_hyst[:, None].expand(-1, self.nz, -1)])
+        if self.ic_channel:
+            inputs.append(static_inv[:, -self.nz:].unsqueeze(-1))
+        x = self.lift(torch.cat(inputs, dim=-1))
+        for blk in self.blocks:
+            x = blk(x)
+        u_grid = self.proj(x).squeeze(-1) + (phys_grid[..., 0] if self.prior_residual else self.u_shift)
+        return self._pack_out(u_grid, ctx, s_query)
+
+
 def make_model(name: str, **kwargs) -> nn.Module:
     """Factory creating CoRe-NO, surgical ablations, or fair baselines from unified kwargs."""
     forcing_ch = kwargs["forcing_ch"]
@@ -1250,6 +1379,9 @@ def make_model(name: str, **kwargs) -> nn.Module:
                                             phys_ch=phys_ch if "FullPrior" in name else 0,
                                             hyst_dim=hyst_dim if "FullPrior" in name else 0,
                                             ic_channel="FullPrior" in name and kwargs.get("ic_channel",False))
+    if name == "Transolver_PriorResidual":
+        return Transolver1DBaseline(forcing_ch, static_dim, d, nz, u_shift, multitask=True, dilations=dilations,
+                                    phys_ch=phys_ch, hyst_dim=hyst_dim, ic_channel=kwargs.get("ic_channel", False))
     if name in ("APHYNITY_Hybrid", "APHYNITY_SnapshotResidual","APHYNITY_FullPrior"):
         return APHYNITYHybridBaseline(forcing_ch, static_dim, phys_ch=phys_ch, d=d, nz=nz, u_scale=u_scale, u_shift=u_shift, multitask=True, dilations=dilations,
                                       hyst_dim=hyst_dim if "FullPrior" in name else 0,
