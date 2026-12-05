@@ -178,7 +178,7 @@ def gen_tab1_pdebench():
             f"{bp}{bm['ood_nu']['1024']['summary']['space_time_rmse']:.4f}{bs}{bg_s1024} & "
             f"{fmt_sci(bm['ood_nu']['64']['summary']['moment_mae'])} / {fmt_sci(bm['ood_nu']['1024']['summary']['moment_mae'])} \\\\"
         )
-    lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
+    lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"]
     (OUT / "tab1_pdebench.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # Main Dual-2D Table: Official PDEBench 2D_rdb + 2D_darcy (coarse32 -> 128x128)
@@ -239,7 +239,7 @@ def gen_tab1_pdebench():
             f"{fcell(dar, ed, 'ood_init_tail', '32')} / {fcell(dar, ed, 'ood_init_tail', '128')} & "
             f"{ed['ood_init_tail']['128']['summary']['cvar10_rmse']:.5f} \\\\"
         )
-    t2d += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
+    t2d += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"]
     (OUT / "tab_pdebench_2d.tex").write_text("\n".join(t2d) + "\n", encoding="utf-8")
 
     # Appendix C: Full v4.0 1D (coarse64 + native1024), Full v4.0 Dual 2D (2D_rdb + 2D_darcy), AND archival v3.1 25-model sweep
@@ -430,7 +430,7 @@ def gen_tab2_lake():
         ceu = f"{bp}{eu[0]:.4f}{bs}{eu[1]} & {eu[2]:.4f} & {eu[4]:.3f}"
         csh = f"{bp}{sh[0]:.4f}{bs}{sh[1]} & {sh[2]:.4f}"
         lines.append(f"{SHORT[m]} & {c5} & {ceu} & {csh} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
+    lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"]
     (OUT / "tab2_lake.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # Appendix D: Per-fold primary contrast + 3-seed full-entity gate audit + archival v3.1 20-model tables
@@ -594,7 +594,7 @@ def gen_tab3_local():
             else:
                 cells.append(f"{bp}{idr:.4f}{bs} & {bp}{oor:.4f}{bs}{sig} & {cv10:.4f}")
         lines.append(f"{SHORT[m]} & " + " & ".join(cells) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\vspace{-0.5em}", r"\end{table*}"]
+    lines += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table*}"]
     (OUT / "tab3_local.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # Appendix Local: Full v4.0 Unexposed Blind + Historical v3 splits with simultaneous 95% CIs

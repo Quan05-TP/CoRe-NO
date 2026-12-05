@@ -378,8 +378,8 @@ def build_fig2_theory_and_pdebench():
 
     g = thm["theorem3"]["geometry"]
     ax1.text(0.97, 0.96,
-             f"Verified v4.0 fp64 Invariants:\n"
-             f"• 1D closed / open: {g['open_closed']['True']['moment']:.1e} / {g['open_closed']['False']['moment']:.1e}\n"
+             f"Verified fp64 Invariants (Thm. 1/3/4):\n"
+             f"• 1D closed / open (v3 diag): {g['open_closed']['True']['moment']:.1e} / {g['open_closed']['False']['moment']:.1e}\n"
              f"• Global $C^1$ 2D seam jump: <1e-5\n"
              f"• 2D cons. (1/2-ch) / inv.: <1e-14 / <1e-12\n"
              f"• Gauge limit (eps=1e-16): <1e-13",

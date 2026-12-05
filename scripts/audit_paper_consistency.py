@@ -240,6 +240,8 @@ def audit_all() -> int:
         check("1.5\\times 10^{-3}" in tex, "Paper hyperparam table lists accurate lr=1.5e-3 for 1D/2D/Local PDE trainers")
         check("tab_pdebench_2d" in tex and "wu2024transolver" in tex and "fritsch1980monotone" in tex,
               "Paper main.tex includes Dual-2D table and cites wu2024transolver & fritsch1980monotone")
+        check("\\vspace{-" not in tex and all("\\vspace{-" not in (ROOT / "paper" / "tables" / tn).read_text(encoding="utf-8") for tn in expected_table_names),
+              "Paper main.tex and all 7 tables contain 0 negative \\vspace compression hacks (ICML 2026 compliant)")
 
     # Mandatory PDF + Build Log verification
     pdf_p = ROOT / "paper" / "main.pdf"
