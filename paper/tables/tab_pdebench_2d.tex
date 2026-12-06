@@ -1,28 +1,32 @@
 \begin{table*}[t]
-\caption{Dual Official Causal PDEBench 2D v4.0 (\texttt{coarse32}$\to$128$^2$; Global $C^1$ PCHIP map + active 2D Fourier head; \texttt{tamper}$=0.0$, \texttt{role\_int}$=0$). \textbf{Left:} \texttt{2D\_rdb} (closed; SHA-256 dedup 1,000$\to$81 unique, 919 removed, \texttt{dup\_t50}$=0.0$). \textbf{Right:} \texttt{2D\_darcy} (open; 10,000$\to$9,955 unique; 1,000/200/300/300 split; active $\gamma\!=\![1.0,0.04]$). $^{\dagger}$/\,$^{\ddagger}$ mark 95\% \textbf{WIN}/\textbf{LOSS} of 238K CoRe-NO 2D (7.5$\times$ leaner than FNO2D); App.~\ref{app:pdebench}.}
+\caption{Official Spatiotemporal Dual-2D PDEBench v5.0 (\texttt{coarse32}$\to$128$^2$; \texttt{tamper}$=0.0$, disjoint splits). \textbf{Left:} \texttt{2D\_rdb} (Closed Shallow-Water; dedup 1,000$\to$81 unique, \texttt{dup\_t50}$=0.0$). \textbf{Right:} \texttt{2D\_diffreact} (Open 2-Ch Nonlinear FitzHugh--Nagumo Spirals; dedup 1,000$\to$1,000 unique, 500/100/150/150 split). $^{\dagger}$/\,$^{\ddagger}$ mark 10k-resample paired 95\% \textbf{WIN}/\textbf{LOSS} vs.\ CoRe-NO 2D v5.0; App.~\ref{app:pdebench}.}
 \label{tab:pdebench2d}
-\centering\scriptsize\renewcommand{\arraystretch}{0.80}
+\centering\scriptsize\renewcommand{\arraystretch}{0.78}
 \setlength{\tabcolsep}{2.4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lr|cccc|cccc}
 \toprule
-& & \multicolumn{4}{c|}{\textbf{2D Shallow-Water \texttt{2D\_rdb}} (81 unique, Closed)} & \multicolumn{4}{c}{\textbf{2D Darcy Flow \texttt{2D\_darcy}} (9,955 unique, Open)} \\
-Model (2D, \texttt{coarse32}) & Params & OOD-Init (128) & OOD-Time (128) & OOD-Joint (32/128) & 128 Mom. & ID (32) & ID (128) & OOD-Tail (32/128) & 128 CVaR10 \\
+& & \multicolumn{4}{c|}{\textbf{2D Shallow-Water \texttt{2D\_rdb}} (Closed, $128^2$)} & \multicolumn{4}{c}{\textbf{2D Reaction-Diffusion \texttt{2D\_diffreact}} (2-Ch Open, $128^2$)} \\
+Model (2D, \texttt{coarse32}) & Params & ID & OOD-Init & OOD-Joint & Mom. & ID & OOD-Init & OOD-Time & OOD-Joint \\
 \midrule
-\textbf{CoRe-NO 2D v4.0 (Ours)} & 238K & \textbf{0.01838} & \textbf{0.03265} & \textbf{0.02860} / \textbf{0.02995} & $2.4\!\times\!10^{-8}$ & \textbf{0.00372} & \textbf{0.00780} & \textbf{0.01680} / \textbf{0.01986} & 0.09907 \\
-CoRe-NO 2D (CoarseInterp) & 238K & 0.01997$^{\dagger}$ & 0.03316$^{\dagger}$ & 0.02860 / 0.03054$^{\dagger}$ & 0.0018 & 0.00372 & 0.00968$^{\dagger}$ & 0.01680 / 0.02061$^{\dagger}$ & 0.09072 \\
-Transolver2D-PR (ICML'24) & 51K & 0.01769$^{\ddagger}$ & 0.03034$^{\ddagger}$ & 0.02218$^{\ddagger}$ / 0.02738$^{\ddagger}$ & 0.0022 & 0.00397 & 0.01026$^{\dagger}$ & 0.01680 / 0.02059 & 0.08857 \\
-FNO2D-PriorResidual & 1.78M & 0.02043$^{\dagger}$ & 0.03550$^{\dagger}$ & 0.03091$^{\dagger}$ / 0.03319$^{\dagger}$ & 0.0031 & 0.00423$^{\dagger}$ & 0.00966$^{\dagger}$ & 0.01789$^{\dagger}$ / 0.02084$^{\dagger}$ & 0.09598 \\
-FNO2D-PR-FineGrid (128) & 1.78M & 0.01809 & 0.03590$^{\dagger}$ & 0.03091$^{\dagger}$ / 0.03373$^{\dagger}$ & 0.0033 & 0.00423$^{\dagger}$ & 0.00983$^{\dagger}$ & 0.01789$^{\dagger}$ / 0.02090$^{\dagger}$ & 0.09589 \\
-APHYNITY2D-FullPrior & 1.78M & 0.02047$^{\dagger}$ & 0.03541$^{\dagger}$ & 0.03084$^{\dagger}$ / 0.03301$^{\dagger}$ & 0.0032 & 0.00420$^{\dagger}$ & 0.00971$^{\dagger}$ & 0.01792$^{\dagger}$ / 0.02084$^{\dagger}$ & 0.09653 \\
-DeepONet2D-PR & 79K & 0.02326$^{\dagger}$ & 0.03857$^{\dagger}$ & 0.03302$^{\dagger}$ / 0.03380$^{\dagger}$ & $5.8\!\times\!10^{-4}$ & 0.00434$^{\dagger}$ & 0.01008$^{\dagger}$ & 0.01683 / 0.02028 & 0.08864 \\
-PurePhysics 2D (Prior) & 0 & 0.02781$^{\dagger}$ & 0.03842$^{\dagger}$ & 0.03484$^{\dagger}$ / 0.03519$^{\dagger}$ & 0.0018 & 0.00694$^{\dagger}$ & 0.01145$^{\dagger}$ & 0.02022$^{\dagger}$ / 0.02168$^{\dagger}$ & 0.10604 \\
+\textbf{CoRe-NO 2D v5.0 (Ours)} & 729K & \textbf{0.01472} & \textbf{0.01463} & \textbf{0.03840} & $2.7\!\times\!10^{-9}$ & \textbf{0.07030} & \textbf{0.07062} & \textbf{0.12510} & \textbf{0.12548} \\
+CoRe-NO 2D (CoarseInterp) & 729K & 0.01897$^{\dagger}$ & 0.01883$^{\dagger}$ & 0.03841 & $1.9\!\times\!10^{-9}$ & 0.04963$^{\ddagger}$ & 0.04998$^{\ddagger}$ & 0.10721$^{\ddagger}$ & 0.10765$^{\ddagger}$ \\
+DiffeoFNO2D-PR (Reg.) & 1.05M & 0.01754$^{\dagger}$ & 0.01723$^{\dagger}$ & 0.04274$^{\dagger}$ & $2.0\!\times\!10^{-8}$ & 0.04973$^{\ddagger}$ & 0.05006$^{\ddagger}$ & 0.11585$^{\ddagger}$ & 0.11623$^{\ddagger}$ \\
+FNO2D-PR + MeanProj & 1.78M & 0.02078$^{\dagger}$ & 0.02049$^{\dagger}$ & 0.02849$^{\ddagger}$ & $1.9\!\times\!10^{-8}$ & -- & -- & -- & -- \\
+Transolver2D-PR + MeanProj & 51K & 0.01763$^{\dagger}$ & 0.01691$^{\dagger}$ & 0.02692$^{\ddagger}$ & $2.4\!\times\!10^{-8}$ & -- & -- & -- & -- \\
+Transolver2D-PR (ICML'24) & 51K & 0.01820$^{\dagger}$ & 0.01734$^{\dagger}$ & 0.02714$^{\ddagger}$ & 0.0022 & 0.05010$^{\ddagger}$ & 0.05043$^{\ddagger}$ & 0.10421$^{\ddagger}$ & 0.10461$^{\ddagger}$ \\
+FNO2D-PriorResidual & 1.78M & 0.02090$^{\dagger}$ & 0.02071$^{\dagger}$ & 0.02944$^{\ddagger}$ & 0.0024 & 0.04968$^{\ddagger}$ & 0.05005$^{\ddagger}$ & 0.11431$^{\ddagger}$ & 0.11479$^{\ddagger}$ \\
+FNO2D-PR-FineGrid (128) & 1.78M & 0.01810$^{\dagger}$ & 0.01906$^{\dagger}$ & 0.02951$^{\ddagger}$ & 0.0024 & 0.05159$^{\ddagger}$ & 0.05194$^{\ddagger}$ & 0.11446$^{\ddagger}$ & 0.11490$^{\ddagger}$ \\
+APHYNITY2D-FullPrior & 1.78M & 0.02090$^{\dagger}$ & 0.02071$^{\dagger}$ & 0.02944$^{\ddagger}$ & 0.0026 & 0.04969$^{\ddagger}$ & 0.05006$^{\ddagger}$ & 0.11420$^{\ddagger}$ & 0.11468$^{\ddagger}$ \\
+DeepONet2D-PR & 79K & 0.02745$^{\dagger}$ & 0.02568$^{\dagger}$ & 0.03166$^{\ddagger}$ & 0.0017 & 0.08320$^{\dagger}$ & 0.08339$^{\dagger}$ & 0.12319$^{\ddagger}$ & 0.12352$^{\ddagger}$ \\
+PurePhysics 2D (Prior) & 0 & 0.03135$^{\dagger}$ & 0.02925$^{\dagger}$ & 0.03909 & $2.0\!\times\!10^{-9}$ & 0.08420$^{\dagger}$ & 0.08441$^{\dagger}$ & 0.13065$^{\dagger}$ & 0.13080$^{\dagger}$ \\
 \midrule
-Abl2D StaticDistGate & 238K & 0.01827$^{\ddagger}$ & 0.03208$^{\ddagger}$ & 0.02877 / 0.03014 & $2.6\!\times\!10^{-8}$ & 0.00365 & 0.00781 & 0.01824$^{\dagger}$ / 0.02114$^{\dagger}$ & 0.11175 \\
-Abl2D Fixed $\lambda\!\equiv\!1$ & 238K & 0.01820$^{\ddagger}$ & 0.03311 & 0.02980$^{\dagger}$ / 0.03117$^{\dagger}$ & $2.4\!\times\!10^{-8}$ & 0.00366 & 0.00776 & 0.01624$^{\ddagger}$ / 0.01902$^{\ddagger}$ & 0.09252 \\
-Abl2D w/o Gauge ($\lambda_{\mathrm{act}}\!=\!0$) & 238K & 0.01832$^{\ddagger}$ & 0.03266 & 0.02818$^{\ddagger}$ / 0.02953$^{\ddagger}$ & $2.5\!\times\!10^{-8}$ & 0.00374 & 0.00770$^{\ddagger}$ & 0.01698 / 0.02023$^{\dagger}$ & 0.10220 \\
-Abl2D w/o 2D Warp & 238K & 0.02001$^{\dagger}$ & 0.02803$^{\ddagger}$ & 0.01952$^{\ddagger}$ / 0.02513$^{\ddagger}$ & $2.6\!\times\!10^{-8}$ & 0.00373 & 0.00786 & 0.01701 / 0.01989 & 0.10190 \\
-Abl2D w/o OrthoProj & 238K & 0.01874$^{\dagger}$ & 0.03211 & 0.02541$^{\ddagger}$ / 0.02823$^{\ddagger}$ & 0.0044 & 0.00402$^{\dagger}$ & 0.01013$^{\dagger}$ & 0.01829$^{\dagger}$ / 0.02149$^{\dagger}$ & 0.10038 \\
+Abl2D GlobalScalarGate & 729K & 0.01518$^{\dagger}$ & 0.01506$^{\dagger}$ & 0.03564$^{\ddagger}$ & $2.7\!\times\!10^{-9}$ & 0.06357$^{\ddagger}$ & 0.06388$^{\ddagger}$ & 0.12618$^{\dagger}$ & 0.12657$^{\dagger}$ \\
+Abl2D StateMeanProj & 729K & 0.01465 & 0.01472 & 0.03622$^{\ddagger}$ & $2.1\!\times\!10^{-8}$ & 0.06734$^{\ddagger}$ & 0.06758$^{\ddagger}$ & 0.12773$^{\dagger}$ & 0.12807$^{\dagger}$ \\
+Abl2D Fixed $\Lambda\!\equiv\!1$ & 729K & 0.01519$^{\dagger}$ & 0.01519$^{\dagger}$ & 0.03585$^{\ddagger}$ & $2.7\!\times\!10^{-9}$ & 0.06519$^{\ddagger}$ & 0.06551$^{\ddagger}$ & 0.12323$^{\ddagger}$ & 0.12362$^{\ddagger}$ \\
+Abl2D StaticDistGate & 729K & 0.01514$^{\dagger}$ & 0.01493$^{\dagger}$ & 0.03569$^{\ddagger}$ & $2.7\!\times\!10^{-9}$ & 0.06464$^{\ddagger}$ & 0.06498$^{\ddagger}$ & 0.12412$^{\ddagger}$ & 0.12450$^{\ddagger}$ \\
+Abl2D w/o 2D Warp & 729K & 0.01536$^{\dagger}$ & 0.01551$^{\dagger}$ & 0.02698$^{\ddagger}$ & $2.7\!\times\!10^{-9}$ & 0.08616$^{\dagger}$ & 0.08644$^{\dagger}$ & 0.12675$^{\dagger}$ & 0.12709$^{\dagger}$ \\
+Abl2D w/o $H^{-1}$ Gauge & 729K & 0.01476$^{\dagger}$ & 0.01473$^{\dagger}$ & 0.03824 & $2.7\!\times\!10^{-9}$ & 0.07061$^{\dagger}$ & 0.07090$^{\dagger}$ & 0.12414$^{\ddagger}$ & 0.12450$^{\ddagger}$ \\
 \bottomrule
 \end{tabular}%
 }

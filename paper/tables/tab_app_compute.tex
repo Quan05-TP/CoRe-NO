@@ -1,0 +1,24 @@
+\begin{table}[ht]
+\caption{Cross-Suite Parameter Count and Forward Inference Latency (ms per 64-sample batch, warmed CUDA events, RTX 5090 for PDEBench/Lake, RTX 4060 for Local) across CoRe-NO v5.0 and external controls.}
+\label{tab:app_compute}
+\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|cc|cc|cc|cc}
+\toprule
+& \multicolumn{2}{c|}{\textbf{1D PDEBench (5090)}} & \multicolumn{2}{c|}{\textbf{2D PDEBench (5090)}} & \multicolumn{2}{c|}{\textbf{Lake-13K (5090)}} & \multicolumn{2}{c}{\textbf{Local PDE (4060)}} \\
+Model Family & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) \\
+\midrule
+\textbf{CoRe-NO v5.0 (Ours)} & 1.06M & 9.34 & 729K & 15.26 & 2.06M & 7.85 & 1.05M & 35.06 \\
+DiffeoFNO-PR & 1.08M & 4.72 & 1.05M & 7.50 & 1.95M & 4.29 & 1.10M & 25.87 \\
+FNO-PR + MeanProj & 970K & 3.03 & 1.78M & 3.22 & -- & -- & -- & -- \\
+Transolver-PR + MeanProj & 453K & 3.71 & 51K & 12.70 & -- & -- & -- & -- \\
+FNO-PriorResidual & 970K & 4.91 & 1.78M & 6.13 & 1.91M & 2.60 & 965K & 11.39 \\
+Transolver-PR & 453K & 3.57 & 51K & 12.68 & 993K & 3.39 & 448K & 17.97 \\
+APHYNITY-FullPrior & 739K & 2.69 & 1.78M & 3.25 & 1.50M & 2.68 & 734K & 10.39 \\
+DeepONet-PR & 643K & 2.26 & 79K & 2.58 & -- & -- & -- & -- \\
+Abl. GlobalScalarGate & 1.06M & 9.22 & 729K & 14.84 & 2.06M & 10.63 & 1.05M & 36.44 \\
+Abl. StateMeanProj & 1.06M & 8.03 & 729K & 13.66 & 2.06M & 10.59 & 1.05M & 42.32 \\
+Abl. w/o Warp & 1.06M & 7.23 & 729K & 8.62 & 2.06M & 8.82 & 1.05M & 34.00 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

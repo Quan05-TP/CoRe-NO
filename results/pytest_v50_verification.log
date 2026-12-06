@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/miniconda3/bin/python
+cachedir: .pytest_cache
+rootdir: /root/autodl-tmp/core_no_icml
+plugins: anyio-4.14.0
+collecting ... collected 34 items
+
+tests/test_coreno_2d_invariants.py::test_2d_triangular_diffeomorphism_exact_inverse_and_jacobian PASSED [  2%]
+tests/test_coreno_2d_invariants.py::test_2d_exact_conservation_ood_fallback_and_epinet PASSED [  5%]
+tests/test_coreno_2d_invariants.py::test_2d_model_factory_and_single_switch_parity PASSED [  8%]
+tests/test_coreno_2d_invariants.py::test_2d_global_c1_seam_continuity_active_heads_and_multichannel PASSED [ 11%]
+tests/test_coreno_invariants.py::test_exact_invariants PASSED            [ 14%]
+tests/test_coreno_invariants.py::test_regressions PASSED                 [ 17%]
+tests/test_coreno_invariants.py::test_hdf5_protocol PASSED               [ 20%]
+tests/test_coreno_invariants.py::test_v3_geometry_and_risk PASSED        [ 23%]
+tests/test_coreno_invariants.py::test_v31_hysteresis_probes_and_action PASSED [ 26%]
+tests/test_coreno_invariants.py::test_v32_single_switches_and_field_readouts PASSED [ 29%]
+tests/test_coreno_invariants.py::test_v32_validation_tail_and_entity_reliability PASSED [ 32%]
+tests/test_coreno_invariants.py::test_v32_confirmatory_hdf5 PASSED       [ 35%]
+tests/test_coreno_invariants.py::test_v32_system_splits_and_simultaneous_intervals PASSED [ 38%]
+tests/test_coreno_invariants.py::test_v32_local_builders_and_training_protocol PASSED [ 41%]
+tests/test_coreno_invariants.py::test_v40_dual_path_excess_gate_and_transolver PASSED [ 44%]
+tests/test_hodge_flux_v5_invariants.py::test_exact_dct_idct_1d_and_2d PASSED [ 47%]
+tests/test_hodge_flux_v5_invariants.py::test_hodge_flux_1d_inversion_and_arbitrary_spatial_trust_conservation PASSED [ 50%]
+tests/test_hodge_flux_v5_invariants.py::test_hodge_flux_2d_inversion_conservation_and_superres PASSED [ 52%]
+tests/test_hodge_flux_v5_invariants.py::test_conservative_transport_flux_1d_and_2d_invariants PASSED [ 55%]
+tests/test_hodge_flux_v5_invariants.py::test_post_saturation_epinet_exact_zero_bias_and_spatial_dominance PASSED [ 58%]
+tests/test_lake_suite_locally.py::test_syntax_all_lake_scripts PASSED    [ 61%]
+tests/test_lake_suite_locally.py::test_exact_symmetry_invariance PASSED  [ 64%]
+tests/test_lake_suite_locally.py::test_cluster_bootstrap_and_lake_model_shapes PASSED [ 67%]
+tests/test_lake_suite_locally.py::test_nested_group_audit PASSED         [ 70%]
+tests/test_lake_suite_locally.py::test_nested_stage1_artifacts PASSED    [ 73%]
+tests/test_lake_suite_locally.py::test_no_event_lake_enters_strict_f1 PASSED [ 76%]
+tests/test_lake_suite_locally.py::test_lake_fits_hysteresis_on_training_entities PASSED [ 79%]
+tests/test_lake_suite_locally.py::test_v31_depth_weighted_probe_fields PASSED [ 82%]
+tests/test_lake_suite_locally.py::test_v32_endpoint_quadrature PASSED    [ 85%]
+tests/test_lake_suite_locally.py::test_v32_lake_full_profile_audit PASSED [ 88%]
+tests/test_lake_suite_locally.py::test_v32_lake_fold_merge_and_primary_contrast PASSED [ 91%]
+tests/test_lake_suite_locally.py::test_v32_lake_suite_append_preserves_completed_models PASSED [ 94%]
+tests/test_models_v5_invariants.py::test_coreno_flux_1d_exact_conservation_superres_fallback_and_isolated_switches PASSED [ 97%]
+tests/test_models_v5_invariants.py::test_coreno_flux_2d_exact_conservation_superres_2ch_and_isolated_switches PASSED [100%]
+
+=============================== warnings summary ===============================
+../../miniconda3/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /root/miniconda3/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_coreno_invariants.py::test_exact_invariants
+tests/test_lake_suite_locally.py::test_cluster_bootstrap_and_lake_model_shapes
+  /root/autodl-tmp/core_no_icml/core_no/models.py:996: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+    self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
+
+tests/test_lake_suite_locally.py: 14 warnings
+  /root/miniconda3/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 34 passed, 17 warnings in 169.60s (0:02:49) ==================

@@ -1,73 +1,79 @@
 \begin{table}[ht]
-\caption{Local Synthetic Unexposed Blind Suite v4.0 — Bench1: Forced Convection-Diffusion (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Unexposed Blind \texttt{test\_seed}$=202604$ [\texttt{v33\_fresh\_overlap}$=0$] and Historical v3 OOD Splits).}
-\label{tab:app_v40_bench1_forcedconvdiff}
-\centering\scriptsize\setlength{\tabcolsep}{2.7pt}\resizebox{\textwidth}{!}{%
+\caption{Local Synthetic Unexposed Blind Suite v5.0 — Bench1: Forced Convection-Diffusion (\texttt{test\_seed}$=202605$, 3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs).}
+\label{tab:app_v50_bench1_forcedconvdiff}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & Fresh ColF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
+Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & ColF1/EvF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
 \midrule
-CoReNO & 0.9620 & 1.7615 & 1.0750 & 1.8327 & 0.009 & baseline & baseline \\
-Transolver\_PriorResidual & 0.9304 & 2.0112 & 1.0187 & 2.0695 & 0.056 & -0.2497 [-0.3759,-0.1234] WIN* & -0.2368 [-0.3403,-0.1333] WIN* \\
-FNO\_PriorResidual & 0.9262 & 1.9011 & 1.0617 & 1.9478 & 0.698 & -0.1396 [-0.3060,+0.0267] tie & -0.1151 [-0.2619,+0.0316] tie \\
-Localized\_FNO\_PriorResidual & 0.9104 & 1.8855 & 1.0577 & 1.9409 & 0.685 & -0.1240 [-0.2649,+0.0169] tie & -0.1083 [-0.2646,+0.0480] tie \\
-APHYNITY\_Hybrid & 0.9124 & 1.7918 & 1.0415 & 1.7373 & 0.693 & -0.0303 [-0.2785,+0.2179] tie & +0.0953 [-0.1186,+0.3092] tie \\
-APHYNITY\_FullPrior & 0.9324 & 2.4185 & 1.0705 & 2.4135 & 0.053 & -0.6570 [-1.0409,-0.2731] WIN* & -0.5808 [-1.1185,-0.0432] WIN* \\
-PurePhysics & 1.3658 & 2.7241 & 1.3595 & 2.8470 & 0.698 & -0.9626 [-1.2196,-0.7056] WIN* & -1.0143 [-1.3310,-0.6976] WIN* \\
-Abl\_StaticDistGate & 0.9487 & 1.9990 & 1.0935 & 2.0816 & 0.217 & -0.2375 [-0.3786,-0.0964] WIN* & -0.2489 [-0.4507,-0.0472] WIN* \\
-Abl\_FixedLambda1 & 0.9422 & 1.8083 & 1.0790 & 1.8864 & 0.000 & -0.0468 [-0.1395,+0.0459] tie & -0.0538 [-0.1585,+0.0509] tie \\
-Abl\_wo\_Action & 0.9593 & 1.8571 & 1.1044 & 1.9537 & 0.040 & -0.0956 [-0.1550,-0.0361] WIN* & -0.1210 [-0.1871,-0.0548] WIN* \\
-Abl\_wo\_Warp & 0.9238 & 1.9732 & 1.0692 & 2.0424 & 0.070 & -0.2117 [-0.3063,-0.1171] WIN* & -0.2098 [-0.3016,-0.1179] WIN* \\
-Abl\_wo\_OrthoProj & 0.9195 & 1.8474 & 1.0495 & 1.9382 & 0.149 & -0.0859 [-0.1838,+0.0120] tie & -0.1056 [-0.2463,+0.0352] tie \\
+CoReNO & 1.0671 & 1.5921 & 1.0488 & 1.5336 & 0.772/0.640 & baseline & baseline \\
+DiffeoFNO\_PriorResidual & 1.1084 & 1.9745 & 1.0380 & 1.9346 & 0.748/0.688 & -0.3823 [-0.6194,-0.1453] WIN* & -0.4010 [-0.6699,-0.1321] WIN* \\
+Transolver\_PriorResidual & 1.1092 & 2.1486 & 1.0613 & 2.0793 & 0.154/0.036 & -0.5565 [-0.6718,-0.4412] WIN* & -0.5456 [-0.6874,-0.4039] WIN* \\
+FNO\_PriorResidual & 1.1188 & 1.9076 & 1.0293 & 1.8555 & 0.778/0.621 & -0.3154 [-0.4454,-0.1855] WIN* & -0.3218 [-0.4555,-0.1882] WIN* \\
+Localized\_FNO\_PriorResidual & 1.1088 & 1.9554 & 1.0422 & 1.9178 & 0.735/0.561 & -0.3633 [-0.5008,-0.2257] WIN* & -0.3842 [-0.5175,-0.2508] WIN* \\
+APHYNITY\_Hybrid & 1.1049 & 1.9125 & 0.9967 & 1.8319 & 0.768/0.600 & -0.3203 [-0.4314,-0.2093] WIN* & -0.2983 [-0.4071,-0.1895] WIN* \\
+APHYNITY\_FullPrior & 1.0755 & 2.4234 & 1.0521 & 2.3668 & 0.691/0.568 & -0.8313 [-0.9774,-0.6851] WIN* & -0.8332 [-1.0117,-0.6547] WIN* \\
+PurePhysics & 1.5342 & 2.9417 & 1.3595 & 2.8470 & 0.776/0.621 & -1.3495 [-1.6922,-1.0069] WIN* & -1.3133 [-1.7064,-0.9202] WIN* \\
+Abl\_GlobalScalarGate & 1.0736 & 1.5830 & 0.9885 & 1.5216 & 0.592/0.658 & +0.0091 [-0.0320,+0.0503] tie & +0.0120 [-0.0399,+0.0639] tie \\
+Abl\_StateMeanProj & 1.0760 & 1.6209 & 1.0397 & 1.5760 & 0.744/0.583 & -0.0288 [-0.1164,+0.0588] tie & -0.0423 [-0.1521,+0.0674] tie \\
+Abl\_FixedLambda1 & 1.1245 & 1.5925 & 1.0197 & 1.5429 & 0.085/0.077 & -0.0003 [-0.0810,+0.0804] tie & -0.0092 [-0.1081,+0.0896] tie \\
+Abl\_StaticDistGate & 1.1165 & 1.8806 & 1.0047 & 1.8172 & 0.668/0.644 & -0.2884 [-0.4373,-0.1395] WIN* & -0.2835 [-0.4529,-0.1142] WIN* \\
+Abl\_wo\_Warp & 1.0904 & 1.9057 & 1.0073 & 1.8478 & 0.716/0.568 & -0.3135 [-0.4500,-0.1770] WIN* & -0.3142 [-0.4691,-0.1592] WIN* \\
+Abl\_wo\_CosAlign & 1.0810 & 1.4768 & 1.0135 & 1.4294 & 0.621/0.607 & +0.1153 [+0.0466,+0.1841] LOSS* & +0.1043 [+0.0277,+0.1808] LOSS* \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Local Synthetic Unexposed Blind Suite v4.0 — Bench2: Two-Phase Stefan Enthalpy (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Unexposed Blind \texttt{test\_seed}$=202604$ [\texttt{v33\_fresh\_overlap}$=0$] and Historical v3 OOD Splits).}
-\label{tab:app_v40_bench2_twophasestefan}
-\centering\scriptsize\setlength{\tabcolsep}{2.7pt}\resizebox{\textwidth}{!}{%
+\caption{Local Synthetic Unexposed Blind Suite v5.0 — Bench2: Two-Phase Stefan Enthalpy (\texttt{test\_seed}$=202605$, 3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs).}
+\label{tab:app_v50_bench2_twophasestefan}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & Fresh ColF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
+Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & ColF1/EvF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
 \midrule
-CoReNO & 0.0907 & 1.6019 & 0.0881 & 1.7744 & 0.643 & baseline & baseline \\
-Transolver\_PriorResidual & 0.0854 & 1.4507 & 0.0844 & 1.6462 & 0.732 & +0.1511 [+0.0518,+0.2505] LOSS* & +0.1281 [+0.0146,+0.2417] LOSS* \\
-FNO\_PriorResidual & 0.0886 & 1.5523 & 0.0868 & 1.7251 & 0.637 & +0.0496 [+0.0057,+0.0935] LOSS* & +0.0493 [+0.0091,+0.0894] LOSS* \\
-Localized\_FNO\_PriorResidual & 0.0841 & 1.5235 & 0.0822 & 1.6967 & 0.661 & +0.0783 [+0.0320,+0.1246] LOSS* & +0.0776 [+0.0327,+0.1226] LOSS* \\
-APHYNITY\_Hybrid & 0.1031 & 1.5165 & 0.1005 & 1.6956 & 0.780 & +0.0854 [+0.0323,+0.1385] LOSS* & +0.0788 [+0.0269,+0.1307] LOSS* \\
-APHYNITY\_FullPrior & 0.1063 & 1.4369 & 0.1032 & 1.6054 & 0.791 & +0.1650 [+0.1237,+0.2063] LOSS* & +0.1690 [+0.1217,+0.2163] LOSS* \\
-PurePhysics & 0.6578 & 2.1450 & 0.6546 & 2.2633 & 0.479 & -0.5431 [-0.6680,-0.4182] WIN* & -0.4889 [-0.6252,-0.3526] WIN* \\
-Abl\_StaticDistGate & 0.0917 & 1.9042 & 0.0892 & 2.0442 & 0.547 & -0.3023 [-0.3935,-0.2110] WIN* & -0.2698 [-0.3731,-0.1665] WIN* \\
-Abl\_FixedLambda1 & 0.0908 & 1.6293 & 0.0887 & 1.7978 & 0.621 & -0.0274 [-0.0399,-0.0150] WIN* & -0.0235 [-0.0360,-0.0110] WIN* \\
-Abl\_wo\_Action & 0.0906 & 1.6071 & 0.0885 & 1.7812 & 0.630 & -0.0052 [-0.0087,-0.0017] WIN* & -0.0069 [-0.0117,-0.0021] WIN* \\
-Abl\_wo\_Warp & 0.0878 & 1.5515 & 0.0865 & 1.7307 & 0.714 & +0.0503 [+0.0016,+0.0991] LOSS* & +0.0436 [-0.0118,+0.0991] tie \\
-Abl\_wo\_OrthoProj & 0.0972 & 1.6488 & 0.0973 & 1.8290 & 0.641 & -0.0469 [-0.0601,-0.0337] WIN* & -0.0546 [-0.0697,-0.0395] WIN* \\
+CoReNO & 0.0992 & 1.7115 & 0.0982 & 1.7956 & 0.657/0.826 & baseline & baseline \\
+DiffeoFNO\_PriorResidual & 0.0825 & 1.6870 & 0.0792 & 1.7866 & 0.685/0.833 & +0.0245 [-0.0546,+0.1036] tie & +0.0090 [-0.0605,+0.0786] tie \\
+Transolver\_PriorResidual & 0.0826 & 1.5980 & 0.0804 & 1.6359 & 0.727/0.798 & +0.1136 [+0.0294,+0.1977] LOSS* & +0.1597 [+0.0791,+0.2404] LOSS* \\
+FNO\_PriorResidual & 0.0778 & 1.6535 & 0.0758 & 1.7109 & 0.691/0.807 & +0.0580 [+0.0009,+0.1151] LOSS* & +0.0847 [+0.0444,+0.1249] LOSS* \\
+Localized\_FNO\_PriorResidual & 0.0761 & 1.6234 & 0.0735 & 1.6812 & 0.713/0.823 & +0.0881 [+0.0377,+0.1385] LOSS* & +0.1144 [+0.0768,+0.1520] LOSS* \\
+APHYNITY\_Hybrid & 0.0967 & 1.6268 & 0.0946 & 1.7182 & 0.776/0.864 & +0.0848 [+0.0398,+0.1297] LOSS* & +0.0774 [+0.0340,+0.1208] LOSS* \\
+APHYNITY\_FullPrior & 0.1051 & 1.5181 & 0.1014 & 1.6066 & 0.777/0.897 & +0.1934 [+0.1308,+0.2560] LOSS* & +0.1890 [+0.1412,+0.2367] LOSS* \\
+PurePhysics & 0.6741 & 2.2217 & 0.6546 & 2.2633 & 0.537/0.720 & -0.5102 [-0.7350,-0.2855] WIN* & -0.4677 [-0.6429,-0.2924] WIN* \\
+Abl\_GlobalScalarGate & 0.1009 & 1.7131 & 0.0993 & 1.8039 & 0.663/0.836 & -0.0016 [-0.0153,+0.0120] tie & -0.0083 [-0.0182,+0.0016] tie \\
+Abl\_StateMeanProj & 0.0992 & 1.7335 & 0.0979 & 1.8164 & 0.625/0.787 & -0.0219 [-0.0440,+0.0002] tie & -0.0208 [-0.0400,-0.0015] WIN* \\
+Abl\_FixedLambda1 & 0.0969 & 1.6758 & 0.0945 & 1.7601 & 0.670/0.862 & +0.0358 [+0.0146,+0.0570] LOSS* & +0.0355 [+0.0178,+0.0532] LOSS* \\
+Abl\_StaticDistGate & 0.0963 & 1.9488 & 0.0934 & 2.0088 & 0.640/0.761 & -0.2373 [-0.3916,-0.0831] WIN* & -0.2132 [-0.3357,-0.0908] WIN* \\
+Abl\_wo\_Warp & 0.1020 & 1.6760 & 0.0997 & 1.7602 & 0.699/0.856 & +0.0355 [+0.0148,+0.0562] LOSS* & +0.0354 [+0.0164,+0.0544] LOSS* \\
+Abl\_wo\_CosAlign & 0.0988 & 1.7247 & 0.0978 & 1.8077 & 0.632/0.824 & -0.0132 [-0.0216,-0.0048] WIN* & -0.0122 [-0.0194,-0.0049] WIN* \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Local Synthetic Unexposed Blind Suite v4.0 — Bench3: Forced Burgers Reaction-Diffusion (3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs on Unexposed Blind \texttt{test\_seed}$=202604$ [\texttt{v33\_fresh\_overlap}$=0$] and Historical v3 OOD Splits).}
-\label{tab:app_v40_bench3_forcedburgers}
-\centering\scriptsize\setlength{\tabcolsep}{2.7pt}\resizebox{\textwidth}{!}{%
+\caption{Local Synthetic Unexposed Blind Suite v5.0 — Bench3: Forced Burgers Reaction-Diffusion (\texttt{test\_seed}$=202605$, 3-Seed Ensemble, Simultaneous Bonferroni Max-$|t|$ 95\% CIs).}
+\label{tab:app_v50_bench3_forcedburgers}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & Fresh ColF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
+Model & Fresh ID & Fresh OOD & v3 ID & v3 OOD & ColF1/EvF1 & $\Delta$ Fresh OOD [Sim.\ 95\% CI] & $\Delta$ v3 OOD [Sim.\ 95\% CI] \\
 \midrule
-CoReNO & 0.0650 & 0.4222 & 0.0666 & 0.4052 & 0.718 & baseline & baseline \\
-Transolver\_PriorResidual & 0.0569 & 0.4058 & 0.0576 & 0.3885 & 0.602 & +0.0164 [+0.0022,+0.0307] LOSS* & +0.0167 [+0.0047,+0.0287] LOSS* \\
-FNO\_PriorResidual & 0.0554 & 0.4032 & 0.0560 & 0.3890 & 0.505 & +0.0190 [+0.0016,+0.0365] LOSS* & +0.0162 [-0.0005,+0.0329] tie \\
-Localized\_FNO\_PriorResidual & 0.0527 & 0.3918 & 0.0536 & 0.3772 & 0.567 & +0.0304 [+0.0108,+0.0500] LOSS* & +0.0280 [+0.0099,+0.0461] LOSS* \\
-APHYNITY\_Hybrid & 0.0709 & 0.3953 & 0.0730 & 0.3806 & 0.585 & +0.0269 [+0.0089,+0.0449] LOSS* & +0.0246 [+0.0060,+0.0432] LOSS* \\
-APHYNITY\_FullPrior & 0.0704 & 0.3868 & 0.0721 & 0.3724 & 0.695 & +0.0354 [+0.0204,+0.0504] LOSS* & +0.0328 [+0.0183,+0.0472] LOSS* \\
-PurePhysics & 0.3247 & 0.4645 & 0.3388 & 0.4371 & 0.776 & -0.0423 [-0.0741,-0.0105] WIN* & -0.0320 [-0.0574,-0.0066] WIN* \\
-Abl\_StaticDistGate & 0.0642 & 0.4273 & 0.0653 & 0.4045 & 0.744 & -0.0051 [-0.0209,+0.0106] tie & +0.0007 [-0.0121,+0.0134] tie \\
-Abl\_FixedLambda1 & 0.0639 & 0.4307 & 0.0652 & 0.4150 & 0.693 & -0.0085 [-0.0190,+0.0020] tie & -0.0098 [-0.0182,-0.0014] WIN* \\
-Abl\_wo\_Action & 0.0649 & 0.4252 & 0.0665 & 0.4075 & 0.706 & -0.0030 [-0.0044,-0.0015] WIN* & -0.0023 [-0.0036,-0.0010] WIN* \\
-Abl\_wo\_Warp & 0.0695 & 0.4144 & 0.0704 & 0.3946 & 0.730 & +0.0078 [-0.0073,+0.0230] tie & +0.0106 [-0.0029,+0.0242] tie \\
-Abl\_wo\_OrthoProj & 0.0693 & 0.4310 & 0.0715 & 0.4154 & 0.670 & -0.0088 [-0.0204,+0.0027] tie & -0.0102 [-0.0201,-0.0004] WIN* \\
+CoReNO & 0.0703 & 0.4442 & 0.0694 & 0.4189 & 0.680/0.772 & baseline & baseline \\
+DiffeoFNO\_PriorResidual & 0.0536 & 0.3934 & 0.0541 & 0.3728 & 0.625/0.761 & +0.0508 [+0.0326,+0.0691] LOSS* & +0.0461 [+0.0337,+0.0586] LOSS* \\
+Transolver\_PriorResidual & 0.0615 & 0.4137 & 0.0611 & 0.3923 & 0.611/0.733 & +0.0305 [+0.0057,+0.0553] LOSS* & +0.0266 [+0.0087,+0.0445] LOSS* \\
+FNO\_PriorResidual & 0.0614 & 0.4053 & 0.0612 & 0.3828 & 0.550/0.691 & +0.0389 [+0.0230,+0.0549] LOSS* & +0.0360 [+0.0248,+0.0473] LOSS* \\
+Localized\_FNO\_PriorResidual & 0.0603 & 0.3922 & 0.0603 & 0.3713 & 0.436/0.548 & +0.0520 [+0.0345,+0.0694] LOSS* & +0.0476 [+0.0334,+0.0618] LOSS* \\
+APHYNITY\_Hybrid & 0.0809 & 0.3948 & 0.0803 & 0.3755 & 0.674/0.812 & +0.0494 [+0.0255,+0.0734] LOSS* & +0.0434 [+0.0233,+0.0635] LOSS* \\
+APHYNITY\_FullPrior & 0.0773 & 0.4068 & 0.0770 & 0.3868 & 0.641/0.761 & +0.0374 [+0.0189,+0.0558] LOSS* & +0.0321 [+0.0170,+0.0472] LOSS* \\
+PurePhysics & 0.3468 & 0.4638 & 0.3388 & 0.4371 & 0.708/0.823 & -0.0196 [-0.0605,+0.0213] tie & -0.0183 [-0.0460,+0.0095] tie \\
+Abl\_GlobalScalarGate & 0.0694 & 0.4381 & 0.0683 & 0.4123 & 0.735/0.827 & +0.0061 [-0.0023,+0.0146] tie & +0.0066 [-0.0017,+0.0150] tie \\
+Abl\_StateMeanProj & 0.0639 & 0.4552 & 0.0636 & 0.4292 & 0.579/0.646 & -0.0110 [-0.0247,+0.0028] tie & -0.0103 [-0.0209,+0.0003] tie \\
+Abl\_FixedLambda1 & 0.0785 & 0.4588 & 0.0788 & 0.4307 & 0.609/0.695 & -0.0146 [-0.0284,-0.0008] WIN* & -0.0119 [-0.0226,-0.0011] WIN* \\
+Abl\_StaticDistGate & 0.0771 & 0.4192 & 0.0774 & 0.3951 & 0.725/0.826 & +0.0250 [+0.0098,+0.0403] LOSS* & +0.0238 [+0.0122,+0.0353] LOSS* \\
+Abl\_wo\_Warp & 0.0710 & 0.4591 & 0.0707 & 0.4320 & 0.611/0.698 & -0.0149 [-0.0379,+0.0082] tie & -0.0132 [-0.0310,+0.0047] tie \\
+Abl\_wo\_CosAlign & 0.0714 & 0.4394 & 0.0704 & 0.4144 & 0.696/0.787 & +0.0048 [+0.0003,+0.0093] LOSS* & +0.0045 [+0.0017,+0.0072] LOSS* \\
 \bottomrule
 \end{tabular}%
 }

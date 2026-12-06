@@ -211,7 +211,9 @@ def main():
     out = bootstrap_report(folder,V2_DIR/"cache"/"nested_v3")
     out.update(gate=gate,input_tag=tag)
     dest = writable_dir(*settings,"nested_v32" if tag=="nested_v3" else tag)
-    if tag == "nested_v40":
+    if tag == "nested_v50":
+        fname = "stage5_cluster_bootstrap_v50_report.json"
+    elif tag == "nested_v40":
         fname = "stage5_cluster_bootstrap_v40_report.json"
     elif tag == "nested_v33":
         fname = "stage5_cluster_bootstrap_v33_report.json"

@@ -1,61 +1,43 @@
-# CoRe-NO v4.0: Conservation-Consistent Lagrangian-Pullback Neural Operators with Epistemic Risk Shrinkage
+# CoRe-NO v5.0: Hodge–Transport Conservative Flux Neural Operators with Spatially-Resolved Minimax Trust Fields
 
 [![ICML 2026 Double-Blind PDF](https://img.shields.io/badge/Manuscript-ICML%202026%20XeLaTeX%20PDF-1D4ED8)](paper/main.pdf)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-27%2F27%20PASS-15803D)](results/pytest_v40_verification.log)
-[![Consistency CI](https://img.shields.io/badge/Consistency%20CI-166%2F166%20PASS-0F766E)](scripts/audit_paper_consistency.py)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-34%2F34%20PASS-15803D)](results/pytest_v50_verification.log)
+[![Consistency CI](https://img.shields.io/badge/Zero--Drift%20CI-PASS-0F766E)](scripts/audit_paper_consistency.py)
 
-Official code, verified **v4.0** unexposed blind 1D + Dual-2D + single-host unified-cache 5-fold geophysical attribution outputs (preserving archived v3/v3.1/v3.2/v3.3 reports untouched), entity-isolation manifests, programmatic figure/table generators, automated zero-drift consistency CI, and double-blind XeLaTeX manuscript source (**exact 8-page main body**, 20 pages total including Impact Statement, References, and Appendices) for **CoRe-NO v4.0** (*Conservation-Consistent Residual Neural Operator*).
+Official code, fresh `fp64` theorem verification, verified **v5.0** unexposed blind 1D + Dual Spatiotemporal 2D + unified canonical-cache 5-fold + LOCO geophysical attribution outputs (preserving archived v3/v3.1/v3.2/v3.3/v4.0 reports untouched), 1:1 ICML print-scale vector figures ($\ge 8.0\,\text{pt}$), programmatic LaTeX table generators, automated zero-drift consistency CI, and double-blind XeLaTeX manuscript (**exact 8-page main body**, ZERO negative `\vspace`, 20 pages total) for **CoRe-NO v5.0**.
 
 <p align="center">
-  <img src="paper/figures/fig1_coreno_framework.png" width="96%" alt="CoRe-NO v4.0 Methodological Framework">
+  <img src="paper/figures/fig1_coreno_framework.png" width="96%" alt="CoRe-NO v5.0 Hodge-Transport Conservative Flux Framework">
 </p>
 
-## Key Algorithmic Innovations (v4.0)
-1. **1D $C^1$ & 2D Global $C^1$ Monotone PCHIP Lower-Triangular Pullback Operators (Theorems 1 & 4, Proposition 2)**: Strictly monotonic $C^1$ rational-quadratic spline diffeomorphisms in 1D ($\Delta\phi \ge 0.15/n$, active-support depth masking on lakes, regularized warp head, Sobolev-damped $64\to 1024$ readout) and a **global $C^1$ monotone Fritsch–Carlson PCHIP lower-triangular diffeomorphism** $\Phi(x,y) = (\phi_x(x), \phi_y(y\mid x))$ in 2D (continuous $\partial_x\phi_y$ across every interior control seam `< 1e-5`, zero cubic overshoot, $\det D\Phi > 0$ *everywhere*, closed-form sequential inverse `< 1e-12`, symmetric support-envelope contraction $w_{\text{env}} = \exp(-\frac{1}{2}[d_M-\tau_{\text{m}}\sqrt{\tau}]_+^2)$ preserving $\Phi_0^{-1}\circ\Phi_0=\mathrm{id}$ identically, and **active 4×4 Sobolev-damped 2D continuous Fourier refinement**).
-2. **Canonical-Hybrid Trunks (7.5× Leaner 2D Footprint)**: Pure canonical 1D `[DepthFNOBlock(K=12, local diff), PointwiseFFN, DepthFNOBlock]` with smooth Fourier depth coordinates and lean 2D `[PhysicsAttention2D(24), DepthFNO2D(K=4, Laplacian), PhysicsAttention2D(24)]` (**238K params vs. 1.78M FNO2D**).
-3. **Scale-Invariant Tangential-Normal Gauge Disentanglement (Proposition 1)**: Replaces biased raw residual-norm penalties with scale-matched cosine alignment $g_\varepsilon(r)$ plus weighted warp energy and $0.50\times$ smoothness ($\langle r, \nabla_w g_0 \rangle_w \equiv 0$ as $\varepsilon\to 0^+$, verified `< 1e-13` at $\varepsilon=10^{-16}$), delivering statistically significant wins over `Abl_wo_Action` across **six independent benchmarks**.
-4. **Pre-Saturation Centered Excess-Variance Epinet Gate (Theorem 2)**: $M=4$ subspace-masked probe heads with logit-centered frozen randomized-prior MLPs ($\sum_{m=1}^4 \tilde{f}_m^{(0)} \equiv 0$, $\alpha_p = 0.04$) gated on training-baseline **excess epistemic variance** $v_+ = [v - \eta_v v_{\text{tr,med}}]_+$ plus Mahalanobis excess under validation-only calibration (strict $\gamma_1 > 0$, asymptotic fallback $\lambda_{\text{JS}} = O(d_M^{-2})$).
-5. **Gauge-Consistent Orthogonal Conservation-Flux Decomposition (Theorem 3)**: Exact weighted projection $\langle P_0 h, 1\rangle_w \equiv 0$ (`1.11e-16` 1D / `< 1e-14` 1- and 2-channel 2D fp64), unifying zero-drift closed PDEs ($F\equiv 0$) and open-flux warp mean coupling alongside exact analytical $H > 500\,\text{m}$ meter-depth lake quadrature (`4.16e-17` error).
+## Key Algorithmic Innovations (v5.0)
+1. **Resolving the Conservation–Adaptivity Paradox via Hodge–Transport Conservative Flux (Theorem 1 & Proposition 1)**: Lifts both diffeomorphic front displacement ($p\circ\Phi_0 - p$, via 1D/$S^1$ rational-quadratic spline and 2D cell-centered global $C^1$ Fritsch–Carlson PCHIP lower-triangular diffeomorphisms) and pure canonical-frame residuals $\bar{r}$ into discrete interface fluxes via exact Hodge–Neumann / periodic solvers $\mathcal{H}$ ($O(N)$ 1D; exact orthonormal 2D DCT-II/FFT). Applying $u = p + \mathrm{div}_w(\Lambda_{\mathrm{face}}\mathbf{J}_{\mathrm{tot}}) + \Lambda_{\mathrm{cell}}S_{\mathrm{open}}$ enforces exact conservation ($\le 5.6\times 10^{-17}$ 1D / $6.1\times 10^{-18}$ 2D `fp64`) for **arbitrary** nonlinear spatial trust fields $\Lambda_{\mathrm{face}}(s,x)\in[0,1]$ with zero expressivity loss ($\le 1.9\times 10^{-14}$), exact constant preservation ($0.0$), and exact discrete $H^{-1}$ Sobolev inner-product orthogonality ($1.08\times 10^{-19}$ error).
+2. **Post-Saturation Zero-Bias Anchored Epinet (Theorem 2)**: Moves centered $M=4$ frozen randomized-prior probes ($\sum_m \tilde{f}_m^{(0)}\equiv 0$) *after* $\tanh$ saturation, eliminating prior mean bias identically across 0–100% saturation (`2.43e-1` in v3/v4 $\to$ **`3.55e-15`** in v5.0) while preserving deterministic non-collapsing `eval()` flux variance.
+3. **Spatially-Resolved Minimax Conservative Flux Trust (Theorem 3)**: Proves interface-wise trust $\Lambda_{\mathrm{face}}^*(s,x)$ strictly dominates optimal global scalar shrinkage $g^*(x)$ by an exact harmonic-mean concavity gap (`-55.11%` worst-case risk on heterogeneous shocks, `1.39e-17` identity error), stabilized against flux zero-crossing dips by a Rayleigh-scaled Sobolev analytic envelope.
+4. **Smooth $C^1/H^2$ Super-Resolution Conservation & Uniform Far-OOD Fallback (Theorem 4)**: Preserves `< 1e-16` conservation across $64\to 1024$ and $32^2\to 128^2$ super-resolution alongside uniform $O(d_M^{-2})$ fallback to $p$ for every $\gamma_1 > 0$.
 
-Full derivations, audit proofs, limitations, and tables appear in [`ICML_CoReNO_v40_Master_Report.md`](ICML_CoReNO_v40_Master_Report.md) and [`paper/main.pdf`](paper/main.pdf).
+Full derivations, audit logs, limitations, and tables appear in [`ICML_CoReNO_v50_Master_Report.md`](ICML_CoReNO_v50_Master_Report.md) and [`paper/main.pdf`](paper/main.pdf).
 
 ---
 
-## Headline Verified Results (v4.0 Unexposed Blind 1D + Dual-2D + Unified-Cache Lake Suite)
+## Headline Verified Results (Frozen CoRe-NO v5.0 Across 9 Benchmarks)
 
-| Benchmark Suite | CoRe-NO v4.0 (`ens3`) | Key Equal-Prior / External (incl. ICML'24 `Transolver-PR`) & Ablation Comparison | Audit & Statistical Status |
+| Benchmark Suite | CoRe-NO v5.0 (`ens3`) | Key Equal-Constraint (`+MeanProj`), Registration (`DiffeoFNO`), SOTA (`Transolver`) & 6 Isolated Ablations | Audit & Statistical Status |
 | :--- | :---: | :--- | :--- |
-| **Unexposed Blind Official `1D_DiffSorp` (`coarse64` / `native1024`)** | **`0.00954 / 0.00830`** · `nat1024: 0.00776 / 0.00637` | **100% significant sweep** over EVERY external baseline on BOTH modes (`Transolver-PR -46.0%/-68.4%*`, `FNO-PR -40.7%/-61.8%*`, `FNO-FineGrid -49.3%/-67.7%*`, `LocFNO-PR -53.3%/-69.2%*`, `APHYNITY-FP -43.0%/-60.5%*`, `DeepONet-PR -22.7%/-13.0%*`), plus `CoReNO_CoarseInterp*` & **4/5 ablations `WIN*` on `native1024`** (`wo_Warp -0.00087*`) | Brand-new blind split (`split_seed=202604`): `v3_int = 0`, `v33_int = 0`, `tamper = 0.0`; active `gamma = [1.0, 0.04]` on all 6 seeds; note bundled DiffSorp ICs are spatially constant |
-| **Unexposed Blind Official `1D_Burgers_OOD_Nu` (`coarse64` / `native1024`)** | **`0.2372 / 0.2382`** · `nat1024: 0.2357 / 0.2368` (`Mom 5.3e-7 / 2.4e-4`) | **4/5 ablation `WIN*` on BOTH modes** (`StaticGate*`, `wo_Action*`, `wo_OrthoProj*` both; `wo_Warp*` `coarse64`; `FixedLambda1*` `native1024`), beats `Transolver-PR` (`-20%/-22%*`), `44×–164×` tighter 1024 conservation vs FNO/Transolver/APHYNITY/wo\_Ortho | Brand-new blind split (`v3_int = 0, v33_int = 0`); caveat: `PurePhysics`/`DeepONet-PR` edge 10× OOD-$\nu$ while CoRe-NO cuts ID 30–37% |
-| **Official 2D Elliptic `2D_darcy` (`coarse32 -> 128×128`, 9,955 unique)** | **ID `0.00780`** · **OOD-Tail `0.01986`** (`238K` params, `7.5×` leaner than FNO2D) | **100% significant ID sweep** vs EVERY external 2D baseline (`-19.2%` to `-23.9%*` vs `FNO2D`, `APHYNITY2D`, `DeepONet2D`, `Transolver2D`) & **#1 external OOD-Tail mean**, beating `FNO2D*`, `APHYNITY2D*`, `CoarseInterp*`, `StaticGate*`, `wo_Action*`, `wo_OrthoProj*` (caveat: worse worst-decile CVaR10 `0.09907` vs `Transolver2D 0.08857`, `DeepONet2D 0.08864`, `FNO2D 0.09598`) | SHA-256 dedup `10,000 → 9,955` unique fields; active Epinet `gamma = [1.0, 0.04]` (3/3 seeds, `eta_v=0`) & active Fourier head `cont_gate = +0.30–0.41` |
-| **Official 2D Shallow-Water `2D_rdb` (`coarse32 -> 128×128`, 81 unique)** | **`0.02860 / 0.02995`** OOD-Joint (`128 Mom 2.41e-8`) | **`24,000×–181,400×` tighter 2D mass conservation**, beats `FNO2D*`, `FNO2D-FineGrid*`, `APHYNITY2D*`, `DeepONet2D*`, `CoarseInterp*`, `FixedLambda1*` on OOD-Joint & `wo_Warp*` on ID/OOD-Init; caveat: `Transolver2D`/`wo_Warp` lead late-time extrapolation | Dual-res SHA-256 dedup removes `919/1,000` duplicates (`duplicate_t50_max_diff = 0.0`); active `cont_gate = +0.12–0.13` |
-| **GlobalLakeBench-13K Single-Host Unified-Cache 5-Fold + LOCO (14 Models)** | **Europe `2.6139°C` (#1 ext.)** · Stacked `2.1428°C` (#1 ext. Turn F1 `0.602/0.582`) · SouthHem `1.9413°C` | **Cluster-significant `WIN*` on pre-specified primary contrast (`loco_europe` vs `FNO-PR`) on BOTH `ens3` (`-0.0941°C*`, `55.4%` win) & `s13` (`-0.1729°C*`, `62.8%`)**, beats ALL 8 external baselines on Europe (`TCN*`, `LocFNO*`, `DeepONet*`, `Transolver`, `APHYNITY`) & cuts `Abl_wo_Warp` `-0.1022°C`; beats `Abl_wo_OrthoProj*` stacked | 100% single-host unified Stage-1 OOF cache across ALL 7 suites; 14 models, 0 missing cells; `0` `hl_hylak_id` overlap; 564,269 profile audits |
-| **Unexposed Blind Local Synthetic Suite (`Bench1–3`, `test_seed=202604`)** | **Bench1 `1.7615` (#1/12)** · Bench2 `1.6019` · Bench3 `0.4222` (#1 learned-ext. ColF1 `0.718`) | Brand-new `v33_fresh_overlap = 0`; **Bench1 #1 OOD RMSE across all 12 models** (`Transolver-PR*`, `APHYNITY-FP*`, `StaticGate*`, `wo_Action*`, `wo_Warp*`); **Bench2 4/5 Bonferroni ablation `WIN*`**; **3/3 Bonferroni `WIN*` vs `Abl_wo_Action`** (note sign varies by seed on Bench1) | `350/350` unique SHA-256; strict Bonferroni simultaneous max-\|t\| 95% CIs across all tasks & splits |
+| **Official `1D_Advection` ($\beta=0.4$, `64→1024`, Closed)** | **ID `0.00957`** · **OOD-Joint `0.2865`** (`Mom 6.3e-8`) | **10/10 external sweep on ID** (`FNO+MP -29.2%*`, `Transolver+MP -67.5%*`, `DiffeoFNO*`) + **8/10 external & 4/6 ablation `WIN*` on OOD-Joint** (`FNO+MP -10.3%*`, `DiffeoFNO -6.3%*`, `GlobalScalarGate*`, `wo_Warp*`); caveat: `Transolver+MP` leads late horizon | `10,000/10,000` SHA-256 unique waves, `tamper = 0.0`, 10k-resample paired 95% CIs |
+| **Blind Official `1D_DiffSorp` (`64→1024`, Open)** | **ID `0.00070`** · **OOD-Joint `0.00553`** (`-33.4%` vs v4.0) | Beats **6/7 external baselines** (`Transolver -18.1%*`, `FNO -22.1%*`, `LocFNO -27.1%*`, `APHYNITY -24.1%*`, `DeepONet -10.7%*`) + `CoarseInterp*`, `StateMeanProj*`, `StaticDistGate*`, `wo_CosAlign*`; ungated `DiffeoFNO` edges smooth DiffSorp | Brand-new blind split: `v3=v33=v40=0`, `tamper = 0.0` |
+| **Blind Official `1D_Burgers_OOD_Nu` (`64→1024`, Closed)** | **ID `0.02599`** · **OOD-$\nu$ `0.2412`** (`Mom 4.9e-7`, `500×` tighter vs v4.0) | **9/10 external `WIN*` on ID** (`FNO+MP*`, `Transolver+MP -33.5%*`) + beats `FNO+MP -5.7%*`, `FNO/LocFNO/APHYNITY*`, `StateMeanProj*`, `FixedLambda1*` on OOD-$\nu$; caveat: `PurePhysics`/`Transolver`/`DiffeoFNO` lead $\nu=0.001$ RMSE | Brand-new blind split: `v3=v33=v40=0`, `tamper = 0.0` |
+| **Official `2D_rdb` Shallow-Water (`32²→128²`, Closed)** | **ID `0.01472`** · **OOD-Init `0.01463`** (`#1/17`, `Mom 2.6e-9`) | **9/9 external sweep on BOTH ID & OOD-Init** (`CoarseInterp -22.3%*`, `DiffeoFNO2D -15.1%*`, `Transolver2D+MP -13.5%*`, `FNO2D+MP -28.6%*`) + **5/6 ablations `WIN*`** (`Quiet128 -23.6%` vs `GlobalScalarGate`); safe contraction below `PurePhysics2D` on late reflection `OOD-Time/Joint` where `DiffeoFNO2D` diverges | Dedup `1,000 → 81` unique radii (`dup_t50 = 0.0`), `tamper = 0.0`, `729K` params (`2.4×` leaner than FNO2D) |
+| **Official `2D_diffreact` Spirals (`32²→128²`, 2-Ch Open)** | **`CoarseInterp`: `#1/15` ID `0.04963` / OOD-Init `0.04998`** · `CoReNO2D` `0.12548` OOD-Joint | Native $32^2$ / bilinear `CoarseInterp` ranks `#1` on ID & OOD-Init and beats `FNO2D/APHYNITY2D/DiffeoFNO2D/DeepONet2D` on OOD-Joint (`0.10765`); full `CoReNO2D` beats `GlobalScalarGate*`, `StateMeanProj*`, `wo_Warp*` on OOD-Joint while exposing piecewise-constant prior staircase trade-off | `1,000/1,000` unique 2-ch spirals, `tamper = 0.0` |
+| **`GlobalLakeBench-13K` Unified Canonical-Cache (16 Models)** | **Europe All-Lake `2.2112°C` (`#1/16`, 13/13 `WIN*`!)** · Europe T1 `2.7102°C` · 5-Fold T3A F1 `0.589` (`#1` ext.) | **13/13 cluster-significant 95% `WIN*` sweep of ALL 7 learned baselines AND ALL 6/6 single-switch ablations on continent-out Europe All-Lake RMSE** (`Transolver -0.403°C*`, `DiffeoFNO -0.369°C*`, `FNO -0.351°C*`, `GlobalScalarGate -0.163°C*`, `StateMeanProj -0.157°C*`) — only learned model beating `PurePhysics` (`2.2580°C`); conservative flux shrinkage trades `+0.075°C` on ID 5-fold Tier-1 | SHA-256 bit-identical Stage-1 OOF cache across all 7 folds; `0` `hl_hylak_id` overlap; 2.5° weather-cell cluster CIs |
+| **Blind Local Synthetic PDEs (`Bench1–3`, `test_seed=202605`)** | **Bench1 `1.5921` (`ColF1 0.772 / EvF1 0.640`)** · Bench2 `1.7115` · Bench3 `0.4442` (`#1` learned ColF1 `0.680`) | **7/7 Bonferroni simultaneous 95% `WIN*` external sweep on Bench1** (`-16.5%` to `-45.9%*`, curing v4.0's `0.009/0.000` event collapse); **3/3 wins vs `Abl_StateMeanProj`** across Bench1–3 on RMSE, ColF1 & EvF1; caveat: unconstrained baselines lead Bench2/3 RMSE | `350/350` unique SHA-256; `v33_overlap = 0`, `v40_overlap = 0`; Bonferroni max-\|t\| simultaneous CIs |
 
 ---
 
-## Quick Start & Full Reproducibility
+## Quick Start & One-Command Reproducibility
 
-### 1. Environment Setup
 ```bash
 pip install -r requirements.txt
+python reproduce_all.py --verify          # 34/34 pytest + fp64 theorems + 7-fold Lake Stage 5 CIs + Master Report + 1:1 figures + 8 LaTeX tables + zero-drift CI
+python reproduce_all.py --verify --paper  # Also recompile exact 8-page double-blind paper/main.pdf via XeLaTeX + BibTeX
 ```
-
-### 2. One-Command Verification (27 Unit Tests + Unified-Cache 5-Fold Lake v4.0 Stage 5 CIs + Master Report + 1D/Dual-2D Figures + LaTeX Tables + 166-Check Consistency CI)
-```bash
-python reproduce_all.py --verify
-```
-To also recompile the double-blind ICML 2026 PDF (**exact 8-page main body**, 20 pages total with Impact Statement, References, and Appendices) via **XeLaTeX + BibTeX** (`paper/main.pdf`):
-```bash
-python reproduce_all.py --verify --paper
-```
-
-### 3. Reproducing Unexposed Blind Synthetic PDEs, Official 1D & Official Dual-2D PDEBench
-```bash
-python reproduce_all.py --retrain-local                                               # Unexposed blind synthetic suite (Bench1-3, test_seed=202604)
-python reproduce_all.py --pdebench "$PDEBENCH_1D"                                     # Unexposed blind 1D DiffSorp & Burgers (v3_int=0, v33_int=0)
-python reproduce_all.py --pdebench-2d-rdb 2D_rdb_NA_NA.h5 --pdebench-2d-darcy 2D_DarcyFlow_beta1.0_Train.hdf5
-```
-
-### 4. Reproducing Single-Host Unified-Cache GlobalLakeBench-13K v4.0
-All per-group evaluation CSVs (`results/lake_v2/nested_v40/605525371dffba91/per_group_*.csv`) and entity-isolation manifests are committed, so `python lake_benchmark_v2/stage5_cluster_bootstrap_v2.py --out_tag nested_v40` reproduces every 2.5° weather-cell cluster 95% CI directly without the raw lake database.

@@ -1,5 +1,5 @@
 """CoRe-NO: Conservative Regime-Switching and Support-Gated Neural Operators."""
-from .support_gate import audit_gate_reliability, calibrate_risk, james_stein_gate, DEFAULT_GATE, add_gate_arguments, gate_config
+from .support_gate import audit_gate_reliability, calibrate_risk, calibrate_risk_v5, james_stein_gate, DEFAULT_GATE, add_gate_arguments, gate_config
 from .support_gate import RegularizedMahalanobisSupportGate, SafeInvariantStaticEncoder
 from .models import (
     bounded_simplex_grid, CoReNO,
@@ -35,13 +35,31 @@ from .models_2d import (
     triangular_diffeo_2d_grid,
     triangular_diffeo_2d_points,
 )
+from .models_v5 import (
+    CoReNOFlux1D,
+    CoReNOFlux2D,
+    MeanProjectedWrapper1D,
+    MeanProjectedWrapper2D,
+    DiffeoFNOBaseline1D,
+    DiffeoFNOBaseline2D,
+    make_model_v5,
+    make_model_2d_v5,
+)
 
 __all__ = [
-    "audit_gate_reliability", "calibrate_risk", "james_stein_gate", "bounded_simplex_grid", "DEFAULT_GATE", "add_gate_arguments", "gate_config",
+    "audit_gate_reliability", "calibrate_risk", "calibrate_risk_v5", "james_stein_gate", "bounded_simplex_grid", "DEFAULT_GATE", "add_gate_arguments", "gate_config",
     "RegularizedMahalanobisSupportGate",
     "SafeInvariantStaticEncoder",
     "CoReNO",
     "CoReNO2D",
+    "CoReNOFlux1D",
+    "CoReNOFlux2D",
+    "MeanProjectedWrapper1D",
+    "MeanProjectedWrapper2D",
+    "DiffeoFNOBaseline1D",
+    "DiffeoFNOBaseline2D",
+    "make_model_v5",
+    "make_model_2d_v5",
     "FNO2DPriorResidualBaseline",
     "APHYNITY2DFullPriorBaseline",
     "DeepONet2DPriorResidualBaseline",

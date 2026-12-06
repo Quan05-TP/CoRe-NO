@@ -1,0 +1,50 @@
+
+================ LOCAL v5.0 CONFIRMATORY: Bench1_ForcedConvDiff ================
+  [v5.0 Bench1_ForcedConvDiff] PurePhysics                  | params=   0.0K lat= 0.00ms | Fresh ID=1.5342 OOD=2.9417 ColF1=0.776 EvF1=0.621 | v3 OOD=2.8470
+  [v5.0 Bench1_ForcedConvDiff] CoReNO                       | params=1046.7K lat=35.06ms | Fresh ID=1.0671 OOD=1.5921 ColF1=0.772 EvF1=0.640 | v3 OOD=1.5336
+  [v5.0 Bench1_ForcedConvDiff] DiffeoFNO_PriorResidual      | params=1095.6K lat=25.87ms | Fresh ID=1.1084 OOD=1.9745 ColF1=0.748 EvF1=0.688 | v3 OOD=1.9346
+  [v5.0 Bench1_ForcedConvDiff] Transolver_PriorResidual     | params= 447.9K lat=17.97ms | Fresh ID=1.1092 OOD=2.1486 ColF1=0.154 EvF1=0.036 | v3 OOD=2.0793
+  [v5.0 Bench1_ForcedConvDiff] FNO_PriorResidual            | params= 964.7K lat=11.39ms | Fresh ID=1.1188 OOD=1.9076 ColF1=0.778 EvF1=0.621 | v3 OOD=1.8555
+  [v5.0 Bench1_ForcedConvDiff] Localized_FNO_PriorResidual  | params=1050.0K lat=17.54ms | Fresh ID=1.1088 OOD=1.9554 ColF1=0.735 EvF1=0.561 | v3 OOD=1.9178
+  [v5.0 Bench1_ForcedConvDiff] APHYNITY_FullPrior           | params= 734.0K lat=10.39ms | Fresh ID=1.0755 OOD=2.4234 ColF1=0.691 EvF1=0.568 | v3 OOD=2.3668
+  [v5.0 Bench1_ForcedConvDiff] APHYNITY_Hybrid              | params= 733.4K lat=15.27ms | Fresh ID=1.1049 OOD=1.9125 ColF1=0.768 EvF1=0.600 | v3 OOD=1.8319
+  [v5.0 Bench1_ForcedConvDiff] Abl_GlobalScalarGate         | params=1046.7K lat=36.44ms | Fresh ID=1.0736 OOD=1.5830 ColF1=0.592 EvF1=0.658 | v3 OOD=1.5216
+  [v5.0 Bench1_ForcedConvDiff] Abl_StateMeanProj            | params=1046.7K lat=42.32ms | Fresh ID=1.0760 OOD=1.6209 ColF1=0.744 EvF1=0.583 | v3 OOD=1.5760
+  [v5.0 Bench1_ForcedConvDiff] Abl_FixedLambda1             | params=1046.7K lat=32.46ms | Fresh ID=1.1245 OOD=1.5925 ColF1=0.085 EvF1=0.077 | v3 OOD=1.5429
+  [v5.0 Bench1_ForcedConvDiff] Abl_StaticDistGate           | params=1046.7K lat=36.64ms | Fresh ID=1.1165 OOD=1.8806 ColF1=0.668 EvF1=0.644 | v3 OOD=1.8172
+  [v5.0 Bench1_ForcedConvDiff] Abl_wo_Warp                  | params=1046.7K lat=34.00ms | Fresh ID=1.0904 OOD=1.9057 ColF1=0.716 EvF1=0.568 | v3 OOD=1.8478
+  [v5.0 Bench1_ForcedConvDiff] Abl_wo_CosAlign              | params=1046.7K lat=40.35ms | Fresh ID=1.0810 OOD=1.4768 ColF1=0.621 EvF1=0.607 | v3 OOD=1.4294
+
+================ LOCAL v5.0 CONFIRMATORY: Bench2_TwoPhaseStefan ================
+  [v5.0 Bench2_TwoPhaseStefan] PurePhysics                  | params=   0.0K lat= 0.00ms | Fresh ID=0.6741 OOD=2.2217 ColF1=0.537 EvF1=0.720 | v3 OOD=2.2633
+  [v5.0 Bench2_TwoPhaseStefan] CoReNO                       | params=1046.7K lat=39.96ms | Fresh ID=0.0992 OOD=1.7115 ColF1=0.657 EvF1=0.826 | v3 OOD=1.7956
+  [v5.0 Bench2_TwoPhaseStefan] DiffeoFNO_PriorResidual      | params=1095.6K lat=18.88ms | Fresh ID=0.0825 OOD=1.6870 ColF1=0.685 EvF1=0.833 | v3 OOD=1.7866
+  [v5.0 Bench2_TwoPhaseStefan] Transolver_PriorResidual     | params= 447.9K lat=21.06ms | Fresh ID=0.0826 OOD=1.5980 ColF1=0.727 EvF1=0.798 | v3 OOD=1.6359
+  [v5.0 Bench2_TwoPhaseStefan] FNO_PriorResidual            | params= 964.7K lat=14.07ms | Fresh ID=0.0778 OOD=1.6535 ColF1=0.691 EvF1=0.807 | v3 OOD=1.7109
+  [v5.0 Bench2_TwoPhaseStefan] Localized_FNO_PriorResidual  | params=1050.0K lat=17.02ms | Fresh ID=0.0761 OOD=1.6234 ColF1=0.713 EvF1=0.823 | v3 OOD=1.6812
+  [v5.0 Bench2_TwoPhaseStefan] APHYNITY_FullPrior           | params= 734.0K lat=11.58ms | Fresh ID=0.1051 OOD=1.5181 ColF1=0.777 EvF1=0.897 | v3 OOD=1.6066
+  [v5.0 Bench2_TwoPhaseStefan] APHYNITY_Hybrid              | params= 733.4K lat=12.98ms | Fresh ID=0.0967 OOD=1.6268 ColF1=0.776 EvF1=0.864 | v3 OOD=1.7182
+  [v5.0 Bench2_TwoPhaseStefan] Abl_GlobalScalarGate         | params=1046.7K lat=43.38ms | Fresh ID=0.1009 OOD=1.7131 ColF1=0.663 EvF1=0.836 | v3 OOD=1.8039
+  [v5.0 Bench2_TwoPhaseStefan] Abl_StateMeanProj            | params=1046.7K lat=36.52ms | Fresh ID=0.0992 OOD=1.7335 ColF1=0.625 EvF1=0.787 | v3 OOD=1.8164
+  [v5.0 Bench2_TwoPhaseStefan] Abl_FixedLambda1             | params=1046.7K lat=32.21ms | Fresh ID=0.0969 OOD=1.6758 ColF1=0.670 EvF1=0.862 | v3 OOD=1.7601
+  [v5.0 Bench2_TwoPhaseStefan] Abl_StaticDistGate           | params=1046.7K lat=45.19ms | Fresh ID=0.0963 OOD=1.9488 ColF1=0.640 EvF1=0.761 | v3 OOD=2.0088
+  [v5.0 Bench2_TwoPhaseStefan] Abl_wo_Warp                  | params=1046.7K lat=25.90ms | Fresh ID=0.1020 OOD=1.6760 ColF1=0.699 EvF1=0.856 | v3 OOD=1.7602
+  [v5.0 Bench2_TwoPhaseStefan] Abl_wo_CosAlign              | params=1046.7K lat=34.07ms | Fresh ID=0.0988 OOD=1.7247 ColF1=0.632 EvF1=0.824 | v3 OOD=1.8077
+
+================ LOCAL v5.0 CONFIRMATORY: Bench3_ForcedBurgers ================
+  [v5.0 Bench3_ForcedBurgers] PurePhysics                  | params=   0.0K lat= 0.00ms | Fresh ID=0.3468 OOD=0.4638 ColF1=0.708 EvF1=0.823 | v3 OOD=0.4371
+  [v5.0 Bench3_ForcedBurgers] CoReNO                       | params=1046.6K lat=47.62ms | Fresh ID=0.0703 OOD=0.4442 ColF1=0.680 EvF1=0.772 | v3 OOD=0.4189
+  [v5.0 Bench3_ForcedBurgers] DiffeoFNO_PriorResidual      | params=1095.5K lat=22.75ms | Fresh ID=0.0536 OOD=0.3934 ColF1=0.625 EvF1=0.761 | v3 OOD=0.3728
+  [v5.0 Bench3_ForcedBurgers] Transolver_PriorResidual     | params= 447.8K lat=18.74ms | Fresh ID=0.0615 OOD=0.4137 ColF1=0.611 EvF1=0.733 | v3 OOD=0.3923
+  [v5.0 Bench3_ForcedBurgers] FNO_PriorResidual            | params= 964.6K lat=10.63ms | Fresh ID=0.0614 OOD=0.4053 ColF1=0.550 EvF1=0.691 | v3 OOD=0.3828
+  [v5.0 Bench3_ForcedBurgers] Localized_FNO_PriorResidual  | params=1049.9K lat=14.73ms | Fresh ID=0.0603 OOD=0.3922 ColF1=0.436 EvF1=0.548 | v3 OOD=0.3713
+  [v5.0 Bench3_ForcedBurgers] APHYNITY_FullPrior           | params= 733.9K lat=13.24ms | Fresh ID=0.0773 OOD=0.4068 ColF1=0.641 EvF1=0.761 | v3 OOD=0.3868
+  [v5.0 Bench3_ForcedBurgers] APHYNITY_Hybrid              | params= 733.3K lat=15.72ms | Fresh ID=0.0809 OOD=0.3948 ColF1=0.674 EvF1=0.812 | v3 OOD=0.3755
+  [v5.0 Bench3_ForcedBurgers] Abl_GlobalScalarGate         | params=1046.6K lat=38.86ms | Fresh ID=0.0694 OOD=0.4381 ColF1=0.735 EvF1=0.827 | v3 OOD=0.4123
+  [v5.0 Bench3_ForcedBurgers] Abl_StateMeanProj            | params=1046.6K lat=39.22ms | Fresh ID=0.0639 OOD=0.4552 ColF1=0.579 EvF1=0.646 | v3 OOD=0.4292
+  [v5.0 Bench3_ForcedBurgers] Abl_FixedLambda1             | params=1046.6K lat=39.37ms | Fresh ID=0.0785 OOD=0.4588 ColF1=0.609 EvF1=0.695 | v3 OOD=0.4307
+  [v5.0 Bench3_ForcedBurgers] Abl_StaticDistGate           | params=1046.6K lat=29.71ms | Fresh ID=0.0771 OOD=0.4192 ColF1=0.725 EvF1=0.826 | v3 OOD=0.3951
+  [v5.0 Bench3_ForcedBurgers] Abl_wo_Warp                  | params=1046.6K lat=27.65ms | Fresh ID=0.0710 OOD=0.4591 ColF1=0.611 EvF1=0.698 | v3 OOD=0.4320
+  [v5.0 Bench3_ForcedBurgers] Abl_wo_CosAlign              | params=1046.6K lat=37.74ms | Fresh ID=0.0714 OOD=0.4394 ColF1=0.696 EvF1=0.787 | v3 OOD=0.4144
+
+[LOCAL v5.0 CONFIRMATORY SAVED] -> results\local_3benchmarks_v50_confirmatory_report.json

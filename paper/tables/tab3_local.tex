@@ -1,27 +1,29 @@
 \begin{table*}[t]
-\caption{Unexposed Blind Synthetic PDE Suite v4.0 (\texttt{test\_seed}$=202604$, \texttt{v33\_fresh\_overlap}$=0$; 350/350 unique SHA-256; 3-seed ens.). $^{\dagger}$/\,$^{\ddagger}$ mark Bonferroni simultaneous max-$|t|$ 95\% \textbf{WIN}/\textbf{LOSS} on Fresh OOD RMSE (\#1 of all 12 models on Bench1; Bonferroni wins vs.\ Transolver-PR, APHYNITY-FP, PurePhysics, StaticGate, w/o Gauge, w/o Warp); App.~\ref{app:local}.}
+\caption{Unexposed Blind Synthetic PDE Suite v5.0 (\texttt{test\_seed}$=202605$, \texttt{v33\_overlap}$=0$, \texttt{v40\_overlap}$=0$; 350/350 unique SHA-256; 3-seed ens.) with exact parameter counts \& RTX 4060 inference latency (ms/64-batch). $^{\dagger}$/\,$^{\ddagger}$ mark Bonferroni simultaneous max-$|t|$ 95\% \textbf{WIN}/\textbf{LOSS} on Fresh OOD RMSE; App.~\ref{app:local}.}
 \label{tab:local}
-\centering\scriptsize\renewcommand{\arraystretch}{0.80}
-\setlength{\tabcolsep}{2.7pt}
+\centering\scriptsize\renewcommand{\arraystretch}{0.78}
+\setlength{\tabcolsep}{2.4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{l|ccc|ccc|ccc}
+\begin{tabular}{lrr|ccc|ccc|ccc}
 \toprule
-& \multicolumn{3}{c|}{\textbf{Bench1: Forced Conv-Diff} (Unexposed)} & \multicolumn{3}{c|}{\textbf{Bench2: Two-Phase Stefan} (Unexposed)} & \multicolumn{3}{c}{\textbf{Bench3: Forced Burgers} (Unexposed)} \\
-Model & ID & OOD & CVaR10 & ID & OOD & ColF1 / EvF1 & ID & OOD & CVaR10 \\
+& & & \multicolumn{3}{c|}{\textbf{Bench1: Forced Conv-Diff}} & \multicolumn{3}{c|}{\textbf{Bench2: Two-Phase Stefan}} & \multicolumn{3}{c}{\textbf{Bench3: Forced Burgers}} \\
+Model & Params & Lat & ID & OOD & ColF1/EvF1 & ID & OOD & ColF1/EvF1 & ID & OOD & ColF1 \\
 \midrule
-\textbf{CoRe-NO v4.0 (Ours)} & \textbf{0.9620} & \textbf{1.7615} & 2.4496 & \textbf{0.0907} & \textbf{1.6019} & 0.643 / 0.740 & \textbf{0.0650} & \textbf{0.4222} & 0.5047 \\
-Transolver-PR (ICML'24) & 0.9304 & 2.0112$^{\dagger}$ & 2.7365 & 0.0854 & 1.4507$^{\ddagger}$ & 0.732 / 0.794 & 0.0569 & 0.4058$^{\ddagger}$ & 0.4776 \\
-FNO-PriorResidual & 0.9262 & 1.9011 & 2.4981 & 0.0886 & 1.5523$^{\ddagger}$ & 0.637 / 0.768 & 0.0554 & 0.4032$^{\ddagger}$ & 0.4879 \\
-Localized-FNO-PR & 0.9104 & 1.8855 & 2.4761 & 0.0841 & 1.5235$^{\ddagger}$ & 0.661 / 0.780 & 0.0527 & 0.3918$^{\ddagger}$ & 0.4637 \\
-APHYNITY-Hybrid & 0.9124 & 1.7918 & 2.3279 & 0.1031 & 1.5165$^{\ddagger}$ & 0.780 / 0.867 & 0.0709 & 0.3953$^{\ddagger}$ & 0.4723 \\
-APHYNITY-FullPrior & 0.9324 & 2.4185$^{\dagger}$ & 3.1507 & 0.1063 & 1.4369$^{\ddagger}$ & 0.791 / 0.857 & 0.0704 & 0.3868$^{\ddagger}$ & 0.4711 \\
-PurePhysics (Prior Only) & 1.3658 & 2.7241$^{\dagger}$ & 3.7649 & 0.6578 & 2.1450$^{\dagger}$ & 0.479 / 0.667 & 0.3247 & 0.4645$^{\dagger}$ & 0.5520 \\
+\textbf{CoRe-NO v5.0 (Ours)} & 1.05M & 35.1 & \textbf{1.0671} & \textbf{1.5921} & 0.772/0.640 & \textbf{0.0992} & \textbf{1.7115} & 0.657/0.826 & \textbf{0.0703} & \textbf{0.4442} & 0.680 \\
+DiffeoFNO-PR (Reg.) & 1.10M & 25.9 & 1.1084 & 1.9745$^{\dagger}$ & 0.748/0.688 & 0.0825 & 1.6870 & 0.685/0.833 & 0.0536 & 0.3934$^{\ddagger}$ & 0.625 \\
+Transolver-PR (ICML'24) & 448K & 18.0 & 1.1092 & 2.1486$^{\dagger}$ & 0.154/0.036 & 0.0826 & 1.5980$^{\ddagger}$ & 0.727/0.798 & 0.0615 & 0.4137$^{\ddagger}$ & 0.611 \\
+FNO-PriorResidual & 965K & 11.4 & 1.1188 & 1.9076$^{\dagger}$ & 0.778/0.621 & 0.0778 & 1.6535$^{\ddagger}$ & 0.691/0.807 & 0.0614 & 0.4053$^{\ddagger}$ & 0.550 \\
+Localized-FNO-PR & 1.05M & 17.5 & 1.1088 & 1.9554$^{\dagger}$ & 0.735/0.561 & 0.0761 & 1.6234$^{\ddagger}$ & 0.713/0.823 & 0.0603 & 0.3922$^{\ddagger}$ & 0.436 \\
+APHYNITY-Hybrid & 733K & 15.3 & 1.1049 & 1.9125$^{\dagger}$ & 0.768/0.600 & 0.0967 & 1.6268$^{\ddagger}$ & 0.776/0.864 & 0.0809 & 0.3948$^{\ddagger}$ & 0.674 \\
+APHYNITY-FullPrior & 734K & 10.4 & 1.0755 & 2.4234$^{\dagger}$ & 0.691/0.568 & 0.1051 & 1.5181$^{\ddagger}$ & 0.777/0.897 & 0.0773 & 0.4068$^{\ddagger}$ & 0.641 \\
+PurePhysics (Prior Only) & 0 & 0.0 & 1.5342 & 2.9417$^{\dagger}$ & 0.776/0.621 & 0.6741 & 2.2217$^{\dagger}$ & 0.537/0.720 & 0.3468 & 0.4638 & 0.708 \\
 \midrule
-Abl. StaticDistGate & 0.9487 & 1.9990$^{\dagger}$ & 2.9460 & 0.0917 & 1.9042$^{\dagger}$ & 0.547 / 0.676 & 0.0642 & 0.4273 & 0.5201 \\
-Abl. Fixed $\lambda\!\equiv\!1$ & 0.9422 & 1.8083 & 2.5906 & 0.0908 & 1.6293$^{\dagger}$ & 0.621 / 0.723 & 0.0639 & 0.4307 & 0.5249 \\
-Abl. w/o Gauge ($\lambda_{\mathrm{act}}\!=\!0$) & 0.9593 & 1.8571$^{\dagger}$ & 2.5969 & 0.0906 & 1.6071$^{\dagger}$ & 0.630 / 0.746 & 0.0649 & 0.4252$^{\dagger}$ & 0.5089 \\
-Abl. w/o Warp & 0.9238 & 1.9732$^{\dagger}$ & 2.6292 & 0.0878 & 1.5515$^{\ddagger}$ & 0.714 / 0.815 & 0.0695 & 0.4144 & 0.4986 \\
-Abl. w/o OrthoProj & 0.9195 & 1.8474 & 2.5674 & 0.0972 & 1.6488$^{\dagger}$ & 0.641 / 0.767 & 0.0693 & 0.4310 & 0.5259 \\
+Abl. GlobalScalarGate & 1.05M & 36.4 & 1.0736 & 1.5830 & 0.592/0.658 & 0.1009 & 1.7131 & 0.663/0.836 & 0.0694 & 0.4381 & 0.735 \\
+Abl. StateMeanProj & 1.05M & 42.3 & 1.0760 & 1.6209 & 0.744/0.583 & 0.0992 & 1.7335 & 0.625/0.787 & 0.0639 & 0.4552 & 0.579 \\
+Abl. Fixed $\Lambda\!\equiv\!1$ & 1.05M & 32.5 & 1.1245 & 1.5925 & 0.085/0.077 & 0.0969 & 1.6758$^{\ddagger}$ & 0.670/0.862 & 0.0785 & 0.4588$^{\dagger}$ & 0.609 \\
+Abl. StaticDistGate & 1.05M & 36.6 & 1.1165 & 1.8806$^{\dagger}$ & 0.668/0.644 & 0.0963 & 1.9488$^{\dagger}$ & 0.640/0.761 & 0.0771 & 0.4192$^{\ddagger}$ & 0.725 \\
+Abl. w/o Warp & 1.05M & 34.0 & 1.0904 & 1.9057$^{\dagger}$ & 0.716/0.568 & 0.1020 & 1.6760$^{\ddagger}$ & 0.699/0.856 & 0.0710 & 0.4591 & 0.611 \\
+Abl. w/o $H^{-1}$ Gauge & 1.05M & 40.4 & 1.0810 & 1.4768$^{\ddagger}$ & 0.621/0.607 & 0.0988 & 1.7247$^{\dagger}$ & 0.632/0.824 & 0.0714 & 0.4394$^{\ddagger}$ & 0.696 \\
 \bottomrule
 \end{tabular}%
 }
