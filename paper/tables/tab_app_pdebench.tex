@@ -1,321 +1,198 @@
 \begin{table}[ht]
-\caption{Official Causal PDEBench 1D v5.0 Unexposed Blind IC Attribution — 1D Burgers OOD-$\nu$ (\texttt{coarse64}$\to$1024; 3-seed ensemble, 200 blind ICs, 10k-resample paired 95\% CIs).}
-\label{tab:app_v50_burgers}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\caption{Official Blind PDEBench 1D v6.0 — 1D Compressible CFD (10k, $\rho>0$) OOD-Joint (\texttt{coarse64}$\to$1024, 3-seed ensemble, 10k-resample paired 95\% CIs vs.\ \texttt{SH-FNO}).}
+\label{tab:app_v60_1d_cfd}
+\centering\scriptsize\setlength{\tabcolsep}{2.3pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
 \toprule
-Model & 64 stRMSE & 1024 stRMSE & 1024 Mom. & Quiet1024 & Shock1024 & CVaR10 & $\Delta$1024 [95\% CI] & Lat (ms) \\
+Model & ID stRMSE & ood\_joint stRMSE & ConsErr & Telep & C90 Cov & C90 W & $\min\rho$ & $\Delta$ vs \texttt{SH-FNO} [95\% CI] & Lat (ms) \\
 \midrule
-PurePhysics & 0.21531 & 0.21565 & $4.8\!\times\!10^{-7}$ & 0.23362 & 0.26498 & 0.48499 & +0.02550 [+0.01946,+0.03132] LOSS* & 0.00 \\
-CoReNO & 0.24152 & 0.24116 & $4.9\!\times\!10^{-7}$ & 0.25622 & 0.27660 & 0.48307 & baseline & 9.34 \\
-CoReNO\_CoarseInterp & 0.24152 & 0.24052 & $1.2\!\times\!10^{-6}$ & 0.25569 & 0.27587 & 0.48226 & +0.00063 [+0.00056,+0.00071] LOSS* & 9.34 \\
-DiffeoFNO\_PriorResidual & 0.21842 & 0.21932 & $4.9\!\times\!10^{-7}$ & 0.23383 & 0.25938 & 0.45394 & +0.02184 [+0.01934,+0.02425] LOSS* & 4.72 \\
-FNO\_PriorResidual\_MeanProj & 0.25805 & 0.25582 & $4.9\!\times\!10^{-7}$ & 0.27180 & 0.29179 & 0.48502 & -0.01467 [-0.01991,-0.00949] WIN* & 3.03 \\
-Transolver\_PriorResidual\_MeanProj & 0.25228 & 0.24543 & $4.9\!\times\!10^{-7}$ & 0.25671 & 0.27158 & 0.43053 & -0.00428 [-0.01247,+0.00403] tie & 3.71 \\
-FNO\_PriorResidual & 0.24759 & 0.24531 & 0.0151 & 0.26082 & 0.27849 & 0.46334 & -0.00415 [-0.00803,-0.00029] WIN* & 4.91 \\
-FNO\_PriorResidual\_FineGrid & 0.24759 & 0.24768 & 0.0151 & 0.26280 & 0.28086 & 0.46448 & -0.00653 [-0.01054,-0.00253] WIN* & 4.91 \\
-Transolver\_PriorResidual & 0.22221 & 0.21371 & 0.0078 & 0.22858 & 0.23935 & 0.39024 & +0.02744 [+0.02078,+0.03431] LOSS* & 3.57 \\
-Localized\_FNO\_PriorResidual & 0.27675 & 0.27277 & 0.0150 & 0.28982 & 0.30095 & 0.48935 & -0.03161 [-0.03573,-0.02744] WIN* & 4.10 \\
-APHYNITY\_FullPrior & 0.25680 & 0.25318 & 0.0129 & 0.26558 & 0.28447 & 0.46893 & -0.01202 [-0.01748,-0.00675] WIN* & 2.69 \\
-DeepONet\_PriorResidual & 0.24773 & 0.24728 & 0.0024 & 0.24996 & 0.28959 & 0.47581 & -0.00612 [-0.01218,+0.00002] tie & 2.26 \\
-Abl\_GlobalScalarGate & 0.24001 & 0.23987 & $4.9\!\times\!10^{-7}$ & 0.25499 & 0.27875 & 0.49163 & +0.00129 [+0.00001,+0.00258] LOSS* & 9.22 \\
-Abl\_StateMeanProj & 0.24645 & 0.24541 & $1.1\!\times\!10^{-6}$ & 0.25848 & 0.28653 & 0.49601 & -0.00425 [-0.00586,-0.00265] WIN* & 8.03 \\
-Abl\_FixedLambda1 & 0.24499 & 0.24450 & $4.9\!\times\!10^{-7}$ & 0.25849 & 0.28185 & 0.49138 & -0.00334 [-0.00463,-0.00203] WIN* & 8.29 \\
-Abl\_StaticDistGate & 0.24139 & 0.24094 & $4.9\!\times\!10^{-7}$ & 0.25456 & 0.27865 & 0.48554 & +0.00022 [-0.00096,+0.00139] tie & 8.60 \\
-Abl\_wo\_Warp & 0.24027 & 0.23912 & $4.9\!\times\!10^{-7}$ & 0.25426 & 0.27893 & 0.48695 & +0.00204 [+0.00051,+0.00349] LOSS* & 7.23 \\
-Abl\_wo\_CosAlign & 0.24053 & 0.24024 & $4.9\!\times\!10^{-7}$ & 0.25573 & 0.27600 & 0.48395 & +0.00092 [+0.00050,+0.00133] LOSS* & 9.31 \\
+PurePhysics & 1.18206 & 1.42041 & 0 & -- & -- & -- & -- & -0.00102 [-0.00385,+0.00183] tie & 0.00 \\
+SH\_FNO & 1.18159 & 1.41939 & $1.0\!\times\!10^{-4}$ & $1.9\!\times\!10^{-4}$ & 0.964 & 11.995 & 1.04 & anchor & 7.33 \\
+SH\_Transolver & 1.18070 & 1.41940 & $9.3\!\times\!10^{-5}$ & $8.1\!\times\!10^{-5}$ & 0.987 & 14.001 & 0.96 & -0.00002 [-0.00197,+0.00202] tie & 7.98 \\
+FNO\_ProbConserv & 1.20259 & 1.45668 & $2.7\!\times\!10^{-4}$ & 0.141 & 0.913 & 6.475 & 1.01 & -0.03730 [-0.07625,+0.00138] tie & 3.68 \\
+Transolver\_ProbConserv & 1.18463 & 1.41331 & $2.0\!\times\!10^{-4}$ & 0.143 & 0.954 & 9.230 & 1.04 & +0.00607 [-0.02475,+0.03609] tie & 4.10 \\
+Abl\_PriorProbConserv & 1.18616 & 1.44171 & $2.0\!\times\!10^{-4}$ & 0.113 & 0.816 & 3.809 & 1.02 & -0.02232 [-0.05018,+0.00499] tie & 3.71 \\
+Abl\_PureHMinus1 & 1.18116 & 1.42268 & $2.4\!\times\!10^{-4}$ & $1.4\!\times\!10^{-4}$ & 0.924 & 7.402 & 0.88 & -0.00329 [-0.00543,-0.00133] WIN* & 7.54 \\
+Abl\_HomogeneousMob & 1.18089 & 1.42000 & $1.8\!\times\!10^{-4}$ & $5.2\!\times\!10^{-4}$ & 0.814 & 3.613 & 0.96 & -0.00061 [-0.00198,+0.00072] tie & 7.28 \\
+Abl\_EpistemicOnly & 1.18149 & 1.41941 & $1.2\!\times\!10^{-4}$ & $1.2\!\times\!10^{-4}$ & 0.981 & 18.793 & 1.04 & -0.00002 [-0.00133,+0.00132] tie & 7.07 \\
+FluxFNO\_PriorResidual & 1.18888 & 1.46525 & $1.8\!\times\!10^{-3}$ & -- & -- & -- & -53.30 & -0.04586 [-0.07376,-0.02166] WIN* & 2.44 \\
+FNO\_PriorResidual\_MeanProj & 1.19881 & 1.46469 & $2.8\!\times\!10^{-4}$ & 0.131 & 0.959 & 17.846 & 0.97 & -0.04531 [-0.08417,-0.00769] WIN* & 3.55 \\
+Transolver\_PriorResidual\_MeanProj & 1.18090 & 1.41614 & $2.4\!\times\!10^{-4}$ & 0.131 & 0.948 & 11.935 & 1.04 & +0.00324 [-0.03797,+0.04125] tie & 4.02 \\
+DiffeoFNO\_PriorResidual & 1.20881 & 1.43688 & $3.5\!\times\!10^{-7}$ & -- & -- & -- & 0.92 & -0.01749 [-0.05020,+0.01500] tie & 3.35 \\
+FNO\_PriorResidual & 1.18937 & 1.43993 & 0.099 & -- & -- & -- & 0.95 & -0.02054 [-0.04216,+0.00116] tie & 2.32 \\
+Transolver\_PriorResidual & 1.18985 & 1.42307 & 0.089 & -- & -- & -- & 1.00 & -0.00368 [-0.03859,+0.02959] tie & 3.00 \\
+APHYNITY\_FullPrior & 1.18272 & 1.45020 & 0.125 & -- & -- & -- & 0.60 & -0.03081 [-0.06458,+0.00113] tie & 2.27 \\
+DeepONet\_PriorResidual & 1.19520 & 1.45179 & 0.129 & -- & -- & -- & 0.98 & -0.03240 [-0.04793,-0.01849] WIN* & 1.65 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 1D v5.0 Unexposed Blind IC Attribution — 1D Advection $\beta=0.4$ OOD-Joint (\texttt{coarse64}$\to$1024; 3-seed ensemble, 200 blind ICs, 10k-resample paired 95\% CIs).}
-\label{tab:app_v50_advection}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
+\caption{Official Blind PDEBench 1D v6.0 — 1D Advection ($\beta=0.4$) OOD-Init (\texttt{coarse64}$\to$1024, 3-seed ensemble, 10k-resample paired 95\% CIs vs.\ \texttt{SH-FNO}).}
+\label{tab:app_v60_advection}
+\centering\scriptsize\setlength{\tabcolsep}{2.3pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccc}
 \toprule
-Model & 64 stRMSE & 1024 stRMSE & 1024 Mom. & Quiet1024 & Shock1024 & CVaR10 & $\Delta$1024 [95\% CI] & Lat (ms) \\
+Model & ID stRMSE & ood\_init stRMSE & ConsErr & Telep & C90 Cov & C90 W & $\Delta$ vs \texttt{SH-FNO} [95\% CI] & Lat (ms) \\
 \midrule
-PurePhysics & 0.37884 & 0.37857 & $4.0\!\times\!10^{-8}$ & 0.54211 & 0.29414 & 0.83064 & -0.09207 [-0.10317,-0.08069] WIN* & 0.00 \\
-CoReNO & 0.28682 & 0.28650 & $6.3\!\times\!10^{-8}$ & 0.44429 & 0.21974 & 0.65227 & baseline & 9.08 \\
-CoReNO\_CoarseInterp & 0.28682 & 0.28661 & $7.4\!\times\!10^{-8}$ & 0.44446 & 0.21972 & 0.65253 & -0.00012 [-0.00014,-0.00010] WIN* & 9.08 \\
-DiffeoFNO\_PriorResidual & 0.30579 & 0.30561 & $6.2\!\times\!10^{-8}$ & 0.45125 & 0.25080 & 0.66747 & -0.01911 [-0.02175,-0.01658] WIN* & 4.87 \\
-FNO\_PriorResidual\_MeanProj & 0.32033 & 0.31952 & $6.4\!\times\!10^{-8}$ & 0.47041 & 0.25489 & 0.69495 & -0.03302 [-0.03623,-0.03000] WIN* & 3.05 \\
-Transolver\_PriorResidual\_MeanProj & 0.24654 & 0.24555 & $6.2\!\times\!10^{-8}$ & 0.38685 & 0.20121 & 0.58525 & +0.04095 [+0.03487,+0.04716] LOSS* & 3.73 \\
-FNO\_PriorResidual & 0.31423 & 0.31263 & 0.0088 & 0.45732 & 0.27394 & 0.69849 & -0.02614 [-0.03160,-0.02092] WIN* & 4.08 \\
-FNO\_PriorResidual\_FineGrid & 0.31423 & 0.31578 & 0.0082 & 0.45874 & 0.27629 & 0.70105 & -0.02928 [-0.03491,-0.02391] WIN* & 4.08 \\
-Transolver\_PriorResidual & 0.26925 & 0.26819 & 0.0611 & 0.37940 & 0.23345 & 0.59283 & +0.01830 [+0.00937,+0.02757] LOSS* & 3.40 \\
-Localized\_FNO\_PriorResidual & 0.33502 & 0.33360 & 0.0928 & 0.45557 & 0.28428 & 0.67392 & -0.04710 [-0.05197,-0.04215] WIN* & 3.36 \\
-APHYNITY\_FullPrior & 0.31638 & 0.31447 & 0.0198 & 0.46104 & 0.27855 & 0.72013 & -0.02798 [-0.03501,-0.02146] WIN* & 2.69 \\
-DeepONet\_PriorResidual & 0.30177 & 0.30163 & 0.0016 & 0.44774 & 0.26749 & 0.67381 & -0.01513 [-0.01854,-0.01160] WIN* & 3.83 \\
-Abl\_GlobalScalarGate & 0.29222 & 0.29183 & $6.3\!\times\!10^{-8}$ & 0.44870 & 0.22649 & 0.65933 & -0.00534 [-0.00577,-0.00491] WIN* & 8.98 \\
-Abl\_StateMeanProj & 0.28549 & 0.28513 & $8.8\!\times\!10^{-8}$ & 0.44292 & 0.22253 & 0.65303 & +0.00136 [+0.00036,+0.00226] LOSS* & 7.81 \\
-Abl\_FixedLambda1 & 0.28966 & 0.28912 & $6.3\!\times\!10^{-8}$ & 0.44677 & 0.22657 & 0.65859 & -0.00262 [-0.00338,-0.00193] WIN* & 8.10 \\
-Abl\_StaticDistGate & 0.29408 & 0.29381 & $6.3\!\times\!10^{-8}$ & 0.44981 & 0.22294 & 0.66117 & -0.00731 [-0.00875,-0.00581] WIN* & 8.76 \\
-Abl\_wo\_Warp & 0.30340 & 0.30272 & $6.3\!\times\!10^{-8}$ & 0.44305 & 0.26258 & 0.66183 & -0.01623 [-0.01923,-0.01329] WIN* & 7.13 \\
-Abl\_wo\_CosAlign & 0.28612 & 0.28585 & $6.3\!\times\!10^{-8}$ & 0.44063 & 0.22457 & 0.64835 & +0.00065 [+0.00027,+0.00104] LOSS* & 9.15 \\
+PurePhysics & 0.30772 & 0.26712 & 0 & -- & -- & -- & -0.23003 [-0.25852,-0.20201] WIN* & 0.00 \\
+SH\_FNO & 0.01155 & 0.03709 & $1.9\!\times\!10^{-4}$ & $4.1\!\times\!10^{-3}$ & 0.787 & 0.057 & anchor & 7.05 \\
+SH\_Transolver & 0.02544 & 0.05400 & $1.8\!\times\!10^{-4}$ & $2.3\!\times\!10^{-4}$ & 0.805 & 0.093 & -0.01691 [-0.01947,-0.01462] WIN* & 7.47 \\
+FNO\_ProbConserv & 0.01129 & 0.04522 & $1.8\!\times\!10^{-4}$ & 0.030 & 0.713 & 0.044 & -0.00813 [-0.01021,-0.00615] WIN* & 3.65 \\
+Transolver\_ProbConserv & 0.02810 & 0.06127 & $1.7\!\times\!10^{-4}$ & 0.029 & 0.819 & 0.111 & -0.02418 [-0.02809,-0.02054] WIN* & 4.05 \\
+Abl\_PriorProbConserv & 0.01127 & 0.04493 & $1.8\!\times\!10^{-4}$ & 0.030 & 0.777 & 0.086 & -0.00784 [-0.00988,-0.00591] WIN* & 3.67 \\
+Abl\_PureHMinus1 & 0.01141 & 0.03727 & $1.9\!\times\!10^{-4}$ & $4.1\!\times\!10^{-3}$ & 0.788 & 0.057 & -0.00018 [-0.00030,-0.00007] WIN* & 7.15 \\
+Abl\_HomogeneousMob & 0.01131 & 0.03683 & $1.9\!\times\!10^{-4}$ & $1.5\!\times\!10^{-3}$ & 0.794 & 0.060 & +0.00026 [+0.00002,+0.00050] LOSS* & 6.86 \\
+Abl\_EpistemicOnly & 0.01132 & 0.03619 & $1.9\!\times\!10^{-4}$ & $3.2\!\times\!10^{-3}$ & 0.764 & 0.045 & +0.00090 [+0.00061,+0.00121] LOSS* & 6.53 \\
+FluxFNO\_PriorResidual & 0.05777 & 0.08671 & $1.2\!\times\!10^{-3}$ & -- & -- & -- & -0.04961 [-0.05648,-0.04281] WIN* & 2.15 \\
+FNO\_PriorResidual\_MeanProj & 0.01123 & 0.04426 & $1.8\!\times\!10^{-4}$ & 0.030 & 0.874 & 0.432 & -0.00717 [-0.00913,-0.00534] WIN* & 3.51 \\
+Transolver\_PriorResidual\_MeanProj & 0.02850 & 0.05873 & $1.7\!\times\!10^{-4}$ & 0.030 & 0.926 & 0.596 & -0.02164 [-0.02539,-0.01819] WIN* & 3.97 \\
+DiffeoFNO\_PriorResidual & 0.01022 & 0.04098 & $3.8\!\times\!10^{-8}$ & -- & -- & -- & -0.00389 [-0.00549,-0.00239] WIN* & 3.15 \\
+FNO\_PriorResidual & 0.01354 & 0.04436 & $1.9\!\times\!10^{-3}$ & -- & -- & -- & -0.00727 [-0.00947,-0.00525] WIN* & 1.58 \\
+Transolver\_PriorResidual & 0.02956 & 0.06097 & $6.6\!\times\!10^{-3}$ & -- & -- & -- & -0.02387 [-0.02794,-0.01996] WIN* & 2.17 \\
+APHYNITY\_FullPrior & 0.01523 & 0.05303 & $2.9\!\times\!10^{-3}$ & -- & -- & -- & -0.01593 [-0.02036,-0.01192] WIN* & 1.85 \\
+DeepONet\_PriorResidual & 0.03849 & 0.14772 & $1.2\!\times\!10^{-3}$ & -- & -- & -- & -0.11063 [-0.13237,-0.09024] WIN* & 1.83 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Causal PDEBench 1D v5.0 Unexposed Blind IC Attribution — 1D DiffSorp OOD-Joint (\texttt{coarse64}$\to$1024; 3-seed ensemble, 200 blind ICs, 10k-resample paired 95\% CIs).}
-\label{tab:app_v50_diffsorp}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
+\caption{Official Blind PDEBench 1D v6.0 — 1D Burgers OOD-$\nu$ (\texttt{coarse64}$\to$1024, 3-seed ensemble, 10k-resample paired 95\% CIs vs.\ \texttt{SH-FNO}).}
+\label{tab:app_v60_burgers}
+\centering\scriptsize\setlength{\tabcolsep}{2.3pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccc}
 \toprule
-Model & 64 stRMSE & 1024 stRMSE & 1024 Mom. & Quiet1024 & Shock1024 & CVaR10 & $\Delta$1024 [95\% CI] & Lat (ms) \\
+Model & ID stRMSE & ood\_nu stRMSE & ConsErr & Telep & C90 Cov & C90 W & $\Delta$ vs \texttt{SH-FNO} [95\% CI] & Lat (ms) \\
 \midrule
-PurePhysics & 0.05552 & 0.05515 & 0.0436 & 0.08091 & 0.01222 & 0.08771 & -0.04962 [-0.05261,-0.04650] WIN* & 0.00 \\
-CoReNO & 0.00558 & 0.00553 & 0.0027 & 0.00898 & 0.00247 & 0.01052 & baseline & 8.75 \\
-CoReNO\_CoarseInterp & 0.00558 & 0.00554 & 0.0027 & 0.00897 & 0.00249 & 0.01052 & -0.00001 [-0.00001,-0.00001] WIN* & 8.75 \\
-DiffeoFNO\_PriorResidual & 0.00444 & 0.00436 & 0.0019 & 0.00718 & 0.00225 & 0.00868 & +0.00117 [+0.00107,+0.00127] LOSS* & 4.49 \\
-FNO\_PriorResidual & 0.00722 & 0.00710 & 0.0041 & 0.01129 & 0.00221 & 0.01377 & -0.00157 [-0.00170,-0.00143] WIN* & 4.28 \\
-FNO\_PriorResidual\_FineGrid & 0.00722 & 0.01207 & 0.0038 & 0.01472 & 0.00954 & 0.01753 & -0.00654 [-0.00660,-0.00647] WIN* & 4.28 \\
-Transolver\_PriorResidual & 0.00679 & 0.00675 & 0.0035 & 0.01050 & 0.00296 & 0.01215 & -0.00121 [-0.00124,-0.00119] WIN* & 3.45 \\
-Localized\_FNO\_PriorResidual & 0.00766 & 0.00759 & 0.0045 & 0.01188 & 0.00270 & 0.01455 & -0.00206 [-0.00222,-0.00190] WIN* & 3.49 \\
-APHYNITY\_FullPrior & 0.00745 & 0.00729 & 0.0043 & 0.01177 & 0.00209 & 0.01431 & -0.00176 [-0.00193,-0.00158] WIN* & 2.81 \\
-DeepONet\_PriorResidual & 0.00627 & 0.00619 & 0.0035 & 0.01040 & 0.00163 & 0.01241 & -0.00066 [-0.00076,-0.00055] WIN* & 2.35 \\
-Abl\_GlobalScalarGate & 0.00546 & 0.00538 & 0.0022 & 0.00857 & 0.00308 & 0.01021 & +0.00015 [+0.00013,+0.00017] LOSS* & 8.70 \\
-Abl\_StateMeanProj & 0.00568 & 0.00565 & 0.0028 & 0.00888 & 0.00310 & 0.01041 & -0.00012 [-0.00015,-0.00009] WIN* & 7.68 \\
-Abl\_FixedLambda1 & 0.00471 & 0.00467 & 0.0023 & 0.00783 & 0.00171 & 0.00950 & +0.00086 [+0.00081,+0.00091] LOSS* & 7.92 \\
-Abl\_StaticDistGate & 0.00610 & 0.00606 & 0.0037 & 0.01010 & 0.00177 & 0.01340 & -0.00053 [-0.00067,-0.00039] WIN* & 8.17 \\
-Abl\_wo\_Warp & 0.00514 & 0.00511 & 0.0023 & 0.00783 & 0.00194 & 0.00900 & +0.00042 [+0.00028,+0.00056] LOSS* & 7.01 \\
-Abl\_wo\_CosAlign & 0.00558 & 0.00553 & 0.0027 & 0.00899 & 0.00253 & 0.01056 & -0.00000 [-0.00001,-0.00000] WIN* & 8.84 \\
+PurePhysics & 0.07507 & 0.26839 & 0 & -- & -- & -- & -0.07235 [-0.08256,-0.06237] WIN* & 0.00 \\
+SH\_FNO & 0.02531 & 0.19603 & $1.1\!\times\!10^{-4}$ & $7.7\!\times\!10^{-3}$ & 0.375 & 0.179 & anchor & 7.05 \\
+SH\_Transolver & 0.02951 & 0.16402 & $1.6\!\times\!10^{-4}$ & $4.4\!\times\!10^{-3}$ & 0.570 & 0.401 & +0.03201 [+0.02637,+0.03768] LOSS* & 7.57 \\
+FNO\_ProbConserv & 0.02337 & 0.19483 & $1.2\!\times\!10^{-4}$ & 0.027 & 0.565 & 0.448 & +0.00120 [-0.00136,+0.00386] tie & 3.72 \\
+Transolver\_ProbConserv & 0.03156 & 0.13994 & $1.7\!\times\!10^{-4}$ & 0.024 & 0.509 & 0.194 & +0.05609 [+0.05015,+0.06220] LOSS* & 4.16 \\
+Abl\_PriorProbConserv & 0.02327 & 0.19417 & $1.2\!\times\!10^{-4}$ & 0.027 & 0.526 & 0.376 & +0.00187 [-0.00066,+0.00448] tie & 3.83 \\
+Abl\_PureHMinus1 & 0.02528 & 0.19713 & $1.1\!\times\!10^{-4}$ & $8.8\!\times\!10^{-3}$ & 0.357 & 0.171 & -0.00109 [-0.00137,-0.00082] WIN* & 7.10 \\
+Abl\_HomogeneousMob & 0.02579 & 0.19856 & $1.1\!\times\!10^{-4}$ & $5.0\!\times\!10^{-3}$ & 0.330 & 0.153 & -0.00253 [-0.00319,-0.00190] WIN* & 6.87 \\
+Abl\_EpistemicOnly & 0.02505 & 0.20892 & $1.1\!\times\!10^{-4}$ & $8.5\!\times\!10^{-3}$ & 0.270 & 0.125 & -0.01289 [-0.01456,-0.01118] WIN* & 6.67 \\
+FluxFNO\_PriorResidual & 0.04152 & 0.44911 & $1.8\!\times\!10^{-3}$ & -- & -- & -- & -0.25308 [-0.29669,-0.21423] WIN* & 2.62 \\
+FNO\_PriorResidual\_MeanProj & 0.02288 & 0.18864 & $1.2\!\times\!10^{-4}$ & 0.023 & 0.657 & 0.924 & +0.00740 [+0.00498,+0.00986] LOSS* & 4.00 \\
+Transolver\_PriorResidual\_MeanProj & 0.03186 & 0.13994 & $1.7\!\times\!10^{-4}$ & 0.023 & 0.705 & 0.696 & +0.05610 [+0.04954,+0.06293] LOSS* & 4.20 \\
+DiffeoFNO\_PriorResidual & 0.02218 & 0.19451 & $4.0\!\times\!10^{-8}$ & -- & -- & -- & +0.00152 [-0.00119,+0.00427] tie & 3.26 \\
+FNO\_PriorResidual & 0.02420 & 0.17774 & 0.012 & -- & -- & -- & +0.01829 [+0.01354,+0.02293] LOSS* & 2.42 \\
+Transolver\_PriorResidual & 0.03185 & 0.13688 & 0.010 & -- & -- & -- & +0.05916 [+0.05271,+0.06576] LOSS* & 2.36 \\
+APHYNITY\_FullPrior & 0.02724 & 0.17640 & $7.9\!\times\!10^{-3}$ & -- & -- & -- & +0.01963 [+0.01560,+0.02379] LOSS* & 1.92 \\
+DeepONet\_PriorResidual & 0.04980 & 0.21059 & $2.3\!\times\!10^{-3}$ & -- & -- & -- & -0.01456 [-0.01964,-0.00966] WIN* & 1.52 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Spatiotemporal PDEBench 2D v5.0 (2D Shallow-Water \texttt{2D\_rdb}, \texttt{coarse32}$\to$128$^2$) — ID.}
-\label{tab:app_v50_2d_rdb_id}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\caption{Official Blind PDEBench 1D v6.0 — 1D DiffSorp (Open Misspecified-Prior) ID \& OOD-Joint (\texttt{coarse64}$\to$1024, 3-seed ensemble, 10k-resample paired 95\% CIs vs.\ \texttt{SH-FNO}).}
+\label{tab:app_v60_diffsorp}
+\centering\scriptsize\setlength{\tabcolsep}{2.3pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
 \toprule
-Model & 32 stRMSE & 128 stRMSE & 128 Mom. & Quiet128 & Shock128 & CVaR10 & $\Delta$128 [95\% CI] & Lat (ms) \\
+Model & ID stRMSE & OOD-Init & OOD-Joint & C90 Cov (OOD-J) & C90 W (OOD-J) & $\Delta$ OOD-J vs \texttt{SH-FNO} [95\% CI] & Lat (ms) \\
 \midrule
-PurePhysics2D & 0.02323 & 0.03135 & $2.5\!\times\!10^{-9}$ & 0.00102 & 0.03557 & 0.03391 & -0.01662 [-0.01732,-0.01582] WIN* & 0.00 \\
-CoReNO2D & 0.00215 & 0.01472 & $2.8\!\times\!10^{-9}$ & 0.00318 & 0.01661 & 0.01643 & baseline & 15.26 \\
-CoReNO2D\_CoarseInterp & 0.00215 & 0.01897 & $2.1\!\times\!10^{-9}$ & 0.00041 & 0.02168 & 0.02055 & -0.00425 [-0.00448,-0.00400] WIN* & 15.26 \\
-DiffeoFNO2D\_PriorResidual & 0.00221 & 0.01754 & $2.1\!\times\!10^{-8}$ & 0.00215 & 0.02011 & 0.01951 & -0.00282 [-0.00312,-0.00251] WIN* & 7.50 \\
-FNO2D\_PriorResidual\_MeanProj & 0.00185 & 0.02078 & $1.9\!\times\!10^{-8}$ & 0.00209 & 0.02362 & 0.02286 & -0.00606 [-0.00640,-0.00571] WIN* & 3.22 \\
-Transolver2D\_PriorResidual\_MeanProj & 0.00325 & 0.01763 & $2.2\!\times\!10^{-8}$ & 0.00209 & 0.02020 & 0.01953 & -0.00290 [-0.00338,-0.00241] WIN* & 12.70 \\
-FNO2D\_PriorResidual & 0.00191 & 0.02090 & 0.0020 & 0.00073 & 0.02376 & 0.02300 & -0.00617 [-0.00654,-0.00580] WIN* & 6.13 \\
-FNO2D\_PriorResidual\_FineGrid & 0.00191 & 0.01810 & 0.0019 & 0.00219 & 0.02070 & 0.02044 & -0.00338 [-0.00376,-0.00303] WIN* & 6.13 \\
-Transolver2D\_PriorResidual & 0.00381 & 0.01820 & 0.0019 & 0.00072 & 0.02089 & 0.02020 & -0.00348 [-0.00403,-0.00294] WIN* & 12.68 \\
-APHYNITY2D\_FullPrior & 0.00190 & 0.02090 & 0.0020 & 0.00073 & 0.02376 & 0.02301 & -0.00618 [-0.00654,-0.00580] WIN* & 3.25 \\
-DeepONet2D\_PriorResidual & 0.01841 & 0.02745 & 0.0019 & 0.00404 & 0.03074 & 0.02929 & -0.01273 [-0.01320,-0.01220] WIN* & 2.58 \\
-Abl2D\_GlobalScalarGate & 0.00214 & 0.01518 & $2.8\!\times\!10^{-9}$ & 0.00475 & 0.01701 & 0.01693 & -0.00046 [-0.00051,-0.00041] WIN* & 14.84 \\
-Abl2D\_StateMeanProj & 0.00238 & 0.01465 & $2.4\!\times\!10^{-8}$ & 0.00104 & 0.01681 & 0.01585 & +0.00007 [-0.00015,+0.00032] tie & 13.66 \\
-Abl2D\_FixedLambda1 & 0.00213 & 0.01519 & $2.8\!\times\!10^{-9}$ & 0.00475 & 0.01701 & 0.01695 & -0.00047 [-0.00051,-0.00042] WIN* & 13.62 \\
-Abl2D\_StaticDistGate & 0.00219 & 0.01514 & $2.8\!\times\!10^{-9}$ & 0.00471 & 0.01696 & 0.01691 & -0.00041 [-0.00046,-0.00037] WIN* & 14.06 \\
-Abl2D\_wo\_Warp & 0.00208 & 0.01536 & $2.8\!\times\!10^{-9}$ & 0.00317 & 0.01735 & 0.01717 & -0.00064 [-0.00070,-0.00058] WIN* & 8.62 \\
-Abl2D\_wo\_CosAlign & 0.00209 & 0.01476 & $2.8\!\times\!10^{-9}$ & 0.00324 & 0.01665 & 0.01649 & -0.00003 [-0.00005,-0.00001] WIN* & 15.60 \\
+PurePhysics & 0.03356 & 0.06271 & 0.07511 & -- & -- & -0.02438 [-0.02594,-0.02286] WIN* & 0.00 \\
+SH\_FNO & 0.00166 & 0.04028 & 0.05073 & 0.986 & 0.1219 & anchor & 7.27 \\
+SH\_Transolver & 0.00136 & 0.03276 & 0.03721 & 0.993 & 0.0780 & +0.01352 [+0.01310,+0.01391] LOSS* & 7.71 \\
+Abl\_PriorProbConserv & 0.00058 & 0.00212 & 0.00666 & 0.729 & 0.0170 & +0.04407 [+0.04240,+0.04569] LOSS* & 3.90 \\
+Abl\_PureHMinus1 & 0.07149 & 0.06868 & 0.07452 & 0.986 & 0.1285 & -0.02379 [-0.02624,-0.02146] WIN* & 7.24 \\
+Abl\_HomogeneousMob & 0.04097 & 0.03385 & 0.04316 & 0.986 & 0.1263 & +0.00756 [+0.00724,+0.00787] LOSS* & 6.90 \\
+Abl\_EpistemicOnly & 0.00063 & 0.00142 & 0.00580 & 0.070 & 0.0010 & +0.04493 [+0.04320,+0.04662] LOSS* & 6.84 \\
+DiffeoFNO\_PriorResidual & 0.00052 & 0.00113 & 0.00527 & -- & -- & +0.04546 [+0.04373,+0.04716] LOSS* & 3.02 \\
+FNO\_PriorResidual & 0.00091 & 0.00310 & 0.01015 & -- & -- & +0.04058 [+0.03889,+0.04223] LOSS* & 2.09 \\
+Transolver\_PriorResidual & 0.00072 & 0.00101 & 0.00607 & -- & -- & +0.04465 [+0.04294,+0.04633] LOSS* & 2.28 \\
+APHYNITY\_FullPrior & 0.00094 & 0.00297 & 0.01015 & -- & -- & +0.04058 [+0.03889,+0.04224] LOSS* & 2.31 \\
+DeepONet\_PriorResidual & 0.00126 & 0.00204 & 0.00781 & -- & -- & +0.04292 [+0.04122,+0.04458] LOSS* & 1.58 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Spatiotemporal PDEBench 2D v5.0 (2D Shallow-Water \texttt{2D\_rdb}, \texttt{coarse32}$\to$128$^2$) — OOD-Init-Tail.}
-\label{tab:app_v50_2d_rdb_ood_init_tail}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\caption{Official Spatiotemporal PDEBench 2D v6.0 (2D Periodic \texttt{ConsVortex} (1,350 traj.), \texttt{coarse32}$\to$128$^2$, 3-seed ens., 10k-resample paired 95\% CIs on OOD-Joint vs.\ \texttt{SH\_FNO2D}).}
+\label{tab:app_v60_2d_consvortex}
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
 \toprule
-Model & 32 stRMSE & 128 stRMSE & 128 Mom. & Quiet128 & Shock128 & CVaR10 & $\Delta$128 [95\% CI] & Lat (ms) \\
+Model & ID & OOD-Init & OOD-Time & OOD-Joint & ConsErr & Telep & C90 Cov/W (OOD-J) & $\Delta$ OOD-J [95\% CI] & Lat (ms) \\
 \midrule
-PurePhysics2D & 0.02140 & 0.02925 & $2.1\!\times\!10^{-9}$ & 0.00096 & 0.03253 & 0.03625 & -0.01462 [-0.01633,-0.01289] WIN* & 0.00 \\
-CoReNO2D & 0.00464 & 0.01463 & $2.6\!\times\!10^{-9}$ & 0.00308 & 0.01619 & 0.01723 & baseline & 15.26 \\
-CoReNO2D\_CoarseInterp & 0.00464 & 0.01883 & $1.9\!\times\!10^{-9}$ & 0.00084 & 0.02117 & 0.02348 & -0.00420 [-0.00484,-0.00353] WIN* & 15.26 \\
-DiffeoFNO2D\_PriorResidual & 0.00469 & 0.01723 & $2.2\!\times\!10^{-8}$ & 0.00212 & 0.01953 & 0.02173 & -0.00260 [-0.00324,-0.00194] WIN* & 7.50 \\
-FNO2D\_PriorResidual\_MeanProj & 0.00469 & 0.02049 & $2.0\!\times\!10^{-8}$ & 0.00222 & 0.02292 & 0.02627 & -0.00586 [-0.00683,-0.00487] WIN* & 3.22 \\
-Transolver2D\_PriorResidual\_MeanProj & 0.00492 & 0.01691 & $2.5\!\times\!10^{-8}$ & 0.00216 & 0.01916 & 0.02143 & -0.00228 [-0.00302,-0.00152] WIN* & 12.70 \\
-FNO2D\_PriorResidual & 0.00502 & 0.02071 & 0.0018 & 0.00115 & 0.02317 & 0.02656 & -0.00608 [-0.00708,-0.00507] WIN* & 6.13 \\
-FNO2D\_PriorResidual\_FineGrid & 0.00502 & 0.01906 & 0.0017 & 0.00317 & 0.02149 & 0.02492 & -0.00443 [-0.00532,-0.00351] WIN* & 6.13 \\
-Transolver2D\_PriorResidual & 0.00536 & 0.01734 & 0.0017 & 0.00083 & 0.01969 & 0.02194 & -0.00271 [-0.00348,-0.00193] WIN* & 12.68 \\
-APHYNITY2D\_FullPrior & 0.00499 & 0.02071 & 0.0018 & 0.00114 & 0.02316 & 0.02656 & -0.00608 [-0.00708,-0.00506] WIN* & 3.25 \\
-DeepONet2D\_PriorResidual & 0.01746 & 0.02568 & 0.0017 & 0.00415 & 0.02827 & 0.03176 & -0.01105 [-0.01232,-0.00974] WIN* & 2.58 \\
-Abl2D\_GlobalScalarGate & 0.00478 & 0.01506 & $2.6\!\times\!10^{-9}$ & 0.00403 & 0.01656 & 0.01762 & -0.00043 [-0.00047,-0.00039] WIN* & 14.84 \\
-Abl2D\_StateMeanProj & 0.00454 & 0.01472 & $2.0\!\times\!10^{-8}$ & 0.00128 & 0.01661 & 0.01788 & -0.00009 [-0.00027,+0.00009] tie & 13.66 \\
-Abl2D\_FixedLambda1 & 0.00486 & 0.01519 & $2.6\!\times\!10^{-9}$ & 0.00396 & 0.01671 & 0.01756 & -0.00056 [-0.00067,-0.00047] WIN* & 13.62 \\
-Abl2D\_StaticDistGate & 0.00503 & 0.01493 & $2.6\!\times\!10^{-9}$ & 0.00372 & 0.01652 & 0.01771 & -0.00030 [-0.00035,-0.00026] WIN* & 14.06 \\
-Abl2D\_wo\_Warp & 0.00478 & 0.01551 & $2.6\!\times\!10^{-9}$ & 0.00339 & 0.01717 & 0.01862 & -0.00088 [-0.00100,-0.00076] WIN* & 8.62 \\
-Abl2D\_wo\_CosAlign & 0.00468 & 0.01473 & $2.6\!\times\!10^{-9}$ & 0.00306 & 0.01629 & 0.01731 & -0.00010 [-0.00012,-0.00008] WIN* & 15.60 \\
+PurePhysics2D & 0.07788 & 0.09376 & 0.10937 & 0.12209 & 0 & -- & -- & -0.04959 [-0.05280,-0.04647] WIN* & 0.00 \\
+SH\_FNO2D & 0.01168 & 0.03291 & 0.04327 & 0.07411 & $1.6\!\times\!10^{-10}$ & 0.018 & 0.933/0.333 & anchor & 16.46 \\
+SH\_Transolver2D & 0.01326 & 0.04281 & 0.04423 & 0.07904 & $1.6\!\times\!10^{-10}$ & $3.3\!\times\!10^{-3}$ & 0.952/0.203 & -0.00418 [-0.00557,-0.00279] WIN* & 13.25 \\
+FNO2D\_ProbConserv & 0.00781 & 0.02705 & 0.04571 & 0.08107 & $4.2\!\times\!10^{-10}$ & 0.024 & 0.657/0.016 & -0.00303 [-0.00409,-0.00203] WIN* & 2.93 \\
+Transolver2D\_ProbConserv & 0.01875 & 0.03860 & 0.05205 & 0.07340 & $3.7\!\times\!10^{-10}$ & 0.021 & 0.976/3.313 & -0.00527 [-0.00653,-0.00394] WIN* & 3.12 \\
+Abl\_PriorProbConserv2D & 0.00776 & 0.02712 & 0.04512 & 0.07956 & $4.0\!\times\!10^{-10}$ & 0.028 & 0.743/0.027 & -0.00209 [-0.00300,-0.00123] WIN* & 2.98 \\
+Abl\_PureHMinus1\_2D & 0.01048 & 0.02849 & 0.04355 & 0.07250 & $1.6\!\times\!10^{-10}$ & 0.012 & 0.816/0.052 & +0.00059 [+0.00025,+0.00097] LOSS* & 13.33 \\
+Abl\_HomogeneousMob2D & 0.01631 & 0.04137 & 0.04712 & 0.07563 & $1.6\!\times\!10^{-10}$ & 0.015 & 0.937/0.403 & -0.00112 [-0.00165,-0.00068] WIN* & 13.57 \\
+Abl\_EpistemicOnly2D & 0.01237 & 0.03511 & 0.04492 & 0.07274 & $1.6\!\times\!10^{-10}$ & 0.015 & 0.615/0.013 & +0.00016 [-0.00036,+0.00070] tie & 12.95 \\
+FluxFNO2D\_PriorResidual & 0.01725 & 0.02871 & 0.04798 & 0.07631 & $1.6\!\times\!10^{-10}$ & -- & -- & -0.00337 [-0.00399,-0.00278] WIN* & 2.03 \\
+FNO2D\_PriorResidual\_MeanProj & 0.00744 & 0.02521 & 0.04300 & 0.07798 & $2.4\!\times\!10^{-9}$ & $3.7\!\times\!10^{-3}$ & 0.932/0.300 & -0.00141 [-0.00214,-0.00072] WIN* & 2.85 \\
+Transolver2D\_PriorResidual\_MeanProj & 0.01850 & 0.03737 & 0.05258 & 0.07305 & $7.2\!\times\!10^{-10}$ & $3.7\!\times\!10^{-3}$ & 0.965/0.386 & -0.00544 [-0.00680,-0.00399] WIN* & 3.29 \\
+DiffeoFNO2D\_PriorResidual & 0.01861 & 0.02760 & 0.04320 & 0.07334 & $3.3\!\times\!10^{-9}$ & -- & -- & -0.00118 [-0.00173,-0.00061] WIN* & 4.78 \\
+FNO2D\_PriorResidual & 0.01882 & 0.02913 & 0.04605 & 0.07710 & $3.2\!\times\!10^{-3}$ & -- & -- & -0.00329 [-0.00384,-0.00274] WIN* & 2.02 \\
+Transolver2D\_PriorResidual & 0.02401 & 0.03692 & 0.05225 & 0.07067 & $6.7\!\times\!10^{-3}$ & -- & -- & -0.00540 [-0.00719,-0.00347] WIN* & 2.14 \\
+APHYNITY2D\_FullPrior & 0.01883 & 0.02912 & 0.04611 & 0.07716 & $3.2\!\times\!10^{-3}$ & -- & -- & -0.00332 [-0.00387,-0.00277] WIN* & 2.01 \\
+DeepONet2D\_PriorResidual & 0.06256 & 0.07340 & 0.09053 & 0.10480 & $3.3\!\times\!10^{-3}$ & -- & -- & -0.03487 [-0.03700,-0.03289] WIN* & 1.27 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Spatiotemporal PDEBench 2D v5.0 (2D Shallow-Water \texttt{2D\_rdb}, \texttt{coarse32}$\to$128$^2$) — OOD-Time.}
-\label{tab:app_v50_2d_rdb_ood_time_extrap}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\caption{Official Spatiotemporal PDEBench 2D v6.0 (2D Shallow-Water \texttt{2D\_rdb}, \texttt{coarse32}$\to$128$^2$, 3-seed ens., 10k-resample paired 95\% CIs on OOD-Joint vs.\ \texttt{SH\_Transolver2D}).}
+\label{tab:app_v60_2d_rdb}
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
 \toprule
-Model & 32 stRMSE & 128 stRMSE & 128 Mom. & Quiet128 & Shock128 & CVaR10 & $\Delta$128 [95\% CI] & Lat (ms) \\
+Model & ID & OOD-Init & OOD-Time & OOD-Joint & ConsErr & Telep & C90 Cov/W (OOD-J) & $\Delta$ OOD-J [95\% CI] & Lat (ms) \\
 \midrule
-PurePhysics2D & 0.03854 & 0.04284 & $2.1\!\times\!10^{-9}$ & 0.00227 & 0.07393 & 0.04721 & -0.00122 [-0.00246,-0.00001] WIN* & 0.00 \\
-CoReNO2D & 0.03740 & 0.04163 & $2.8\!\times\!10^{-9}$ & 0.01268 & 0.06698 & 0.04927 & baseline & 15.26 \\
-CoReNO2D\_CoarseInterp & 0.03740 & 0.04081 & $2.0\!\times\!10^{-9}$ & 0.01238 & 0.06519 & 0.04733 & +0.00082 [+0.00030,+0.00128] LOSS* & 15.26 \\
-DiffeoFNO2D\_PriorResidual & 0.04637 & 0.04699 & $1.9\!\times\!10^{-8}$ & 0.01920 & 0.07744 & 0.05331 & -0.00536 [-0.00575,-0.00493] WIN* & 7.50 \\
-FNO2D\_PriorResidual\_MeanProj & 0.02558 & 0.03072 & $1.8\!\times\!10^{-8}$ & 0.00510 & 0.05538 & 0.03190 & +0.01091 [+0.00824,+0.01355] LOSS* & 3.22 \\
-Transolver2D\_PriorResidual\_MeanProj & 0.02852 & 0.03083 & $2.4\!\times\!10^{-8}$ & 0.00287 & 0.05633 & 0.03232 & +0.01079 [+0.00831,+0.01335] LOSS* & 12.70 \\
-FNO2D\_PriorResidual & 0.02749 & 0.03158 & 0.0027 & 0.00624 & 0.05476 & 0.03247 & +0.01004 [+0.00729,+0.01266] LOSS* & 6.13 \\
-FNO2D\_PriorResidual\_FineGrid & 0.02749 & 0.03158 & 0.0027 & 0.00669 & 0.05457 & 0.03241 & +0.01004 [+0.00720,+0.01271] LOSS* & 6.13 \\
-Transolver2D\_PriorResidual & 0.02820 & 0.03129 & 0.0011 & 0.00370 & 0.05804 & 0.03254 & +0.01034 [+0.00734,+0.01339] LOSS* & 12.68 \\
-APHYNITY2D\_FullPrior & 0.02750 & 0.03168 & 0.0030 & 0.00673 & 0.05489 & 0.03255 & +0.00995 [+0.00721,+0.01256] LOSS* & 3.25 \\
-DeepONet2D\_PriorResidual & 0.03414 & 0.03490 & 0.0017 & 0.00522 & 0.05718 & 0.03889 & +0.00673 [+0.00532,+0.00809] LOSS* & 2.58 \\
-Abl2D\_GlobalScalarGate & 0.03450 & 0.03874 & $2.8\!\times\!10^{-9}$ & 0.01221 & 0.06196 & 0.04553 & +0.00289 [+0.00252,+0.00323] LOSS* & 14.84 \\
-Abl2D\_StateMeanProj & 0.03521 & 0.03958 & $2.0\!\times\!10^{-8}$ & 0.00984 & 0.06424 & 0.04729 & +0.00205 [+0.00194,+0.00217] LOSS* & 13.66 \\
-Abl2D\_FixedLambda1 & 0.03451 & 0.03871 & $2.8\!\times\!10^{-9}$ & 0.01226 & 0.06158 & 0.04605 & +0.00291 [+0.00266,+0.00311] LOSS* & 13.62 \\
-Abl2D\_StaticDistGate & 0.03491 & 0.03911 & $2.8\!\times\!10^{-9}$ & 0.00937 & 0.06357 & 0.04595 & +0.00252 [+0.00221,+0.00281] LOSS* & 14.06 \\
-Abl2D\_wo\_Warp & 0.02401 & 0.02802 & $2.8\!\times\!10^{-9}$ & 0.00584 & 0.05301 & 0.02927 & +0.01361 [+0.01076,+0.01624] LOSS* & 8.62 \\
-Abl2D\_wo\_CosAlign & 0.03697 & 0.04122 & $2.8\!\times\!10^{-9}$ & 0.01238 & 0.06616 & 0.04960 & +0.00041 [+0.00015,+0.00065] LOSS* & 15.60 \\
+PurePhysics2D & 0.02864 & 0.02809 & 0.04126 & 0.04014 & 0 & -- & -- & -0.01217 [-0.01455,-0.00975] WIN* & 0.00 \\
+SH\_FNO2D & 0.01501 & 0.01586 & 0.03160 & 0.03019 & $1.8\!\times\!10^{-9}$ & $1.8\!\times\!10^{-4}$ & 0.697/0.019 & -0.00301 [-0.00363,-0.00238] WIN* & 37.57 \\
+SH\_Transolver2D & 0.01533 & 0.01557 & 0.02880 & 0.02696 & $1.7\!\times\!10^{-9}$ & $1.8\!\times\!10^{-3}$ & 0.380/0.007 & anchor & 37.79 \\
+FNO2D\_ProbConserv & 0.01511 & 0.01652 & 0.03023 & 0.03054 & $1.7\!\times\!10^{-9}$ & 0.026 & 0.472/0.012 & -0.00393 [-0.00559,-0.00229] WIN* & 3.08 \\
+Transolver2D\_ProbConserv & 0.01543 & 0.01608 & 0.03300 & 0.02901 & $1.7\!\times\!10^{-9}$ & 0.024 & 0.673/0.011 & -0.00224 [-0.00283,-0.00165] WIN* & 3.23 \\
+Abl\_PriorProbConserv2D & 0.01508 & 0.01619 & 0.03136 & 0.03139 & $1.8\!\times\!10^{-9}$ & 0.026 & 0.811/0.052 & -0.00474 [-0.00582,-0.00368] WIN* & 3.13 \\
+Abl\_PureHMinus1\_2D & 0.01500 & 0.01587 & 0.03116 & 0.02950 & $1.7\!\times\!10^{-9}$ & $1.7\!\times\!10^{-4}$ & 0.347/0.006 & -0.00229 [-0.00293,-0.00165] WIN* & 37.72 \\
+Abl\_HomogeneousMob2D & 0.01501 & 0.01587 & 0.03133 & 0.02960 & $1.7\!\times\!10^{-9}$ & $2.6\!\times\!10^{-4}$ & 0.353/0.006 & -0.00236 [-0.00307,-0.00165] WIN* & 37.42 \\
+Abl\_EpistemicOnly2D & 0.01500 & 0.01585 & 0.03200 & 0.03053 & $1.7\!\times\!10^{-9}$ & $1.8\!\times\!10^{-4}$ & 0.184/0.003 & -0.00335 [-0.00400,-0.00269] WIN* & 38.44 \\
+FluxFNO2D\_PriorResidual & 0.01833 & 0.01788 & 0.04084 & 0.03857 & $1.8\!\times\!10^{-9}$ & -- & -- & -0.01180 [-0.01215,-0.01146] WIN* & 3.55 \\
+FNO2D\_PriorResidual\_MeanProj & 0.01503 & 0.01584 & 0.02962 & 0.02934 & $1.9\!\times\!10^{-9}$ & $7.4\!\times\!10^{-3}$ & 0.981/0.168 & -0.00269 [-0.00384,-0.00157] WIN* & 3.79 \\
+Transolver2D\_PriorResidual\_MeanProj & 0.01528 & 0.01576 & 0.03034 & 0.02789 & $1.7\!\times\!10^{-9}$ & $7.4\!\times\!10^{-3}$ & 0.924/0.080 & -0.00110 [-0.00161,-0.00061] WIN* & 4.06 \\
+DiffeoFNO2D\_PriorResidual & 0.01731 & 0.01796 & 0.04476 & 0.04350 & $2.3\!\times\!10^{-8}$ & -- & -- & -0.01533 [-0.01819,-0.01242] WIN* & 5.24 \\
+FNO2D\_PriorResidual & 0.02034 & 0.02137 & 0.03152 & 0.03013 & $2.8\!\times\!10^{-3}$ & -- & -- & -0.00337 [-0.00390,-0.00286] WIN* & 7.20 \\
+Transolver2D\_PriorResidual & 0.01738 & 0.01815 & 0.03363 & 0.03058 & $4.3\!\times\!10^{-3}$ & -- & -- & -0.00386 [-0.00458,-0.00314] WIN* & 2.82 \\
+APHYNITY2D\_FullPrior & 0.02033 & 0.02137 & 0.03151 & 0.02989 & $3.2\!\times\!10^{-3}$ & -- & -- & -0.00307 [-0.00341,-0.00275] WIN* & 2.60 \\
+DeepONet2D\_PriorResidual & 0.02732 & 0.02717 & 0.03576 & 0.03502 & $1.6\!\times\!10^{-3}$ & -- & -- & -0.00696 [-0.00922,-0.00465] WIN* & 1.58 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Official Spatiotemporal PDEBench 2D v5.0 (2D Shallow-Water \texttt{2D\_rdb}, \texttt{coarse32}$\to$128$^2$) — OOD-Joint.}
-\label{tab:app_v50_2d_rdb_ood_joint}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\caption{Official Spatiotemporal PDEBench 2D v6.0 (2D Reaction-Diffusion \texttt{2D\_diffreact} (Fixed Clock), \texttt{coarse32}$\to$128$^2$, 3-seed ens., 10k-resample paired 95\% CIs on OOD-Joint vs.\ \texttt{SH\_FNO2D}).}
+\label{tab:app_v60_2d_diffreact}
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
 \toprule
-Model & 32 stRMSE & 128 stRMSE & 128 Mom. & Quiet128 & Shock128 & CVaR10 & $\Delta$128 [95\% CI] & Lat (ms) \\
+Model & ID & OOD-Init & OOD-Time & OOD-Joint & ConsErr & Telep & C90 Cov/W (OOD-J) & $\Delta$ OOD-J [95\% CI] & Lat (ms) \\
 \midrule
-PurePhysics2D & 0.03484 & 0.03909 & $2.0\!\times\!10^{-9}$ & 0.00469 & 0.06314 & 0.04963 & -0.00068 [-0.00240,+0.00101] tie & 0.00 \\
-CoReNO2D & 0.03473 & 0.03840 & $2.7\!\times\!10^{-9}$ & 0.01293 & 0.05567 & 0.05396 & baseline & 15.26 \\
-CoReNO2D\_CoarseInterp & 0.03473 & 0.03841 & $1.9\!\times\!10^{-9}$ & 0.01267 & 0.05547 & 0.05178 & -0.00000 [-0.00087,+0.00086] tie & 15.26 \\
-DiffeoFNO2D\_PriorResidual & 0.04176 & 0.04274 & $2.0\!\times\!10^{-8}$ & 0.01858 & 0.06334 & 0.05694 & -0.00433 [-0.00476,-0.00392] WIN* & 7.50 \\
-FNO2D\_PriorResidual\_MeanProj & 0.02419 & 0.02849 & $1.9\!\times\!10^{-8}$ & 0.00817 & 0.04453 & 0.03092 & +0.00991 [+0.00516,+0.01462] LOSS* & 3.22 \\
-Transolver2D\_PriorResidual\_MeanProj & 0.02406 & 0.02692 & $2.4\!\times\!10^{-8}$ & 0.00454 & 0.04399 & 0.03074 & +0.01149 [+0.00723,+0.01569] LOSS* & 12.70 \\
-FNO2D\_PriorResidual & 0.02617 & 0.02944 & 0.0024 & 0.00784 & 0.04558 & 0.03352 & +0.00897 [+0.00473,+0.01318] LOSS* & 6.13 \\
-FNO2D\_PriorResidual\_FineGrid & 0.02617 & 0.02951 & 0.0024 & 0.00789 & 0.04562 & 0.03343 & +0.00890 [+0.00460,+0.01317] LOSS* & 6.13 \\
-Transolver2D\_PriorResidual & 0.02380 & 0.02714 & 0.0022 & 0.00611 & 0.04434 & 0.02983 & +0.01126 [+0.00646,+0.01600] LOSS* & 12.68 \\
-APHYNITY2D\_FullPrior & 0.02613 & 0.02944 & 0.0026 & 0.00807 & 0.04560 & 0.03357 & +0.00896 [+0.00475,+0.01315] LOSS* & 3.25 \\
-DeepONet2D\_PriorResidual & 0.03063 & 0.03166 & 0.0017 & 0.00621 & 0.04791 & 0.04119 & +0.00675 [+0.00461,+0.00885] LOSS* & 2.58 \\
-Abl2D\_GlobalScalarGate & 0.03169 & 0.03564 & $2.7\!\times\!10^{-9}$ & 0.01258 & 0.05130 & 0.04983 & +0.00277 [+0.00226,+0.00327] LOSS* & 14.84 \\
-Abl2D\_StateMeanProj & 0.03209 & 0.03622 & $2.1\!\times\!10^{-8}$ & 0.01129 & 0.05335 & 0.05199 & +0.00219 [+0.00209,+0.00228] LOSS* & 13.66 \\
-Abl2D\_FixedLambda1 & 0.03186 & 0.03585 & $2.7\!\times\!10^{-9}$ & 0.01252 & 0.05152 & 0.05050 & +0.00255 [+0.00223,+0.00288] LOSS* & 13.62 \\
-Abl2D\_StaticDistGate & 0.03181 & 0.03569 & $2.7\!\times\!10^{-9}$ & 0.00941 & 0.05307 & 0.04987 & +0.00271 [+0.00228,+0.00314] LOSS* & 14.06 \\
-Abl2D\_wo\_Warp & 0.02296 & 0.02698 & $2.7\!\times\!10^{-9}$ & 0.00659 & 0.04508 & 0.03048 & +0.01143 [+0.00694,+0.01589] LOSS* & 8.62 \\
-Abl2D\_wo\_CosAlign & 0.03447 & 0.03824 & $2.7\!\times\!10^{-9}$ & 0.01279 & 0.05547 & 0.05449 & +0.00017 [-0.00010,+0.00044] tie & 15.60 \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-\begin{table}[ht]
-\caption{Official Spatiotemporal PDEBench 2D v5.0 (2D Reaction-Diffusion \texttt{2D\_diffreact}, \texttt{coarse32}$\to$128$^2$) — ID.}
-\label{tab:app_v50_2d_diffreact_id}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
-\toprule
-Model & 32 stRMSE & 128 stRMSE & 128 Mom. & Quiet128 & Shock128 & CVaR10 & $\Delta$128 [95\% CI] & Lat (ms) \\
-\midrule
-PurePhysics2D & 0.11173 & 0.08420 & 0.0112 & 0.08408 & 0.08477 & 0.08751 & -0.01390 [-0.01413,-0.01367] WIN* & 0.00 \\
-CoReNO2D & 0.04673 & 0.07030 & 0.0036 & 0.07013 & 0.07100 & 0.07281 & baseline & 15.36 \\
-CoReNO2D\_CoarseInterp & 0.04673 & 0.04963 & 0.0036 & 0.04961 & 0.04992 & 0.05287 & +0.02067 [+0.02053,+0.02082] LOSS* & 15.36 \\
-DiffeoFNO2D\_PriorResidual & 0.04676 & 0.04973 & 0.0034 & 0.04970 & 0.05010 & 0.05288 & +0.02056 [+0.02042,+0.02072] LOSS* & 7.80 \\
-FNO2D\_PriorResidual & 0.04670 & 0.04968 & 0.0031 & 0.04965 & 0.05003 & 0.05276 & +0.02062 [+0.02047,+0.02077] LOSS* & 6.06 \\
-FNO2D\_PriorResidual\_FineGrid & 0.04670 & 0.05159 & 0.0033 & 0.05154 & 0.05197 & 0.05460 & +0.01871 [+0.01857,+0.01885] LOSS* & 6.06 \\
-Transolver2D\_PriorResidual & 0.04716 & 0.05010 & 0.0032 & 0.05005 & 0.05045 & 0.05319 & +0.02020 [+0.02004,+0.02036] LOSS* & 12.90 \\
-APHYNITY2D\_FullPrior & 0.04671 & 0.04969 & 0.0031 & 0.04965 & 0.05004 & 0.05276 & +0.02061 [+0.02046,+0.02076] LOSS* & 2.91 \\
-DeepONet2D\_PriorResidual & 0.11071 & 0.08320 & 0.0037 & 0.08307 & 0.08372 & 0.08627 & -0.01290 [-0.01308,-0.01272] WIN* & 2.46 \\
-Abl2D\_GlobalScalarGate & 0.04738 & 0.06357 & 0.0034 & 0.06351 & 0.06391 & 0.06633 & +0.00672 [+0.00663,+0.00682] LOSS* & 14.85 \\
-Abl2D\_StateMeanProj & 0.04658 & 0.06734 & 0.0034 & 0.06727 & 0.06765 & 0.07012 & +0.00295 [+0.00287,+0.00304] LOSS* & 13.57 \\
-Abl2D\_FixedLambda1 & 0.04720 & 0.06519 & 0.0035 & 0.06510 & 0.06563 & 0.06788 & +0.00510 [+0.00502,+0.00518] LOSS* & 13.57 \\
-Abl2D\_StaticDistGate & 0.04718 & 0.06464 & 0.0034 & 0.06454 & 0.06505 & 0.06733 & +0.00566 [+0.00558,+0.00575] LOSS* & 14.03 \\
-Abl2D\_wo\_Warp & 0.04661 & 0.08616 & 0.0033 & 0.08597 & 0.08695 & 0.08879 & -0.01586 [-0.01595,-0.01577] WIN* & 8.75 \\
-Abl2D\_wo\_CosAlign & 0.04672 & 0.07061 & 0.0033 & 0.07045 & 0.07129 & 0.07309 & -0.00031 [-0.00035,-0.00028] WIN* & 15.55 \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-\begin{table}[ht]
-\caption{Official Spatiotemporal PDEBench 2D v5.0 (2D Reaction-Diffusion \texttt{2D\_diffreact}, \texttt{coarse32}$\to$128$^2$) — OOD-Init-Tail.}
-\label{tab:app_v50_2d_diffreact_ood_init_tail}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
-\toprule
-Model & 32 stRMSE & 128 stRMSE & 128 Mom. & Quiet128 & Shock128 & CVaR10 & $\Delta$128 [95\% CI] & Lat (ms) \\
-\midrule
-PurePhysics2D & 0.11190 & 0.08441 & 0.0109 & 0.08437 & 0.08468 & 0.08767 & -0.01379 [-0.01402,-0.01355] WIN* & 0.00 \\
-CoReNO2D & 0.04705 & 0.07062 & 0.0039 & 0.07046 & 0.07127 & 0.07365 & baseline & 15.36 \\
-CoReNO2D\_CoarseInterp & 0.04705 & 0.04998 & 0.0039 & 0.04999 & 0.05023 & 0.05378 & +0.02065 [+0.02049,+0.02081] LOSS* & 15.36 \\
-DiffeoFNO2D\_PriorResidual & 0.04708 & 0.05006 & 0.0037 & 0.05003 & 0.05042 & 0.05381 & +0.02056 [+0.02040,+0.02072] LOSS* & 7.80 \\
-FNO2D\_PriorResidual & 0.04705 & 0.05005 & 0.0037 & 0.05002 & 0.05038 & 0.05385 & +0.02058 [+0.02041,+0.02074] LOSS* & 6.06 \\
-FNO2D\_PriorResidual\_FineGrid & 0.04705 & 0.05194 & 0.0038 & 0.05191 & 0.05230 & 0.05565 & +0.01868 [+0.01853,+0.01883] LOSS* & 6.06 \\
-Transolver2D\_PriorResidual & 0.04746 & 0.05043 & 0.0037 & 0.05045 & 0.05065 & 0.05432 & +0.02020 [+0.02001,+0.02039] LOSS* & 12.90 \\
-APHYNITY2D\_FullPrior & 0.04706 & 0.05006 & 0.0037 & 0.05003 & 0.05040 & 0.05389 & +0.02057 [+0.02040,+0.02073] LOSS* & 2.91 \\
-DeepONet2D\_PriorResidual & 0.11087 & 0.08339 & 0.0039 & 0.08331 & 0.08373 & 0.08596 & -0.01277 [-0.01296,-0.01257] WIN* & 2.46 \\
-Abl2D\_GlobalScalarGate & 0.04772 & 0.06388 & 0.0038 & 0.06386 & 0.06410 & 0.06697 & +0.00675 [+0.00664,+0.00685] LOSS* & 14.85 \\
-Abl2D\_StateMeanProj & 0.04687 & 0.06758 & 0.0038 & 0.06758 & 0.06769 & 0.07042 & +0.00304 [+0.00295,+0.00313] LOSS* & 13.57 \\
-Abl2D\_FixedLambda1 & 0.04753 & 0.06551 & 0.0039 & 0.06541 & 0.06596 & 0.06862 & +0.00511 [+0.00504,+0.00519] LOSS* & 13.57 \\
-Abl2D\_StaticDistGate & 0.04749 & 0.06498 & 0.0038 & 0.06489 & 0.06540 & 0.06813 & +0.00565 [+0.00556,+0.00573] LOSS* & 14.03 \\
-Abl2D\_wo\_Warp & 0.04690 & 0.08644 & 0.0036 & 0.08628 & 0.08711 & 0.08956 & -0.01582 [-0.01591,-0.01572] WIN* & 8.75 \\
-Abl2D\_wo\_CosAlign & 0.04704 & 0.07090 & 0.0036 & 0.07076 & 0.07147 & 0.07387 & -0.00028 [-0.00031,-0.00025] WIN* & 15.55 \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-\begin{table}[ht]
-\caption{Official Spatiotemporal PDEBench 2D v5.0 (2D Reaction-Diffusion \texttt{2D\_diffreact}, \texttt{coarse32}$\to$128$^2$) — OOD-Time.}
-\label{tab:app_v50_2d_diffreact_ood_time_extrap}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
-\toprule
-Model & 32 stRMSE & 128 stRMSE & 128 Mom. & Quiet128 & Shock128 & CVaR10 & $\Delta$128 [95\% CI] & Lat (ms) \\
-\midrule
-PurePhysics2D & 0.14903 & 0.13065 & 0.0452 & 0.13757 & 0.11737 & 0.13953 & -0.00555 [-0.00598,-0.00513] WIN* & 0.00 \\
-CoReNO2D & 0.10995 & 0.12510 & 0.0189 & 0.13057 & 0.11458 & 0.13140 & baseline & 15.36 \\
-CoReNO2D\_CoarseInterp & 0.10995 & 0.10721 & 0.0189 & 0.11360 & 0.09486 & 0.11442 & +0.01788 [+0.01776,+0.01801] LOSS* & 15.36 \\
-DiffeoFNO2D\_PriorResidual & 0.11247 & 0.11585 & 0.0198 & 0.12172 & 0.10462 & 0.12266 & +0.00925 [+0.00913,+0.00936] LOSS* & 7.80 \\
-FNO2D\_PriorResidual & 0.12784 & 0.11431 & 0.0171 & 0.11995 & 0.10364 & 0.12093 & +0.01079 [+0.01064,+0.01093] LOSS* & 6.06 \\
-FNO2D\_PriorResidual\_FineGrid & 0.12784 & 0.11446 & 0.0172 & 0.12009 & 0.10383 & 0.12105 & +0.01064 [+0.01049,+0.01079] LOSS* & 6.06 \\
-Transolver2D\_PriorResidual & 0.10277 & 0.10421 & 0.0181 & 0.11086 & 0.09123 & 0.11156 & +0.02089 [+0.02068,+0.02109] LOSS* & 12.90 \\
-APHYNITY2D\_FullPrior & 0.12764 & 0.11420 & 0.0167 & 0.11979 & 0.10364 & 0.12080 & +0.01090 [+0.01074,+0.01105] LOSS* & 2.91 \\
-DeepONet2D\_PriorResidual & 0.14236 & 0.12319 & 0.0181 & 0.12901 & 0.11223 & 0.13014 & +0.00191 [+0.00174,+0.00207] LOSS* & 2.46 \\
-Abl2D\_GlobalScalarGate & 0.10795 & 0.12618 & 0.0206 & 0.13172 & 0.11562 & 0.13269 & -0.00108 [-0.00116,-0.00100] WIN* & 14.85 \\
-Abl2D\_StateMeanProj & 0.10620 & 0.12773 & 0.0198 & 0.13323 & 0.11714 & 0.13392 & -0.00264 [-0.00271,-0.00256] WIN* & 13.57 \\
-Abl2D\_FixedLambda1 & 0.10607 & 0.12323 & 0.0173 & 0.12865 & 0.11289 & 0.12960 & +0.00187 [+0.00178,+0.00195] LOSS* & 13.57 \\
-Abl2D\_StaticDistGate & 0.10726 & 0.12412 & 0.0203 & 0.12977 & 0.11329 & 0.13061 & +0.00098 [+0.00089,+0.00107] LOSS* & 14.03 \\
-Abl2D\_wo\_Warp & 0.12345 & 0.12675 & 0.0183 & 0.13213 & 0.11651 & 0.13320 & -0.00166 [-0.00171,-0.00160] WIN* & 8.75 \\
-Abl2D\_wo\_CosAlign & 0.10956 & 0.12414 & 0.0211 & 0.12972 & 0.11337 & 0.13050 & +0.00096 [+0.00093,+0.00099] LOSS* & 15.55 \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-\begin{table}[ht]
-\caption{Official Spatiotemporal PDEBench 2D v5.0 (2D Reaction-Diffusion \texttt{2D\_diffreact}, \texttt{coarse32}$\to$128$^2$) — OOD-Joint.}
-\label{tab:app_v50_2d_diffreact_ood_joint}
-\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
-\toprule
-Model & 32 stRMSE & 128 stRMSE & 128 Mom. & Quiet128 & Shock128 & CVaR10 & $\Delta$128 [95\% CI] & Lat (ms) \\
-\midrule
-PurePhysics2D & 0.14914 & 0.13080 & 0.0443 & 0.13752 & 0.11778 & 0.13987 & -0.00532 [-0.00579,-0.00485] WIN* & 0.00 \\
-CoReNO2D & 0.11032 & 0.12548 & 0.0188 & 0.13096 & 0.11494 & 0.13213 & baseline & 15.36 \\
-CoReNO2D\_CoarseInterp & 0.11032 & 0.10765 & 0.0188 & 0.11399 & 0.09528 & 0.11538 & +0.01782 [+0.01770,+0.01795] LOSS* & 15.36 \\
-DiffeoFNO2D\_PriorResidual & 0.11283 & 0.11623 & 0.0198 & 0.12204 & 0.10499 & 0.12343 & +0.00925 [+0.00914,+0.00935] LOSS* & 7.80 \\
-FNO2D\_PriorResidual & 0.12823 & 0.11479 & 0.0173 & 0.12037 & 0.10411 & 0.12192 & +0.01069 [+0.01055,+0.01084] LOSS* & 6.06 \\
-FNO2D\_PriorResidual\_FineGrid & 0.12823 & 0.11490 & 0.0173 & 0.12048 & 0.10426 & 0.12207 & +0.01057 [+0.01043,+0.01072] LOSS* & 6.06 \\
-Transolver2D\_PriorResidual & 0.10311 & 0.10461 & 0.0180 & 0.11125 & 0.09141 & 0.11260 & +0.02087 [+0.02064,+0.02110] LOSS* & 12.90 \\
-APHYNITY2D\_FullPrior & 0.12805 & 0.11468 & 0.0169 & 0.12021 & 0.10412 & 0.12180 & +0.01080 [+0.01064,+0.01096] LOSS* & 2.91 \\
-DeepONet2D\_PriorResidual & 0.14263 & 0.12352 & 0.0180 & 0.12922 & 0.11262 & 0.13045 & +0.00196 [+0.00177,+0.00216] LOSS* & 2.46 \\
-Abl2D\_GlobalScalarGate & 0.10835 & 0.12657 & 0.0205 & 0.13205 & 0.11615 & 0.13342 & -0.00109 [-0.00117,-0.00101] WIN* & 14.85 \\
-Abl2D\_StateMeanProj & 0.10656 & 0.12807 & 0.0197 & 0.13358 & 0.11748 & 0.13449 & -0.00259 [-0.00267,-0.00252] WIN* & 13.57 \\
-Abl2D\_FixedLambda1 & 0.10646 & 0.12362 & 0.0173 & 0.12899 & 0.11332 & 0.13025 & +0.00186 [+0.00177,+0.00195] LOSS* & 13.57 \\
-Abl2D\_StaticDistGate & 0.10759 & 0.12450 & 0.0203 & 0.13012 & 0.11369 & 0.13113 & +0.00098 [+0.00088,+0.00107] LOSS* & 14.03 \\
-Abl2D\_wo\_Warp & 0.12374 & 0.12709 & 0.0182 & 0.13240 & 0.11694 & 0.13362 & -0.00161 [-0.00166,-0.00155] WIN* & 8.75 \\
-Abl2D\_wo\_CosAlign & 0.10991 & 0.12450 & 0.0210 & 0.13009 & 0.11371 & 0.13127 & +0.00098 [+0.00094,+0.00102] LOSS* & 15.55 \\
+PurePhysics2D & 0.05420 & 0.05422 & 0.11451 & 0.11480 & 0 & -- & -- & -0.00974 [-0.01011,-0.00938] WIN* & 0.00 \\
+SH\_FNO2D & 0.05082 & 0.05056 & 0.10518 & 0.10504 & 0.025 & -- & 0.862/0.326 & anchor & 7.25 \\
+SH\_Transolver2D & 0.05113 & 0.05085 & 0.10504 & 0.10476 & 0.031 & -- & 0.751/0.217 & +0.00028 [+0.00013,+0.00043] LOSS* & 10.68 \\
+Abl\_PriorProbConserv2D & 0.05082 & 0.05058 & 0.10452 & 0.10434 & 0.027 & -- & 0.619/0.164 & +0.00070 [+0.00066,+0.00074] LOSS* & 3.22 \\
+Abl\_PureHMinus1\_2D & 0.05082 & 0.05056 & 0.10575 & 0.10558 & 0.026 & -- & 0.956/0.587 & -0.00054 [-0.00062,-0.00046] WIN* & 7.32 \\
+Abl\_HomogeneousMob2D & 0.05082 & 0.05056 & 0.10485 & 0.10469 & 0.026 & -- & 0.830/0.270 & +0.00035 [+0.00033,+0.00037] LOSS* & 7.08 \\
+Abl\_EpistemicOnly2D & 0.05082 & 0.05056 & 0.10429 & 0.10408 & 0.028 & -- & 0.632/0.170 & +0.00095 [+0.00090,+0.00100] LOSS* & 7.25 \\
+DiffeoFNO2D\_PriorResidual & 0.05080 & 0.05056 & 0.10423 & 0.10401 & 0.028 & -- & -- & +0.00103 [+0.00094,+0.00112] LOSS* & 4.83 \\
+FNO2D\_PriorResidual & 0.05088 & 0.05061 & 0.10381 & 0.10356 & 0.031 & -- & -- & +0.00148 [+0.00138,+0.00158] LOSS* & 2.06 \\
+Transolver2D\_PriorResidual & 0.05120 & 0.05091 & 0.10516 & 0.10490 & 0.031 & -- & -- & +0.00015 [+0.00000,+0.00029] LOSS* & 2.05 \\
+APHYNITY2D\_FullPrior & 0.05088 & 0.05061 & 0.10384 & 0.10359 & 0.031 & -- & -- & +0.00144 [+0.00135,+0.00154] LOSS* & 2.06 \\
+DeepONet2D\_PriorResidual & 0.05243 & 0.05216 & 0.10596 & 0.10567 & 0.030 & -- & -- & -0.00063 [-0.00080,-0.00044] WIN* & 1.31 \\
 \bottomrule
 \end{tabular}%
 }

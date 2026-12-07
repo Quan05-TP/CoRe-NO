@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\caption{Official Spatiotemporal Tri-2D PDEBench v6.0 (\texttt{coarse32}$\to$128$^2$; 3-seed ens.; \texttt{tamper}$=0.0$, 0 split overlap). \textbf{Left:} \texttt{2D\_rdb} Shallow-Water ($h\!>\!0$, 81 unique). \textbf{Mid:} Large-Sample Periodic \texttt{2D\_ConsVortex} (1,350 unique, mass drift $5.6\!\times\!10^{-17}$). \textbf{Right:} Open 2-Ch \texttt{2D\_diffreact} Spirals (1,000 unique, exact absolute clock). $^{\dagger}$/\,$^{\ddagger}$ mark 10k-resample paired per-trajectory 95\% \textbf{WIN}/\textbf{LOSS} vs.\ \texttt{SH-Transolver2D} (\texttt{2D\_rdb}) and \texttt{SH-FNO2D} (\texttt{2D\_ConsVortex}/\texttt{diffreact}); App.~\ref{app:pdebench}.}
+\label{tab:pdebench2d}
+\centering\scriptsize\renewcommand{\arraystretch}{0.82}
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|cccc|cccc|cc}
+\toprule
+& \multicolumn{4}{c|}{\textbf{2D Shallow-Water \texttt{2D\_rdb}} (Closed, $128^2$)} & \multicolumn{4}{c|}{\textbf{2D Periodic \texttt{ConsVortex}} (1,350 traj., $128^2$)} & \multicolumn{2}{c}{\textbf{\texttt{2D\_diffreact}} (Open)} \\
+Model (2D, \texttt{coarse32}$\to$128$^2$) & OOD-Init & OOD-Time & OOD-Joint & Telep $\downarrow$ & ID & OOD-Time & OOD-Joint & Telep $\downarrow$ & ID & OOD-Init \\
+\midrule
+\textbf{SH-FNO 2D (Ours)} & \textbf{0.01586}$^{\dagger}$ & \textbf{0.03160}$^{\dagger}$ & \textbf{0.03019}$^{\dagger}$ & \textbf{$1.8\!\times\!10^{-4}$} & \textbf{0.01168} & \textbf{0.04327} & \textbf{0.07411} & \textbf{0.018} & \textbf{0.05082} & \textbf{0.05056} \\
+\textbf{SH-Transolver 2D (Ours)} & \textbf{0.01557} & \textbf{0.02880} & \textbf{0.02696} & \textbf{$1.8\!\times\!10^{-3}$} & \textbf{0.01326}$^{\dagger}$ & \textbf{0.04423}$^{\dagger}$ & \textbf{0.07904}$^{\dagger}$ & \textbf{$3.3\!\times\!10^{-3}$} & \textbf{0.05113}$^{\dagger}$ & \textbf{0.05085}$^{\dagger}$ \\
+FNO2D-ProbConserv (ICML'23) & 0.01652$^{\dagger}$ & 0.03023$^{\dagger}$ & 0.03054$^{\dagger}$ & 0.026 & 0.00781$^{\ddagger}$ & 0.04571 & 0.08107$^{\dagger}$ & 0.024 & -- & -- \\
+Transolver2D-ProbConserv & 0.01608$^{\dagger}$ & 0.03300$^{\dagger}$ & 0.02901$^{\dagger}$ & 0.024 & 0.01875$^{\dagger}$ & 0.05205$^{\dagger}$ & 0.07340$^{\dagger}$ & 0.021 & -- & -- \\
+FluxFNO2D (CLAW-NO style) & 0.01788$^{\dagger}$ & 0.04084$^{\dagger}$ & 0.03857$^{\dagger}$ & -- & 0.01725$^{\dagger}$ & 0.04798$^{\dagger}$ & 0.07631$^{\dagger}$ & -- & -- & -- \\
+FNO2D-PR + MeanProj & 0.01584$^{\dagger}$ & 0.02962$^{\dagger}$ & 0.02934$^{\dagger}$ & $7.4\!\times\!10^{-3}$ & 0.00744$^{\ddagger}$ & 0.04300$^{\ddagger}$ & 0.07798$^{\dagger}$ & $3.7\!\times\!10^{-3}$ & -- & -- \\
+Transolver2D-PR + MeanProj & 0.01576$^{\dagger}$ & 0.03034$^{\dagger}$ & 0.02789$^{\dagger}$ & $7.4\!\times\!10^{-3}$ & 0.01850$^{\dagger}$ & 0.05258$^{\dagger}$ & 0.07305$^{\dagger}$ & $3.7\!\times\!10^{-3}$ & -- & -- \\
+DiffeoFNO2D-PR (Reg.) & 0.01796$^{\dagger}$ & 0.04476$^{\dagger}$ & 0.04350$^{\dagger}$ & -- & 0.01861$^{\dagger}$ & 0.04320 & 0.07334$^{\dagger}$ & -- & 0.05080 & 0.05056 \\
+FNO2D-PriorResidual & 0.02137$^{\dagger}$ & 0.03152$^{\dagger}$ & 0.03013$^{\dagger}$ & -- & 0.01882$^{\dagger}$ & 0.04605$^{\dagger}$ & 0.07710$^{\dagger}$ & -- & 0.05088$^{\dagger}$ & 0.05061$^{\dagger}$ \\
+Transolver2D-PR (ICML'24) & 0.01815$^{\dagger}$ & 0.03363$^{\dagger}$ & 0.03058$^{\dagger}$ & -- & 0.02401$^{\dagger}$ & 0.05225$^{\dagger}$ & 0.07067$^{\dagger}$ & -- & 0.05120$^{\dagger}$ & 0.05091$^{\dagger}$ \\
+APHYNITY2D-FullPrior & 0.02137$^{\dagger}$ & 0.03151$^{\dagger}$ & 0.02989$^{\dagger}$ & -- & 0.01883$^{\dagger}$ & 0.04611$^{\dagger}$ & 0.07716$^{\dagger}$ & -- & 0.05088$^{\dagger}$ & 0.05061$^{\dagger}$ \\
+DeepONet2D-PR & 0.02717$^{\dagger}$ & 0.03576$^{\dagger}$ & 0.03502$^{\dagger}$ & -- & 0.06256$^{\dagger}$ & 0.09053$^{\dagger}$ & 0.10480$^{\dagger}$ & -- & 0.05243$^{\dagger}$ & 0.05216$^{\dagger}$ \\
+PurePhysics 2D (Prior) & 0.02809$^{\dagger}$ & 0.04126$^{\dagger}$ & 0.04014$^{\dagger}$ & -- & 0.07788$^{\dagger}$ & 0.10937$^{\dagger}$ & 0.12209$^{\dagger}$ & -- & 0.05420$^{\dagger}$ & 0.05422$^{\dagger}$ \\
+\midrule
+Abl.\ Prior-ProbConserv 2D ($D_s\!\to\!\infty$) & 0.01619$^{\dagger}$ & 0.03136$^{\dagger}$ & 0.03139$^{\dagger}$ & 0.026 & 0.00776$^{\ddagger}$ & 0.04512 & 0.07956$^{\dagger}$ & 0.028 & 0.05082 & 0.05058$^{\dagger}$ \\
+Abl.\ Pure-$H^{-1}$ 2D (No $L^2$ Screen) & 0.01587$^{\dagger}$ & 0.03116$^{\dagger}$ & 0.02950$^{\dagger}$ & $1.7\!\times\!10^{-4}$ & 0.01048$^{\ddagger}$ & 0.04355 & 0.07250$^{\ddagger}$ & 0.012 & 0.05082 & 0.05056 \\
+Abl.\ Homog.\ Mobility 2D & 0.01587$^{\dagger}$ & 0.03133$^{\dagger}$ & 0.02960$^{\dagger}$ & $2.6\!\times\!10^{-4}$ & 0.01631$^{\dagger}$ & 0.04712$^{\dagger}$ & 0.07563$^{\dagger}$ & 0.015 & 0.05082 & 0.05056$^{\dagger}$ \\
+Abl.\ Epistemic-Only 2D ($\tau_{\mathrm{ood}}\!=\!0$) & 0.01585$^{\dagger}$ & 0.03200$^{\dagger}$ & 0.03053$^{\dagger}$ & $1.8\!\times\!10^{-4}$ & 0.01237$^{\dagger}$ & 0.04492$^{\dagger}$ & 0.07274 & 0.015 & 0.05082$^{\dagger}$ & 0.05056$^{\dagger}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,149 @@
+{
+  "version": "6.0",
+  "dtype": "float64",
+  "theorem1_weighted_graph_conservation": {
+    "hole_3node_err": 0.0,
+    "1d_nonuniform_hole_mask_err": 1.0408340855860843e-17,
+    "1d_periodic_variable_err": 1.3877787807814457e-17,
+    "2d_neumann_hole_err": 1.214306433183765e-17,
+    "2d_periodic_variable_err": 6.938893903907228e-18,
+    "sh_fno_1d_coarse32_err": 8.565197162635485e-18,
+    "sh_fno_1d_fine256_err": 2.6664597179565375e-18,
+    "sh_fno_2d_periodic_coarse8_err": 7.589415207398531e-19,
+    "sh_fno_2d_periodic_fine16_err": 3.469446951953614e-17
+  },
+  "theorem2_probconserv_limit_and_localization": {
+    "probconserv_limit_max_err": 5.227842718724673e-07,
+    "prior_probconserv_limit_max_err": 4.959061223330785e-07,
+    "mass_teleportation_curve": [
+      {
+        "sep_dist": 0.15,
+        "probconserv_rmse": 0.17634971987417075,
+        "prior_pc_rmse": 0.07957562205320375,
+        "hdiv_rmse": 0.04095494014050297,
+        "suppression_factor_vs_pc": 4.3059450036838705
+      },
+      {
+        "sep_dist": 0.3,
+        "probconserv_rmse": 0.17626851460177115,
+        "prior_pc_rmse": 0.0794518105613637,
+        "hdiv_rmse": 0.017170878734244867,
+        "suppression_factor_vs_pc": 10.265550023961717
+      },
+      {
+        "sep_dist": 0.45,
+        "probconserv_rmse": 0.1762642004539769,
+        "prior_pc_rmse": 0.07944788263868167,
+        "hdiv_rmse": 0.008074481113857467,
+        "suppression_factor_vs_pc": 21.829786703132086
+      },
+      {
+        "sep_dist": 0.6,
+        "probconserv_rmse": 0.17897960332030727,
+        "prior_pc_rmse": 0.08055099975826258,
+        "hdiv_rmse": 0.0039350614698649596,
+        "suppression_factor_vs_pc": 45.48330558263156
+      },
+      {
+        "sep_dist": 0.75,
+        "probconserv_rmse": 0.17626421367124448,
+        "prior_pc_rmse": 0.07944789086225025,
+        "hdiv_rmse": 0.0019270084290503894,
+        "suppression_factor_vs_pc": 91.47039058781166
+      }
+    ]
+  },
+  "theorem3_state_space_risk_dominance": {
+    "operator_equivalence_err": 3.164135620181696e-15,
+    "risk_prior": 24.326212865159288,
+    "risk_unconstrained": 21.03819653558196,
+    "risk_probconserv": 20.104958719618498,
+    "risk_optimal_scalar": 11.007531154686877,
+    "risk_prior_probconserv": 9.795609054844439,
+    "risk_hdiv_wiener": 9.457783483509699,
+    "relative_reduction_vs_probconserv_pct": 52.95795621663845,
+    "trace_gap_identity_err": 1.4210854715202004e-14
+  },
+  "theorem4_resolution_independent_fallback": {
+    "nyquist_sweep": [
+      {
+        "N": 64,
+        "pure_hminus1_nyquist_leak": 0.13923777764119544,
+        "hdiv_wiener_norm": 9.990006329690774e-05,
+        "analytic_bound": 0.0001
+      },
+      {
+        "N": 256,
+        "pure_hminus1_nyquist_leak": 0.7227514894620746,
+        "hdiv_wiener_norm": 9.998437644676559e-05,
+        "analytic_bound": 0.0001
+      },
+      {
+        "N": 1024,
+        "pure_hminus1_nyquist_leak": 0.9766041590534987,
+        "hdiv_wiener_norm": 9.99896494518566e-05,
+        "analytic_bound": 0.0001
+      }
+    ],
+    "unbounded_prior_far_ood_model_err": 0.0
+  },
+  "theorem5_continuous_convergence": [
+    {
+      "N": 32,
+      "l2_err": 0.0001874673288489735,
+      "order": null
+    },
+    {
+      "N": 64,
+      "l2_err": 4.681540477887019e-05,
+      "order": 2.001583952581172
+    },
+    {
+      "N": 128,
+      "l2_err": 1.1700639834385301e-05,
+      "order": 2.0003959080886786
+    },
+    {
+      "N": 256,
+      "l2_err": 2.9249593948307596e-06,
+      "order": 2.000098921862135
+    },
+    {
+      "N": 512,
+      "l2_err": 7.312277422518953e-07,
+      "order": 2.0000238855532193
+    }
+  ],
+  "theorem6_posterior_conformal_and_admissibility": {
+    "takahasi_inv_diag_err": 2.1316282072803006e-14,
+    "sigma_post_matrix_err": 1.1013412404281553e-13,
+    "loewner_min_eig_pc_minus_hdiv": -1.1962476918392462e-15,
+    "loewner_min_eig_uncon_minus_pc": -4.745641958649193e-15,
+    "conformal_90_unconstrained": {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "q_hat": 1.6457838950132386,
+      "empirical_coverage": 0.9009375,
+      "mean_width": 15.162467271220594,
+      "n_cal": 16000
+    },
+    "conformal_90_probconserv": {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "q_hat": 1.6420368314841642,
+      "empirical_coverage": 0.8994375,
+      "mean_width": 14.869630312917526,
+      "n_cal": 16000
+    },
+    "conformal_90_hdiv_wiener": {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "q_hat": 1.6382678450834234,
+      "empirical_coverage": 0.8999375,
+      "mean_width": 10.624565361836217,
+      "n_cal": 16000
+    },
+    "zalesak_1d_cons_err": 6.938893903907228e-18,
+    "implicit_adjoint_gradcheck_1d_and_2d_passed": true
+  }
+}

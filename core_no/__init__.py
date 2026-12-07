@@ -45,6 +45,33 @@ from .models_v5 import (
     make_model_v5,
     make_model_2d_v5,
 )
+from .hdiv_wiener import (
+    hdiv_wiener_1d,
+    hdiv_wiener_2d,
+    probconserv_1d,
+    probconserv_2d,
+    prior_probconserv_1d,
+    prior_probconserv_2d,
+    zalesak_box_limit_1d,
+    zalesak_box_limit_2d,
+    conformal_calibrate_and_eval,
+)
+from .models_v6 import (
+    SupportDensityMeter,
+    ScreenedHDivOperator1D,
+    ScreenedHDivOperator2D,
+    FluxFNO1DBaseline,
+    FluxFNO2DBaseline,
+)
+from .train_v6 import (
+    compute_shno_loss_1d,
+    compute_shno_loss_2d,
+    calibrate_hdiv_1d,
+    calibrate_hdiv_2d,
+    make_model_v6,
+    make_model_2d_v6,
+    profile_model_latency,
+)
 
 __all__ = [
     "audit_gate_reliability", "calibrate_risk", "calibrate_risk_v5", "james_stein_gate", "bounded_simplex_grid", "DEFAULT_GATE", "add_gate_arguments", "gate_config",

@@ -129,8 +129,18 @@ def bootstrap_report(folder, cache, n_boot=10000):
     suites = [s for s in (*OUTER,*LOCO) if (folder/(s+".json")).is_file()]
     if not suites:
         raise FileNotFoundError(f"No suite reports in {folder}")
-    out = dict(primary="CoReNO - FNO_PriorResidual, Tier-1 macro RMSE", primary_contrast={},
-               interval="paired weather-cell percentile 95%", n_resamples=n_boot, suites={})
+    sample_rep = json.loads((folder/(suites[0]+".json")).read_text())
+    anchor_primary = "SH_FNO" if "SH_FNO" in sample_rep else "CoReNO"
+    out = dict(
+        primary=f"{anchor_primary} - FNO_PriorResidual, Tier-1 macro RMSE",
+        anchor_primary=anchor_primary,
+        primary_contrast={},
+        primary_contrast_SH_Transolver={},
+        interval="paired weather-cell percentile 95%",
+        n_resamples=n_boot,
+        suites={},
+        suites_vs_SH_Transolver={},
+    )
     expected_groups = set()
     fold_settings = {}
     missing = [s for s in OUTER if s not in suites]
@@ -142,7 +152,7 @@ def bootstrap_report(folder, cache, n_boot=10000):
         if suite in OUTER:
             expected_groups.update(expected.union(split["va_groups"],split["stage2_tr_groups"]))
             fold_settings[suite] = {k:report.get(k) for k in ("version","gate","seeds","n_steps","batch_size","lr","deduplicate_depths")}
-            absent = [m for m in ("CoReNO","FNO_PriorResidual") if m not in report]
+            absent = [m for m in (anchor_primary,"FNO_PriorResidual") if m not in report]
             if absent:
                 out["outer_coverage"]["missing_primary_models"][suite] = absent
         mapping = {}
@@ -159,21 +169,34 @@ def bootstrap_report(folder, cache, n_boot=10000):
                 raise ValueError(f"Missing or duplicate test groups in {suite}")
         return mapping
 
+    def _compare_anchor(anchor, tabs):
+        a = tabs[anchor]
+        return {m:dict(tier1_rmse=cluster_paired_bootstrap(a,b,"rmse",tier_col="tier1_temp",n_boot=n_boot),
+                       all_rmse=cluster_paired_bootstrap(a,b,"rmse",n_boot=n_boot),
+                       tier2_zth=cluster_paired_bootstrap(a,b,"zth_mae",tier_col="tier2_thermocline",n_boot=n_boot),
+                       tier3a_turnover=cluster_turnover(a,b,n_boot=n_boot),
+                       all_lake_strict_turnover=cluster_turnover(a,b,all_lakes=True,n_boot=n_boot))
+                for m,b in tabs.items() if m!=anchor}
+
     def record(suite,tag,tabs):
-        if "CoReNO" not in tabs:
-            return
-        a = tabs["CoReNO"]
-        comparisons = {m:dict(tier1_rmse=cluster_paired_bootstrap(a,b,"rmse",tier_col="tier1_temp",n_boot=n_boot),
-                               all_rmse=cluster_paired_bootstrap(a,b,"rmse",n_boot=n_boot),
-                               tier2_zth=cluster_paired_bootstrap(a,b,"zth_mae",tier_col="tier2_thermocline",n_boot=n_boot),
-                               tier3a_turnover=cluster_turnover(a,b,n_boot=n_boot),
-                               all_lake_strict_turnover=cluster_turnover(a,b,all_lakes=True,n_boot=n_boot))
-                       for m,b in tabs.items() if m!="CoReNO"}
-        out["suites"].setdefault(suite,{})[tag] = comparisons
-        if "FNO_PriorResidual" in comparisons:
-            out["primary_contrast"].setdefault(suite,{})[tag] = dict(
-                total_station_groups=len(a),total_weather_cells=int(a.cell_idx.nunique()),
-                **comparisons["FNO_PriorResidual"]["tier1_rmse"])
+        if anchor_primary in tabs:
+            a = tabs[anchor_primary]
+            comparisons = _compare_anchor(anchor_primary, tabs)
+            out["suites"].setdefault(suite,{})[tag] = comparisons
+            if "FNO_PriorResidual" in comparisons:
+                out["primary_contrast"].setdefault(suite,{})[tag] = dict(
+                    total_station_groups=len(a),total_weather_cells=int(a.cell_idx.nunique()),
+                    **comparisons["FNO_PriorResidual"]["tier1_rmse"])
+        if "SH_Transolver" in tabs:
+            at = tabs["SH_Transolver"]
+            comp_t = _compare_anchor("SH_Transolver", tabs)
+            out["suites_vs_SH_Transolver"].setdefault(suite,{})[tag] = comp_t
+            if "Transolver_PriorResidual" in comp_t:
+                out["primary_contrast_SH_Transolver"].setdefault(suite,{})[tag] = dict(
+                    total_station_groups=len(at),total_weather_cells=int(at.cell_idx.nunique()),
+                    vs_Transolver_PR=comp_t["Transolver_PriorResidual"]["tier1_rmse"],
+                    vs_FNO_PR=comp_t["FNO_PriorResidual"]["tier1_rmse"] if "FNO_PriorResidual" in comp_t else None,
+                )
 
     for tag in ("s13","ens3"):
         grouped = {s:tables(s,tag) for s in suites}
@@ -211,7 +234,9 @@ def main():
     out = bootstrap_report(folder,V2_DIR/"cache"/"nested_v3")
     out.update(gate=gate,input_tag=tag)
     dest = writable_dir(*settings,"nested_v32" if tag=="nested_v3" else tag)
-    if tag == "nested_v50":
+    if tag == "nested_v60":
+        fname = "stage5_cluster_bootstrap_v60_report.json"
+    elif tag == "nested_v50":
         fname = "stage5_cluster_bootstrap_v50_report.json"
     elif tag == "nested_v40":
         fname = "stage5_cluster_bootstrap_v40_report.json"

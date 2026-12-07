@@ -39,6 +39,7 @@ results/lake_v2/nested_v32/*/*.lock
 results/lake_v2/nested_v33/*/*.lock
 results/lake_v2/nested_v40/*/*.lock
 results/lake_v2/nested_v50/*/*.lock
+results/lake_v2/nested_v60/*/*.lock
 results/pytest_v50_new.log
 
 # Archival pre-v3 large CSV caches & local download mirrors (kept on disk, excluded from remote git bloat)

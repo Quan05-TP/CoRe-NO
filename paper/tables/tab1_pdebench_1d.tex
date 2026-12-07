@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\caption{Official Blind 1D Conservative PDEBench v6.0 (\texttt{coarse64}$\to$1024; 3-seed ens.; \texttt{v3}=\texttt{v33}=\texttt{v40}=\texttt{v50}=\texttt{cross\_burgers}$=0$, \texttt{tamper}$=0.0$). \textbf{Left:} 10k-traj Compressible Euler/NS \texttt{1D\_CFD} (shocks + $\rho\!>\!0$). \textbf{Mid:} \texttt{1D\_Advection} ($\beta\!=\!0.4$). \textbf{Right:} \texttt{1D\_Burgers} OOD-$\nu$. \textbf{Telep} measures distant quiet-zone contamination under a localized shock perturbation (Thm.~\ref{thm:localization}); \textbf{W90} is 90\% split-conformal ID band width. $^{\dagger}$/\,$^{\ddagger}$ mark 10k-resample paired 95\% \textbf{WIN}/\textbf{LOSS} vs.\ \texttt{SH-FNO}; full tables incl.\ \texttt{1D\_DiffSorp} in App.~\ref{app:pdebench}.}
+\label{tab:pdebench1d}
+\centering\scriptsize\renewcommand{\arraystretch}{0.82}
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|cccc|ccc|ccc}
+\toprule
+& \multicolumn{4}{c|}{\textbf{1D Compressible CFD} (10k, $\rho\!>\!0$)} & \multicolumn{3}{c|}{\textbf{1D Advection} ($\beta\!=\!0.4$)} & \multicolumn{3}{c}{\textbf{1D Burgers} (OOD-$\nu$)} \\
+Model (\texttt{coarse64}$\to$1024) & OOD-Init & OOD-Joint & Telep $\downarrow$ & $\min\rho$ & OOD-Init & Telep $\downarrow$ & W90 (ID) & OOD-$\nu$ & Telep $\downarrow$ & W90 (ID) \\
+\midrule
+\textbf{SH-FNO (Ours)} & \textbf{1.3445} & \textbf{1.4194} & \textbf{$1.9\!\times\!10^{-4}$} & 1.04 & \textbf{0.0371} & \textbf{$4.1\!\times\!10^{-3}$} & 0.023 & \textbf{0.1960} & \textbf{$7.7\!\times\!10^{-3}$} & 0.079 \\
+\textbf{SH-Transolver (Ours)} & \textbf{1.3438} & \textbf{1.4194} & \textbf{$8.1\!\times\!10^{-5}$} & 0.96 & \textbf{0.0540}$^{\dagger}$ & \textbf{$2.3\!\times\!10^{-4}$} & 0.056 & \textbf{0.1640}$^{\ddagger}$ & \textbf{$4.4\!\times\!10^{-3}$} & 0.096 \\
+FNO-ProbConserv (ICML'23) & 1.3942$^{\dagger}$ & 1.4567 & 0.141 & 1.01 & 0.0452$^{\dagger}$ & 0.030 & 0.022 & 0.1948 & 0.027 & 0.090 \\
+Transolver-ProbConserv & 1.3457 & 1.4133 & 0.143 & 1.04 & 0.0613$^{\dagger}$ & 0.029 & 0.064 & 0.1399$^{\ddagger}$ & 0.024 & 0.097 \\
+FluxFNO (CLAW-NO style) & 1.3689$^{\dagger}$ & 1.4652$^{\dagger}$ & -- & \textbf{-53.30} & 0.0867$^{\dagger}$ & -- & -- & 0.4491$^{\dagger}$ & -- & -- \\
+FNO-PR + MeanProj & 1.3913$^{\dagger}$ & 1.4647$^{\dagger}$ & 0.131 & 0.97 & 0.0443$^{\dagger}$ & 0.030 & 0.042 & 0.1886$^{\ddagger}$ & 0.023 & 0.147 \\
+Transolver-PR + MeanProj & 1.3423 & 1.4161 & 0.131 & 1.04 & 0.0587$^{\dagger}$ & 0.030 & 0.087 & 0.1399$^{\ddagger}$ & 0.023 & 0.118 \\
+DiffeoFNO-PR (Reg.) & 1.3725$^{\dagger}$ & 1.4369 & -- & 0.92 & 0.0410$^{\dagger}$ & -- & -- & 0.1945 & -- & -- \\
+FNO-PriorResidual & 1.3525 & 1.4399 & -- & 0.95 & 0.0444$^{\dagger}$ & -- & -- & 0.1777$^{\ddagger}$ & -- & -- \\
+Transolver-PR (ICML'24) & 1.3606 & 1.4231 & -- & 1.00 & 0.0610$^{\dagger}$ & -- & -- & 0.1369$^{\ddagger}$ & -- & -- \\
+APHYNITY-FullPrior & 1.3487 & 1.4502 & -- & 0.60 & 0.0530$^{\dagger}$ & -- & -- & 0.1764$^{\ddagger}$ & -- & -- \\
+DeepONet-PR & 1.3676$^{\dagger}$ & 1.4518$^{\dagger}$ & -- & 0.98 & 0.1477$^{\dagger}$ & -- & -- & 0.2106$^{\dagger}$ & -- & -- \\
+PurePhysics (Prior Only) & 1.3441 & 1.4204 & -- & -- & 0.2671$^{\dagger}$ & -- & -- & 0.2684$^{\dagger}$ & -- & -- \\
+\midrule
+Abl.\ Prior-ProbConserv ($D_s\!\to\!\infty$) & 1.3712$^{\dagger}$ & 1.4417 & 0.113 & 1.02 & 0.0449$^{\dagger}$ & 0.030 & 0.024 & 0.1942 & 0.027 & 0.086 \\
+Abl.\ Pure-$H^{-1}$ (No $L^2$ Screen) & 1.3475$^{\dagger}$ & 1.4227$^{\dagger}$ & $1.4\!\times\!10^{-4}$ & 0.88 & 0.0373$^{\dagger}$ & $4.1\!\times\!10^{-3}$ & 0.023 & 0.1971$^{\dagger}$ & $8.8\!\times\!10^{-3}$ & 0.079 \\
+Abl.\ Homog.\ Mobility ($D_s\!\propto\!I$) & 1.3441 & 1.4200 & $5.2\!\times\!10^{-4}$ & 0.96 & 0.0368$^{\ddagger}$ & $1.5\!\times\!10^{-3}$ & 0.023 & 0.1986$^{\dagger}$ & $5.0\!\times\!10^{-3}$ & 0.080 \\
+Abl.\ Epistemic-Only ($\tau_{\mathrm{ood}}\!=\!0$) & 1.3441 & 1.4194 & $1.2\!\times\!10^{-4}$ & 1.04 & 0.0362$^{\ddagger}$ & $3.2\!\times\!10^{-3}$ & 0.023 & 0.2089$^{\dagger}$ & $8.5\!\times\!10^{-3}$ & 0.076 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

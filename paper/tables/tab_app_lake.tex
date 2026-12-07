@@ -1,41 +1,41 @@
 \begin{table}[ht]
-\caption{GlobalLakeBench-13K v5.0 Pre-Specified Primary Contrast (\texttt{CoReNO $-$ FNO\_PriorResidual}, Tier-1 Macro RMSE, $^\circ$C) across all 5 outer folds, stacked 13,209-group OOF, and both LOCO suites on the SHA-256-verified unified canonical cache (2.5$^\circ$ cell cluster 95\% CIs).}
+\caption{GlobalLakeBench-13K v6.0 Pre-Specified Primary Contrasts across all 5 outer folds, stacked 13,209-group OOF, and both continent-out LOCO suites (\texttt{ens3}, 2.5$^\circ$ weather-cell cluster 95\% CIs, Tier-1 \& All-Lake RMSE, $^\circ$C).}
 \label{tab:app_lake_primary}
-\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
 \toprule
-Suite & Groups & Tier-1 & Cells & \texttt{ens3} CoReNO / FNO-PR & \texttt{ens3} $\Delta$ [Cluster 95\% CI] & \texttt{s13} CoReNO / FNO-PR & \texttt{s13} $\Delta$ [Cluster 95\% CI] & Win\% \\
+Suite & Groups & Cells & \texttt{SH-Trans} / \texttt{Trans-PR} (T1) & $\Delta$ T1 vs \texttt{Trans-PR} [95\% CI] & $\Delta$ All vs \texttt{FNO-PR} [95\% CI] & \texttt{SH-FNO} / \texttt{FNO-PR} (T1) & $\Delta$ T1 (\texttt{SH-FNO}) [95\% CI] \\
 \midrule
-\texttt{outer0} & 2,577 & 1,051 & 107 & 2.1765 / 2.1014 & +0.0751 [+0.0427,+0.1108] LOSS* & 2.2636 / 2.1874 & +0.0762 [+0.0405,+0.1149] LOSS* & 43.2\% \\
-\texttt{outer1} & 2,662 & 1,086 & 95 & 2.2782 / 2.1773 & +0.1009 [+0.0783,+0.1390] LOSS* & 2.3473 / 2.2564 & +0.0909 [+0.0528,+0.1457] LOSS* & 37.5\% \\
-\texttt{outer2} & 2,706 & 1,079 & 106 & 2.2370 / 2.1722 & +0.0648 [+0.0414,+0.1025] LOSS* & 2.3132 / 2.2675 & +0.0457 [+0.0145,+0.0923] LOSS* & 41.7\% \\
-\texttt{outer3} & 2,622 & 1,051 & 107 & 2.1980 / 2.1148 & +0.0833 [+0.0582,+0.1139] LOSS* & 2.2886 / 2.2226 & +0.0660 [+0.0364,+0.1024] LOSS* & 40.5\% \\
-\texttt{outer4} & 2,642 & 1,058 & 100 & 2.1625 / 2.1113 & +0.0512 [+0.0238,+0.0979] LOSS* & 2.2462 / 2.2046 & +0.0416 [+0.0058,+0.1055] LOSS* & 42.2\% \\
+\texttt{outer0} & 2,577 & 260 & 2.0834 / 2.0963 & -0.0129 [-0.0351,+0.0101] tie & -0.0111 [-0.0425,+0.0142] tie & 2.1081 / 2.0948 & +0.0133 [-0.0102,+0.0361] tie \\
+\texttt{outer1} & 2,662 & 252 & 2.1677 / 2.1928 & -0.0252 [-0.0472,-0.0054] WIN* & -0.0118 [-0.0325,+0.0112] tie & 2.2162 / 2.1808 & +0.0354 [-0.0003,+0.0728] tie \\
+\texttt{outer2} & 2,706 & 262 & 2.1592 / 2.1795 & -0.0203 [-0.0355,-0.0021] WIN* & -0.0064 [-0.0259,+0.0143] tie & 2.1794 / 2.1695 & +0.0099 [-0.0084,+0.0321] tie \\
+\texttt{outer3} & 2,622 & 258 & 2.1236 / 2.1114 & +0.0122 [-0.0022,+0.0257] tie & -0.0082 [-0.0391,+0.0236] tie & 2.1298 / 2.1214 & +0.0084 [-0.0121,+0.0397] tie \\
+\texttt{outer4} & 2,642 & 258 & 2.0721 / 2.0686 & +0.0035 [-0.0197,+0.0225] tie & -0.0262 [-0.0464,-0.0000] WIN* & 2.0911 / 2.1071 & -0.0159 [-0.0323,+0.0071] tie \\
 \midrule
-\texttt{all\_outer\_folds} & 13,209 & 5,325 & 207 & 2.2110 / 2.1358 & +0.0752 [+0.0613,+0.0968] LOSS* & 2.2922 / 2.2281 & +0.0641 [+0.0488,+0.0899] LOSS* & 41.0\% \\
+\texttt{all\_outer\_folds} & 13,209 & 398 & 2.1216 / 2.1303 & -0.0087 [-0.0190,+0.0008] tie & -0.0127 [-0.0255,+0.0012] tie & 2.1455 / 2.1352 & +0.0103 [-0.0025,+0.0249] tie \\
 \midrule
-\texttt{loco\_europe} & 1,253 & 121 & 35 & 2.7102 / 2.7333 & -0.0231 [-0.1795,+0.1391] tie & 2.7893 / 2.8194 & -0.0301 [-0.2041,+0.1385] tie & 60.3\% \\
-\texttt{loco\_southhem} & 129 & 58 & 17 & 1.9654 / 1.8549 & +0.1104 [-0.2396,+0.4798] tie & 2.1115 / 2.0238 & +0.0877 [-0.3258,+0.5180] tie & 43.1\% \\
+\texttt{loco\_europe} & 1,253 & 125 & 2.6933 / 2.7034 & -0.0100 [-0.1152,+0.0790] tie & -0.3150 [-0.4218,-0.2030] WIN* & 2.8075 / 2.6545 & +0.1530 [+0.0698,+0.2156] LOSS* \\
+\texttt{loco\_southhem} & 129 & 27 & 1.8709 / 1.8225 & +0.0484 [-0.0694,+0.1962] tie & +0.0128 [-0.0551,+0.1137] tie & 1.9196 / 1.7944 & +0.1253 [-0.0109,+0.3148] tie \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{GlobalLakeBench-13K v5.0 Full-Entity Spatial Flux Trust Reliability Audit across all 7 unified-cache suites (seed 13 detailed + 3-seed $\bar{\Lambda}$ range; calibrated $(\gamma_0,\gamma_1,\beta_{\mathrm{loc}},\tau_{\mathrm{m}})$).}
-\label{tab:app_lake_gate}
-\centering\scriptsize\setlength{\tabcolsep}{2.6pt}\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\caption{GlobalLakeBench-13K v6.0 4-File Canonical Stage-1 Cache SHA-256 Parity, Split Conformal 90\% Audit, and Validation-Calibrated Hyperparameters across all 7 suites (seed 13 shown).}
+\label{tab:app_lake_audit}
+\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
 \toprule
-Suite & Test Profiles & Entities & $\bar{\Lambda}$ Mean [3-seed] & p05 / p50 & Calibrated $(\gamma_0,\gamma_1,\beta_{\mathrm{loc}},\tau_{\mathrm{m}})$ & $\rho(1\!-\!\bar{\Lambda}, d_M)$ & $\rho(1\!-\!\bar{\Lambda}, \text{Gain})$ & Cache SHA-256 \\
+Suite & \texttt{SH-Trans} C90 Cov / W ($^\circ$C) & \texttt{SH-FNO} C90 Cov / W ($^\circ$C) & \texttt{SH-Trans} $(\tau_v,\tau_o,\gamma_m,\gamma_u)$ & \texttt{obs.npy} & \texttt{classical} & \texttt{grid32} & \texttt{hyst6} \\
 \midrule
-\texttt{outer0} & 91,831 & 2,496 & 0.2527 [0.2527,0.2625] & 0.092 / 0.253 & (4,0.01,0,0.88) & +0.042 & -0.174 & \texttt{64489784} \\
-\texttt{outer1} & 92,139 & 2,583 & 0.2570 [0.2422,0.2570] & 0.124 / 0.244 & (4,0.01,0,1) & -0.019 & -0.225 & \texttt{5179cddf} \\
-\texttt{outer2} & 94,293 & 2,611 & 0.2909 [0.2799,0.2909] & 0.148 / 0.273 & (1,0.01,0.25,1) & -0.122 & -0.160 & \texttt{aa1f98f6} \\
-\texttt{outer3} & 107,675 & 2,521 & 0.2643 [0.2643,0.2811] & 0.109 / 0.260 & (4,0.0025,0,0.75) & -0.099 & -0.256 & \texttt{985993d2} \\
-\texttt{outer4} & 102,565 & 2,549 & 0.2426 [0.2426,0.2670] & 0.082 / 0.244 & (4,0.01,1,0.75) & -0.038 & -0.250 & \texttt{71a38507} \\
-\texttt{loco\_europe} & 63,231 & 1,232 & 0.2486 [0.2486,0.3061] & 0.086 / 0.235 & (4,0.000625,0.25,1) & +0.066 & -0.124 & \texttt{5712aaa8} \\
-\texttt{loco\_southhem} & 12,535 & 123 & 0.2390 [0.2390,0.2842] & 0.038 / 0.238 & (4,0.04,0.25,0.75) & +0.194 & -0.107 & \texttt{d8664c7f} \\
+\texttt{outer0} & 0.892 / 8.42 & 0.852 / 8.02 & (0.01,0.02,3,4) & \texttt{64489784} & \texttt{613c3fc4} & \texttt{841e0841} & \texttt{e582102f} \\
+\texttt{outer1} & 0.890 / 8.66 & 0.918 / 13.07 & (0.8,0.0001,3,0.25) & \texttt{5179cddf} & \texttt{c6b59078} & \texttt{1ad856a5} & \texttt{8e95a4ef} \\
+\texttt{outer2} & 0.814 / 13.92 & 0.765 / 6.45 & (0.01,0.02,3,0.7) & \texttt{aa1f98f6} & \texttt{f4ed5557} & \texttt{f317ba29} & \texttt{58278946} \\
+\texttt{outer3} & 0.887 / 7.07 & 0.861 / 10.04 & (0.8,0.0001,0.7,0.25) & \texttt{985993d2} & \texttt{b30d40e6} & \texttt{935ab964} & \texttt{6a6238e6} \\
+\texttt{outer4} & 0.894 / 5.97 & 0.929 / 6.99 & (0.05,0.001,0.3,4) & \texttt{71a38507} & \texttt{3b6e4a80} & \texttt{21b796b0} & \texttt{f1b9d169} \\
+\texttt{loco\_europe} & 0.889 / 7.62 & 0.709 / 8.73 & (0.01,0.02,3,0.7) & \texttt{5712aaa8} & \texttt{b5fd2b30} & \texttt{6c0a0983} & \texttt{1bac162c} \\
+\texttt{loco\_southhem} & 0.865 / 7.72 & 0.980 / 17.87 & (3,0.02,3,0.25) & \texttt{d8664c7f} & \texttt{adc272cb} & \texttt{865b060f} & \texttt{c07738a1} \\
 \bottomrule
 \end{tabular}%
 }

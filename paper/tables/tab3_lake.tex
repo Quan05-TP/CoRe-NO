@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\caption{GlobalLakeBench-13K v6.0 Unified Canonical-Cache 5-Fold Spatial OOF (13,209 grps / 398 cells; 5,325 T1 / 207 cells) \& Continent-Out LOCO (\texttt{loco\_europe}: 1,253 grps / 125 cells; \texttt{loco\_southhem}: 129 grps / 27 cells; 0 \texttt{hl\_hylak\_id} overlap; 4-file SHA-256 identical Stage-1 cache; \textbf{15 models}). $^{\dagger}$/\,$^{\ddagger}$ mark 2.5$^\circ$ weather-cell cluster 95\% \textbf{WIN}/\textbf{LOSS} vs.\ \texttt{SH-Transolver} on RMSE ($^\circ$C); both \texttt{SH-Transolver} \& \texttt{SH-FNO} contrasts in App.~\ref{app:lake}.}
+\label{tab:lake}
+\centering\scriptsize\renewcommand{\arraystretch}{0.82}
+\setlength{\tabcolsep}{2.7pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|cccc|ccc|cc}
+\toprule
+& \multicolumn{4}{c|}{\textbf{5-Fold Stacked Spatial OOF} (13,209 grps; 398 cells)} & \multicolumn{3}{c|}{\textbf{\texttt{loco\_europe}} (1,253 grps; 125 cells)} & \multicolumn{2}{c}{\textbf{\texttt{loco\_southhem}} (129 grps)} \\
+Model & Tier-1 & All RMSE & $z_{\mathrm{th}}$ (m) & T3A / All F1 & Tier-1 & All RMSE & Turn F1 & Tier-1 & All RMSE \\
+\midrule
+\textbf{SH-Transolver (Ours)} & \textbf{2.1216} & \textbf{2.0659} & 1.567 & 0.556 / 0.540 & \textbf{2.6933} & \textbf{2.3384} & 0.440 & \textbf{1.8709} & \textbf{1.7985} \\
+\textbf{SH-FNO (Ours)} & \textbf{2.1455}$^{\dagger}$ & \textbf{2.0918}$^{\dagger}$ & 1.590 & 0.558 / 0.544 & \textbf{2.8075}$^{\dagger}$ & \textbf{2.4346}$^{\dagger}$ & 0.408 & \textbf{1.9196} & \textbf{1.8831} \\
+Transolver-PR (ICML'24) & 2.1303 & 2.0843$^{\dagger}$ & 1.544 & 0.577 / 0.559 & 2.7034 & 2.7170$^{\dagger}$ & 0.426 & 1.8225 & 1.7598 \\
+FNO-PriorResidual & 2.1352$^{\dagger}$ & 2.0786 & 1.550 & 0.583 / 0.565 & 2.6545 & 2.6534$^{\dagger}$ & 0.525 & 1.7944 & 1.7856 \\
+DiffeoFNO-PR (Reg.) & 2.1547$^{\dagger}$ & 2.0909$^{\dagger}$ & 1.538 & 0.579 / 0.561 & 2.8512$^{\dagger}$ & 2.6369$^{\dagger}$ & 0.436 & 1.7865 & 1.7873 \\
+Localized-FNO-PR & 2.1426$^{\dagger}$ & 2.0885$^{\dagger}$ & 1.568 & 0.570 / 0.552 & 2.7626 & 2.6746$^{\dagger}$ & 0.302 & 1.8721 & 1.8003 \\
+TCN-PriorResidual & 2.1161 & 2.0707 & 1.529 & 0.588 / 0.570 & 2.6810 & 2.5080$^{\dagger}$ & 0.440 & 2.0206$^{\dagger}$ & 1.8676 \\
+APHYNITY-FullPrior & 2.1582$^{\dagger}$ & 2.1056$^{\dagger}$ & 1.542 & 0.568 / 0.551 & 2.7196 & 2.3016 & 0.407 & 1.8165 & 1.7778 \\
+XGBoost-Huber (Sym-Inv) & 2.2392$^{\dagger}$ & 2.2333$^{\dagger}$ & 1.836 & 0.308 / 0.303 & 2.7245 & 2.3295 & 0.409 & 2.5041$^{\dagger}$ & 2.3399$^{\dagger}$ \\
+PurePhysics (Prior Only) & 3.0757$^{\dagger}$ & 2.9990$^{\dagger}$ & 2.184 & 0.536 / 0.496 & 3.0582$^{\dagger}$ & 2.2580 & 0.400 & 3.1551$^{\dagger}$ & 2.8886$^{\dagger}$ \\
+Classical 1D PDE & 3.1892$^{\dagger}$ & 3.1101$^{\dagger}$ & 2.000 & 0.541 / 0.490 & 3.1033$^{\dagger}$ & 2.2602 & 0.345 & 2.9561$^{\dagger}$ & 2.7480$^{\dagger}$ \\
+\midrule
+Abl.\ Prior-ProbConserv ($D_s\!\to\!\infty$) & 2.1690$^{\dagger}$ & 2.1131$^{\dagger}$ & 1.595 & 0.567 / 0.549 & 2.6887 & 2.2806$^{\ddagger}$ & 0.340 & 1.9388 & 1.8402 \\
+Abl.\ Pure-$H^{-1}$ (No $L^2$ Screen) & 2.1515$^{\dagger}$ & 2.0974$^{\dagger}$ & 1.592 & 0.550 / 0.535 & 2.6936 & 2.1679$^{\ddagger}$ & 0.356 & 1.9307 & 1.8845 \\
+Abl.\ Homog.\ Mobility ($D_s\!\propto\!I$) & 2.1418$^{\dagger}$ & 2.0921$^{\dagger}$ & 1.597 & 0.537 / 0.523 & 2.6986 & 2.5356$^{\dagger}$ & 0.377 & 1.9199 & 1.8774$^{\dagger}$ \\
+Abl.\ Epistemic-Only ($\tau_{\mathrm{ood}}\!=\!0$) & 2.1620$^{\dagger}$ & 2.1045$^{\dagger}$ & 1.581 & 0.572 / 0.553 & 2.6095 & 2.2870$^{\ddagger}$ & 0.423 & 1.8840 & 1.8363 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
