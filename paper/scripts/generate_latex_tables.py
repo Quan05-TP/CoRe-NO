@@ -144,7 +144,7 @@ def gen_tab1_pdebench_1d():
 
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Official Blind 1D Conservative PDEBench v6.1 (\texttt{coarse64}$\to$1024; 3-seed ens.; \texttt{v3}=\texttt{v33}=\texttt{v40}=\texttt{v50}=\texttt{cross\_burgers}$=0$, \texttt{tamper}$=0.0$). \textbf{Left:} 10k-traj Compressible Euler/NS \texttt{1D\_CFD} (shocks + $\rho\!>\!0$; $\min\rho$ on OOD-Joint, all-split SH $\min\rho\!\ge\!0.89$). \textbf{Mid:} \texttt{1D\_Advection} ($\beta\!=\!0.4$). \textbf{Right:} \texttt{1D\_Burgers} OOD-$\nu$. \textbf{Telep} measures distant quiet-zone response in $[0.55,0.75]$ to a localized bump injected into the residual head at $x\!=\!0.15$ on the first 64 flattened ID samples (Thm.~\ref{thm:localization}); \textbf{W90} is held-out \texttt{val\_conf} 90\% fine-grid empirical width (trajectory conformal in App.~\ref{app:pdebench}). $^{\dagger}$/\,$^{\ddagger}$ mark 10k-resample paired 95\% \textbf{WIN}/\textbf{LOSS} vs.\ \texttt{SH-FNO}; FNO-trunk ablations below rule; full tables incl.\ \texttt{1D\_DiffSorp} in App.~\ref{app:pdebench}.}",
+        r"\caption{Official Blind 1D Conservative PDEBench v6.1 (\texttt{coarse64}$\to$1024; 3-seed ens.; \texttt{v3}=\texttt{v33}=\texttt{v40}=\texttt{v50}=\texttt{cross\_burgers}$=0$, \texttt{tamper}$=0.0$). \textbf{Left:} 10k-traj \texttt{1D\_CFD} ($\rho\!>\!0$; $\min\rho$ on OOD-J, all-split SH $\min\rho\!\ge\!0.885$, ID $0.885$). \textbf{Mid:} \texttt{1D\_Advection} ($\beta\!=\!0.4$). \textbf{Right:} \texttt{1D\_Burgers} OOD-$\nu$. \textbf{Telep}: $[0.55,0.75]$ quiet-zone response to a residual-head bump at $x\!=\!0.15$ (first 64 flattened ID samples, Thm.~\ref{thm:localization}); \textbf{W90}: held-out \texttt{val\_conf} 90\% fine-grid width (traj.\ conformal in App.~\ref{app:pdebench}). $^{\dagger}$/\,$^{\ddagger}$: 10k-resample paired 95\% \textbf{WIN}/\textbf{LOSS} vs.\ \texttt{SH-FNO}; FNO-trunk ablations below rule; \texttt{DiffSorp} in App.~\ref{app:pdebench}.}",
         r"\label{tab:pdebench1d}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.82}",
         r"\setlength{\tabcolsep}{2.4pt}",
@@ -313,7 +313,7 @@ def gen_tab3_lake():
 
     lines = [
         r"\begin{table*}[t]",
-        f"\\caption{{GlobalLakeBench-13K v6.1 Unified-Cache 5-Fold Spatial OOF (13,209 grps / 398 cells; 5,325 T1 / 207 cells) \\& Continent-Out LOCO (\\texttt{{loco\\_europe}}: 1,253 grps / 125 cells; \\texttt{{loco\\_southhem}}: 129 grps / 27 cells; 0 train/val/test \\texttt{{hl\\_hylak\\_id}} overlap; station-group-disjoint \\texttt{{val\\_tune}}/\\texttt{{val\\_conf}}; 4-file SHA-256 identical Stage-1 cache shared across all models within each fold; \\textbf{{{len(selected)} models}}). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 2.5$^\\circ$ weather-cell cluster 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} vs.\\ \\texttt{{SH-Transolver}} (secondary backbone) on RMSE ($^\\circ$C); FNO-trunk ablations below rule; pre-specified primary contrast (\\texttt{{SH-FNO}} vs.\\ \\texttt{{FNO-PR}}) and full fold contrasts in App.~\\ref{{app:lake}}.}}",
+        f"\\caption{{GlobalLakeBench-13K v6.1 Unified-Cache 5-Fold Spatial OOF \\& LOCO (0 train/val/test \\texttt{{hl\\_hylak\\_id}} overlap; station-group-disjoint \\texttt{{val\\_tune}}/\\texttt{{val\\_conf}}; 4-file SHA-256 Stage-1 cache shared per fold; \\textbf{{{len(selected)} models}}). \\textbf{{Pre-specified primary}} (\\texttt{{SH-FNO}} vs.\\ \\texttt{{FNO-PR}}, Tier-1): $+0.0104^\\circ$C (5-fold), $+0.0947^\\circ$C (Europe), $+0.1497^\\circ$C (SouthHem) LOSS*, with Europe All-Lake $-0.2473^\\circ$C WIN* (App.~\\ref{{app:lake}}). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$: 2.5$^\\circ$ cluster 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} vs.\\ secondary \\texttt{{SH-Transolver}} (\\#1/15 All-Lake); FNO-trunk ablations below rule.}}",
         r"\label{tab:lake}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.82}",
         r"\setlength{\tabcolsep}{2.7pt}",
@@ -640,12 +640,12 @@ def gen_tab_app_compute():
         )
     lines = [
         r"\begin{table}[ht]",
-        f"\\caption{{Cross-Suite Parameter Count and Forward Inference Latency (synchronized wall-clock ms per profiled batch with \\texttt{{return\\_post\\_diag=False}}, excluding posterior variance probes; exact \\texttt{{batch\\_size}} recorded in every JSON: 64 for 1D PDEBench/Lake/Local, 32 for 2D suites; all profiled on NVIDIA RTX 5090).{rdb_note}}}",
+        f"\\caption{{Cross-Suite Parameter Count and Forward Inference Latency (synchronized wall-clock ms per profiled batch with \\texttt{{return\\_post\\_diag=False}}, excluding posterior variance probes; exact \\texttt{{batch\\_size}} recorded in every JSON: 64 for 1D PDEBench/Lake/Local, 32 for 2D suites; RTX 5090 on PDEBench/Lake, RTX 4060 on Local).{rdb_note}}}",
         r"\label{tab:app_compute}",
         r"\centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{l|cc|cc|cc|cc}",
         r"\toprule",
-        r"& \multicolumn{2}{c|}{\textbf{1D CFD (b=64, 5090)}} & \multicolumn{2}{c|}{\textbf{2D Vortex (b=32, 5090)}} & \multicolumn{2}{c|}{\textbf{Lake-13K (b=64, 5090)}} & \multicolumn{2}{c}{\textbf{Local PDE (b=64, 5090)}} \\",
+        r"& \multicolumn{2}{c|}{\textbf{1D CFD (b=64, 5090)}} & \multicolumn{2}{c|}{\textbf{2D Vortex (b=32, 5090)}} & \multicolumn{2}{c|}{\textbf{Lake-13K (b=64, 5090)}} & \multicolumn{2}{c}{\textbf{Local PDE (b=64, 4060)}} \\",
         r"Model Family & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) \\",
         r"\midrule",
     ]

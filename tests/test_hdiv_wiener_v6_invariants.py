@@ -246,8 +246,9 @@ def test_a10_batched_2d_pcg_heterogeneous_rhs_scale_1e15():
     for b in range(2):
         assert (res[b].norm() / rhs[b].norm()).item() <= 1e-8
 
-    # Codex v6.1 32x32 & 64x64 exact 10^7 lognormal contrast + 10^15 RHS ratio (seed 6)
-    for Gsz in (32, 64):
+    # Codex v6.1/v6.2 32^2, 64^2, 65^2, and 128^2 exact 10^7 lognormal contrast + 10^15 RHS ratio (seed 6)
+    from core_no.hdiv_wiener import _LAST_PCG_STATS
+    for Gsz in (32, 64, 65, 128):
         g6 = torch.Generator().manual_seed(6)
         dn6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64) * 1e-2
         sx6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64)
@@ -259,10 +260,11 @@ def test_a10_batched_2d_pcg_heterogeneous_rhs_scale_1e15():
         sx6[1], sy6[1] = torch.exp(lx), torch.exp(ly)
         rhs6 = torch.randn((2, Gsz, Gsz), generator=g6, dtype=torch.float64)
         rhs6[0] *= 1e15 / max(float(rhs6[0].norm() / rhs6[1].norm()), 1e-30)
-        sol6 = _solve_2d_pcg(dn6, sx6, sy6, rhs6, periodic=True, tol=1e-8, max_iter=600)
+        sol6 = _solve_2d_pcg(dn6, sx6, sy6, rhs6, periodic=True, tol=1e-13, max_iter=600)
+        assert _LAST_PCG_STATS["all_converged"] is True
         res6 = _apply_2d_spd(sol6, dn6, sx6, sy6, periodic=True) - rhs6
         for b in range(2):
-            assert (res6[b].norm() / rhs6[b].norm()).item() <= 1e-8
+            assert (res6[b].norm() / rhs6[b].norm()).item() <= 1e-9
 
 
 def test_a4_2d_disconnected_holes_component_wise_pc_and_ppc():
@@ -283,18 +285,21 @@ def test_a4_2d_disconnected_holes_component_wise_pc_and_ppc():
 
 
 def test_a2_singleton_n1_exact_zero_density_variance():
-    """Closed singleton N=1 MUST return exact 0.0 posterior variance (both coord & density units)."""
-    _, _, _, pv_d = hdiv_wiener_1d(
-        torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[0.5]], dtype=torch.float64),
-        torch.tensor([[1.0]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
-        w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=False,
-    )
-    _, _, _, pv_c = hdiv_wiener_1d(
-        torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[0.5]], dtype=torch.float64),
-        torch.tensor([[1.0]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
-        w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=True,
-    )
-    assert float(pv_d.item()) == 0.0 and float(pv_c.item()) == 0.0
+    """Closed singleton N=1 MUST return exact 0.0 posterior variance across 324 positive (sigma2, du) pairs (zero roundoff!)."""
+    vals = [1e-4, 1e-3, 1e-2, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0, 1.3, 2.0, 3.7, 10.0, 33.3, 1e2, 1e4]
+    for sv in vals:
+        for du_v in vals:
+            _, _, _, pv_d = hdiv_wiener_1d(
+                torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[sv]], dtype=torch.float64),
+                torch.tensor([[du_v]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
+                w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=False,
+            )
+            _, _, _, pv_c = hdiv_wiener_1d(
+                torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[sv]], dtype=torch.float64),
+                torch.tensor([[du_v]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
+                w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=True,
+            )
+            assert float(pv_d.item()) == 0.0 and float(pv_c.item()) == 0.0
 
 
 def test_implicit_adjoint_gradcheck_1d_and_2d():

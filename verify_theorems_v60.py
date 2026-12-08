@@ -500,7 +500,8 @@ def main():
     assert cf_tiny["valid"] is False and cf_tiny["rms_q_hat"] is None and cf_tiny["linf_q_hat"] is None
     assert cf_zero["valid"] is False and cf_zero["rms_q_hat"] is None and cf_zero["linf_q_hat"] is None
 
-    # Exact Codex A10 batched 2D PCG counterexamples (16x16 seed 24 + 32x32 & 64x64 seed 6, 10^15 RHS scale + 10^7 contrast!)
+    # Exact Codex A10 batched 2D PCG+Block-Thomas counterexamples (16^2 seed 24 + 32^2, 64^2, 65^2, 128^2 seed 6, 10^15 RHS + 10^7 contrast!)
+    from core_no.hdiv_wiener import _LAST_PCG_STATS
     g_a10 = torch.Generator().manual_seed(24)
     dn_a10 = torch.ones((2, 16, 16), dtype=torch.float64) * 1e-2
     sx_a10 = torch.ones((2, 16, 16), dtype=torch.float64)
@@ -509,13 +510,14 @@ def main():
     sy_a10[1] = torch.exp(4.0 * torch.randn((16, 16), generator=g_a10, dtype=torch.float64))
     rhs_a10 = torch.randn((2, 16, 16), generator=g_a10, dtype=torch.float64)
     rhs_a10[0] *= 1e15
-    sol_a10 = _solve_2d_pcg(dn_a10, sx_a10, sy_a10, rhs_a10, periodic=True, tol=1e-8, max_iter=600)
+    sol_a10 = _solve_2d_pcg(dn_a10, sx_a10, sy_a10, rhs_a10, periodic=True, tol=1e-13, max_iter=600)
+    assert _LAST_PCG_STATS["all_converged"] is True
     res_a10 = _apply_2d_spd(sol_a10, dn_a10, sx_a10, sy_a10, periodic=True) - rhs_a10
     rel_a10 = [float((res_a10[b].norm() / rhs_a10[b].norm()).item()) for b in range(2)]
-    assert max(rel_a10) <= 1e-8, f"Codex A10 16x16 PCG failed: rel_res={rel_a10}"
+    assert max(rel_a10) <= 1e-9, f"Codex A10 16x16 PCG failed: rel_res={rel_a10}"
 
-    rel_a10_32 = []
-    for Gsz in (32, 64):
+    rel_a10_32_128 = {}
+    for Gsz in (32, 64, 65, 128):
         g6 = torch.Generator().manual_seed(6)
         dn6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64) * 1e-2
         sx6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64)
@@ -527,11 +529,55 @@ def main():
         sx6[1], sy6[1] = torch.exp(lx), torch.exp(ly)
         rhs6 = torch.randn((2, Gsz, Gsz), generator=g6, dtype=torch.float64)
         rhs6[0] *= 1e15 / max(float(rhs6[0].norm() / rhs6[1].norm()), 1e-30)
-        sol6 = _solve_2d_pcg(dn6, sx6, sy6, rhs6, periodic=True, tol=1e-8, max_iter=600)
+        sol6 = _solve_2d_pcg(dn6, sx6, sy6, rhs6, periodic=True, tol=1e-13, max_iter=600)
+        assert _LAST_PCG_STATS["all_converged"] is True, f"all_converged False at {Gsz}x{Gsz}"
         res6 = _apply_2d_spd(sol6, dn6, sx6, sy6, periodic=True) - rhs6
         rr = [float((res6[b].norm() / rhs6[b].norm()).item()) for b in range(2)]
-        assert max(rr) <= 1e-8, f"Codex A10 {Gsz}x{Gsz} PCG failed: rel_res={rr}"
-        rel_a10_32.append(max(rr))
+        assert max(rr) <= 1e-9, f"Codex A10 {Gsz}x{Gsz} PCG failed: rel_res={rr}"
+        rel_a10_32_128[f"{Gsz}x{Gsz}"] = max(rr)
+
+    # Exact 324-pair sweep for closed singleton N=1 density & coord variance == 0.0 (zero roundoff leak!)
+    vals_18 = [1e-4, 1e-3, 1e-2, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0, 1.3, 2.0, 3.7, 10.0, 33.3, 1e2, 1e4]
+    max_n1_324_dens = 0.0
+    max_n1_324_coord = 0.0
+    for sv_i in vals_18:
+        for du_i in vals_18:
+            _, _, _, pvd = hdiv_wiener_1d(
+                torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[sv_i]], dtype=torch.float64),
+                torch.tensor([[du_i]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
+                w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=False,
+            )
+            _, _, _, pvc = hdiv_wiener_1d(
+                torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[sv_i]], dtype=torch.float64),
+                torch.tensor([[du_i]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
+                w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=True,
+            )
+            max_n1_324_dens = max(max_n1_324_dens, float(pvd.abs().max().item()))
+            max_n1_324_coord = max(max_n1_324_coord, float(pvc.abs().max().item()))
+    assert max_n1_324_dens == 0.0 and max_n1_324_coord == 0.0
+
+    # Homogeneous periodic 8x8 2D 8-probe deterministic Rademacher vs exact Fourier diagonal
+    g_h8 = 8
+    sig_h8 = torch.full((1, g_h8, g_h8), 0.5, dtype=torch.float64)
+    du_h8 = torch.full((1, g_h8, g_h8), 1.0, dtype=torch.float64)
+    s_h8 = torch.full((1, g_h8, g_h8), 0.2, dtype=torch.float64)
+    w_h8 = torch.full((1, g_h8, g_h8), 1.0 / (g_h8 * g_h8), dtype=torch.float64)
+    _, _, _, pv_radem8 = hdiv_wiener_2d(
+        torch.zeros((1, g_h8, g_h8), dtype=torch.float64), sig_h8, du_h8, s_h8, s_h8,
+        w=w_h8, periodic=True, return_post_diag=True, n_hutch=8, coord_post_units=False,
+    )
+    seff_h8 = (1.0 * 0.5) / (1.0 + 0.5)
+    ky8 = torch.arange(g_h8, dtype=torch.float64)
+    kx8 = torch.arange(g_h8, dtype=torch.float64)
+    eig8 = (seff_h8 / (g_h8 * g_h8)) + 0.2 * (
+        4.0 * torch.sin(math.pi * ky8[:, None] / g_h8).square()
+        + 4.0 * torch.sin(math.pi * kx8[None, :] / g_h8).square()
+    )
+    exact_ainv_diag8 = float((1.0 / eig8).mean().item())
+    exact_pv_h8 = seff_h8 - (1.0 / (g_h8 * g_h8)) * (seff_h8 ** 2) * exact_ainv_diag8
+    radem8_rel = (pv_radem8[0] - exact_pv_h8).abs() / exact_pv_h8
+    radem8_rms_rel_pct = 100.0 * float(radem8_rel.square().mean().sqrt().item())
+    radem8_max_rel_pct = 100.0 * float(radem8_rel.max().item())
 
     # Zalesak convex admissibility 1D & 2D (for feasible prior p in [u_min, u_max])
     p_z = torch.rand(4, 32, dtype=torch.float64) * 0.8 + 0.1
@@ -557,7 +603,10 @@ def main():
         "a2_cons_nullspace_var": cons_nullspace_var,
         "a2_coord_diag_err": coord_diag_err,
         "a2_coord_to_density_err": coord_to_dens_err,
-        "a2_singleton_n1_density_var": float(pv_n1_dens.abs().max().item()),
+        "a2_singleton_n1_density_var": max_n1_324_dens,
+        "a2_singleton_n1_324pairs_max_var": max(max_n1_324_dens, max_n1_324_coord),
+        "rademacher_2d_8probe_periodic8x8_rms_rel_pct": radem8_rms_rel_pct,
+        "rademacher_2d_8probe_periodic8x8_max_rel_pct": radem8_max_rel_pct,
         "loewner_min_eig_ppc_minus_hdiv": loewner_ppc_minus_hdiv_min,
         "loewner_min_eig_pc_minus_ppc": loewner_pc_minus_ppc_min,
         "loewner_min_eig_pc_minus_hdiv": loewner_pc_min,
@@ -571,7 +620,8 @@ def main():
         "a9_tiny_n4_returns_invalid": True,
         "a9_zero_n0_returns_invalid": True,
         "a10_codex_pcg_rel_residuals": rel_a10,
-        "a10_codex_32_64_max_rel_residuals": rel_a10_32,
+        "a10_codex_32_64_max_rel_residuals": [rel_a10_32_128["32x32"], rel_a10_32_128["64x64"]],
+        "a10_codex_32_128_max_rel_residuals": rel_a10_32_128,
         "zalesak_1d_cons_err": z1_cons,
         "implicit_adjoint_gradcheck_1d_and_2d_passed": True,
     }

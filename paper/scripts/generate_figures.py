@@ -13,6 +13,7 @@ Outputs (vector PDF + 300 DPI PNG):
 from __future__ import annotations
 import argparse
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -191,8 +192,8 @@ def build_fig1_paradigm():
           "Flux & State Assembly\n$J^\\star = \\Lambda_f J_\\theta + D_s D\\psi^\\star$\n$\\hat{u} = p + B J^\\star + D_b\\psi^\\star$\nMass err $\\leq 1.1\\!\\times\\!10^{-16}$",
           fc="#0F2C59", ec="#0F2C59", tc="#FFFFFF", fs=7.8, bold=True)
     _node(ax, 0.526, 0.036, 0.212, 0.162,
-          f"Zalesak FCT Limiter\nIf $p\\!\\in\\![u_{{\\min}},u_{{\\max}}]$:\nCFD $\\min\\rho\\!\\geq\\!{sh_min_rho_all:.2f}$ (OJ {sh_min_rho_oj:.2f})\nZero mass violation",
-          fc="#FEFCE8", ec="#CA8A04", tc="#713F12", fs=7.7)
+          f"Zalesak FCT Limiter\nIf $p\\!\\in\\![u_{{\\min}},u_{{\\max}}]$:\nCFD $\\min\\rho\\!\\geq\\!{math.floor(sh_min_rho_all*1000)/1000:.3f}$ (OJ {math.floor(sh_min_rho_oj*100)/100:.2f})\nZero mass violation",
+          fc="#FEFCE8", ec="#CA8A04", tc="#713F12", fs=7.6)
 
     # Stage 4: Exact 1D Takahashi Posterior (2D: 8-probe Radem.) & Split Conformal
     _node(ax, 0.768, 0.228, 0.210, 0.190,

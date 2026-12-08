@@ -129,13 +129,15 @@ def build_master_report_v60_text() -> str:
         w_red = 100.0 * (1.0 - c_hd["mean_width"] / c_pc["mean_width"])
         wt_red = 100.0 * (1.0 - ct_hd["rms_mean_width"] / ct_pc["rms_mean_width"])
         lines.append(
-            f"- **Theorem 6 (Conditional Fixed-Coefficient $O(N)$ Takahashi Posterior, A2 Nullspace & Singleton, 4-Stage Loewner, Exchangeable Trajectory Conformal, A10 PCG+Direct Fallback, Zalesak, & Adjoint)**: "
+            f"- **Theorem 6 (Conditional Fixed-Coefficient $O(N)$ Takahashi Posterior, A2 Nullspace & 324/324 Singleton, 4-Stage Loewner, Exchangeable Trajectory Conformal, A10 16²–128² PCG+Block-Cholesky, Zalesak, & Adjoint)**: "
             f"Takahashi diag err `{t6['takahasi_inv_diag_err']:.2e}`, posterior matrix err `{t6['sigma_post_matrix_err']:.2e}`, "
-            f"conservation nullspace var `{t6['a2_cons_nullspace_var']:.2e}`, closed $N=1$ density var `{t6.get('a2_singleton_n1_density_var', 0.0):.1e}`, "
+            f"conservation nullspace var `{t6['a2_cons_nullspace_var']:.2e}`, closed $N=1$ 324-pair max var `{t6.get('a2_singleton_n1_324pairs_max_var', 0.0):.1e}`, "
+            f"2D 8-probe periodic 8×8 post-var RMS/max rel err `{t6.get('rademacher_2d_8probe_periodic8x8_rms_rel_pct', 0.0):.2f}% / {t6.get('rademacher_2d_8probe_periodic8x8_max_rel_pct', 0.0):.2f}%`, "
             f"4-stage Loewner min eigs (`PPC-Hdiv={t6.get('loewner_min_eig_ppc_minus_hdiv', 0.0):.2e}`, `PC-PPC={t6.get('loewner_min_eig_pc_minus_ppc', 0.0):.2e}`, `Uncon-PC={t6['loewner_min_eig_uncon_minus_pc']:.2e}`); "
             f"pointwise 90% width **`{c_u['mean_width']:.3f}` -> `{c_pc['mean_width']:.3f}` -> `{c_hd['mean_width']:.3f}`** (`-{w_red:.1f}%`); "
             f"trajectory-RMS 90% width **`{ct_u['rms_mean_width']:.3f}` -> `{ct_pc['rms_mean_width']:.3f}` -> `{ct_hd['rms_mean_width']:.3f}`** (`-{wt_red:.1f}%`, cov `{ct_hd['rms_coverage']:.3f}`); "
-            f"A10 $10^{{15}}$-ratio 2D PCG+Direct rel residuals 16x16 `{[round(x, 12) for x in t6['a10_codex_pcg_rel_residuals']]}`, 32x32/64x64 `{[round(x, 12) for x in t6.get('a10_codex_32_64_max_rel_residuals', [])]}`; "
+            f"A10 $10^{{15}}$-ratio/$10^7$-contrast 2D PCG+Block-Cholesky max rel residuals (`all_converged=True`): 16x16 `{max(t6['a10_codex_pcg_rel_residuals']):.2e}`, "
+            f"32²–128² `{ {k: f'{v:.2e}' for k, v in t6.get('a10_codex_32_128_max_rel_residuals', {}).items()} }`; "
             f"Zalesak 1D cons err `{t6['zalesak_1d_cons_err']:.2e}` (feasible $p\\in[u_{{\\min}},u_{{\\max}}]$); implicit adjoint `gradcheck` (1D & 2D) **`{t6['implicit_adjoint_gradcheck_1d_and_2d_passed']}`**.\n"
         )
 

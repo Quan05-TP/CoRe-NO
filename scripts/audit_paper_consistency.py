@@ -122,24 +122,27 @@ def audit_all() -> int:
             all(1.98 <= o <= 2.02 for o in ord_u) and all(1.98 <= o <= 2.02 for o in ord_p),
             f"Thm 5 O(h^2) primal u={[round(o,3) for o in ord_u]} & dual psi={[round(o,3) for o in ord_p]}",
         )
+        r32_128 = t6.get("a10_codex_32_128_max_rel_residuals", {})
         check(
             t6["takahasi_inv_diag_err"] < 1e-12
             and t6["sigma_post_matrix_err"] < 1e-12
             and t6["a2_cons_nullspace_var"] < 1e-15
             and t6["a2_coord_to_density_err"] < 1e-14
             and t6.get("a2_singleton_n1_density_var", 1.0) == 0.0
+            and t6.get("a2_singleton_n1_324pairs_max_var", 1.0) == 0.0
             and t6.get("loewner_min_eig_ppc_minus_hdiv", -1.0) > -1e-12
             and t6.get("loewner_min_eig_pc_minus_ppc", -1.0) > -1e-12
             and t6["loewner_min_eig_pc_minus_hdiv"] > -1e-12
+            and t6["loewner_min_eig_uncon_minus_pc"] > -1e-12
             and t6["conformal_90_hdiv_wiener"]["mean_width"] < t6["conformal_90_probconserv"]["mean_width"]
             and t6["conformal_90_traj_rms_hdiv_wiener"]["rms_mean_width"] < t6["conformal_90_traj_rms_probconserv"]["rms_mean_width"]
             and t6["a9_tiny_n4_returns_invalid"] is True
             and t6.get("a9_zero_n0_returns_invalid") is True
-            and max(t6["a10_codex_pcg_rel_residuals"]) <= 1e-8
-            and max(t6.get("a10_codex_32_64_max_rel_residuals", [1.0])) <= 1e-8
+            and max(t6["a10_codex_pcg_rel_residuals"]) <= 1e-9
+            and all(k in r32_128 and r32_128[k] <= 1e-9 for k in ("32x32", "64x64", "65x65", "128x128"))
             and t6["zalesak_1d_cons_err"] < 1e-15
             and t6["implicit_adjoint_gradcheck_1d_and_2d_passed"] is True,
-            f"Thm 6 + A2/A9/A10 Takahashi, nullspace, N=1 zero var, 4-stage Loewner, traj-conformal, 16/32/64 PCG ({max(t6.get('a10_codex_32_64_max_rel_residuals',[1.0])):.2e}), Zalesak & gradcheck PASS",
+            f"Thm 6 + A2/A9/A10 Takahashi, nullspace, 324/324 N=1 zero var, all 3 Loewner links, 16-128^2 PCG+BlockChol (max={max(r32_128.values()) if r32_128 else 1.0:.2e}), Zalesak & gradcheck PASS",
         )
         # Verify reproduce_all.py PDEBench CLI routes use --out and space-separated tasks
         rep_src = (ROOT / "reproduce_all.py").read_text(encoding="utf-8")
@@ -310,6 +313,25 @@ def audit_all() -> int:
                         exact = (2.0 * tp / den) if den > 0 else 0.0
                         max_f1_err = max(max_f1_err, abs(sp_d[fk] - exact))
         check(max_f1_err < 1e-12, f"Local v6.1 INDEPENDENT exact integer-count F1 parity max err={max_f1_err:.2e}")
+        # INDEPENDENT 1,050/1,050 Local trajectory hash provenance check against verified caches & seeded generators!
+        cache_dir = ROOT / "cache" / "v3"
+        if cache_dir.is_dir():
+            from run_local_v32_confirmatory import build_splits, confirmatory_seeds
+            exp_seeds = confirmatory_seeds(int(loc["test_seed"]))
+            matched_cache = total_cache = matched_fresh = total_fresh = 0
+            for bname, bd in loc["benchmarks"].items():
+                _, _, recomputed = build_splits(bname, exp_seeds[bname])
+                stored = bd["sha256"]
+                for sk in ("train", "val", "v3_id", "v3_ood"):
+                    total_cache += len(recomputed[sk])
+                    matched_cache += sum(1 for a, b in zip(stored[sk], recomputed[sk]) if a == b)
+                for sk in ("fresh_id", "fresh_ood"):
+                    total_fresh += len(recomputed[sk])
+                    matched_fresh += sum(1 for a, b in zip(stored[sk], recomputed[sk]) if a == b)
+            check(
+                matched_cache == total_cache and matched_fresh == total_fresh and total_cache == 750 and total_fresh == 300,
+                f"Local v6.1 INDEPENDENT trajectory hash provenance: cache={matched_cache}/{total_cache}, fresh={matched_fresh}/{total_fresh}",
+            )
 
     # 6. Exact In-Memory Canonical Reproduction of ALL 7 LaTeX Tables & Master Report
     import generate_latex_tables as glt

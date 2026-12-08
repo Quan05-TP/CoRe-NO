@@ -3,10 +3,10 @@
 Dual Flux-Prior Screened H(div)-Wiener Conservative Neural Operators (SH-FNO & SH-Transolver).
 
 Usage:
-  python reproduce_all.py --verify            # Fast verification: 45 pytest + 6 fp64 theorems + 7-fold Lake v6.0 Stage 5 CI + v6.0 Master Report + 1:1 figures + 7 LaTeX tables + zero-drift CI
+  python reproduce_all.py --verify            # Fast verification: 52 pytest + 6 fp64 theorems + 7-fold Lake v6.1 Stage 5 CI + v6.1 Master Report + 1:1 figures + 7 LaTeX tables + zero-drift CI
   python reproduce_all.py --paper             # Also compile paper/main.pdf via XeLaTeX + BibTeX
   python reproduce_all.py --retrain-local     # Re-run unexposed blind local synthetic benchmarks (test_seed=202606) & fp64 theorem verification
-  python reproduce_all.py --pdebench DIR      # Re-run Official Blind PDEBench 1D v6.0 (burgers, advection, 1d_cfd, diffsorp)
+  python reproduce_all.py --pdebench DIR      # Re-run Official Blind PDEBench 1D v6.1 (burgers, advection, 1d_cfd, diffsorp)
   python reproduce_all.py --pdebench-2d-consvortex --pdebench-2d-rdb RDB_H5 --pdebench-2d-diffreact DR_H5
 """
 from __future__ import annotations
@@ -26,11 +26,11 @@ def run(cmd: list[str], cwd: Path = ROOT):
 
 def main():
     p = argparse.ArgumentParser(description="CoRe-NO v6.0 End-to-End Reproducibility Runner")
-    p.add_argument("--verify", action="store_true", help="Run 45 unit tests, 6 fp64 theorems, Stage 5 Lake CI, Master Report, figures, LaTeX tables & zero-drift CI")
+    p.add_argument("--verify", action="store_true", help="Run 52 unit tests, 6 fp64 theorems, Stage 5 Lake CI, Master Report, figures, LaTeX tables & zero-drift CI")
     p.add_argument("--paper", action="store_true", help="Compile paper/main.pdf using xelatex + bibtex")
     p.add_argument("--retrain-local", action="store_true", help="Re-run unexposed blind synthetic PDE benchmarks (test_seed=202606)")
-    p.add_argument("--pdebench", type=str, default="", help="Path to directory containing Official PDEBench 1D HDF5 files")
-    p.add_argument("--pdebench-2d-consvortex", action="store_true", help="Re-run 1,350-traj periodic 2D_ConsVortex v6.0 benchmark")
+    p.add_argument("--pdebench", "--pdebench-1d", dest="pdebench", type=str, default="", help="Path to directory containing Official PDEBench 1D HDF5 files")
+    p.add_argument("--pdebench-2d-consvortex", "--pdebench-2d-vortex", dest="pdebench_2d_consvortex", action="store_true", help="Re-run 1,350-traj periodic 2D_ConsVortex v6.1 benchmark")
     p.add_argument("--pdebench-2d-rdb", type=str, default="", help="Path to Official PDEBench 2D_rdb_NA_NA.h5")
     p.add_argument("--pdebench-2d-diffreact", type=str, default="", help="Path to Official PDEBench 2D_diff-react_NA_NA.h5")
     args = p.parse_args()
