@@ -639,30 +639,62 @@ def _solve_2d_pcg(
     guaranteeing strict convergence across forward, adjoint, and posterior probe solves!
     """
     H, W = diag_node.shape[-2], diag_node.shape[-1]
-    sx_min = sx.amin(dim=(-2, -1), keepdim=True)
-    sy_min = sy.amin(dim=(-2, -1), keepdim=True)
-    sx_max = sx.amax(dim=(-2, -1), keepdim=True)
-    sy_max = sy.amax(dim=(-2, -1), keepdim=True)
-    c_x = sx_max / sx_min.clamp_min(1e-30)
-    c_y = sy_max / sy_min.clamp_min(1e-30)
-    # Per-sample contrast-adaptive SPD preconditioner:
-    # Smooth/moderate contrast (<= 64x, no holes) -> fast spectral FFT/DCT;
-    # Extreme contrast (> 64x) or holed graphs -> exact diagonal Jacobi inv_m!
-    use_spec_b = (sx_min > 0.0) & (sy_min > 0.0) & (c_x <= 64.0) & (c_y <= 64.0)
-    any_spec = bool(use_spectral_precond and (H >= 4 and W >= 4) and use_spec_b.any().item())
-    all_spec = bool(any_spec and use_spec_b.all().item())
+
+    # Exact power-of-2 subnormal-safe rescaling (0 ULP rounding error across 1e-323..1e+308!)
+    rhs_scale = rhs.abs().amax(dim=(-2, -1), keepdim=True)
+    nonzero_b = rhs_scale > 0.0
+    if not bool(nonzero_b.any().item()):
+        _LAST_PCG_STATS.update(iters=0, direct_fallbacks=0, max_rel_resid=0.0, all_converged=True)
+        return torch.zeros_like(rhs)
+
+    _, exp_r = torch.frexp(torch.where(nonzero_b, rhs_scale, torch.ones_like(rhs_scale)))
+    # Split shift in half so even subnormal exponents (-1074) stay well inside normal ldexp range
+    e1 = (-exp_r) // 2
+    e2 = (-exp_r) - e1
+    rhs_u = torch.where(nonzero_b, torch.ldexp(torch.ldexp(rhs, e1), e2), torch.zeros_like(rhs))
+    rhs_u_norm2 = (rhs_u * rhs_u).sum(dim=(-2, -1), keepdim=True)
+
+    # Exact trivial 1x1 grid fast path (periodic or Neumann, empty face tensors safe!)
+    if H == 1 and W == 1:
+        x_u = torch.where(nonzero_b, rhs_u / diag_node, torch.zeros_like(rhs_u))
+        x = torch.where(nonzero_b, torch.ldexp(torch.ldexp(x_u, -e2), -e1), torch.zeros_like(rhs))
+        final_r = rhs - _apply_2d_spd(x, diag_node, sx, sy, periodic=periodic)
+        fr_u = torch.where(nonzero_b, torch.ldexp(torch.ldexp(final_r, e1), e2), torch.zeros_like(final_r))
+        fr_u_norm2 = (fr_u * fr_u).sum(dim=(-2, -1), keepdim=True)
+        rel_res = torch.where(nonzero_b, (fr_u_norm2 / rhs_u_norm2.clamp_min(1e-300)).sqrt(), torch.zeros_like(fr_u_norm2))
+        max_rel = float(rel_res.max().item())
+        strict_tol = max(tol, 1e-8) if diag_node.dtype == torch.float64 else max(tol, 1e-4)
+        all_conv = bool(((~nonzero_b) | (rel_res <= strict_tol)).all().item())
+        _LAST_PCG_STATS.update(iters=0, direct_fallbacks=0, max_rel_resid=max_rel, all_converged=all_conv)
+        if not all_conv:
+            raise RuntimeError(f"2D SPD 1x1 solve failed to converge: max_rel_resid={max_rel:.3e} > tol={strict_tol:.3e}")
+        return x
+
+    if use_spectral_precond and (H >= 4 and W >= 4) and sx.numel() > 0 and sy.numel() > 0:
+        sx_min = sx.amin(dim=(-2, -1), keepdim=True)
+        sy_min = sy.amin(dim=(-2, -1), keepdim=True)
+        sx_max = sx.amax(dim=(-2, -1), keepdim=True)
+        sy_max = sy.amax(dim=(-2, -1), keepdim=True)
+        c_x = sx_max / sx_min.clamp_min(1e-30)
+        c_y = sy_max / sy_min.clamp_min(1e-30)
+        use_spec_b = (sx_min > 0.0) & (sy_min > 0.0) & (c_x <= 64.0) & (c_y <= 64.0)
+        any_spec = bool(use_spec_b.any().item())
+        all_spec = bool(any_spec and use_spec_b.all().item())
+    else:
+        any_spec = False
+        all_spec = False
 
     if not all_spec:
         if periodic:
-            m_diag = diag_node + sx + torch.roll(sx, 1, dims=-1) + sy + torch.roll(sy, 1, dims=-2)
+            m_diag = diag_node + (sx + torch.roll(sx, 1, dims=-1) if W > 1 else 0.0) + (sy + torch.roll(sy, 1, dims=-2) if H > 1 else 0.0)
         else:
-            zx = torch.zeros_like(diag_node[..., :, :1])
-            zy = torch.zeros_like(diag_node[..., :1, :])
-            m_diag = (
-                diag_node
-                + torch.cat([sx, zx], dim=-1) + torch.cat([zx, sx], dim=-1)
-                + torch.cat([sy, zy], dim=-2) + torch.cat([zy, sy], dim=-2)
-            )
+            m_diag = diag_node.clone()
+            if W > 1:
+                zx = torch.zeros_like(diag_node[..., :, :1])
+                m_diag = m_diag + torch.cat([sx, zx], dim=-1) + torch.cat([zx, sx], dim=-1)
+            if H > 1:
+                zy = torch.zeros_like(diag_node[..., :1, :])
+                m_diag = m_diag + torch.cat([sy, zy], dim=-2) + torch.cat([zy, sy], dim=-2)
         inv_m = 1.0 / m_diag.clamp_min(1e-30)
 
     if any_spec:
@@ -698,19 +730,10 @@ def _solve_2d_pcg(
         def precond(v):
             return inv_m * v
 
-    # Scale-invariant per-sample RHS normalization (eliminates 1e-60 underflow for arbitrary 1e-150..1e+150 RHS scales!)
-    rhs_scale = rhs.abs().amax(dim=(-2, -1), keepdim=True)
-    nonzero_b = rhs_scale > 0.0
-    if not bool(nonzero_b.any().item()):
-        _LAST_PCG_STATS.update(iters=0, direct_fallbacks=0, max_rel_resid=0.0, all_converged=True)
-        return torch.zeros_like(rhs)
-
     tiny_f = float(torch.finfo(rhs.dtype).tiny)
-    rhs_u = torch.where(nonzero_b, rhs / rhs_scale.clamp_min(tiny_f), torch.zeros_like(rhs))
     x_u = torch.zeros_like(rhs_u)
     r = rhs_u.clone()
-    rhs_norm2 = (rhs_u * rhs_u).sum(dim=(-2, -1), keepdim=True)
-    tol2 = (tol ** 2) * rhs_norm2.clamp_min(tiny_f)
+    tol2 = (tol ** 2) * rhs_u_norm2.clamp_min(tiny_f)
     active_b = nonzero_b.clone()
 
     z = precond(r) * active_b.to(rhs.dtype)
@@ -757,14 +780,18 @@ def _solve_2d_pcg(
                 x_flat[bi] = sol_t.to(x_u.dtype)
                 direct_fallbacks += 1
             x_u = x_flat.reshape(orig_shape)
-            true_r = rhs_u - _apply_2d_spd(x_u, diag_node, sx, sy, periodic=periodic)
-            true_r2 = (true_r * true_r).sum(dim=(-2, -1), keepdim=True)
 
-    rel_res = torch.where(nonzero_b, (true_r2 / rhs_norm2.clamp_min(tiny_f)).sqrt(), torch.zeros_like(true_r2))
-    max_rel = float(rel_res.max().item())
+    # Exact power-of-2 rescale back to original units, THEN certify TRUE residual on the ACTUAL RETURNED x!
+    x = torch.where(nonzero_b, torch.ldexp(torch.ldexp(x_u, -e2), -e1), torch.zeros_like(rhs))
+    final_r = rhs - _apply_2d_spd(x, diag_node, sx, sy, periodic=periodic)
+    final_r_u = torch.where(nonzero_b, torch.ldexp(torch.ldexp(final_r, e1), e2), torch.zeros_like(final_r))
+    final_r_u2 = (final_r_u * final_r_u).sum(dim=(-2, -1), keepdim=True)
+    rel_res = torch.where(nonzero_b, (final_r_u2 / rhs_u_norm2.clamp_min(tiny_f)).sqrt(), torch.zeros_like(final_r_u2))
+    finite_x = torch.isfinite(x).all(dim=(-2, -1), keepdim=True)
+    max_rel = float(rel_res.max().item()) if bool(torch.isfinite(rel_res).all().item()) else float("inf")
     # Account for IEEE-754 floating-point residual floor (eps_mach * kappa(A)) on extreme 10^9-conditioned systems
     strict_tol = max(tol, 1e-8) if diag_node.dtype == torch.float64 else max(tol, 1e-4)
-    all_conv = bool(((~nonzero_b) | (rel_res <= strict_tol)).all().item())
+    all_conv = bool(((~nonzero_b) | (finite_x & torch.isfinite(rel_res) & (rel_res <= strict_tol))).all().item())
     _LAST_PCG_STATS.update(
         iters=int(iters_done),
         direct_fallbacks=int(direct_fallbacks),
@@ -776,7 +803,7 @@ def _solve_2d_pcg(
             f"2D SPD solve failed to converge on {H}x{W} (periodic={periodic}): "
             f"max_rel_resid={max_rel:.3e} > tol={strict_tol:.3e} (iters={iters_done}, direct_fallbacks={direct_fallbacks})"
         )
-    return x_u * rhs_scale
+    return x
 
 
 class _SPD2DSolveFn(torch.autograd.Function):

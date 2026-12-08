@@ -138,14 +138,19 @@ def audit_all() -> int:
             and t6["conformal_90_traj_rms_hdiv_wiener"]["rms_mean_width"] < t6["conformal_90_traj_rms_probconserv"]["rms_mean_width"]
             and t6["a9_tiny_n4_returns_invalid"] is True
             and t6.get("a9_zero_n0_returns_invalid") is True
-            and max(t6["a10_codex_pcg_rel_residuals"]) <= 1e-9
-            and all(k in r32_128 and r32_128[k] <= 1e-9 for k in ("32x32", "64x64", "65x65", "128x128"))
-            and t6.get("a10_codex_1e35_max_rel_resid", 1.0) <= 1e-9
+            and max(t6["a10_codex_pcg_rel_residuals"]) <= 2e-10
+            and all(k in r32_128 and r32_128[k] <= 2e-10 for k in ("32x32", "64x64", "65x65", "128x128"))
+            and t6.get("a10_codex_1e35_max_rel_resid", 1.0) <= 2e-10
+            and t6.get("a10_codex_subnormal_1e310_rel_resid", 1.0) <= 1e-12
+            and t6.get("a10_codex_2e9_post_rescale_certified") is True
+            and t6.get("a4_2d_neumann_1x1_singleton_max_var", 1.0) == 0.0
             and t6.get("rademacher_2d_8probe_periodic8x8_rms_rel_pct") is not None
+            and t6.get("rademacher_2d_8probe_periodic8x8_max_rel_pct") is not None
             and t6.get("rademacher_2d_8probe_periodic8x8_ainv_rms_rel_pct") is not None
+            and t6.get("rademacher_2d_8probe_periodic8x8_ainv_max_rel_pct") is not None
             and t6["zalesak_1d_cons_err"] < 1e-15
             and t6["implicit_adjoint_gradcheck_1d_and_2d_passed"] is True,
-            f"Thm 6 + A2/A9/A10 Takahashi, nullspace, 324/324 N=1 zero var, all 3 Loewner links, 16-128^2+1e-35 PCG+BlockChol (max={max(r32_128.values()) if r32_128 else 1.0:.2e}), Rademacher & gradcheck PASS",
+            f"Thm 6 + A2/A4/A9/A10 Takahashi, nullspace, 324/324 N=1 & 2D 1x1 zero var, all 3 Loewner links, 16-128^2+1e-35+1e-310+2e9 PCG+BlockChol (max={max(r32_128.values()) if r32_128 else 1.0:.2e} <= 2e-10), Rademacher & gradcheck PASS",
         )
         # Verify reproduce_all.py PDEBench CLI routes use --out and space-separated tasks
         rep_src = (ROOT / "reproduce_all.py").read_text(encoding="utf-8")
@@ -287,13 +292,25 @@ def audit_all() -> int:
         loc = json.loads(loc_p.read_text(encoding="utf-8"))
         check(loc.get("version") == "6.1" and loc.get("test_seed") == 202606 and len(loc.get("benchmarks", {})) == 3,
               f"Local v6.1 complete (version={loc.get('version')}, test_seed={loc.get('test_seed')})")
-        # INDEPENDENT disk SHA-256 verification (fixes Codex A12!)
+        # INDEPENDENT disk + raw Git HEAD blob SHA-256 verification (0 disk or CRLF/LF blob drift!)
         sha_mismatches = []
+        head_mismatches = []
+        import subprocess
+        in_git = (ROOT / ".git").exists()
         for rel_f, stored_h in loc.get("code_sha256", {}).items():
             fp = ROOT / rel_f
             if not fp.is_file() or _file_sha256(fp) != stored_h:
                 sha_mismatches.append(rel_f)
+            if in_git:
+                try:
+                    blob = subprocess.check_output(["git", "cat-file", "-p", f"HEAD:{rel_f}"], cwd=str(ROOT), stderr=subprocess.DEVNULL)
+                    if hashlib.sha256(blob).hexdigest() != stored_h:
+                        head_mismatches.append(rel_f)
+                except Exception:
+                    head_mismatches.append(rel_f)
         check(len(sha_mismatches) == 0, f"Local v6.1 INDEPENDENT code_sha256 disk parity ({len(loc.get('code_sha256', {}))} files, mismatches={sha_mismatches})")
+        if in_git:
+            check(len(head_mismatches) == 0, f"Local v6.1 INDEPENDENT raw Git HEAD blob parity ({len(loc.get('code_sha256', {}))} files, mismatches={head_mismatches})")
         max_f1_err = 0.0
         for bname, bd in loc["benchmarks"].items():
             phc = bd.get("prior_hash_counts", {})
@@ -394,6 +411,18 @@ def audit_all() -> int:
               "Paper main.tex and all tables contain ZERO negative \\vspace compression hacks")
         for cite in ("hansen2023probconserv", "mouli2024probconserv", "liu2024clawno", "luo2025transolverpp", "zalesak1979fct", "takahasi1973selected", "lei2018conformal", "combes1973asymptotic"):
             check(cite in tex, f"Paper main.tex cites {cite}")
+        if th_p.is_file():
+            t6_m = json.loads(th_p.read_text(encoding="utf-8"))["theorem6_posterior_conformal_and_admissibility"]
+            r_pv_rms = f"{t6_m['rademacher_2d_8probe_periodic8x8_rms_rel_pct']:.1f}\\%"
+            r_pv_max = f"{t6_m['rademacher_2d_8probe_periodic8x8_max_rel_pct']:.1f}\\%"
+            r_ai_rms = f"{t6_m['rademacher_2d_8probe_periodic8x8_ainv_rms_rel_pct']:.1f}\\%"
+            r_ai_max = f"{t6_m['rademacher_2d_8probe_periodic8x8_ainv_max_rel_pct']:.1f}\\%"
+            check(
+                tex.count(r_pv_rms) >= 2 and tex.count(r_pv_max) >= 2
+                and tex.count(r_ai_rms) >= 2 and tex.count(r_ai_max) >= 2
+                and "14.1\\%" not in tex and "41.5\\%" not in tex,
+                f"Paper main.tex Rademacher metrics match frozen JSON in BOTH Thm 6 & Sec 5 ({r_pv_rms}/{r_pv_max} post-var, {r_ai_rms}/{r_ai_max} diag(A^-1), no stale 14.1%/41.5%)",
+            )
 
     pdf_p = ROOT / "paper" / "main.pdf"
     check(pdf_p.is_file(), "Compiled manuscript paper/main.pdf exists (mandatory)")

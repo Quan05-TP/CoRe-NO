@@ -554,7 +554,60 @@ def main():
     res_t = _apply_2d_spd(sol_t, dn_t, sx_t, sy_t, periodic=True) - rhs_t
     rel_t = [float((res_t[b].norm() / rhs_t[b].norm()).item()) for b in range(2)]
     a10_1e35_max_rel = max(rel_t)
-    assert a10_1e35_max_rel <= 1e-9, f"Codex 1e-35 RHS scale test failed: {rel_t}"
+    assert a10_1e35_max_rel <= 2e-10, f"Codex 1e-35 RHS scale test failed: {rel_t}"
+
+    # Codex v6.4 subnormal 1e-310 periodic 8x8 RHS test (exact power-of-2 ldexp rescaling!)
+    dn_sub = torch.full((1, 8, 8), 0.5 / 64.0, dtype=torch.float64)
+    sx_sub = torch.full((1, 8, 8), 0.2, dtype=torch.float64)
+    sy_sub = torch.full((1, 8, 8), 0.2, dtype=torch.float64)
+    rhs_sub = torch.full((1, 8, 8), 1e-310, dtype=torch.float64)
+    sol_sub = _solve_2d_pcg(dn_sub, sx_sub, sy_sub, rhs_sub, periodic=True, tol=1e-13, max_iter=600)
+    assert _LAST_PCG_STATS["all_converged"] is True
+    res_sub = _apply_2d_spd(sol_sub, dn_sub, sx_sub, sy_sub, periodic=True) - rhs_sub
+    # Measure exact relative residual via power-of-2 shift so 1e-310^2 doesn't underflow
+    _, e_sub = torch.frexp(rhs_sub.abs().amax())
+    es1 = (-e_sub) // 2
+    es2 = (-e_sub) - es1
+    a10_subnormal_1e310_rel = float((torch.ldexp(torch.ldexp(res_sub, es1), es2).norm() / torch.ldexp(torch.ldexp(rhs_sub, es1), es2).norm()).item())
+    assert a10_subnormal_1e310_rel <= 1e-12, f"Subnormal 1e-310 failed: {a10_subnormal_1e310_rel}"
+
+    # Codex v6.4 2e9 contrast 32x32 post-rescale certification (returned solution ALWAYS agrees with all_converged!)
+    g_2e9 = torch.Generator().manual_seed(6)
+    dn_2e9 = torch.ones((2, 32, 32), dtype=torch.float64) * 1e-2
+    sx_2e9 = torch.ones((2, 32, 32), dtype=torch.float64)
+    sy_2e9 = torch.ones((2, 32, 32), dtype=torch.float64)
+    lx9 = torch.randn((32, 32), generator=g_2e9, dtype=torch.float64)
+    ly9 = torch.randn((32, 32), generator=g_2e9, dtype=torch.float64)
+    lx9 = (lx9 - lx9.min()) / (lx9.max() - lx9.min()) * math.log(2e9)
+    ly9 = (ly9 - ly9.min()) / (ly9.max() - ly9.min()) * math.log(2e9)
+    sx_2e9[1], sy_2e9[1] = torch.exp(lx9), torch.exp(ly9)
+    rhs_2e9 = torch.randn((2, 32, 32), generator=g_2e9, dtype=torch.float64)
+    rhs_2e9[0] *= 1e15 / max(float(rhs_2e9[0].norm() / rhs_2e9[1].norm()), 1e-30)
+    try:
+        sol_2e9 = _solve_2d_pcg(dn_2e9, sx_2e9, sy_2e9, rhs_2e9, periodic=True, tol=1e-13, max_iter=600)
+        res_2e9 = _apply_2d_spd(sol_2e9, dn_2e9, sx_2e9, sy_2e9, periodic=True) - rhs_2e9
+        rr_2e9 = max(float((res_2e9[b].norm() / rhs_2e9[b].norm()).item()) for b in range(2))
+        assert _LAST_PCG_STATS["all_converged"] is True and rr_2e9 <= 1e-8
+        a10_2e9_certified = True
+    except RuntimeError:
+        assert _LAST_PCG_STATS["all_converged"] is False
+        a10_2e9_certified = True
+
+    # Codex v6.4 2D Neumann 1x1 singleton (no IndexError on empty faces, exact 0.0 correction & variance!)
+    du_2d1, _, _, pv_2d1_d = hdiv_wiener_2d(
+        torch.tensor([[[1.7]]], dtype=torch.float64), torch.tensor([[[0.1]]], dtype=torch.float64),
+        torch.tensor([[[0.9]]], dtype=torch.float64), torch.zeros((1, 1, 0), dtype=torch.float64),
+        torch.zeros((1, 0, 1), dtype=torch.float64), w=torch.tensor([[[1.0]]], dtype=torch.float64),
+        periodic=False, return_post_diag=True, coord_post_units=False,
+    )
+    _, _, _, pv_2d1_c = hdiv_wiener_2d(
+        torch.tensor([[[1.7]]], dtype=torch.float64), torch.tensor([[[0.1]]], dtype=torch.float64),
+        torch.tensor([[[0.9]]], dtype=torch.float64), torch.zeros((1, 1, 0), dtype=torch.float64),
+        torch.zeros((1, 0, 1), dtype=torch.float64), w=torch.tensor([[[1.0]]], dtype=torch.float64),
+        periodic=False, return_post_diag=True, coord_post_units=True,
+    )
+    a4_2d_neumann_1x1_max_var = max(float(du_2d1.abs().max().item()), float(pv_2d1_d.abs().max().item()), float(pv_2d1_c.abs().max().item()))
+    assert a4_2d_neumann_1x1_max_var == 0.0
 
     # Exact 324-pair sweep for closed singleton N=1 density & coord variance == 0.0 (zero roundoff leak!)
     vals_18 = [1e-4, 1e-3, 1e-2, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0, 1.3, 2.0, 3.7, 10.0, 33.3, 1e2, 1e4]
@@ -649,6 +702,9 @@ def main():
         "a10_codex_32_64_max_rel_residuals": [rel_a10_32_128["32x32"], rel_a10_32_128["64x64"]],
         "a10_codex_32_128_max_rel_residuals": rel_a10_32_128,
         "a10_codex_1e35_max_rel_resid": a10_1e35_max_rel,
+        "a10_codex_subnormal_1e310_rel_resid": a10_subnormal_1e310_rel,
+        "a10_codex_2e9_post_rescale_certified": a10_2e9_certified,
+        "a4_2d_neumann_1x1_singleton_max_var": a4_2d_neumann_1x1_max_var,
         "zalesak_1d_cons_err": z1_cons,
         "implicit_adjoint_gradcheck_1d_and_2d_passed": True,
     }

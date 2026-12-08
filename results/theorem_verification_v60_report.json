@@ -8,12 +8,12 @@
     "hole_3node_disconnected_ppc_limit_err": 1.1102230246251565e-16,
     "1d_nonuniform_hole_mask_err": 1.0408340855860843e-17,
     "1d_periodic_variable_err": 1.3877787807814457e-17,
-    "2d_neumann_hole_err": 1.5178830414797062e-17,
-    "2d_periodic_variable_err": 6.938893903907228e-18,
+    "2d_neumann_hole_err": 1.0408340855860843e-17,
+    "2d_periodic_variable_err": 1.3010426069826053e-17,
     "sh_fno_1d_coarse32_err": 1.734723475976807e-17,
     "sh_fno_1d_fine256_err": 2.3852447794681098e-18,
-    "sh_fno_2d_periodic_coarse8_err": 4.163336342344337e-17,
-    "sh_fno_2d_periodic_fine16_err": 3.469446951953614e-17
+    "sh_fno_2d_periodic_coarse8_err": 2.7755575615628914e-17,
+    "sh_fno_2d_periodic_fine16_err": 5.551115123125783e-17
   },
   "theorem2_probconserv_limit_and_localization": {
     "probconserv_limit_max_err": 5.401599754151221e-07,
@@ -222,20 +222,23 @@
     "a9_tiny_n4_returns_invalid": true,
     "a9_zero_n0_returns_invalid": true,
     "a10_codex_pcg_rel_residuals": [
-      5.233065639769508e-15,
-      5.359451839408347e-12
+      6.450308965712215e-15,
+      3.145967326942216e-12
     ],
     "a10_codex_32_64_max_rel_residuals": [
-      1.2270949906673922e-10,
-      3.5784093938396677e-11
+      6.173867487975744e-11,
+      2.953557693345296e-11
     ],
     "a10_codex_32_128_max_rel_residuals": {
-      "32x32": 1.2270949906673922e-10,
-      "64x64": 3.5784093938396677e-11,
-      "65x65": 1.4827117357421557e-10,
-      "128x128": 2.5621674304551524e-11
+      "32x32": 6.173867487975744e-11,
+      "64x64": 2.953557693345296e-11,
+      "65x65": 1.2132250230331205e-10,
+      "128x128": 1.8378519568947676e-11
     },
-    "a10_codex_1e35_max_rel_resid": 1.2283104021710302e-10,
+    "a10_codex_1e35_max_rel_resid": 6.311784960397571e-11,
+    "a10_codex_subnormal_1e310_rel_resid": 0.0,
+    "a10_codex_2e9_post_rescale_certified": true,
+    "a4_2d_neumann_1x1_singleton_max_var": 0.0,
     "zalesak_1d_cons_err": 5.204170427930421e-18,
     "implicit_adjoint_gradcheck_1d_and_2d_passed": true
   }

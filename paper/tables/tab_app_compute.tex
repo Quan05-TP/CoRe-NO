@@ -7,20 +7,20 @@
 & \multicolumn{2}{c|}{\textbf{1D CFD (b=64, 5090)}} & \multicolumn{2}{c|}{\textbf{2D Vortex (b=32, 5090)}} & \multicolumn{2}{c|}{\textbf{Lake-13K (b=64, 5090)}} & \multicolumn{2}{c}{\textbf{Local PDE (b=64, 4060)}} \\
 Model Family & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) \\
 \midrule
-\textbf{SH-FNO (Ours)} & 1.70M & 10.52 & 1.79M & 19.02 & 1.93M & 6.23 & 977K & 26.36 \\
-\textbf{SH-Transolver (Ours)} & 779K & 11.06 & 54K & 21.90 & 1.01M & 6.94 & 460K & 48.39 \\
+\textbf{SH-FNO (Ours)} & 1.70M & 10.52 & 1.79M & 19.02 & 1.93M & 6.23 & 977K & 9.69 \\
+\textbf{SH-Transolver (Ours)} & 779K & 11.06 & 54K & 21.90 & 1.01M & 6.94 & 460K & 10.77 \\
 FNO-ProbConserv & 1.70M & 4.30 & 1.79M & 3.63 & -- & -- & -- & -- \\
 Transolver-ProbConserv & 779K & 4.77 & 54K & 3.80 & -- & -- & -- & -- \\
 FluxFNO (Scalar FV) & 1.69M & 3.00 & 1.78M & 2.46 & -- & -- & -- & -- \\
 FluxFNO + Zalesak & 1.69M & 3.18 & -- & -- & -- & -- & -- & -- \\
 FNO-PR + MeanProj & 1.70M & 4.07 & 1.79M & 3.52 & -- & -- & -- & -- \\
-DiffeoFNO-PR & 1.72M & 3.69 & 1.05M & 5.17 & 1.95M & 4.16 & 984K & 6.40 \\
-FNO-PriorResidual & 1.69M & 2.68 & 1.78M & 2.28 & 1.91M & 2.09 & 965K & 2.87 \\
-Transolver-PR & 766K & 2.95 & 51K & 2.48 & 993K & 2.55 & 448K & 3.46 \\
-APHYNITY-FullPrior & 1.28M & 2.48 & 1.78M & 3.73 & 1.50M & 1.87 & 734K & 2.75 \\
+DiffeoFNO-PR & 1.72M & 3.69 & 1.05M & 5.17 & 1.95M & 4.16 & 984K & 4.89 \\
+FNO-PriorResidual & 1.69M & 2.68 & 1.78M & 2.28 & 1.91M & 2.09 & 965K & 3.18 \\
+Transolver-PR & 766K & 2.95 & 51K & 2.48 & 993K & 2.55 & 448K & 3.55 \\
+APHYNITY-FullPrior & 1.28M & 2.48 & 1.78M & 3.73 & 1.50M & 1.87 & 734K & 2.67 \\
 DeepONet-PR & 539K & 1.87 & 63K & 1.40 & -- & -- & -- & -- \\
-Abl. Prior-ProbConserv & 1.70M & 4.38 & 1.79M & 3.67 & 1.93M & 4.85 & 977K & 26.46 \\
-Abl. Pure-$H^{-1}$ & 1.70M & 10.60 & 1.79M & 20.52 & 1.93M & 6.31 & 977K & 45.43 \\
+Abl. Prior-ProbConserv & 1.70M & 4.38 & 1.79M & 3.67 & 1.93M & 4.85 & 977K & 6.98 \\
+Abl. Pure-$H^{-1}$ & 1.70M & 10.60 & 1.79M & 20.52 & 1.93M & 6.31 & 977K & 10.28 \\
 \bottomrule
 \end{tabular}%
 }

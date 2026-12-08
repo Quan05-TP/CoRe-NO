@@ -272,7 +272,33 @@ def test_a10_batched_2d_pcg_heterogeneous_rhs_scale_1e15():
             assert _LAST_PCG_STATS["all_converged"] is True
             res_tiny = _apply_2d_spd(sol_tiny, dn6, sx6, sy6, periodic=True) - rhs_tiny
             for b in range(2):
-                assert (res_tiny[b].norm() / rhs_tiny[b].norm()).item() <= 1e-9
+                assert (res_tiny[b].norm() / rhs_tiny[b].norm()).item() <= 2e-10
+            # Verify subnormal 1e-310 periodic 8x8 RHS solves accurately (no 0.9955 false convergence!)
+            dn_s = torch.full((1, 8, 8), 0.5 / 64.0, dtype=torch.float64)
+            s_s = torch.full((1, 8, 8), 0.2, dtype=torch.float64)
+            rhs_s = torch.full((1, 8, 8), 1e-310, dtype=torch.float64)
+            sol_s = _solve_2d_pcg(dn_s, s_s, s_s, rhs_s, periodic=True, tol=1e-13, max_iter=600)
+            assert _LAST_PCG_STATS["all_converged"] is True and _LAST_PCG_STATS["max_rel_resid"] <= 1e-12
+            # Verify 2e9 contrast 32x32 post-rescale certification (returned x ALWAYS satisfies <= 1e-8 or raises!)
+            lx9 = (lx - lx.min()) / (lx.max() - lx.min()) * math.log(2e9)
+            ly9 = (ly - ly.min()) / (ly.max() - ly.min()) * math.log(2e9)
+            sx9, sy9 = sx6.clone(), sy6.clone()
+            sx9[1], sy9[1] = torch.exp(lx9), torch.exp(ly9)
+            try:
+                sol9 = _solve_2d_pcg(dn6, sx9, sy9, rhs6, periodic=True, tol=1e-13, max_iter=600)
+                res9 = _apply_2d_spd(sol9, dn6, sx9, sy9, periodic=True) - rhs6
+                assert _LAST_PCG_STATS["all_converged"] is True
+                assert max((res9[b].norm() / rhs6[b].norm()).item() for b in range(2)) <= 1e-8
+            except RuntimeError:
+                assert _LAST_PCG_STATS["all_converged"] is False
+            # Verify 2D Neumann 1x1 singleton (no IndexError on empty face tensors, exact 0.0!)
+            du_n1, _, _, pv_n1 = hdiv_wiener_2d(
+                torch.tensor([[[1.7]]], dtype=torch.float64), torch.tensor([[[0.1]]], dtype=torch.float64),
+                torch.tensor([[[0.9]]], dtype=torch.float64), torch.zeros((1, 1, 0), dtype=torch.float64),
+                torch.zeros((1, 0, 1), dtype=torch.float64), w=torch.tensor([[[1.0]]], dtype=torch.float64),
+                periodic=False, return_post_diag=True,
+            )
+            assert float(du_n1.abs().max().item()) == 0.0 and float(pv_n1.abs().max().item()) == 0.0
 
 
 def test_a4_2d_disconnected_holes_component_wise_pc_and_ppc():
