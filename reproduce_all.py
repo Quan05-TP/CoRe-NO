@@ -60,7 +60,7 @@ def main():
         run([sys.executable, "paper/scripts/generate_figures.py"])
         run([sys.executable, "paper/scripts/generate_latex_tables.py"])
         run([sys.executable, "scripts/audit_paper_consistency.py"])
-        print("\n[OK] All 45 unit tests, 6 fp64 theorems, 7-fold Lake v6.0 Stage 5 CIs, v6.0 Master Report, 1:1 figures, LaTeX tables & zero-drift CI verified!")
+        print("\n[OK] All unit tests, 6 fp64 theorems, 7-fold Lake v6.1 Stage 5 CIs, Master Report, 1:1 figures, LaTeX tables & zero-drift CI verified!")
 
     if args.retrain_local:
         run([sys.executable, "verify_theorems_v60.py"])
@@ -73,11 +73,11 @@ def main():
     if args.pdebench:
         run([
             sys.executable, "pdebench_official/run_pdebench_1d_v60.py",
-            "--tasks", "burgers,advection,1d_cfd,diffsorp",
+            "--tasks", "burgers", "advection", "1d_cfd", "diffsorp",
             "--data_dir", args.pdebench,
             "--n_steps", "1600",
             "--batch_size", "256",
-            "--out_json", str(ROOT / "results" / "official_pdebench_1d_v60_report.json"),
+            "--out", str(ROOT / "results" / "official_pdebench_1d_v60_report.json"),
         ])
 
     if args.pdebench_2d_consvortex:
@@ -86,7 +86,7 @@ def main():
             "--task", "2D_ConsVortex",
             "--n_steps", "1200",
             "--batch_size", "64",
-            "--out_json", str(ROOT / "results" / "official_pdebench_2d_consvortex_v60_report.json"),
+            "--out", str(ROOT / "results" / "official_pdebench_2d_consvortex_v60_report.json"),
         ])
 
     if args.pdebench_2d_rdb:
@@ -96,7 +96,7 @@ def main():
             "--h5_path", args.pdebench_2d_rdb,
             "--n_steps", "1200",
             "--batch_size", "64",
-            "--out_json", str(ROOT / "results" / "official_pdebench_2d_rdb_v60_report.json"),
+            "--out", str(ROOT / "results" / "official_pdebench_2d_rdb_v60_report.json"),
         ])
 
     if args.pdebench_2d_diffreact:
@@ -106,7 +106,7 @@ def main():
             "--h5_path", args.pdebench_2d_diffreact,
             "--n_steps", "1200",
             "--batch_size", "64",
-            "--out_json", str(ROOT / "results" / "official_pdebench_2d_diffreact_v60_report.json"),
+            "--out", str(ROOT / "results" / "official_pdebench_2d_diffreact_v60_report.json"),
         ])
 
     if args.paper:

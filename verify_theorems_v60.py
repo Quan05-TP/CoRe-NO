@@ -456,9 +456,21 @@ def main():
 
     g_pc = sig_t
     Sigma_pc_mat = Noise_cov - torch.outer(g_pc, g_pc) / (wt @ sig_t)
+    # Also verify exact intermediate Prior-ProbConserv (PPC) covariance in the 4-stage Loewner chain!
+    Sigma_ppc_mat = torch.diag(seff_t / wt) - torch.outer(seff_t, seff_t) / (wt @ seff_t)
+    loewner_ppc_minus_hdiv_min = float(torch.linalg.eigvalsh(Sigma_ppc_mat - Sigma_post_exact).min().item())
+    loewner_pc_minus_ppc_min = float(torch.linalg.eigvalsh(Sigma_pc_mat - Sigma_ppc_mat).min().item())
     loewner_pc_min = float(torch.linalg.eigvalsh(Sigma_pc_mat - Sigma_post_exact).min().item())
     loewner_unc_min = float(torch.linalg.eigvalsh(Noise_cov - Sigma_pc_mat).min().item())
+    assert loewner_ppc_minus_hdiv_min >= -1e-12 and loewner_pc_minus_ppc_min >= -1e-12
     assert loewner_pc_min >= -1e-12 and loewner_unc_min >= -1e-12
+    # Closed singleton N=1 exact zero posterior variance (both coordinate & volume-normalized density units!)
+    _, _, _, pv_n1_dens = hdiv_wiener_1d(
+        torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[0.5]], dtype=torch.float64),
+        torch.tensor([[1.0]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
+        w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=False,
+    )
+    assert float(pv_n1_dens.abs().max().item()) == 0.0
 
     # Conformal comparison (BOTH pointwise empirical AND exact exchangeable trajectory-level RMS & L_inf!)
     L_u = torch.linalg.cholesky(Sigma_u + 1e-12 * eye_N)
@@ -482,11 +494,13 @@ def main():
     cf_traj_hd = conformal_trajectory_eval(err_hd[:500], v_hd[:500], err_hd[500:], v_hd[500:], alpha=0.10)
     assert cf_traj_hd["valid"] and cf_traj_hd["rms_mean_width"] < cf_traj_pc["rms_mean_width"] < cf_traj_uncon["rms_mean_width"]
     assert cf_traj_hd["linf_mean_width"] < cf_traj_pc["linf_mean_width"] < cf_traj_uncon["linf_mean_width"]
-    # Verify n_cal=4, alpha=0.10 honestly returns valid=False (never silently caps!)
+    # Verify n_cal=4 and n_cal=0 honestly return valid=False (never silently caps or raises!)
     cf_tiny = conformal_trajectory_eval(err_hd[:4], v_hd[:4], err_hd[500:520], v_hd[500:520], alpha=0.10)
+    cf_zero = conformal_trajectory_eval(err_hd[:0], v_hd[:0], err_hd[500:520], v_hd[500:520], alpha=0.10)
     assert cf_tiny["valid"] is False and cf_tiny["rms_q_hat"] is None and cf_tiny["linf_q_hat"] is None
+    assert cf_zero["valid"] is False and cf_zero["rms_q_hat"] is None and cf_zero["linf_q_hat"] is None
 
-    # Exact Codex A10 batched 2D PCG counterexample (10^15 RHS scale disparity + 4-sigma lognormal contrast!)
+    # Exact Codex A10 batched 2D PCG counterexamples (16x16 seed 24 + 32x32 & 64x64 seed 6, 10^15 RHS scale + 10^7 contrast!)
     g_a10 = torch.Generator().manual_seed(24)
     dn_a10 = torch.ones((2, 16, 16), dtype=torch.float64) * 1e-2
     sx_a10 = torch.ones((2, 16, 16), dtype=torch.float64)
@@ -498,9 +512,28 @@ def main():
     sol_a10 = _solve_2d_pcg(dn_a10, sx_a10, sy_a10, rhs_a10, periodic=True, tol=1e-8, max_iter=600)
     res_a10 = _apply_2d_spd(sol_a10, dn_a10, sx_a10, sy_a10, periodic=True) - rhs_a10
     rel_a10 = [float((res_a10[b].norm() / rhs_a10[b].norm()).item()) for b in range(2)]
-    assert max(rel_a10) <= 1e-8, f"Codex A10 PCG failed: rel_res={rel_a10}"
+    assert max(rel_a10) <= 1e-8, f"Codex A10 16x16 PCG failed: rel_res={rel_a10}"
 
-    # Zalesak convex admissibility 1D & 2D
+    rel_a10_32 = []
+    for Gsz in (32, 64):
+        g6 = torch.Generator().manual_seed(6)
+        dn6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64) * 1e-2
+        sx6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64)
+        sy6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64)
+        lx = torch.randn((Gsz, Gsz), generator=g6, dtype=torch.float64)
+        ly = torch.randn((Gsz, Gsz), generator=g6, dtype=torch.float64)
+        lx = (lx - lx.min()) / (lx.max() - lx.min()) * math.log(1e7)
+        ly = (ly - ly.min()) / (ly.max() - ly.min()) * math.log(1e7)
+        sx6[1], sy6[1] = torch.exp(lx), torch.exp(ly)
+        rhs6 = torch.randn((2, Gsz, Gsz), generator=g6, dtype=torch.float64)
+        rhs6[0] *= 1e15 / max(float(rhs6[0].norm() / rhs6[1].norm()), 1e-30)
+        sol6 = _solve_2d_pcg(dn6, sx6, sy6, rhs6, periodic=True, tol=1e-8, max_iter=600)
+        res6 = _apply_2d_spd(sol6, dn6, sx6, sy6, periodic=True) - rhs6
+        rr = [float((res6[b].norm() / rhs6[b].norm()).item()) for b in range(2)]
+        assert max(rr) <= 1e-8, f"Codex A10 {Gsz}x{Gsz} PCG failed: rel_res={rr}"
+        rel_a10_32.append(max(rr))
+
+    # Zalesak convex admissibility 1D & 2D (for feasible prior p in [u_min, u_max])
     p_z = torch.rand(4, 32, dtype=torch.float64) * 0.8 + 0.1
     J_z = torch.randn(4, 31, dtype=torch.float64) * 0.5
     u_z = zalesak_box_limit_1d(p_z, J_z, u_min=0.0, u_max=1.0, periodic=False)
@@ -524,6 +557,9 @@ def main():
         "a2_cons_nullspace_var": cons_nullspace_var,
         "a2_coord_diag_err": coord_diag_err,
         "a2_coord_to_density_err": coord_to_dens_err,
+        "a2_singleton_n1_density_var": float(pv_n1_dens.abs().max().item()),
+        "loewner_min_eig_ppc_minus_hdiv": loewner_ppc_minus_hdiv_min,
+        "loewner_min_eig_pc_minus_ppc": loewner_pc_minus_ppc_min,
         "loewner_min_eig_pc_minus_hdiv": loewner_pc_min,
         "loewner_min_eig_uncon_minus_pc": loewner_unc_min,
         "conformal_90_unconstrained": cf_uncon,
@@ -533,7 +569,9 @@ def main():
         "conformal_90_traj_rms_probconserv": cf_traj_pc,
         "conformal_90_traj_rms_hdiv_wiener": cf_traj_hd,
         "a9_tiny_n4_returns_invalid": True,
+        "a9_zero_n0_returns_invalid": True,
         "a10_codex_pcg_rel_residuals": rel_a10,
+        "a10_codex_32_64_max_rel_residuals": rel_a10_32,
         "zalesak_1d_cons_err": z1_cons,
         "implicit_adjoint_gradcheck_1d_and_2d_passed": True,
     }

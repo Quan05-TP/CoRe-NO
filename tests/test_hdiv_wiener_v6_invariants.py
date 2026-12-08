@@ -232,7 +232,7 @@ def test_thm5_second_order_continuous_convergence_primal_and_dual():
 
 
 def test_a10_batched_2d_pcg_heterogeneous_rhs_scale_1e15():
-    """Exact Codex A10 counterexample: 10^15 RHS scale ratio + high-contrast lognormal edges."""
+    """Exact Codex A10 counterexamples: 16x16 (seed 24) + 32x32 & 64x64 (seed 6) with 10^15 RHS scale + 10^7 contrast."""
     g = torch.Generator().manual_seed(24)
     dn = torch.ones((2, 16, 16), dtype=torch.float64) * 1e-2
     sx = torch.ones((2, 16, 16), dtype=torch.float64)
@@ -245,6 +245,56 @@ def test_a10_batched_2d_pcg_heterogeneous_rhs_scale_1e15():
     res = _apply_2d_spd(sol, dn, sx, sy, periodic=True) - rhs
     for b in range(2):
         assert (res[b].norm() / rhs[b].norm()).item() <= 1e-8
+
+    # Codex v6.1 32x32 & 64x64 exact 10^7 lognormal contrast + 10^15 RHS ratio (seed 6)
+    for Gsz in (32, 64):
+        g6 = torch.Generator().manual_seed(6)
+        dn6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64) * 1e-2
+        sx6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64)
+        sy6 = torch.ones((2, Gsz, Gsz), dtype=torch.float64)
+        lx = torch.randn((Gsz, Gsz), generator=g6, dtype=torch.float64)
+        ly = torch.randn((Gsz, Gsz), generator=g6, dtype=torch.float64)
+        lx = (lx - lx.min()) / (lx.max() - lx.min()) * math.log(1e7)
+        ly = (ly - ly.min()) / (ly.max() - ly.min()) * math.log(1e7)
+        sx6[1], sy6[1] = torch.exp(lx), torch.exp(ly)
+        rhs6 = torch.randn((2, Gsz, Gsz), generator=g6, dtype=torch.float64)
+        rhs6[0] *= 1e15 / max(float(rhs6[0].norm() / rhs6[1].norm()), 1e-30)
+        sol6 = _solve_2d_pcg(dn6, sx6, sy6, rhs6, periodic=True, tol=1e-8, max_iter=600)
+        res6 = _apply_2d_spd(sol6, dn6, sx6, sy6, periodic=True) - rhs6
+        for b in range(2):
+            assert (res6[b].norm() / rhs6[b].norm()).item() <= 1e-8
+
+
+def test_a4_2d_disconnected_holes_component_wise_pc_and_ppc():
+    """Exact Codex v6.1 A4 2D test: 2x3 grid with inactive middle column and +1/-1 residuals."""
+    r = torch.tensor([[[1.0, 0.0, -1.0], [1.0, 0.0, -1.0]]], dtype=torch.float64)
+    sig = torch.ones_like(r)
+    du = torch.ones_like(r)
+    w = torch.tensor([[[0.25, 0.0, 0.25], [0.25, 0.0, 0.25]]], dtype=torch.float64)
+    du_hd, _, _, _ = hdiv_wiener_2d(
+        r, sig, du, torch.full((1, 2, 2), 1e4, dtype=torch.float64),
+        torch.full((1, 1, 3), 1e4, dtype=torch.float64), w=w, periodic=False,
+    )
+    du_pc, _ = probconserv_2d(r, sig, w=w, periodic=False)
+    du_ppc, _ = prior_probconserv_2d(r, sig, du, w=w, periodic=False)
+    assert du_hd.abs().max().item() < 1e-14
+    assert du_pc.abs().max().item() < 1e-14
+    assert du_ppc.abs().max().item() < 1e-14
+
+
+def test_a2_singleton_n1_exact_zero_density_variance():
+    """Closed singleton N=1 MUST return exact 0.0 posterior variance (both coord & density units)."""
+    _, _, _, pv_d = hdiv_wiener_1d(
+        torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[0.5]], dtype=torch.float64),
+        torch.tensor([[1.0]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
+        w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=False,
+    )
+    _, _, _, pv_c = hdiv_wiener_1d(
+        torch.tensor([[1.7]], dtype=torch.float64), torch.tensor([[0.5]], dtype=torch.float64),
+        torch.tensor([[1.0]], dtype=torch.float64), torch.zeros((1, 0), dtype=torch.float64),
+        w=torch.tensor([[1.0]], dtype=torch.float64), periodic=False, return_post_diag=True, coord_post_units=True,
+    )
+    assert float(pv_d.item()) == 0.0 and float(pv_c.item()) == 0.0
 
 
 def test_implicit_adjoint_gradcheck_1d_and_2d():
@@ -294,6 +344,8 @@ def test_a9_conformal_pointwise_and_exchangeable_trajectory_validity():
     assert res_pw["valid"] and 0.88 <= res_pw["empirical_coverage"] <= 0.92
     res_tr = conformal_trajectory_eval(cal_err, cal_var, test_err, test_var, alpha=0.10)
     assert res_tr["valid"] and 0.85 <= res_tr["rms_coverage"] <= 0.95 and 0.85 <= res_tr["linf_coverage"] <= 0.95
-    # Under-powered calibration set n_cal=4 with alpha=0.10 MUST return valid=False, q_hat=None!
+    # Under-powered calibration sets n_cal=4 and n_cal=0 MUST return valid=False, q_hat=None (never raise!)
     res_small = conformal_trajectory_eval(cal_err[:4], cal_var[:4], test_err[:20], test_var[:20], alpha=0.10)
+    res_zero = conformal_trajectory_eval(cal_err[:0], cal_var[:0], test_err[:20], test_var[:20], alpha=0.10)
     assert res_small["valid"] is False and res_small["rms_q_hat"] is None and res_small["linf_q_hat"] is None
+    assert res_zero["valid"] is False and res_zero["rms_q_hat"] is None and res_zero["linf_q_hat"] is None

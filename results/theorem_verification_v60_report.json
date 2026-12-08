@@ -9,9 +9,9 @@
     "1d_nonuniform_hole_mask_err": 1.0408340855860843e-17,
     "1d_periodic_variable_err": 1.3877787807814457e-17,
     "2d_neumann_hole_err": 1.0408340855860843e-17,
-    "2d_periodic_variable_err": 7.806255641895632e-18,
+    "2d_periodic_variable_err": 5.204170427930421e-18,
     "sh_fno_1d_coarse32_err": 1.734723475976807e-17,
-    "sh_fno_1d_fine256_err": 3.686287386450715e-18,
+    "sh_fno_1d_fine256_err": 2.3852447794681098e-18,
     "sh_fno_2d_periodic_coarse8_err": 2.7755575615628914e-17,
     "sh_fno_2d_periodic_fine16_err": 5.551115123125783e-17
   },
@@ -146,6 +146,9 @@
     "a2_cons_nullspace_var": 4.393141312677932e-17,
     "a2_coord_diag_err": 4.973799150320701e-14,
     "a2_coord_to_density_err": 1.1102230246251565e-16,
+    "a2_singleton_n1_density_var": 0.0,
+    "loewner_min_eig_ppc_minus_hdiv": 1.2923406713964363e-15,
+    "loewner_min_eig_pc_minus_ppc": 5.429787163423709e-16,
     "loewner_min_eig_pc_minus_hdiv": -1.3829409521032027e-14,
     "loewner_min_eig_uncon_minus_pc": -3.4699224976272663e-15,
     "conformal_90_unconstrained": {
@@ -212,9 +215,14 @@
       "linf_mean_width": 21.320625120232204
     },
     "a9_tiny_n4_returns_invalid": true,
+    "a9_zero_n0_returns_invalid": true,
     "a10_codex_pcg_rel_residuals": [
       6.450308965712215e-15,
       8.612202019000838e-09
+    ],
+    "a10_codex_32_64_max_rel_residuals": [
+      5.435580236941918e-10,
+      1.7568938494087545e-10
     ],
     "zalesak_1d_cons_err": 5.204170427930421e-18,
     "implicit_adjoint_gradcheck_1d_and_2d_passed": true

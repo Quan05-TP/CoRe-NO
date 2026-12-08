@@ -355,8 +355,9 @@ class ScreenedHDivOperator1D(nn.Module):
         dt = prior.dtype
         dev = prior.device
         # Exact periodic ring on N-1 distinct cells when periodic_endpoint_dup=True (fixes A6!)
+        # Works identically whether quad_weights is None or explicitly supplied (combines duplicated endpoint weights!).
         if dup_endpoint and N > 2:
-            w_ring = torch.full((B, N - 1), 1.0 / float(N - 1), device=dev, dtype=dt)
+            w_ring = torch.cat([w[:, :1] + w[:, -1:], w[:, 1:-1]], dim=-1)
             u_r, s_r, d_r, pv_r = self._apply_hdiv_operator(
                 prior[:, :-1], r_mean[:, :-1], v_epist[:, :-1], v_ale[:, :-1],
                 h_feat[:, :-1], coords[:, :-1], support_vec, w_ring,
@@ -503,12 +504,11 @@ class ScreenedHDivOperator1D(nn.Module):
         r_heads, v_epist = self._compute_epistemic_probes(h_ep, training=self.training)
         v_ale = (F.softplus(self.logvar_head(h_ep).squeeze(-1)) + 1e-3) * self.v_prior.to(dt)
 
+        coarse_dup = bool(self.periodic_domain and self.periodic_endpoint_dup and self.open_mode == "closed")
         if quad_weights is not None and self.open_mode == "closed":
             w = quad_weights.to(dt)
-            coarse_dup = False
         else:
             w = self._default_weights(B, self.nz, dev, dt)
-            coarse_dup = bool(self.periodic_domain and self.periodic_endpoint_dup and self.open_mode == "closed")
         u_grid, sigma2, du, post_var = self._apply_hdiv_operator(
             prior, r_mean, v_epist, v_ale, h, coords, support_vec, w,
             return_post_diag=return_post_diag, dup_endpoint=coarse_dup,
@@ -537,7 +537,7 @@ class ScreenedHDivOperator1D(nn.Module):
                     p_f, rm_f, ve_f, va_f, h_f, q, support_vec, wf,
                     return_post_diag=return_post_diag, per_ring_override=q_per_ring, dup_endpoint=q_dup_end,
                 )
-            elif Nf > self.nz and quad_weights is None:
+            elif Nf > self.nz and (quad_weights is None or self.periodic_domain):
                 p_f = interp_1d_uniform(prior, q)
                 rm_f = interp_1d_uniform(r_mean, q)
                 ve_f = interp_1d_uniform(v_epist, q).clamp_min(0.0)
@@ -962,8 +962,7 @@ class FluxFNO1DBaseline(nn.Module):
     def _flux_update(self, prior: torch.Tensor, h_flux: torch.Tensor, w: torch.Tensor,
                      per_ring_override: Optional[bool] = None, dup_endpoint: bool = False) -> torch.Tensor:
         if dup_endpoint and prior.shape[-1] > 2:
-            B, N = prior.shape
-            w_ring = torch.full((B, N - 1), 1.0 / float(N - 1), device=prior.device, dtype=prior.dtype)
+            w_ring = torch.cat([w[:, :1] + w[:, -1:], w[:, 1:-1]], dim=-1)
             u_r = self._flux_update(prior[:, :-1], h_flux[:, :-1], w_ring, per_ring_override=True, dup_endpoint=False)
             delta_r = u_r - prior[:, :-1]
             return prior + torch.cat([delta_r, delta_r[:, :1]], dim=-1)
@@ -989,7 +988,7 @@ class FluxFNO1DBaseline(nn.Module):
         coords = self.s_grid.to(device=dev, dtype=dt).unsqueeze(0).expand(B, -1)
         prior = phys_grid[..., 0].to(dt)
         per_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup)
-        coarse_dup = bool(self.periodic_domain and self.periodic_endpoint_dup and quad_weights is None)
+        coarse_dup = bool(self.periodic_domain and self.periodic_endpoint_dup)
         w = (torch.full((B, self.nz), 1.0 / self.nz, device=dev, dtype=dt) if per_ring else trapezoidal_weights(self.nz, device=dev, dtype=dt).unsqueeze(0).expand(B, -1)) if quad_weights is None else quad_weights.to(dt)
 
         def _run(c, pg, ic):
@@ -1018,7 +1017,7 @@ class FluxFNO1DBaseline(nn.Module):
                 hf_q = _run(q, phys_grid_fine.to(dt), u0_fine.to(dt) if u0_fine is not None else None)
                 wf = torch.full((B, Nf), 1.0 / Nf, device=dev, dtype=dt) if q_per_ring else trapezoidal_weights(Nf, device=dev, dtype=dt).unsqueeze(0).expand(B, -1)
                 u_query = self._flux_update(phys_grid_fine[..., 0].to(dt), hf_q, wf, per_ring_override=q_per_ring, dup_endpoint=q_dup_end)
-            elif Nf > self.nz and quad_weights is None:
+            elif Nf > self.nz and (quad_weights is None or self.periodic_domain):
                 hf_q = interp_1d_uniform(hf, q)
                 wf = torch.full((B, Nf), 1.0 / Nf, device=dev, dtype=dt) if q_per_ring else trapezoidal_weights(Nf, device=dev, dtype=dt).unsqueeze(0).expand(B, -1)
                 u_query = self._flux_update(interp_1d_uniform(prior, q), hf_q, wf, per_ring_override=q_per_ring, dup_endpoint=q_dup_end)

@@ -129,13 +129,14 @@ def build_master_report_v60_text() -> str:
         w_red = 100.0 * (1.0 - c_hd["mean_width"] / c_pc["mean_width"])
         wt_red = 100.0 * (1.0 - ct_hd["rms_mean_width"] / ct_pc["rms_mean_width"])
         lines.append(
-            f"- **Theorem 6 (Exact $O(N)$ Takahashi Posterior, A2 Nullspace, Exchangeable Trajectory Conformal, A10 PCG, Zalesak, & Adjoint)**: "
+            f"- **Theorem 6 (Conditional Fixed-Coefficient $O(N)$ Takahashi Posterior, A2 Nullspace & Singleton, 4-Stage Loewner, Exchangeable Trajectory Conformal, A10 PCG+Direct Fallback, Zalesak, & Adjoint)**: "
             f"Takahashi diag err `{t6['takahasi_inv_diag_err']:.2e}`, posterior matrix err `{t6['sigma_post_matrix_err']:.2e}`, "
-            f"conservation nullspace var `{t6['a2_cons_nullspace_var']:.2e}`, Loewner min eigs (`{t6['loewner_min_eig_pc_minus_hdiv']:.2e}`, `{t6['loewner_min_eig_uncon_minus_pc']:.2e}`); "
+            f"conservation nullspace var `{t6['a2_cons_nullspace_var']:.2e}`, closed $N=1$ density var `{t6.get('a2_singleton_n1_density_var', 0.0):.1e}`, "
+            f"4-stage Loewner min eigs (`PPC-Hdiv={t6.get('loewner_min_eig_ppc_minus_hdiv', 0.0):.2e}`, `PC-PPC={t6.get('loewner_min_eig_pc_minus_ppc', 0.0):.2e}`, `Uncon-PC={t6['loewner_min_eig_uncon_minus_pc']:.2e}`); "
             f"pointwise 90% width **`{c_u['mean_width']:.3f}` -> `{c_pc['mean_width']:.3f}` -> `{c_hd['mean_width']:.3f}`** (`-{w_red:.1f}%`); "
             f"trajectory-RMS 90% width **`{ct_u['rms_mean_width']:.3f}` -> `{ct_pc['rms_mean_width']:.3f}` -> `{ct_hd['rms_mean_width']:.3f}`** (`-{wt_red:.1f}%`, cov `{ct_hd['rms_coverage']:.3f}`); "
-            f"A10 $10^{{15}}$-ratio 2D PCG rel residuals `{[round(x, 12) for x in t6['a10_codex_pcg_rel_residuals']]}`; "
-            f"Zalesak 1D cons err `{t6['zalesak_1d_cons_err']:.2e}`; implicit adjoint `gradcheck` (1D & 2D) **`{t6['implicit_adjoint_gradcheck_1d_and_2d_passed']}`**.\n"
+            f"A10 $10^{{15}}$-ratio 2D PCG+Direct rel residuals 16x16 `{[round(x, 12) for x in t6['a10_codex_pcg_rel_residuals']]}`, 32x32/64x64 `{[round(x, 12) for x in t6.get('a10_codex_32_64_max_rel_residuals', [])]}`; "
+            f"Zalesak 1D cons err `{t6['zalesak_1d_cons_err']:.2e}` (feasible $p\\in[u_{{\\min}},u_{{\\max}}]$); implicit adjoint `gradcheck` (1D & 2D) **`{t6['implicit_adjoint_gradcheck_1d_and_2d_passed']}`**.\n"
         )
 
     # 2. Official 1D PDEBench v6.0 (4 tasks)
@@ -143,7 +144,7 @@ def build_master_report_v60_text() -> str:
     if p1_p.is_file():
         p1 = json.loads(p1_p.read_text(encoding="utf-8"))
         lines.append(
-            f"## 2. Official Causal PDEBench 1D v6.0 (`n_steps={p1['n_steps']}, batch={p1['batch_size']}, "
+            f"## 2. Official Causal PDEBench 1D v6.1 (`n_steps={p1['n_steps']}, batch={p1['batch_size']}, "
             f"d={p1['d']}, lr={p1['lr']}`; 10,000-Resample Paired 95% CIs)\n"
         )
         for task in ("burgers", "advection", "1d_cfd", "diffsorp"):
@@ -194,8 +195,8 @@ def build_master_report_v60_text() -> str:
                     lines.append("| " + " | ".join(cols) + " |")
                 lines.append("")
 
-    # 3. Official Spatiotemporal 2D PDEBench v6.0 (3 tasks)
-    lines.append("## 3. Official Spatiotemporal PDEBench 2D v6.0 (`32x32 -> 128x128`, 10,000-Resample Paired 95% CIs)\n")
+    # 3. Spatiotemporal Tri-2D Suites v6.1 (2 Official PDEBench + 1 Synthetic Spectral)
+    lines.append("## 3. Spatiotemporal Tri-2D Suites v6.1 (Official PDEBench `2D_rdb`/`2D_diffreact` + Synthetic Spectral `2D_ConsVortex`; `32x32 -> 128x128`, 10,000-Resample Paired 95% CIs)\n")
     for fname, bk in (
         ("official_pdebench_2d_consvortex_v60_report.json", "2D_ConsVortex"),
         ("official_pdebench_2d_rdb_v60_report.json", "2D_rdb"),
@@ -255,7 +256,7 @@ def build_master_report_v60_text() -> str:
         s5_p = s5_matches[0]
         l_dir = s5_p.parent
         s5 = json.loads(s5_p.read_text(encoding="utf-8"))
-        lines.append("## 4. GlobalLakeBench-13K Unified-Cache 5-Fold + Continent-Out LOCO v6.0 (2.5° Weather-Cell Cluster 95% CIs)\n")
+        lines.append("## 4. GlobalLakeBench-13K Unified-Cache 5-Fold + Continent-Out LOCO v6.1 (2.5° Weather-Cell Cluster 95% CIs)\n")
         lines.append(f"- Outer coverage: `{s5['outer_coverage']}`\n")
         # 4-file cache SHA-256 verification table
         lines.append("**Canonical 4-File Stage-1 Cache SHA-256 & Split Overlap Audit**\n")
@@ -274,13 +275,13 @@ def build_master_report_v60_text() -> str:
             )
         lines.append("")
 
-        for anchor_label, root_key in (
-            ("SH_Transolver", "suites_vs_SH_Transolver"),
-            ("SH_FNO", "suites"),
+        for anchor_label, role_tag, root_key in (
+            ("SH_FNO", "Pre-Specified Primary Anchor", "suites"),
+            ("SH_Transolver", "Secondary Backbone Anchor", "suites_vs_SH_Transolver"),
         ):
             if not s5.get(root_key):
                 continue
-            lines.append(f"### 4.{anchor_label} Contrasts (`ens3`, `{anchor_label} - Comparator`)\n")
+            lines.append(f"### 4.{anchor_label} Contrasts — {role_tag} (`ens3`, `{anchor_label} - Comparator`)\n")
             for sk in ("all_outer_folds", "loco_europe", "loco_southhem"):
                 if sk not in s5[root_key]:
                     continue
@@ -301,7 +302,7 @@ def build_master_report_v60_text() -> str:
     loc_p = RES / "local_3benchmarks_v60_confirmatory_report.json"
     if loc_p.is_file():
         loc = json.loads(loc_p.read_text(encoding="utf-8"))
-        lines.append(f"## 5. Local Synthetic Forced PDEs v6.0 Unexposed Blind Suite (`test_seed = {loc['test_seed']}`, 0 overlap with v3.3/v4.0/v5.0)\n")
+        lines.append(f"## 5. Local Synthetic Forced PDEs v6.1 Unexposed Blind Suite (`test_seed = {loc['test_seed']}`, 0 overlap with v3.3/v4.0/v5.0)\n")
         for bname, bd in loc.get("benchmarks", {}).items():
             lines.append(
                 f"### 5.{bname} (`prior_hash_counts={bd['prior_hash_counts']}, "

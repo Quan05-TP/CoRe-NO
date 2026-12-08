@@ -119,7 +119,12 @@ def build_fig1_paradigm():
         / cv["models"]["Transolver2D_ProbConserv"]["ensemble"]["id"]["conformal_90_fine"]["mean_width"]
     )
     flux_min_rho = p1["1d_cfd"]["models"]["FluxFNO_PriorResidual"]["ensemble"]["ood_joint"]["min_density_fine"]
-    sh_min_rho = min(
+    sh_min_rho_all = min(
+        p1["1d_cfd"]["models"][m]["ensemble"][sp]["min_density_fine"]
+        for m in ("SH_FNO", "SH_Transolver")
+        for sp in ("id", "ood_init", "ood_joint")
+    )
+    sh_min_rho_oj = min(
         p1["1d_cfd"]["models"]["SH_FNO"]["ensemble"]["ood_joint"]["min_density_fine"],
         p1["1d_cfd"]["models"]["SH_Transolver"]["ensemble"]["ood_joint"]["min_density_fine"],
     )
@@ -156,10 +161,10 @@ def build_fig1_paradigm():
           "ProbConserv\n$D_u,D_s\\!\\to\\!\\infty$\n$J_\\theta\\!=\\!0$ (5e-7)",
           fc="#E0E7FF", ec="#4F46E5", tc="#1E1B4B", fs=8.0)
     _node(ax, 0.598, 0.578, 0.185, 0.138,
-          "CLAW-NO / Flux\n$D_s\\!\\to\\!0,\\;\\Lambda_f\\!=\\!I$\nExact $B J_\\theta$",
+          "Direct FV Flux\n$D_s\\!\\to\\!0,\\;\\Lambda_f\\!=\\!I$\nExact $B J_\\theta$",
           fc="#E0F2FE", ec="#0284C7", tc="#0C4A6E", fs=8.0)
     _node(ax, 0.798, 0.578, 0.181, 0.138,
-          "Prior Fallback\n$D_u\\!\\to\\!0,\\;\\Lambda_f\\!\\to\\!0$\n$u\\!\\to\\!p$ (Thm. 4)",
+          "Prior Fallback\n$D_u\\!\\to\\!0,\\;\\Lambda_f\\!\\to\\!0$\nBounded $u\\!\\to\\!p$",
           fc="#ECFDF5", ec="#059669", tc="#064E3B", fs=8.0)
     _arr(ax, 0.515, 0.760, 0.493, 0.719, color="#4F46E5")
     _arr(ax, 0.691, 0.760, 0.691, 0.719, color="#0284C7")
@@ -178,7 +183,7 @@ def build_fig1_paradigm():
 
     # Stage 2: Exact SPD Linear Solve + Implicit Adjoint
     _node(ax, 0.264, 0.095, 0.228, 0.300,
-          "Exact SPD Screened Solve\n$A\\psi^\\star = b$ (Thms. 1, 5)\n\n1D: $O(N)$ Thomas / SM\n2D: Adaptive Spec./Jacobi\n$O(1)$-iter-mem Adjoint\n(fp64 gradcheck PASS)",
+          "Exact SPD Screened Solve\n$A\\psi^\\star = b$ (Thms. 1, 5)\n\n1D: $O(N)$ Thomas / SM\n2D: PCG + Direct SPD\n$O(1)$-iter-mem Adjoint\n(fp64 gradcheck PASS)",
           fc="#CCFBF1", ec="#0D9488", tc="#0F172A", fs=7.8)
 
     # Stage 3: Primal Flux Recovery + Zalesak Limiter
@@ -186,13 +191,13 @@ def build_fig1_paradigm():
           "Flux & State Assembly\n$J^\\star = \\Lambda_f J_\\theta + D_s D\\psi^\\star$\n$\\hat{u} = p + B J^\\star + D_b\\psi^\\star$\nMass err $\\leq 1.1\\!\\times\\!10^{-16}$",
           fc="#0F2C59", ec="#0F2C59", tc="#FFFFFF", fs=7.8, bold=True)
     _node(ax, 0.526, 0.036, 0.212, 0.162,
-          f"Zalesak FCT Limiter\nEnforces $u \\in [u_{{\\min}}, u_{{\\max}}]$\nCFD $\\min\\rho \\geq +{sh_min_rho:.2f}$\nZero mass violation",
-          fc="#FEFCE8", ec="#CA8A04", tc="#713F12", fs=7.8)
+          f"Zalesak FCT Limiter\nIf $p\\!\\in\\![u_{{\\min}},u_{{\\max}}]$:\nCFD $\\min\\rho\\!\\geq\\!{sh_min_rho_all:.2f}$ (OJ {sh_min_rho_oj:.2f})\nZero mass violation",
+          fc="#FEFCE8", ec="#CA8A04", tc="#713F12", fs=7.7)
 
-    # Stage 4: Exact Takahashi Posterior & Split Conformal
+    # Stage 4: Exact 1D Takahashi Posterior (2D: 8-probe Radem.) & Split Conformal
     _node(ax, 0.768, 0.228, 0.210, 0.190,
-          "Exact $O(N)$ Posterior\nTakahashi $\\mathrm{diag}(A^{-1})$\nErr $2.1\\!\\times\\!10^{-14}$ (Thm. 6)\n$\\Sigma_{\\mathrm{post}}^{\\mathrm{H(div)}} \\preceq \\Sigma_{\\mathrm{post}}^{\\mathrm{PC}}$",
-          fc="#ECFDF5", ec="#059669", tc="#064E3B", fs=7.8)
+          "1D Exact $O(N)$ Post.\n(2D: 8-probe Radem.)\n1D err 2.1e-14 (Thm. 6)\n$\\Sigma_{\\mathrm{post}}^{\\mathrm{H(div)}} \\preceq \\Sigma_{\\mathrm{post}}^{\\mathrm{PC}}$",
+          fc="#ECFDF5", ec="#059669", tc="#064E3B", fs=7.7)
     _node(ax, 0.768, 0.036, 0.210, 0.162,
           f"90% Split Conformal\nHeld-out val_conf bands\n$-{t6_tr_red:.1f}\\%$ (fp64 traj) &\n$-{cv_w_red:.1f}\\%$ (2D Vort.) tighter",
           fc="#F1F5F9", ec="#475569", tc="#0F172A", fs=7.8)
@@ -205,7 +210,7 @@ def build_fig1_paradigm():
     # Route dashed posterior connector cleanly in top channel ABOVE Stage 3 (zero crossings, zero title overlap!)
     ax.plot([0.378, 0.378, 0.873], [0.395, 0.452, 0.452], color="#059669", lw=1.25, ls="--", zorder=6)
     _arr(ax, 0.873, 0.452, 0.873, 0.421, color="#059669", lw=1.25, ls="--")
-    ax.text(0.755, 0.460, r"exact $A^{-1}$ diag. (no extra solve)", fontsize=7.8, color="#065F46", ha="center", va="bottom", zorder=7)
+    ax.text(0.755, 0.460, r"1D: exact $A^{-1}$ diag. (2D: 8 probes)", fontsize=7.8, color="#065F46", ha="center", va="bottom", zorder=7)
     _arr(ax, 0.873, 0.228, 0.873, 0.201, color=C_SLATE)
 
     # Vertical arrow from (b) to (c) in clean inter-row gap

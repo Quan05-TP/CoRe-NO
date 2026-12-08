@@ -1,26 +1,26 @@
 \begin{table}[ht]
-\caption{Cross-Suite Parameter Count and Forward Inference Latency (synchronized wall-clock ms per profiled batch; exact \texttt{batch\_size} recorded in every JSON: 64 for 1D PDEBench/Lake/Local, 32 for 2D PDEBench; RTX 5090 on PDEBench/Lake, RTX 4060 on Local).}
+\caption{Cross-Suite Parameter Count and Forward Inference Latency (synchronized wall-clock ms per profiled batch with \texttt{return\_post\_diag=False}, excluding posterior variance probes; exact \texttt{batch\_size} recorded in every JSON: 64 for 1D PDEBench/Lake/Local, 32 for 2D suites; all profiled on NVIDIA RTX 5090). On \texttt{2D\_rdb} ($b\!=\!32$, RTX 5090), \texttt{SH-FNO2D}/\texttt{SH-Transolver2D} take 41.00/18.13\,ms vs.\ 3.46/3.66\,ms for ProbConserv.}
 \label{tab:app_compute}
 \centering\scriptsize\setlength{\tabcolsep}{2.8pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{l|cc|cc|cc|cc}
 \toprule
-& \multicolumn{2}{c|}{\textbf{1D CFD (b=64, 5090)}} & \multicolumn{2}{c|}{\textbf{2D Vortex (b=32, 5090)}} & \multicolumn{2}{c|}{\textbf{Lake-13K (b=64, 5090)}} & \multicolumn{2}{c}{\textbf{Local PDE (b=64, 4060)}} \\
+& \multicolumn{2}{c|}{\textbf{1D CFD (b=64, 5090)}} & \multicolumn{2}{c|}{\textbf{2D Vortex (b=32, 5090)}} & \multicolumn{2}{c|}{\textbf{Lake-13K (b=64, 5090)}} & \multicolumn{2}{c}{\textbf{Local PDE (b=64, 5090)}} \\
 Model Family & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) \\
 \midrule
-\textbf{SH-FNO (Ours)} & 1.70M & 10.52 & 1.79M & 19.02 & 1.93M & 6.23 & 977K & 11.22 \\
-\textbf{SH-Transolver (Ours)} & 779K & 11.06 & 54K & 21.90 & 1.01M & 6.94 & 460K & 11.35 \\
+\textbf{SH-FNO (Ours)} & 1.70M & 10.52 & 1.79M & 19.02 & 1.93M & 6.23 & 977K & 6.27 \\
+\textbf{SH-Transolver (Ours)} & 779K & 11.06 & 54K & 21.90 & 1.01M & 6.94 & 460K & 6.85 \\
 FNO-ProbConserv & 1.70M & 4.30 & 1.79M & 3.63 & -- & -- & -- & -- \\
 Transolver-ProbConserv & 779K & 4.77 & 54K & 3.80 & -- & -- & -- & -- \\
 FluxFNO (Scalar FV) & 1.69M & 3.00 & 1.78M & 2.46 & -- & -- & -- & -- \\
 FluxFNO + Zalesak & 1.69M & 3.18 & -- & -- & -- & -- & -- & -- \\
 FNO-PR + MeanProj & 1.70M & 4.07 & 1.79M & 3.52 & -- & -- & -- & -- \\
-DiffeoFNO-PR & 1.72M & 3.69 & 1.05M & 5.17 & 1.95M & 4.16 & 984K & 6.01 \\
-FNO-PriorResidual & 1.69M & 2.68 & 1.78M & 2.28 & 1.91M & 2.09 & 965K & 2.98 \\
-Transolver-PR & 766K & 2.95 & 51K & 2.48 & 993K & 2.55 & 448K & 3.75 \\
-APHYNITY-FullPrior & 1.28M & 2.48 & 1.78M & 3.73 & 1.50M & 1.87 & 734K & 2.60 \\
+DiffeoFNO-PR & 1.72M & 3.69 & 1.05M & 5.17 & 1.95M & 4.16 & 984K & 3.58 \\
+FNO-PriorResidual & 1.69M & 2.68 & 1.78M & 2.28 & 1.91M & 2.09 & 965K & 1.81 \\
+Transolver-PR & 766K & 2.95 & 51K & 2.48 & 993K & 2.55 & 448K & 2.78 \\
+APHYNITY-FullPrior & 1.28M & 2.48 & 1.78M & 3.73 & 1.50M & 1.87 & 734K & 2.63 \\
 DeepONet-PR & 539K & 1.87 & 63K & 1.40 & -- & -- & -- & -- \\
-Abl. Prior-ProbConserv & 1.70M & 4.38 & 1.79M & 3.67 & 1.93M & 4.85 & 977K & 7.57 \\
-Abl. Pure-$H^{-1}$ & 1.70M & 10.60 & 1.79M & 20.52 & 1.93M & 6.31 & 977K & 11.60 \\
+Abl. Prior-ProbConserv & 1.70M & 4.38 & 1.79M & 3.67 & 1.93M & 4.85 & 977K & 4.46 \\
+Abl. Pure-$H^{-1}$ & 1.70M & 10.60 & 1.79M & 20.52 & 1.93M & 6.31 & 977K & 6.62 \\
 \bottomrule
 \end{tabular}%
 }

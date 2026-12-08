@@ -127,15 +127,24 @@ def audit_all() -> int:
             and t6["sigma_post_matrix_err"] < 1e-12
             and t6["a2_cons_nullspace_var"] < 1e-15
             and t6["a2_coord_to_density_err"] < 1e-14
+            and t6.get("a2_singleton_n1_density_var", 1.0) == 0.0
+            and t6.get("loewner_min_eig_ppc_minus_hdiv", -1.0) > -1e-12
+            and t6.get("loewner_min_eig_pc_minus_ppc", -1.0) > -1e-12
             and t6["loewner_min_eig_pc_minus_hdiv"] > -1e-12
             and t6["conformal_90_hdiv_wiener"]["mean_width"] < t6["conformal_90_probconserv"]["mean_width"]
             and t6["conformal_90_traj_rms_hdiv_wiener"]["rms_mean_width"] < t6["conformal_90_traj_rms_probconserv"]["rms_mean_width"]
             and t6["a9_tiny_n4_returns_invalid"] is True
+            and t6.get("a9_zero_n0_returns_invalid") is True
             and max(t6["a10_codex_pcg_rel_residuals"]) <= 1e-8
+            and max(t6.get("a10_codex_32_64_max_rel_residuals", [1.0])) <= 1e-8
             and t6["zalesak_1d_cons_err"] < 1e-15
             and t6["implicit_adjoint_gradcheck_1d_and_2d_passed"] is True,
-            f"Thm 6 + A2/A9/A10 Takahashi, nullspace, traj-conformal, 1e15 PCG ({max(t6['a10_codex_pcg_rel_residuals']):.2e}), Zalesak & gradcheck PASS",
+            f"Thm 6 + A2/A9/A10 Takahashi, nullspace, N=1 zero var, 4-stage Loewner, traj-conformal, 16/32/64 PCG ({max(t6.get('a10_codex_32_64_max_rel_residuals',[1.0])):.2e}), Zalesak & gradcheck PASS",
         )
+        # Verify reproduce_all.py PDEBench CLI routes use --out and space-separated tasks
+        rep_src = (ROOT / "reproduce_all.py").read_text(encoding="utf-8")
+        check("--out_json" not in rep_src.split("if args.pdebench:")[1] and '"burgers,advection,1d_cfd,diffsorp"' not in rep_src,
+              "reproduce_all.py PDEBench CLI flags match real argparse parsers (--out & space-separated --tasks)")
 
     # 2. Official PDEBench 1D v6.1 (4 tasks)
     p1_p = RES / "official_pdebench_1d_v60_report.json"

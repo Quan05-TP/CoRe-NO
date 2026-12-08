@@ -118,16 +118,18 @@ def test_a6_flux_fno_periodic_constant_flux_zero_divergence():
         if hasattr(m, "flux_proj"):
             with torch.no_grad():
                 m.flux_proj.bias.fill_(2.5)  # constant nonzero flux!
-        out = m(f_seq, s_inv, support_vec=sup_tr[:B], phys_grid=pg64, s_query=q1024)
-        # 1. Exact coarse64 trapezoidal conservation AND exact periodicity u[:, 0] == u[:, 63]
-        assert (w_trap * (out["u_grid"] - p64)).sum(dim=-1).abs().max().item() < 1e-13
-        assert (out["u_grid"][:, 0] - out["u_grid"][:, -1]).abs().max().item() < 1e-13
-        # 2. Exact fine1024 periodic ring conservation (< 1e-13 — kills v6.0 1e-4 bug!)
-        assert (out["u_query"] - p1024).mean(dim=-1).abs().max().item() < 1e-13
-        # 3. Constant flux on FluxFNO produces ZERO boundary spikes on coarse64 & fine1024!
-        if mname == "FluxFNO_PriorResidual":
-            assert (out["u_grid"] - p64).abs().max().item() < 1e-13
-            assert (out["u_query"] - p1024).abs().max().item() < 1e-13
+        # Test BOTH quad_weights=None AND explicit trapezoidal quad_weights (fixes Codex v6.1 A6!)
+        for qw in (None, w_trap.expand(B, -1)):
+            out = m(f_seq, s_inv, support_vec=sup_tr[:B], phys_grid=pg64, s_query=q1024, quad_weights=qw)
+            # 1. Exact coarse64 trapezoidal conservation AND exact periodicity u[:, 0] == u[:, 63]
+            assert (w_trap * (out["u_grid"] - p64)).sum(dim=-1).abs().max().item() < 1e-13
+            assert (out["u_grid"][:, 0] - out["u_grid"][:, -1]).abs().max().item() < 1e-13
+            # 2. Exact fine1024 periodic ring conservation (< 1e-13 — kills v6.0 1e-4 bug!)
+            assert (out["u_query"] - p1024).mean(dim=-1).abs().max().item() < 1e-13
+            # 3. Constant flux on FluxFNO produces ZERO boundary spikes on coarse64 & fine1024!
+            if mname == "FluxFNO_PriorResidual":
+                assert (out["u_grid"] - p64).abs().max().item() < 1e-13
+                assert (out["u_query"] - p1024).abs().max().item() < 1e-13
 
 
 def test_2d_sh_fno_and_transolver_periodic_and_neumann_invariants():
@@ -183,3 +185,40 @@ def test_2d_sh_fno_and_transolver_periodic_and_neumann_invariants():
     m2_ep.fit_support_and_stats(torch.randn(32, sd, dtype=torch.float64), sup_tr)
     cal2_ep = calibrate_hdiv_2d(m2_ep, val_b)
     assert cal2_ep["tau_ood"] == 0.0 and float(m2_ep.tau_ood.item()) == 0.0
+
+
+def test_reproduce_all_cli_parsers():
+    """Verify every PDE reproduction route built by reproduce_all.py parses cleanly against real argparse parsers!"""
+    import ast
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    src = (root / "reproduce_all.py").read_text(encoding="utf-8")
+    assert "--out_json" not in src.split("if args.pdebench:")[1], "PDEBench routes must pass --out, not --out_json!"
+    assert '"burgers,advection,1d_cfd,diffsorp"' not in src, "1D --tasks must be space-separated tokens!"
+
+    # Replay all 4 PDE commands through the real runners' argparse via --help / dry parse check
+    for script, argv in [
+        ("pdebench_official/run_pdebench_1d_v60.py",
+         ["--tasks", "burgers", "advection", "1d_cfd", "diffsorp", "--data_dir", "/tmp/d", "--n_steps", "1600", "--batch_size", "256", "--out", "/tmp/o.json"]),
+        ("pdebench_official/run_pdebench_2d_v60.py",
+         ["--task", "2D_ConsVortex", "--n_steps", "1200", "--batch_size", "64", "--out", "/tmp/o.json"]),
+        ("pdebench_official/run_pdebench_2d_v60.py",
+         ["--task", "2D_rdb", "--h5_path", "/tmp/r.h5", "--n_steps", "1200", "--batch_size", "64", "--out", "/tmp/o.json"]),
+        ("pdebench_official/run_pdebench_2d_v60.py",
+         ["--task", "2D_diffreact", "--h5_path", "/tmp/dr.h5", "--n_steps", "1200", "--batch_size", "64", "--out", "/tmp/o.json"]),
+    ]:
+        code = (
+            "import sys, argparse, runpy\n"
+            "orig = argparse.ArgumentParser.parse_args\n"
+            "def _p(self, args=None, namespace=None):\n"
+            f"    ns = orig(self, {argv!r}, namespace)\n"
+            "    print('PARSED_OK')\n"
+            "    sys.exit(0)\n"
+            "argparse.ArgumentParser.parse_args = _p\n"
+            f"runpy.run_path({str(root / script)!r}, run_name='__main__')\n"
+        )
+        r = subprocess.run([sys.executable, "-c", code], cwd=str(root), capture_output=True, text=True)
+        assert r.returncode == 0 and "PARSED_OK" in r.stdout, f"{script} failed: {r.stderr}"
