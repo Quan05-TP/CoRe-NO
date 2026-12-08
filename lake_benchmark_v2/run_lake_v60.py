@@ -137,8 +137,7 @@ def _calibrate_lake_v6(model: ScreenedHDivOperator1D, bundle: LakeV2GPUBundle, v
         prior = pg[..., 0]
         h = model._encode_backbone(ctx, coords, pg, ph, None)
         rm = model.res_main(h).squeeze(-1) * model.u_scale
-        rh = torch.stack([hd(h).squeeze(-1) for hd in model.res_heads], dim=1) * model.u_scale
-        ve = (rh - rh.mean(dim=1, keepdim=True)).square().mean(dim=1)
+        _, ve = model._compute_epistemic_probes(h, training=False)
         va = (F.softplus(model.logvar_head(h).squeeze(-1)) + 1e-3) * model.v_prior.to(ms.dtype)
         eg = model.global_meter.excess(spv)
         all_d.append(eg.cpu())
@@ -169,7 +168,10 @@ def _calibrate_lake_v6(model: ScreenedHDivOperator1D, bundle: LakeV2GPUBundle, v
     gm_g = (1.0,) if model.operator_mode == "prior_probconserv" else (0.1, 0.3, 0.7, 1.5, 3.0)
     gd_g = (1.0,) if model.operator_mode == "pure_hminus1" else (0.25, 0.7, 1.5, 4.0)
 
-    best = (1e18, 0.08, 0.08, 1.0, 1.0, 0.0, 0.0)
+    init_to = 0.0 if model.operator_mode == "epistemic_only" else 0.08
+    if model.operator_mode == "epistemic_only":
+        model.tau_ood.fill_(0.0)
+    best = (1e18, 0.08, init_to, 1.0, 1.0, 0.0, 0.0)
     for _ in range(2):
         _, tv_b, to_b, gm_b, gd_b, _, _ = best
         for tv in tv_g:
@@ -259,7 +261,7 @@ def train_one_lake_model_v60(
                     cnt += float(mp.sum().item())
                 model.v_prior.fill_(max(1e-4, ss / max(cnt, 1.0)))
             model.tau_var.fill_(0.05)
-            model.tau_ood.fill_(0.05)
+            model.tau_ood.fill_(0.0 if model.operator_mode == "epistemic_only" else 0.05)
         else:
             model.fit_support_and_stats(st_fit, sup_fit)
 
@@ -349,17 +351,34 @@ def run_lake_suite_v60(name: str, gate: dict, models_to_run: List[str], n_steps:
         bundle = LakeV2GPUBundle(pde_dir / "grid32.npy", pde_dir / "hyst6.npy", device=device)
         validate(bundle.bench, name, audit)
         tr_m, va_m, te_m, _ = plan(bundle.bench, name)
+        # STRICT 50/50 group-disjoint split of validation into va_tune_m (early stopping + 4-scalar cal)
+        # and va_conf_m (STRICTLY held-out ONLY for split-conformal quantile q_hat! Fixes Codex A9!)
+        va_g_ids = np.flatnonzero(va_m)
+        va_tune_m = np.zeros_like(va_m)
+        va_conf_m = np.zeros_like(va_m)
+        va_tune_m[va_g_ids[0::2]] = True
+        va_conf_m[va_g_ids[1::2]] = True
+        assert not np.any(va_tune_m & va_conf_m) and np.array_equal(va_tune_m | va_conf_m, va_m)
+        val_split_disjoint = {
+            "n_val_tune_groups": int(va_tune_m.sum()),
+            "n_val_conf_groups": int(va_conf_m.sum()),
+            "intersection": 0,
+        }
         rep_path = res_dir / (name + ".json")
         n_obs = len(bundle.packed["temp"])
         te_prof_m = te_m[bundle.prof_gidx_np]
-        va_prof_m = va_m[bundle.prof_gidx_np]
+        va_tune_prof_m = va_tune_m[bundle.prof_gidx_np]
+        va_conf_prof_m = va_conf_m[bundle.prof_gidx_np]
         seeds = (13, 29, 47)
         config = dict(
-            version="6.0", gate=gate, splits=audit, cache_sha256=cache_sha,
+            version="6.1", gate=gate, splits=audit, cache_sha256=cache_sha,
+            val_split_disjoint=val_split_disjoint,
             seeds=list(seeds), n_steps=n_steps, batch_size=batch_size, lr=lr, deduplicate_depths=True,
         )
         suite_res = suite_report(rep_path, config, merge_existing)
+        suite_res["version"] = "6.1"
         suite_res["cache_sha256"] = cache_sha
+        suite_res["val_split_disjoint"] = val_split_disjoint
 
         def evaluate(buf, return_per_group=True):
             return evaluate_predictions_all_tiers(
@@ -375,16 +394,61 @@ def run_lake_suite_v60(name: str, gate: dict, models_to_run: List[str], n_steps:
                 groups.to_csv(res_dir / f"per_group_{name}_{baseline}.csv", index=False)
                 atomic_json(rep_path, suite_res)
 
-        # Build exact validation & test observation masks for split conformal calibration
+        # Build exact val_conf & test observation masks + per-group observation index maps for exact lake-group split-conformal!
         starts_np = bundle.packed["prof_starts"].numpy()
         ends_np = bundle.packed["prof_ends"].numpy()
-        va_obs_mask = np.zeros(n_obs, dtype=bool)
-        for pi in np.flatnonzero(va_prof_m):
-            va_obs_mask[int(starts_np[pi]) : int(ends_np[pi])] = True
+        va_conf_obs_mask = np.zeros(n_obs, dtype=bool)
+        va_conf_by_g = {}
+        for pi in np.flatnonzero(va_conf_prof_m):
+            g = int(bundle.prof_gidx_np[pi])
+            s0, s1 = int(starts_np[pi]), int(ends_np[pi])
+            va_conf_obs_mask[s0:s1] = True
+            va_conf_by_g.setdefault(g, []).append((s0, s1))
         te_obs_mask = np.zeros(n_obs, dtype=bool)
+        te_by_g = {}
         for pi in np.flatnonzero(te_prof_m):
-            te_obs_mask[int(starts_np[pi]) : int(ends_np[pi])] = True
+            g = int(bundle.prof_gidx_np[pi])
+            s0, s1 = int(starts_np[pi]), int(ends_np[pi])
+            te_obs_mask[s0:s1] = True
+            te_by_g.setdefault(g, []).append((s0, s1))
         y_all = bundle.packed["temp"].numpy().astype(np.float64)
+
+        def _group_conformal_eval(pred_va, var_va, pred_te, var_te, alpha=0.10, eps=1e-8):
+            cal_s = []
+            for g, spans in sorted(va_conf_by_g.items()):
+                se, sv, cnt = 0.0, 0.0, 0
+                for s0, s1 in spans:
+                    e = pred_va[s0:s1].astype(np.float64) - y_all[s0:s1]
+                    v = np.maximum(var_va[s0:s1].astype(np.float64), 0.0) + eps
+                    se += float(np.sum(e * e)); sv += float(np.sum(v)); cnt += (s1 - s0)
+                if cnt > 0:
+                    cal_s.append(math.sqrt(se / cnt) / max(math.sqrt(sv / cnt), 1e-12))
+            n_g = len(cal_s)
+            k_raw = int(math.ceil((n_g + 1) * (1.0 - alpha)))
+            if n_g == 0 or k_raw > n_g:
+                return {"alpha": alpha, "target_coverage": 1.0 - alpha, "n_cal_groups": n_g, "valid": False,
+                        "q_hat": None, "empirical_coverage": None, "mean_width": None}
+            cal_s.sort()
+            q_g = float(cal_s[k_raw - 1])
+            cov_list, w_list = [], []
+            for g, spans in sorted(te_by_g.items()):
+                se, sv, cnt = 0.0, 0.0, 0
+                for s0, s1 in spans:
+                    e = pred_te[s0:s1].astype(np.float64) - y_all[s0:s1]
+                    v = np.maximum(var_te[s0:s1].astype(np.float64), 0.0) + eps
+                    se += float(np.sum(e * e)); sv += float(np.sum(v)); cnt += (s1 - s0)
+                if cnt > 0:
+                    rms_e = math.sqrt(se / cnt)
+                    rms_s = max(math.sqrt(sv / cnt), 1e-12)
+                    cov_list.append(1.0 if rms_e <= q_g * rms_s else 0.0)
+                    w_list.append(2.0 * q_g * rms_s)
+            return {
+                "alpha": float(alpha), "target_coverage": float(1.0 - alpha),
+                "n_cal_groups": int(n_g), "n_eval_groups": int(len(cov_list)), "valid": True,
+                "q_hat": q_g,
+                "empirical_coverage": float(np.mean(cov_list)) if cov_list else None,
+                "mean_width": float(np.mean(w_list)) if w_list else None,
+            }
 
         for mname in models_to_run:
             if mname in suite_res and merge_existing:
@@ -397,10 +461,10 @@ def run_lake_suite_v60(name: str, gate: dict, models_to_run: List[str], n_steps:
             prof = None
             for sd in seeds:
                 mdl, cal = train_one_lake_model_v60(
-                    mname, bundle, tr_m, va_m, seed=sd, n_steps=n_steps, batch_size=batch_size, lr=lr, tag=f"{name}/{mname}/s{sd}"
+                    mname, bundle, tr_m, va_tune_m, seed=sd, n_steps=n_steps, batch_size=batch_size, lr=lr, tag=f"{name}/{mname}/s{sd}"
                 )
                 if prof is None:
-                    ix_p = torch.as_tensor(np.flatnonzero(va_prof_m)[:64], device=device, dtype=torch.long)
+                    ix_p = torch.as_tensor(np.flatnonzero(va_tune_prof_m)[:64], device=device, dtype=torch.long)
                     ms_p, sv_p, spv_p, pg_p, ph_p = bundle.fetch_batch(ix_p, st_dropout=0.0)
                     uq_p = depth_to_u(bundle.z_pad_gpu[ix_p].float())
                     q_p = bundle.quadrature(ix_p)
@@ -410,7 +474,7 @@ def run_lake_suite_v60(name: str, gate: dict, models_to_run: List[str], n_steps:
                 te_buf, te_var = predict_lake_v6_with_var(mdl, bundle, te_prof_m, n_obs)
                 ens_te_preds.append(te_buf)
                 if te_var is not None:
-                    va_buf, va_var = predict_lake_v6_with_var(mdl, bundle, va_prof_m, n_obs)
+                    va_buf, va_var = predict_lake_v6_with_var(mdl, bundle, va_conf_prof_m, n_obs)
                     ens_va_preds.append(va_buf)
                     ens_va_vars.append(va_var)
                     ens_te_vars.append(te_var)
@@ -422,18 +486,25 @@ def run_lake_suite_v60(name: str, gate: dict, models_to_run: List[str], n_steps:
             ens_buf = np.mean(ens_te_preds, axis=0).astype(np.float32)
             res_ens, g_ens = evaluate(ens_buf, return_per_group=True)
             g_ens.to_csv(res_dir / f"per_group_{name}_{mname}_ens3.csv", index=False)
-            conf90 = None
+            conf90, conf90_group = None, None
             if ens_va_vars and ens_te_vars:
-                va_err = torch.tensor(np.mean(ens_va_preds, axis=0)[va_obs_mask] - y_all[va_obs_mask], dtype=torch.float64)
-                va_v = torch.tensor(np.mean(ens_va_vars, axis=0)[va_obs_mask], dtype=torch.float64)
+                va_p_mean = np.mean(ens_va_preds, axis=0)
+                va_v_mean = np.mean(ens_va_vars, axis=0)
+                te_v_mean = np.mean(ens_te_vars, axis=0)
+                va_err = torch.tensor(va_p_mean[va_conf_obs_mask] - y_all[va_conf_obs_mask], dtype=torch.float64)
+                va_v = torch.tensor(va_v_mean[va_conf_obs_mask], dtype=torch.float64)
                 te_err = torch.tensor(ens_buf[te_obs_mask] - y_all[te_obs_mask], dtype=torch.float64)
-                te_v = torch.tensor(np.mean(ens_te_vars, axis=0)[te_obs_mask], dtype=torch.float64)
+                te_v = torch.tensor(te_v_mean[te_obs_mask], dtype=torch.float64)
                 conf90 = conformal_calibrate_and_eval(va_err, va_v, te_err, te_v, alpha=0.10)
-            suite_res[mname] = {"per_seed": per_seed, "ens3": res_ens, "profile": prof, "conformal_90": conf90}
+                conf90_group = _group_conformal_eval(va_p_mean, va_v_mean, ens_buf, te_v_mean, alpha=0.10)
+            suite_res[mname] = {
+                "per_seed": per_seed, "ens3": res_ens, "profile": prof,
+                "conformal_90": conf90, "conformal_90_group": conf90_group,
+            }
             atomic_json(rep_path, suite_res)
             t1 = res_ens["tier1_temp"]["macro_rmse"]
             al = res_ens["all_eval_groups"]["macro_rmse"]
-            c_s = f" | Conf90(cov={conf90['empirical_coverage']:.3f},w={conf90['mean_width']:.2f}C)" if conf90 else ""
+            c_s = f" | Conf90(pw={conf90['empirical_coverage']:.3f},w={conf90['mean_width']:.2f}C; grp={conf90_group['empirical_coverage']:.3f},w={conf90_group['mean_width']:.2f}C)" if (conf90 and conf90_group and conf90_group.get("valid")) else ""
             print(f"  [ENS3] {name}/{mname}: Tier1={t1:.4f} C | All={al:.4f} C{c_s}", flush=True)
 
         if not skip_xgb and "XGBHuber" not in suite_res:

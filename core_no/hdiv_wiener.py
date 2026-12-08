@@ -1,40 +1,40 @@
-"""Screened H(div)-Wiener Conservative Neural Operator Core (CoRe-NO v6.0).
+"""Dual Flux-Prior Screened H(div)-Wiener Conservative Neural Operator Core (CoRe-NO v6.1).
 
 Unified Variational Formulation on ANY weighted graph G = (V, E, W) (1D/2D, periodic/Neumann,
 non-uniform quadrature, or masked domains with arbitrary interior zero-weight holes):
 
-  Given a physical prior p, an arbitrary neural operator prediction mu = p + r with predictive
-  variance field Sigma_theta = diag(sigma_i^2) > 0, local state discrepancy prior D_u = diag(d_{u,i}) > 0,
-  edge transport mobility D_s = diag(s_e^2) >= 0, and optional open-boundary/source variance D_b >= 0
-  (D_b === 0 identically on closed conservation laws), the Screened H(div)-Wiener operator solves:
+  Convention (100% aligned across code, proofs, and manuscript):
+    - Oriented incidence / forward difference: (D psi)_e = psi_{v(e)} - psi_{u(e)}
+    - Weighted inflow-minus-outflow divergence: B = +W^{-1} D^T on active cells (w_i > 0), 0 on holes (w_i = 0)
+      so 1_C^T W B J = (D 1_C)^T J === 0 identically on EVERY connected active component C!
 
-      min_{J, S}  0.5 ||B J + S - r||_{W Sigma_theta^{-1}}^2
-                + 0.5 ||B J + S||_{W D_u^{-1}}^2
-                + 0.5 ||J||_{D_s^{-1}}^2
-                + 0.5 ||S||_{W D_b^{-1}}^2,
+  Given physical prior p, state residual r_theta, optional flux prior j_0 = Lambda_f J_theta,
+  strictly positive variance density Sigma_theta = diag(sigma_i^2) > 0 (finite-volume cell-average
+  noise Cov(eps) = Sigma_theta W^{-1}), prior discrepancy variance D_u = diag(d_{u,i}) > 0,
+  edge mobility D_s = diag(s_e) >= 0, and open-source variance D_b = diag(d_{b,i}) >= 0
+  (with S_i === 0 imposed on {i : d_{b,i} = 0}), we solve:
 
-  whose unique exact global minimizer satisfies ONE symmetric positive-definite (SPD) linear system:
+      min_{J, S : S_i=0 if d_{b,i}=0}
+            0.5 ||B J + S - r_theta||_{W Sigma_theta^{-1}}^2
+          + 0.5 ||B J + S||_{W D_u^{-1}}^2
+          + 0.5 ||J - j_0||_{D_s^{-1}}^2
+          + 0.5 sum_{d_{b,i}>0} w_i d_{b,i}^{-1} S_i^2.
 
-      M psi* = W Lambda_loc r,     M = W (Sigma_eff + D_b) + D^T D_s D,
-      u_hat* = p + (W^{-1} D^T D_s D + D_b) psi* = p + Lambda_loc r - Sigma_eff psi*,
+  By exact Fenchel-Rockafellar duality (with B = +W^{-1} D^T), the unique global minimizer satisfies
+  ONE sparse symmetric positive-definite (SPD) linear system:
+
+      A psi* = W Lambda_loc r_theta - D^T j_0,     A = W (Sigma_eff + D_b) + D^T D_s D,
+      J* = j_0 + D_s D psi*,     S* = D_b psi*,
+      u_hat* = p + B J* + S* = p + Lambda_loc r_theta - Sigma_eff psi*,
 
   where Lambda_loc = D_u (D_u + Sigma_theta)^{-1}, Sigma_eff = (D_u^{-1} + Sigma_theta^{-1})^{-1}.
 
-Exact Mathematical Guarantees (zero hidden assumptions, zero counterexamples):
-  1. Exact weighted-graph conservation <u_hat* - p, 1>_W === 0 for closed systems (D_b === 0),
-     INCLUDING arbitrary non-uniform weights, periodic seams, and interior zero-weight holes.
-  2. Exact ProbConserv (Hansen et al., ICML 2023; Mouli et al., ICML 2024) degenerate limit
-     as (D_u, D_s) -> (inf, inf), while finite mobility D_s < inf induces Combes-Thomas exponential
-     spatial localization curing ProbConserv's non-local mass teleportation.
-  3. Exact State-Space L2_w Bayes / Minimax risk dominance over ProbConserv, Prior-ProbConserv,
-     optimal scalar shrinkage, pure physics prior, and unconstrained neural operators.
-  4. Exact resolution-independent uniform far-OOD prior fallback (||u_hat* - p||_W -> 0 uniformly
-     across all mesh sizes N -> inf and unbounded priors/residuals).
-  5. Exact O(h^2) convergence to the continuous screened elliptic Green's operator as h -> 0.
-  6. Exact posterior covariance Sigma_post = Sigma_eff W^{-1} - Sigma_eff M^{-1} Sigma_eff
-     (strictly tighter in Loewner order than ProbConserv and unconstrained variance) with exact
-     O(N) Takahasi diagonal computation in 1D for distribution-free conformal uncertainty bands.
-  7. Exact O(1)-memory implicit adjoint backpropagation (verified by fp64 torch.autograd.gradcheck).
+  Under the finite-volume Gaussian model Cov(eps) = Sigma_theta W^{-1}, the exact coordinate posterior
+  covariance is:
+      Sigma_post^{coord} = Sigma_eff W^{-1} - Sigma_eff A^{-1} Sigma_eff
+  satisfying 1_C^T W Sigma_post^{coord} W 1_C === 0 identically on every closed component C,
+  and its volume-normalized density W Sigma_post^{coord} has exact diagonal:
+      v_post = Sigma_eff - W Sigma_eff^2 diag(A^{-1})  (same pointwise units as Sigma_theta).
 """
 from __future__ import annotations
 from typing import Optional, Tuple
@@ -45,15 +45,12 @@ import torch.nn.functional as F
 
 
 # ==============================================================================
-# 1. EXACT 1D SPD TRIDIAGONAL / PERIODIC SOLVER + IMPLICIT ADJOINT + TAKAHASI O(N)
+# 1. EXACT 1D SPD TRIDIAGONAL / PERIODIC SOLVER + IMPLICIT ADJOINT + TAKAHASHI O(N)
 # ==============================================================================
 
 @torch.jit.script
 def _thomas_solve(a: torch.Tensor, b: torch.Tensor, c: torch.Tensor, rhs: torch.Tensor) -> torch.Tensor:
-    """Exact O(N) JIT-compiled batched Thomas algorithm for strictly diagonally dominant SPD tridiagonal system:
-       a[i]*x[i-1] + b[i]*x[i] + c[i]*x[i+1] = rhs[i], i = 0..N-1.
-    Shapes: a, b, c, rhs: (..., N). Exact to fp64 machine precision!
-    """
+    """Exact O(N) JIT-compiled batched Thomas algorithm for SPD tridiagonal system."""
     N = b.shape[-1]
     c_p: list[torch.Tensor] = []
     d_p: list[torch.Tensor] = []
@@ -75,10 +72,7 @@ def _thomas_solve(a: torch.Tensor, b: torch.Tensor, c: torch.Tensor, rhs: torch.
 
 @torch.jit.script
 def _tridiag_inv_diag_sym(b: torch.Tensor, off: torch.Tensor) -> torch.Tensor:
-    """Exact O(N) JIT-compiled diagonal of T^{-1} for symmetric SPD tridiagonal matrix T
-       with diagonal b (..., N) and sub/super-diagonal off (..., N-1),
-       via forward & backward Schur complement recursions (Takahasi / Meurant).
-    """
+    """Exact O(N) Takahashi / Meurant selected inversion for diag(T^{-1}) of SPD tridiagonal T."""
     N = b.shape[-1]
     if N == 1:
         return 1.0 / b.clamp_min(1e-30)
@@ -102,7 +96,7 @@ def _tridiag_inv_diag_sym(b: torch.Tensor, off: torch.Tensor) -> torch.Tensor:
 
 
 def _solve_1d_spd(diag_node: torch.Tensor, se: torch.Tensor, rhs: torch.Tensor, periodic: bool) -> torch.Tensor:
-    """Solve M psi = rhs where M = diag(diag_node) + D^T diag(se) D is symmetric SPD."""
+    """Solve A psi = rhs where A = diag(diag_node) + D^T diag(se) D is symmetric SPD."""
     N = diag_node.shape[-1]
     if N == 1:
         return rhs / diag_node.clamp_min(1e-30)
@@ -113,7 +107,6 @@ def _solve_1d_spd(diag_node: torch.Tensor, se: torch.Tensor, rhs: torch.Tensor, 
         diag = diag_node + se_r + se_l
         return _thomas_solve(-se_l, diag, -se_r, rhs)
 
-    # Periodic: M = T_open + s_wrap * z z^T, z = e_0 - e_{N-1}, T_open strictly SPD!
     s_wrap = se[..., N - 1]
     se_int = se[..., :-1]
     z0 = torch.zeros_like(se[..., :1])
@@ -131,7 +124,7 @@ def _solve_1d_spd(diag_node: torch.Tensor, se: torch.Tensor, rhs: torch.Tensor, 
 
 
 def _inv_diag_1d_spd(diag_node: torch.Tensor, se: torch.Tensor, periodic: bool) -> torch.Tensor:
-    """Exact O(N) diagonal of M^{-1} where M = diag(diag_node) + D^T diag(se) D."""
+    """Exact O(N) diagonal of A^{-1} where A = diag(diag_node) + D^T diag(se) D."""
     N = diag_node.shape[-1]
     if N == 1:
         return 1.0 / diag_node.clamp_min(1e-30)
@@ -139,7 +132,6 @@ def _inv_diag_1d_spd(diag_node: torch.Tensor, se: torch.Tensor, periodic: bool) 
         z0 = torch.zeros_like(se[..., :1])
         diag = diag_node + torch.cat([se, z0], dim=-1) + torch.cat([z0, se], dim=-1)
         return _tridiag_inv_diag_sym(diag, -se)
-    # Periodic: Sherman-Morrison exact rank-1 update on T_open^{-1} diagonal!
     s_wrap = se[..., N - 1]
     se_int = se[..., :-1]
     z0 = torch.zeros_like(se[..., :1])
@@ -157,7 +149,7 @@ def _inv_diag_1d_spd(diag_node: torch.Tensor, se: torch.Tensor, periodic: bool) 
 
 
 class _SPD1DSolveFn(torch.autograd.Function):
-    """Exact O(1)-memory implicit differentiation for M(diag_node, se) psi = rhs."""
+    """Exact implicit differentiation for A(diag_node, se) psi = rhs (O(1) in iterations, O(N) in state)."""
     @staticmethod
     def forward(ctx, diag_node: torch.Tensor, se: torch.Tensor, rhs: torch.Tensor, periodic: bool):
         psi = _solve_1d_spd(diag_node, se, rhs, periodic=periodic)
@@ -169,16 +161,20 @@ class _SPD1DSolveFn(torch.autograd.Function):
     def backward(ctx, grad_psi: torch.Tensor):
         diag_node, se, psi = ctx.saved_tensors
         periodic = ctx.periodic
+        N = diag_node.shape[-1]
         v = _solve_1d_spd(diag_node, se, grad_psi, periodic=periodic)
         grad_rhs = v
         grad_diag_node = -v * psi
-        if periodic:
+        if N == 1 and not periodic:
+            grad_se = torch.zeros_like(se)
+        elif periodic:
             dv = torch.roll(v, shifts=-1, dims=-1) - v
             dpsi = torch.roll(psi, shifts=-1, dims=-1) - psi
+            grad_se = -dv * dpsi
         else:
             dv = v[..., 1:] - v[..., :-1]
             dpsi = psi[..., 1:] - psi[..., :-1]
-        grad_se = -dv * dpsi
+            grad_se = -dv * dpsi
         return grad_diag_node, grad_se, grad_rhs, None
 
 
@@ -192,32 +188,18 @@ def hdiv_wiener_1d(
     periodic: bool = False,
     return_post_diag: bool = False,
     j0: Optional[torch.Tensor] = None,
+    coord_post_units: bool = False,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
-    """Exact 1D Screened H(div)-Wiener Conservative Operator on ANY weighted graph.
+    """Exact 1D Dual Flux-Prior Screened H(div)-Wiener Conservative Operator on ANY weighted graph.
 
-    Args:
-      r:        (..., N) neural residual mu - p
-      sigma2:   (..., N) strictly positive predictive variance > 0
-      du:       (..., N) strictly positive state prior variance > 0
-      s2_edge:  (..., N-1) nonperiodic or (..., N) periodic edge mobility >= 0
-      w:        (..., N) non-negative quadrature weights (may contain interior 0 holes!)
-      db:       (..., N) optional open boundary/source variance >= 0 (None -> exact closed conservation)
-      periodic: periodic ring topology if True, else Neumann path graph
-      return_post_diag: also return exact O(N) posterior diagonal variance (in node-state units)
-
-    Returns:
-      delta_u:  (..., N) conservative (or open-balanced) correction u_hat - p
-      psi:      (..., N) dual potential
-      J:        (..., N-1) or (..., N) exact antisymmetric edge flux
-      post_var: (..., N) exact diag(Sigma_post) * w  (node-scale variance) if return_post_diag else None
+    Supports N >= 1 (including singleton N=1 Neumann graphs!), non-uniform quadrature w,
+    interior zero-weight holes (conserving each connected active component separately), and periodicity.
     """
     N = r.shape[-1]
-    # Always solve SPD linear system in float64 to prevent fp32 tridiagonal cancellation
-    # when w * sig_eff << s2_edge and to guarantee exact machine-precision conservation!
     dt = torch.float64
     rd = r.to(dt)
-    sig = sigma2.to(dt).clamp_min(1e-10)
-    du_d = du.to(dt).clamp_min(1e-10)
+    sig = sigma2.to(dt).clamp_min(1e-30)
+    du_d = du.to(dt).clamp_min(1e-30)
     se_in = s2_edge.to(dt).clamp_min(0.0)
     if w is None:
         wd = torch.full_like(rd, 1.0 / float(N))
@@ -226,8 +208,9 @@ def hdiv_wiener_1d(
     active = (wd > 0).to(dt)
     db_d = torch.zeros_like(rd) if db is None else db.to(dt).clamp_min(0.0)
 
-    # Zero mobility on any edge touching an inactive (zero-weight) node -> exact conservation with holes!
-    if periodic:
+    if N == 1 and not periodic:
+        edge_mask = torch.zeros_like(se_in)
+    elif periodic:
         edge_mask = active * torch.roll(active, shifts=-1, dims=-1)
     else:
         edge_mask = active[..., :-1] * active[..., 1:]
@@ -237,23 +220,26 @@ def hdiv_wiener_1d(
     sig_eff = (du_d * sig) / (du_d + sig)
     diag_node = torch.where(wd > 0, wd * (sig_eff + db_d), torch.ones_like(wd))
 
-    if j0 is not None:
+    if j0 is not None and not (N == 1 and not periodic):
         j0_d = j0.to(dt) * edge_mask
         if periodic:
-            div_j0 = torch.roll(j0_d, shifts=1, dims=-1) - j0_d
+            # (D^T j0)_i = j0_{i-1} - j0_i
+            dT_j0 = torch.roll(j0_d, shifts=1, dims=-1) - j0_d
         else:
             z0_0 = torch.zeros_like(j0_d[..., :1])
-            div_j0 = torch.cat([z0_0, j0_d], dim=-1) - torch.cat([j0_d, z0_0], dim=-1)
+            dT_j0 = torch.cat([z0_0, j0_d], dim=-1) - torch.cat([j0_d, z0_0], dim=-1)
     else:
         j0_d = None
-        div_j0 = None
+        dT_j0 = None
 
-    rhs = wd * lam_loc * rd if div_j0 is None else (wd * lam_loc * rd - div_j0)
-
+    rhs = wd * lam_loc * rd if dT_j0 is None else (wd * lam_loc * rd - dT_j0)
     psi = _SPD1DSolveFn.apply(diag_node, se, rhs, periodic)
 
-    # Exact total antisymmetric edge flux J_tot = J_0 + s_e * (psi_{i+1} - psi_i)
-    if periodic:
+    # Exact total antisymmetric edge flux J* = j0 + D_s D psi*
+    if N == 1 and not periodic:
+        J = torch.zeros_like(se)
+        div_J = torch.zeros_like(rd)
+    elif periodic:
         J = se * (torch.roll(psi, shifts=-1, dims=-1) - psi)
         if j0_d is not None:
             J = J + j0_d
@@ -272,44 +258,90 @@ def hdiv_wiener_1d(
     post_var = None
     if return_post_diag:
         with torch.no_grad():
-            m_inv_diag = _inv_diag_1d_spd(diag_node.detach(), se.detach(), periodic=periodic)
-            # Exact posterior variance per unit weight (Sigma_post * W):
-            # Sigma_post_ii = sig_eff_i / w_i - sig_eff_i^2 * (M^{-1})_{ii}
-            # Scaled to node state variance units (matching sigma2): w_i * Sigma_post_ii = sig_eff_i - w_i * sig_eff_i^2 * (M^{-1})_{ii}
-            post_var = (sig_eff.detach() - wd * (sig_eff.detach() ** 2) * m_inv_diag).clamp_min(1e-12)
-            post_var = torch.where(wd > 0, post_var, torch.zeros_like(post_var)).to(r.dtype)
+            a_inv_diag = _inv_diag_1d_spd(diag_node.detach(), se.detach(), periodic=periodic)
+            if coord_post_units:
+                # Exact coordinate posterior variance: (Sigma_eff W^{-1} - Sigma_eff A^{-1} Sigma_eff)_ii
+                pv = (sig_eff.detach() / wd.clamp_min(1e-30) - (sig_eff.detach() ** 2) * a_inv_diag).clamp_min(0.0)
+            else:
+                # Exact volume-normalized density variance W Sigma_post^{coord} = Sigma_eff - W Sigma_eff^2 diag(A^{-1})
+                pv = (sig_eff.detach() - wd * (sig_eff.detach() ** 2) * a_inv_diag).clamp_min(1e-12)
+            post_var = torch.where(wd > 0, pv, torch.zeros_like(pv)).to(r.dtype)
 
     return delta_u.to(r.dtype), psi.to(r.dtype), J.to(r.dtype), post_var
 
 
 # ==============================================================================
-# 2. EXACT PROBCONSERV (ICML 2023/2024) & PRIOR-PROBCONSERV (s -> inf) CONTROLS
+# 2. EXACT COMPONENT-WISE PROBCONSERV & PRIOR-PROBCONSERV (s -> inf) CONTROLS
 # ==============================================================================
+
+def _component_sums_1d(vals: torch.Tensor, active_mask: torch.Tensor, periodic: bool = False) -> torch.Tensor:
+    """Exact connected-component sums along last axis of 1D masked graph (handles arbitrary zero holes!)."""
+    if bool(active_mask.all().item()):
+        return vals.sum(dim=-1, keepdim=True).expand_as(vals)
+    # Vectorized over arbitrary leading batch dims
+    orig_shape = vals.shape
+    N = orig_shape[-1]
+    v2 = vals.reshape(-1, N)
+    m2 = active_mask.reshape(-1, N)
+    out = torch.zeros_like(v2)
+    B_flat = v2.shape[0]
+    for b in range(B_flat):
+        mb = m2[b]
+        vb = v2[b]
+        # Find contiguous runs of active nodes
+        i = 0
+        runs = []
+        while i < N:
+            if bool(mb[i].item()):
+                j = i
+                while j < N and bool(mb[j].item()):
+                    j += 1
+                runs.append((i, j))
+                i = j
+            else:
+                i += 1
+        if periodic and len(runs) >= 2 and runs[0][0] == 0 and runs[-1][1] == N:
+            # First and last runs wrap into one connected periodic component
+            i0, j0 = runs[0]
+            i1, j1 = runs[-1]
+            s = vb[i0:j0].sum() + vb[i1:j1].sum()
+            out[b, i0:j0] = s
+            out[b, i1:j1] = s
+            runs = runs[1:-1]
+        for i0, j0 in runs:
+            out[b, i0:j0] = vb[i0:j0].sum()
+    return out.reshape(orig_shape)
+
 
 def probconserv_1d(
     r: torch.Tensor,
     sigma2: torch.Tensor,
     w: Optional[torch.Tensor] = None,
+    periodic: bool = False,
     return_post_diag: bool = False,
+    coord_post_units: bool = False,
 ) -> Tuple[torch.Tensor, Optional[torch.Tensor]]:
-    """Exact ProbConserv (Hansen et al., ICML 2023 Eq. 8; Mouli et al., ICML 2024) on closed integral <u-p, 1>_w = 0:
-       delta_u_PC = r - (<r, 1>_w / <sigma2, 1>_w) * sigma2
-       node-scale posterior variance: sigma2 - w * sigma2^2 / <sigma2, 1>_w.
+    """Exact finite-volume density-covariance ProbConserv limit (Cov(eps) = Sigma_theta W^{-1}, D_u, D_s -> inf).
+    Projects each connected active component separately (matching exact D_s -> inf limit on holed graphs!).
     """
     N = r.shape[-1]
-    dt = torch.float64 if r.dtype == torch.float64 else torch.float32
+    dt = torch.float64
     rd = r.to(dt)
     sig = sigma2.to(dt).clamp_min(1e-12)
     wd = torch.full_like(rd, 1.0 / float(N)) if w is None else w.to(dt).clamp_min(0.0)
-    active = (wd > 0).to(dt)
+    active_b = wd > 0
+    active = active_b.to(dt)
     sig_act = sig * active
-    denom = (wd * sig_act).sum(dim=-1, keepdim=True).clamp_min(1e-30)
-    num = (wd * rd).sum(dim=-1, keepdim=True)
+    denom = _component_sums_1d(wd * sig_act, active_b, periodic=periodic).clamp_min(1e-30)
+    num = _component_sums_1d(wd * rd * active, active_b, periodic=periodic)
     delta_u = active * (rd - (num / denom) * sig_act)
     post_var = None
     if return_post_diag:
-        post_var = active * (sig_act - wd * (sig_act ** 2) / denom).clamp_min(1e-12)
-        post_var = post_var.to(r.dtype)
+        if coord_post_units:
+            pv = (sig_act / wd.clamp_min(1e-30) - (sig_act ** 2) / denom).clamp_min(0.0)
+        else:
+            pv = (sig_act - wd * (sig_act ** 2) / denom).clamp_min(1e-12)
+        post_var = torch.where(active_b, pv, torch.zeros_like(pv)).to(r.dtype)
     return delta_u.to(r.dtype), post_var
 
 
@@ -319,91 +351,50 @@ def prior_probconserv_1d(
     du: torch.Tensor,
     w: Optional[torch.Tensor] = None,
     db: Optional[torch.Tensor] = None,
+    periodic: bool = False,
     return_post_diag: bool = False,
+    coord_post_units: bool = False,
 ) -> Tuple[torch.Tensor, Optional[torch.Tensor]]:
-    """Exact infinite-mobility limit (s -> inf, finite d_u) of H(div)-Wiener:
-       State-space prior-anchored ProbConserv.
+    """Exact infinite-mobility limit (D_s -> inf, finite D_u, J_theta = 0) of Screened H(div)-Wiener.
+    Enforces separate constant dual potential psi_C on every connected active component C!
     """
     N = r.shape[-1]
-    dt = torch.float64 if r.dtype == torch.float64 else torch.float32
+    dt = torch.float64
     rd = r.to(dt)
-    sig = sigma2.to(dt).clamp_min(1e-12)
-    du_d = du.to(dt).clamp_min(1e-12)
+    sig = sigma2.to(dt).clamp_min(1e-30)
+    du_d = du.to(dt).clamp_min(1e-30)
     wd = torch.full_like(rd, 1.0 / float(N)) if w is None else w.to(dt).clamp_min(0.0)
-    active = (wd > 0).to(dt)
+    active_b = wd > 0
+    active = active_b.to(dt)
     lam_loc = du_d / (du_d + sig)
     sig_eff = (du_d * sig) / (du_d + sig)
     r_loc = lam_loc * rd
-    if db is not None and float(db.max().item()) > 0.0:
-        # Open infinite-mobility limit: psi_const = <r_loc, 1>_w / <sig_eff + db, 1>_w
-        db_d = db.to(dt).clamp_min(0.0)
-        denom = (wd * (sig_eff + db_d)).sum(dim=-1, keepdim=True).clamp_min(1e-30)
-        psi_c = (wd * r_loc).sum(dim=-1, keepdim=True) / denom
-        delta_u = active * (r_loc - sig_eff * psi_c)
-        post_var = None
-        if return_post_diag:
-            post_var = active * (sig_eff - wd * (sig_eff ** 2) / denom).clamp_min(1e-12)
-            post_var = post_var.to(r.dtype)
-        return delta_u.to(r.dtype), post_var
-
-    denom = (wd * sig_eff).sum(dim=-1, keepdim=True).clamp_min(1e-30)
-    psi_c = (wd * r_loc).sum(dim=-1, keepdim=True) / denom
+    db_d = torch.zeros_like(rd) if db is None else db.to(dt).clamp_min(0.0)
+    denom = _component_sums_1d(wd * (sig_eff + db_d) * active, active_b, periodic=periodic).clamp_min(1e-30)
+    psi_c = _component_sums_1d(wd * r_loc * active, active_b, periodic=periodic) / denom
     delta_u = active * (r_loc - sig_eff * psi_c)
     post_var = None
     if return_post_diag:
-        post_var = active * (sig_eff - wd * (sig_eff ** 2) / denom).clamp_min(1e-12)
-        post_var = post_var.to(r.dtype)
+        if coord_post_units:
+            pv = (sig_eff / wd.clamp_min(1e-30) - (sig_eff ** 2) / denom).clamp_min(0.0)
+        else:
+            pv = (sig_eff - wd * (sig_eff ** 2) / denom).clamp_min(1e-12)
+        post_var = torch.where(active_b, pv, torch.zeros_like(pv)).to(r.dtype)
     return delta_u.to(r.dtype), post_var
 
 
 # ==============================================================================
-# 3. EXACT 2D MATRIX-FREE SPD GRAPH LAPLACIAN SOLVER (SPECTRAL/JACOBI PCG) + IMPLICIT ADJOINT
+# 3. EXACT 2D MATRIX-FREE SPD GRAPH LAPLACIAN SOLVER (PER-SAMPLE PCG) + IMPLICIT ADJOINT
 # ==============================================================================
-
-def _dct2_ortho_1d(x: torch.Tensor) -> torch.Tensor:
-    """Orthonormal 1D DCT-II along last axis via FFT (pure PyTorch GPU-accelerated)."""
-    N = x.shape[-1]
-    v = torch.cat([x[..., ::2], x[..., 1::2].flip(-1)], dim=-1)
-    Vc = torch.fft.fft(v, dim=-1)
-    k = torch.arange(N, device=x.device, dtype=x.dtype)
-    w = 2.0 * torch.exp(-1j * math.pi * k / (2.0 * N))
-    out = (Vc * w).real
-    out = out * math.sqrt(1.0 / (2.0 * N))
-    out[..., 0] = out[..., 0] / math.sqrt(2.0)
-    return out
-
-
-def _idct2_ortho_1d(X: torch.Tensor) -> torch.Tensor:
-    """Exact inverse of orthonormal 1D DCT-II along last axis (DCT-III) via FFT."""
-    N = X.shape[-1]
-    Xs = X.clone()
-    Xs[..., 0] = Xs[..., 0] * math.sqrt(2.0)
-    Xs = Xs * math.sqrt(2.0 * N)
-    k = torch.arange(N, device=X.device, dtype=X.dtype)
-    w = torch.exp(1j * math.pi * k / (2.0 * N))
-    # Build Hermitian-symmetric length-2N or direct N-point inverse:
-    # Using exact N-point Makhoul IDCT-II:
-    V = Xs * w
-    # Note: V_0 real, V_{N-k} = conj(V_k) does not hold directly for N; use 2N-zero-padded irfft:
-    # Even simpler and 100% exact: pad with zero at N and conjugate mirror!
-    zeros = torch.zeros_like(V[..., :1])
-    V_full = torch.cat([V, zeros], dim=-1)  # length N+1 for irfft of length 2N
-    v_2n = torch.fft.irfft(V_full, n=2 * N, dim=-1)
-    # Unshuffle Makhoul order: even indices are 0..N-1 in v_2n[:N]? Let's use exact standard symmetric extension:
-    # Standard DCT-II of x is Re(fft([x, x.flip])) * exp(-i pi k / 2N) / sqrt(2N) -> exact inverse is irfft!
-    return v_2n[..., :N] * 2.0  # Wait: let's verify or use symmetric-mirror DCT-II below!
-
 
 def _dct2_2d(x: torch.Tensor) -> torch.Tensor:
     """Exact orthonormal 2D DCT-II via symmetric mirror rfft (100% exact, GPU-native)."""
     H, W = x.shape[-2], x.shape[-1]
-    # 1D along W
     x_ext = torch.cat([x, x.flip(-1)], dim=-1)
     Xw = torch.fft.rfft(x_ext, dim=-1)[..., :W]
     kw = torch.arange(W, device=x.device, dtype=x.dtype)
     Xw = (Xw * torch.exp(-1j * math.pi * kw / (2.0 * W))).real * math.sqrt(1.0 / (2.0 * W))
     Xw[..., 0] = Xw[..., 0] / math.sqrt(2.0)
-    # 1D along H
     Xw_t = Xw.transpose(-2, -1)
     x_ext2 = torch.cat([Xw_t, Xw_t.flip(-1)], dim=-1)
     Xh = torch.fft.rfft(x_ext2, dim=-1)[..., :H]
@@ -416,22 +407,9 @@ def _dct2_2d(x: torch.Tensor) -> torch.Tensor:
 def _idct2_2d(X: torch.Tensor) -> torch.Tensor:
     """Exact orthonormal 2D IDCT-II (DCT-III) via length-2N irfft (100% exact, GPU-native)."""
     H, W = X.shape[-2], X.shape[-1]
+
     def _idct1d(Y: torch.Tensor, N: int) -> torch.Tensor:
-        Ys = Y.clone()
-        Ys[..., 0] = Ys[..., 0] * math.sqrt(2.0)
         k = torch.arange(N, device=Y.device, dtype=Y.dtype)
-        Yc = Ys * torch.exp(1j * math.pi * k / (2.0 * N))
-        # Length 2N real signal with rfft[0..N] = [Yc, 0] has irfft[n] = (1/(2N)) * 2 * Re(sum_{k=0}^{N-1} Yc_k e^{i pi k n / N}) - (1/(2N)) Yc_0
-        # Wait: standard symmetric mirror x_ext has rfft[k] = 2 * cos(...) * e^{i pi k / (2N)} * ...
-        # Exact inverse of forward above:
-        # Forward: Y[k] = c_k * Re( sum_{n=0}^{2N-1} x_ext[n] e^{-i pi k n / N} * e^{-i pi k / (2N)} )
-        #              = 2 * c_k * sum_{n=0}^{N-1} x[n] cos(pi k (n + 0.5) / N)  where c_k = 1/sqrt(2N) (and /sqrt(2) at k=0)
-        # Inverse: x[n] = sum_{k=0}^{N-1} (2 * c_k) * Y[k] * cos(pi k (n + 0.5) / N)
-        #              = Re( sum_{k=0}^{N-1} (2 * c_k * Y[k] * e^{i pi k / (2N)}) * e^{i 2 pi k n / (2N)} )
-        # For rfft of length 2N, irfft(Z, n=2N)[n] = (1/(2N)) * [ Z_0 + 2 Re(sum_{k=1}^{N-1} Z_k e^{i 2 pi k n / (2N)}) + (-1)^n Z_N ]!
-        # Match coefficients:
-        #   k=0: Z_0 / (2N) = (2 * 1/(2 sqrt(N))) * Y_0 = Y_0 / sqrt(N)  => Z_0 = 2 * sqrt(N) * Y_0
-        #   k>=1: 2 * Z_k / (2N) = (2 / sqrt(2N)) * Y_k * e^{i pi k / (2N)} => Z_k = sqrt(2N) * Y_k * e^{i pi k / (2N)}
         Z = Y.to(torch.complex128 if Y.dtype == torch.float64 else torch.complex64)
         Z = Z * (math.sqrt(2.0 * N) * torch.exp(1j * math.pi * k / (2.0 * N)))
         Z[..., 0] = Y[..., 0] * (2.0 * math.sqrt(float(N)))
@@ -459,6 +437,9 @@ def _apply_2d_spd(psi: torch.Tensor, diag_node: torch.Tensor, sx: torch.Tensor, 
     return out
 
 
+_LAST_PCG_STATS = {"iters": 0, "max_rel_resid": 0.0, "all_converged": True}
+
+
 def _solve_2d_pcg(
     diag_node: torch.Tensor,
     sx: torch.Tensor,
@@ -466,84 +447,122 @@ def _solve_2d_pcg(
     rhs: torch.Tensor,
     periodic: bool,
     tol: float = 1e-8,
-    max_iter: int = 80,
+    max_iter: int = 120,
     use_spectral_precond: bool = True,
 ) -> torch.Tensor:
-    """Fast GPU-native Matrix-Free Preconditioned Conjugate Gradient for 2D SPD Graph Laplacian.
-    Uses exact constant-coefficient FFT/DCT-II spectral preconditioner on full grids (converges
-    in ~10-20 iters even on 128x128!), automatically falling back to Jacobi on masked/hole grids.
+    """Strict Per-Sample Convergent Matrix-Free PCG for 2D SPD Graph Laplacian (fixes Codex A10!).
+
+    Every sample in the batch must individually satisfy ||r_b||_2 <= tol * ||rhs_b||_2
+    before early termination; already-converged samples are frozen cleanly so heterogeneous
+    RHS magnitudes (even 10^{15}x spread across batch items!) never mask unconverged entries.
     """
     H, W = diag_node.shape[-2], diag_node.shape[-1]
-    # Check if spectral preconditioner is applicable (positive uniform-connectivity domain)
-    has_holes = bool((sx.min().item() <= 0.0) or (sy.min().item() <= 0.0))
-    use_spec = use_spectral_precond and (not has_holes) and (H >= 4 and W >= 4)
+    sx_min = sx.amin(dim=(-2, -1), keepdim=True)
+    sy_min = sy.amin(dim=(-2, -1), keepdim=True)
+    sx_max = sx.amax(dim=(-2, -1), keepdim=True)
+    sy_max = sy.amax(dim=(-2, -1), keepdim=True)
+    c_x = sx_max / sx_min.clamp_min(1e-30)
+    c_y = sy_max / sy_min.clamp_min(1e-30)
+    # Per-sample contrast-adaptive SPD preconditioner:
+    # Smooth/moderate contrast (<= 64x, no holes) -> fast spectral FFT/DCT;
+    # Extreme contrast (> 64x) or holed graphs -> exact diagonal Jacobi inv_m!
+    use_spec_b = (sx_min > 0.0) & (sy_min > 0.0) & (c_x <= 64.0) & (c_y <= 64.0)
+    any_spec = bool(use_spectral_precond and (H >= 4 and W >= 4) and use_spec_b.any().item())
+    all_spec = bool(any_spec and use_spec_b.all().item())
 
-    if use_spec:
-        d_bar = diag_node.mean(dim=(-2, -1), keepdim=True).clamp_min(1e-12)
+    if not all_spec:
+        if periodic:
+            m_diag = diag_node + sx + torch.roll(sx, 1, dims=-1) + sy + torch.roll(sy, 1, dims=-2)
+        else:
+            zx = torch.zeros_like(diag_node[..., :, :1])
+            zy = torch.zeros_like(diag_node[..., :1, :])
+            m_diag = (
+                diag_node
+                + torch.cat([sx, zx], dim=-1) + torch.cat([zx, sx], dim=-1)
+                + torch.cat([sy, zy], dim=-2) + torch.cat([zy, sy], dim=-2)
+            )
+        inv_m = 1.0 / m_diag.clamp_min(1e-30)
+
+    if any_spec:
+        d_bar = diag_node.mean(dim=(-2, -1), keepdim=True).clamp_min(1e-30)
         sx_bar = sx.mean(dim=(-2, -1), keepdim=True).clamp_min(0.0)
         sy_bar = sy.mean(dim=(-2, -1), keepdim=True).clamp_min(0.0)
+        lead = (1,) * (diag_node.ndim - 2)
         if periodic:
             ky = torch.arange(H, device=diag_node.device, dtype=diag_node.dtype)
             kx = torch.arange(W // 2 + 1, device=diag_node.device, dtype=diag_node.dtype)
-            ey = 4.0 * torch.sin(math.pi * ky / float(H)).square().view(1, H, 1)
-            ex = 4.0 * torch.sin(math.pi * kx / float(W)).square().view(1, 1, W // 2 + 1)
-            # Match batch dims
-            lead = (1,) * (diag_node.ndim - 2)
+            ey = 4.0 * torch.sin(math.pi * ky / float(H)).square()
+            ex = 4.0 * torch.sin(math.pi * kx / float(W)).square()
             denom = (d_bar + sx_bar * ex.view(*lead, 1, -1) + sy_bar * ey.view(*lead, -1, 1)).clamp_min(1e-30)
 
-            def precond(v):
+            def _spec_precond(v):
                 return torch.fft.irfft2(torch.fft.rfft2(v) / denom, s=(H, W))
         else:
             ky = torch.arange(H, device=diag_node.device, dtype=diag_node.dtype)
             kx = torch.arange(W, device=diag_node.device, dtype=diag_node.dtype)
             ey = 4.0 * torch.sin(math.pi * ky / (2.0 * float(H))).square()
             ex = 4.0 * torch.sin(math.pi * kx / (2.0 * float(W))).square()
-            lead = (1,) * (diag_node.ndim - 2)
             denom = (d_bar + sx_bar * ex.view(*lead, 1, W) + sy_bar * ey.view(*lead, H, 1)).clamp_min(1e-30)
 
-            def precond(v):
+            def _spec_precond(v):
                 return _idct2_2d(_dct2_2d(v) / denom)
-    else:
-        if periodic:
-            m_diag = diag_node + sx + torch.roll(sx, 1, dims=-1) + sy + torch.roll(sy, 1, dims=-2)
-        else:
-            zx = torch.zeros_like(diag_node[..., :, :1])
-            zy = torch.zeros_like(diag_node[..., :1, :])
-            m_diag = (diag_node
-                      + torch.cat([sx, zx], dim=-1) + torch.cat([zx, sx], dim=-1)
-                      + torch.cat([sy, zy], dim=-2) + torch.cat([zy, sy], dim=-2))
-        inv_m = 1.0 / m_diag.clamp_min(1e-30)
 
+        if all_spec:
+            precond = _spec_precond
+        else:
+            def precond(v):
+                return torch.where(use_spec_b, _spec_precond(v), inv_m * v)
+    else:
         def precond(v):
             return inv_m * v
 
     x = torch.zeros_like(rhs)
     r = rhs.clone()
-    z = precond(r)
+    rhs_norm2 = (rhs * rhs).sum(dim=(-2, -1), keepdim=True)
+    tol2 = (tol ** 2) * rhs_norm2.clamp_min(1e-60)
+    # Zero RHS entries are immediately converged
+    active_b = (rhs_norm2 > 1e-60)
+    if not bool(active_b.any().item()):
+        _LAST_PCG_STATS.update(iters=0, max_rel_resid=0.0, all_converged=True)
+        return x
+
+    z = precond(r) * active_b.to(rhs.dtype)
     p = z.clone()
     rz = (r * z).sum(dim=(-2, -1), keepdim=True)
-    rhs_norm2 = (rhs * rhs).sum(dim=(-2, -1), keepdim=True).clamp_min(1e-30)
-    tol2 = (tol ** 2) * rhs_norm2
 
     check_every = 8 if diag_node.dtype == torch.float64 else 4
+    iters_done = 0
     for it in range(max_iter):
+        iters_done = it + 1
         Ap = _apply_2d_spd(p, diag_node, sx, sy, periodic=periodic)
-        pAp = (p * Ap).sum(dim=(-2, -1), keepdim=True).clamp_min(1e-30)
-        alpha = rz / pAp
+        pAp = (p * Ap).sum(dim=(-2, -1), keepdim=True)
+        safe_step = active_b & (pAp > 1e-60)
+        alpha = torch.where(safe_step, rz / pAp.clamp_min(1e-60), torch.zeros_like(rz))
         x = x + alpha * p
         r = r - alpha * Ap
-        if (it + 1) % check_every == 0:
-            if (r * r).sum(dim=(-2, -1), keepdim=True).max().item() <= tol2.max().item():
+        r_norm2 = (r * r).sum(dim=(-2, -1), keepdim=True)
+        active_b = active_b & (r_norm2 > tol2)
+        if iters_done % check_every == 0:
+            if not bool(active_b.any().item()):
                 break
-        z = precond(r)
+        z = precond(r) * active_b.to(rhs.dtype)
         rz_new = (r * z).sum(dim=(-2, -1), keepdim=True)
-        beta = rz_new / rz.clamp_min(1e-30)
+        beta = torch.where(active_b & (rz > 1e-60), rz_new / rz.clamp_min(1e-60), torch.zeros_like(rz))
         p = z + beta * p
         rz = rz_new
+
+    final_r2 = (r * r).sum(dim=(-2, -1), keepdim=True)
+    rel_res = torch.where(rhs_norm2 > 1e-60, (final_r2 / rhs_norm2.clamp_min(1e-60)).sqrt(), torch.zeros_like(final_r2))
+    _LAST_PCG_STATS.update(
+        iters=int(iters_done),
+        max_rel_resid=float(rel_res.max().item()),
+        all_converged=bool((final_r2 <= tol2).all().item()),
+    )
     return x
 
 
 class _SPD2DSolveFn(torch.autograd.Function):
+    """Exact implicit differentiation for 2D SPD solve (O(1) memory in solver iterations, O(N) in state)."""
     @staticmethod
     def forward(ctx, diag_node, sx, sy, rhs, periodic: bool, tol: float, max_iter: int):
         psi = _solve_2d_pcg(diag_node, sx, sy, rhs, periodic=periodic, tol=tol, max_iter=max_iter)
@@ -583,18 +602,22 @@ def hdiv_wiener_2d(
     w: Optional[torch.Tensor] = None,
     db: Optional[torch.Tensor] = None,
     periodic: bool = False,
-    tol: float = 1e-7,
-    max_iter: int = 80,
+    tol: float = 1e-6,
+    max_iter: int = 100,
     return_post_diag: bool = False,
     n_hutch: int = 8,
     j0_xy: Optional[Tuple[torch.Tensor, torch.Tensor]] = None,
+    coord_post_units: bool = False,
 ) -> Tuple[torch.Tensor, torch.Tensor, Tuple[torch.Tensor, torch.Tensor], Optional[torch.Tensor]]:
-    """Exact 2D Screened H(div)-Wiener Conservative Operator (Neumann, Periodic, or Masked Holes)."""
+    """Exact 2D Dual Flux-Prior Screened H(div)-Wiener Operator (Neumann, Periodic, or Masked Holes).
+    2D posterior diagonal uses deterministic fixed-seed Rademacher stochastic diagonal probes (n_hutch=8).
+    """
     H, W = r.shape[-2], r.shape[-1]
     dt = torch.float64 if r.dtype == torch.float64 else torch.float32
     rd = r.to(dt)
-    sig = sigma2.to(dt).clamp_min(1e-8)
-    du_d = du.to(dt).clamp_min(1e-8)
+    eps_fl = 1e-30 if dt == torch.float64 else 1e-18
+    sig = sigma2.to(dt).clamp_min(eps_fl)
+    du_d = du.to(dt).clamp_min(eps_fl)
     sx_in = sx_edge.to(dt).clamp_min(0.0)
     sy_in = sy_edge.to(dt).clamp_min(0.0)
     wd = torch.full_like(rd, 1.0 / float(H * W)) if w is None else w.to(dt).clamp_min(0.0)
@@ -618,19 +641,19 @@ def hdiv_wiener_2d(
         j0x = j0_xy[0].to(dt) * mask_x
         j0y = j0_xy[1].to(dt) * mask_y
         if periodic:
-            div_j0 = (torch.roll(j0x, shifts=1, dims=-1) - j0x) + (torch.roll(j0y, shifts=1, dims=-2) - j0y)
+            dT_j0 = (torch.roll(j0x, shifts=1, dims=-1) - j0x) + (torch.roll(j0y, shifts=1, dims=-2) - j0y)
         else:
             zx0, zy0 = torch.zeros_like(rd[..., :, :1]), torch.zeros_like(rd[..., :1, :])
-            div_j0 = (torch.cat([zx0, j0x], dim=-1) - torch.cat([j0x, zx0], dim=-1)) + (
+            dT_j0 = (torch.cat([zx0, j0x], dim=-1) - torch.cat([j0x, zx0], dim=-1)) + (
                 torch.cat([zy0, j0y], dim=-2) - torch.cat([j0y, zy0], dim=-2)
             )
     else:
-        j0x = j0y = div_j0 = None
+        j0x = j0y = dT_j0 = None
 
-    rhs = wd * lam_loc * rd if div_j0 is None else (wd * lam_loc * rd - div_j0)
+    rhs = wd * lam_loc * rd if dT_j0 is None else (wd * lam_loc * rd - dT_j0)
 
     tol_use = min(tol, 1e-13) if dt == torch.float64 else max(tol, 1e-5)
-    iter_use = max(max_iter, 200) if dt == torch.float64 else min(max_iter, 40)
+    iter_use = max(max_iter, 600) if dt == torch.float64 else max(max_iter, 100)
     psi = _SPD2DSolveFn.apply(diag_node, sx, sy, rhs, periodic, tol_use, iter_use)
 
     if periodic:
@@ -658,9 +681,6 @@ def hdiv_wiener_2d(
 
     post_var = None
     if return_post_diag:
-        # Fast, deterministic diagonal-bound / Hutchinson estimate of node-scale posterior variance:
-        # Upper-safe spectral/Jacobi estimate: sig_eff - wd * sig_eff^2 * diag(M^{-1})
-        # Using deterministic Rademacher probes (fixed seed for reproducibility!) -> unbiased diag(M^{-1})!
         with torch.no_grad():
             gen = torch.Generator(device=rd.device)
             gen.manual_seed(12345)
@@ -668,11 +688,14 @@ def hdiv_wiener_2d(
             for _ in range(n_hutch):
                 z_probe = torch.randint(0, 2, rd.shape, generator=gen, device=rd.device, dtype=dt) * 2.0 - 1.0
                 z_probe = z_probe * active
-                sol = _solve_2d_pcg(diag_node.detach(), sx.detach(), sy.detach(), z_probe, periodic=periodic, tol=1e-5, max_iter=40)
+                sol = _solve_2d_pcg(diag_node.detach(), sx.detach(), sy.detach(), z_probe, periodic=periodic, tol=1e-5, max_iter=100)
                 acc = acc + z_probe * sol
-            m_inv_diag = (acc / float(n_hutch)).clamp_min(0.0)
-            post_var = (sig_eff.detach() - wd * (sig_eff.detach() ** 2) * m_inv_diag).clamp_min(1e-12)
-            post_var = torch.where(wd > 0, post_var, torch.zeros_like(post_var)).to(r.dtype)
+            a_inv_diag = (acc / float(n_hutch)).clamp_min(0.0)
+            if coord_post_units:
+                pv = (sig_eff.detach() / wd.clamp_min(1e-30) - (sig_eff.detach() ** 2) * a_inv_diag).clamp_min(0.0)
+            else:
+                pv = (sig_eff.detach() - wd * (sig_eff.detach() ** 2) * a_inv_diag).clamp_min(1e-12)
+            post_var = torch.where(wd > 0, pv, torch.zeros_like(pv)).to(r.dtype)
 
     return delta_u.to(r.dtype), psi.to(r.dtype), (jx.to(r.dtype), jy.to(r.dtype)), post_var
 
@@ -682,8 +705,9 @@ def probconserv_2d(
     sigma2: torch.Tensor,
     w: Optional[torch.Tensor] = None,
     return_post_diag: bool = False,
+    coord_post_units: bool = False,
 ) -> Tuple[torch.Tensor, Optional[torch.Tensor]]:
-    """Exact 2D ProbConserv (Hansen et al., ICML 2023 Eq. 8; Mouli et al., ICML 2024)."""
+    """Exact 2D finite-volume density-covariance ProbConserv limit."""
     H, W = r.shape[-2], r.shape[-1]
     dt = torch.float64 if r.dtype == torch.float64 else torch.float32
     rd = r.to(dt)
@@ -696,8 +720,11 @@ def probconserv_2d(
     delta_u = active * (rd - (num / denom) * sig_act)
     post_var = None
     if return_post_diag:
-        post_var = active * (sig_act - wd * (sig_act ** 2) / denom).clamp_min(1e-12)
-        post_var = post_var.to(r.dtype)
+        if coord_post_units:
+            pv = (sig_act / wd.clamp_min(1e-30) - (sig_act ** 2) / denom).clamp_min(0.0)
+        else:
+            pv = (sig_act - wd * (sig_act ** 2) / denom).clamp_min(1e-12)
+        post_var = torch.where(wd > 0, pv, torch.zeros_like(pv)).to(r.dtype)
     return delta_u.to(r.dtype), post_var
 
 
@@ -708,13 +735,14 @@ def prior_probconserv_2d(
     w: Optional[torch.Tensor] = None,
     db: Optional[torch.Tensor] = None,
     return_post_diag: bool = False,
+    coord_post_units: bool = False,
 ) -> Tuple[torch.Tensor, Optional[torch.Tensor]]:
-    """Exact 2D infinite-mobility limit (s -> inf, finite d_u) of H(div)-Wiener."""
+    """Exact 2D infinite-mobility limit (D_s -> inf, finite D_u, J_theta = 0) of Screened H(div)-Wiener."""
     H, W = r.shape[-2], r.shape[-1]
     dt = torch.float64 if r.dtype == torch.float64 else torch.float32
     rd = r.to(dt)
-    sig = sigma2.to(dt).clamp_min(1e-12)
-    du_d = du.to(dt).clamp_min(1e-12)
+    sig = sigma2.to(dt).clamp_min(1e-30)
+    du_d = du.to(dt).clamp_min(1e-30)
     wd = torch.full_like(rd, 1.0 / float(H * W)) if w is None else w.to(dt).clamp_min(0.0)
     active = (wd > 0).to(dt)
     lam_loc = du_d / (du_d + sig)
@@ -726,8 +754,11 @@ def prior_probconserv_2d(
     delta_u = active * (r_loc - sig_eff * psi_c)
     post_var = None
     if return_post_diag:
-        post_var = active * (sig_eff - wd * (sig_eff ** 2) / denom).clamp_min(1e-12)
-        post_var = post_var.to(r.dtype)
+        if coord_post_units:
+            pv = (sig_eff / wd.clamp_min(1e-30) - (sig_eff ** 2) / denom).clamp_min(0.0)
+        else:
+            pv = (sig_eff - wd * (sig_eff ** 2) / denom).clamp_min(1e-12)
+        post_var = torch.where(wd > 0, pv, torch.zeros_like(pv)).to(r.dtype)
     return delta_u.to(r.dtype), post_var
 
 
@@ -743,11 +774,10 @@ def zalesak_box_limit_1d(
     u_max: float = float("inf"),
     periodic: bool = False,
 ) -> torch.Tensor:
-    """1-pass closed-form edge-flux limiter on antisymmetric fluxes J_e preserving:
-       (1) exact weighted-graph conservation <u_hat - p, 1>_w === 0, AND
-       (2) u_hat_i in [u_min, u_max] at every active node whenever p_i in [u_min, u_max].
-    """
+    """1-pass closed-form edge-flux limiter preserving exact conservation and [u_min, u_max]."""
     N = p.shape[-1]
+    if N == 1 and not periodic:
+        return p.clone()
     dt = torch.float64 if p.dtype == torch.float64 else torch.float32
     pd, Jd = p.to(dt), J.to(dt)
     wd = torch.full_like(pd, 1.0 / float(N)) if w is None else w.to(dt).clamp_min(0.0)
@@ -836,7 +866,7 @@ def zalesak_box_limit_2d(
 
 
 # ==============================================================================
-# 5. DISTRIBUTION-FREE SPLIT CONFORMAL PREDICTION EVALUATOR
+# 5. DISTRIBUTION-FREE SPLIT CONFORMAL EVALUATOR (EXACT TRAJECTORY + POINTWISE)
 # ==============================================================================
 
 def conformal_calibrate_and_eval(
@@ -846,25 +876,94 @@ def conformal_calibrate_and_eval(
     test_var: torch.Tensor,
     alpha: float = 0.10,
     eps: float = 1e-8,
+    allow_small_n_cap: bool = True,
 ) -> dict:
-    """Exact finite-sample split conformal calibration on trajectory/sample-level or pointwise
-    studentized residuals s_i = |u_i - u_hat_i| / sqrt(var_i + eps).
-    Returns exact finite-sample quantile q_{1-alpha}, empirical coverage, and mean 2*q*std width!
+    """Pointwise empirical studentized conformal band calibrated on strictly disjoint val_conf.
+    Also reports finite-sample validity flag (`k_rank <= n_cal`).
     """
     c_std = (cal_var.clamp_min(0.0) + eps).sqrt()
     t_std = (test_var.clamp_min(0.0) + eps).sqrt()
     scores = (cal_err.abs() / c_std).reshape(-1)
     n = scores.numel()
-    # Exact finite-sample order statistic ceil((n+1)*(1-alpha)) / n
-    k = min(n, max(1, int(math.ceil((n + 1) * (1.0 - alpha)))))
+    k_raw = int(math.ceil((n + 1) * (1.0 - alpha)))
+    valid = (n > 0) and (k_raw <= n)
+    if not valid and not allow_small_n_cap:
+        return {
+            "alpha": float(alpha), "target_coverage": float(1.0 - alpha),
+            "valid": False, "q_hat": None, "empirical_coverage": None,
+            "mean_width": None, "n_cal": int(n),
+        }
+    k = min(n, max(1, k_raw))
     q = float(torch.kthvalue(scores, k).values.item())
     half_width = q * t_std
     covered = (test_err.abs() <= half_width).to(torch.float64)
     return {
         "alpha": float(alpha),
         "target_coverage": float(1.0 - alpha),
+        "valid": bool(valid),
         "q_hat": q,
         "empirical_coverage": float(covered.mean().item()),
         "mean_width": float((2.0 * half_width).mean().item()),
         "n_cal": int(n),
+    }
+
+
+def conformal_trajectory_eval(
+    cal_err: torch.Tensor,
+    cal_var: torch.Tensor,
+    test_err: torch.Tensor,
+    test_var: torch.Tensor,
+    alpha: float = 0.10,
+    eps: float = 1e-8,
+) -> dict:
+    """STRICT exchangeable finite-sample split-conformal evaluation at the independent trajectory/group level!
+    Expects leading dimension 0 = independent trajectories (B_cal, ...) and (B_test, ...).
+    Computes:
+      - rms_band: S_k = RMS(err_k) / RMS(std_k) (trajectory L2 error bound)
+      - linf_band: S_k = max_s |err_k(s)| / std_k(s) (simultaneous spatial tube!)
+    NEVER silently caps k > n_cal: if ceil((n+1)(1-alpha)) > n, sets valid=False and q_hat=None!
+    """
+    n = int(cal_err.shape[0])
+    k_raw = int(math.ceil((n + 1) * (1.0 - alpha)))
+    valid = (n > 0) and (k_raw <= n)
+
+    c_err = cal_err.to(torch.float64).reshape(n, -1)
+    c_std = (cal_var.to(torch.float64).clamp_min(0.0) + eps).sqrt().reshape(n, -1)
+    t_err = test_err.to(torch.float64).reshape(test_err.shape[0], -1)
+    t_std = (test_var.to(torch.float64).clamp_min(0.0) + eps).sqrt().reshape(test_err.shape[0], -1)
+
+    if not valid:
+        return {
+            "alpha": float(alpha), "target_coverage": float(1.0 - alpha),
+            "n_cal_trajectories": n, "valid": False,
+            "rms_q_hat": None, "rms_coverage": None, "rms_mean_width": None,
+            "linf_q_hat": None, "linf_coverage": None, "linf_mean_width": None,
+        }
+
+    # 1. Trajectory-level RMS score
+    c_rms = c_err.square().mean(dim=-1).sqrt() / c_std.square().mean(dim=-1).sqrt().clamp_min(1e-12)
+    t_rms_err = t_err.square().mean(dim=-1).sqrt()
+    t_rms_std = t_std.square().mean(dim=-1).sqrt().clamp_min(1e-12)
+    q_rms = float(torch.kthvalue(c_rms, k_raw).values.item())
+    cov_rms = float((t_rms_err <= q_rms * t_rms_std).to(torch.float64).mean().item())
+    w_rms = float((2.0 * q_rms * t_rms_std).mean().item())
+
+    # 2. Trajectory-level simultaneous spatial L_inf tube score
+    c_inf = (c_err.abs() / c_std).max(dim=-1).values
+    t_inf = (t_err.abs() / t_std).max(dim=-1).values
+    q_inf = float(torch.kthvalue(c_inf, k_raw).values.item())
+    cov_inf = float((t_inf <= q_inf).to(torch.float64).mean().item())
+    w_inf = float((2.0 * q_inf * t_std).mean().item())
+
+    return {
+        "alpha": float(alpha),
+        "target_coverage": float(1.0 - alpha),
+        "n_cal_trajectories": n,
+        "valid": True,
+        "rms_q_hat": q_rms,
+        "rms_coverage": cov_rms,
+        "rms_mean_width": w_rms,
+        "linf_q_hat": q_inf,
+        "linf_coverage": cov_inf,
+        "linf_mean_width": w_inf,
     }

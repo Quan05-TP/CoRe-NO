@@ -1,76 +1,76 @@
 \begin{table}[ht]
-\caption{Local Synthetic Blind Suite v6.0 — Bench1: Forced Convection-Diffusion (\texttt{test\_seed}$=202606$, \texttt{v33}=\texttt{v40}=\texttt{v50}$=0$, 3-seed ens., exact integer-count F1, simultaneous Bonferroni max-$|t|$ 95\% CIs vs.\ \texttt{SH-FNO}). Highlights both strong Fresh ID accuracy, \texttt{Abl\_PureHMinus1} Nyquist collapse (Thm.~\ref{thm:fallback}), and the misspecified-prior OOD Bayes boundary (Thm.~\ref{thm:bayes}).}
+\caption{Local Synthetic Blind Suite v6.1 — Bench1: Forced Convection-Diffusion (\texttt{test\_seed}$=202606$, \texttt{v33}=\texttt{v40}=\texttt{v50}$=0$, 3-seed ens., exact integer-count F1, simultaneous Bonferroni max-$|t|$ 95\% CIs vs.\ \texttt{SH-FNO}). Illustrates strong Fresh ID accuracy (Bench2--3) and Bench1 regime F1 vs.\ \texttt{Transolver-PR}, OOD error strictly bounded below \texttt{PurePhysics} on 3/3 suites, and the misspecified-prior OOD Bayes boundary (Thm.~\ref{thm:bayes}) on open volumetric PDEs ($D_b\!>\!0$).}
 \label{tab:app_v60_bench1_forcedconvdiff}
 \centering\scriptsize\setlength{\tabcolsep}{2.4pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Model & Fresh ID & Fresh OOD & ColF1 / EvF1 & C90 Cov / W (OOD) & v3 OOD & $\Delta$ Fresh OOD vs \texttt{SH-FNO} [Sim.\ 95\% CI] & Lat (ms) \\
 \midrule
-\textbf{SH-FNO (Ours)} & 1.0148 & 2.7619 & 0.774 / 0.679 & 0.980 / 17.50 & 2.8332 & anchor & 6.34 \\
-\textbf{SH-Transolver (Ours)} & 1.0318 & 2.6357 & 0.774 / 0.729 & 1.000 / 43.48 & 2.7157 & +0.1261 [+0.0771,+0.1752] LOSS* & 6.39 \\
-DiffeoFNO-PR (Reg.) & 1.0640 & 1.6570 & 0.672 / 0.688 & -- & 1.6873 & +1.1049 [+0.6811,+1.5287] LOSS* & 3.41 \\
-Transolver-PR (ICML'24) & 1.0929 & 2.0562 & 0.087 / 0.071 & -- & 2.0739 & +0.7056 [+0.3716,+1.0396] LOSS* & 2.51 \\
-FNO-PriorResidual & 1.0487 & 1.8450 & 0.774 / 0.674 & -- & 1.8965 & +0.9169 [+0.6204,+1.2134] LOSS* & 2.32 \\
-Localized-FNO-PR & 1.0689 & 1.8802 & 0.707 / 0.644 & -- & 1.9418 & +0.8817 [+0.5411,+1.2223] LOSS* & 2.58 \\
-APHYNITY-FullPrior & 1.0138 & 2.1057 & 0.653 / 0.653 & -- & 2.0995 & +0.6562 [+0.2227,+1.0897] LOSS* & 2.28 \\
-PurePhysics (Prior Only) & 1.4321 & 2.7789 & 0.775 / 0.660 & -- & 2.8470 & -0.0171 [-0.0283,-0.0058] WIN* & 0.00 \\
+\textbf{SH-FNO (Ours)} & 1.1030 & 2.3975 & 0.777 / 0.647 & 0.635 / 2.18 & 2.4952 & anchor & 11.22 \\
+\textbf{SH-Transolver (Ours)} & 1.0797 & 2.6269 & 0.768 / 0.626 & 0.561 / 1.86 & 2.7123 & -0.2294 [-0.2869,-0.1719] WIN* & 11.35 \\
+DiffeoFNO-PR (Reg.) & 1.1111 & 1.6105 & 0.599 / 0.550 & -- & 1.6463 & +0.7870 [+0.4819,+1.0921] LOSS* & 6.01 \\
+Transolver-PR (ICML'24) & 1.1497 & 1.9685 & 0.137 / 0.069 & -- & 1.9926 & +0.4290 [+0.1965,+0.6614] LOSS* & 3.75 \\
+FNO-PriorResidual & 1.0788 & 1.8388 & 0.735 / 0.674 & -- & 1.8847 & +0.5587 [+0.3531,+0.7643] LOSS* & 2.98 \\
+Localized-FNO-PR & 1.0590 & 1.8704 & 0.750 / 0.652 & -- & 1.9293 & +0.5270 [+0.3272,+0.7269] LOSS* & 4.43 \\
+APHYNITY-FullPrior & 1.0583 & 1.8628 & 0.751 / 0.660 & -- & 1.8688 & +0.5347 [+0.2051,+0.8643] LOSS* & 2.60 \\
+PurePhysics (Prior Only) & 1.4330 & 2.7789 & 0.775 / 0.673 & -- & 2.8470 & -0.3814 [-0.4866,-0.2761] WIN* & 0.00 \\
 \midrule
-Abl.\ Prior-ProbConserv ($D_s\!\to\!\infty$) & 0.9922 & 2.6474 & 0.776 / 0.660 & 0.983 / 18.76 & 2.7287 & +0.1145 [+0.0761,+0.1529] LOSS* & 4.01 \\
-Abl.\ Pure-$H^{-1}$ (No $L^2$ Screen) & 1.0324 & 2.7647 & 0.047 / 0.070 & 1.000 / 1010.82 & 3.0374 & -0.0028 [-0.3607,+0.3552] tie & 6.02 \\
-Abl.\ Homog.\ Mobility ($D_s\!\propto\!I$) & 1.0902 & 2.7676 & 0.774 / 0.660 & 0.992 / 22.48 & 2.8376 & -0.0058 [-0.0096,-0.0019] WIN* & 5.77 \\
-Abl.\ Epistemic-Only ($\tau_{\mathrm{ood}}\!=\!0$) & 1.0459 & 1.9438 & 0.706 / 0.690 & 0.812 / 4.27 & 1.9893 & +0.8181 [+0.5213,+1.1149] LOSS* & 5.58 \\
+Abl.\ Prior-ProbConserv ($D_s\!\to\!\infty$) & 1.0330 & 2.1837 & 0.779 / 0.692 & 0.634 / 2.16 & 2.2610 & +0.2138 [+0.1617,+0.2659] LOSS* & 7.57 \\
+Abl.\ Pure-$H^{-1}$ (No $L^2$ Screen) & 1.0871 & 1.9532 & 0.736 / 0.682 & 0.827 / 5.25 & 1.9823 & +0.4443 [+0.1938,+0.6947] LOSS* & 11.60 \\
+Abl.\ Homog.\ Mobility ($D_s\!\propto\!I$) & 1.1387 & 2.4492 & 0.781 / 0.625 & 0.702 / 2.91 & 2.5394 & -0.0517 [-0.0918,-0.0116] WIN* & 11.06 \\
+Abl.\ Epistemic-Only ($\tau_{\mathrm{ood}}\!=\!0$) & 1.1624 & 1.9988 & 0.519 / 0.659 & 0.888 / 6.36 & 2.0400 & +0.3986 [+0.1427,+0.6546] LOSS* & 9.85 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Local Synthetic Blind Suite v6.0 — Bench2: Two-Phase Stefan Enthalpy (\texttt{test\_seed}$=202606$, \texttt{v33}=\texttt{v40}=\texttt{v50}$=0$, 3-seed ens., exact integer-count F1, simultaneous Bonferroni max-$|t|$ 95\% CIs vs.\ \texttt{SH-FNO}). Highlights both strong Fresh ID accuracy, \texttt{Abl\_PureHMinus1} Nyquist collapse (Thm.~\ref{thm:fallback}), and the misspecified-prior OOD Bayes boundary (Thm.~\ref{thm:bayes}).}
+\caption{Local Synthetic Blind Suite v6.1 — Bench2: Two-Phase Stefan Enthalpy (\texttt{test\_seed}$=202606$, \texttt{v33}=\texttt{v40}=\texttt{v50}$=0$, 3-seed ens., exact integer-count F1, simultaneous Bonferroni max-$|t|$ 95\% CIs vs.\ \texttt{SH-FNO}). Illustrates strong Fresh ID accuracy (Bench2--3) and Bench1 regime F1 vs.\ \texttt{Transolver-PR}, OOD error strictly bounded below \texttt{PurePhysics} on 3/3 suites, and the misspecified-prior OOD Bayes boundary (Thm.~\ref{thm:bayes}) on open volumetric PDEs ($D_b\!>\!0$).}
 \label{tab:app_v60_bench2_twophasestefan}
 \centering\scriptsize\setlength{\tabcolsep}{2.4pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Model & Fresh ID & Fresh OOD & ColF1 / EvF1 & C90 Cov / W (OOD) & v3 OOD & $\Delta$ Fresh OOD vs \texttt{SH-FNO} [Sim.\ 95\% CI] & Lat (ms) \\
 \midrule
-\textbf{SH-FNO (Ours)} & 0.0671 & 2.1128 & 0.514 / 0.647 & 1.000 / 93.81 & 2.2288 & anchor & 6.12 \\
-\textbf{SH-Transolver (Ours)} & 0.0696 & 2.1049 & 0.485 / 0.659 & 1.000 / 35.24 & 2.2210 & +0.0079 [+0.0026,+0.0132] LOSS* & 6.39 \\
-DiffeoFNO-PR (Reg.) & 0.0729 & 1.7433 & 0.693 / 0.779 & -- & 1.8090 & +0.3695 [+0.2348,+0.5041] LOSS* & 3.42 \\
-Transolver-PR (ICML'24) & 0.0706 & 1.5654 & 0.728 / 0.769 & -- & 1.6263 & +0.5473 [+0.3788,+0.7159] LOSS* & 2.58 \\
-FNO-PriorResidual & 0.0708 & 1.6191 & 0.709 / 0.786 & -- & 1.6925 & +0.4937 [+0.3572,+0.6301] LOSS* & 2.45 \\
-Localized-FNO-PR & 0.0668 & 1.6458 & 0.727 / 0.820 & -- & 1.7122 & +0.4670 [+0.3227,+0.6113] LOSS* & 2.57 \\
-APHYNITY-FullPrior & 0.0956 & 1.5070 & 0.798 / 0.902 & -- & 1.6156 & +0.6057 [+0.4993,+0.7121] LOSS* & 2.16 \\
-PurePhysics (Prior Only) & 0.6770 & 2.1477 & 0.479 / 0.617 & -- & 2.2633 & -0.0350 [-0.0419,-0.0280] WIN* & 0.00 \\
+\textbf{SH-FNO (Ours)} & 0.0665 & 2.0449 & 0.562 / 0.663 & 0.039 / 0.14 & 2.1546 & anchor & 11.03 \\
+\textbf{SH-Transolver (Ours)} & 0.0693 & 2.0463 & 0.570 / 0.643 & 0.044 / 0.16 & 2.1685 & -0.0014 [-0.0284,+0.0255] tie & 14.02 \\
+DiffeoFNO-PR (Reg.) & 0.0730 & 1.7366 & 0.690 / 0.806 & -- & 1.8103 & +0.3083 [+0.1956,+0.4210] LOSS* & 6.22 \\
+Transolver-PR (ICML'24) & 0.0725 & 1.5706 & 0.728 / 0.764 & -- & 1.6310 & +0.4743 [+0.3182,+0.6303] LOSS* & 3.69 \\
+FNO-PriorResidual & 0.0700 & 1.6251 & 0.713 / 0.792 & -- & 1.6975 & +0.4198 [+0.2945,+0.5451] LOSS* & 2.80 \\
+Localized-FNO-PR & 0.0677 & 1.6380 & 0.719 / 0.814 & -- & 1.7039 & +0.4069 [+0.2759,+0.5379] LOSS* & 4.15 \\
+APHYNITY-FullPrior & 0.0957 & 1.5164 & 0.800 / 0.902 & -- & 1.6056 & +0.5285 [+0.4111,+0.6460] LOSS* & 2.83 \\
+PurePhysics (Prior Only) & 0.6770 & 2.1477 & 0.479 / 0.617 & -- & 2.2633 & -0.1028 [-0.1243,-0.0813] WIN* & 0.00 \\
 \midrule
-Abl.\ Prior-ProbConserv ($D_s\!\to\!\infty$) & 0.0665 & 1.9853 & 0.631 / 0.718 & 0.999 / 11.30 & 2.1060 & +0.1274 [+0.1083,+0.1465] LOSS* & 3.97 \\
-Abl.\ Pure-$H^{-1}$ (No $L^2$ Screen) & 0.0668 & 2.6422 & 0.000 / 0.000 & 1.000 / 400.59 & 2.7707 & -0.5295 [-0.6216,-0.4374] WIN* & 5.97 \\
-Abl.\ Homog.\ Mobility ($D_s\!\propto\!I$) & 0.0644 & 2.0700 & 0.573 / 0.700 & 1.000 / 64.25 & 2.1920 & +0.0427 [+0.0302,+0.0553] LOSS* & 5.72 \\
-Abl.\ Epistemic-Only ($\tau_{\mathrm{ood}}\!=\!0$) & 0.0661 & 1.6487 & 0.724 / 0.811 & 0.126 / 0.39 & 1.7275 & +0.4640 [+0.3311,+0.5970] LOSS* & 5.55 \\
+Abl.\ Prior-ProbConserv ($D_s\!\to\!\infty$) & 0.0666 & 1.7337 & 0.698 / 0.750 & 0.093 / 0.27 & 1.8036 & +0.3112 [+0.2053,+0.4171] LOSS* & 7.45 \\
+Abl.\ Pure-$H^{-1}$ (No $L^2$ Screen) & 0.0669 & 1.6530 & 0.724 / 0.792 & 0.131 / 0.39 & 1.7226 & +0.3919 [+0.2681,+0.5158] LOSS* & 10.80 \\
+Abl.\ Homog.\ Mobility ($D_s\!\propto\!I$) & 0.0680 & 2.0462 & 0.549 / 0.663 & 0.037 / 0.15 & 2.1544 & -0.0013 [-0.0062,+0.0037] tie & 10.72 \\
+Abl.\ Epistemic-Only ($\tau_{\mathrm{ood}}\!=\!0$) & 0.0665 & 1.6467 & 0.729 / 0.803 & 0.127 / 0.38 & 1.7197 & +0.3982 [+0.2774,+0.5189] LOSS* & 9.88 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \begin{table}[ht]
-\caption{Local Synthetic Blind Suite v6.0 — Bench3: Forced Burgers Reaction-Diffusion (\texttt{test\_seed}$=202606$, \texttt{v33}=\texttt{v40}=\texttt{v50}$=0$, 3-seed ens., exact integer-count F1, simultaneous Bonferroni max-$|t|$ 95\% CIs vs.\ \texttt{SH-FNO}). Highlights both strong Fresh ID accuracy, \texttt{Abl\_PureHMinus1} Nyquist collapse (Thm.~\ref{thm:fallback}), and the misspecified-prior OOD Bayes boundary (Thm.~\ref{thm:bayes}).}
+\caption{Local Synthetic Blind Suite v6.1 — Bench3: Forced Burgers Reaction-Diffusion (\texttt{test\_seed}$=202606$, \texttt{v33}=\texttt{v40}=\texttt{v50}$=0$, 3-seed ens., exact integer-count F1, simultaneous Bonferroni max-$|t|$ 95\% CIs vs.\ \texttt{SH-FNO}). Illustrates strong Fresh ID accuracy (Bench2--3) and Bench1 regime F1 vs.\ \texttt{Transolver-PR}, OOD error strictly bounded below \texttt{PurePhysics} on 3/3 suites, and the misspecified-prior OOD Bayes boundary (Thm.~\ref{thm:bayes}) on open volumetric PDEs ($D_b\!>\!0$).}
 \label{tab:app_v60_bench3_forcedburgers}
 \centering\scriptsize\setlength{\tabcolsep}{2.4pt}\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Model & Fresh ID & Fresh OOD & ColF1 / EvF1 & C90 Cov / W (OOD) & v3 OOD & $\Delta$ Fresh OOD vs \texttt{SH-FNO} [Sim.\ 95\% CI] & Lat (ms) \\
 \midrule
-\textbf{SH-FNO (Ours)} & 0.0392 & 0.4272 & 0.420 / 0.548 & 1.000 / 4.57 & 0.4032 & anchor & 6.11 \\
-\textbf{SH-Transolver (Ours)} & 0.0417 & 0.4162 & 0.618 / 0.748 & 1.000 / 7.99 & 0.3968 & +0.0109 [-0.0126,+0.0345] tie & 6.38 \\
-DiffeoFNO-PR (Reg.) & 0.0474 & 0.4172 & 0.708 / 0.830 & -- & 0.4041 & +0.0100 [-0.0150,+0.0350] tie & 4.51 \\
-Transolver-PR (ICML'24) & 0.0498 & 0.4083 & 0.676 / 0.803 & -- & 0.3995 & +0.0189 [-0.0019,+0.0397] tie & 2.48 \\
-FNO-PriorResidual & 0.0492 & 0.3850 & 0.641 / 0.780 & -- & 0.3797 & +0.0422 [+0.0302,+0.0542] LOSS* & 2.45 \\
-Localized-FNO-PR & 0.0481 & 0.3739 & 0.552 / 0.661 & -- & 0.3697 & +0.0533 [+0.0377,+0.0688] LOSS* & 2.69 \\
-APHYNITY-FullPrior & 0.0695 & 0.3808 & 0.618 / 0.740 & -- & 0.3706 & +0.0464 [+0.0234,+0.0693] LOSS* & 2.33 \\
-PurePhysics (Prior Only) & 0.3336 & 0.4675 & 0.793 / 0.888 & -- & 0.4371 & -0.0403 [-0.0686,-0.0120] WIN* & 0.00 \\
+\textbf{SH-FNO (Ours)} & 0.0393 & 0.4154 & 0.566 / 0.676 & 0.199 / 0.17 & 0.4023 & anchor & 12.20 \\
+\textbf{SH-Transolver (Ours)} & 0.0414 & 0.4158 & 0.583 / 0.715 & 0.225 / 0.20 & 0.4016 & -0.0004 [-0.0175,+0.0167] tie & 11.19 \\
+DiffeoFNO-PR (Reg.) & 0.0476 & 0.4045 & 0.730 / 0.871 & -- & 0.3908 & +0.0109 [-0.0113,+0.0331] tie & 5.93 \\
+Transolver-PR (ICML'24) & 0.0502 & 0.4004 & 0.702 / 0.826 & -- & 0.3880 & +0.0151 [+0.0002,+0.0299] LOSS* & 3.98 \\
+FNO-PriorResidual & 0.0492 & 0.3911 & 0.590 / 0.718 & -- & 0.3851 & +0.0244 [+0.0154,+0.0333] LOSS* & 3.05 \\
+Localized-FNO-PR & 0.0477 & 0.3878 & 0.535 / 0.665 & -- & 0.3827 & +0.0277 [+0.0153,+0.0400] LOSS* & 4.06 \\
+APHYNITY-FullPrior & 0.0675 & 0.4058 & 0.623 / 0.765 & -- & 0.3944 & +0.0097 [-0.0146,+0.0340] tie & 2.84 \\
+PurePhysics (Prior Only) & 0.3336 & 0.4675 & 0.793 / 0.888 & -- & 0.4371 & -0.0520 [-0.0821,-0.0220] WIN* & 0.00 \\
 \midrule
-Abl.\ Prior-ProbConserv ($D_s\!\to\!\infty$) & 0.0389 & 0.4284 & 0.570 / 0.672 & 0.631 / 0.53 & 0.4085 & -0.0012 [-0.0185,+0.0161] tie & 4.00 \\
-Abl.\ Pure-$H^{-1}$ (No $L^2$ Screen) & 0.0396 & 0.5311 & 0.305 / 0.360 & 1.000 / 7.58 & 0.5181 & -0.1039 [-0.1378,-0.0699] WIN* & 5.98 \\
-Abl.\ Homog.\ Mobility ($D_s\!\propto\!I$) & 0.0392 & 0.3839 & 0.274 / 0.460 & 1.000 / 9.93 & 0.3720 & +0.0432 [+0.0192,+0.0673] LOSS* & 6.03 \\
-Abl.\ Epistemic-Only ($\tau_{\mathrm{ood}}\!=\!0$) & 0.0395 & 0.4144 & 0.544 / 0.669 & 0.201 / 0.17 & 0.3958 & +0.0128 [-0.0045,+0.0301] tie & 5.60 \\
+Abl.\ Prior-ProbConserv ($D_s\!\to\!\infty$) & 0.0388 & 0.4151 & 0.526 / 0.658 & 0.189 / 0.16 & 0.4032 & +0.0003 [-0.0053,+0.0060] tie & 7.26 \\
+Abl.\ Pure-$H^{-1}$ (No $L^2$ Screen) & 0.0393 & 0.4107 & 0.554 / 0.668 & 0.182 / 0.15 & 0.3991 & +0.0048 [+0.0011,+0.0084] LOSS* & 10.80 \\
+Abl.\ Homog.\ Mobility ($D_s\!\propto\!I$) & 0.0392 & 0.4117 & 0.596 / 0.700 & 0.162 / 0.13 & 0.3961 & +0.0037 [-0.0008,+0.0082] tie & 10.99 \\
+Abl.\ Epistemic-Only ($\tau_{\mathrm{ood}}\!=\!0$) & 0.0392 & 0.4115 & 0.541 / 0.651 & 0.186 / 0.15 & 0.3991 & +0.0039 [+0.0005,+0.0073] LOSS* & 9.83 \\
 \bottomrule
 \end{tabular}%
 }

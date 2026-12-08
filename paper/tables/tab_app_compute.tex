@@ -7,19 +7,20 @@
 & \multicolumn{2}{c|}{\textbf{1D CFD (b=64, 5090)}} & \multicolumn{2}{c|}{\textbf{2D Vortex (b=32, 5090)}} & \multicolumn{2}{c|}{\textbf{Lake-13K (b=64, 5090)}} & \multicolumn{2}{c}{\textbf{Local PDE (b=64, 4060)}} \\
 Model Family & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) & Params & Lat (ms) \\
 \midrule
-\textbf{SH-FNO (Ours)} & 1.70M & 7.33 & 1.79M & 16.46 & 1.93M & 5.91 & 977K & 6.34 \\
-\textbf{SH-Transolver (Ours)} & 779K & 7.98 & 54K & 13.25 & 1.01M & 6.33 & 460K & 6.39 \\
-FNO-ProbConserv & 1.70M & 3.68 & 1.79M & 2.93 & -- & -- & -- & -- \\
-Transolver-ProbConserv & 779K & 4.10 & 54K & 3.12 & -- & -- & -- & -- \\
-FluxFNO (CLAW-NO style) & 1.69M & 2.44 & 1.78M & 2.03 & -- & -- & -- & -- \\
-FNO-PR + MeanProj & 1.70M & 3.55 & 1.79M & 2.85 & -- & -- & -- & -- \\
-DiffeoFNO-PR & 1.72M & 3.35 & 1.05M & 4.78 & 1.95M & 3.79 & 984K & 3.41 \\
-FNO-PriorResidual & 1.69M & 2.32 & 1.78M & 2.02 & 1.91M & 2.08 & 965K & 2.32 \\
-Transolver-PR & 766K & 3.00 & 51K & 2.14 & 993K & 2.54 & 448K & 2.51 \\
-APHYNITY-FullPrior & 1.28M & 2.27 & 1.78M & 2.01 & 1.50M & 1.88 & 734K & 2.28 \\
-DeepONet-PR & 539K & 1.65 & 63K & 1.27 & -- & -- & -- & -- \\
-Abl. Prior-ProbConserv & 1.70M & 3.71 & 1.79M & 2.98 & 1.93M & 4.38 & 977K & 4.01 \\
-Abl. Pure-$H^{-1}$ & 1.70M & 7.54 & 1.79M & 13.33 & 1.93M & 6.14 & 977K & 6.02 \\
+\textbf{SH-FNO (Ours)} & 1.70M & 10.52 & 1.79M & 19.02 & 1.93M & 6.23 & 977K & 11.22 \\
+\textbf{SH-Transolver (Ours)} & 779K & 11.06 & 54K & 21.90 & 1.01M & 6.94 & 460K & 11.35 \\
+FNO-ProbConserv & 1.70M & 4.30 & 1.79M & 3.63 & -- & -- & -- & -- \\
+Transolver-ProbConserv & 779K & 4.77 & 54K & 3.80 & -- & -- & -- & -- \\
+FluxFNO (Scalar FV) & 1.69M & 3.00 & 1.78M & 2.46 & -- & -- & -- & -- \\
+FluxFNO + Zalesak & 1.69M & 3.18 & -- & -- & -- & -- & -- & -- \\
+FNO-PR + MeanProj & 1.70M & 4.07 & 1.79M & 3.52 & -- & -- & -- & -- \\
+DiffeoFNO-PR & 1.72M & 3.69 & 1.05M & 5.17 & 1.95M & 4.16 & 984K & 6.01 \\
+FNO-PriorResidual & 1.69M & 2.68 & 1.78M & 2.28 & 1.91M & 2.09 & 965K & 2.98 \\
+Transolver-PR & 766K & 2.95 & 51K & 2.48 & 993K & 2.55 & 448K & 3.75 \\
+APHYNITY-FullPrior & 1.28M & 2.48 & 1.78M & 3.73 & 1.50M & 1.87 & 734K & 2.60 \\
+DeepONet-PR & 539K & 1.87 & 63K & 1.40 & -- & -- & -- & -- \\
+Abl. Prior-ProbConserv & 1.70M & 4.38 & 1.79M & 3.67 & 1.93M & 4.85 & 977K & 7.57 \\
+Abl. Pure-$H^{-1}$ & 1.70M & 10.60 & 1.79M & 20.52 & 1.93M & 6.31 & 977K & 11.60 \\
 \bottomrule
 \end{tabular}%
 }

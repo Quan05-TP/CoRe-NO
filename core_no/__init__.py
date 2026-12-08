@@ -55,6 +55,8 @@ from .hdiv_wiener import (
     zalesak_box_limit_1d,
     zalesak_box_limit_2d,
     conformal_calibrate_and_eval,
+    conformal_trajectory_eval,
+    _LAST_PCG_STATS,
 )
 from .models_v6 import (
     SupportDensityMeter,

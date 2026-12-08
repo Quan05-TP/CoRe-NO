@@ -60,7 +60,7 @@ from pdebench_official.run_pdebench_attribution_v50 import (
 from pdebench_official.run_pdebench_icml import crossfit, project_field, thresholds
 from benchmarks.common_bench import extract_profile_regime_labels
 from run_local_icml_benchmarks import _to_flat_tensors, device
-from core_no.hdiv_wiener import conformal_calibrate_and_eval
+from core_no.hdiv_wiener import conformal_calibrate_and_eval, conformal_trajectory_eval
 from core_no.models_v6 import ScreenedHDivOperator1D
 from core_no.train_v6 import (
     make_model_v6,
@@ -80,6 +80,7 @@ MODELS_1D_CLOSED = (
     "Abl_HomogeneousMob",
     "Abl_EpistemicOnly",
     "FluxFNO_PriorResidual",
+    "FluxFNO_Zalesak",
     "FNO_PriorResidual_MeanProj",
     "Transolver_PriorResidual_MeanProj",
     "DiffeoFNO_PriorResidual",
@@ -192,7 +193,7 @@ def _eval_split_summary(u64: np.ndarray, y64: np.ndarray, p64: np.ndarray,
 def eval_localized_teleportation_1d(model: ScreenedHDivOperator1D, flat_d: dict) -> dict:
     """Real-PDE Localized Mass-Teleportation Stress Test (Theorem 2 Empirical Verification):
     Injects a localized positive residual defect (+0.5 * u_scale Gaussian at x=0.15, sigma=0.03)
-    ONLY on the left while measuring induced distant contamination RMSE in x in [0.60, 0.90]!
+    ONLY on the left while measuring induced distant contamination RMSE in x in [0.55, 0.75]!
     """
     model.eval()
     B = min(256, flat_d["forcing_seq"].shape[0])
@@ -208,14 +209,14 @@ def eval_localized_teleportation_1d(model: ScreenedHDivOperator1D, flat_d: dict)
     ic = s_inv[:, -model.nz :] if model.ic_channel else None
     h = model._encode_backbone(ctx, coords, pg.to(dt), ph.to(dt), ic)
     rm = model.res_main(h).squeeze(-1) * model.u_scale
-    rh = torch.stack([hd(h).squeeze(-1) for hd in model.res_heads], dim=1) * model.u_scale
-    ve = (rh - rh.mean(dim=1, keepdim=True)).square().mean(dim=1)
+    _, ve = model._compute_epistemic_probes(h, training=False)
     va = (F.softplus(model.logvar_head(h).squeeze(-1)) + 1e-3) * model.v_prior.to(dt)
     w = model._default_weights(B, model.nz, dev, dt)
+    dup_ep = bool(model.periodic_domain and model.periodic_endpoint_dup and model.open_mode == "closed")
 
-    u_clean, _, _, _ = model._apply_hdiv_operator(prior, rm, ve, va, h, coords, sup, w)
+    u_clean, _, _, _ = model._apply_hdiv_operator(prior, rm, ve, va, h, coords, sup, w, dup_endpoint=dup_ep)
     bump = 0.5 * model.u_scale * torch.exp(-0.5 * ((coords - 0.15) / 0.03).square())
-    u_pert, _, _, _ = model._apply_hdiv_operator(prior, rm + bump, ve, va, h, coords, sup, w)
+    u_pert, _, _, _ = model._apply_hdiv_operator(prior, rm + bump, ve, va, h, coords, sup, w, dup_endpoint=dup_ep)
     distant = (coords >= 0.55) & (coords <= 0.75)
     contam_rmse = float((u_pert[distant] - u_clean[distant]).square().mean().sqrt().item())
     cons_pert = float((w * (u_pert - prior)).sum(dim=-1).abs().max().item())
@@ -256,7 +257,7 @@ def train_one_1d_v6(name: str, meta: dict, tr_flat: dict, va_flat: dict, *, seed
                 phys_train=tr_flat["phys_grid"], y_train=tr_flat["u_true"],
             )
             model.tau_var.fill_(0.05)
-            model.tau_ood.fill_(0.05)
+            model.tau_ood.fill_(0.0 if model.operator_mode == "epistemic_only" else 0.05)
         else:
             model.fit_support_and_stats(tr_flat["static_inv"], tr_flat["support_vec"])
 
@@ -330,14 +331,14 @@ def train_one_1d_v6(name: str, meta: dict, tr_flat: dict, va_flat: dict, *, seed
 
 
 @torch.no_grad()
-def predict_1d_v6(model, flat_d: dict, n_fine: int, periodic_fine: bool) -> Tuple[np.ndarray, np.ndarray, Optional[np.ndarray]]:
+def predict_1d_v6(model, flat_d: dict, n_fine: int, periodic_fine: bool) -> Tuple[np.ndarray, np.ndarray, Optional[np.ndarray], Optional[np.ndarray]]:
     model.eval()
     sq_fine = (
         (torch.arange(n_fine, device=device, dtype=torch.float32) / float(n_fine)).unsqueeze(0)
         if periodic_fine
         else torch.linspace(0.0, 1.0, n_fine, device=device, dtype=torch.float32).unsqueeze(0)
     )
-    p64, pfine, pv64 = [], [], []
+    p64, pfine, pv64, pvfine = [], [], [], []
     is_sh = isinstance(model, ScreenedHDivOperator1D)
     for k in range(0, flat_d["forcing_seq"].shape[0], 256):
         sl = slice(k, min(flat_d["forcing_seq"].shape[0], k + 256))
@@ -351,14 +352,18 @@ def predict_1d_v6(model, flat_d: dict, n_fine: int, periodic_fine: bool) -> Tupl
         pfine.append(o["u_query"].float().cpu().numpy())
         if "post_var" in o:
             pv64.append(o["post_var"].float().cpu().numpy())
+        if "post_var_query" in o:
+            pvfine.append(o["post_var_query"].float().cpu().numpy())
     return (
         np.concatenate(p64, axis=0),
         np.concatenate(pfine, axis=0),
         np.concatenate(pv64, axis=0) if pv64 else None,
+        np.concatenate(pvfine, axis=0) if pvfine else None,
     )
 
 
-def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
+def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606, extra_exclude_shas: Optional[set] = None):
+    extra_excl = set(extra_exclude_shas) if extra_exclude_shas else set()
     archived = _collect_all_archived_hashes(task)
     if task in ("burgers", "diffsorp"):
         rows, t, legacy = catalogue(data_dir, task)
@@ -386,8 +391,11 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
             old_ood_shas = set(old_rem_lo[:200])
             excl_aborted_test = old_id_shas | old_ood_shas
 
-            elig_hi = [s for s in elig_hi_all if s not in excl_aborted_test]
-            elig_lo = [s for s in elig_lo_all if s not in excl_aborted_test]
+            # Partition the 1,768 globally untouched PDEBench ICs (0 overlap with v3/v33/v40/v50 Burgers
+            # AND v50 Advection!) cleanly between v6.1 Burgers (880 ICs) and v6.1 Advection (0 cross-PDE overlap!).
+            excl_adv_v50 = _collect_all_archived_hashes("advection")["v50"]
+            elig_hi = [s for s in elig_hi_all if (s not in excl_aborted_test and s not in excl_adv_v50)]
+            elig_lo = [s for s in elig_lo_all if (s not in excl_aborted_test and s not in excl_adv_v50)]
             rng.shuffle(elig_hi)
             used_shas = set()
             def _pick_hi(n: int):
@@ -402,13 +410,13 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
                         break
                 assert len(out_r) == n, f"Not enough fresh Burgers hi_nu ICs: {len(out_r)} < {n}"
                 return out_r
-            tr_r = _pick_hi(1000)
-            va_r = _pick_hi(200)
-            id_r = _pick_hi(200)
+            tr_r = _pick_hi(480)
+            va_r = _pick_hi(120)
+            id_r = _pick_hi(140)
             rem_lo = [s for s in elig_lo if s not in used_shas]
             rng.shuffle(rem_lo)
-            assert len(rem_lo) >= 200, f"Not enough fresh Burgers lo_nu ICs: {len(rem_lo)} < 200"
-            ood_r = [by_sha[s][nu_lo_vals[0]] for s in rem_lo[:200]]
+            assert len(rem_lo) >= 140, f"Not enough fresh Burgers lo_nu ICs: {len(rem_lo)} < 140"
+            ood_r = [by_sha[s][nu_lo_vals[0]] for s in rem_lo[:140]]
             splits = {"train": tr_r, "val": va_r, "id": id_r, "ood_nu": ood_r}
             assert len((set(r.sha for r in id_r) | set(r.sha for r in ood_r)) & excl_aborted_test) == 0
         else:
@@ -450,7 +458,7 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
 
         early, late = time_indices(task, t)
         tr_c, _ = read_labels(splits["train"], task, early, False)
-        va_c, _ = read_labels(splits["val"], task, early, False)
+        va_c, va_nat = read_labels(splits["val"], task, early, True)
         tr_ic = np.stack([r.initial for r in splits["train"]]).astype(np.float32)
         va_ic = np.stack([r.initial for r in splits["val"]]).astype(np.float32)
         tr_cf = np.array([r.coef for r in splits["train"]], dtype=np.float32)
@@ -473,13 +481,13 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
             cf = np.array([r.coef for r in splits[role]], dtype=np.float32)
             inp = pack_inputs(task, ic, t, ti, cf, full, "coarse64")
             held_pack[hname] = (inp, c64[:, ti], nat)
-        return tr_inp, tr_c[:, early], va_inp, va_c[:, early], held_pack, audit, tamper_max
+        return tr_inp, tr_c[:, early], va_inp, va_c[:, early], va_nat, held_pack, audit, tamper_max
 
     elif task == "advection":
         h5_path = data_dir / "1D_Advection_Sols_beta0.4.hdf5"
-        # Also include v3 legacy Burgers hashes to guarantee 0 cross-PDE IC reuse!
+        # Include v3/v33/v40/v50 Burgers hashes AND current v6.1 Burgers hashes -> ZERO cross-PDE IC overlap!
         _, _, legacy_b = catalogue(data_dir, "burgers")
-        excl_cross = set(legacy_b) | archived["cross_pde_burgers"]
+        excl_cross = set(legacy_b) | archived["cross_pde_burgers"] | extra_excl
         excl_v50 = archived["v50"]
         excluded = excl_cross | excl_v50
 
@@ -501,17 +509,19 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
         tvs = np.array(tvs, dtype=np.float64)
         rng = np.random.default_rng(seed + 777)
         perm = rng.permutation(len(uniq_idx))
-        lo, hi = np.quantile(tvs[perm[:100]], [0.10, 0.90])
-        rem = perm[100:]
+        n_design = 48
+        lo, hi = np.quantile(tvs[perm[:n_design]], [0.12, 0.88])
+        rem = perm[n_design:]
         center = [int(i) for i in rem if lo <= tvs[i] <= hi]
         tail = [int(i) for i in rem if not (lo <= tvs[i] <= hi)]
-        n_tr_adv = min(1000, len(center) - 400)
-        assert n_tr_adv >= 600 and len(tail) >= 200, f"Fresh advection ICs: center={len(center)}, tail={len(tail)}"
+        n_va_adv, n_id_adv, n_ood_adv = 100, 130, 130
+        n_tr_adv = min(400, len(center) - n_va_adv - n_id_adv)
+        assert n_tr_adv >= 300 and len(tail) >= n_ood_adv, f"Fresh advection ICs: center={len(center)}, tail={len(tail)}"
         roles_u = {
             "train": center[:n_tr_adv],
-            "val": center[n_tr_adv : n_tr_adv + 200],
-            "id": center[n_tr_adv + 200 : n_tr_adv + 400],
-            "ood_init": tail[:200],
+            "val": center[n_tr_adv : n_tr_adv + n_va_adv],
+            "id": center[n_tr_adv + n_va_adv : n_tr_adv + n_va_adv + n_id_adv],
+            "ood_init": tail[:n_ood_adv],
         }
         sha_map = {k: [shas[i] for i in v] for k, v in roles_u.items()}
         all_sel = set().union(*[set(v) for v in sha_map.values()])
@@ -520,12 +530,14 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
             "archived_hash_counts": {
                 "v50": len(excl_v50),
                 "cross_pde_burgers": len(excl_cross),
+                "cross_pde_burgers_v61": len(extra_excl),
             },
             "v3_intersection": 0,  # No historical v3 advection archive exists
             "v33_intersection": 0,
             "v40_intersection": 0,
             "v50_intersection": len(all_sel & excl_v50),
             "cross_pde_burgers_ic_intersection": len(all_sel & excl_cross),
+            "cross_pde_burgers_v61_intersection": len(all_sel & extra_excl),
             "role_intersections": role_inter,
             "sha256": sha_map,
         }
@@ -533,12 +545,13 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
             f"Missing archived advection/burgers hashes: {audit['archived_hash_counts']}"
         )
         assert all(v == 0 for v in role_inter.values())
-        assert audit["v50_intersection"] == 0 and audit["cross_pde_burgers_ic_intersection"] == 0
+        assert audit["v50_intersection"] == 0 and audit["cross_pde_burgers_ic_intersection"] == 0 and audit["cross_pde_burgers_v61_intersection"] == 0
 
         early = np.arange(10, min(95, len(t)), 6, dtype=np.int64)
         late = np.arange(105, min(195, len(t)), 6, dtype=np.int64)
         with h5py.File(h5_path, "r") as f:
             tens = f["tensor"]
+            raw_tamp0 = np.asarray(tens[uniq_idx[roles_u["train"][0]], :, :], dtype=np.float32)[None]
             def _load_role(rname, ti):
                 idxs = [uniq_idx[i] for i in roles_u[rname]]
                 nat = np.stack([np.asarray(tens[ix, ti, :], dtype=np.float32) for ix in idxs])
@@ -547,7 +560,7 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
                 return ic_arr, c64, nat
 
             tr_ic, tr_c_e, _ = _load_role("train", early)
-            va_ic, va_c_e, _ = _load_role("val", early)
+            va_ic, va_c_e, va_nat_e = _load_role("val", early)
             id_ic, id_c_e, id_nat_e = _load_role("id", early)
             oi_ic, oi_c_e, oi_nat_e = _load_role("ood_init", early)
             oj_ic, oj_c_l, oj_nat_l = _load_role("ood_init", late)
@@ -557,10 +570,14 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
         tr_c_full[:, early] = tr_c_e
         tr_ic64 = project_field(tr_ic, 64, "burgers")
         fold, configs, full, _ = _crossfit_advection(tr_ic64, tr_c_full, t, early, np.arange(len(tr_ic)))
-        # Tamper audit: changing future frames cannot change causal inputs from t=0 IC
-        f0 = _pack_advection_inputs(tr_ic[:1], t, early, full, "coarse64")
-        f1 = _pack_advection_inputs(tr_ic[:1].copy(), t, early, full, "coarse64")
+        # REAL future-frame causal tamper audit: mutate raw trajectory t >= 1 before causal feature builder!
+        raw_tamp1 = raw_tamp0.copy()
+        raw_tamp1[:, 1:, :] = np.random.default_rng(885).normal(100.0, 10.0, size=raw_tamp1[:, 1:, :].shape).astype(np.float32)
+        assert not np.array_equal(raw_tamp0[:, early, :], raw_tamp1[:, early, :])
+        f0 = _pack_advection_inputs(raw_tamp0[:, 0, :], t, early, full, "coarse64")
+        f1 = _pack_advection_inputs(raw_tamp1[:, 0, :], t, early, full, "coarse64")
         tamper_max = float(max(np.abs(f0[k] - f1[k]).max() for k in ("forcing_seq", "static_inv", "support_vec", "phys_grid", "phys_hyst")))
+        assert tamper_max == 0.0
 
         pieces = [_pack_advection_inputs(tr_ic[fold == i], t, early, cfg, "coarse64") for i, cfg in enumerate(configs)]
         order = np.argsort(np.concatenate([np.flatnonzero(fold == i) for i in range(len(configs))]))
@@ -571,7 +588,7 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
             "ood_init": (_pack_advection_inputs(oi_ic, t, early, full, "coarse64"), oi_c_e, oi_nat_e),
             "ood_joint": (_pack_advection_inputs(oj_ic, t, late, full, "coarse64"), oj_c_l, oj_nat_l),
         }
-        return tr_inp, tr_c_e, va_inp, va_c_e, held_pack, audit, tamper_max
+        return tr_inp, tr_c_e, va_inp, va_c_e, va_nat_e, held_pack, audit, tamper_max
 
     elif task == "1d_cfd":
         h5_path = data_dir / "1D_CFD_Rand_Eta0.01_Zeta0.01_periodic_Train.hdf5"
@@ -600,6 +617,7 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
         sha_map = {k: [shas[i] for i in v] for k, v in roles_u.items()}
         role_inter = {f"{a}_x_{b}": len(set(sha_map[a]) & set(sha_map[b])) for a, b in combinations(sha_map, 2)}
         audit = {
+            "archived_hash_counts": {"v3": 0, "v33": 0, "v40": 0, "v50": 0, "note": "new_task_in_v6"},
             "v3_intersection": 0, "v33_intersection": 0, "v40_intersection": 0, "v50_intersection": 0,
             "cross_pde_burgers_ic_intersection": 0, "role_intersections": role_inter, "sha256": sha_map,
         }
@@ -610,6 +628,7 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
         late = np.linspace(max(3, n_t // 2 + 1), n_t - 1, 10, dtype=np.int64)
         with h5py.File(h5_path, "r") as f:
             rho = f["density"]
+            raw_cfd0 = np.asarray(rho[uniq_idx[roles_u["train"][0]], :, :], dtype=np.float32)[None]
             def _load_cfd(rname, ti):
                 idxs = [uniq_idx[i] for i in roles_u[rname]]
                 nat = np.stack([np.asarray(rho[ix, ti, :], dtype=np.float32) for ix in idxs])
@@ -617,7 +636,7 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
                 c64 = project_field(nat.reshape(-1, 1024), 64, "burgers").reshape(len(idxs), len(ti), 64)
                 return ic_arr, c64, nat
             tr_ic, tr_c_e, _ = _load_cfd("train", early)
-            va_ic, va_c_e, _ = _load_cfd("val", early)
+            va_ic, va_c_e, va_nat_e = _load_cfd("val", early)
             id_ic, id_c_e, id_nat_e = _load_cfd("id", early)
             oi_ic, oi_c_e, oi_nat_e = _load_cfd("ood_init", early)
             oj_ic, oj_c_l, oj_nat_l = _load_cfd("ood_init", late)
@@ -675,22 +694,25 @@ def _prepare_task_data(task: str, data_dir: Path, seed: int = 202606):
             "ood_init": (_pack_cfd(oi_ic, early, full), oi_c_e, oi_nat_e),
             "ood_joint": (_pack_cfd(oj_ic, late, full), oj_c_l, oj_nat_l),
         }
-        # Real future-frame tamper audit on 1D_CFD
-        raw_t0 = np.stack([tr_ic[0], tr_ic[0]], axis=0)
-        raw_t1 = raw_t0.copy()
-        raw_t1[1:] = np.random.default_rng(202606).normal(50.0, 5.0, size=raw_t1[1:].shape)
-        f0 = _pack_cfd(raw_t0[:1], early, full)
-        f1 = _pack_cfd(raw_t1[:1], early, full)
+        # REAL future-frame causal tamper audit on full HDF5 1D_CFD trajectory (mutate t >= 1!)
+        raw_cfd1 = raw_cfd0.copy()
+        raw_cfd1[:, 1:, :] = np.random.default_rng(202606).normal(50.0, 5.0, size=raw_cfd1[:, 1:, :].shape).astype(np.float32)
+        assert not np.array_equal(raw_cfd0[:, early, :], raw_cfd1[:, early, :])
+        f0 = _pack_cfd(raw_cfd0[:, 0, :], early, full)
+        f1 = _pack_cfd(raw_cfd1[:, 0, :], early, full)
         cfd_tamper = float(max(np.abs(f0[k] - f1[k]).max() for k in ("forcing_seq", "static_inv", "support_vec", "phys_grid", "phys_hyst")))
         assert cfd_tamper == 0.0
-        return tr_inp, tr_c_e, va_inp, va_c_e, held_pack, audit, cfd_tamper
+        return tr_inp, tr_c_e, va_inp, va_c_e, va_nat_e, held_pack, audit, cfd_tamper
 
     raise ValueError(f"Unsupported task: {task}")
 
 
-def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, batch_size=256, lr=1.5e-3, d=128) -> dict:
-    print(f"\n================ 1D PDEBench v6.0: {task.upper()} ================", flush=True)
-    tr_inp, tr_y64, va_inp, va_y64, held_pack, audit, tamper_max = _prepare_task_data(task, data_dir, seed=202607)
+def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, batch_size=256, lr=1.5e-3, d=128,
+                   extra_exclude_shas: Optional[set] = None) -> dict:
+    print(f"\n================ 1D PDEBench v6.1: {task.upper()} ================", flush=True)
+    tr_inp, tr_y64, va_inp, va_y64, va_ynat, held_pack, audit, tamper_max = _prepare_task_data(
+        task, data_dir, seed=202607, extra_exclude_shas=extra_exclude_shas
+    )
 
     def to_ds(inp, y):
         N, T, Z = y.shape
@@ -699,8 +721,22 @@ def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, 
         return {**inp, "u_true": y, "s_query": np.broadcast_to(np.linspace(0, 1, Z, dtype=np.float32), (N, T, Z)).copy(),
                 "y_query": y.astype(np.float32), "mask": np.ones((N, T, Z), dtype=np.float32), **lbl}
 
+    # STRICT 50/50 trajectory-disjoint split of validation into val_tune (early stopping + 4-scalar cal)
+    # and val_conf (STRICTLY held-out ONLY for split-conformal quantile q_hat! Fixes Codex A9!)
+    n_va_traj = int(va_y64.shape[0])
+    n_tune_traj = n_va_traj // 2
+    n_conf_traj = n_va_traj - n_tune_traj
+    va_tune_inp = {k: v[:n_tune_traj] for k, v in va_inp.items()}
+    va_conf_inp = {k: v[n_tune_traj:] for k, v in va_inp.items()}
+    va_tune_y64, va_conf_y64 = va_y64[:n_tune_traj], va_y64[n_tune_traj:]
+    va_conf_ynat = va_ynat[n_tune_traj:]
+    val_shas = audit["sha256"]["val"]
+    assert len(set(val_shas[:n_tune_traj]) & set(val_shas[n_tune_traj:])) == 0
+    val_split_disjoint = {"n_val_tune_traj": n_tune_traj, "n_val_conf_traj": n_conf_traj, "intersection": 0}
+
     tr_flat = _to_flat_tensors(to_ds(tr_inp, tr_y64), device)
-    va_flat = _to_flat_tensors(to_ds(va_inp, va_y64), device)
+    va_tune_flat = _to_flat_tensors(to_ds(va_tune_inp, va_tune_y64), device)
+    va_conf_flat = _to_flat_tensors(to_ds(va_conf_inp, va_conf_y64), device)
 
     is_closed = (task != "diffsorp")
     held_names = list(held_pack.keys())
@@ -731,7 +767,10 @@ def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, 
         huber_beta=0.1,
         admissible_bounds=(1e-4, float("inf")) if task == "1d_cfd" else None,
     )
-    models_list = MODELS_1D_CLOSED if is_closed else MODELS_1D_OPEN
+    models_list = [
+        m for m in (MODELS_1D_CLOSED if is_closed else MODELS_1D_OPEN)
+        if (m != "FluxFNO_Zalesak" or meta.get("admissible_bounds") is not None)
+    ]
 
     models_out, mnat_map = {}, {}
     pp_ens, pp_mnat = {}, {}
@@ -747,49 +786,61 @@ def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, 
         t0 = time.time()
         sp64 = {h: [] for h in held_names}
         spnat = {h: [] for h in held_names}
-        va_errs, va_pvs = [], []
-        te_errs = {h: [] for h in held_names}
-        te_pvs = {h: [] for h in held_names}
+        vc_errs64, vc_pvs64, vc_errsf, vc_pvsf = [], [], [], []
+        te_errs64 = {h: [] for h in held_names}
+        te_pvs64 = {h: [] for h in held_names}
+        te_pvsf = {h: [] for h in held_names}
         val_rec, tele_rec = {}, []
         prof = None
 
         for sd in seeds:
-            mdl, cal = train_one_1d_v6(mname, meta, tr_flat, va_flat, seed=sd, n_steps=n_steps, batch_size=batch_size, lr=lr, d=d)
+            mdl, cal = train_one_1d_v6(mname, meta, tr_flat, va_tune_flat, seed=sd, n_steps=n_steps, batch_size=batch_size, lr=lr, d=d)
             val_rec[str(sd)] = cal
             if prof is None:
-                bsp = min(64, va_flat["forcing_seq"].shape[0])
+                bsp = min(64, va_tune_flat["forcing_seq"].shape[0])
                 prof = profile_model_latency(
-                    mdl, lambda: mdl(va_flat["forcing_seq"][:bsp], va_flat["static_inv"][:bsp],
-                                     va_flat["support_vec"][:bsp], va_flat["phys_grid"][:bsp], va_flat["phys_hyst"][:bsp]),
+                    mdl, lambda: mdl(va_tune_flat["forcing_seq"][:bsp], va_tune_flat["static_inv"][:bsp],
+                                     va_tune_flat["support_vec"][:bsp], va_tune_flat["phys_grid"][:bsp], va_tune_flat["phys_hyst"][:bsp]),
                     batch_size=bsp,
                 )
-            vp64, _, vpv = predict_1d_v6(mdl, va_flat, n_fine=n_fine, periodic_fine=is_closed)
-            va_errs.append(vp64 - va_flat["u_true"].cpu().numpy())
-            if vpv is not None:
-                va_pvs.append(vpv)
+            vp64, vpf, vpv64, vpvf = predict_1d_v6(mdl, va_conf_flat, n_fine=n_fine, periodic_fine=is_closed)
+            vc_errs64.append(vp64.reshape(va_conf_y64.shape) - va_conf_y64)
+            vc_errsf.append(vpf.reshape(va_conf_ynat.shape) - va_conf_ynat)
+            if vpv64 is not None:
+                vc_pvs64.append(vpv64.reshape(va_conf_y64.shape))
+            if vpvf is not None:
+                vc_pvsf.append(vpvf.reshape(va_conf_ynat.shape))
             if is_closed and isinstance(mdl, ScreenedHDivOperator1D):
                 tele_rec.append(eval_localized_teleportation_1d(mdl, held_flat["id"]))
             for h in held_names:
-                u64, unat, pv = predict_1d_v6(mdl, held_flat[h], n_fine=n_fine, periodic_fine=is_closed)
+                u64, unat, pv64, pvf = predict_1d_v6(mdl, held_flat[h], n_fine=n_fine, periodic_fine=is_closed)
                 sp64[h].append(u64.reshape(held_y64[h].shape))
                 spnat[h].append(unat.reshape(held_ynat[h].shape))
-                te_errs[h].append(u64 - held_flat[h]["u_true"].cpu().numpy())
-                if pv is not None:
-                    te_pvs[h].append(pv)
+                te_errs64[h].append(u64.reshape(held_y64[h].shape) - held_y64[h])
+                if pv64 is not None:
+                    te_pvs64[h].append(pv64.reshape(held_y64[h].shape))
+                if pvf is not None:
+                    te_pvsf[h].append(pvf.reshape(held_ynat[h].shape))
 
         ens_m, mn_d = {}, {}
         for h in held_names:
             u64_e = np.mean(sp64[h], axis=0)
             unat_e = np.mean(spnat[h], axis=0)
             summ, mn = _eval_split_summary(u64_e, held_y64[h], held_p64[h], unat_e, held_ynat[h], held_pnat[h], periodic_fine=is_closed)
-            if va_pvs and te_pvs[h]:
-                summ["conformal_90"] = conformal_calibrate_and_eval(
-                    torch.tensor(np.mean(va_errs, axis=0), dtype=torch.float64),
-                    torch.tensor(np.mean(va_pvs, axis=0), dtype=torch.float64),
-                    torch.tensor(np.mean(te_errs[h], axis=0), dtype=torch.float64),
-                    torch.tensor(np.mean(te_pvs[h], axis=0), dtype=torch.float64),
-                    alpha=0.10,
-                )
+            if vc_pvs64 and te_pvs64[h]:
+                ce64 = torch.tensor(np.mean(vc_errs64, axis=0), dtype=torch.float64)
+                cv64 = torch.tensor(np.mean(vc_pvs64, axis=0), dtype=torch.float64)
+                te64 = torch.tensor(np.mean(te_errs64[h], axis=0), dtype=torch.float64)
+                tv64 = torch.tensor(np.mean(te_pvs64[h], axis=0), dtype=torch.float64)
+                summ["conformal_90"] = conformal_calibrate_and_eval(ce64, cv64, te64, tv64, alpha=0.10)
+                summ["conformal_90_traj_coarse"] = conformal_trajectory_eval(ce64, cv64, te64, tv64, alpha=0.10)
+            if vc_pvsf and te_pvsf[h]:
+                cef = torch.tensor(np.mean(vc_errsf, axis=0), dtype=torch.float64)
+                cvf = torch.tensor(np.mean(vc_pvsf, axis=0), dtype=torch.float64)
+                tef = torch.tensor(unat_e - held_ynat[h], dtype=torch.float64)
+                tvf = torch.tensor(np.mean(te_pvsf[h], axis=0), dtype=torch.float64)
+                summ["conformal_90_fine"] = conformal_calibrate_and_eval(cef, cvf, tef, tvf, alpha=0.10)
+                summ["conformal_90_traj_fine"] = conformal_trajectory_eval(cef, cvf, tef, tvf, alpha=0.10)
             if task == "1d_cfd":
                 summ["min_density_fine"] = float(unat_e.min())
             ens_m[h] = summ
@@ -811,7 +862,7 @@ def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, 
         }
         s_str = " | ".join(f"{h}={ens_m[h]['fine_stRMSE']:.5f}(C={ens_m[h]['fine_cons_vs_prior']:.1e})" for h in held_names)
         t_str = f" | Tele={tele_sum['distant_contamination_rmse']:.2e}" if tele_sum else ""
-        c_str = f" | C90w={ens_m['id']['conformal_90']['mean_width']:.4f}" if "conformal_90" in ens_m["id"] else ""
+        c_str = f" | C90traj={ens_m['id']['conformal_90_traj_fine']['rms_coverage']:.2f}(w={ens_m['id']['conformal_90_traj_fine']['rms_mean_width']:.4f})" if "conformal_90_traj_fine" in ens_m["id"] else ""
         print(f"  {mname:33s} ({time.time()-t0:5.1f}s) | {s_str}{t_str}{c_str}", flush=True)
 
     ci_fno = {h: {} for h in held_names}
@@ -819,9 +870,13 @@ def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, 
     for h in held_names:
         for mname, md in mnat_map.items():
             if mname != "SH_FNO":
-                ci_fno[h][mname] = paired_ci(mnat_map["SH_FNO"][h], md[h], seed=202606)
+                ci = paired_ci(mnat_map["SH_FNO"][h], md[h], seed=202606)
+                assert abs(ci["space_time_rmse"]["delta"] - (models_out["SH_FNO"]["ensemble"][h]["fine_stRMSE"] - models_out[mname]["ensemble"][h]["fine_stRMSE"])) < 1e-11
+                ci_fno[h][mname] = ci
             if mname != "SH_Transolver":
-                ci_tr[h][mname] = paired_ci(mnat_map["SH_Transolver"][h], md[h], seed=202606)
+                ci = paired_ci(mnat_map["SH_Transolver"][h], md[h], seed=202606)
+                assert abs(ci["space_time_rmse"]["delta"] - (models_out["SH_Transolver"]["ensemble"][h]["fine_stRMSE"] - models_out[mname]["ensemble"][h]["fine_stRMSE"])) < 1e-11
+                ci_tr[h][mname] = ci
 
     return {
         "task": task,
@@ -829,6 +884,7 @@ def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, 
         "tamper_max_diff": float(tamper_max),
         "n_fine": int(n_fine),
         "dilations": [1, 2, 4, 8],
+        "val_split_disjoint": val_split_disjoint,
         **audit,
         "models": models_out,
         "paired_ci_vs_SH_FNO": ci_fno,
@@ -839,30 +895,43 @@ def run_task_1d_v6(task: str, data_dir: Path, seeds=(13, 29, 47), n_steps=1600, 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data_dir", default="/root/autodl-tmp/core_no_pdebench/data")
-    ap.add_argument("--tasks", nargs="+", default=["burgers", "advection", "diffsorp"])
+    ap.add_argument("--tasks", nargs="+", default=["burgers", "advection", "1d_cfd", "diffsorp"])
     ap.add_argument("--n_steps", type=int, default=1600)
     ap.add_argument("--batch_size", type=int, default=256)
     ap.add_argument("--lr", type=float, default=1.5e-3)
     ap.add_argument("--d", type=int, default=128)
+    ap.add_argument("--fresh", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "results" / "official_pdebench_1d_v60_report.json"))
     args = ap.parse_args()
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    report = json.loads(out_path.read_text(encoding="utf-8")) if out_path.is_file() else {
-        "version": "6.0", "status": "in_progress", "seeds": [13, 29, 47],
+    report = json.loads(out_path.read_text(encoding="utf-8")) if (out_path.is_file() and not args.fresh) else {
+        "version": "6.1", "status": "in_progress", "seeds": [13, 29, 47],
         "n_steps": args.n_steps, "batch_size": args.batch_size, "lr": args.lr, "d": args.d,
         "benchmarks": {},
     }
+    report["version"] = "6.1"
     for task in args.tasks:
+        extra_excl = set()
+        if task == "advection" and "burgers" in report["benchmarks"]:
+            for vals in report["benchmarks"]["burgers"].get("sha256", {}).values():
+                if isinstance(vals, list):
+                    extra_excl.update(vals)
         report["benchmarks"][task] = run_task_1d_v6(
             task, Path(args.data_dir), seeds=(13, 29, 47),
             n_steps=args.n_steps, batch_size=args.batch_size, lr=args.lr, d=args.d,
+            extra_exclude_shas=extra_excl,
         )
         out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    # Global cross-PDE overlap assertion if both burgers & advection exist
+    if "burgers" in report["benchmarks"] and "advection" in report["benchmarks"]:
+        b_shas = set().union(*[set(v) for v in report["benchmarks"]["burgers"]["sha256"].values()])
+        a_shas = set().union(*[set(v) for v in report["benchmarks"]["advection"]["sha256"].values()])
+        assert len(b_shas & a_shas) == 0, f"Cross-PDE burgers/advection IC overlap: {len(b_shas & a_shas)}"
     report["status"] = "complete"
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"\n[DONE] Saved Official 1D PDEBench v6.0 report -> {out_path}", flush=True)
+    print(f"\n[DONE] Saved Official 1D PDEBench v6.1 report -> {out_path}", flush=True)
 
 
 if __name__ == "__main__":

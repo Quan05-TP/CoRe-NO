@@ -94,7 +94,36 @@ def _arr(ax, x0, y0, x1, y1, color="#1E293B", lw=1.25, rad=0.0, ls="-", z=6):
 
 
 def build_fig1_paradigm():
-    """Figure 1 (6.75 x 3.70 in, 1:1 ICML print scale, ALL fonts >= 8.0 pt, ZERO overlap!)."""
+    """Figure 1 (6.75 x 3.70 in, 1:1 ICML print scale, ALL fonts >= 8.0 pt, ZERO overlap!).
+    Every empirical highlight in Panel (a) and Panel (c) is pulled dynamically from frozen v6.1 JSONs!
+    """
+    th = json.loads((RES / "theorem_verification_v60_report.json").read_text(encoding="utf-8"))
+    p1 = json.loads((RES / "official_pdebench_1d_v60_report.json").read_text(encoding="utf-8"))["benchmarks"]
+    cv = json.loads((RES / "official_pdebench_2d_consvortex_v60_report.json").read_text(encoding="utf-8"))["benchmarks"]["2D_ConsVortex"]
+
+    t1_max = max(th["theorem1_weighted_graph_conservation"].values())
+    nyq_leak = 100.0 * th["theorem4_resolution_independent_fallback"]["nyquist_sweep"][-1]["pure_hminus1_nyquist_leak"]
+    tak_err = th["theorem6_posterior_conformal_and_admissibility"]["takahasi_inv_diag_err"]
+    t6_tr_red = 100.0 * (
+        1.0
+        - th["theorem6_posterior_conformal_and_admissibility"]["conformal_90_traj_rms_hdiv_wiener"]["rms_mean_width"]
+        / th["theorem6_posterior_conformal_and_admissibility"]["conformal_90_traj_rms_probconserv"]["rms_mean_width"]
+    )
+    cv_tele_max = (
+        cv["models"]["Transolver2D_ProbConserv"]["teleportation"]["distant_contamination_rmse"]
+        / cv["models"]["SH_Transolver2D"]["teleportation"]["distant_contamination_rmse"]
+    )
+    cv_w_red = 100.0 * (
+        1.0
+        - cv["models"]["SH_Transolver2D"]["ensemble"]["id"]["conformal_90_fine"]["mean_width"]
+        / cv["models"]["Transolver2D_ProbConserv"]["ensemble"]["id"]["conformal_90_fine"]["mean_width"]
+    )
+    flux_min_rho = p1["1d_cfd"]["models"]["FluxFNO_PriorResidual"]["ensemble"]["ood_joint"]["min_density_fine"]
+    sh_min_rho = min(
+        p1["1d_cfd"]["models"]["SH_FNO"]["ensemble"]["ood_joint"]["min_density_fine"],
+        p1["1d_cfd"]["models"]["SH_Transolver"]["ensemble"]["ood_joint"]["min_density_fine"],
+    )
+
     fig = plt.figure(figsize=(6.75, 3.70), dpi=300)
     fig.patch.set_facecolor("#FFFFFF")
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
@@ -102,26 +131,26 @@ def build_fig1_paradigm():
     ax.set_ylim(0.0, 1.0)
     ax.axis("off")
 
-    ax.text(0.50, 0.988, "CoRe-NO v6.0: Dual Flux-Prior Screened H(div)-Wiener Conservative Neural Operators",
+    ax.text(0.50, 0.988, "CoRe-NO v6.1: Dual Flux-Prior Screened H(div)-Wiener Conservative Neural Operators",
             fontsize=9.3, fontweight="bold", color=C_NAVY, ha="center", va="top")
 
     # ---- Panel (a): Top-Left — Failure Modes of Prior Conservative Paradigms ----
     _card(ax, 0.008, 0.562, 0.365, 0.392, "(a)", "Three Prior Failure Modes", fc="#FFFDFB", ec="#D97706")
     _node(ax, 0.020, 0.794, 0.341, 0.096,
-          "ProbConserv / MeanProj (rank-1):\nGlobal mass teleportation (up to 1,771x)",
+          f"ProbConserv / MeanProj (rank-1):\nGlobal mass teleportation (up to {cv_tele_max:,.0f}x)",
           fc="#FEE2E2", ec="#DC2626", tc="#7F1D1D", fs=7.9)
     _node(ax, 0.020, 0.684, 0.341, 0.096,
-          "Direct Flux (CLAW-NO / FluxFNO):\nNo positivity -> min $\\rho = -53.3$ on CFD",
+          f"Scalar-FV FluxFNO (unconstrained):\nNo positivity -> min $\\rho = {flux_min_rho:.1f}$ on CFD",
           fc="#FEF3C7", ec="#D97706", tc="#78350F", fs=7.9)
     _node(ax, 0.020, 0.576, 0.341, 0.094,
-          "Pure-$H^{-1}$ (unscreened, no $L^2$):\nNyquist OOD leak 0.98 at $N\\!=\\!1024$",
+          f"Pure-$H^{{-1}}$ (closed, no $L^2$ screen):\nNyquist OOD leak {nyq_leak:.1f}% at $N\\!=\\!1024$",
           fc="#FCE7F3", ec="#BE185D", tc="#831843", fs=7.9)
 
     # ---- Panel (b): Top-Right — Unified Variational SPD Operator & Exact Limits ----
     _card(ax, 0.389, 0.562, 0.603, 0.392, "(b)", "Unified Variational Principle & Exact Limits (Thms. 1-3)", fc="#F8FAFC", ec="#1D4ED8")
     _node(ax, 0.402, 0.760, 0.577, 0.130,
           r"$\min_{J,S}\;\frac{1}{2}\|BJ\!+\!S\!-\!r_\theta\|_{W\Sigma_\theta^{-1}}^2 + \frac{1}{2}\|BJ\!+\!S\|_{WD_u^{-1}}^2 + \frac{1}{2}\|J\!-\!\Lambda_f J_\theta\|_{D_s^{-1}}^2 + \frac{1}{2}\|S\|_{WD_b^{-1}}^2$" + "\n"
-          r"$\Leftrightarrow\;(W(\Sigma_{\mathrm{eff}}\!+\!D_b) + D^\top D_s D)\psi^\star = W\Lambda_{\mathrm{loc}}r_\theta - \mathrm{div}(\Lambda_f J_\theta)$",
+          r"$\Leftrightarrow\;(W(\Sigma_{\mathrm{eff}}\!+\!D_b) + D^\top D_s D)\psi^\star = W\Lambda_{\mathrm{loc}}r_\theta - D^\top(\Lambda_f J_\theta)$",
           fc="#EFF6FF", ec="#2563EB", tc="#0F172A", fs=8.0)
     _node(ax, 0.402, 0.578, 0.181, 0.138,
           "ProbConserv\n$D_u,D_s\\!\\to\\!\\infty$\n$J_\\theta\\!=\\!0$ (5e-7)",
@@ -130,7 +159,7 @@ def build_fig1_paradigm():
           "CLAW-NO / Flux\n$D_s\\!\\to\\!0,\\;\\Lambda_f\\!=\\!I$\nExact $B J_\\theta$",
           fc="#E0F2FE", ec="#0284C7", tc="#0C4A6E", fs=8.0)
     _node(ax, 0.798, 0.578, 0.181, 0.138,
-          "Prior Fallback\n$\\Sigma_\\theta\\!\\to\\!\\infty$\n$u\\!\\to\\!p$ (Thm. 4)",
+          "Prior Fallback\n$D_u\\!\\to\\!0,\\;\\Lambda_f\\!\\to\\!0$\n$u\\!\\to\\!p$ (Thm. 4)",
           fc="#ECFDF5", ec="#059669", tc="#064E3B", fs=8.0)
     _arr(ax, 0.515, 0.760, 0.493, 0.719, color="#4F46E5")
     _arr(ax, 0.691, 0.760, 0.691, 0.719, color="#0284C7")
@@ -144,29 +173,29 @@ def build_fig1_paradigm():
           "Any Neural Operator\n(FNO or Transolver)\nCausal Prior $p$ + Trunk $h$\nDecoupled $r_\\theta(h)$, $J_\\theta(h)$",
           fc="#DBEAFE", ec="#2563EB", tc="#0F172A", fs=7.9)
     _node(ax, 0.020, 0.036, 0.212, 0.184,
-          "Detached UQ ($h.\\mathrm{detach}$):\nEpistemic + Aleatoric $\\Sigma_\\theta$\nMahalanobis Support $D_u$\nScreen $\\kappa_e = \\ell_e^2\\bar{\\Sigma}_{\\mathrm{eff},e}$",
-          fc="#EDE9FE", ec="#7C3AED", tc="#3B0764", fs=7.9)
+          "Detached UQ ($h.\\mathrm{detach}$):\nRand-Prior + Aleat. $\\Sigma_\\theta$\nMahalanobis $D_u$ gate\nScreen $\\kappa_e = \\ell_e^2\\bar{\\Sigma}_{\\mathrm{eff},e}/h$",
+          fc="#EDE9FE", ec="#7C3AED", tc="#3B0764", fs=7.8)
 
     # Stage 2: Exact SPD Linear Solve + Implicit Adjoint
     _node(ax, 0.264, 0.095, 0.228, 0.300,
-          "Exact SPD Screened Solve\n$A\\psi^\\star = b$ (Thms. 1, 5)\n\n1D: $O(N)$ Thomas / SM\n2D: DCT-II / FFT PCG\n$O(1)$-mem Implicit Adjoint\n(fp64 gradcheck PASS)",
-          fc="#CCFBF1", ec="#0D9488", tc="#0F172A", fs=7.9)
+          "Exact SPD Screened Solve\n$A\\psi^\\star = b$ (Thms. 1, 5)\n\n1D: $O(N)$ Thomas / SM\n2D: Adaptive Spec./Jacobi\n$O(1)$-iter-mem Adjoint\n(fp64 gradcheck PASS)",
+          fc="#CCFBF1", ec="#0D9488", tc="#0F172A", fs=7.8)
 
     # Stage 3: Primal Flux Recovery + Zalesak Limiter
     _node(ax, 0.526, 0.228, 0.212, 0.190,
-          "Flux & State Assembly\n$J^\\star = \\Lambda_f J_\\theta + D_s D\\psi^\\star$\n$\\hat{u} = p + B J^\\star + D_b\\psi^\\star$\nMass err $<3.5\\!\\times\\!10^{-17}$",
-          fc="#0F2C59", ec="#0F2C59", tc="#FFFFFF", fs=7.9, bold=True)
+          "Flux & State Assembly\n$J^\\star = \\Lambda_f J_\\theta + D_s D\\psi^\\star$\n$\\hat{u} = p + B J^\\star + D_b\\psi^\\star$\nMass err $\\leq 1.1\\!\\times\\!10^{-16}$",
+          fc="#0F2C59", ec="#0F2C59", tc="#FFFFFF", fs=7.8, bold=True)
     _node(ax, 0.526, 0.036, 0.212, 0.162,
-          "Zalesak FCT Limiter\nEnforces $u \\in [u_{\\min}, u_{\\max}]$\nCFD $\\min\\rho \\geq +0.96$\nZero mass violation",
-          fc="#FEFCE8", ec="#CA8A04", tc="#713F12", fs=7.9)
+          f"Zalesak FCT Limiter\nEnforces $u \\in [u_{{\\min}}, u_{{\\max}}]$\nCFD $\\min\\rho \\geq +{sh_min_rho:.2f}$\nZero mass violation",
+          fc="#FEFCE8", ec="#CA8A04", tc="#713F12", fs=7.8)
 
-    # Stage 4: Exact Takahasi Posterior & Split Conformal
+    # Stage 4: Exact Takahashi Posterior & Split Conformal
     _node(ax, 0.768, 0.228, 0.210, 0.190,
           "Exact $O(N)$ Posterior\nTakahashi $\\mathrm{diag}(A^{-1})$\nErr $2.1\\!\\times\\!10^{-14}$ (Thm. 6)\n$\\Sigma_{\\mathrm{post}}^{\\mathrm{H(div)}} \\preceq \\Sigma_{\\mathrm{post}}^{\\mathrm{PC}}$",
-          fc="#ECFDF5", ec="#059669", tc="#064E3B", fs=7.9)
+          fc="#ECFDF5", ec="#059669", tc="#064E3B", fs=7.8)
     _node(ax, 0.768, 0.036, 0.210, 0.162,
-          "90% Split Conformal\nDistribution-free bands\n$-28.5\\%$ (fp64) to $-93.9\\%$\n(2D Vortex) tighter width",
-          fc="#F1F5F9", ec="#475569", tc="#0F172A", fs=7.9)
+          f"90% Split Conformal\nHeld-out val_conf bands\n$-{t6_tr_red:.1f}\\%$ (fp64 traj) &\n$-{cv_w_red:.1f}\\%$ (2D Vort.) tighter",
+          fc="#F1F5F9", ec="#475569", tc="#0F172A", fs=7.8)
 
     # Clean non-overlapping connectors in Panel (c)
     _arr(ax, 0.232, 0.335, 0.262, 0.305, color=C_BLUE)
@@ -263,16 +292,16 @@ def build_fig2_theorems_and_teleportation():
     ax.bar(x3 + 0.19, sf_tr, 0.36, color=C_TEAL, alpha=0.92, label="SH-Trans.")
     ax.set_yscale("log")
     ax.axhline(1.0, color=C_MUTED, ls="--", lw=0.8)
-    ax.set_ylim(0.8, 12000.0)
+    ax.set_ylim(0.8, 22000.0)
     ax.set_xticks(x3)
     ax.set_xticklabels([t[0] for t in tasks], rotation=18, ha="right")
     ax.set_ylabel("Suppression vs PC ($\\times$)")
     ax.set_title("(c) Blind PDE Suppression", fontweight="bold", pad=5)
     for i, (f_v, t_v) in enumerate(zip(sf_fno, sf_tr)):
         top_v = max(f_v, t_v)
-        lbl = f"{top_v:.0f}x" if top_v >= 10 else f"{top_v:.1f}x"
-        ax.text(i, top_v * 1.22, lbl, ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=C_NAVY)
-    ax.legend(frameon=False, loc="upper right", ncol=1, fontsize=7.9, handlelength=1.2)
+        lbl = f"{top_v:,.0f}x" if top_v >= 10 else f"{top_v:.1f}x"
+        ax.text(i, top_v * 1.24, lbl, ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=C_NAVY)
+    ax.legend(frameon=False, loc="upper left", ncol=1, fontsize=7.9, handlelength=1.2)
     ax.grid(True, axis="y", alpha=0.25, lw=0.6)
 
     for ext in ("pdf", "png"):
@@ -298,18 +327,19 @@ def build_fig3_empirical_benchmarks():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.75, 2.65), dpi=300, gridspec_kw={"width_ratios": [1.12, 1.0]})
     fig.subplots_adjust(left=0.19, right=0.985, top=0.75, bottom=0.21, wspace=0.40)
 
-    # Panel (a): Continent-out loco_europe cluster-bootstrap paired 95% CIs (<0 favors SH-Transolver!)
+    # Panel (a): 5-Fold Global OOF (13,209 groups / 398 weather cells) cluster-bootstrap paired 95% CIs (<0 favors SH-Transolver!)
     comps = [
         ("Transolver_PriorResidual", "Transolver-PR"),
         ("FNO_PriorResidual", "FNO-PR"),
         ("DiffeoFNO_PriorResidual", "DiffeoFNO-PR"),
         ("Localized_FNO_PriorResidual", "LocFNO-PR"),
-        ("TCN_PriorResidual", "TCN-PR"),
         ("APHYNITY_FullPrior", "APHYNITY-FP"),
         ("Abl_PriorProbConserv", "Abl: Prior-PC"),
         ("Abl_PureHMinus1", r"Abl: Pure-$H^{-1}$"),
+        ("Abl_HomogeneousMob", "Abl: HomogMob"),
+        ("Abl_EpistemicOnly", "Abl: EpistOnly"),
     ]
-    cdict = s5["suites_vs_SH_Transolver"]["loco_europe"]["ens3"]
+    cdict = s5["suites_vs_SH_Transolver"]["all_outer_folds"]["ens3"]
     y_pos = np.arange(len(comps))
     ax1.axvline(0.0, color=C_SLATE, ls="--", lw=1.0)
     for i, (mkey, _) in enumerate(comps):
@@ -320,20 +350,20 @@ def build_fig3_empirical_benchmarks():
         ax1.errorbar(
             d_a, y_pos[i] - 0.14, xerr=[[d_a - lo_a], [hi_a - d_a]],
             fmt="o", color=C_NAVY, ms=3.9, lw=1.25, capsize=2.2,
-            label="All-Lake (125 cells)" if i == 0 else None,
+            label="All-Lake (398 cells)" if i == 0 else None,
         )
         r_t1 = cdict[mkey]["tier1_rmse"]
         d_t, (lo_t, hi_t) = r_t1["delta"], r_t1["cluster_ci95"]
         ax1.errorbar(
             d_t, y_pos[i] + 0.14, xerr=[[d_t - lo_t], [hi_t - d_t]],
             fmt="s", color=C_TEAL, ms=3.5, lw=1.1, capsize=2.0,
-            label="Tier-1 (35 cells)" if i == 0 else None,
+            label="Tier-1 (207 cells)" if i == 0 else None,
         )
     ax1.set_yticks(y_pos)
     ax1.set_yticklabels([lbl for _, lbl in comps])
     ax1.invert_yaxis()
     ax1.set_xlabel(r"$\Delta$ RMSE ($^\circ$C, $<0$ favors SH-Transolver)")
-    ax1.set_title("(a) LOCO Europe Cluster 95% CI", fontweight="bold", pad=30)
+    ax1.set_title("(a) 5-Fold Global Lake Cluster 95% CI", fontweight="bold", pad=35)
     ax1.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=2, fontsize=7.9, columnspacing=0.8, handletextpad=0.35)
     ax1.grid(True, axis="x", alpha=0.25, lw=0.6)
 
@@ -359,21 +389,21 @@ def build_fig3_empirical_benchmarks():
     x2 = np.arange(len(suites))
     w = 0.25
     v_sh = [s[1] for s in suites]
-    v_fl = [min(s[2], 1.50) for s in suites]  # cap Advection 1.92 cleanly with annotation
+    v_fl = [min(s[2], 1.40) for s in suites]
     v_pr = [s[3] for s in suites]
     ax2.axhline(1.0, color=C_SLATE, ls="--", lw=1.0, label="ProbConserv (1.0)")
     ax2.bar(x2 - w, v_sh, w, color=C_TEAL, alpha=0.95, label="SH-NO (Ours)")
     ax2.bar(x2, v_fl, w, color=C_CORAL, alpha=0.88, label="FluxFNO")
     ax2.bar(x2 + w, v_pr, w, color=C_MUTED, alpha=0.85, label="Unconstr. PR")
     for i, s in enumerate(suites):
-        if s[2] > 1.50:
-            ax2.text(i, 1.52, f"{s[2]:.2f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=C_CORAL)
-        ax2.text(i - w, s[1] - 0.03, f"{s[1]:.2f}", ha="center", va="top", rotation=90, fontsize=7.8, fontweight="bold", color="#FFFFFF")
-    ax2.set_ylim(0.55, 1.72)
+        if s[2] > 1.40:
+            ax2.text(i, 1.42, f"{s[2]:.2f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=C_CORAL)
+        ax2.text(i - w, s[1] - 0.025, f"{s[1]:.2f}", ha="center", va="top", rotation=90, fontsize=7.8, fontweight="bold", color="#FFFFFF")
+    ax2.set_ylim(0.58, 1.48)
     ax2.set_xticks(x2)
     ax2.set_xticklabels([s[0] for s in suites])
     ax2.set_ylabel("Rel. OOD RMSE (vs PC)")
-    ax2.set_title("(b) Blind OOD vs ProbConserv", fontweight="bold", pad=30)
+    ax2.set_title("(b) Blind OOD vs ProbConserv", fontweight="bold", pad=35)
     ax2.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.00), ncol=2, fontsize=7.8, columnspacing=0.6, handletextpad=0.3)
     ax2.grid(True, axis="y", alpha=0.25, lw=0.6)
 

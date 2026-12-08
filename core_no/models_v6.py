@@ -1,28 +1,26 @@
-"""CoRe-NO v6.0: Backbone-Agnostic Screened H(div)-Wiener Neural Operators (SH-NO).
+"""CoRe-NO v6.1: Backbone-Agnostic Dual Flux-Prior Screened H(div)-Wiener Neural Operators (SH-NO).
 
-Wraps ANY SOTA neural operator backbone (FNO-PR or Transolver-PR, 1D or 2D) inside ONE
-unified, implicitly differentiable Screened H(div)-Wiener Conservative Operator layer:
-
-    (W (Sigma_eff + D_b) + D^T D_s D) psi* = W Lambda_loc r_theta,
-    u_hat* = p + (W^{-1} D^T D_s D + D_b) psi* = p + Lambda_loc r_theta - Sigma_eff psi*,
-
-with:
-  1. ZERO backbone handicap (exact FNO / Transolver backbone capacity, zero tanh saturation).
-  2. Multi-head residual disagreement + beta-NLL heteroscedastic variance + regularized
-     Mahalanobis OOD support excess (with (u_scale^2 + ||r||_W^2) normalization guaranteeing
-     unconditional resolution-independent Theorem 4 far-OOD fallback even for unbounded FNO/Transolver!).
-  3. Exact single-switch mathematical-limit ablations (ZERO confounded multi-behavior switches!):
-       - "hdiv_wiener"       : Full Screened H(div)-Wiener (finite learned d_u(x), s_e(x))
-       - "probconserv"       : Exact ProbConserv (ICML 2023/2024 Eq. 8: d_u -> inf, s -> inf)
-       - "prior_probconserv" : Exact infinite-mobility ablation (s -> inf, finite d_u(x))
-       - "pure_hminus1"      : Exact pure H^{-1} ablation (d_u -> inf, finite s_e(x))
-       - "homogeneous_hdiv"  : Spatially constant (d_u, kappa) ablation
-       - "epistemic_only"    : tau_ood = 0 ablation (no OOD support anchoring)
+100% Code-to-Theory Faithful Implementation:
+  1. Wraps ANY SOTA neural operator backbone (FNO or Transolver, 1D or 2D) with zero backbone handicap.
+  2. Decoupled primal residual head r_theta(h) & flux-prior head J_theta(h); detached UQ heads
+     (h.detach()) with M=4 TRUE frozen centered randomized-prior MLPs (Osband et al. 2023) +
+     detached beta-NLL aleatoric log-variance forming Sigma_theta = tau_var * (v_epist + v_ale).
+  3. Mahalanobis OOD support contraction acts LITERALLY inside D_u:
+       D_u = clip(gamma_du * D_{u,base} / (1 + tau_ood * excess^2 * (1 + (||r||_W^2 + ||BJ_0||_W^2)/v_prior)),
+                  1e-12 * v_prior, 64 * v_prior)
+     so ID bulk (excess == 0) has ZERO global residual coupling while far-OOD (excess -> inf)
+     guarantees unconditional Theorem 4 prior fallback even for unbounded backbones & nonzero J_theta!
+  4. Truly surgical single-switch mathematical-limit ablations:
+       - "hdiv_wiener"       : Full Dual Flux-Prior Screened H(div)-Wiener
+       - "probconserv"       : Exact component-wise ProbConserv limit (D_u -> inf, D_s -> inf, J_theta = 0)
+       - "prior_probconserv" : Exact component-wise infinite-mobility limit (D_s -> inf, finite D_u, J_theta = 0)
+       - "pure_hminus1"      : ONLY removes L^2 prior screening (D_u = 1e6 * v_prior BEFORE Sig_eff/kappa/lam_flux!)
+       - "homogeneous_hdiv"  : ONLY replaces D_s with literal spatial constant mean(D_s) * I (keeps spatial D_u, D_b!)
+       - "epistemic_only"    : ONLY sets literal tau_ood === 0.0 (both forward & serialized calibration!)
        - "meanproj"          : Uniform MeanProj control
        - "unconstrained"     : Raw backbone residual control
-  4. Native resolution-invariant zero-shot super-resolution (solves exact SPD system on fine query grid!).
-  5. Direct CLAW-NO / Neural-FVM style FluxFNO1D / FluxFNO2D conservative baseline AND
-     periodic-shift-enabled DiffeoFNO1D comparator (resolving Codex A13).
+  5. Fair topology-correct scalar finite-volume direct-flux baselines:
+       - FluxFNO1DBaseline / FluxFNO2DBaseline (unlimited AND optional Zalesak FCT admissibility limiter!)
 """
 from __future__ import annotations
 import math
@@ -47,12 +45,10 @@ from .models import (
     DepthFNOBlock,
     MultiScaleCausalTCN,
     PhysicsAttention1DBlock,
-    bounded_simplex_grid,
     interp_1d_uniform,
-    spline_coordinates,
     trapezoidal_weights,
 )
-from .models_2d import DepthFNO2DBlock, quadrature_weights_2d
+from .models_2d import DepthFNO2DBlock
 from .support_gate import SafeInvariantStaticEncoder
 
 
@@ -61,12 +57,9 @@ from .support_gate import SafeInvariantStaticEncoder
 # ==============================================================================
 
 class SupportDensityMeter(nn.Module):
-    """Fits shrinkage-regularized Mahalanobis distance statistics strictly on training data
-    and outputs excess distance max(0, d_Maha(z) - q_tau) == 0 on the bulk (e.g. 90-95%) of ID data!
-    Guarantees zero ID distortion while diverging strictly to +inf along any far-OOD direction.
-    """
+    """Shrinkage-regularized Mahalanobis distance meter fitted strictly on training data."""
 
-    def __init__(self, dim: int, quantile: float = 0.95, shrink: float = 0.05):
+    def __init__(self, dim: int, quantile: float = 0.98, shrink: float = 0.05):
         super().__init__()
         self.dim = int(dim)
         self.quantile = float(quantile)
@@ -87,12 +80,9 @@ class SupportDensityMeter(nn.Module):
         assert D == self.dim, f"Expected dim {self.dim}, got {D}"
         mu = xf.mean(dim=0)
         raw_sd = xf.std(dim=0, unbiased=False)
-        # Guard against zero-variance / constant training features (e.g. single-viscosity training)
-        # so a mild OOD shift does not explode by 1/1e-4 = 10,000x!
         sd = torch.where(raw_sd < 1e-3, torch.ones_like(raw_sd), raw_sd.clamp_min(0.10))
         z = (xf - mu) / sd
         cov = (z.T @ z) / max(1, N)
-        # Ledoit-Wolf style diagonal shrinkage toward identity for strict SPD conditioning
         cov_reg = (1.0 - self.shrink) * cov + self.shrink * torch.eye(D, device=xf.device, dtype=torch.float64)
         prec = torch.linalg.inv(cov_reg)
         d2 = (z @ prec * z).sum(dim=-1).clamp_min(0.0)
@@ -109,7 +99,6 @@ class SupportDensityMeter(nn.Module):
         return {"q_thresh": float(qt.item()), "q50": float(q50.item()), "iqr": float(iqr.item())}
 
     def excess(self, x: torch.Tensor) -> torch.Tensor:
-        """Returns normalized excess distance max(0, (d_Maha - q_thresh) / q_scale) >= 0."""
         if int(self.fitted.item()) == 0:
             return torch.zeros(x.shape[:-1], device=x.device, dtype=x.dtype)
         dt = torch.float64 if x.dtype == torch.float64 else torch.float32
@@ -121,23 +110,11 @@ class SupportDensityMeter(nn.Module):
 
 
 # ==============================================================================
-# 2. 1D SCREENED H(div)-WIENER NEURAL OPERATOR (WRAPS FNO OR TRANSOLVER!)
+# 2. 1D DUAL FLUX-PRIOR SCREENED H(div)-WIENER OPERATOR (SH-FNO & SH-TRANSOLVER)
 # ==============================================================================
 
 class ScreenedHDivOperator1D(nn.Module):
-    """Backbone-agnostic 1D Screened H(div)-Wiener Neural Operator (CoRe-NO v6.0).
-
-    Supports:
-      - backbone="fno"        : Exact 3-layer FNO1D Prior-Residual backbone (SH-FNO)
-      - backbone="transolver" : Exact 3-layer Transolver1D Physics-Attention backbone (SH-Transolver)
-      - open_mode="closed"    : D_b === 0 -> exact 10^{-16} weighted-graph conservation
-      - open_mode="boundary"  : D_b active near domain boundaries (surface/bottom lakes, DiffSorp inflow)
-      - open_mode="volumetric": D_b learned everywhere (volumetric forced PDEs)
-      - operator_mode in {
-          "hdiv_wiener", "probconserv", "prior_probconserv", "pure_hminus1",
-          "homogeneous_hdiv", "epistemic_only", "meanproj", "unconstrained"
-        }
-    """
+    """Backbone-agnostic 1D Screened H(div)-Wiener Neural Operator (CoRe-NO v6.1)."""
 
     def __init__(
         self,
@@ -182,11 +159,14 @@ class ScreenedHDivOperator1D(nn.Module):
         self.periodic_endpoint_dup = bool(periodic_endpoint_dup) and self.periodic_domain
         self.operator_mode = str(operator_mode)
         self.admissible_bounds = admissible_bounds
-        # Empirical-Bayes physical prior variance scale v_prior = E_train[||y - p||_W^2]
-        # (fitted strictly on training split in fit_support_and_stats; defaults to 0.05 * u_scale^2).
+        self.prior_scale = 0.05
         self.register_buffer("v_prior", torch.tensor(max(1e-5, 0.05 * (self.u_scale ** 2))))
 
-        self.register_buffer("s_grid", torch.linspace(0.0, 1.0, self.nz))
+        per_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup)
+        if per_ring:
+            self.register_buffer("s_grid", torch.arange(self.nz, dtype=torch.float32) / float(self.nz))
+        else:
+            self.register_buffer("s_grid", torch.linspace(0.0, 1.0, self.nz))
 
         # 1. Exact Shared Backbone Encoder (Identical to Fair FNO-PR / Transolver-PR!)
         self.tcn = MultiScaleCausalTCN(forcing_ch, d=d, dilations=dilations, dropout=dropout)
@@ -204,48 +184,52 @@ class ScreenedHDivOperator1D(nn.Module):
         else:
             raise ValueError(f"Unknown backbone: {backbone}")
 
-        # 2. Clean Primary Residual Head + Dual Flux Proposal Head + Detached Epistemic/Aleatoric Heads
+        # 2. Decoupled Primary Residual + Flux-Prior + Detached Randomized-Prior Epistemic/Aleatoric Heads
         self.res_main = nn.Linear(d, 1)
         nn.init.normal_(self.res_main.weight, mean=0.0, std=1e-3 / math.sqrt(d))
         nn.init.zeros_(self.res_main.bias)
         self.flux_head = nn.Linear(d, 1)
         nn.init.zeros_(self.flux_head.weight)
         nn.init.zeros_(self.flux_head.bias)
+
         self.head_drop = nn.Dropout(p=0.10)
         self.res_heads = nn.ModuleList([nn.Linear(d, 1) for _ in range(self.n_heads)])
-        for m, hd in enumerate(self.res_heads):
+        for hd in self.res_heads:
             nn.init.normal_(hd.weight, mean=0.0, std=2e-3 / math.sqrt(d))
             nn.init.zeros_(hd.bias)
+        # TRUE frozen randomized-prior MLPs (Osband et al., 2023) — zero trainable parameters!
+        self.prior_heads = nn.ModuleList([
+            nn.Sequential(nn.Linear(d, max(16, d // 4)), nn.GELU(), nn.Linear(max(16, d // 4), 1))
+            for _ in range(self.n_heads)
+        ])
+        for ph in self.prior_heads:
+            for p in ph.parameters():
+                p.requires_grad_(False)
+
         self.logvar_head = nn.Sequential(nn.Linear(d, d // 2), nn.GELU(), nn.Linear(d // 2, 1))
         nn.init.zeros_(self.logvar_head[-1].weight)
         nn.init.constant_(self.logvar_head[-1].bias, -2.0)
 
-        # 3. Physics-Conditioned H(div) Prior Fields: d_u(x) (state) & ell_e (screening length) & d_b(x) (open source)
-        if self.operator_mode == "homogeneous_hdiv":
-            self.log_du_const = nn.Parameter(torch.tensor(0.5))
-            self.log_mob_const = nn.Parameter(torch.tensor(-0.8))
-            self.log_db_const = nn.Parameter(torch.tensor(-0.5))
-        else:
-            self.du_net = nn.Sequential(nn.Linear(4 + d, 32), nn.GELU(), nn.Linear(32, 1))
-            nn.init.zeros_(self.du_net[-1].weight)
-            nn.init.constant_(self.du_net[-1].bias, 0.5)
-            # Edge features: [avg_p_norm, |delta_p_norm|, avg_grad, s_mid] -> 4 dims
-            self.mob_net = nn.Sequential(nn.Linear(4, 32), nn.GELU(), nn.Linear(32, 1))
-            nn.init.zeros_(self.mob_net[-1].weight)
-            nn.init.constant_(self.mob_net[-1].bias, -0.8)
-            if self.open_mode != "closed":
-                self.db_net = nn.Sequential(nn.Linear(4 + d, 32), nn.GELU(), nn.Linear(32, 1))
-                nn.init.zeros_(self.db_net[-1].weight)
-                nn.init.constant_(self.db_net[-1].bias, 0.0)
+        # 3. Physics-Conditioned H(div) Prior Fields (identically parameterized across all ablations!)
+        self.du_net = nn.Sequential(nn.Linear(4 + d, 32), nn.GELU(), nn.Linear(32, 1))
+        nn.init.zeros_(self.du_net[-1].weight)
+        nn.init.constant_(self.du_net[-1].bias, 0.5)
+        self.mob_net = nn.Sequential(nn.Linear(4, 32), nn.GELU(), nn.Linear(32, 1))
+        nn.init.zeros_(self.mob_net[-1].weight)
+        nn.init.constant_(self.mob_net[-1].bias, -0.8)
+        if self.open_mode != "closed":
+            self.db_net = nn.Sequential(nn.Linear(4 + d, 32), nn.GELU(), nn.Linear(32, 1))
+            nn.init.zeros_(self.db_net[-1].weight)
+            nn.init.constant_(self.db_net[-1].bias, 0.0)
 
-        # 4. Support Density Meters (Global + Local Physics) — Fit strictly on training data!
+        # 4. Support Density Meters (Global + Local) — Fit strictly on training split!
         self.global_meter = SupportDensityMeter(support_dim, quantile=0.98, shrink=0.05)
         self.local_meter = SupportDensityMeter(2, quantile=0.98, shrink=0.05)
 
-        # 5. Validation-Calibrated Risk Parameters (updated strictly on held-out validation!)
+        # 5. Validation-Calibrated Risk Parameters (epistemic_only literally locks tau_ood == 0.0!)
         self.register_buffer("tau_var", torch.tensor(0.25))
         self.register_buffer("beta_ep", torch.tensor(1.0))
-        self.register_buffer("tau_ood", torch.tensor(0.10))
+        self.register_buffer("tau_ood", torch.tensor(0.0 if self.operator_mode == "epistemic_only" else 0.10))
         self.register_buffer("beta_loc", torch.tensor(0.25))
         self.register_buffer("gamma_mob", torch.tensor(1.0))
         self.register_buffer("gamma_du", torch.tensor(1.0))
@@ -256,11 +240,21 @@ class ScreenedHDivOperator1D(nn.Module):
             else None
         )
 
-    def _phys_local_feats(self, prior: torch.Tensor, s_coords: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Extract dimensionless physical node & edge features from prior p(s) on any grid N."""
+    def _compute_epistemic_probes(self, h_ep: torch.Tensor, training: bool = False) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Detached M=4 randomized-prior probes with exact zero-mean frozen prior centering."""
+        r_train = torch.stack([hd(self.head_drop(h_ep) if training else h_ep).squeeze(-1) for hd in self.res_heads], dim=1)
+        with torch.no_grad():
+            p_raw = torch.stack([ph(h_ep).squeeze(-1) for ph in self.prior_heads], dim=1)
+            p_centered = p_raw - p_raw.mean(dim=1, keepdim=True)
+        r_heads = (r_train + self.prior_scale * p_centered) * self.u_scale
+        v_epist = (r_heads - r_heads.mean(dim=1, keepdim=True)).square().mean(dim=1)
+        return r_heads, v_epist
+
+    def _phys_local_feats(self, prior: torch.Tensor, s_coords: torch.Tensor, per_ring: Optional[bool] = None) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         N = prior.shape[-1]
         p_n = (prior - self.u_shift) / self.u_scale
-        if self.periodic_domain and not self.periodic_endpoint_dup:
+        use_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup) if per_ring is None else bool(per_ring)
+        if use_ring:
             dp = 0.5 * (torch.roll(p_n, -1, dims=-1) - torch.roll(p_n, 1, dims=-1)) * float(N)
             d2p = (torch.roll(p_n, -1, dims=-1) - 2.0 * p_n + torch.roll(p_n, 1, dims=-1)) * (float(N) ** 2)
             p_mid = 0.5 * (p_n + torch.roll(p_n, -1, dims=-1))
@@ -276,12 +270,11 @@ class ScreenedHDivOperator1D(nn.Module):
             dp_e = (p_n[:, 1:] - p_n[:, :-1]).abs() * scale
             g_mid = 0.5 * (dp[:, :-1].abs() + dp[:, 1:].abs())
             s_mid = 0.5 * (s_coords[:, :-1] + s_coords[:, 1:])
-        # Smooth log-compressed derivative magnitude so features stay well-conditioned across 64->1024!
         dp_s = torch.sign(dp) * torch.log1p(dp.abs())
         d2p_s = torch.sign(d2p) * torch.log1p(d2p.abs())
-        node_f = torch.stack([p_n, dp_s.abs(), d2p_s, s_coords], dim=-1)  # (B, N, 4)
-        edge_f = torch.stack([p_mid, torch.log1p(dp_e), torch.log1p(g_mid), s_mid], dim=-1)  # (B, E, 4)
-        loc_sup = torch.stack([p_n, torch.log1p(dp.abs())], dim=-1)  # (B, N, 2)
+        node_f = torch.stack([p_n, dp_s.abs(), d2p_s, s_coords], dim=-1)
+        edge_f = torch.stack([p_mid, torch.log1p(dp_e), torch.log1p(g_mid), s_mid], dim=-1)
+        loc_sup = torch.stack([p_n, torch.log1p(dp.abs())], dim=-1)
         return node_f, edge_f, loc_sup
 
     @torch.no_grad()
@@ -310,7 +303,6 @@ class ScreenedHDivOperator1D(nn.Module):
 
     def _encode_backbone(self, ctx: torch.Tensor, coords: torch.Tensor, phys_grid: torch.Tensor,
                          phys_hyst: Optional[torch.Tensor], ic: Optional[torch.Tensor]) -> torch.Tensor:
-        """Runs exact FNO or Transolver backbone on ANY grid length N -> returns features h: (B, N, d)."""
         B, N = coords.shape
         if self.backbone_type == "fno":
             inputs = [ctx[:, None].expand(-1, N, -1), coords[..., None]]
@@ -323,7 +315,7 @@ class ScreenedHDivOperator1D(nn.Module):
             x = self.lift(torch.cat(inputs, dim=-1).transpose(1, 2))
             for blk in self.blocks:
                 x = blk(x)
-            return x.transpose(1, 2)  # (B, N, d)
+            return x.transpose(1, 2)
         else:
             s = coords.unsqueeze(-1)
             sf = torch.cat([s, torch.sin(math.pi * s), torch.cos(math.pi * s),
@@ -338,7 +330,7 @@ class ScreenedHDivOperator1D(nn.Module):
             x = self.lift(torch.cat(inputs, dim=-1))
             for blk in self.blocks:
                 x = blk(x)
-            return x  # (B, N, d)
+            return x
 
     def _default_weights(self, B: int, N: int, dev, dt) -> torch.Tensor:
         if self.periodic_domain and not self.periodic_endpoint_dup:
@@ -356,24 +348,41 @@ class ScreenedHDivOperator1D(nn.Module):
         support_vec: Optional[torch.Tensor],
         w: torch.Tensor,
         return_post_diag: bool = False,
+        per_ring_override: Optional[bool] = None,
+        dup_endpoint: bool = False,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
-        """Applies the exact selected operator_mode on grid N (coarse or fine!)."""
         B, N = prior.shape
         dt = prior.dtype
         dev = prior.device
-        per_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup)
+        # Exact periodic ring on N-1 distinct cells when periodic_endpoint_dup=True (fixes A6!)
+        if dup_endpoint and N > 2:
+            w_ring = torch.full((B, N - 1), 1.0 / float(N - 1), device=dev, dtype=dt)
+            u_r, s_r, d_r, pv_r = self._apply_hdiv_operator(
+                prior[:, :-1], r_mean[:, :-1], v_epist[:, :-1], v_ale[:, :-1],
+                h_feat[:, :-1], coords[:, :-1], support_vec, w_ring,
+                return_post_diag=return_post_diag, per_ring_override=True, dup_endpoint=False,
+            )
+            delta_r = u_r - prior[:, :-1]
+            u_out = prior + torch.cat([delta_r, delta_r[:, :1]], dim=-1)
+            sig_out = torch.cat([s_r, s_r[:, :1]], dim=-1)
+            du_out = torch.cat([d_r, d_r[:, :1]], dim=-1)
+            pv_out = torch.cat([pv_r, pv_r[:, :1]], dim=-1) if pv_r is not None else None
+            return u_out, sig_out, du_out, pv_out
 
-        node_f, edge_f, loc_sup = self._phys_local_feats(prior, coords)
+        per_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup) if per_ring_override is None else bool(per_ring_override)
+        mode = self.operator_mode
 
-        # 1. Support excess (global + local)
-        if support_vec is not None and self.operator_mode != "epistemic_only":
+        node_f, edge_f, loc_sup = self._phys_local_feats(prior, coords, per_ring=per_ring)
+
+        # 1. Support excess (global + local); literally zero in epistemic_only!
+        if support_vec is not None and mode != "epistemic_only":
             e_glob = self.global_meter.excess(support_vec).view(B, 1)
             e_loc = self.local_meter.excess(loc_sup) if int(self.local_meter.fitted.item()) == 1 else torch.zeros_like(prior)
         else:
             e_glob = torch.zeros((B, 1), device=dev, dtype=dt)
             e_loc = torch.zeros_like(prior)
 
-        # Raw conservative interface flux proposal J_theta (active in Screened H(div) modes)
+        # Raw conservative interface flux proposal J_theta
         jf = self.flux_head(h_feat).squeeze(-1) * (0.25 * self.u_scale)
         if per_ring:
             j0_raw = 0.5 * (jf + torch.roll(jf, -1, dims=-1))
@@ -384,42 +393,40 @@ class ScreenedHDivOperator1D(nn.Module):
             div_j0_raw = torch.cat([z0_f, j0_raw], dim=-1) - torch.cat([j0_raw, z0_f], dim=-1)
         bj0_raw = torch.where(w > 0, div_j0_raw / w.clamp_min(1e-30), torch.zeros_like(prior))
 
-        # Unconditional far-OOD normalization factor (v_prior + ||r||_W^2 + ||B J_theta||_W^2)
+        # 2. Pure epistemic + aleatoric predictive variance Sigma_theta (NO global residual coupling!)
         vp = self.v_prior.to(dt).clamp_min(1e-8)
         du_max = 64.0 * vp
-        r_norm2 = (w * r_mean.detach().square()).sum(dim=-1, keepdim=True)
-        bj0_norm2 = (w * bj0_raw.detach().square()).sum(dim=-1, keepdim=True)
-        ood_scale = vp + r_norm2 + bj0_norm2
-        sigma2 = (
-            self.tau_var.to(dt) * (self.beta_ep.to(dt) * v_epist + v_ale)
-            + self.tau_ood.to(dt) * (e_glob.square() + self.beta_loc.to(dt) * e_loc.square()) * ood_scale
-            + 1e-6 * vp
-        )
+        sigma2 = self.tau_var.to(dt) * (self.beta_ep.to(dt) * v_epist + v_ale) + 1e-6 * vp
 
-        # 2. Physics-conditioned H(div) prior fields: d_u(x) & tight dimensionless screening length ell_e in [0.02, 0.14]!
+        # 3. Mahalanobis OOD contraction LITERALLY inside D_u (Theorem 4 unconditional fallback!)
         h_det = h_feat.detach()
         h_step = 1.0 / float(N if per_ring else max(1, N - 1))
-        if self.operator_mode == "homogeneous_hdiv":
-            du = (du_max * torch.sigmoid(self.log_du_const) + 1e-3 * vp).view(1, 1).expand(B, N) * self.gamma_du.to(dt)
-            du = du.clamp(1e-3 * vp, du_max)
-            ell2 = (0.02 ** 2 + (0.14 ** 2) * torch.sigmoid(self.log_mob_const)).view(1, 1).expand(B, edge_f.shape[1]) * self.gamma_mob.to(dt)
-            db = None
-            if self.open_mode != "closed":
-                db = (du_max * torch.sigmoid(self.log_db_const)).view(1, 1).expand(B, N)
-        else:
-            du = (du_max * torch.sigmoid(self.du_net(torch.cat([node_f, h_det], dim=-1)).squeeze(-1)) + 1e-3 * vp) * self.gamma_du.to(dt)
-            du = du.clamp(1e-3 * vp, du_max)
-            ell2 = (0.02 ** 2 + (0.14 ** 2) * torch.sigmoid(self.mob_net(edge_f).squeeze(-1))) * self.gamma_mob.to(dt)
-            db = None
-            if self.open_mode != "closed":
-                db_raw = du_max * torch.sigmoid(self.db_net(torch.cat([node_f, h_det], dim=-1)).squeeze(-1))
-                if self.open_mode == "boundary":
-                    b_prof = (0.15 + 0.85 * (torch.exp(-coords / 0.15) + 0.5 * torch.exp(-(1.0 - coords) / 0.15))).clamp_max(1.0)
-                    db = db_raw * b_prof
-                else:
-                    db = db_raw
+        du_base = ((du_max * torch.sigmoid(self.du_net(torch.cat([node_f, h_det], dim=-1)).squeeze(-1)) + 1e-3 * vp) * self.gamma_du.to(dt)).clamp(1e-3 * vp, du_max)
+        r_norm2 = (w * r_mean.detach().square()).sum(dim=-1, keepdim=True)
+        bj0_norm2 = (w * bj0_raw.detach().square()).sum(dim=-1, keepdim=True)
+        j0_l2 = (h_step * j0_raw.detach().square()).sum(dim=-1, keepdim=True)
+        ood_growth = 1.0 + (r_norm2 + bj0_norm2 + j0_l2) / vp
+        tau_ood_eff = torch.zeros((), device=dev, dtype=dt) if mode == "epistemic_only" else self.tau_ood.to(dt)
+        ood_pen = tau_ood_eff * (e_glob.square() + self.beta_loc.to(dt) * e_loc.square()) * ood_growth
+        du_floor = (1e-30 if dt == torch.float64 else 1e-18) * vp
+        du = (du_base / (1.0 + ood_pen)).clamp(du_floor, du_max)
 
-        # Scale-invariant interface diffusivity kappa_e = ell_e^2 * avg(Sigma_eff_e) + OOD-safe flux trust gate Lambda_flux
+        # SINGLE-SWITCH ABLATION: pure_hminus1 ONLY removes L^2 prior screening BEFORE Sig_eff/kappa/lam_flux!
+        if mode == "pure_hminus1":
+            du = torch.full_like(du, 1e6 * vp)
+
+        db = None
+        if self.open_mode != "closed":
+            db_raw = du_max * torch.sigmoid(self.db_net(torch.cat([node_f, h_det], dim=-1)).squeeze(-1))
+            if self.open_mode == "boundary":
+                b_prof = (0.15 + 0.85 * (torch.exp(-coords / 0.15) + 0.5 * torch.exp(-(1.0 - coords) / 0.15))).clamp_max(1.0)
+                db = db_raw * b_prof
+            else:
+                db = db_raw
+
+        # Dimensionless physical screening length ell_e^2 = ell_min^2 + (ell_max^2 - ell_min^2) * sigmoid(eta_e)
+        ell_min2, ell_max2 = 0.02 ** 2, 0.14 ** 2
+        ell2 = (ell_min2 + (ell_max2 - ell_min2) * torch.sigmoid(self.mob_net(edge_f).squeeze(-1))) * self.gamma_mob.to(dt)
         sig_eff_det = ((du * sigma2) / (du + sigma2)).detach()
         if per_ring:
             sig_edge_eff = 0.5 * (sig_eff_det + torch.roll(sig_eff_det, -1, dims=-1))
@@ -429,38 +436,33 @@ class ScreenedHDivOperator1D(nn.Module):
             sig_edge_eff = 0.5 * (sig_eff_det[:, :-1] + sig_eff_det[:, 1:])
             du_edge = 0.5 * (du[:, :-1] + du[:, 1:])
             sig_edge_full = 0.5 * (sigma2[:, :-1] + sigma2[:, 1:])
+
         kappa = ell2 * sig_edge_eff
-        s2_edge = kappa / h_step  # exact finite-volume scaling kappa / h_e!
+        s2_edge = kappa / h_step
+        # SINGLE-SWITCH ABLATION: homogeneous_hdiv ONLY replaces D_s with literal spatial constant mean(D_s) * I!
+        if mode == "homogeneous_hdiv":
+            s2_edge = s2_edge.mean(dim=-1, keepdim=True).expand_as(s2_edge)
+
         lam_flux = du_edge / (du_edge + sig_edge_full)
         j0_gated = lam_flux * j0_raw
 
-        # 3. Dispatch exact single-switch operator_mode
-        mode = self.operator_mode
+        # 4. Exact operator dispatch
         J_out = None
         if mode == "unconstrained":
             delta_u = r_mean
             post_var = sigma2 if return_post_diag else None
         elif mode == "meanproj":
-            if self.open_mode == "closed":
-                delta_u = r_mean - (w * r_mean).sum(dim=-1, keepdim=True)
-            else:
-                delta_u = r_mean
+            delta_u = r_mean - (w * r_mean).sum(dim=-1, keepdim=True) if self.open_mode == "closed" else r_mean
             post_var = sigma2 if return_post_diag else None
         elif mode == "probconserv":
             if self.open_mode == "closed":
-                delta_u, post_var = probconserv_1d(r_mean, sigma2, w=w, return_post_diag=return_post_diag)
+                delta_u, post_var = probconserv_1d(r_mean, sigma2, w=w, periodic=per_ring, return_post_diag=return_post_diag)
             else:
                 delta_u = r_mean
                 post_var = sigma2 if return_post_diag else None
         elif mode == "prior_probconserv":
-            delta_u, post_var = prior_probconserv_1d(r_mean, sigma2, du, w=w, db=db, return_post_diag=return_post_diag)
-        elif mode == "pure_hminus1":
-            du_inf = torch.full_like(du, 1e6 * vp)
-            delta_u, _, J_out, post_var = hdiv_wiener_1d(
-                r_mean, sigma2, du_inf, s2_edge, w=w, db=db, periodic=per_ring,
-                return_post_diag=return_post_diag, j0=j0_raw,
-            )
-        else:  # "hdiv_wiener", "homogeneous_hdiv", "epistemic_only"
+            delta_u, post_var = prior_probconserv_1d(r_mean, sigma2, du, w=w, db=db, periodic=per_ring, return_post_diag=return_post_diag)
+        else:  # "hdiv_wiener", "pure_hminus1", "homogeneous_hdiv", "epistemic_only"
             delta_u, _, J_out, post_var = hdiv_wiener_1d(
                 r_mean, sigma2, du, s2_edge, w=w, db=db, periodic=per_ring,
                 return_post_diag=return_post_diag, j0=j0_gated,
@@ -498,28 +500,27 @@ class ScreenedHDivOperator1D(nn.Module):
         h = self._encode_backbone(ctx, coords, phys_grid.to(dt), phys_hyst.to(dt) if phys_hyst is not None else None, coarse_ic)
         r_mean = self.res_main(h).squeeze(-1) * self.u_scale
         h_ep = h.detach()
-        r_heads = torch.stack([hd(self.head_drop(h_ep) if self.training else h_ep).squeeze(-1) for hd in self.res_heads], dim=1) * self.u_scale
-        v_epist = (r_heads - r_heads.mean(dim=1, keepdim=True)).square().mean(dim=1)
+        r_heads, v_epist = self._compute_epistemic_probes(h_ep, training=self.training)
         v_ale = (F.softplus(self.logvar_head(h_ep).squeeze(-1)) + 1e-3) * self.v_prior.to(dt)
 
-        # On closed conservation systems, honor exact supplied quad_weights (including zero holes!);
-        # on open systems (e.g., lakes with noisy bathymetry z_max), use strictly positive domain weights
-        # so real observations below metadata z_max are never artificially zeroed to PurePhysics!
         if quad_weights is not None and self.open_mode == "closed":
             w = quad_weights.to(dt)
+            coarse_dup = False
         else:
             w = self._default_weights(B, self.nz, dev, dt)
+            coarse_dup = bool(self.periodic_domain and self.periodic_endpoint_dup and self.open_mode == "closed")
         u_grid, sigma2, du, post_var = self._apply_hdiv_operator(
-            prior, r_mean, v_epist, v_ale, h, coords, support_vec, w, return_post_diag=return_post_diag
+            prior, r_mean, v_epist, v_ale, h, coords, support_vec, w,
+            return_post_diag=return_post_diag, dup_endpoint=coarse_dup,
         )
 
-        # Native Resolution-Invariant Fine-Grid / Arbitrary-Query Readout!
         u_query = None
         post_var_query = None
         if s_query is not None:
             q = s_query.to(dt)
             Nf = q.shape[-1]
-            # Check if fine uniform evaluation (e.g. 64 -> 1024 PDEBench super-res) vs irregular Lake query!
+            q_per_ring = bool(self.periodic_domain and (float(q[0, -1].item()) < 1.0 - 0.5 / float(max(1, Nf))))
+            q_dup_end = bool(self.periodic_domain and (not q_per_ring) and self.open_mode == "closed")
             if phys_grid_fine is not None and Nf > self.nz:
                 p_f = phys_grid_fine[..., 0].to(dt)
                 h_f = self._encode_backbone(
@@ -529,26 +530,28 @@ class ScreenedHDivOperator1D(nn.Module):
                 )
                 rm_f = self.res_main(h_f).squeeze(-1) * self.u_scale
                 h_f_ep = h_f.detach()
-                rh_f = torch.stack([hd(h_f_ep).squeeze(-1) for hd in self.res_heads], dim=1) * self.u_scale
-                ve_f = (rh_f - rh_f.mean(dim=1, keepdim=True)).square().mean(dim=1)
+                _, ve_f = self._compute_epistemic_probes(h_f_ep, training=False)
                 va_f = (F.softplus(self.logvar_head(h_f_ep).squeeze(-1)) + 1e-3) * self.v_prior.to(dt)
-                wf = self._default_weights(B, Nf, dev, dt)
+                wf = torch.full((B, Nf), 1.0 / float(Nf), device=dev, dtype=dt) if q_per_ring else self._default_weights(B, Nf, dev, dt)
                 u_query, _, _, post_var_query = self._apply_hdiv_operator(
-                    p_f, rm_f, ve_f, va_f, h_f, q, support_vec, wf, return_post_diag=return_post_diag
+                    p_f, rm_f, ve_f, va_f, h_f, q, support_vec, wf,
+                    return_post_diag=return_post_diag, per_ring_override=q_per_ring, dup_endpoint=q_dup_end,
                 )
             elif Nf > self.nz and quad_weights is None:
-                # Upsample prior & smooth fields onto uniform fine grid and solve exact fine SPD equation!
                 p_f = interp_1d_uniform(prior, q)
                 rm_f = interp_1d_uniform(r_mean, q)
                 ve_f = interp_1d_uniform(v_epist, q).clamp_min(0.0)
                 va_f = interp_1d_uniform(v_ale, q).clamp_min(1e-6)
-                h_f = F.interpolate(h.transpose(1, 2), size=Nf, mode="linear", align_corners=True).transpose(1, 2)
-                wf = self._default_weights(B, Nf, dev, dt)
+                h_f = interp_1d_uniform(
+                    h.transpose(1, 2).reshape(B * self.d, self.nz),
+                    q.unsqueeze(1).expand(B, self.d, Nf).reshape(B * self.d, Nf),
+                ).reshape(B, self.d, Nf).transpose(1, 2)
+                wf = torch.full((B, Nf), 1.0 / float(Nf), device=dev, dtype=dt) if q_per_ring else self._default_weights(B, Nf, dev, dt)
                 u_query, _, _, post_var_query = self._apply_hdiv_operator(
-                    p_f, rm_f, ve_f, va_f, h_f, q, support_vec, wf, return_post_diag=return_post_diag
+                    p_f, rm_f, ve_f, va_f, h_f, q, support_vec, wf,
+                    return_post_diag=return_post_diag, per_ring_override=q_per_ring, dup_endpoint=q_dup_end,
                 )
             else:
-                # Irregular / masked query points (e.g., GlobalLakeBench native observation depths)
                 u_query = interp_1d_uniform(u_grid, q)
                 if post_var is not None:
                     post_var_query = interp_1d_uniform(post_var, q).clamp_min(1e-12)
@@ -576,16 +579,11 @@ class ScreenedHDivOperator1D(nn.Module):
 
 
 # ==============================================================================
-# 3. 2D SCREENED H(div)-WIENER NEURAL OPERATOR (WRAPS FNO2D OR TRANSOLVER2D!)
+# 3. 2D DUAL FLUX-PRIOR SCREENED H(div)-WIENER OPERATOR (SH-FNO2D & SH-TRANSOLVER2D)
 # ==============================================================================
 
 class ScreenedHDivOperator2D(nn.Module):
-    """Backbone-agnostic 2D Screened H(div)-Wiener Neural Operator (CoRe-NO v6.0).
-
-    Wraps exact 2D FNO or 2D Transolver backbones, supports multi-channel PDEs (e.g. 2-ch DiffReact,
-    4-ch 2D Compressible Navier-Stokes/Euler CFD, 1-ch Shallow Water), Neumann & Periodic BCs,
-    exact interior-hole conservation, and native fine-grid (32^2 -> 128^2) elliptic readout!
-    """
+    """Backbone-agnostic 2D Screened H(div)-Wiener Neural Operator (CoRe-NO v6.1)."""
 
     def __init__(
         self,
@@ -620,6 +618,7 @@ class ScreenedHDivOperator2D(nn.Module):
         self.periodic_domain = bool(periodic_domain)
         self.operator_mode = str(operator_mode)
         self.admissible_bounds = admissible_bounds
+        self.prior_scale = 0.05
         self.register_buffer("v_prior", torch.tensor(max(1e-5, 0.05 * (self.u_scale ** 2))))
 
         self.static_enc = SafeInvariantStaticEncoder(static_dim, d)
@@ -641,37 +640,51 @@ class ScreenedHDivOperator2D(nn.Module):
         self.flux_y = nn.Conv2d(d, out_ch, kernel_size=1)
         nn.init.zeros_(self.flux_x.weight); nn.init.zeros_(self.flux_x.bias)
         nn.init.zeros_(self.flux_y.weight); nn.init.zeros_(self.flux_y.bias)
+
         self.head_drop = nn.Dropout2d(p=0.10)
         self.res_heads = nn.ModuleList([nn.Conv2d(d, out_ch, kernel_size=1) for _ in range(self.n_heads)])
         for hd in self.res_heads:
             nn.init.normal_(hd.weight, mean=0.0, std=2e-3 / math.sqrt(d))
             nn.init.zeros_(hd.bias)
+        # TRUE frozen randomized-prior MLPs (Osband et al., 2023)
+        self.prior_heads = nn.ModuleList([
+            nn.Sequential(nn.Conv2d(d, max(12, d // 4), 1), nn.GELU(), nn.Conv2d(max(12, d // 4), out_ch, 1))
+            for _ in range(self.n_heads)
+        ])
+        for ph in self.prior_heads:
+            for p in ph.parameters():
+                p.requires_grad_(False)
+
         self.logvar_head = nn.Sequential(nn.Conv2d(d, d // 2, 1), nn.GELU(), nn.Conv2d(d // 2, out_ch, 1))
         nn.init.zeros_(self.logvar_head[-1].weight)
         nn.init.constant_(self.logvar_head[-1].bias, -2.0)
 
-        if self.operator_mode == "homogeneous_hdiv":
-            self.log_du_const = nn.Parameter(torch.full((out_ch,), 0.5))
-            self.log_mob_const = nn.Parameter(torch.full((out_ch,), -0.8))
-            self.log_db_const = nn.Parameter(torch.full((out_ch,), -0.5))
-        else:
-            self.du_net = nn.Sequential(nn.Conv2d(2 * out_ch + d, 32, 1), nn.GELU(), nn.Conv2d(32, out_ch, 1))
-            nn.init.zeros_(self.du_net[-1].weight)
-            nn.init.constant_(self.du_net[-1].bias, 0.5)
-            self.mob_net = nn.Sequential(nn.Conv2d(2 * out_ch, 24, 1), nn.GELU(), nn.Conv2d(24, out_ch, 1))
-            nn.init.zeros_(self.mob_net[-1].weight)
-            nn.init.constant_(self.mob_net[-1].bias, -0.8)
-            if self.open_mode != "closed":
-                self.db_net = nn.Sequential(nn.Conv2d(2 * out_ch + d, 32, 1), nn.GELU(), nn.Conv2d(32, out_ch, 1))
-                nn.init.zeros_(self.db_net[-1].weight)
-                nn.init.constant_(self.db_net[-1].bias, 0.0)
+        self.du_net = nn.Sequential(nn.Conv2d(2 * out_ch + d, 32, 1), nn.GELU(), nn.Conv2d(32, out_ch, 1))
+        nn.init.zeros_(self.du_net[-1].weight)
+        nn.init.constant_(self.du_net[-1].bias, 0.5)
+        self.mob_net = nn.Sequential(nn.Conv2d(2 * out_ch, 24, 1), nn.GELU(), nn.Conv2d(24, out_ch, 1))
+        nn.init.zeros_(self.mob_net[-1].weight)
+        nn.init.constant_(self.mob_net[-1].bias, -0.8)
+        if self.open_mode != "closed":
+            self.db_net = nn.Sequential(nn.Conv2d(2 * out_ch + d, 32, 1), nn.GELU(), nn.Conv2d(32, out_ch, 1))
+            nn.init.zeros_(self.db_net[-1].weight)
+            nn.init.constant_(self.db_net[-1].bias, 0.0)
 
         self.global_meter = SupportDensityMeter(support_dim, quantile=0.98, shrink=0.05)
         self.register_buffer("tau_var", torch.tensor(0.25))
         self.register_buffer("beta_ep", torch.tensor(1.0))
-        self.register_buffer("tau_ood", torch.tensor(0.10))
+        self.register_buffer("tau_ood", torch.tensor(0.0 if self.operator_mode == "epistemic_only" else 0.10))
         self.register_buffer("gamma_mob", torch.tensor(1.0))
         self.register_buffer("gamma_du", torch.tensor(1.0))
+
+    def _compute_epistemic_probes_2d(self, h_ep: torch.Tensor, training: bool = False) -> Tuple[torch.Tensor, torch.Tensor]:
+        r_train = torch.stack([hd(self.head_drop(h_ep) if training else h_ep) for hd in self.res_heads], dim=1)
+        with torch.no_grad():
+            p_raw = torch.stack([ph(h_ep) for ph in self.prior_heads], dim=1)
+            p_centered = p_raw - p_raw.mean(dim=1, keepdim=True)
+        r_heads = (r_train + self.prior_scale * p_centered) * self.u_scale
+        v_epist = (r_heads - r_heads.mean(dim=1, keepdim=True)).square().mean(dim=1)
+        return r_heads, v_epist
 
     @torch.no_grad()
     def fit_support_and_stats(self, static_train: torch.Tensor, support_train: torch.Tensor,
@@ -696,8 +709,8 @@ class ScreenedHDivOperator2D(nn.Module):
         u0_n = (u0 - self.u_shift) / self.u_scale
         inp = torch.cat([s_ctx.view(B, self.d, 1, 1).expand(-1, -1, H, W), gx, gy, phys_n, u0_n], dim=1)
         if self.backbone_type == "fno":
-            return self.blocks(self.lift(inp))  # (B, d, H, W)
-        tokens = inp.flatten(2).transpose(1, 2)  # (B, H*W, C_in)
+            return self.blocks(self.lift(inp))
+        tokens = inp.flatten(2).transpose(1, 2)
         x = self.lift(tokens)
         for blk in self.blocks:
             x = blk(x)
@@ -715,6 +728,7 @@ class ScreenedHDivOperator2D(nn.Module):
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
         B, C, H, W = prior.shape
         dev, dt = prior.device, prior.dtype
+        mode = self.operator_mode
         w = torch.full((B, C, H, W), 1.0 / float(H * W), device=dev, dtype=dt)
 
         p_n = (prior - self.u_shift) / self.u_scale
@@ -727,14 +741,13 @@ class ScreenedHDivOperator2D(nn.Module):
             dx = 0.5 * (px[..., :, 2:] - px[..., :, :-2]) * float(max(1, W - 1))
             dy = 0.5 * (py[..., 2:, :] - py[..., :-2, :]) * float(max(1, H - 1))
         gmag = torch.log1p((dx.square() + dy.square() + 1e-12).sqrt())
-        node_f = torch.cat([p_n, gmag], dim=1)  # (B, 2*C, H, W)
+        node_f = torch.cat([p_n, gmag], dim=1)
 
-        if support_vec is not None and self.operator_mode != "epistemic_only":
+        if support_vec is not None and mode != "epistemic_only":
             e_glob = self.global_meter.excess(support_vec).view(B, 1, 1, 1)
         else:
             e_glob = torch.zeros((B, 1, 1, 1), device=dev, dtype=dt)
 
-        # Raw conservative 2D integrated face-flux proposal J_theta (w = 1/(HW) -> j0x = Jx/H, j0y = Jy/W -> exact O(1) div!)
         jx_n = self.flux_x(h_feat) * (0.25 * self.u_scale / float(H))
         jy_n = self.flux_y(h_feat) * (0.25 * self.u_scale / float(W))
         if self.periodic_domain:
@@ -750,50 +763,60 @@ class ScreenedHDivOperator2D(nn.Module):
             )
         bj0_raw = div_j0_raw * float(H * W)
 
+        # Pure epistemic + aleatoric predictive variance Sigma_theta (NO global residual coupling!)
         vp = self.v_prior.to(dt).clamp_min(1e-8)
         du_max = 64.0 * vp
+        sigma2 = self.tau_var.to(dt) * (self.beta_ep.to(dt) * v_epist + v_ale) + 1e-6 * vp
+
+        # Mahalanobis OOD contraction LITERALLY inside D_u!
+        h_det = h_feat.detach()
+        du_base = ((du_max * torch.sigmoid(self.du_net(torch.cat([node_f, h_det], dim=1))) + 1e-3 * vp) * self.gamma_du.to(dt)).clamp(1e-3 * vp, du_max)
         r_norm2 = (w * r_mean.detach().square()).sum(dim=(-2, -1), keepdim=True)
         bj0_norm2 = (w * bj0_raw.detach().square()).sum(dim=(-2, -1), keepdim=True)
-        ood_scale = vp + r_norm2 + bj0_norm2
-        sigma2 = (
-            self.tau_var.to(dt) * (self.beta_ep.to(dt) * v_epist + v_ale)
-            + self.tau_ood.to(dt) * e_glob.square() * ood_scale
-            + 1e-6 * vp
-        )
+        j0_l2 = (j0x_raw.detach().square().sum(dim=(-2, -1), keepdim=True) * (float(H) / float(W)) +
+                 j0y_raw.detach().square().sum(dim=(-2, -1), keepdim=True) * (float(W) / float(H)))
+        ood_growth = 1.0 + (r_norm2 + bj0_norm2 + j0_l2) / vp
+        tau_ood_eff = torch.zeros((), device=dev, dtype=dt) if mode == "epistemic_only" else self.tau_ood.to(dt)
+        ood_pen = tau_ood_eff * e_glob.square() * ood_growth
+        du_floor = (1e-30 if dt == torch.float64 else 1e-18) * vp
+        du = (du_base / (1.0 + ood_pen)).clamp(du_floor, du_max)
 
-        h_det = h_feat.detach()
-        if self.operator_mode == "homogeneous_hdiv":
-            du = (du_max * torch.sigmoid(self.log_du_const) + 1e-3 * vp).view(1, C, 1, 1).expand(B, C, H, W) * self.gamma_du.to(dt)
-            du = du.clamp(1e-3 * vp, du_max)
-            ell2 = (0.02 ** 2 + (0.14 ** 2) * torch.sigmoid(self.log_mob_const)).view(1, C, 1, 1).expand(B, C, H, W) * self.gamma_mob.to(dt)
-            db = None if self.open_mode == "closed" else (du_max * torch.sigmoid(self.log_db_const)).view(1, C, 1, 1).expand(B, C, H, W)
-        else:
-            du = (du_max * torch.sigmoid(self.du_net(torch.cat([node_f, h_det], dim=1))) + 1e-3 * vp) * self.gamma_du.to(dt)
-            du = du.clamp(1e-3 * vp, du_max)
-            ell2 = (0.02 ** 2 + (0.14 ** 2) * torch.sigmoid(self.mob_net(node_f))) * self.gamma_mob.to(dt)
-            db = None if self.open_mode == "closed" else du_max * torch.sigmoid(self.db_net(torch.cat([node_f, h_det], dim=1)))
+        # SINGLE-SWITCH ABLATION: pure_hminus1 ONLY removes L^2 prior screening BEFORE Sig_eff/kappa/lam_flux!
+        if mode == "pure_hminus1":
+            du = torch.full_like(du, 1e6 * vp)
 
-        # Scale-invariant 2D physical screening length kappa = ell^2 * Sigma_eff + OOD-safe face flux gate Lambda_flux
+        db = None if self.open_mode == "closed" else du_max * torch.sigmoid(self.db_net(torch.cat([node_f, h_det], dim=1)))
+
+        # Dimensionless screening length + exact rectangular finite-volume aspect-ratio factors (W/H, H/W)
+        ell_min2, ell_max2 = 0.02 ** 2, 0.14 ** 2
+        ell2 = (ell_min2 + (ell_max2 - ell_min2) * torch.sigmoid(self.mob_net(node_f))) * self.gamma_mob.to(dt)
         sig_eff_det = ((du * sigma2) / (du + sigma2)).detach()
         mob_node = ell2 * sig_eff_det
+        ax_aspect = float(W) / float(H)
+        ay_aspect = float(H) / float(W)
         if self.periodic_domain:
-            sx = 0.5 * (mob_node + torch.roll(mob_node, -1, dims=-1))
-            sy = 0.5 * (mob_node + torch.roll(mob_node, -1, dims=-2))
+            sx = 0.5 * (mob_node + torch.roll(mob_node, -1, dims=-1)) * ax_aspect
+            sy = 0.5 * (mob_node + torch.roll(mob_node, -1, dims=-2)) * ay_aspect
             du_x = 0.5 * (du + torch.roll(du, -1, dims=-1))
             du_y = 0.5 * (du + torch.roll(du, -1, dims=-2))
             sig_x = 0.5 * (sigma2 + torch.roll(sigma2, -1, dims=-1))
             sig_y = 0.5 * (sigma2 + torch.roll(sigma2, -1, dims=-2))
         else:
-            sx = 0.5 * (mob_node[..., :, :-1] + mob_node[..., :, 1:])
-            sy = 0.5 * (mob_node[..., :-1, :] + mob_node[..., 1:, :])
+            sx = 0.5 * (mob_node[..., :, :-1] + mob_node[..., :, 1:]) * ax_aspect
+            sy = 0.5 * (mob_node[..., :-1, :] + mob_node[..., 1:, :]) * ay_aspect
             du_x = 0.5 * (du[..., :, :-1] + du[..., :, 1:])
             du_y = 0.5 * (du[..., :-1, :] + du[..., 1:, :])
             sig_x = 0.5 * (sigma2[..., :, :-1] + sigma2[..., :, 1:])
             sig_y = 0.5 * (sigma2[..., :-1, :] + sigma2[..., 1:, :])
+
+        # SINGLE-SWITCH ABLATION: homogeneous_hdiv ONLY replaces D_s with literal spatial constant mean(D_s) * I!
+        if mode == "homogeneous_hdiv":
+            sx = sx.mean(dim=(-2, -1), keepdim=True).expand_as(sx)
+            sy = sy.mean(dim=(-2, -1), keepdim=True).expand_as(sy)
+
         j0x_gated = (du_x / (du_x + sig_x)) * j0x_raw
         j0y_gated = (du_y / (du_y + sig_y)) * j0y_raw
 
-        mode = self.operator_mode
         jxy = None
         if mode == "unconstrained":
             delta_u = r_mean
@@ -809,13 +832,7 @@ class ScreenedHDivOperator2D(nn.Module):
                 post_var = sigma2 if return_post_diag else None
         elif mode == "prior_probconserv":
             delta_u, post_var = prior_probconserv_2d(r_mean, sigma2, du, w=w, db=db, return_post_diag=return_post_diag)
-        elif mode == "pure_hminus1":
-            du_inf = torch.full_like(du, 1e6 * vp)
-            delta_u, _, jxy, post_var = hdiv_wiener_2d(
-                r_mean, sigma2, du_inf, sx, sy, w=w, db=db, periodic=self.periodic_domain,
-                return_post_diag=return_post_diag, j0_xy=(j0x_raw, j0y_raw),
-            )
-        else:
+        else:  # "hdiv_wiener", "pure_hminus1", "homogeneous_hdiv", "epistemic_only"
             delta_u, _, jxy, post_var = hdiv_wiener_2d(
                 r_mean, sigma2, du, sx, sy, w=w, db=db, periodic=self.periodic_domain,
                 return_post_diag=return_post_diag, j0_xy=(j0x_gated, j0y_gated),
@@ -844,8 +861,7 @@ class ScreenedHDivOperator2D(nn.Module):
         h = self._encode_backbone(s_ctx, u0_grid, phys_grid)
         r_mean = self.res_main(h) * self.u_scale
         h_ep = h.detach()
-        r_heads = torch.stack([hd(self.head_drop(h_ep) if self.training else h_ep) for hd in self.res_heads], dim=1) * self.u_scale
-        v_epist = (r_heads - r_heads.mean(dim=1, keepdim=True)).square().mean(dim=1)
+        r_heads, v_epist = self._compute_epistemic_probes_2d(h_ep, training=self.training)
         v_ale = (F.softplus(self.logvar_head(h_ep)) + 1e-3) * self.v_prior.to(prior.dtype)
 
         u_grid, sigma2, du, post_var = self._apply_hdiv_2d(
@@ -861,7 +877,6 @@ class ScreenedHDivOperator2D(nn.Module):
                 if self.open_mode == "closed":
                     u_query = u_query - u_query.mean(dim=(-2, -1), keepdim=True) + prior.mean(dim=(-2, -1), keepdim=True)
             else:
-                # Native Resolution-Invariant 2D Fine-Grid H(div)-Wiener Readout (C^1 bicubic flux upsampling!)
                 p_hi = conservative_upsample_2d(prior, Hq, Wq) if self.open_mode == "closed" else F.interpolate(prior, size=(Hq, Wq), mode="bicubic", align_corners=False)
                 rm_hi = F.interpolate(r_mean, size=(Hq, Wq), mode="bicubic", align_corners=False)
                 ve_hi = F.interpolate(v_epist, size=(Hq, Wq), mode="bilinear", align_corners=False).clamp_min(0.0)
@@ -891,14 +906,11 @@ class ScreenedHDivOperator2D(nn.Module):
 
 
 # ==============================================================================
-# 4. DIRECT CONSERVATIVE FLUX BASELINES (CLAW-NO / NEURAL-FVM STYLE) + PERIODIC DIFFEO-FNO
+# 4. TOPOLOGY-CORRECT SCALAR FINITE-VOLUME DIRECT-FLUX BASELINES (+ OPTIONAL ZALESAK!)
 # ==============================================================================
 
 class FluxFNO1DBaseline(nn.Module):
-    """Direct Conservative Interface-Flux FNO (CLAW-NO / Neural-FVM style baseline):
-    Predicts interface fluxes J_{i+1/2} directly via exact same FNO1D backbone and forms
-    u_hat = p + div_w(J) -> exact 10^{-16} conservation, ZERO H(div) screening / OOD fallback!
-    """
+    """Topology-correct scalar finite-volume direct-flux FNO baseline (unlimited OR Zalesak-limited)."""
 
     def __init__(
         self,
@@ -916,6 +928,7 @@ class FluxFNO1DBaseline(nn.Module):
         multitask: bool = False,
         dropout: float = 0.08,
         dilations=(1, 2, 4, 8, 16, 32),
+        admissible_bounds: Optional[Tuple[float, float]] = None,
     ):
         super().__init__()
         self.d, self.nz = int(d), int(nz)
@@ -924,7 +937,12 @@ class FluxFNO1DBaseline(nn.Module):
         self.ic_channel = bool(ic_channel)
         self.periodic_domain = bool(periodic_domain)
         self.periodic_endpoint_dup = bool(periodic_endpoint_dup) and self.periodic_domain
-        self.register_buffer("s_grid", torch.linspace(0.0, 1.0, self.nz))
+        self.admissible_bounds = admissible_bounds
+        per_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup)
+        if per_ring:
+            self.register_buffer("s_grid", torch.arange(self.nz, dtype=torch.float32) / float(self.nz))
+        else:
+            self.register_buffer("s_grid", torch.linspace(0.0, 1.0, self.nz))
         self.tcn = MultiScaleCausalTCN(forcing_ch, d=d, dilations=dilations, dropout=dropout)
         self.static_enc = SafeInvariantStaticEncoder(static_dim, d)
         in_ch = 2 * d + 1 + phys_ch + hyst_dim + int(ic_channel)
@@ -941,10 +959,16 @@ class FluxFNO1DBaseline(nn.Module):
         self.static_enc.fit_stats(static_train)
         return {}
 
-    def _flux_update(self, prior: torch.Tensor, h_flux: torch.Tensor, w: torch.Tensor) -> torch.Tensor:
-        per_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup)
+    def _flux_update(self, prior: torch.Tensor, h_flux: torch.Tensor, w: torch.Tensor,
+                     per_ring_override: Optional[bool] = None, dup_endpoint: bool = False) -> torch.Tensor:
+        if dup_endpoint and prior.shape[-1] > 2:
+            B, N = prior.shape
+            w_ring = torch.full((B, N - 1), 1.0 / float(N - 1), device=prior.device, dtype=prior.dtype)
+            u_r = self._flux_update(prior[:, :-1], h_flux[:, :-1], w_ring, per_ring_override=True, dup_endpoint=False)
+            delta_r = u_r - prior[:, :-1]
+            return prior + torch.cat([delta_r, delta_r[:, :1]], dim=-1)
+        per_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup) if per_ring_override is None else bool(per_ring_override)
         active = (w > 0).to(prior.dtype)
-        # True continuous finite-volume divergence: div(J) = (J_{i-1/2} - J_{i+1/2}) / w_i ~ -dJ/dx!
         j_node = h_flux * (0.25 * self.u_scale)
         if per_ring:
             j_e = 0.5 * (j_node + torch.roll(j_node, -1, dims=-1)) * active * torch.roll(active, -1, dims=-1)
@@ -953,6 +977,9 @@ class FluxFNO1DBaseline(nn.Module):
             j_e = 0.5 * (j_node[:, :-1] + j_node[:, 1:]) * active[:, :-1] * active[:, 1:]
             z0 = torch.zeros_like(j_e[:, :1])
             div_j = torch.cat([z0, j_e], dim=-1) - torch.cat([j_e, z0], dim=-1)
+        if self.admissible_bounds is not None:
+            lo, hi = self.admissible_bounds
+            return zalesak_box_limit_1d(prior, j_e, w=w, u_min=lo, u_max=hi, periodic=per_ring)
         return prior + torch.where(w > 0, div_j / w.clamp_min(1e-30), torch.zeros_like(prior))
 
     def forward(self, forcing_seq, static_inv, support_vec=None, phys_grid=None, phys_hyst=None,
@@ -962,6 +989,7 @@ class FluxFNO1DBaseline(nn.Module):
         coords = self.s_grid.to(device=dev, dtype=dt).unsqueeze(0).expand(B, -1)
         prior = phys_grid[..., 0].to(dt)
         per_ring = bool(self.periodic_domain and not self.periodic_endpoint_dup)
+        coarse_dup = bool(self.periodic_domain and self.periodic_endpoint_dup and quad_weights is None)
         w = (torch.full((B, self.nz), 1.0 / self.nz, device=dev, dtype=dt) if per_ring else trapezoidal_weights(self.nz, device=dev, dtype=dt).unsqueeze(0).expand(B, -1)) if quad_weights is None else quad_weights.to(dt)
 
         def _run(c, pg, ic):
@@ -979,19 +1007,21 @@ class FluxFNO1DBaseline(nn.Module):
             return self.flux_proj(x).squeeze(1)
 
         hf = _run(coords, phys_grid.to(dt), static_inv[:, -self.nz :] if self.ic_channel else None)
-        u_grid = self._flux_update(prior, hf, w)
+        u_grid = self._flux_update(prior, hf, w, dup_endpoint=coarse_dup)
         u_query = None
         if s_query is not None:
             q = s_query.to(dt)
             Nf = q.shape[-1]
+            q_per_ring = bool(self.periodic_domain and (float(q[0, -1].item()) < 1.0 - 0.5 / float(max(1, Nf))))
+            q_dup_end = bool(self.periodic_domain and (not q_per_ring))
             if phys_grid_fine is not None and Nf > self.nz:
                 hf_q = _run(q, phys_grid_fine.to(dt), u0_fine.to(dt) if u0_fine is not None else None)
-                wf = torch.full((B, Nf), 1.0 / Nf, device=dev, dtype=dt) if per_ring else trapezoidal_weights(Nf, device=dev, dtype=dt).unsqueeze(0).expand(B, -1)
-                u_query = self._flux_update(phys_grid_fine[..., 0].to(dt), hf_q, wf)
+                wf = torch.full((B, Nf), 1.0 / Nf, device=dev, dtype=dt) if q_per_ring else trapezoidal_weights(Nf, device=dev, dtype=dt).unsqueeze(0).expand(B, -1)
+                u_query = self._flux_update(phys_grid_fine[..., 0].to(dt), hf_q, wf, per_ring_override=q_per_ring, dup_endpoint=q_dup_end)
             elif Nf > self.nz and quad_weights is None:
                 hf_q = interp_1d_uniform(hf, q)
-                wf = torch.full((B, Nf), 1.0 / Nf, device=dev, dtype=dt) if per_ring else trapezoidal_weights(Nf, device=dev, dtype=dt).unsqueeze(0).expand(B, -1)
-                u_query = self._flux_update(interp_1d_uniform(prior, q), hf_q, wf)
+                wf = torch.full((B, Nf), 1.0 / Nf, device=dev, dtype=dt) if q_per_ring else trapezoidal_weights(Nf, device=dev, dtype=dt).unsqueeze(0).expand(B, -1)
+                u_query = self._flux_update(interp_1d_uniform(prior, q), hf_q, wf, per_ring_override=q_per_ring, dup_endpoint=q_dup_end)
             else:
                 u_query = interp_1d_uniform(u_grid, q)
         out = dict(u_grid=u_grid, u_query=u_query)
@@ -1002,14 +1032,16 @@ class FluxFNO1DBaseline(nn.Module):
 
 
 class FluxFNO2DBaseline(nn.Module):
-    """Direct Conservative 2D Interface-Flux FNO (CLAW-NO / Neural-FVM style baseline)."""
+    """Topology-correct scalar finite-volume direct-flux 2D FNO baseline (unlimited OR Zalesak-limited)."""
 
     def __init__(self, static_dim: int, phys_ch: int = 4, out_ch: int = 1, d: int = 48,
-                 grid_size: int = 32, u_scale: float = 1.0, u_shift: float = 0.0, periodic_domain: bool = False):
+                 grid_size: int = 32, u_scale: float = 1.0, u_shift: float = 0.0,
+                 periodic_domain: bool = False, admissible_bounds: Optional[Tuple[float, float]] = None):
         super().__init__()
         self.d, self.out_ch = int(d), int(out_ch)
         self.u_scale, self.u_shift = float(u_scale), float(u_shift)
         self.periodic_domain = bool(periodic_domain)
+        self.admissible_bounds = admissible_bounds
         self.static_enc = SafeInvariantStaticEncoder(static_dim, d)
         self.lift = nn.Conv2d(d + 2 + phys_ch + out_ch, d, 1)
         modes = min(8, grid_size // 2)
@@ -1026,20 +1058,24 @@ class FluxFNO2DBaseline(nn.Module):
 
     def _flux_update(self, prior: torch.Tensor, jx_n: torch.Tensor, jy_n: torch.Tensor) -> torch.Tensor:
         H, W = prior.shape[-2], prior.shape[-1]
-        # True continuous 2D finite-volume divergence: -(dJx/dx + dJy/dy) with exact O(1) resolution invariance!
-        scale = 0.25 * self.u_scale
+        # Integrated face fluxes matching w = 1/(HW): jx = Jx / H, jy = Jy / W
+        jx_s = jx_n * (0.25 * self.u_scale / float(H))
+        jy_s = jy_n * (0.25 * self.u_scale / float(W))
         if self.periodic_domain:
-            jx = 0.5 * (jx_n + torch.roll(jx_n, -1, dims=-1)) * scale
-            jy = 0.5 * (jy_n + torch.roll(jy_n, -1, dims=-2)) * scale
-            div_j = (torch.roll(jx, 1, dims=-1) - jx) * float(W) + (torch.roll(jy, 1, dims=-2) - jy) * float(H)
+            jx = 0.5 * (jx_s + torch.roll(jx_s, -1, dims=-1))
+            jy = 0.5 * (jy_s + torch.roll(jy_s, -1, dims=-2))
+            div_j = (torch.roll(jx, 1, dims=-1) - jx) + (torch.roll(jy, 1, dims=-2) - jy)
         else:
-            jx = 0.5 * (jx_n[..., :, :-1] + jx_n[..., :, 1:]) * scale
-            jy = 0.5 * (jy_n[..., :-1, :] + jy_n[..., 1:, :]) * scale
+            jx = 0.5 * (jx_s[..., :, :-1] + jx_s[..., :, 1:])
+            jy = 0.5 * (jy_s[..., :-1, :] + jy_s[..., 1:, :])
             zx, zy = torch.zeros_like(prior[..., :, :1]), torch.zeros_like(prior[..., :1, :])
-            div_j = (torch.cat([zx, jx], dim=-1) - torch.cat([jx, zx], dim=-1)) * float(W) + (
+            div_j = (torch.cat([zx, jx], dim=-1) - torch.cat([jx, zx], dim=-1)) + (
                 torch.cat([zy, jy], dim=-2) - torch.cat([jy, zy], dim=-2)
-            ) * float(H)
-        return prior + div_j
+            )
+        if self.admissible_bounds is not None:
+            lo, hi = self.admissible_bounds
+            return zalesak_box_limit_2d(prior, jx, jy, w=None, u_min=lo, u_max=hi, periodic=self.periodic_domain)
+        return prior + div_j * float(H * W)
 
     def forward(self, u0_grid, phys_grid, static_inv, support_vec=None, query_shape=None, **kwargs):
         B, _, H, W = u0_grid.shape
@@ -1051,13 +1087,13 @@ class FluxFNO2DBaseline(nn.Module):
         phys_n = torch.cat([(prior - self.u_shift) / self.u_scale, phys_grid[:, self.out_ch :]], dim=1)
         u0_n = (u0_grid - self.u_shift) / self.u_scale
         h = self.blocks(self.lift(torch.cat([s_ctx.view(B, self.d, 1, 1).expand(-1, -1, H, W), gx, gy, phys_n, u0_n], dim=1)))
-        jx_n, jy_n = self.flux_x(h), self.flux_y(h)
-        u_grid = self._flux_update(prior, jx_n, jy_n)
+        jx, jy = self.flux_x(h), self.flux_y(h)
+        u_grid = self._flux_update(prior, jx, jy)
         u_query = u_grid
         if query_shape is not None and tuple(query_shape) != (H, W):
             Hq, Wq = int(query_shape[0]), int(query_shape[1])
             p_hi = conservative_upsample_2d(prior, Hq, Wq)
-            jx_hi = F.interpolate(jx_n, size=(Hq, Wq), mode="bicubic", align_corners=False)
-            jy_hi = F.interpolate(jy_n, size=(Hq, Wq), mode="bicubic", align_corners=False)
+            jx_hi = F.interpolate(jx, size=(Hq, Wq), mode="bicubic", align_corners=False)
+            jy_hi = F.interpolate(jy, size=(Hq, Wq), mode="bicubic", align_corners=False)
             u_query = self._flux_update(p_hi, jx_hi, jy_hi)
         return dict(u_grid=u_grid, u_query=u_query)

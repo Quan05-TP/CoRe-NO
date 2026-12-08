@@ -62,13 +62,13 @@ def _fmt_params(p: int | float | None) -> str:
 
 def build_master_report_v60_text() -> str:
     lines: list[str] = []
-    lines.append("# CoRe-NO v6.0 Master Report: Dual Flux-Prior Screened $H(\\mathrm{div})$-Wiener Conservative Neural Operators (ICML 2026)\n")
+    lines.append("# CoRe-NO v6.1 Master Report: Dual Flux-Prior Screened $H(\\mathrm{div})$-Wiener Conservative Neural Operators (ICML 2026)\n")
     lines.append(
         "> **Programmatic Zero-Drift Extraction**: Every metric, paired/cluster/Bonferroni 95% CI, "
-        "mass-teleportation audit, conservation error, positivity bound, split-conformal 90% band, "
-        "compute/parameter/latency profile, cryptographic hash hygiene check, 4-file Lake cache parity "
-        "SHA-256, and `fp64` theorem verification below is programmatically extracted by "
-        "`summarize_v60_master.py` directly from frozen v6.0 JSON/CSV outputs. All archived "
+        "mass-teleportation audit, conservation error, positivity bound, held-out `val_conf` split-conformal 90% band "
+        "(pointwise & exchangeable trajectory/group-level), compute/parameter/latency profile, cryptographic hash hygiene check, "
+        "4-file per-fold Lake cache parity SHA-256, and `fp64` theorem verification (incl. all Codex A1–A10 adversarial counterexamples) "
+        "below is programmatically extracted by `summarize_v60_master.py` directly from frozen v6.1 JSON/CSV outputs. All archived "
         "v3/v3.1/v3.2/v3.3/v4.0/v5.0 reports remain untouched.\n"
     )
 
@@ -82,14 +82,15 @@ def build_master_report_v60_text() -> str:
         t4 = th["theorem4_resolution_independent_fallback"]
         t5 = th["theorem5_continuous_convergence"]
         t6 = th["theorem6_posterior_conformal_and_admissibility"]
-        lines.append("## 1. Fresh `fp64` Verification of All 6 Theorems (CoRe-NO v6.0)\n")
+        lines.append("## 1. Fresh `fp64` Verification of All 6 Theorems & Codex Counterexamples (CoRe-NO v6.1)\n")
         lines.append(
-            f"- **Theorem 1 (Exact Weighted Graph Conservation with Holes & Periodicity)**: "
-            f"3-node hole `{t1['hole_3node_err']:.2e}`, 1D non-uniform hole mask `{t1['1d_nonuniform_hole_mask_err']:.2e}`, "
-            f"1D periodic `{t1['1d_periodic_variable_err']:.2e}`, 2D Neumann hole `{t1['2d_neumann_hole_err']:.2e}`, "
-            f"2D periodic `{t1['2d_periodic_variable_err']:.2e}`; full neural `SH_FNO` (`32->256`) "
-            f"`{t1['sh_fno_1d_coarse32_err']:.2e}` / `{t1['sh_fno_1d_fine256_err']:.2e}`; "
-            f"`SH_FNO2D` periodic (`8^2->16^2`) `{t1['sh_fno_2d_periodic_coarse8_err']:.2e}` / `{t1['sh_fno_2d_periodic_fine16_err']:.2e}`."
+            f"- **Theorem 1 (Exact Weighted Graph Conservation, A1 2-Cell Sign Check, & A4 Singleton/Holes)**: "
+            f"A1 2-cell KKT/sign err `{t1['a1_two_cell_sign_kkt_err']:.2e}`, A4 $N=1$ singleton `{t1['a4_singleton_n1_neumann_err']:.2e}`, "
+            f"3-node hole `{t1['hole_3node_err']:.2e}` (disconnected Prior-PC limit err `{t1['hole_3node_disconnected_ppc_limit_err']:.2e}`), "
+            f"1D non-uniform hole mask `{t1['1d_nonuniform_hole_mask_err']:.2e}`, 1D periodic `{t1['1d_periodic_variable_err']:.2e}`, "
+            f"2D Neumann hole `{t1['2d_neumann_hole_err']:.2e}`, 2D periodic `{t1['2d_periodic_variable_err']:.2e}`; "
+            f"full neural `SH_FNO` (`32->256`, nonzero flux head) `{t1['sh_fno_1d_coarse32_err']:.2e}` / `{t1['sh_fno_1d_fine256_err']:.2e}`; "
+            f"`SH_FNO2D` periodic (`8^2->16^2`, nonzero flux head) `{t1['sh_fno_2d_periodic_coarse8_err']:.2e}` / `{t1['sh_fno_2d_periodic_fine16_err']:.2e}`."
         )
         c_last = t2["mass_teleportation_curve"][-1]
         lines.append(
@@ -99,7 +100,7 @@ def build_master_report_v60_text() -> str:
             f"and `{c_last['prior_pc_rmse']:.4f}` (Prior-PC) to **`{c_last['hdiv_rmse']:.5f}`** (**`{c_last['suppression_factor_vs_pc']:.1f}x`** suppression)."
         )
         lines.append(
-            f"- **Theorem 3 (State-Space Bayes Risk Dominance)**: "
+            f"- **Theorem 3 (State-Space Bayes Risk Dominance under Finite-Volume Noise $\\Sigma_\\theta W^{{-1}}$)**: "
             f"Operator equivalence err `{t3['operator_equivalence_err']:.2e}`, trace gap identity err `{t3['trace_gap_identity_err']:.2e}`; "
             f"Prior `{t3['risk_prior']:.4f}` -> Unconstrained `{t3['risk_unconstrained']:.4f}` -> ProbConserv `{t3['risk_probconserv']:.4f}` "
             f"-> Optimal Scalar `{t3['risk_optimal_scalar']:.4f}` -> Prior-PC `{t3['risk_prior_probconserv']:.4f}` "
@@ -111,21 +112,29 @@ def build_master_report_v60_text() -> str:
             for r in nyq
         )
         lines.append(
-            f"- **Theorem 4 (Resolution-Independent Nyquist-Proof Far-OOD Fallback)**: "
-            f"{nyq_s}; far-OOD full-model prior error **`{t4['unbounded_prior_far_ood_model_err']:.2e}`**."
+            f"- **Theorem 4 (Unconditional Heterogeneous Energy/$W$-Norm Bounds & Even-Periodic Nyquist Fallback)**: "
+            f"Codex A3 counterexample energy `{t4['a3_codex_counterexample_energy_lhs']:.4f} <= {t4['a3_codex_counterexample_energy_rhs']:.4f}`, "
+            f"50 random heterogeneous max ratio `{t4['a3_random_50_max_energy_ratio']:.4f}`; even-periodic Nyquist {nyq_s}; "
+            f"far-OOD full-model nonzero-flux fallback 1D/2D **`{t4['unbounded_prior_far_ood_model_1d_nonzero_flux_err']:.2e}` / `{t4['unbounded_prior_far_ood_model_2d_nonzero_flux_err']:.2e}`**."
         )
-        ord_s = ", ".join(f"{r['order']:.3f}" for r in t5 if r["order"] is not None)
+        ord_u = ", ".join(f"{r['order']:.3f}" for r in t5 if r["order"] is not None)
+        ord_p = ", ".join(f"{r['psi_order']:.3f}" for r in t5 if r.get("psi_order") is not None)
         lines.append(
-            f"- **Theorem 5 ($O(h^2)$ Continuous Elliptic Convergence)**: "
-            f"$L^2$ error `{t5[0]['l2_err']:.2e}` ($N={t5[0]['N']}$) -> `{t5[-1]['l2_err']:.2e}` ($N={t5[-1]['N']}$); observed orders `[{ord_s}]`."
+            f"- **Theorem 5 ($O(h^2)$ Continuous Elliptic Convergence on Primal $\\hat{{u}}_h^\\star$ & Dual $\\psi_h^\\star$)**: "
+            f"$L^2$ error `{t5[0]['l2_err']:.2e}` ($N={t5[0]['N']}$) -> `{t5[-1]['l2_err']:.2e}` ($N={t5[-1]['N']}$); "
+            f"primal orders `[{ord_u}]`, dual $\\psi$ orders `[{ord_p}]`."
         )
         c_u, c_pc, c_hd = t6["conformal_90_unconstrained"], t6["conformal_90_probconserv"], t6["conformal_90_hdiv_wiener"]
+        ct_u, ct_pc, ct_hd = t6["conformal_90_traj_rms_unconstrained"], t6["conformal_90_traj_rms_probconserv"], t6["conformal_90_traj_rms_hdiv_wiener"]
         w_red = 100.0 * (1.0 - c_hd["mean_width"] / c_pc["mean_width"])
+        wt_red = 100.0 * (1.0 - ct_hd["rms_mean_width"] / ct_pc["rms_mean_width"])
         lines.append(
-            f"- **Theorem 6 (Exact $O(N)$ Takahasi Posterior, Loewner Order, Split Conformal, Zalesak Positivity, & Implicit Adjoint)**: "
-            f"Takahasi diag err `{t6['takahasi_inv_diag_err']:.2e}`, posterior matrix err `{t6['sigma_post_matrix_err']:.2e}`, "
-            f"Loewner min eigs (`{t6['loewner_min_eig_pc_minus_hdiv']:.2e}`, `{t6['loewner_min_eig_uncon_minus_pc']:.2e}`); "
-            f"90% split-conformal width shrinks **`{c_u['mean_width']:.3f}` -> `{c_pc['mean_width']:.3f}` -> `{c_hd['mean_width']:.3f}`** (`-{w_red:.1f}%` vs ProbConserv, cov `{c_hd['empirical_coverage']:.4f}`); "
+            f"- **Theorem 6 (Exact $O(N)$ Takahashi Posterior, A2 Nullspace, Exchangeable Trajectory Conformal, A10 PCG, Zalesak, & Adjoint)**: "
+            f"Takahashi diag err `{t6['takahasi_inv_diag_err']:.2e}`, posterior matrix err `{t6['sigma_post_matrix_err']:.2e}`, "
+            f"conservation nullspace var `{t6['a2_cons_nullspace_var']:.2e}`, Loewner min eigs (`{t6['loewner_min_eig_pc_minus_hdiv']:.2e}`, `{t6['loewner_min_eig_uncon_minus_pc']:.2e}`); "
+            f"pointwise 90% width **`{c_u['mean_width']:.3f}` -> `{c_pc['mean_width']:.3f}` -> `{c_hd['mean_width']:.3f}`** (`-{w_red:.1f}%`); "
+            f"trajectory-RMS 90% width **`{ct_u['rms_mean_width']:.3f}` -> `{ct_pc['rms_mean_width']:.3f}` -> `{ct_hd['rms_mean_width']:.3f}`** (`-{wt_red:.1f}%`, cov `{ct_hd['rms_coverage']:.3f}`); "
+            f"A10 $10^{{15}}$-ratio 2D PCG rel residuals `{[round(x, 12) for x in t6['a10_codex_pcg_rel_residuals']]}`; "
             f"Zalesak 1D cons err `{t6['zalesak_1d_cons_err']:.2e}`; implicit adjoint `gradcheck` (1D & 2D) **`{t6['implicit_adjoint_gradcheck_1d_and_2d_passed']}`**.\n"
         )
 
@@ -169,9 +178,9 @@ def build_master_report_v60_text() -> str:
                     s = row["ensemble"][sp]
                     tele = row.get("teleportation")
                     t_s = _fmt_sci(tele["distant_contamination_rmse"]) if tele else "--"
-                    c90 = s.get("conformal_90") or {}
-                    cov_s = f"{c90['empirical_coverage']:.3f}" if "empirical_coverage" in c90 else "--"
-                    w_s = f"{c90['mean_width']:.4f}" if "mean_width" in c90 else "--"
+                    c90 = s.get("conformal_90_fine") or s.get("conformal_90") or {}
+                    cov_s = f"{c90['empirical_coverage']:.3f}" if c90.get("empirical_coverage") is not None else "--"
+                    w_s = f"{c90['mean_width']:.4f}" if c90.get("mean_width") is not None else "--"
                     ci_f = "anchor" if m == "SH_FNO" else _fmt_ci(tb["paired_ci_vs_SH_FNO"].get(sp, {}).get(m, {}).get("space_time_rmse"))
                     ci_t = "anchor" if m == "SH_Transolver" else _fmt_ci(tb["paired_ci_vs_SH_Transolver"].get(sp, {}).get(m, {}).get("space_time_rmse"))
                     cols = [

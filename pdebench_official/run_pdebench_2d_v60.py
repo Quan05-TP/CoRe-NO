@@ -43,7 +43,7 @@ from pdebench_official.run_pdebench_2d_v33 import (
     load_2d_rdb,
 )
 from pdebench_official.run_pdebench_2d_v50 import build_causal_2d_diffreact_inputs
-from core_no.hdiv_wiener import conformal_calibrate_and_eval
+from core_no.hdiv_wiener import conformal_calibrate_and_eval, conformal_trajectory_eval
 from core_no.hodge_flux import conservative_upsample_2d
 from core_no.models_v6 import ScreenedHDivOperator2D
 from core_no.train_v6 import (
@@ -65,6 +65,7 @@ MODELS_2D_CLOSED = (
     "Abl_HomogeneousMob2D",
     "Abl_EpistemicOnly2D",
     "FluxFNO2D_PriorResidual",
+    "FluxFNO2D_Zalesak",
     "FNO2D_PriorResidual_MeanProj",
     "Transolver2D_PriorResidual_MeanProj",
     "DiffeoFNO2D_PriorResidual",
@@ -89,29 +90,41 @@ MODELS_2D_OPEN = (
 )
 
 
-def _paired_ci_vec(a: np.ndarray, b: np.ndarray, n_boot: int = 10000, seed: int = 202606) -> dict:
-    xa = np.asarray(a, dtype=np.float64)
-    xb = np.asarray(b, dtype=np.float64)
-    n = len(xa)
+def _paired_ci_vec(mse_a: np.ndarray, mse_b: np.ndarray, n_boot: int = 10000, seed: int = 202606) -> dict:
+    """Exact paired bootstrap on the IDENTICAL POOLED stRMSE statistic sqrt(mean_i MSE_i)
+    displayed in tables (fixing Codex A8!) + paired CVaR10 on per-trajectory RMSEs!
+    """
+    ma = np.asarray(mse_a, dtype=np.float64)
+    mb = np.asarray(mse_b, dtype=np.float64)
+    ra = np.sqrt(ma)
+    rb = np.sqrt(mb)
+    n = len(ma)
     tail = max(1, int(math.ceil(0.1 * n)))
     rng = np.random.default_rng(seed)
-    d_mean, d_cvar = [], []
+    d_pooled, d_cvar = [], []
     for start in range(0, n_boot, 512):
         m = min(512, n_boot - start)
         idx = rng.integers(n, size=(m, n))
-        la, lb = xa[idx], xb[idx]
-        d_mean.append((la - lb).mean(axis=1))
+        d_pooled.append(np.sqrt(ma[idx].mean(axis=1)) - np.sqrt(mb[idx].mean(axis=1)))
+        la, lb = ra[idx], rb[idx]
         d_cvar.append(
             np.partition(la, n - tail, axis=1)[:, -tail:].mean(axis=1)
             - np.partition(lb, n - tail, axis=1)[:, -tail:].mean(axis=1)
         )
-    dm = np.concatenate(d_mean)
+    dp = np.concatenate(d_pooled)
     dc = np.concatenate(d_cvar)
-    cvar_a = float(np.partition(xa, n - tail)[-tail:].mean())
-    cvar_b = float(np.partition(xb, n - tail)[-tail:].mean())
+    cvar_a = float(np.partition(ra, n - tail)[-tail:].mean())
+    cvar_b = float(np.partition(rb, n - tail)[-tail:].mean())
     return {
-        "fine128_stRMSE": {"delta": float(xa.mean() - xb.mean()), "ci95": np.percentile(dm, [2.5, 97.5]).tolist()},
-        "fine128_cvar10": {"delta": float(cvar_a - cvar_b), "ci95": np.percentile(dc, [2.5, 97.5]).tolist()},
+        "fine128_stRMSE": {
+            "delta": float(np.sqrt(ma.mean()) - np.sqrt(mb.mean())),
+            "ci95": np.percentile(dp, [2.5, 97.5]).tolist(),
+            "statistic": "pooled_stRMSE",
+        },
+        "fine128_cvar10": {
+            "delta": float(cvar_a - cvar_b),
+            "ci95": np.percentile(dc, [2.5, 97.5]).tolist(),
+        },
     }
 
 
@@ -402,7 +415,7 @@ def _quiet_shock_2d(pred: np.ndarray, true: np.ndarray) -> Tuple[float, float]:
 def eval_localized_teleportation_2d(model: ScreenedHDivOperator2D, flat_d: dict) -> dict:
     """2D Real-PDE Localized Mass-Teleportation Stress Test (Theorem 2 in 2D):
     Injects a localized Gaussian bump at (x, y) = (0.20, 0.20) ONLY while measuring distant
-    contamination RMSE in the opposite quadrant [0.60, 0.90]^2!
+    contamination RMSE in the opposite quadrant [0.55, 0.80]^2!
     """
     model.eval()
     B = min(64, flat_d["u0"].shape[0])
@@ -413,8 +426,7 @@ def eval_localized_teleportation_2d(model: ScreenedHDivOperator2D, flat_d: dict)
     prior = pg[:, : model.out_ch]
     h = model._encode_backbone(s_ctx, u0, pg)
     rm = model.res_main(h) * model.u_scale
-    rh = torch.stack([hd(h) for hd in model.res_heads], dim=1) * model.u_scale
-    ve = (rh - rh.mean(dim=1, keepdim=True)).square().mean(dim=1)
+    _, ve = model._compute_epistemic_probes_2d(h, training=False)
     va = (F.softplus(model.logvar_head(h)) + 1e-3) * model.v_prior.to(dt)
 
     u_clean, _, _, _ = model._apply_hdiv_2d(prior, rm, ve, va, h, sup)
@@ -451,7 +463,7 @@ def train_one_2d_v6(name: str, meta: dict, tr_d: dict, va_d: dict, *, seed: int,
         if isinstance(model, ScreenedHDivOperator2D):
             model.fit_support_and_stats(tr_d["static_inv"], tr_d["support_vec"], phys_train=tr_d["phys_grid"], y_train=tr_d["y"])
             model.tau_var.fill_(0.05)
-            model.tau_ood.fill_(0.05)
+            model.tau_ood.fill_(0.0 if model.operator_mode == "epistemic_only" else 0.05)
         else:
             model.fit_support_and_stats(tr_d["static_inv"], tr_d["support_vec"])
 
@@ -508,7 +520,7 @@ def train_one_2d_v6(name: str, meta: dict, tr_d: dict, va_d: dict, *, seed: int,
 def predict_2d_v6(model, flat_d: dict, q_shape=(128, 128), return_post: bool = False):
     model.eval()
     is_sh = isinstance(model, ScreenedHDivOperator2D)
-    p32, p128, pv32 = [], [], []
+    p32, p128, pv32, pv128 = [], [], [], []
     for k in range(0, flat_d["u0"].shape[0], 32):
         sl = slice(k, min(flat_d["u0"].shape[0], k + 32))
         kw = {"return_post_diag": return_post} if is_sh else {}
@@ -518,10 +530,13 @@ def predict_2d_v6(model, flat_d: dict, q_shape=(128, 128), return_post: bool = F
         p128.append(o["u_query"].float().cpu().numpy())
         if return_post and "post_var" in o:
             pv32.append(o["post_var"].float().cpu().numpy())
+        if return_post and "post_var_query" in o:
+            pv128.append(o["post_var_query"].float().cpu().numpy())
     return (
         np.concatenate(p32, axis=0),
         np.concatenate(p128, axis=0),
         np.concatenate(pv32, axis=0) if pv32 else None,
+        np.concatenate(pv128, axis=0) if pv128 else None,
     )
 
 
@@ -616,18 +631,19 @@ def run_2d_task_v6(task: str, h5_path: Optional[Path], *, seeds=(13, 29, 47), n_
     else:
         raise ValueError(f"Unknown 2D task: {task}")
 
-    tr_d, va_d = _pack_2d(tr_inp, tr_y), _pack_2d(va_inp, va_y)
-    held_specs = [
-        ("id", "id", slice(1, 1 + n_e), t_e),
-        ("ood_init_tail", "ood_init_tail", slice(1, 1 + n_e), t_e),
-        ("ood_time_extrap", "id", slice(1 + n_e, None), t_l),
-        ("ood_joint", "ood_init_tail", slice(1 + n_e, None), t_l),
-    ]
-    held_d, held_y32, held_y128, held_p32, held_p128 = {}, {}, {}, {}, {}
-    for hname, src, sl, tv in held_specs:
-        raw = dd["raw_by_role"][src]
-        ic32 = coarsen_2d(raw[:, 0], 32)
-        y128 = raw[:, sl]
+    tr_d = _pack_2d(tr_inp, tr_y)
+    # STRICT 50/50 trajectory-disjoint split of validation into va_tune (early stopping + 4-scalar cal)
+    # and va_conf (STRICTLY held-out ONLY for split-conformal quantile q_hat! Fixes Codex A9!)
+    n_va_traj = len(va_raw)
+    n_tune_traj = n_va_traj // 2
+    n_conf_traj = n_va_traj - n_tune_traj
+    va_shas = dd["role_sha256"]["val"]
+    assert len(set(va_shas[:n_tune_traj]) & set(va_shas[n_tune_traj:])) == 0
+    val_split_disjoint = {"n_val_tune_traj": int(n_tune_traj), "n_val_conf_traj": int(n_conf_traj), "intersection": 0}
+
+    def _build_split_pack(raw_sub, sl, tv):
+        ic32 = coarsen_2d(raw_sub[:, 0], 32)
+        y128 = raw_sub[:, sl]
         if y128.ndim == 4:
             y128 = y128[:, :, None]
         y32 = coarsen_2d(y128, 32)
@@ -637,7 +653,21 @@ def run_2d_task_v6(task: str, h5_path: Optional[Path], *, seeds=(13, 29, 47), n_
             inp["u0"] = inp["u0"][:, None]
         if p32.ndim == 4:
             p32 = p32[:, :, None]
-        held_d[hname] = _pack_2d(inp, y32)
+        return _pack_2d(inp, y32), y32, y128, p32
+
+    va_tune_d, va_tune_y32, _, _ = _build_split_pack(va_raw[:n_tune_traj], slice(1, 1 + n_e), t_e)
+    va_conf_d, va_conf_y32, va_conf_y128, _ = _build_split_pack(va_raw[n_tune_traj:], slice(1, 1 + n_e), t_e)
+
+    held_specs = [
+        ("id", "id", slice(1, 1 + n_e), t_e),
+        ("ood_init_tail", "ood_init_tail", slice(1, 1 + n_e), t_e),
+        ("ood_time_extrap", "id", slice(1 + n_e, None), t_l),
+        ("ood_joint", "ood_init_tail", slice(1 + n_e, None), t_l),
+    ]
+    held_d, held_y32, held_y128, held_p32, held_p128 = {}, {}, {}, {}, {}
+    for hname, src, sl, tv in held_specs:
+        hd, y32, y128, p32 = _build_split_pack(dd["raw_by_role"][src], sl, tv)
+        held_d[hname] = hd
         held_y32[hname] = y32
         held_y128[hname] = y128
         held_p32[hname] = p32
@@ -648,77 +678,98 @@ def run_2d_task_v6(task: str, h5_path: Optional[Path], *, seeds=(13, 29, 47), n_
     def _eval_2d(u32, y32, p32, u128, y128, p128):
         e32 = (u32.astype(np.float64) - y32.astype(np.float64)) ** 2
         e128 = (u128.astype(np.float64) - y128.astype(np.float64)) ** 2
-        pt128 = np.sqrt(e128.mean(axis=(1, 2, 3, 4)))
+        mse128 = e128.mean(axis=(1, 2, 3, 4))
+        pt128 = np.sqrt(mse128)
+        n_t = len(pt128)
+        tail_k = max(1, int(math.ceil(0.1 * n_t)))
+        cvar10 = float(np.partition(pt128, n_t - tail_k)[-tail_k:].mean())
         rq, rs = _quiet_shock_2d(u128, y128)
         summ = {
             "coarse32_stRMSE": float(np.sqrt(e32.mean())),
-            "fine128_stRMSE": float(np.sqrt(e128.mean())),
+            "fine128_stRMSE": float(np.sqrt(mse128.mean())),
+            "fine128_cvar10": cvar10,
             "fine128_cons_vs_prior": float(np.mean(np.abs(u128.astype(np.float64).mean(axis=(-2, -1)) - p128.astype(np.float64).mean(axis=(-2, -1))))),
             "fine128_moment_vs_truth": float(np.mean(np.abs(u128.astype(np.float64).mean(axis=(-2, -1)) - y128.astype(np.float64).mean(axis=(-2, -1))))),
             "quiet_128_rmse": rq,
             "shock_128_rmse": rs,
         }
-        return summ, pt128
+        return summ, mse128, pt128
 
-    models_out, pt_map = {}, {}
-    pp_ens, pp_pt = {}, {}
+    models_out, mse_map, pt_map = {}, {}, {}
+    pp_ens, pp_mse, pp_pt = {}, {}, {}
     for hname, _, _, _ in held_specs:
-        s, pt = _eval_2d(held_p32[hname], held_y32[hname], held_p32[hname], held_p128[hname], held_y128[hname], held_p128[hname])
-        pp_ens[hname] = s; pp_pt[hname] = pt
+        s, ms, pt = _eval_2d(held_p32[hname], held_y32[hname], held_p32[hname], held_p128[hname], held_y128[hname], held_p128[hname])
+        pp_ens[hname] = s; pp_mse[hname] = ms; pp_pt[hname] = pt
     models_out["PurePhysics2D"] = {"ensemble": pp_ens, "profile": {"n_params": 0, "batch_size": 32, "latency_ms_per_batch": 0.0}}
+    mse_map["PurePhysics2D"] = pp_mse
     pt_map["PurePhysics2D"] = pp_pt
     print("  PurePhysics2D: " + " | ".join(f"{h}={pp_ens[h]['fine128_stRMSE']:.5f}" for h, _, _, _ in held_specs), flush=True)
 
-    models_list = MODELS_2D_CLOSED if is_closed else MODELS_2D_OPEN
+    models_list = [
+        m for m in (MODELS_2D_CLOSED if is_closed else MODELS_2D_OPEN)
+        if (m != "FluxFNO2D_Zalesak" or meta.get("admissible_bounds") is not None)
+    ]
     for mname in models_list:
         t0 = time.time()
         sp32 = {h: [] for h, _, _, _ in held_specs}
         sp128 = {h: [] for h, _, _, _ in held_specs}
-        va_e, va_pv = [], []
-        te_e = {h: [] for h, _, _, _ in held_specs}
-        te_pv = {h: [] for h, _, _, _ in held_specs}
+        vc_e32, vc_pv32, vc_e128, vc_pv128 = [], [], [], []
+        te_e32 = {h: [] for h, _, _, _ in held_specs}
+        te_pv32 = {h: [] for h, _, _, _ in held_specs}
+        te_pv128 = {h: [] for h, _, _, _ in held_specs}
         val_rec, tele_rec = {}, []
         prof = None
 
         for sd in seeds:
-            mdl, cal = train_one_2d_v6(mname, meta, tr_d, va_d, seed=sd, n_steps=n_steps, batch_size=batch_size, lr=lr, d=d)
+            mdl, cal = train_one_2d_v6(mname, meta, tr_d, va_tune_d, seed=sd, n_steps=n_steps, batch_size=batch_size, lr=lr, d=d)
             val_rec[str(sd)] = cal
             if prof is None:
-                bsp = min(32, va_d["u0"].shape[0])
+                bsp = min(32, va_tune_d["u0"].shape[0])
                 prof = profile_model_latency(
-                    mdl, lambda: mdl(va_d["u0"][:bsp], va_d["phys_grid"][:bsp], va_d["static_inv"][:bsp], va_d["support_vec"][:bsp]),
+                    mdl, lambda: mdl(va_tune_d["u0"][:bsp], va_tune_d["phys_grid"][:bsp], va_tune_d["static_inv"][:bsp], va_tune_d["support_vec"][:bsp]),
                     batch_size=bsp,
                 )
-            vp32, _, vpv = predict_2d_v6(mdl, va_d, q_shape=(32, 32), return_post=True)
-            va_e.append(vp32 - va_d["y"].cpu().numpy())
-            if vpv is not None:
-                va_pv.append(vpv)
+            vp32, vp128, vpv32, vpv128 = predict_2d_v6(mdl, va_conf_d, q_shape=(128, 128), return_post=True)
+            vc_e32.append(vp32.reshape(va_conf_y32.shape) - va_conf_y32)
+            vc_e128.append(vp128.reshape(va_conf_y128.shape) - va_conf_y128)
+            if vpv32 is not None:
+                vc_pv32.append(vpv32.reshape(va_conf_y32.shape))
+            if vpv128 is not None:
+                vc_pv128.append(vpv128.reshape(va_conf_y128.shape))
             if is_closed and isinstance(mdl, ScreenedHDivOperator2D):
                 tele_rec.append(eval_localized_teleportation_2d(mdl, held_d["id"]))
             for hname, _, _, _ in held_specs:
-                u32, u128, pv = predict_2d_v6(mdl, held_d[hname], q_shape=(128, 128), return_post=True)
+                u32, u128, pv32, pv128 = predict_2d_v6(mdl, held_d[hname], q_shape=(128, 128), return_post=True)
                 sp32[hname].append(u32.reshape(held_y32[hname].shape))
                 sp128[hname].append(u128.reshape(held_y128[hname].shape))
-                te_e[hname].append(u32 - held_d[hname]["y"].cpu().numpy())
-                if pv is not None:
-                    te_pv[hname].append(pv)
+                te_e32[hname].append(u32.reshape(held_y32[hname].shape) - held_y32[hname])
+                if pv32 is not None:
+                    te_pv32[hname].append(pv32.reshape(held_y32[hname].shape))
+                if pv128 is not None:
+                    te_pv128[hname].append(pv128.reshape(held_y128[hname].shape))
 
-        ens_m, pt_d = {}, {}
+        ens_m, ms_d, pt_d = {}, {}, {}
         for hname, _, _, _ in held_specs:
             u32_e = np.mean(sp32[hname], axis=0)
             u128_e = np.mean(sp128[hname], axis=0)
-            s, pt = _eval_2d(u32_e, held_y32[hname], held_p32[hname], u128_e, held_y128[hname], held_p128[hname])
-            if va_pv and te_pv[hname]:
-                s["conformal_90"] = conformal_calibrate_and_eval(
-                    torch.tensor(np.mean(va_e, axis=0), dtype=torch.float64),
-                    torch.tensor(np.mean(va_pv, axis=0), dtype=torch.float64),
-                    torch.tensor(np.mean(te_e[hname], axis=0), dtype=torch.float64),
-                    torch.tensor(np.mean(te_pv[hname], axis=0), dtype=torch.float64),
-                    alpha=0.10,
-                )
+            s, ms, pt = _eval_2d(u32_e, held_y32[hname], held_p32[hname], u128_e, held_y128[hname], held_p128[hname])
+            if vc_pv32 and te_pv32[hname]:
+                ce32 = torch.tensor(np.mean(vc_e32, axis=0), dtype=torch.float64)
+                cv32 = torch.tensor(np.mean(vc_pv32, axis=0), dtype=torch.float64)
+                te32 = torch.tensor(np.mean(te_e32[hname], axis=0), dtype=torch.float64)
+                tv32 = torch.tensor(np.mean(te_pv32[hname], axis=0), dtype=torch.float64)
+                s["conformal_90"] = conformal_calibrate_and_eval(ce32, cv32, te32, tv32, alpha=0.10)
+            if vc_pv128 and te_pv128[hname]:
+                ce128 = torch.tensor(np.mean(vc_e128, axis=0), dtype=torch.float64)
+                cv128 = torch.tensor(np.mean(vc_pv128, axis=0), dtype=torch.float64)
+                te128 = torch.tensor(u128_e - held_y128[hname], dtype=torch.float64)
+                tv128 = torch.tensor(np.mean(te_pv128[hname], axis=0), dtype=torch.float64)
+                s["conformal_90_fine"] = conformal_calibrate_and_eval(ce128, cv128, te128, tv128, alpha=0.10)
+                s["conformal_90_traj_fine"] = conformal_trajectory_eval(ce128, cv128, te128, tv128, alpha=0.10)
             if task == "2D_rdb":
                 s["min_height_128"] = float(u128_e.min())
-            ens_m[hname] = s; pt_d[hname] = pt
+            ens_m[hname] = s; ms_d[hname] = ms; pt_d[hname] = pt
+        mse_map[mname] = ms_d
         pt_map[mname] = pt_d
         tele_sum = None
         if tele_rec:
@@ -735,25 +786,35 @@ def run_2d_task_v6(task: str, h5_path: Optional[Path], *, seeds=(13, 29, 47), n_
         }
         s_str = " | ".join(f"{h}={ens_m[h]['fine128_stRMSE']:.5f}" for h, _, _, _ in held_specs)
         t_str = f" | Tele={tele_sum['distant_contamination_rmse']:.2e}" if tele_sum else ""
-        c_str = f" | C90w={ens_m['id']['conformal_90']['mean_width']:.4f}" if "conformal_90" in ens_m["id"] else ""
+        ct = ens_m["id"].get("conformal_90_traj_fine")
+        c_str = (f" | C90traj={ct['rms_coverage']:.2f}(w={ct['rms_mean_width']:.4f})" if (ct and ct.get("valid")) else (
+            f" | C90fine={ens_m['id']['conformal_90_fine']['empirical_coverage']:.2f}(traj=N/A)" if "conformal_90_fine" in ens_m["id"] else ""
+        ))
         print(f"  {mname:34s} ({time.time()-t0:5.1f}s) | {s_str}{t_str}{c_str}", flush=True)
 
     ci_fno = {h: {} for h, _, _, _ in held_specs}
     ci_tr = {h: {} for h, _, _, _ in held_specs}
     for h, _, _, _ in held_specs:
-        for mname, ptd in pt_map.items():
+        for mname, msd in mse_map.items():
             if mname != "SH_FNO2D":
-                ci_fno[h][mname] = _paired_ci_vec(pt_map["SH_FNO2D"][h], ptd[h], seed=202606)
+                ci = _paired_ci_vec(mse_map["SH_FNO2D"][h], msd[h], seed=202606)
+                assert abs(ci["fine128_stRMSE"]["delta"] - (models_out["SH_FNO2D"]["ensemble"][h]["fine128_stRMSE"] - models_out[mname]["ensemble"][h]["fine128_stRMSE"])) < 1e-11
+                ci_fno[h][mname] = ci
             if mname != "SH_Transolver2D":
-                ci_tr[h][mname] = _paired_ci_vec(pt_map["SH_Transolver2D"][h], ptd[h], seed=202606)
+                ci = _paired_ci_vec(mse_map["SH_Transolver2D"][h], msd[h], seed=202606)
+                assert abs(ci["fine128_stRMSE"]["delta"] - (models_out["SH_Transolver2D"]["ensemble"][h]["fine128_stRMSE"] - models_out[mname]["ensemble"][h]["fine128_stRMSE"])) < 1e-11
+                ci_tr[h][mname] = ci
 
     return {
         "task": task,
         "closed_conservation": is_closed,
         "periodic_domain": periodic,
+        "benchmark_freshness": "canonical_repeated_81_unique_shared_with_v4" if task == "2D_rdb" else "fresh_1000_unique",
+        "solver_mass_drift_max": float(dd["solver_mass_drift"]) if "solver_mass_drift" in dd else None,
         "prior_cfg": [float(x) for x in full_cfg],
         "tamper_max_diff": float(tamper_max),
         "n_unique": int(dd.get("n_unique", len(dd["role_sha256"]["train"]))),
+        "val_split_disjoint": val_split_disjoint,
         "role_counts": {k: len(v) for k, v in dd["role_sha256"].items()},
         "role_intersections": dd["role_intersections"],
         "role_sha256": dd["role_sha256"],
@@ -781,14 +842,14 @@ def main():
         seeds=(13, 29, 47), n_steps=args.n_steps, batch_size=args.batch_size, lr=args.lr, d=args.d,
     )
     report = {
-        "version": "6.0", "status": "complete", "seeds": [13, 29, 47],
+        "version": "6.1", "status": "complete", "seeds": [13, 29, 47],
         "n_steps": args.n_steps, "batch_size": args.batch_size, "lr": args.lr, "d": args.d,
         "benchmarks": {args.task: res},
     }
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"\n[DONE] Saved 2D v6.0 report -> {out_path}", flush=True)
+    print(f"\n[DONE] Saved 2D v6.1 report -> {out_path}", flush=True)
 
 
 if __name__ == "__main__":

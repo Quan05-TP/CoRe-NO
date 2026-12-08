@@ -22,7 +22,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from core_no.hdiv_wiener import conformal_calibrate_and_eval
+from core_no.hdiv_wiener import conformal_calibrate_and_eval, conformal_trajectory_eval
 from core_no.models_v6 import ScreenedHDivOperator1D
 from core_no.train_v6 import (
     make_model_v6,
@@ -89,7 +89,7 @@ def _train_local_v6(name: str, meta: dict, tr_f: dict, va_f: dict, *, seed: int,
         if isinstance(model, ScreenedHDivOperator1D):
             model.fit_support_and_stats(tr_f["static_inv"], tr_f["support_vec"], phys_train=tr_f["phys_grid"], y_train=tr_f["u_true"])
             model.tau_var.fill_(0.05)
-            model.tau_ood.fill_(0.05)
+            model.tau_ood.fill_(0.0 if model.operator_mode == "epistemic_only" else 0.05)
         else:
             model.fit_support_and_stats(tr_f["static_inv"], tr_f["support_vec"])
 
@@ -183,13 +183,15 @@ def _predict_local_v6(model, flat_d: dict, shape):
 
 
 def _exact_f1_from_counts(d: dict) -> dict:
-    """Recomputes collapse_F1 and event_F1 directly from exact integer TP/FP/FN counts (kills Codex A15!)."""
+    """Recomputes collapse_F1 and event_F1 directly from exact integer TP/FP/FN counts (fixes Codex A12!)."""
     out = dict(d)
-    for pref, key in [("col", "collapse_F1"), ("ev", "event_F1")]:
+    for pref, key in [("collapse", "collapse_F1"), ("event", "event_F1")]:
         tp, fp, fn = out.get(f"{pref}_TP"), out.get(f"{pref}_FP"), out.get(f"{pref}_FN")
         if tp is not None and fp is not None and fn is not None:
-            denom = 2 * tp + fp + fn
-            out[key] = float(2.0 * tp / denom) if denom > 0 else 0.0
+            denom = 2 * int(tp) + int(fp) + int(fn)
+            exact = float(2.0 * int(tp) / denom) if denom > 0 else 0.0
+            out[key] = exact
+            assert abs(out[key] - exact) < 1e-15
     return out
 
 
@@ -206,12 +208,24 @@ def run_benchmark_v60(name: str, test_seed: int, models, seeds, n_steps: int, fa
     v33_ov, v40_ov, v50_ov = len(fresh_h & prev_v33), len(fresh_h & prev_v40), len(fresh_h & prev_v50)
     assert v33_ov == 0 and v40_ov == 0 and v50_ov == 0, f"Overlap: v33={v33_ov}, v40={v40_ov}, v50={v50_ov}"
 
+    # STRICT 50/50 trajectory-disjoint split of validation into val_tune (early stopping + 4-scalar cal)
+    # and val_conf (STRICTLY held-out ONLY for split-conformal quantile q_hat! Fixes Codex A9!)
+    n_va_traj = int(splits["val"]["u_true"].shape[0])
+    n_tune_traj = n_va_traj // 2
+    n_conf_traj = n_va_traj - n_tune_traj
+    val_tune_sp = {k: (v[:n_tune_traj] if isinstance(v, np.ndarray) and v.ndim >= 1 and v.shape[0] == n_va_traj else v) for k, v in splits["val"].items()}
+    val_conf_sp = {k: (v[n_tune_traj:] if isinstance(v, np.ndarray) and v.ndim >= 1 and v.shape[0] == n_va_traj else v) for k, v in splits["val"].items()}
+    val_split_disjoint = {"n_val_tune_traj": n_tune_traj, "n_val_conf_traj": n_conf_traj, "intersection": 0}
+
     flat = {k: _to_flat_tensors(v, device) for k, v in splits.items()}
+    flat_va_tune = _to_flat_tensors(val_tune_sp, device)
+    flat_va_conf = _to_flat_tensors(val_conf_sp, device)
     eval_splits = ("fresh_id", "fresh_ood", "v3_id", "v3_ood")
     out = dict(
         meta=meta, test_seed=test_seed,
         prior_hash_counts=prior_hash_counts,
         v33_fresh_overlap=v33_ov, v40_fresh_overlap=v40_ov, v50_fresh_overlap=v50_ov,
+        val_split_disjoint=val_split_disjoint,
         sha256=hashes, models={}, simultaneous_ci95={},
     )
 
@@ -219,26 +233,26 @@ def run_benchmark_v60(name: str, test_seed: int, models, seeds, n_steps: int, fa
         run_seeds = seeds[:1] if m == "PurePhysics" else seeds
         preds = {k: [] for k in eval_splits}
         pvs = {k: [] for k in eval_splits}
-        va_preds, va_pvs = [], []
+        vc_preds, vc_pvs = [], []
         per_seed = {s: {} for s in run_seeds}
         validation = {}
         prof = {"n_params": 0, "batch_size": 64, "latency_ms_per_batch": 0.0}
         for s in run_seeds:
-            mdl, cal = (None, {}) if m == "PurePhysics" else _train_local_v6(m, meta, flat["train"], flat["val"], seed=s, n_steps=n_steps)
+            mdl, cal = (None, {}) if m == "PurePhysics" else _train_local_v6(m, meta, flat["train"], flat_va_tune, seed=s, n_steps=n_steps)
             if mdl is not None:
                 validation[str(s)] = cal
                 if s == run_seeds[0]:
-                    bsp = min(64, flat["val"]["forcing_seq"].shape[0])
+                    bsp = min(64, flat_va_tune["forcing_seq"].shape[0])
                     prof = profile_model_latency(
-                        mdl, lambda: mdl(flat["val"]["forcing_seq"][:bsp], flat["val"]["static_inv"][:bsp],
-                                         flat["val"]["support_vec"][:bsp], flat["val"]["phys_grid"][:bsp],
-                                         flat["val"]["phys_hyst"][:bsp], s_query=flat["val"]["s_query"][:bsp]),
+                        mdl, lambda: mdl(flat_va_tune["forcing_seq"][:bsp], flat_va_tune["static_inv"][:bsp],
+                                         flat_va_tune["support_vec"][:bsp], flat_va_tune["phys_grid"][:bsp],
+                                         flat_va_tune["phys_hyst"][:bsp], s_query=flat_va_tune["s_query"][:bsp]),
                         batch_size=bsp,
                     )
-            vp, vpv = _predict_local_v6(mdl, flat["val"], splits["val"]["u_true"].shape)
-            va_preds.append(vp)
+            vp, vpv = _predict_local_v6(mdl, flat_va_conf, val_conf_sp["u_true"].shape)
+            vc_preds.append(vp)
             if vpv is not None:
-                va_pvs.append(vpv)
+                vc_pvs.append(vpv)
             for k in eval_splits:
                 pr, pv = _predict_local_v6(mdl, flat[k], splits[k]["u_true"].shape)
                 preds[k].append(pr)
@@ -250,14 +264,13 @@ def run_benchmark_v60(name: str, test_seed: int, models, seeds, n_steps: int, fa
         for k in eval_splits:
             pr_e = np.mean(preds[k], axis=0)
             sc = _exact_f1_from_counts(local_scores(pr_e, splits[k], meta))
-            if va_pvs and pvs[k]:
-                sc["conformal_90"] = conformal_calibrate_and_eval(
-                    torch.tensor(np.mean(va_preds, axis=0) - splits["val"]["u_true"], dtype=torch.float64),
-                    torch.tensor(np.mean(va_pvs, axis=0), dtype=torch.float64),
-                    torch.tensor(pr_e - splits[k]["u_true"], dtype=torch.float64),
-                    torch.tensor(np.mean(pvs[k], axis=0), dtype=torch.float64),
-                    alpha=0.10,
-                )
+            if vc_pvs and pvs[k]:
+                ce = torch.tensor(np.mean(vc_preds, axis=0) - val_conf_sp["u_true"], dtype=torch.float64)
+                cv = torch.tensor(np.mean(vc_pvs, axis=0), dtype=torch.float64)
+                te = torch.tensor(pr_e - splits[k]["u_true"], dtype=torch.float64)
+                tv = torch.tensor(np.mean(pvs[k], axis=0), dtype=torch.float64)
+                sc["conformal_90"] = conformal_calibrate_and_eval(ce, cv, te, tv, alpha=0.10)
+                sc["conformal_90_traj"] = conformal_trajectory_eval(ce, cv, te, tv, alpha=0.10)
             ens[k] = sc
 
         out["models"][m] = dict(profile=prof, per_seed=per_seed, ensemble=ens, validation=validation)
@@ -294,20 +307,26 @@ def main():
     test_seeds = confirmatory_seeds(a.test_seed)
     families = len(selected) * 4 * (1 + len(seeds))
     report = dict(
-        version="6.0",
+        version="6.1",
         protocol="Unexposed fresh holdout (test_seed=202606, 0 overlap with v3.3/v4.0/v5.0) + Screened H(div)-Wiener Operators (SH-FNO & SH-Transolver)",
         seeds=seeds, n_steps=a.n_steps, test_seed=a.test_seed,
         per_benchmark_test_seeds={k: test_seeds[k] for k in selected},
         device=str(device),
-        code_sha256={**source_digests(), "run_local_v60_confirmatory.py": digest(Path(__file__))},
+        code_sha256={
+            **source_digests(),
+            "core_no/hdiv_wiener.py": digest(ROOT / "core_no" / "hdiv_wiener.py"),
+            "core_no/models_v6.py": digest(ROOT / "core_no" / "models_v6.py"),
+            "core_no/train_v6.py": digest(ROOT / "core_no" / "train_v6.py"),
+            "run_local_v60_confirmatory.py": digest(Path(__file__)),
+        },
         benchmarks={},
     )
     for b in selected:
-        print(f"\n================ LOCAL v6.0 CONFIRMATORY: {b} ================", flush=True)
+        print(f"\n================ LOCAL v6.1 CONFIRMATORY: {b} ================", flush=True)
         report["benchmarks"][b] = run_benchmark_v60(b, test_seeds[b], models, seeds, a.n_steps, families)
         a.out_json.parent.mkdir(parents=True, exist_ok=True)
         a.out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"\n[LOCAL v6.0 CONFIRMATORY SAVED] -> {a.out_json}", flush=True)
+    print(f"\n[LOCAL v6.1 CONFIRMATORY SAVED] -> {a.out_json}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""CoRe-NO v6.0 Training Loss, Strict Validation-Only Empirical Bayes Calibration,
+"""CoRe-NO v6.1 Training Loss, Strict Validation-Only Empirical Bayes Calibration,
 Unified 1D/2D Model Factories, and Exact Latency Profiler.
 """
 from __future__ import annotations
@@ -168,13 +168,13 @@ def calibrate_hdiv_1d(
         coarse_ic = s_inv[:, -model.nz :] if model.ic_channel else None
         h = model._encode_backbone(ctx, coords, pg.to(dt), ph.to(dt) if ph is not None else None, coarse_ic)
         r_mean = model.res_main(h).squeeze(-1) * model.u_scale
-        r_heads = torch.stack([hd(h).squeeze(-1) for hd in model.res_heads], dim=1) * model.u_scale
-        v_epist = (r_heads - r_heads.mean(dim=1, keepdim=True)).square().mean(dim=1)
+        _, v_epist = model._compute_epistemic_probes(h, training=False)
         v_ale = (F.softplus(model.logvar_head(h).squeeze(-1)) + 1e-3) * model.v_prior.to(dt)
         w_eff = (model._default_weights(B, model.nz, dev, dt) if (w is None or model.open_mode != "closed") else w.to(dt))
+        dup_ep = bool(model.periodic_domain and model.periodic_endpoint_dup and model.open_mode == "closed" and w is None)
         e_g = model.global_meter.excess(sup) if sup is not None else torch.zeros(B, device=dev, dtype=dt)
         all_dists.append(e_g.detach().cpu())
-        cached.append((prior, r_mean, v_epist, v_ale, h, coords, sup, w_eff, y.to(dt), e_g))
+        cached.append((prior, r_mean, v_epist, v_ale, h, coords, sup, w_eff, y.to(dt), e_g, dup_ep))
 
     dists_cat = torch.cat(all_dists, dim=0)
     k_tail = max(1, int(round(dists_cat.numel() * (1.0 - tail_frac))))
@@ -186,8 +186,8 @@ def calibrate_hdiv_1d(
         model.gamma_mob.fill_(gm)
         model.gamma_du.fill_(gd)
         mse_list, tail_list = [], []
-        for prior, rm, ve, va, h, coords, sup, w_eff, y, e_g in cached:
-            u_hat, _, _, _ = model._apply_hdiv_operator(prior, rm, ve, va, h, coords, sup, w_eff, return_post_diag=False)
+        for prior, rm, ve, va, h, coords, sup, w_eff, y, e_g, dup_ep in cached:
+            u_hat, _, _, _ = model._apply_hdiv_operator(prior, rm, ve, va, h, coords, sup, w_eff, return_post_diag=False, dup_endpoint=dup_ep)
             wn = w_eff / w_eff.sum(dim=-1, keepdim=True).clamp_min(1e-12)
             per_s = (wn * (u_hat - y).square()).sum(dim=-1)
             mse_list.append(per_s)
@@ -199,6 +199,8 @@ def calibrate_hdiv_1d(
         obj = (1.0 - tail_weight) * v_mse + tail_weight * t_mse
         return obj, v_mse, t_mse
 
+    if mode == "epistemic_only":
+        model.tau_ood.fill_(0.0)
     init_obj, init_mse, init_tail = eval_cfg(
         float(model.tau_var.item()), float(model.tau_ood.item()),
         float(model.gamma_mob.item()), float(model.gamma_du.item()),
@@ -261,8 +263,7 @@ def calibrate_hdiv_2d(
         prior = pg[:, : model.out_ch]
         h = model._encode_backbone(s_ctx, u0, pg)
         r_mean = model.res_main(h) * model.u_scale
-        r_heads = torch.stack([hd(h) for hd in model.res_heads], dim=1) * model.u_scale
-        v_epist = (r_heads - r_heads.mean(dim=1, keepdim=True)).square().mean(dim=1)
+        _, v_epist = model._compute_epistemic_probes_2d(h, training=False)
         v_ale = (F.softplus(model.logvar_head(h)) + 1e-3) * model.v_prior.to(u0.dtype)
         e_g = model.global_meter.excess(sup) if sup is not None else torch.zeros(u0.shape[0], device=u0.device, dtype=u0.dtype)
         all_dists.append(e_g.detach().cpu())
@@ -289,6 +290,8 @@ def calibrate_hdiv_2d(
         t_mse = float(torch.cat(tail_list).mean().item()) if tail_list else v_mse
         return (1.0 - tail_weight) * v_mse + tail_weight * t_mse, v_mse, t_mse
 
+    if mode == "epistemic_only":
+        model.tau_ood.fill_(0.0)
     init_obj, init_mse, init_tail = eval_cfg(
         float(model.tau_var.item()), float(model.tau_ood.item()),
         float(model.gamma_mob.item()), float(model.gamma_du.item()),
@@ -384,7 +387,11 @@ def make_model_v6(name: str, **kw) -> nn.Module:
     if name == "FluxFNO_PriorResidual":
         return FluxFNO1DBaseline(fc, sd, phys_ch=pc, hyst_dim=hd, d=d, nz=nz, u_scale=us, u_shift=ush,
                                  ic_channel=ic, periodic_domain=per, periodic_endpoint_dup=per_dup,
-                                 multitask=mt, dropout=drop, dilations=dil)
+                                 multitask=mt, dropout=drop, dilations=dil, admissible_bounds=None)
+    if name == "FluxFNO_Zalesak":
+        return FluxFNO1DBaseline(fc, sd, phys_ch=pc, hyst_dim=hd, d=d, nz=nz, u_scale=us, u_shift=ush,
+                                 ic_channel=ic, periodic_domain=per, periodic_endpoint_dup=per_dup,
+                                 multitask=mt, dropout=drop, dilations=dil, admissible_bounds=bounds)
     if name == "FNO_PriorResidual":
         return FNO1DBaseline(fc, sd, d=d, nz=nz, u_shift=ush, multitask=mt, dropout=drop, dilations=dil,
                              phys_ch=pc, hyst_dim=hd, ic_channel=ic, fine_grid=kw.get("fine_grid", False))
@@ -451,7 +458,11 @@ def make_model_2d_v6(name: str, **kw) -> nn.Module:
     if name == "Transolver2D_PriorResidual_MeanProj":
         return ScreenedHDivOperator2D(sd, sup, backbone="transolver", operator_mode="meanproj", **sh_kw)
     if name == "FluxFNO2D_PriorResidual":
-        return FluxFNO2DBaseline(sd, phys_ch=pc, out_ch=oc, d=d, grid_size=gs, u_scale=us, u_shift=ush, periodic_domain=per)
+        return FluxFNO2DBaseline(sd, phys_ch=pc, out_ch=oc, d=d, grid_size=gs, u_scale=us, u_shift=ush,
+                                 periodic_domain=per, admissible_bounds=None)
+    if name == "FluxFNO2D_Zalesak":
+        return FluxFNO2DBaseline(sd, phys_ch=pc, out_ch=oc, d=d, grid_size=gs, u_scale=us, u_shift=ush,
+                                 periodic_domain=per, admissible_bounds=bounds)
     if name == "FNO2D_PriorResidual":
         return FNO2DPriorResidualBaseline(sd, phys_ch=pc, out_ch=oc, d=d, grid_size=gs, u_scale=us, u_shift=ush, fine_grid=kw.get("fine_grid", False))
     if name == "Transolver2D_PriorResidual":

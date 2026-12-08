@@ -1,4 +1,6 @@
-"""Comprehensive fp64 Mathematical & Algorithmic Invariant Tests for Screened H(div)-Wiener (CoRe-NO v6.0)."""
+"""Comprehensive fp64 Mathematical & Algorithmic Invariant Tests for Screened H(div)-Wiener (CoRe-NO v6.1).
+Includes ALL Codex v6.0 adversarial counterexamples (A1, A2, A3, A4, A9, A10).
+"""
 import math
 import torch
 import pytest
@@ -8,6 +10,8 @@ from core_no.hdiv_wiener import (
     _idct2_2d,
     _SPD1DSolveFn,
     _SPD2DSolveFn,
+    _apply_2d_spd,
+    _solve_2d_pcg,
     _inv_diag_1d_spd,
     hdiv_wiener_1d,
     hdiv_wiener_2d,
@@ -18,6 +22,7 @@ from core_no.hdiv_wiener import (
     zalesak_box_limit_1d,
     zalesak_box_limit_2d,
     conformal_calibrate_and_eval,
+    conformal_trajectory_eval,
 )
 
 
@@ -27,23 +32,55 @@ def test_dct2_2d_exact_orthonormal_inverse():
     X = _dct2_2d(x)
     x_rec = _idct2_2d(X)
     assert (x_rec - x).abs().max().item() < 1e-13
-    # Parseval energy conservation
     assert (X.pow(2).sum(dim=(-2, -1)) - x.pow(2).sum(dim=(-2, -1))).abs().max().item() < 1e-12
+
+
+def test_a1_two_cell_sign_convention_and_kkt():
+    """Exact Codex A1 2-cell check: B = +W^{-1} D^T yields identical (-2/9, +2/9) from both formulas."""
+    du, psi, J, _ = hdiv_wiener_1d(
+        torch.tensor([[0.0, 0.0]], dtype=torch.float64),
+        torch.tensor([[1.0, 1.0]], dtype=torch.float64),
+        torch.tensor([[1.0, 1.0]], dtype=torch.float64),
+        torch.tensor([[1.0]], dtype=torch.float64),
+        w=torch.tensor([[0.5, 0.5]], dtype=torch.float64),
+        periodic=False,
+        j0=torch.tensor([[1.0]], dtype=torch.float64),
+    )
+    assert (psi - torch.tensor([[4.0 / 9.0, -4.0 / 9.0]], dtype=torch.float64)).abs().max().item() < 1e-15
+    assert (J - torch.tensor([[1.0 / 9.0]], dtype=torch.float64)).abs().max().item() < 1e-15
+    assert (du - torch.tensor([[-2.0 / 9.0, 2.0 / 9.0]], dtype=torch.float64)).abs().max().item() < 1e-15
+    assert ((-0.5 * psi) - du).abs().max().item() < 1e-15
+
+
+def test_a4_singleton_n1_and_disconnected_component_limit():
+    """Exact Codex A4 fixes: N=1 Neumann shape & disconnected-hole Prior-ProbConserv component projection."""
+    du1, psi1, J1, pv1 = hdiv_wiener_1d(
+        torch.tensor([[2.0], [-3.0]], dtype=torch.float64),
+        torch.tensor([[0.5], [0.5]], dtype=torch.float64),
+        torch.tensor([[1.0], [1.0]], dtype=torch.float64),
+        torch.zeros((2, 0), dtype=torch.float64),
+        w=torch.tensor([[1.0], [1.0]], dtype=torch.float64),
+        periodic=False,
+        return_post_diag=True,
+    )
+    assert du1.shape == (2, 1) and J1.shape == (2, 0) and pv1.shape == (2, 1)
+    assert du1.abs().max().item() < 1e-15
+
+    # Disconnected hole w = (0.5, 0, 0.5)
+    w_h = torch.tensor([[0.5, 0.0, 0.5]], dtype=torch.float64)
+    r_h = torch.tensor([[1.0, 0.0, 0.0]], dtype=torch.float64)
+    s_h = torch.tensor([[0.5, 0.5, 0.5]], dtype=torch.float64)
+    d_h = torch.tensor([[1.0, 1.0, 1.0]], dtype=torch.float64)
+    hd_inf, _, _, _ = hdiv_wiener_1d(r_h, s_h, d_h, torch.tensor([[1e9, 1e9]], dtype=torch.float64), w=w_h, periodic=False)
+    ppc_h, _ = prior_probconserv_1d(r_h, s_h, d_h, w=w_h, periodic=False)
+    pc_h, _ = probconserv_1d(r_h, s_h, w=w_h, periodic=False)
+    assert hd_inf.abs().max().item() < 1e-15
+    assert (ppc_h - hd_inf).abs().max().item() < 1e-15
+    assert pc_h.abs().max().item() < 1e-15
 
 
 def test_thm1_exact_conservation_1d_and_2d_including_holes_and_periodic():
     torch.manual_seed(1)
-    # 1D exact Codex A1 counterexample: w = (0.5, 0.0, 0.5)
-    w_hole = torch.tensor([[0.5, 0.0, 0.5]], dtype=torch.float64)
-    r_hole = torch.tensor([[1.0, 7.0, -0.4]], dtype=torch.float64)
-    du_h, _, _, _ = hdiv_wiener_1d(
-        r_hole, torch.tensor([[0.2, 0.3, 0.7]], dtype=torch.float64),
-        torch.tensor([[1.5, 1.0, 0.8]], dtype=torch.float64),
-        torch.tensor([[2.0, 3.0]], dtype=torch.float64), w=w_hole, periodic=False,
-    )
-    assert (w_hole * du_h).sum().abs().item() < 1e-15
-
-    # 1D random non-uniform + interior holes + bottom mask
     N = 64
     w = torch.rand(4, N, dtype=torch.float64) + 0.1
     w[:, 12:18] = 0.0
@@ -56,13 +93,11 @@ def test_thm1_exact_conservation_1d_and_2d_including_holes_and_periodic():
     out_np, _, _, _ = hdiv_wiener_1d(r, sig, du, s2, w=w, periodic=False)
     assert (w * out_np).sum(dim=-1).abs().max().item() < 1e-15
 
-    # 1D periodic variable coefficients
     wp = torch.full((4, N), 1.0 / N, dtype=torch.float64)
     s2p = torch.rand(4, N, dtype=torch.float64) * 4.0 + 0.1
     out_p, _, _, _ = hdiv_wiener_1d(r, sig, du, s2p, w=wp, periodic=True)
     assert (wp * out_p).sum(dim=-1).abs().max().item() < 1e-15
 
-    # 2D Neumann with giant interior hole
     H, W = 12, 16
     w2 = torch.rand(2, H, W, dtype=torch.float64) + 0.2
     w2[:, 4:7, 5:9] = 0.0
@@ -75,7 +110,6 @@ def test_thm1_exact_conservation_1d_and_2d_including_holes_and_periodic():
     out2_n, _, _, _ = hdiv_wiener_2d(r2, sig2, du2, sx2, sy2, w=w2, periodic=False)
     assert (w2 * out2_n).sum(dim=(-2, -1)).abs().max().item() < 1e-14
 
-    # 2D Periodic variable coefficients (fixes Codex A2 completely!)
     w2p = torch.full((2, H, W), 1.0 / (H * W), dtype=torch.float64)
     sx2p = torch.rand(2, H, W, dtype=torch.float64) + 0.1
     sy2p = torch.rand(2, H, W, dtype=torch.float64) + 0.1
@@ -89,18 +123,15 @@ def test_thm2_probconserv_limit_and_mass_teleportation_cure():
     w = torch.full((2, N), 1.0 / N, dtype=torch.float64)
     r = torch.randn(2, N, dtype=torch.float64)
     sig = torch.rand(2, N, dtype=torch.float64) + 0.1
-    pc, _ = probconserv_1d(r, sig, w=w)
-    # Limit (du, s2) -> 1e8 matches ProbConserv to < 1e-5
+    pc, _ = probconserv_1d(r, sig, w=w, periodic=True)
     lim, _, _, _ = hdiv_wiener_1d(r, sig, torch.full_like(r, 1e8), torch.full((2, N), 1e8, dtype=torch.float64), w=w, periodic=True)
     assert (lim - pc).abs().max().item() < 1e-5
 
-    # Exact Prior-ProbConserv limit (s2 -> 1e8, finite du)
     du = torch.rand(2, N, dtype=torch.float64) + 0.2
-    ppc, _ = prior_probconserv_1d(r, sig, du, w=w)
+    ppc, _ = prior_probconserv_1d(r, sig, du, w=w, periodic=True)
     lim_ppc, _, _, _ = hdiv_wiener_1d(r, sig, du, torch.full((2, N), 1e8, dtype=torch.float64), w=w, periodic=True)
     assert (lim_ppc - ppc).abs().max().item() < 1e-5
 
-    # Mass teleportation cure: error only at x=0.15, distant wave at x=0.85
     Nl = 256
     x = torch.linspace(0, 1, Nl, dtype=torch.float64)
     wl = torch.full((1, Nl), 1.0 / Nl, dtype=torch.float64)
@@ -112,7 +143,7 @@ def test_thm2_probconserv_limit_and_mass_teleportation_cure():
     assert hd_l[0, right].pow(2).mean().sqrt().item() < 0.02 * pc_l[0, right].pow(2).mean().sqrt().item()
 
 
-def test_thm3_exact_posterior_takahasi_and_loewner_order():
+def test_thm3_a2_exact_posterior_takahasi_coord_units_and_loewner_order():
     torch.manual_seed(3)
     for periodic in (False, True):
         N = 20
@@ -132,43 +163,88 @@ def test_thm3_exact_posterior_takahasi_and_loewner_order():
         d_tak = _inv_diag_1d_spd((wt * seff).unsqueeze(0), s2.unsqueeze(0), periodic=periodic)[0]
         assert (d_tak - torch.diag(M_inv)).abs().max().item() < 1e-13
 
-        _, _, _, post_var = hdiv_wiener_1d(
+        Sigma_post_coord = torch.diag(seff / wt) - torch.diag(seff) @ M_inv @ torch.diag(seff)
+        # Exact conservation nullspace: 1^T W Sigma_post W 1 = 0!
+        assert abs(float((wt @ Sigma_post_coord @ wt).item())) < 1e-15
+
+        _, _, _, pv_coord = hdiv_wiener_1d(
             torch.zeros(1, N, dtype=torch.float64), sig.unsqueeze(0), du.unsqueeze(0),
-            s2.unsqueeze(0), w=wt.unsqueeze(0), periodic=periodic, return_post_diag=True,
+            s2.unsqueeze(0), w=wt.unsqueeze(0), periodic=periodic, return_post_diag=True, coord_post_units=True,
         )
-        _, pc_var = probconserv_1d(torch.zeros(1, N, dtype=torch.float64), sig.unsqueeze(0), w=wt.unsqueeze(0), return_post_diag=True)
-        # Strict pointwise posterior tightening: post_var <= pc_var <= sig!
-        assert (post_var <= pc_var + 1e-12).all()
+        _, _, _, pv_dens = hdiv_wiener_1d(
+            torch.zeros(1, N, dtype=torch.float64), sig.unsqueeze(0), du.unsqueeze(0),
+            s2.unsqueeze(0), w=wt.unsqueeze(0), periodic=periodic, return_post_diag=True, coord_post_units=False,
+        )
+        assert (pv_coord[0] - torch.diag(Sigma_post_coord)).abs().max().item() < 1e-12
+        assert (wt * pv_coord[0] - pv_dens[0]).abs().max().item() < 1e-14
+
+        _, pc_var = probconserv_1d(torch.zeros(1, N, dtype=torch.float64), sig.unsqueeze(0), w=wt.unsqueeze(0), periodic=periodic, return_post_diag=True)
+        assert (pv_dens <= pc_var + 1e-12).all()
         assert (pc_var <= sig.unsqueeze(0) + 1e-12).all()
 
 
-def test_thm4_resolution_independent_far_ood_fallback():
+def test_thm4_a3_heterogeneous_bounds_and_periodic_nyquist():
+    # Exact Codex A3 heterogeneous counterexample
+    w = torch.tensor([[0.5, 0.5]], dtype=torch.float64)
+    r = torch.tensor([[1.0, 0.0]], dtype=torch.float64)
+    sig = torch.tensor([[1.0, 100.0]], dtype=torch.float64)
+    du = torch.tensor([[10.0, 10.0]], dtype=torch.float64)
+    ds = torch.tensor([[100.0]], dtype=torch.float64)
+    d, _, _, _ = hdiv_wiener_1d(r, sig, du, ds, w=w, periodic=False)
+    seff = (du * sig) / (du + sig)
+    lam = du / (du + sig)
+    lhs_e = (w * d.square() / seff).sum().sqrt().item()
+    rhs_e = (w * (lam * r).square() / seff).sum().sqrt().item()
+    assert lhs_e <= rhs_e + 1e-14
+    assert (w * d.square()).sum().sqrt().item() <= math.sqrt(float(du.max().item())) * rhs_e + 1e-14
+
+    # Even periodic Nyquist sweep (exact eig_max = 4*N^2)
     for N in (64, 256, 1024):
-        w = torch.full((1, N), 1.0 / N, dtype=torch.float64)
+        wn = torch.full((1, N), 1.0 / N, dtype=torch.float64)
         r_nyq = ((-1.0) ** torch.arange(N, dtype=torch.float64)).unsqueeze(0)
         sig_ood = torch.full((1, N), 1e4, dtype=torch.float64)
-        du = torch.full((1, N), 1.0, dtype=torch.float64)
-        s2 = torch.full((1, N - 1), 0.1 * N, dtype=torch.float64)
-        u_hd, _, _, _ = hdiv_wiener_1d(r_nyq, sig_ood, du, s2, w=w, periodic=False)
-        norm_hd = (w * u_hd.pow(2)).sum().sqrt().item()
-        assert norm_hd <= 1.0001e-4  # uniform O(du / sig_ood), independent of N!
+        du_n = torch.full((1, N), 1.0, dtype=torch.float64)
+        s2_n = torch.full((1, N), 0.1 * N, dtype=torch.float64)
+        u_hd, _, _, _ = hdiv_wiener_1d(r_nyq, sig_ood, du_n, s2_n, w=wn, periodic=True)
+        assert (wn * u_hd.pow(2)).sum().sqrt().item() <= 1.0001e-4
 
 
-def test_thm5_second_order_continuous_convergence():
+def test_thm5_second_order_continuous_convergence_primal_and_dual():
     kappa, du, sig = 0.05, 1.0, 0.5
+    seff = (du * sig) / (du + sig)
+    lam = du / (du + sig)
     eig_c = (2.0 * math.pi) ** 2
     mu_c = (du * kappa * eig_c) / (du + kappa * eig_c)
     a_c = mu_c / (sig + mu_c)
-    errs = []
+    psi_c = lam / (seff + kappa * eig_c)
+    errs_u, errs_p = [], []
     for N in (32, 64, 128, 256):
         x = (torch.arange(N, dtype=torch.float64) + 0.5) / N
         w = torch.full((1, N), 1.0 / N, dtype=torch.float64)
         r = torch.cos(2.0 * math.pi * x).unsqueeze(0)
-        u, _, _, _ = hdiv_wiener_1d(r, torch.full_like(r, sig), torch.full_like(r, du), torch.full((1, N - 1), kappa * N, dtype=torch.float64), w=w, periodic=False)
-        errs.append((w * (u - a_c * r).pow(2)).sum().sqrt().item())
-    for i in range(1, len(errs)):
-        order = math.log2(errs[i - 1] / errs[i])
-        assert 1.98 < order < 2.02
+        u, psi, _, _ = hdiv_wiener_1d(r, torch.full_like(r, sig), torch.full_like(r, du),
+                                      torch.full((1, N - 1), kappa * N, dtype=torch.float64), w=w, periodic=False)
+        errs_u.append((w * (u - a_c * r).pow(2)).sum().sqrt().item())
+        errs_p.append((w * (psi - psi_c * r).pow(2)).sum().sqrt().item())
+    for i in range(1, len(errs_u)):
+        assert 1.98 < math.log2(errs_u[i - 1] / errs_u[i]) < 2.02
+        assert 1.98 < math.log2(errs_p[i - 1] / errs_p[i]) < 2.02
+
+
+def test_a10_batched_2d_pcg_heterogeneous_rhs_scale_1e15():
+    """Exact Codex A10 counterexample: 10^15 RHS scale ratio + high-contrast lognormal edges."""
+    g = torch.Generator().manual_seed(24)
+    dn = torch.ones((2, 16, 16), dtype=torch.float64) * 1e-2
+    sx = torch.ones((2, 16, 16), dtype=torch.float64)
+    sy = torch.ones((2, 16, 16), dtype=torch.float64)
+    sx[1] = torch.exp(4.0 * torch.randn((16, 16), generator=g, dtype=torch.float64))
+    sy[1] = torch.exp(4.0 * torch.randn((16, 16), generator=g, dtype=torch.float64))
+    rhs = torch.randn((2, 16, 16), generator=g, dtype=torch.float64)
+    rhs[0] *= 1e15
+    sol = _solve_2d_pcg(dn, sx, sy, rhs, periodic=True, tol=1e-8, max_iter=600)
+    res = _apply_2d_spd(sol, dn, sx, sy, periodic=True) - rhs
+    for b in range(2):
+        assert (res[b].norm() / rhs[b].norm()).item() <= 1e-8
 
 
 def test_implicit_adjoint_gradcheck_1d_and_2d():
@@ -208,11 +284,16 @@ def test_zalesak_admissibility_1d_and_2d():
     assert (u2 - p2).mean(dim=(-2, -1)).abs().max().item() < 1e-15
 
 
-def test_conformal_finite_sample_coverage():
+def test_a9_conformal_pointwise_and_exchangeable_trajectory_validity():
     torch.manual_seed(6)
     cal_err = torch.randn(500, 32, dtype=torch.float64) * 0.4
     cal_var = torch.full_like(cal_err, 0.16)
     test_err = torch.randn(500, 32, dtype=torch.float64) * 0.4
     test_var = torch.full_like(test_err, 0.16)
-    res = conformal_calibrate_and_eval(cal_err, cal_var, test_err, test_var, alpha=0.10)
-    assert 0.88 <= res["empirical_coverage"] <= 0.92
+    res_pw = conformal_calibrate_and_eval(cal_err, cal_var, test_err, test_var, alpha=0.10)
+    assert res_pw["valid"] and 0.88 <= res_pw["empirical_coverage"] <= 0.92
+    res_tr = conformal_trajectory_eval(cal_err, cal_var, test_err, test_var, alpha=0.10)
+    assert res_tr["valid"] and 0.85 <= res_tr["rms_coverage"] <= 0.95 and 0.85 <= res_tr["linf_coverage"] <= 0.95
+    # Under-powered calibration set n_cal=4 with alpha=0.10 MUST return valid=False, q_hat=None!
+    res_small = conformal_trajectory_eval(cal_err[:4], cal_var[:4], test_err[:20], test_var[:20], alpha=0.10)
+    assert res_small["valid"] is False and res_small["rms_q_hat"] is None and res_small["linf_q_hat"] is None

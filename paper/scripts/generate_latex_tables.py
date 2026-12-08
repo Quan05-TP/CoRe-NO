@@ -76,8 +76,10 @@ SHORT = {
     "Transolver_ProbConserv": "Transolver-ProbConserv",
     "FNO2D_ProbConserv": "FNO2D-ProbConserv (ICML'23)",
     "Transolver2D_ProbConserv": "Transolver2D-ProbConserv",
-    "FluxFNO_PriorResidual": "FluxFNO (CLAW-NO style)",
-    "FluxFNO2D_PriorResidual": "FluxFNO2D (CLAW-NO style)",
+    "FluxFNO_PriorResidual": "FluxFNO (Scalar FV)",
+    "FluxFNO_Zalesak": "FluxFNO + Zalesak",
+    "FluxFNO2D_PriorResidual": "FluxFNO2D (Scalar FV)",
+    "FluxFNO2D_Zalesak": "FluxFNO2D + Zalesak",
     "FNO_PriorResidual_MeanProj": "FNO-PR + MeanProj",
     "Transolver_PriorResidual_MeanProj": "Transolver-PR + MeanProj",
     "FNO2D_PriorResidual_MeanProj": "FNO2D-PR + MeanProj",
@@ -125,6 +127,7 @@ def gen_tab1_pdebench_1d():
         "FNO_ProbConserv",
         "Transolver_ProbConserv",
         "FluxFNO_PriorResidual",
+        "FluxFNO_Zalesak",
         "FNO_PriorResidual_MeanProj",
         "Transolver_PriorResidual_MeanProj",
         "DiffeoFNO_PriorResidual",
@@ -141,7 +144,7 @@ def gen_tab1_pdebench_1d():
 
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Official Blind 1D Conservative PDEBench v6.0 (\texttt{coarse64}$\to$1024; 3-seed ens.; \texttt{v3}=\texttt{v33}=\texttt{v40}=\texttt{v50}=\texttt{cross\_burgers}$=0$, \texttt{tamper}$=0.0$). \textbf{Left:} 10k-traj Compressible Euler/NS \texttt{1D\_CFD} (shocks + $\rho\!>\!0$). \textbf{Mid:} \texttt{1D\_Advection} ($\beta\!=\!0.4$). \textbf{Right:} \texttt{1D\_Burgers} OOD-$\nu$. \textbf{Telep} measures distant quiet-zone contamination under a localized shock perturbation (Thm.~\ref{thm:localization}); \textbf{W90} is 90\% split-conformal ID band width. $^{\dagger}$/\,$^{\ddagger}$ mark 10k-resample paired 95\% \textbf{WIN}/\textbf{LOSS} vs.\ \texttt{SH-FNO}; full tables incl.\ \texttt{1D\_DiffSorp} in App.~\ref{app:pdebench}.}",
+        r"\caption{Official Blind 1D Conservative PDEBench v6.1 (\texttt{coarse64}$\to$1024; 3-seed ens.; \texttt{v3}=\texttt{v33}=\texttt{v40}=\texttt{v50}=\texttt{cross\_burgers}$=0$, \texttt{tamper}$=0.0$). \textbf{Left:} 10k-traj Compressible Euler/NS \texttt{1D\_CFD} (shocks + $\rho\!>\!0$). \textbf{Mid:} \texttt{1D\_Advection} ($\beta\!=\!0.4$). \textbf{Right:} \texttt{1D\_Burgers} OOD-$\nu$. \textbf{Telep} measures distant quiet-zone contamination in $[0.55,0.75]$ under a localized shock perturbation at $x\!=\!0.15$ (Thm.~\ref{thm:localization}); \textbf{W90} is held-out \texttt{val\_conf} 90\% fine-grid empirical band width (trajectory-level conformal in App.~\ref{app:pdebench}). $^{\dagger}$/\,$^{\ddagger}$ mark 10k-resample paired 95\% \textbf{WIN}/\textbf{LOSS} vs.\ \texttt{SH-FNO}; full tables incl.\ \texttt{1D\_DiffSorp} in App.~\ref{app:pdebench}.}",
         r"\label{tab:pdebench1d}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.82}",
         r"\setlength{\tabcolsep}{2.4pt}",
@@ -164,6 +167,8 @@ def gen_tab1_pdebench_1d():
         bs = "}" if m in ("SH_FNO", "SH_Transolver") else ""
 
         def f_err(tb, sp, dec=4, mark=False):
+            if m not in tb["models"]:
+                return "--"
             v = tb["models"][m]["ensemble"][sp]["fine_stRMSE"]
             mk = ""
             if mark and m != "SH_FNO":
@@ -171,14 +176,19 @@ def gen_tab1_pdebench_1d():
             return f"{bp}{v:.{dec}f}{bs}{mk}"
 
         def f_tele(tb):
+            if m not in tb["models"]:
+                return "--"
             t = tb["models"][m].get("teleportation")
             return f"{bp}{fmt_sci(t['distant_contamination_rmse'])}{bs}" if t else "--"
 
         def f_w90(tb, sp="id"):
-            c90 = tb["models"][m]["ensemble"][sp].get("conformal_90") or {}
-            return f"{c90['mean_width']:.3f}" if "mean_width" in c90 else "--"
+            if m not in tb["models"]:
+                return "--"
+            ens_s = tb["models"][m]["ensemble"][sp]
+            c90 = ens_s.get("conformal_90_fine") or ens_s.get("conformal_90") or {}
+            return f"{c90['mean_width']:.3f}" if c90.get("mean_width") is not None else "--"
 
-        min_rho = cfd["models"][m]["ensemble"]["ood_joint"].get("min_density_fine")
+        min_rho = cfd["models"][m]["ensemble"]["ood_joint"].get("min_density_fine") if m in cfd["models"] else None
         rho_s = "--" if min_rho is None else (f"{min_rho:.2f}" if min_rho > 0 else f"\\textbf{{{min_rho:.2f}}}")
         lines.append(
             f"{SHORT[m]} & "
@@ -207,6 +217,7 @@ def gen_tab2_pdebench_2d():
         "FNO2D_ProbConserv",
         "Transolver2D_ProbConserv",
         "FluxFNO2D_PriorResidual",
+        "FluxFNO2D_Zalesak",
         "FNO2D_PriorResidual_MeanProj",
         "Transolver2D_PriorResidual_MeanProj",
         "DiffeoFNO2D_PriorResidual",
@@ -220,9 +231,10 @@ def gen_tab2_pdebench_2d():
         "Abl_HomogeneousMob2D",
         "Abl_EpistemicOnly2D",
     ]
+    drift_s = fmt_sci(cv.get("solver_mass_drift_max"))
     lines = [
         r"\begin{table*}[t]",
-        r"\caption{Official Spatiotemporal Tri-2D PDEBench v6.0 (\texttt{coarse32}$\to$128$^2$; 3-seed ens.; \texttt{tamper}$=0.0$, 0 split overlap). \textbf{Left:} \texttt{2D\_rdb} Shallow-Water ($h\!>\!0$, 81 unique). \textbf{Mid:} Large-Sample Periodic \texttt{2D\_ConsVortex} (1,350 unique, mass drift $5.6\!\times\!10^{-17}$). \textbf{Right:} Open 2-Ch \texttt{2D\_diffreact} Spirals (1,000 unique, exact absolute clock). $^{\dagger}$/\,$^{\ddagger}$ mark 10k-resample paired per-trajectory 95\% \textbf{WIN}/\textbf{LOSS} vs.\ \texttt{SH-Transolver2D} (\texttt{2D\_rdb}) and \texttt{SH-FNO2D} (\texttt{2D\_ConsVortex}/\texttt{diffreact}); App.~\ref{app:pdebench}.}",
+        f"\\caption{{Official Spatiotemporal Tri-2D PDEBench v6.1 (\\texttt{{coarse32}}$\\to$128$^2$; 3-seed ens.; \\texttt{{tamper}}$=0.0$, 0 split overlap). \\textbf{{Left:}} Canonical repeated \\texttt{{2D\\_rdb}} Shallow-Water ($h\\!>\\!0$, 81 unique). \\textbf{{Mid:}} Large-Sample Periodic \\texttt{{2D\\_ConsVortex}} (1,350 unique, mass drift {drift_s}). \\textbf{{Right:}} Open 2-Ch \\texttt{{2D\\_diffreact}} Spirals (1,000 unique, exact absolute clock). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 10k-resample paired pooled-stRMSE 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} vs.\\ \\texttt{{SH-Transolver2D}} (\\texttt{{2D\\_rdb}}) and \\texttt{{SH-FNO2D}} (\\texttt{{2D\\_ConsVortex}}/\\texttt{{diffreact}}); App.~\\ref{{app:pdebench}}.}}",
         r"\label{tab:pdebench2d}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.82}",
         r"\setlength{\tabcolsep}{2.2pt}",
@@ -301,7 +313,7 @@ def gen_tab3_lake():
 
     lines = [
         r"\begin{table*}[t]",
-        f"\\caption{{GlobalLakeBench-13K v6.0 Unified Canonical-Cache 5-Fold Spatial OOF (13,209 grps / 398 cells; 5,325 T1 / 207 cells) \\& Continent-Out LOCO (\\texttt{{loco\\_europe}}: 1,253 grps / 125 cells; \\texttt{{loco\\_southhem}}: 129 grps / 27 cells; 0 \\texttt{{hl\\_hylak\\_id}} overlap; 4-file SHA-256 identical Stage-1 cache; \\textbf{{{len(selected)} models}}). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 2.5$^\\circ$ weather-cell cluster 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} vs.\\ \\texttt{{SH-Transolver}} on RMSE ($^\\circ$C); both \\texttt{{SH-Transolver}} \\& \\texttt{{SH-FNO}} contrasts in App.~\\ref{{app:lake}}.}}",
+        f"\\caption{{GlobalLakeBench-13K v6.1 Unified-Cache 5-Fold Spatial OOF (13,209 grps / 398 cells; 5,325 T1 / 207 cells) \\& Continent-Out LOCO (\\texttt{{loco\\_europe}}: 1,253 grps / 125 cells; \\texttt{{loco\\_southhem}}: 129 grps / 27 cells; 0 \\texttt{{hl\\_hylak\\_id}} overlap; 4-file SHA-256 identical Stage-1 cache shared across all models within each fold; \\textbf{{{len(selected)} models}}). $^{{\\dagger}}$/\\,$^{{\\ddagger}}$ mark 2.5$^\\circ$ weather-cell cluster 95\\% \\textbf{{WIN}}/\\textbf{{LOSS}} vs.\\ \\texttt{{SH-Transolver}} (secondary backbone) on RMSE ($^\\circ$C); pre-specified primary contrast (\\texttt{{SH-FNO}} vs.\\ \\texttt{{FNO-PR}}) and full fold contrasts in App.~\\ref{{app:lake}}.}}",
         r"\label{tab:lake}",
         r"\centering\scriptsize\renewcommand{\arraystretch}{0.82}",
         r"\setlength{\tabcolsep}{2.7pt}",
@@ -355,7 +367,7 @@ def gen_tab3_lake():
     l_dir = s5_p.parent
     app = []
     app.append(r"\begin{table}[ht]")
-    app.append(r"\caption{GlobalLakeBench-13K v6.0 Pre-Specified Primary Contrasts across all 5 outer folds, stacked 13,209-group OOF, and both continent-out LOCO suites (\texttt{ens3}, 2.5$^\circ$ weather-cell cluster 95\% CIs, Tier-1 \& All-Lake RMSE, $^\circ$C).}")
+    app.append(r"\caption{GlobalLakeBench-13K v6.1 Pre-Specified Primary Contrast (\texttt{SH-FNO} vs.\ \texttt{FNO-PR}) and Secondary Backbone (\texttt{SH-Transolver}) across all 5 outer folds, stacked 13,209-group OOF, and both continent-out LOCO suites (\texttt{ens3}, 2.5$^\circ$ weather-cell cluster 95\% CIs, Tier-1 \& All-Lake RMSE, $^\circ$C).}")
     app.append(r"\label{tab:app_lake_primary}")
     app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\resizebox{\textwidth}{!}{%")
     app.append(r"\begin{tabular}{lccccccc}")
@@ -384,23 +396,29 @@ def gen_tab3_lake():
     app += [r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""]
 
     app.append(r"\begin{table}[ht]")
-    app.append(r"\caption{GlobalLakeBench-13K v6.0 4-File Canonical Stage-1 Cache SHA-256 Parity, Split Conformal 90\% Audit, and Validation-Calibrated Hyperparameters across all 7 suites (seed 13 shown).}")
+    app.append(r"\caption{GlobalLakeBench-13K v6.1 4-File Per-Fold Stage-1 Cache SHA-256 Parity, Held-Out \texttt{val\_conf} Split Conformal 90\% Audit (native-depth pointwise \& lake-group exchangeable RMS), and Validation-Calibrated Hyperparameters across all 7 suites (seed 13 shown).}")
     app.append(r"\label{tab:app_lake_audit}")
     app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\resizebox{\textwidth}{!}{%")
     app.append(r"\begin{tabular}{lccccccc}")
     app.append(r"\toprule")
-    app.append(r"Suite & \texttt{SH-Trans} C90 Cov / W ($^\circ$C) & \texttt{SH-FNO} C90 Cov / W ($^\circ$C) & \texttt{SH-Trans} $(\tau_v,\tau_o,\gamma_m,\gamma_u)$ & \texttt{obs.npy} & \texttt{classical} & \texttt{grid32} & \texttt{hyst6} \\")
+    app.append(r"Suite & \texttt{SH-Trans} PW / Grp Cov (W) & \texttt{SH-FNO} PW / Grp Cov (W) & \texttt{SH-Trans} $(\tau_v,\tau_o,\gamma_m,\gamma_u)$ & \texttt{obs.npy} & \texttt{classical} & \texttt{grid32} & \texttt{hyst6} \\")
     app.append(r"\midrule")
     for s in ("outer0", "outer1", "outer2", "outer3", "outer4", "loco_europe", "loco_southhem"):
         dj = json.loads((l_dir / f"{s}.json").read_text(encoding="utf-8"))
         c_t = dj["SH_Transolver"].get("conformal_90") or {}
+        cg_t = dj["SH_Transolver"].get("conformal_90_group") or {}
         c_f = dj["SH_FNO"].get("conformal_90") or {}
+        cg_f = dj["SH_FNO"].get("conformal_90_group") or {}
         cal = dj["SH_Transolver"]["per_seed"]["s13"]["calibration"]
         cs = dj.get("cache_sha256", {})
-        ct_s = f"{c_t['empirical_coverage']:.3f} / {c_t['mean_width']:.2f}" if "empirical_coverage" in c_t else "--"
-        cf_s = f"{c_f['empirical_coverage']:.3f} / {c_f['mean_width']:.2f}" if "empirical_coverage" in c_f else "--"
+        def _fmt_lk_cf(cpw, cgp):
+            if "empirical_coverage" not in cpw:
+                return "--"
+            pw_s = f"{cpw['empirical_coverage']:.3f}({cpw['mean_width']:.2f})"
+            gp_s = f"{cgp['empirical_coverage']:.3f}({cgp['mean_width']:.2f})" if cgp.get("valid") else "N/A"
+            return f"{pw_s} / {gp_s}"
         app.append(
-            f"\\texttt{{{esc(s)}}} & {ct_s} & {cf_s} & "
+            f"\\texttt{{{esc(s)}}} & {_fmt_lk_cf(c_t, cg_t)} & {_fmt_lk_cf(c_f, cg_f)} & "
             f"({cal['tau_var']:g},{cal['tau_ood']:g},{cal['gamma_mob']:g},{cal['gamma_du']:g}) & "
             f"\\texttt{{{cs.get('obs.npy','N/A')[:8]}}} & \\texttt{{{cs.get('classical_obs.npy','N/A')[:8]}}} & "
             f"\\texttt{{{cs.get('grid32.npy','N/A')[:8]}}} & \\texttt{{{cs.get('hyst6.npy','N/A')[:8]}}} \\\\"
@@ -425,7 +443,7 @@ def gen_tab_app_pdebench():
             tb = p1["benchmarks"][task]
             has_min = "min_density_fine" in tb["models"]["SH_FNO"]["ensemble"][sp_key]
             app.append(r"\begin{table}[ht]")
-            app.append(f"\\caption{{Official Blind PDEBench 1D v6.0 — {tlabel} (\\texttt{{coarse64}}$\\to${tb['n_fine']}, 3-seed ensemble, 10k-resample paired 95\\% CIs vs.\\ \\texttt{{SH-FNO}}).}}")
+            app.append(f"\\caption{{Official Blind PDEBench 1D v6.1 — {tlabel} (\\texttt{{coarse64}}$\\to${tb['n_fine']}, 3-seed ensemble, held-out \\texttt{{val\\_conf}} fine-grid C90, 10k-resample paired 95\\% CIs vs.\\ \\texttt{{SH-FNO}}).}}")
             app.append(f"\\label{{tab:app_v60_{task}}}")
             app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.3pt}\resizebox{\textwidth}{!}{%")
             if task == "diffsorp":
@@ -437,9 +455,9 @@ def gen_tab_app_pdebench():
                     si = row["ensemble"]["id"]
                     so = row["ensemble"]["ood_init"]
                     sj = row["ensemble"]["ood_joint"]
-                    c90 = sj.get("conformal_90") or {}
-                    cov_s = f"{c90['empirical_coverage']:.3f}" if "empirical_coverage" in c90 else "--"
-                    w_s = f"{c90['mean_width']:.4f}" if "mean_width" in c90 else "--"
+                    c90 = sj.get("conformal_90_fine") or sj.get("conformal_90") or {}
+                    cov_s = f"{c90['empirical_coverage']:.3f}" if c90.get("empirical_coverage") is not None else "--"
+                    w_s = f"{c90['mean_width']:.4f}" if c90.get("mean_width") is not None else "--"
                     if m == "SH_FNO":
                         ci_s = "anchor"
                     else:
@@ -462,9 +480,9 @@ def gen_tab_app_pdebench():
                     s = row["ensemble"][sp_key]
                     tele = row.get("teleportation")
                     t_s = fmt_sci(tele["distant_contamination_rmse"]) if tele else "--"
-                    c90 = s.get("conformal_90") or {}
-                    cov_s = f"{c90['empirical_coverage']:.3f}" if "empirical_coverage" in c90 else "--"
-                    w_s = f"{c90['mean_width']:.3f}" if "mean_width" in c90 else "--"
+                    c90 = s.get("conformal_90_fine") or s.get("conformal_90") or {}
+                    cov_s = f"{c90['empirical_coverage']:.3f}" if c90.get("empirical_coverage") is not None else "--"
+                    w_s = f"{c90['mean_width']:.3f}" if c90.get("mean_width") is not None else "--"
                     if m == "SH_FNO":
                         ci_s = "anchor"
                     else:
@@ -489,7 +507,7 @@ def gen_tab_app_pdebench():
             continue
         bv = json.loads(fp.read_text(encoding="utf-8"))["benchmarks"][bk]
         app.append(r"\begin{table}[ht]")
-        app.append(f"\\caption{{Official Spatiotemporal PDEBench 2D v6.0 ({blabel}, \\texttt{{coarse32}}$\\to$128$^2$, 3-seed ens., 10k-resample paired 95\\% CIs on OOD-Joint vs.\\ \\texttt{{{esc(anchor)}}}).}}")
+        app.append(f"\\caption{{Official Spatiotemporal PDEBench 2D v6.1 ({blabel}, \\texttt{{coarse32}}$\\to$128$^2$, 3-seed ens., held-out \\texttt{{val\\_conf}} fine-128 C90, 10k-resample paired pooled-stRMSE 95\\% CIs on OOD-Joint vs.\\ \\texttt{{{esc(anchor)}}}).}}")
         app.append(f"\\label{{tab:app_v60_{bk.lower()}}}")
         app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\resizebox{\textwidth}{!}{%")
         app.append(r"\begin{tabular}{lccccccccc}")
@@ -501,8 +519,8 @@ def gen_tab_app_pdebench():
             sj = e["ood_joint"]
             tele = row.get("teleportation")
             t_s = fmt_sci(tele["distant_contamination_rmse"]) if tele else "--"
-            c90 = sj.get("conformal_90") or {}
-            cw_s = f"{c90['empirical_coverage']:.3f}/{c90['mean_width']:.3f}" if "empirical_coverage" in c90 else "--"
+            c90 = sj.get("conformal_90_fine") or sj.get("conformal_90") or {}
+            cw_s = f"{c90['empirical_coverage']:.3f}/{c90['mean_width']:.3f}" if c90.get("empirical_coverage") is not None else "--"
             if m == anchor:
                 ci_s = "anchor"
             else:
@@ -550,9 +568,10 @@ def gen_tab_app_local():
         ivf = bd["simultaneous_ci95"]["fresh_ood"]["ensemble_vs_SH_FNO"]["intervals"]
         app.append(r"\begin{table}[ht]")
         app.append(
-            f"\\caption{{Local Synthetic Blind Suite v6.0 — {label} (\\texttt{{test\\_seed}}$={loc['test_seed']}$, "
+            f"\\caption{{Local Synthetic Blind Suite v6.1 — {label} (\\texttt{{test\\_seed}}$={loc['test_seed']}$, "
             f"\\texttt{{v33}}=\\texttt{{v40}}=\\texttt{{v50}}$=0$, 3-seed ens., exact integer-count F1, simultaneous Bonferroni max-$|t|$ 95\\% CIs vs.\\ \\texttt{{SH-FNO}}). "
-            f"Highlights both strong Fresh ID accuracy, \\texttt{{Abl\\_PureHMinus1}} Nyquist collapse (Thm.~\\ref{{thm:fallback}}), and the misspecified-prior OOD Bayes boundary (Thm.~\\ref{{thm:bayes}}).}}"
+            f"Illustrates strong Fresh ID accuracy (Bench2--3) and Bench1 regime F1 vs.\\ \\texttt{{Transolver-PR}}, OOD error strictly bounded below \\texttt{{PurePhysics}} on 3/3 suites, "
+            f"and the misspecified-prior OOD Bayes boundary (Thm.~\\ref{{thm:bayes}}) on open volumetric PDEs ($D_b\\!>\\!0$).}}"
         )
         app.append(f"\\label{{tab:app_v60_{bk.lower()}}}")
         app.append(r"\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\resizebox{\textwidth}{!}{%")
@@ -599,7 +618,8 @@ def gen_tab_app_compute():
         ("SH_Transolver", "SH_Transolver2D", r"\textbf{SH-Transolver (Ours)}"),
         ("FNO_ProbConserv", "FNO2D_ProbConserv", "FNO-ProbConserv"),
         ("Transolver_ProbConserv", "Transolver2D_ProbConserv", "Transolver-ProbConserv"),
-        ("FluxFNO_PriorResidual", "FluxFNO2D_PriorResidual", "FluxFNO (CLAW-NO style)"),
+        ("FluxFNO_PriorResidual", "FluxFNO2D_PriorResidual", "FluxFNO (Scalar FV)"),
+        ("FluxFNO_Zalesak", "FluxFNO2D_Zalesak", "FluxFNO + Zalesak"),
         ("FNO_PriorResidual_MeanProj", "FNO2D_PriorResidual_MeanProj", "FNO-PR + MeanProj"),
         ("DiffeoFNO_PriorResidual", "DiffeoFNO2D_PriorResidual", "DiffeoFNO-PR"),
         ("FNO_PriorResidual", "FNO2D_PriorResidual", "FNO-PriorResidual"),
