@@ -141,3 +141,54 @@ def test_external_baselines_fluxgnn_and_transolver_sphere():
     out_t = tr(u)
     assert out_t.shape == u.shape and torch.isfinite(out_t).all()
 
+
+def test_ecco_continental_barrier_and_section_divergence():
+    """Verify exact 0.0 cross-continent Pacific->Atlantic leakage for LSFC vs nonzero for mean_fix."""
+    from earth_bench.ecco_natl import RegionalOceanHeatModel, build_natl_ecco_mesh
+
+    H, W = 16, 24
+    wet = np.ones((H, W), dtype=bool)
+    # 2-cell continental barrier (Central America) splitting Pacific (cols 0..6) vs Atlantic (cols 9..23)
+    wet[:, 7:9] = False
+    atl = wet.copy()
+    atl[:, :9] = False
+    pac = wet & (~atl)
+    rA = np.where(wet, 1e10, 0.0)
+    lat = np.linspace(15.0, 60.0, H)[:, None] * np.ones((1, W))
+    lon = np.ones((H, 1)) * np.linspace(-110.0, -10.0, W)[None, :]
+
+    mesh, meta = build_natl_ecco_mesh(rA, wet, lat, lon, target_section_lat_deg=26.5, basin_mask_2d=atl, dtype=torch.float32)
+    assert meta["n_basin_cells"] == int(atl.sum())
+    assert len(meta["section_edge_ids"]) > 0
+
+    x_in = torch.randn(2, 9, H, W)
+    h_base = torch.randn(2, 1, H, W) * torch.from_numpy(wet.astype(np.float32)).view(1, 1, H, W)
+    pac_t = torch.from_numpy(pac)
+    atl_t = torch.from_numpy(atl)
+
+    for mode in ("mean_fix", "lsfc_fixed", "lsfc_learned"):
+        m = RegionalOceanHeatModel(in_ch=9, mesh=mesh, reconcile_mode=mode, feat_dim=16, aux_out_ch=3, k_passes=1, fast_shared_edge=True)
+        m.eval()
+        with torch.no_grad():
+            wet_f = (mesh.w > 0).float().view(1, 1, H, W)
+            h_feat, raw_d, aux_d = m.trunk(x_in, wet_f)
+            assert aux_d.shape == (2, 3, H, W)
+            h0, j0, _ = m.reconcile_from_features(h_base, h_feat, raw_d)
+            bump = torch.zeros_like(raw_d)
+            bump[:, 0, pac_t] = 5.0
+            h1, _, _ = m.reconcile_from_features(h_base, h_feat, raw_d + bump)
+            atl_leak = float((h1[:, 0, atl_t] - h0[:, 0, atl_t]).abs().max().item())
+            if mode == "mean_fix":
+                assert atl_leak > 0.1, f"Expected global mean_fix to teleport across land, got {atl_leak}"
+            else:
+                assert atl_leak == 0.0, f"{mode} leaked {atl_leak} across continental barrier!"
+                # Verify Gauss discrete divergence theorem on 26.5N Atlantic section!
+                eids = torch.tensor(meta["section_edge_ids"], dtype=torch.long)
+                esgn = torch.tensor(meta["section_edge_signs"], dtype=torch.float32)
+                n_mask = torch.tensor(meta["north_mask_flat"], dtype=torch.bool).view(1, 1, H, W)
+                w2d = mesh.w.view(1, 1, H, W)
+                q_flux = (j0[:, eids] * esgn).sum(dim=-1)
+                q_stor = (w2d * (h0 - h_base) * n_mask).sum(dim=(-3, -2, -1))
+                assert torch.allclose(q_flux, q_stor, atol=1e-5), f"{mode} Gauss section mismatch: {(q_flux - q_stor).abs().max()}"
+
+
