@@ -1,0 +1,67 @@
+{
+  "theorem1_conservation": {
+    "s2_max_mass_and_div_err_fp64": 2.7755575615628914e-17,
+    "two_basin_west_mass_err_fp64": 1.0408340855860843e-17,
+    "two_basin_east_mass_err_fp64": 3.469446951953614e-18,
+    "pass": true
+  },
+  "theorem2_locality_and_barrier": {
+    "s2_64x128_lsfc_k1_far90_max": 0.0,
+    "s2_64x128_lsfc_k2_far135_max": 0.0,
+    "s2_64x128_v61_global_far90_max": 0.18480963692203406,
+    "s2_64x128_probconserv_far90_max": 2.54083492941633,
+    "barrier_lsfc_k4_cross_land_max": 0.0,
+    "barrier_global_meanfix_cross_land_max": 47.36842105263158,
+    "pass": true
+  },
+  "theorem3_contraction_and_v61_convergence": {
+    "energy_init": 211.60942608355498,
+    "energy_v61_exact_star": 10.839145684393955,
+    "rank6_energies_k0_1_2_4_8_16": [
+      211.60942608355498,
+      23.963266306619765,
+      16.31201982369198,
+      13.770111934497775,
+      12.34185862564561,
+      11.406787157431214
+    ],
+    "rank6_monotone_descent": true,
+    "full_patch_energies_k0_to_64": [
+      211.60942608355498,
+      10.991119858272349,
+      10.885906053664886,
+      10.854679772598821,
+      10.842825129393534,
+      10.839459540568797,
+      10.83914847931791,
+      10.839145684620497
+    ],
+    "full_patch_G_dist_to_v61_star": [
+      20.038477007954526,
+      0.5513151074991379,
+      0.30581160629032295,
+      0.17626167027953882,
+      0.08578397285716285,
+      0.02505418826630088,
+      0.0023642859199181293,
+      2.1285768505817235e-05
+    ],
+    "full_patch_rel_dist_at_k64": 1.0622448251614922e-06,
+    "full_monotone_descent": true,
+    "pass": true
+  },
+  "theorem4_post_limiter_fct": {
+    "min_u_before_fct": -26.48695968744716,
+    "min_u_after_fct": 0.5,
+    "u_min_bound": 0.5,
+    "post_fct_mass_err_fp64": 8.673617379884035e-18,
+    "post_fct_cross_barrier_leak": 0.0,
+    "fct_active_edge_frac": 0.9963680387409201,
+    "pass": true
+  },
+  "theorem5_autodiff_gradcheck": {
+    "gradcheck_fp64_pass": true,
+    "pass": true
+  },
+  "all_pass": true
+}
