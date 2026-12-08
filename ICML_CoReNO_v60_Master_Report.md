@@ -4,12 +4,12 @@
 
 ## 1. Fresh `fp64` Verification of All 6 Theorems & Codex Counterexamples (CoRe-NO v6.1)
 
-- **Theorem 1 (Exact Weighted Graph Conservation, A1 2-Cell Sign Check, & A4 Singleton/Holes)**: A1 2-cell KKT/sign err `1.11e-16`, A4 $N=1$ singleton `0.00e+00`, 3-node hole `0.00e+00` (disconnected Prior-PC limit err `1.11e-16`), 1D non-uniform hole mask `1.04e-17`, 1D periodic `1.39e-17`, 2D Neumann hole `1.04e-17`, 2D periodic `1.30e-17`; full neural `SH_FNO` (`32->256`, nonzero flux head) `1.73e-17` / `2.39e-18`; `SH_FNO2D` periodic (`8^2->16^2`, nonzero flux head) `2.78e-17` / `5.55e-17`.
+- **Theorem 1 (Exact Weighted Graph Conservation, A1 2-Cell Sign Check, & A4 Singleton/Holes)**: A1 2-cell KKT/sign err `1.11e-16`, A4 $N=1$ singleton `0.00e+00`, 3-node hole `0.00e+00` (disconnected Prior-PC limit err `1.11e-16`), 1D non-uniform hole mask `1.04e-17`, 1D periodic `1.39e-17`, 2D Neumann hole `1.52e-17`, 2D periodic `6.94e-18`; full neural `SH_FNO` (`32->256`, nonzero flux head) `1.73e-17` / `2.39e-18`; `SH_FNO2D` periodic (`8^2->16^2`, nonzero flux head) `4.16e-17` / `3.47e-17`.
 - **Theorem 2 (Exact ProbConserv Limit & Exponential Mass-Teleportation Localization)**: ProbConserv limit max err `5.40e-07`, Prior-ProbConserv limit `4.65e-07`; at separation $d=0.75$, distant contamination drops from `0.1763` (ProbConserv) and `0.0794` (Prior-PC) to **`0.00193`** (**`91.5x`** suppression).
 - **Theorem 3 (State-Space Bayes Risk Dominance under Finite-Volume Noise $\Sigma_\theta W^{-1}$)**: Operator equivalence err `2.69e-15`, trace gap identity err `5.33e-15`; Prior `26.0243` -> Unconstrained `24.8139` -> ProbConserv `23.8752` -> Optimal Scalar `12.4518` -> Prior-PC `11.5984` -> **$H(\mathrm{div})$-Wiener `11.1461`** (**`-53.32%`** vs ProbConserv).
 - **Theorem 4 (Unconditional Heterogeneous Energy/$W$-Norm Bounds & Even-Periodic Nyquist Fallback)**: Codex A3 counterexample energy `0.6402 <= 0.6742`, 50 random heterogeneous max ratio `0.9956`; even-periodic Nyquist $N=64$: Pure-$H^{-1}$ `0.1408` vs $H(\mathrm{div})$ `9.99e-05`, $N=256$: Pure-$H^{-1}$ `0.7239` vs $H(\mathrm{div})$ `1.00e-04`, $N=1024$: Pure-$H^{-1}$ `0.9767` vs $H(\mathrm{div})$ `1.00e-04`; far-OOD full-model nonzero-flux fallback 1D/2D **`0.00e+00` / `0.00e+00`**.
 - **Theorem 5 ($O(h^2)$ Continuous Elliptic Convergence on Primal $\hat{u}_h^\star$ & Dual $\psi_h^\star$)**: $L^2$ error `1.87e-04` ($N=32$) -> `7.31e-07` ($N=512$); primal orders `[2.002, 2.000, 2.000, 2.000]`, dual $\psi$ orders `[2.002, 2.000, 2.000, 2.000]`.
-- **Theorem 6 (Conditional Fixed-Coefficient $O(N)$ Takahashi Posterior, A2 Nullspace & 324/324 Singleton, 4-Stage Loewner, Exchangeable Trajectory Conformal, A10 16²–128² PCG+Block-Cholesky, Zalesak, & Adjoint)**: Takahashi diag err `2.13e-14`, posterior matrix err `5.33e-14`, conservation nullspace var `4.39e-17`, closed $N=1$ 324-pair max var `0.0e+00`, 2D 8-probe periodic 8×8 post-var RMS/max rel err `3.70% / 9.31%`, 4-stage Loewner min eigs (`PPC-Hdiv=1.29e-15`, `PC-PPC=5.43e-16`, `Uncon-PC=-3.47e-15`); pointwise 90% width **`17.053` -> `16.863` -> `11.720`** (`-30.5%`); trajectory-RMS 90% width **`13.368` -> `13.188` -> `9.084`** (`-31.1%`, cov `0.896`); A10 $10^{15}$-ratio/$10^7$-contrast 2D PCG+Block-Cholesky max rel residuals (`all_converged=True`): 16x16 `3.15e-12`, 32²–128² `{'32x32': '6.17e-11', '64x64': '2.95e-11', '65x65': '1.21e-10', '128x128': '1.84e-11'}`; Zalesak 1D cons err `5.20e-18` (feasible $p\in[u_{\min},u_{\max}]$); implicit adjoint `gradcheck` (1D & 2D) **`True`**.
+- **Theorem 6 (Conditional Fixed-Coefficient $O(N)$ Takahashi Posterior, A2 Nullspace & 324/324 Singleton, 4-Stage Loewner, Exchangeable Trajectory Conformal, A10 16²–128² PCG+Block-Cholesky, Zalesak, & Adjoint)**: Takahashi diag err `2.13e-14`, posterior matrix err `5.33e-14`, conservation nullspace var `4.39e-17`, closed $N=1$ 324-pair max var `0.0e+00`, 2D 8-probe periodic 8×8 post-var RMS/max rel err `3.70% / 9.31%` (clamped diag(A^-1) `142.7% / 358.5%`), 4-stage Loewner min eigs (`PPC-Hdiv=1.29e-15`, `PC-PPC=5.43e-16`, `Uncon-PC=-3.47e-15`); pointwise 90% width **`17.053` -> `16.863` -> `11.720`** (`-30.5%`); trajectory-RMS 90% width **`13.368` -> `13.188` -> `9.084`** (`-31.1%`, cov `0.896`); A10 $10^{15}$-ratio/$10^{-35}$-scale/$10^7$-contrast 2D PCG+Block-Cholesky max rel residuals (`all_converged=True`): 16x16 `5.36e-12`, 32²–128² `{'32x32': '1.23e-10', '64x64': '3.58e-11', '65x65': '1.48e-10', '128x128': '2.56e-11'}`, 1e-35 scale `1.23e-10`; Zalesak 1D cons err `5.20e-18` (feasible $p\in[u_{\min},u_{\max}]$); implicit adjoint `gradcheck` (1D & 2D) **`True`**.
 
 ## 2. Official Causal PDEBench 1D v6.1 (`n_steps=1600, batch=256, d=128, lr=0.0015`; 10,000-Resample Paired 95% CIs)
 
@@ -647,50 +647,50 @@
 
 | Model | Params | Lat (ms/64) | Fresh ID | Fresh OOD | ColF1 | EvF1 | Conf90 Cov | Conf90 W | Δ Fresh OOD vs SH_FNO [Sim. 95% CI] | v3 OOD |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `PurePhysics` | 0 | 0.00 | 1.4330 | 2.7789 | 0.775 | 0.673 | -- | -- | -0.3814 [-0.4865, -0.2763] **WIN*** | 2.8470 |
-| `SH_FNO` | 977K | 29.16 | 1.1030 | 2.3975 | 0.777 | 0.647 | 0.635 | 2.18 | anchor | 2.4952 |
-| `SH_Transolver` | 460K | 27.03 | 1.0797 | 2.6269 | 0.768 | 0.626 | 0.561 | 1.86 | -0.2294 [-0.2868, -0.1720] **WIN*** | 2.7123 |
-| `Abl_PriorProbConserv` | 977K | 23.53 | 1.0330 | 2.1837 | 0.779 | 0.692 | 0.634 | 2.16 | +0.2138 [+0.1618, +0.2659] LOSS* | 2.2610 |
-| `Abl_PureHMinus1` | 977K | 37.05 | 1.0871 | 1.9532 | 0.736 | 0.682 | 0.827 | 5.25 | +0.4443 [+0.1942, +0.6943] LOSS* | 1.9823 |
-| `Abl_HomogeneousMob` | 977K | 36.51 | 1.1387 | 2.4492 | 0.781 | 0.625 | 0.702 | 2.91 | -0.0517 [-0.0918, -0.0117] **WIN*** | 2.5394 |
-| `Abl_EpistemicOnly` | 977K | 35.22 | 1.1624 | 1.9988 | 0.519 | 0.659 | 0.888 | 6.36 | +0.3986 [+0.1431, +0.6542] LOSS* | 2.0400 |
-| `DiffeoFNO_PriorResidual` | 984K | 24.13 | 1.1120 | 1.6059 | 0.595 | 0.550 | -- | -- | +0.7916 [+0.4856, +1.0976] LOSS* | 1.6405 |
-| `Transolver_PriorResidual` | 448K | 9.26 | 1.1505 | 1.9636 | 0.137 | 0.069 | -- | -- | +0.4339 [+0.2006, +0.6671] LOSS* | 1.9877 |
-| `FNO_PriorResidual` | 965K | 6.72 | 1.0786 | 1.8390 | 0.735 | 0.674 | -- | -- | +0.5585 [+0.3532, +0.7639] LOSS* | 1.8849 |
-| `Localized_FNO_PriorResidual` | 1.05M | 14.79 | 1.0584 | 1.8706 | 0.750 | 0.652 | -- | -- | +0.5269 [+0.3264, +0.7273] LOSS* | 1.9297 |
-| `APHYNITY_FullPrior` | 734K | 6.23 | 1.0512 | 1.7537 | 0.768 | 0.647 | -- | -- | +0.6438 [+0.3292, +0.9584] LOSS* | 1.7883 |
+| `PurePhysics` | 0 | 0.00 | 1.4330 | 2.7789 | 0.775 | 0.673 | -- | -- | -0.3814 [-0.4861, -0.2766] **WIN*** | 2.8470 |
+| `SH_FNO` | 977K | 26.36 | 1.1030 | 2.3975 | 0.777 | 0.647 | 0.635 | 2.18 | anchor | 2.4952 |
+| `SH_Transolver` | 460K | 48.39 | 1.0797 | 2.6269 | 0.768 | 0.626 | 0.561 | 1.86 | -0.2294 [-0.2866, -0.1722] **WIN*** | 2.7123 |
+| `Abl_PriorProbConserv` | 977K | 26.46 | 1.0330 | 2.1837 | 0.779 | 0.692 | 0.634 | 2.16 | +0.2138 [+0.1619, +0.2657] LOSS* | 2.2610 |
+| `Abl_PureHMinus1` | 977K | 45.43 | 1.0871 | 1.9532 | 0.736 | 0.682 | 0.827 | 5.25 | +0.4443 [+0.1951, +0.6934] LOSS* | 1.9823 |
+| `Abl_HomogeneousMob` | 977K | 42.17 | 1.1387 | 2.4492 | 0.781 | 0.625 | 0.702 | 2.91 | -0.0517 [-0.0916, -0.0118] **WIN*** | 2.5394 |
+| `Abl_EpistemicOnly` | 977K | 9.12 | 1.1624 | 1.9988 | 0.519 | 0.659 | 0.888 | 6.36 | +0.3986 [+0.1440, +0.6533] LOSS* | 2.0400 |
+| `DiffeoFNO_PriorResidual` | 984K | 6.40 | 1.1120 | 1.6078 | 0.590 | 0.550 | -- | -- | +0.7897 [+0.4849, +1.0944] LOSS* | 1.6426 |
+| `Transolver_PriorResidual` | 448K | 3.46 | 1.1516 | 1.9674 | 0.139 | 0.069 | -- | -- | +0.4301 [+0.1990, +0.6612] LOSS* | 1.9920 |
+| `FNO_PriorResidual` | 965K | 2.87 | 1.0787 | 1.8388 | 0.735 | 0.674 | -- | -- | +0.5586 [+0.3540, +0.7633] LOSS* | 1.8848 |
+| `Localized_FNO_PriorResidual` | 1.05M | 3.63 | 1.0575 | 1.8703 | 0.750 | 0.652 | -- | -- | +0.5271 [+0.3278, +0.7265] LOSS* | 1.9289 |
+| `APHYNITY_FullPrior` | 734K | 2.75 | 1.0262 | 1.8100 | 0.614 | 0.621 | -- | -- | +0.5875 [+0.3027, +0.8724] LOSS* | 1.8486 |
 
 ### 5.Bench2_TwoPhaseStefan (`prior_hash_counts={'v33': 100, 'v40': 100, 'v50': 100}, v33=0, v40=0, v50=0`)
 
 | Model | Params | Lat (ms/64) | Fresh ID | Fresh OOD | ColF1 | EvF1 | Conf90 Cov | Conf90 W | Δ Fresh OOD vs SH_FNO [Sim. 95% CI] | v3 OOD |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `PurePhysics` | 0 | 0.00 | 0.6770 | 2.1477 | 0.479 | 0.617 | -- | -- | -0.1028 [-0.1246, -0.0811] **WIN*** | 2.2633 |
-| `SH_FNO` | 977K | 37.67 | 0.0665 | 2.0449 | 0.562 | 0.663 | 0.039 | 0.14 | anchor | 2.1546 |
-| `SH_Transolver` | 460K | 31.64 | 0.0693 | 2.0463 | 0.570 | 0.643 | 0.044 | 0.16 | -0.0014 [-0.0287, +0.0258] tie | 2.1685 |
-| `Abl_PriorProbConserv` | 977K | 20.68 | 0.0666 | 1.7337 | 0.698 | 0.750 | 0.093 | 0.27 | +0.3112 [+0.2041, +0.4183] LOSS* | 1.8036 |
-| `Abl_PureHMinus1` | 977K | 43.03 | 0.0669 | 1.6530 | 0.724 | 0.792 | 0.131 | 0.39 | +0.3919 [+0.2667, +0.5172] LOSS* | 1.7226 |
-| `Abl_HomogeneousMob` | 977K | 32.03 | 0.0680 | 2.0462 | 0.549 | 0.663 | 0.037 | 0.15 | -0.0013 [-0.0063, +0.0037] tie | 2.1544 |
-| `Abl_EpistemicOnly` | 977K | 40.50 | 0.0665 | 1.6467 | 0.729 | 0.803 | 0.127 | 0.38 | +0.3982 [+0.2761, +0.5203] LOSS* | 1.7197 |
-| `DiffeoFNO_PriorResidual` | 984K | 17.84 | 0.0730 | 1.7364 | 0.685 | 0.800 | -- | -- | +0.3085 [+0.1937, +0.4233] LOSS* | 1.8095 |
-| `Transolver_PriorResidual` | 448K | 11.56 | 0.0725 | 1.5706 | 0.728 | 0.764 | -- | -- | +0.4743 [+0.3165, +0.6321] LOSS* | 1.6309 |
-| `FNO_PriorResidual` | 965K | 8.07 | 0.0700 | 1.6257 | 0.713 | 0.792 | -- | -- | +0.4192 [+0.2928, +0.5457] LOSS* | 1.6982 |
-| `Localized_FNO_PriorResidual` | 1.05M | 12.97 | 0.0677 | 1.6381 | 0.719 | 0.814 | -- | -- | +0.4068 [+0.2744, +0.5391] LOSS* | 1.7041 |
-| `APHYNITY_FullPrior` | 734K | 8.55 | 0.0939 | 1.5447 | 0.820 | 0.923 | -- | -- | +0.5002 [+0.3761, +0.6243] LOSS* | 1.6284 |
+| `PurePhysics` | 0 | 0.00 | 0.6770 | 2.1477 | 0.479 | 0.617 | -- | -- | -0.1028 [-0.1241, -0.0815] **WIN*** | 2.2633 |
+| `SH_FNO` | 977K | 36.13 | 0.0665 | 2.0449 | 0.562 | 0.663 | 0.039 | 0.14 | anchor | 2.1546 |
+| `SH_Transolver` | 460K | 10.52 | 0.0693 | 2.0463 | 0.570 | 0.643 | 0.044 | 0.16 | -0.0014 [-0.0281, +0.0252] tie | 2.1685 |
+| `Abl_PriorProbConserv` | 977K | 8.01 | 0.0666 | 1.7337 | 0.698 | 0.750 | 0.093 | 0.27 | +0.3112 [+0.2064, +0.4160] LOSS* | 1.8036 |
+| `Abl_PureHMinus1` | 977K | 10.00 | 0.0669 | 1.6530 | 0.724 | 0.792 | 0.131 | 0.39 | +0.3919 [+0.2694, +0.5145] LOSS* | 1.7226 |
+| `Abl_HomogeneousMob` | 977K | 11.28 | 0.0680 | 2.0462 | 0.549 | 0.663 | 0.037 | 0.15 | -0.0013 [-0.0062, +0.0036] tie | 2.1544 |
+| `Abl_EpistemicOnly` | 977K | 9.26 | 0.0665 | 1.6467 | 0.729 | 0.803 | 0.127 | 0.38 | +0.3982 [+0.2787, +0.5177] LOSS* | 1.7197 |
+| `DiffeoFNO_PriorResidual` | 984K | 5.83 | 0.0730 | 1.7376 | 0.687 | 0.800 | -- | -- | +0.3073 [+0.1959, +0.4186] LOSS* | 1.8115 |
+| `Transolver_PriorResidual` | 448K | 3.54 | 0.0725 | 1.5707 | 0.728 | 0.764 | -- | -- | +0.4742 [+0.3198, +0.6287] LOSS* | 1.6310 |
+| `FNO_PriorResidual` | 965K | 2.89 | 0.0699 | 1.6257 | 0.713 | 0.792 | -- | -- | +0.4192 [+0.2954, +0.5430] LOSS* | 1.6982 |
+| `Localized_FNO_PriorResidual` | 1.05M | 3.74 | 0.0677 | 1.6381 | 0.719 | 0.814 | -- | -- | +0.4068 [+0.2772, +0.5364] LOSS* | 1.7040 |
+| `APHYNITY_FullPrior` | 734K | 2.37 | 0.0977 | 1.5174 | 0.800 | 0.916 | -- | -- | +0.5275 [+0.4135, +0.6414] LOSS* | 1.6098 |
 
 ### 5.Bench3_ForcedBurgers (`prior_hash_counts={'v33': 100, 'v40': 100, 'v50': 100}, v33=0, v40=0, v50=0`)
 
 | Model | Params | Lat (ms/64) | Fresh ID | Fresh OOD | ColF1 | EvF1 | Conf90 Cov | Conf90 W | Δ Fresh OOD vs SH_FNO [Sim. 95% CI] | v3 OOD |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `PurePhysics` | 0 | 0.00 | 0.3336 | 0.4675 | 0.793 | 0.888 | -- | -- | -0.0520 [-0.0815, -0.0226] **WIN*** | 0.4371 |
-| `SH_FNO` | 977K | 35.94 | 0.0393 | 0.4154 | 0.566 | 0.676 | 0.199 | 0.17 | anchor | 0.4023 |
-| `SH_Transolver` | 460K | 37.00 | 0.0414 | 0.4158 | 0.583 | 0.715 | 0.225 | 0.20 | -0.0004 [-0.0171, +0.0164] tie | 0.4016 |
-| `Abl_PriorProbConserv` | 977K | 27.57 | 0.0388 | 0.4151 | 0.526 | 0.658 | 0.189 | 0.16 | +0.0003 [-0.0052, +0.0059] tie | 0.4032 |
-| `Abl_PureHMinus1` | 977K | 30.87 | 0.0393 | 0.4107 | 0.554 | 0.668 | 0.182 | 0.15 | +0.0048 [+0.0012, +0.0083] LOSS* | 0.3991 |
-| `Abl_HomogeneousMob` | 977K | 29.46 | 0.0392 | 0.4117 | 0.596 | 0.700 | 0.162 | 0.13 | +0.0037 [-0.0007, +0.0081] tie | 0.3961 |
-| `Abl_EpistemicOnly` | 977K | 27.49 | 0.0392 | 0.4115 | 0.541 | 0.651 | 0.186 | 0.15 | +0.0039 [+0.0006, +0.0072] LOSS* | 0.3991 |
-| `DiffeoFNO_PriorResidual` | 984K | 16.08 | 0.0475 | 0.4055 | 0.721 | 0.858 | -- | -- | +0.0099 [-0.0126, +0.0323] tie | 0.3904 |
-| `Transolver_PriorResidual` | 448K | 17.18 | 0.0505 | 0.4058 | 0.678 | 0.803 | -- | -- | +0.0097 [-0.0039, +0.0232] tie | 0.3929 |
-| `FNO_PriorResidual` | 965K | 9.34 | 0.0493 | 0.3909 | 0.588 | 0.717 | -- | -- | +0.0245 [+0.0163, +0.0327] LOSS* | 0.3850 |
-| `Localized_FNO_PriorResidual` | 1.05M | 14.53 | 0.0477 | 0.3867 | 0.537 | 0.657 | -- | -- | +0.0287 [+0.0168, +0.0407] LOSS* | 0.3830 |
-| `APHYNITY_FullPrior` | 734K | 5.97 | 0.0701 | 0.3950 | 0.676 | 0.801 | -- | -- | +0.0205 [-0.0038, +0.0447] tie | 0.3860 |
+| `PurePhysics` | 0 | 0.00 | 0.3336 | 0.4675 | 0.793 | 0.888 | -- | -- | -0.0520 [-0.0835, -0.0206] **WIN*** | 0.4371 |
+| `SH_FNO` | 977K | 9.61 | 0.0393 | 0.4154 | 0.566 | 0.676 | 0.199 | 0.17 | anchor | 0.4023 |
+| `SH_Transolver` | 460K | 11.24 | 0.0414 | 0.4158 | 0.583 | 0.715 | 0.225 | 0.20 | -0.0004 [-0.0183, +0.0175] tie | 0.4016 |
+| `Abl_PriorProbConserv` | 977K | 8.89 | 0.0388 | 0.4151 | 0.526 | 0.658 | 0.189 | 0.16 | +0.0003 [-0.0056, +0.0063] tie | 0.4032 |
+| `Abl_PureHMinus1` | 977K | 12.75 | 0.0393 | 0.4107 | 0.554 | 0.668 | 0.182 | 0.15 | +0.0048 [+0.0009, +0.0086] LOSS* | 0.3991 |
+| `Abl_HomogeneousMob` | 977K | 12.93 | 0.0392 | 0.4117 | 0.596 | 0.700 | 0.162 | 0.13 | +0.0037 [-0.0010, +0.0084] tie | 0.3961 |
+| `Abl_EpistemicOnly` | 977K | 13.22 | 0.0392 | 0.4115 | 0.541 | 0.651 | 0.186 | 0.15 | +0.0039 [+0.0003, +0.0074] LOSS* | 0.3991 |
+| `DiffeoFNO_PriorResidual` | 984K | 5.18 | 0.0480 | 0.4051 | 0.724 | 0.863 | -- | -- | +0.0103 [-0.0166, +0.0372] tie | 0.3897 |
+| `Transolver_PriorResidual` | 448K | 3.30 | 0.0503 | 0.3990 | 0.712 | 0.834 | -- | -- | +0.0165 [+0.0025, +0.0304] LOSS* | 0.3882 |
+| `FNO_PriorResidual` | 965K | 2.85 | 0.0493 | 0.3917 | 0.586 | 0.716 | -- | -- | +0.0237 [+0.0145, +0.0330] LOSS* | 0.3856 |
+| `Localized_FNO_PriorResidual` | 1.05M | 3.52 | 0.0479 | 0.3874 | 0.533 | 0.659 | -- | -- | +0.0280 [+0.0156, +0.0405] LOSS* | 0.3822 |
+| `APHYNITY_FullPrior` | 734K | 2.69 | 0.0696 | 0.4011 | 0.643 | 0.786 | -- | -- | +0.0143 [-0.0113, +0.0399] tie | 0.3881 |
 

@@ -536,6 +536,26 @@ def main():
         assert max(rr) <= 1e-9, f"Codex A10 {Gsz}x{Gsz} PCG failed: rel_res={rr}"
         rel_a10_32_128[f"{Gsz}x{Gsz}"] = max(rr)
 
+    # Codex v6.3 1e-35 tiny RHS scaling invariance check (never skips tiny nonzero RHS!)
+    g_tiny = torch.Generator().manual_seed(6)
+    dn_t = torch.ones((2, 32, 32), dtype=torch.float64) * 1e-2
+    sx_t = torch.ones((2, 32, 32), dtype=torch.float64)
+    sy_t = torch.ones((2, 32, 32), dtype=torch.float64)
+    lxt = torch.randn((32, 32), generator=g_tiny, dtype=torch.float64)
+    lyt = torch.randn((32, 32), generator=g_tiny, dtype=torch.float64)
+    lxt = (lxt - lxt.min()) / (lxt.max() - lxt.min()) * math.log(1e7)
+    lyt = (lyt - lyt.min()) / (lyt.max() - lyt.min()) * math.log(1e7)
+    sx_t[1], sy_t[1] = torch.exp(lxt), torch.exp(lyt)
+    rhs_t = torch.randn((2, 32, 32), generator=g_tiny, dtype=torch.float64)
+    rhs_t[0] *= 1e15 / max(float(rhs_t[0].norm() / rhs_t[1].norm()), 1e-30)
+    rhs_t = rhs_t * 1e-35
+    sol_t = _solve_2d_pcg(dn_t, sx_t, sy_t, rhs_t, periodic=True, tol=1e-13, max_iter=600)
+    assert _LAST_PCG_STATS["all_converged"] is True
+    res_t = _apply_2d_spd(sol_t, dn_t, sx_t, sy_t, periodic=True) - rhs_t
+    rel_t = [float((res_t[b].norm() / rhs_t[b].norm()).item()) for b in range(2)]
+    a10_1e35_max_rel = max(rel_t)
+    assert a10_1e35_max_rel <= 1e-9, f"Codex 1e-35 RHS scale test failed: {rel_t}"
+
     # Exact 324-pair sweep for closed singleton N=1 density & coord variance == 0.0 (zero roundoff leak!)
     vals_18 = [1e-4, 1e-3, 1e-2, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0, 1.3, 2.0, 3.7, 10.0, 33.3, 1e2, 1e4]
     max_n1_324_dens = 0.0
@@ -578,6 +598,10 @@ def main():
     radem8_rel = (pv_radem8[0] - exact_pv_h8).abs() / exact_pv_h8
     radem8_rms_rel_pct = 100.0 * float(radem8_rel.square().mean().sqrt().item())
     radem8_max_rel_pct = 100.0 * float(radem8_rel.max().item())
+    ainv_est8 = (seff_h8 - pv_radem8[0]) / ((1.0 / (g_h8 * g_h8)) * (seff_h8 ** 2))
+    ainv8_rel = (ainv_est8 - exact_ainv_diag8).abs() / exact_ainv_diag8
+    radem8_ainv_rms_rel_pct = 100.0 * float(ainv8_rel.square().mean().sqrt().item())
+    radem8_ainv_max_rel_pct = 100.0 * float(ainv8_rel.max().item())
 
     # Zalesak convex admissibility 1D & 2D (for feasible prior p in [u_min, u_max])
     p_z = torch.rand(4, 32, dtype=torch.float64) * 0.8 + 0.1
@@ -607,6 +631,8 @@ def main():
         "a2_singleton_n1_324pairs_max_var": max(max_n1_324_dens, max_n1_324_coord),
         "rademacher_2d_8probe_periodic8x8_rms_rel_pct": radem8_rms_rel_pct,
         "rademacher_2d_8probe_periodic8x8_max_rel_pct": radem8_max_rel_pct,
+        "rademacher_2d_8probe_periodic8x8_ainv_rms_rel_pct": radem8_ainv_rms_rel_pct,
+        "rademacher_2d_8probe_periodic8x8_ainv_max_rel_pct": radem8_ainv_max_rel_pct,
         "loewner_min_eig_ppc_minus_hdiv": loewner_ppc_minus_hdiv_min,
         "loewner_min_eig_pc_minus_ppc": loewner_pc_minus_ppc_min,
         "loewner_min_eig_pc_minus_hdiv": loewner_pc_min,
@@ -622,6 +648,7 @@ def main():
         "a10_codex_pcg_rel_residuals": rel_a10,
         "a10_codex_32_64_max_rel_residuals": [rel_a10_32_128["32x32"], rel_a10_32_128["64x64"]],
         "a10_codex_32_128_max_rel_residuals": rel_a10_32_128,
+        "a10_codex_1e35_max_rel_resid": a10_1e35_max_rel,
         "zalesak_1d_cons_err": z1_cons,
         "implicit_adjoint_gradcheck_1d_and_2d_passed": True,
     }

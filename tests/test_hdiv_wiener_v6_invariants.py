@@ -265,6 +265,14 @@ def test_a10_batched_2d_pcg_heterogeneous_rhs_scale_1e15():
         res6 = _apply_2d_spd(sol6, dn6, sx6, sy6, periodic=True) - rhs6
         for b in range(2):
             assert (res6[b].norm() / rhs6[b].norm()).item() <= 1e-9
+        # Verify 1e-35 tiny RHS scaling invariance on 32x32 (never returns 0 with false all_converged!)
+        if Gsz == 32:
+            rhs_tiny = rhs6 * 1e-35
+            sol_tiny = _solve_2d_pcg(dn6, sx6, sy6, rhs_tiny, periodic=True, tol=1e-13, max_iter=600)
+            assert _LAST_PCG_STATS["all_converged"] is True
+            res_tiny = _apply_2d_spd(sol_tiny, dn6, sx6, sy6, periodic=True) - rhs_tiny
+            for b in range(2):
+                assert (res_tiny[b].norm() / rhs_tiny[b].norm()).item() <= 1e-9
 
 
 def test_a4_2d_disconnected_holes_component_wise_pc_and_ppc():

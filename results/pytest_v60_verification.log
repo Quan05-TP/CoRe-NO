@@ -81,4 +81,4 @@ tests/test_lake_suite_locally.py: 14 warnings
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================= 52 passed, 19 warnings in 174.90s (0:02:54) ==================
+================= 52 passed, 19 warnings in 224.45s (0:03:44) ==================

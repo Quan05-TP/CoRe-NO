@@ -698,15 +698,20 @@ def _solve_2d_pcg(
         def precond(v):
             return inv_m * v
 
-    x = torch.zeros_like(rhs)
-    r = rhs.clone()
-    rhs_norm2 = (rhs * rhs).sum(dim=(-2, -1), keepdim=True)
-    tol2 = (tol ** 2) * rhs_norm2.clamp_min(1e-60)
-    # Zero RHS entries are immediately converged
-    active_b = (rhs_norm2 > 1e-60)
-    if not bool(active_b.any().item()):
-        _LAST_PCG_STATS.update(iters=0, max_rel_resid=0.0, all_converged=True)
-        return x
+    # Scale-invariant per-sample RHS normalization (eliminates 1e-60 underflow for arbitrary 1e-150..1e+150 RHS scales!)
+    rhs_scale = rhs.abs().amax(dim=(-2, -1), keepdim=True)
+    nonzero_b = rhs_scale > 0.0
+    if not bool(nonzero_b.any().item()):
+        _LAST_PCG_STATS.update(iters=0, direct_fallbacks=0, max_rel_resid=0.0, all_converged=True)
+        return torch.zeros_like(rhs)
+
+    tiny_f = float(torch.finfo(rhs.dtype).tiny)
+    rhs_u = torch.where(nonzero_b, rhs / rhs_scale.clamp_min(tiny_f), torch.zeros_like(rhs))
+    x_u = torch.zeros_like(rhs_u)
+    r = rhs_u.clone()
+    rhs_norm2 = (rhs_u * rhs_u).sum(dim=(-2, -1), keepdim=True)
+    tol2 = (tol ** 2) * rhs_norm2.clamp_min(tiny_f)
+    active_b = nonzero_b.clone()
 
     z = precond(r) * active_b.to(rhs.dtype)
     p = z.clone()
@@ -718,9 +723,9 @@ def _solve_2d_pcg(
         iters_done = it + 1
         Ap = _apply_2d_spd(p, diag_node, sx, sy, periodic=periodic)
         pAp = (p * Ap).sum(dim=(-2, -1), keepdim=True)
-        safe_step = active_b & (pAp > 1e-60)
-        alpha = torch.where(safe_step, rz / pAp.clamp_min(1e-60), torch.zeros_like(rz))
-        x = x + alpha * p
+        safe_step = active_b & (pAp > tiny_f)
+        alpha = torch.where(safe_step, rz / pAp.clamp_min(tiny_f), torch.zeros_like(rz))
+        x_u = x_u + alpha * p
         r = r - alpha * Ap
         r_norm2 = (r * r).sum(dim=(-2, -1), keepdim=True)
         active_b = active_b & (r_norm2 > tol2)
@@ -729,37 +734,37 @@ def _solve_2d_pcg(
                 break
         z = precond(r) * active_b.to(rhs.dtype)
         rz_new = (r * z).sum(dim=(-2, -1), keepdim=True)
-        beta = torch.where(active_b & (rz > 1e-60), rz_new / rz.clamp_min(1e-60), torch.zeros_like(rz))
+        beta = torch.where(active_b & (rz > tiny_f), rz_new / rz.clamp_min(tiny_f), torch.zeros_like(rz))
         p = z + beta * p
         rz = rz_new
 
-    # Verify TRUE residual ||A x - rhs||_2 per sample (never trust drifted running r alone!)
-    true_r = rhs - _apply_2d_spd(x, diag_node, sx, sy, periodic=periodic)
+    # Verify TRUE residual ||A x_u - rhs_u||_2 per sample (never trust drifted running r alone!)
+    true_r = rhs_u - _apply_2d_spd(x_u, diag_node, sx, sy, periodic=periodic)
     true_r2 = (true_r * true_r).sum(dim=(-2, -1), keepdim=True)
-    unconv = (rhs_norm2 > 1e-60) & (true_r2 > tol2)
+    unconv = nonzero_b & (true_r2 > tol2)
     direct_fallbacks = 0
     if bool(unconv.any().item()):
         if min(H, W) <= 512:
-            orig_shape = x.shape
-            x_flat = x.reshape(-1, H, W).clone()
+            orig_shape = x_u.shape
+            x_flat = x_u.reshape(-1, H, W).clone()
             d_flat = diag_node.reshape(-1, H, W)
             sx_flat = sx.reshape(-1, sx.shape[-2], sx.shape[-1])
             sy_flat = sy.reshape(-1, sy.shape[-2], sy.shape[-1])
-            rhs_flat = rhs.reshape(-1, H, W)
+            rhs_flat = rhs_u.reshape(-1, H, W)
             unconv_flat = unconv.reshape(-1)
             for bi in torch.nonzero(unconv_flat, as_tuple=False).flatten().tolist():
                 sol_t = _direct_2d_spd_sample(d_flat[bi], sx_flat[bi], sy_flat[bi], rhs_flat[bi], periodic=periodic)
-                x_flat[bi] = sol_t.to(x.dtype)
+                x_flat[bi] = sol_t.to(x_u.dtype)
                 direct_fallbacks += 1
-            x = x_flat.reshape(orig_shape)
-            true_r = rhs - _apply_2d_spd(x, diag_node, sx, sy, periodic=periodic)
+            x_u = x_flat.reshape(orig_shape)
+            true_r = rhs_u - _apply_2d_spd(x_u, diag_node, sx, sy, periodic=periodic)
             true_r2 = (true_r * true_r).sum(dim=(-2, -1), keepdim=True)
 
-    rel_res = torch.where(rhs_norm2 > 1e-60, (true_r2 / rhs_norm2.clamp_min(1e-60)).sqrt(), torch.zeros_like(true_r2))
+    rel_res = torch.where(nonzero_b, (true_r2 / rhs_norm2.clamp_min(tiny_f)).sqrt(), torch.zeros_like(true_r2))
     max_rel = float(rel_res.max().item())
     # Account for IEEE-754 floating-point residual floor (eps_mach * kappa(A)) on extreme 10^9-conditioned systems
     strict_tol = max(tol, 1e-8) if diag_node.dtype == torch.float64 else max(tol, 1e-4)
-    all_conv = bool(((rhs_norm2 <= 1e-60) | (rel_res <= strict_tol)).all().item())
+    all_conv = bool(((~nonzero_b) | (rel_res <= strict_tol)).all().item())
     _LAST_PCG_STATS.update(
         iters=int(iters_done),
         direct_fallbacks=int(direct_fallbacks),
@@ -771,7 +776,7 @@ def _solve_2d_pcg(
             f"2D SPD solve failed to converge on {H}x{W} (periodic={periodic}): "
             f"max_rel_resid={max_rel:.3e} > tol={strict_tol:.3e} (iters={iters_done}, direct_fallbacks={direct_fallbacks})"
         )
-    return x
+    return x_u * rhs_scale
 
 
 class _SPD2DSolveFn(torch.autograd.Function):

@@ -140,9 +140,12 @@ def audit_all() -> int:
             and t6.get("a9_zero_n0_returns_invalid") is True
             and max(t6["a10_codex_pcg_rel_residuals"]) <= 1e-9
             and all(k in r32_128 and r32_128[k] <= 1e-9 for k in ("32x32", "64x64", "65x65", "128x128"))
+            and t6.get("a10_codex_1e35_max_rel_resid", 1.0) <= 1e-9
+            and t6.get("rademacher_2d_8probe_periodic8x8_rms_rel_pct") is not None
+            and t6.get("rademacher_2d_8probe_periodic8x8_ainv_rms_rel_pct") is not None
             and t6["zalesak_1d_cons_err"] < 1e-15
             and t6["implicit_adjoint_gradcheck_1d_and_2d_passed"] is True,
-            f"Thm 6 + A2/A9/A10 Takahashi, nullspace, 324/324 N=1 zero var, all 3 Loewner links, 16-128^2 PCG+BlockChol (max={max(r32_128.values()) if r32_128 else 1.0:.2e}), Zalesak & gradcheck PASS",
+            f"Thm 6 + A2/A9/A10 Takahashi, nullspace, 324/324 N=1 zero var, all 3 Loewner links, 16-128^2+1e-35 PCG+BlockChol (max={max(r32_128.values()) if r32_128 else 1.0:.2e}), Rademacher & gradcheck PASS",
         )
         # Verify reproduce_all.py PDEBench CLI routes use --out and space-separated tasks
         rep_src = (ROOT / "reproduce_all.py").read_text(encoding="utf-8")
