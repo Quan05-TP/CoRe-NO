@@ -111,6 +111,15 @@ def build_fresh_ood_families(
     return torch.stack(gal_trajs, dim=0), torch.stack(gw_trajs, dim=0)
 
 
+def _solver_dt_substeps(nlat: int) -> Tuple[float, int]:
+    """CFL-safe spectral SWE substep size (dt_sub, substeps_per_hour) scaling inversely with nlat."""
+    if nlat <= 64:
+        return 150.0, 24
+    if nlat <= 128:
+        return 60.0, 60
+    return 30.0, 120
+
+
 def generate_or_load_swe_dataset(
     cache_path: Path,
     nlat: int = 64,
@@ -121,18 +130,25 @@ def generate_or_load_swe_dataset(
     n_test_long: int = 4,
     train_steps: int = 24,
     long_steps: int = 1460,
-    dt_sub: float = 150.0,
-    substeps_per_hour: int = 24,
+    dt_sub: Optional[float] = None,
+    substeps_per_hour: Optional[int] = None,
     device: torch.device = torch.device("cuda"),
 ) -> Dict[str, torch.Tensor]:
     """Generate & cache exact paired rotating spherical SWE datasets (legendre-gauss)."""
     if cache_path.exists():
         print(f"[DATA] Loading cached SWE dataset from {cache_path}", flush=True)
-        return torch.load(str(cache_path), map_location="cpu", weights_only=True)
+        d = torch.load(str(cache_path), map_location="cpu", weights_only=True)
+        for k, v in d.items():
+            if torch.is_tensor(v) and v.is_floating_point():
+                assert bool(torch.isfinite(v).all().item()), f"Corrupted non-finite cache tensor: {k}"
+        return d
 
-    print(f"[DATA] Generating exact S^2 SWE dataset ({nlat}x{nlon}, legendre-gauss, 1h cadence)...", flush=True)
+    dt_def, sub_def = _solver_dt_substeps(nlat)
+    dt_use = dt_def if dt_sub is None else float(dt_sub)
+    sub_use = sub_def if substeps_per_hour is None else int(substeps_per_hour)
+    print(f"[DATA] Generating exact S^2 SWE dataset ({nlat}x{nlon}, dt={dt_use}s, {sub_use} substeps/h, legendre-gauss)...", flush=True)
     t0 = time.time()
-    solver = ShallowWaterSolver(nlat, nlon, dt_sub, grid="legendre-gauss").to(device)
+    solver = ShallowWaterSolver(nlat, nlon, dt_use, grid="legendre-gauss").to(device)
     mesh = build_sphere_mesh(nlat, nlon, grid_type="legendre-gauss", dtype=torch.float32, device=device)
 
     def rollout_spec(spec0: torch.Tensor, n_steps: int, save_indices: Optional[List[int]] = None) -> torch.Tensor:
@@ -140,7 +156,7 @@ def generate_or_load_swe_dataset(
         if save_indices is None:
             frames = [solver.spec2grid(spec).float().cpu()]
             for _ in range(n_steps):
-                spec = solver.timestep(spec, substeps_per_hour)
+                spec = solver.timestep(spec, sub_use)
                 frames.append(solver.spec2grid(spec).float().cpu())
             return torch.stack(frames, dim=0)  # [n_steps+1, 3, nlat, nlon]
         else:
@@ -149,7 +165,7 @@ def generate_or_load_swe_dataset(
             if 0 in save_set:
                 out[0] = solver.spec2grid(spec).float().cpu()
             for s in range(1, n_steps + 1):
-                spec = solver.timestep(spec, substeps_per_hour)
+                spec = solver.timestep(spec, sub_use)
                 if s in save_set:
                     out[s] = solver.spec2grid(spec).float().cpu()
             return torch.stack([out[k] for k in save_indices], dim=0)
@@ -161,7 +177,7 @@ def generate_or_load_swe_dataset(
             torch.cuda.manual_seed_all(seed_base + i)
             spec0 = solver.random_initial_condition(mach=0.2)
             # Spin-up 3 hours so ICs lie strictly on the nonlinear SWE manifold
-            spec0 = solver.timestep(spec0, 3 * substeps_per_hour)
+            spec0 = solver.timestep(spec0, 3 * sub_use)
             trajs.append(rollout_spec(spec0, n_steps))
         return torch.stack(trajs, dim=0)  # [N, T+1, 3, nlat, nlon]
 
@@ -176,7 +192,7 @@ def generate_or_load_swe_dataset(
         torch.manual_seed(40000 + i)
         torch.cuda.manual_seed_all(40000 + i)
         spec0 = solver.random_initial_condition(mach=0.2)
-        spec0 = solver.timestep(spec0, 3 * substeps_per_hour)
+        spec0 = solver.timestep(spec0, 3 * sub_use)
         test_long_u.append(rollout_spec(spec0, long_steps, save_indices=long_ckpts))
     test_long_u = torch.stack(test_long_u, dim=0)  # [n_test_long, len(ckpts), 3, nlat, nlon]
 
@@ -206,6 +222,9 @@ def generate_or_load_swe_dataset(
         "norm_mean": mean_c.float(),
         "norm_std": std_c.float(),
     }
+    for k, v in data.items():
+        if torch.is_tensor(v) and v.is_floating_point():
+            assert bool(torch.isfinite(v).all().item()), f"CFL/NaN failure generating SWE split {k} at {nlat}x{nlon} (dt={dt_use}s)"
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(data, str(cache_path))
     print(f"[DATA] Saved SWE dataset to {cache_path} in {time.time() - t0:.1f}s "
@@ -441,7 +460,8 @@ def evaluate_model_suite(
     if "test_galewsky_family_u" in data and "test_gwave_family_u" in data:
         gal_fam, gw_fam = data["test_galewsky_family_u"], data["test_gwave_family_u"]
     else:
-        gal_fam, gw_fam = build_fresh_ood_families(solver, mesh)
+        _, sub_hr = _solver_dt_substeps(nlat)
+        gal_fam, gw_fam = build_fresh_ood_families(solver, mesh, substeps_per_hour=sub_hr)
     out["ood_galewsky_family"] = eval_rollout(gal_fam, [1, 10, 24], "ood_galewsky_family")
     out["ood_gwave_family"] = eval_rollout(gw_fam, [1, 6, 24], "ood_gwave_family")
 
@@ -495,6 +515,7 @@ def evaluate_model_suite(
         dip_far_rms = dip_far_wrms = dip_far_max = dip_near_max = float("nan")
 
     # 5B: Full-Model Physical IC perturbation (+1000 m^2/s^2 compact bump) vs Reference SWE at 1h and 3h!
+    _, sub_hr = _solver_dt_substeps(nlat)
     u_ic_pert = u_base.clone()
     u_ic_pert[:, 0] = u_ic_pert[:, 0] + 1000.0 * bump_compact.unsqueeze(0)
     ref_base_1h, ref_pert_1h = [], []
@@ -502,12 +523,12 @@ def evaluate_model_suite(
     for b in range(u_base.shape[0]):
         sb = solver.grid2spec(u_base[b])
         sp = solver.grid2spec(u_ic_pert[b])
-        sb1 = solver.timestep(sb, 24)
-        sp1 = solver.timestep(sp, 24)
+        sb1 = solver.timestep(sb, sub_hr)
+        sp1 = solver.timestep(sp, sub_hr)
         ref_base_1h.append(solver.spec2grid(sb1))
         ref_pert_1h.append(solver.spec2grid(sp1))
-        sb3 = solver.timestep(sb1, 48)
-        sp3 = solver.timestep(sp1, 48)
+        sb3 = solver.timestep(sb1, 2 * sub_hr)
+        sp3 = solver.timestep(sp1, 2 * sub_hr)
         ref_base_3h.append(solver.spec2grid(sb3))
         ref_pert_3h.append(solver.spec2grid(sp3))
     ref_diff_1h = (torch.stack(ref_pert_1h) - torch.stack(ref_base_1h))[:, 0]
@@ -649,6 +670,8 @@ def train_single_swe_model(
     sweep_mode: str = "schwarz",
     v61_solve_fp64: bool = False,
     fast_shared_edge: bool = False,
+    aux_likelihood_w: float = 0.0,
+    aux_multi_w: float = -1.0,
     device: torch.device = torch.device("cuda"),
 ) -> Tuple[SphericalSWEModel, Dict[str, float]]:
     """Train one SWE comparator under 100% identical data, optimizer, loss, and schedule."""
@@ -744,15 +767,33 @@ def train_single_swe_model(
             if not is_multi:
                 u0 = train_u_src[ii, tt] if use_gpu_cache else train_u_src[ii, tt].to(device, non_blocking=True)
                 u1 = train_u_src[ii, tt + 1] if use_gpu_cache else train_u_src[ii, tt + 1].to(device, non_blocking=True)
-                pred = model(u0)
-                loss = weighted_norm_l2_loss(pred, u1)
+                if aux_likelihood_w > 0.0:
+                    pred, aux = model(u0, return_aux=True)
+                    loss = weighted_norm_l2_loss(pred, u1)
+                    if "u_raw_phys" in aux:
+                        loss = loss + aux_likelihood_w * weighted_norm_l2_loss(aux["u_raw_phys"], u1)
+                    if "u_prior_phys" in aux:
+                        loss = loss + (0.4 * aux_likelihood_w) * weighted_norm_l2_loss(aux["u_prior_phys"], u1)
+                else:
+                    pred = model(u0)
+                    loss = weighted_norm_l2_loss(pred, u1)
             else:
                 u_cur = train_u_src[ii, tt] if use_gpu_cache else train_u_src[ii, tt].to(device, non_blocking=True)
                 loss = torch.zeros((), device=device)
+                eff_aux_multi = aux_likelihood_w if aux_multi_w < 0.0 else aux_multi_w
                 for step_k in range(1, rollout_k + 1):
                     u_tgt = train_u_src[ii, tt + step_k] if use_gpu_cache else train_u_src[ii, tt + step_k].to(device, non_blocking=True)
-                    u_cur = model(u_cur)
-                    loss = loss + weighted_norm_l2_loss(u_cur, u_tgt)
+                    if eff_aux_multi > 0.0:
+                        u_cur, aux = model(u_cur, return_aux=True)
+                        step_loss = weighted_norm_l2_loss(u_cur, u_tgt)
+                        if "u_raw_phys" in aux:
+                            step_loss = step_loss + eff_aux_multi * weighted_norm_l2_loss(aux["u_raw_phys"], u_tgt)
+                        if "u_prior_phys" in aux:
+                            step_loss = step_loss + (0.4 * eff_aux_multi) * weighted_norm_l2_loss(aux["u_prior_phys"], u_tgt)
+                        loss = loss + step_loss
+                    else:
+                        u_cur = model(u_cur)
+                        loss = loss + weighted_norm_l2_loss(u_cur, u_tgt)
                 loss = loss / float(rollout_k)
 
             loss.backward()
@@ -821,8 +862,11 @@ def evaluate_coarse_numerical_swe_baseline(
 ) -> Dict[str, object]:
     """Evaluate BOTH Persistence and Coarse (half-res) Numerical SWE across ALL ID + OOD + Transport endpoints!"""
     c_lat, c_lon = nlat // 2, nlon // 2
-    fine_solver = ShallowWaterSolver(nlat, nlon, 150.0, grid="legendre-gauss").to(device)
-    coarse_solver = ShallowWaterSolver(c_lat, c_lon, 300.0, grid="legendre-gauss").to(device)
+    fine_dt, fine_sub = _solver_dt_substeps(nlat)
+    fine_solver = ShallowWaterSolver(nlat, nlon, fine_dt, grid="legendre-gauss").to(device)
+    coarse_dt = 150.0 if c_lat >= 64 else 300.0
+    coarse_substeps = int(round(3600.0 / coarse_dt))
+    coarse_solver = ShallowWaterSolver(c_lat, c_lon, coarse_dt, grid="legendre-gauss").to(device)
     mesh = build_sphere_mesh(nlat, nlon, grid_type="legendre-gauss", dtype=torch.float32, device=device)
     w2d = mesh.w.view(1, 1, nlat, nlon).to(device)
 
@@ -854,7 +898,7 @@ def evaluate_coarse_numerical_swe_baseline(
         res_coarse, res_pers = {}, {}
         max_s = max(steps)
         for s in range(1, max_s + 1):
-            specs = [coarse_solver.timestep(sp, 12) for sp in specs]
+            specs = [coarse_solver.timestep(sp, coarse_substeps) for sp in specs]
             if s in steps:
                 tgt = u_seq[:, s].to(device)
                 preds = torch.stack([fine_solver.spec2grid(pad_spec(sp)) for sp in specs], dim=0)
@@ -864,7 +908,7 @@ def evaluate_coarse_numerical_swe_baseline(
         ms_per = (time.perf_counter() - t0) * 1000.0 / (float(max_s) * B)
         return res_coarse, res_pers, ms_per
 
-    gal_fam, gw_fam = build_fresh_ood_families(fine_solver, mesh)
+    gal_fam, gw_fam = build_fresh_ood_families(fine_solver, mesh, substeps_per_hour=fine_sub)
     c_id, p_id, ms_id = _run_suite(data["test_grf_u"], [1, 10, 24, 120])
     c_gal, p_gal, _ = _run_suite(data["test_galewsky_u"], [1, 10, 24, 120])
     c_gw, p_gw, _ = _run_suite(data["test_gwave_u"], [1, 6, 24])
@@ -903,6 +947,8 @@ def main():
     p.add_argument("--sweep-mode", type=str, default="schwarz")
     p.add_argument("--v61-fp64", action="store_true")
     p.add_argument("--fast-shared-edge", action="store_true")
+    p.add_argument("--aux-likelihood-w", type=float, default=0.0)
+    p.add_argument("--aux-multi-w", type=float, default=-1.0)
     p.add_argument("--tag", type=str, default="")
     p.add_argument("--skip-existing", action="store_true")
     p.add_argument("--n-train", type=int, default=96)
@@ -917,7 +963,8 @@ def main():
     data = generate_or_load_swe_dataset(
         cache_path, nlat=args.nlat, nlon=args.nlon, n_train=args.n_train, device=device
     )
-    solver = ShallowWaterSolver(args.nlat, args.nlon, 150.0, grid="legendre-gauss").to(device)
+    dt_main, _ = _solver_dt_substeps(args.nlat)
+    solver = ShallowWaterSolver(args.nlat, args.nlon, dt_main, grid="legendre-gauss").to(device)
     mesh = build_sphere_mesh(args.nlat, args.nlon, grid_type="legendre-gauss", dtype=torch.float32, device=device)
 
     # Hash ALL core operator + model + driver files for strict reproducibility provenance!
@@ -960,6 +1007,8 @@ def main():
             sweep_mode=args.sweep_mode,
             v61_solve_fp64=args.v61_fp64,
             fast_shared_edge=args.fast_shared_edge,
+            aux_likelihood_w=args.aux_likelihood_w,
+            aux_multi_w=args.aux_multi_w,
             device=device,
         )
         eval_res = evaluate_model_suite(model, data, solver, mesh, device)
@@ -982,6 +1031,8 @@ def main():
             "fast_shared_edge": bool(args.fast_shared_edge),
             "v61_solve_fp64": bool(args.v61_fp64),
             "rollout_k": int(args.rollout_k),
+            "aux_likelihood_w": float(args.aux_likelihood_w),
+            "aux_multi_w": float(args.aux_likelihood_w if args.aux_multi_w < 0.0 else args.aux_multi_w),
             "code_sha": code_sha,
             "tag": args.tag,
             "train_info": train_info,

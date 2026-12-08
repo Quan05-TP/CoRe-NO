@@ -576,11 +576,15 @@ class SphericalSWEModel(nn.Module):
         if mode == "mean_fix":
             mean_r = (w_flat.view(1, 1, N_v) * r_flat).sum(dim=-1, keepdim=True)
             delta_flat = r_flat - mean_r
+            if return_aux:
+                aux["u_raw_norm"] = u_norm + raw_delta
             return (u_norm + delta_flat.view(B, C, H, W)), aux
 
         if mode == "probconserv":
             sig2 = (F.softplus(self.sigma_head(h_feat)) + 1e-3).reshape(B * C, N_v)
             du_flat = probconserv_mesh(r_flat.reshape(B * C, N_v), sig2, self.mesh).view(B, C, H, W)
+            if return_aux:
+                aux["u_raw_norm"] = u_norm + raw_delta
             return u_norm + du_flat, aux
 
         # Flux-based conservative operators: prepare node features [B, N_v, D]
@@ -682,6 +686,9 @@ class SphericalSWEModel(nn.Module):
         if return_aux:
             aux["j_flux"] = j_final
             aux["fct_active_frac"] = fct_act_frac
+            if mode != "direct_fv_fct":
+                aux["u_raw_norm"] = u_norm + raw_delta
+                aux["u_prior_norm"] = u_norm + self.mesh.div_B(j_prior.reshape(B * C, -1)).view(B, C, H, W)
         return u_next_flat.view(B, C, H, W), aux
 
     def forward(self, u_phys: torch.Tensor, return_aux: bool = False):
@@ -691,5 +698,9 @@ class SphericalSWEModel(nn.Module):
         u_next_norm, aux = self.reconcile_from_features(u_norm, h_feat, raw_delta, return_aux=return_aux)
         u_next_phys = u_next_norm * self.norm_std + self.norm_mean
         if return_aux:
+            if "u_raw_norm" in aux:
+                aux["u_raw_phys"] = aux["u_raw_norm"] * self.norm_std + self.norm_mean
+            if "u_prior_norm" in aux:
+                aux["u_prior_phys"] = aux["u_prior_norm"] * self.norm_std + self.norm_mean
             return u_next_phys, aux
         return u_next_phys
