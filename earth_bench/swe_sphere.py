@@ -33,6 +33,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 import torch
 import torch.nn.functional as F
+import torch.utils.checkpoint
 from torch_harmonics.examples import ShallowWaterSolver
 
 from core_no.baselines_earth import MeshFluxGNN, SphericalTransolver
@@ -672,6 +673,7 @@ def train_single_swe_model(
     fast_shared_edge: bool = False,
     aux_likelihood_w: float = 0.0,
     aux_multi_w: float = -1.0,
+    grad_ckpt_rollout: bool = False,
     device: torch.device = torch.device("cuda"),
 ) -> Tuple[SphericalSWEModel, Dict[str, float]]:
     """Train one SWE comparator under 100% identical data, optimizer, loss, and schedule."""
@@ -792,7 +794,10 @@ def train_single_swe_model(
                             step_loss = step_loss + (0.4 * eff_aux_multi) * weighted_norm_l2_loss(aux["u_prior_phys"], u_tgt)
                         loss = loss + step_loss
                     else:
-                        u_cur = model(u_cur)
+                        if grad_ckpt_rollout:
+                            u_cur = torch.utils.checkpoint.checkpoint(model, u_cur, use_reentrant=False)
+                        else:
+                            u_cur = model(u_cur)
                         loss = loss + weighted_norm_l2_loss(u_cur, u_tgt)
                 loss = loss / float(rollout_k)
 
@@ -949,6 +954,7 @@ def main():
     p.add_argument("--fast-shared-edge", action="store_true")
     p.add_argument("--aux-likelihood-w", type=float, default=0.0)
     p.add_argument("--aux-multi-w", type=float, default=-1.0)
+    p.add_argument("--grad-ckpt-rollout", action="store_true")
     p.add_argument("--tag", type=str, default="")
     p.add_argument("--skip-existing", action="store_true")
     p.add_argument("--n-train", type=int, default=96)
@@ -1009,6 +1015,7 @@ def main():
             fast_shared_edge=args.fast_shared_edge,
             aux_likelihood_w=args.aux_likelihood_w,
             aux_multi_w=args.aux_multi_w,
+            grad_ckpt_rollout=args.grad_ckpt_rollout,
             device=device,
         )
         eval_res = evaluate_model_suite(model, data, solver, mesh, device)
