@@ -179,10 +179,15 @@ def audit(strict_ecco: bool = False, allow_missing_log: bool = False) -> bool:
                     comp = pm.get("compiled", {})
                     if not comp.get("rollout_rel_l2"):
                         errors.append(f"SWE {mk}: missing compiled 120h rollout_rel_l2")
-                    elif comp.get("max_norm_field_diff_120h") != vm.get("max_norm_field_diff_120h_compiled_vs_eager"):
-                        errors.append(f"SWE {mk}: fieldwise 120h diff mismatch between profile and verify JSON")
-                    elif comp.get("abs_diff_120h_vs_eager") != vm.get("abs_diff_120h_compiled_vs_eager_head"):
-                        errors.append(f"SWE {mk}: scalar 120h compiled diff mismatch between profile and verify JSON")
+                    else:
+                        fld_p = comp.get("max_norm_field_diff_120h")
+                        fld_v = vm.get("max_norm_field_diff_120h_compiled_vs_eager")
+                        d120_p = comp.get("abs_diff_120h_vs_eager")
+                        d120_v = vm.get("abs_diff_120h_compiled_vs_eager_head")
+                        if not (isinstance(fld_p, (int, float)) and isinstance(fld_v, (int, float)) and fld_p == fld_v):
+                            errors.append(f"SWE {mk}: missing or mismatched fieldwise 120h diff between profile and verify JSON")
+                        if not (isinstance(d120_p, (int, float)) and isinstance(d120_v, (int, float)) and d120_p == d120_v):
+                            errors.append(f"SWE {mk}: missing or mismatched scalar 120h compiled diff between profile and verify JSON")
 
     # 4. Prose, operator-equation, Figure 1 correspondence, and double-blind checks in paper/main.tex
     tex_p = ROOT / "paper" / "main.tex"
