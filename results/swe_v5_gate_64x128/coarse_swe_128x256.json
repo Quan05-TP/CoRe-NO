@@ -1,0 +1,300 @@
+{
+  "resolution": "64x128",
+  "wall_ms_per_sample_step": 54.564470634795725,
+  "coarse_swe": {
+    "id_grf": {
+      "1h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "10h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "120h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    },
+    "ood_galewsky": {
+      "1h": {
+        "rel_l2_phi": 0.00018070965207758782,
+        "rel_l2_vort": 0.0017265791807489497,
+        "rel_l2_div": 0.06099875759652784,
+        "rel_l2_mean": 0.020968682143118127,
+        "transport_30N_rel_err": 0.00571975314165342,
+        "transport_30N_signed_bias": 2154094432.2263184
+      },
+      "10h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "120h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    },
+    "ood_gwave": {
+      "1h": {
+        "rel_l2_phi": 0.1508878550530981,
+        "rel_l2_vort": 0.6584194957361332,
+        "rel_l2_div": 0.9943854954859457,
+        "rel_l2_mean": 0.6012309487583923,
+        "transport_30N_rel_err": 0.5511833340090204,
+        "transport_30N_signed_bias": -335025029482.4227
+      },
+      "6h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    },
+    "ood_galewsky_family": {
+      "1h": {
+        "rel_l2_phi": 0.09711537976664028,
+        "rel_l2_vort": 0.012848877797972932,
+        "rel_l2_div": 0.9999019844760264,
+        "rel_l2_mean": 0.36995541401354654,
+        "transport_30N_rel_err": 0.5011661837235389,
+        "transport_30N_signed_bias": -99067939658.8382
+      },
+      "10h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    },
+    "ood_gwave_family": {
+      "1h": {
+        "rel_l2_phi": 0.1503340466692293,
+        "rel_l2_vort": 0.31131364088625463,
+        "rel_l2_div": 0.9922888830519965,
+        "rel_l2_mean": 0.48464552353582685,
+        "transport_30N_rel_err": 0.6458942331400319,
+        "transport_30N_signed_bias": -69735999469.78577
+      },
+      "6h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    }
+  },
+  "persistence": {
+    "id_grf": {
+      "1h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "10h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "120h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    },
+    "ood_galewsky": {
+      "1h": {
+        "rel_l2_phi": 0.011652310547546221,
+        "rel_l2_vort": 0.002263729748448395,
+        "rel_l2_div": 1.0,
+        "rel_l2_mean": 0.3379720134319982,
+        "transport_30N_rel_err": 1.0,
+        "transport_30N_signed_bias": 376606188917.3822
+      },
+      "10h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "120h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    },
+    "ood_gwave": {
+      "1h": {
+        "rel_l2_phi": 0.556733941168153,
+        "rel_l2_vort": 1.0,
+        "rel_l2_div": 1.0000000000000002,
+        "rel_l2_mean": 0.8522446470560512,
+        "transport_30N_rel_err": 1.0,
+        "transport_30N_signed_bias": -607828663914.1013
+      },
+      "6h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    },
+    "ood_galewsky_family": {
+      "1h": {
+        "rel_l2_phi": 0.09886683033526533,
+        "rel_l2_vort": 0.01324842510355231,
+        "rel_l2_div": 1.0,
+        "rel_l2_mean": 0.37070508514627254,
+        "transport_30N_rel_err": 1.0,
+        "transport_30N_signed_bias": 575588771817.1284
+      },
+      "10h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    },
+    "ood_gwave_family": {
+      "1h": {
+        "rel_l2_phi": 0.558058635621479,
+        "rel_l2_vort": 1.0,
+        "rel_l2_div": 1.0,
+        "rel_l2_mean": 0.8526862118738263,
+        "transport_30N_rel_err": 1.0,
+        "transport_30N_signed_bias": -96286129093.49973
+      },
+      "6h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      },
+      "24h": {
+        "rel_l2_phi": NaN,
+        "rel_l2_vort": NaN,
+        "rel_l2_div": NaN,
+        "rel_l2_mean": NaN,
+        "transport_30N_rel_err": NaN,
+        "transport_30N_signed_bias": NaN
+      }
+    }
+  }
+}
