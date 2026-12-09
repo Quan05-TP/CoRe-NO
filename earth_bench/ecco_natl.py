@@ -288,10 +288,10 @@ class RegionalOceanHeatModel(nn.Module):
             self.mob_head = nn.Conv2d(feat_dim, 1, 1)
             nn.init.zeros_(self.mob_head.weight)
             nn.init.constant_(self.mob_head.bias, 0.0)
-            self.log_ell2 = nn.Parameter(torch.tensor([math.log(0.05)]))
+            self.log_ell2 = nn.Parameter(torch.tensor([math.log(0.15)]))
         if reconcile_mode in ("direct_fv_fct", "v61_hdiv", "lsfc_fixed", "lsfc_learned"):
             self.pot_head = nn.Conv2d(feat_dim, 1, 1)
-            nn.init.normal_(self.pot_head.weight, std=0.02)
+            nn.init.normal_(self.pot_head.weight, std=0.01)
             nn.init.zeros_(self.pot_head.bias)
             if self.fast_shared_edge:
                 flux_hid = 64 if reconcile_mode == "direct_fv_fct" else 48
@@ -367,10 +367,13 @@ class RegionalOceanHeatModel(nn.Module):
         n_wet = max(1.0, float((w_flat > 0).sum().item()))
         wu, wv = w_flat[u_i], w_flat[v_i]
         w_harm = ((2.0 * wu * wv) / (wu + wv).clamp_min(1e-30)).unsqueeze(0)
-        scale_h = w_harm * c_e * (n_wet * 0.25)
+        # Flux potential scale O(w_harm * c_e) so div_B(j_pot) = O(D^2 phi) matches raw_delta scale!
+        scale_j = w_harm * c_e * 2.0
+        # Elliptic screening mobility scale O(c_e * 0.12) so screening length ell ~ 5-14 cells!
+        scale_ds = w_harm * c_e * (n_wet * 0.12)
 
         phi_pot = self.pot_head(h_feat).reshape(B, N_v)
-        j_pot = scale_h * (phi_pot[:, v_i] - phi_pot[:, u_i])
+        j_pot = scale_j * (phi_pot[:, v_i] - phi_pot[:, u_i])
         if self.fast_shared_edge:
             j_loc, e_feat_s, dq_bnd_s, scale_e_s = self.shared_edge.forward_flux(h_node, self.mesh)
         else:
@@ -386,9 +389,9 @@ class RegionalOceanHeatModel(nn.Module):
         du_v = (0.1 + 10.0 * torch.sigmoid(self.du_head(h_feat))).reshape(B, N_v)
         lam_loc = du_v / (du_v + sig2)
         sig_eff = (du_v * sig2) / (du_v + sig2)
-        ell2 = torch.exp(self.log_ell2).clamp(1e-4, 0.5)
+        ell2 = torch.exp(self.log_ell2).clamp(1e-4, 1.0)
         mob_node = (0.25 + 1.5 * torch.sigmoid(self.mob_head(h_feat))).reshape(B, N_v) * ell2 * sig_eff.detach()
-        ds_edge = (0.5 * (mob_node[:, u_i] + mob_node[:, v_i]) * scale_h).clamp_min(1e-10)
+        ds_edge = (0.5 * (mob_node[:, u_i] + mob_node[:, v_i]) * scale_ds).clamp_min(1e-10)
 
         du_e = 0.5 * (du_v[:, u_i] + du_v[:, v_i])
         sig_e = 0.5 * (sig2[:, u_i] + sig2[:, v_i])
@@ -414,7 +417,7 @@ class RegionalOceanHeatModel(nn.Module):
             du, j_final = subspace_flux_correct(
                 x_u, j0_gated, self.mesh, self.partition, sig_eff, ds_edge, bases,
                 k_passes=self.k_passes, alpha=self.lsfc_alpha, sweep_mode=self.sweep_mode,
-                anchor_prior=True, solve_gram_fp64=False,
+                anchor_prior=True, solve_gram_fp64=True,
             )
 
         if return_aux:
@@ -808,12 +811,24 @@ def evaluate_ecco_suite(
         h1_out, _, _ = model.reconcile_from_features(h_base, h_feat, raw_delta + bump_norm)
         diff_gj = (h1_out - h0_out) * (H_scale * 1e-9)  # GJ/m^2
         atl_diff = diff_gj[:, 0, atl_2d]
+
+        # Intra-Atlantic Long-Range Locality Test (>3,300 km):
+        # Perturb +1.0 GJ/m^2 strictly in Tropical Atlantic (<22N) -> measure leak in Subpolar Atlantic (>52N)!
+        yc_2d = grid["YC"].to(device=device, dtype=torch.float32)
+        trop_2d = atl_2d & (yc_2d < 22.0)
+        subp_2d = atl_2d & (yc_2d > 52.0)
+        bump_trop = (1e9 / H_scale) * trop_2d.float().view(1, 1, H_c, W_c)
+        h2_out, _, _ = model.reconcile_from_features(h_base, h_feat, raw_delta + bump_trop)
+        subp_diff = ((h2_out - h0_out) * (H_scale * 1e-9))[:, 0, subp_2d]
+
         out["continental_barrier_test"] = {
             "pacific_bump_GJ_m2": 1.0,
             "n_pacific_cells": int(pac_2d.sum().item()),
             "n_atlantic_cells": int(atl_2d.sum().item()),
             "atlantic_leak_max_GJ_m2": float(atl_diff.abs().max().item()) if atl_diff.numel() else 0.0,
             "atlantic_leak_rms_GJ_m2": float(atl_diff.square().mean().sqrt().item()) if atl_diff.numel() else 0.0,
+            "intra_atl_trop_to_subpolar_max_GJ_m2": float(subp_diff.abs().max().item()) if subp_diff.numel() else 0.0,
+            "intra_atl_trop_to_subpolar_rms_GJ_m2": float(subp_diff.square().mean().sqrt().item()) if subp_diff.numel() else 0.0,
         }
     return out
 

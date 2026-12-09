@@ -1,8 +1,8 @@
 {
   "theorem1_conservation": {
     "s2_max_mass_and_div_err_fp64": 2.7755575615628914e-17,
-    "two_basin_west_mass_err_fp64": 1.0408340855860843e-17,
-    "two_basin_east_mass_err_fp64": 3.469446951953614e-18,
+    "two_basin_west_mass_err_fp64": 2.0816681711721685e-17,
+    "two_basin_east_mass_err_fp64": 8.673617379884035e-18,
     "pass": true
   },
   "theorem2_locality_and_barrier": {
@@ -51,10 +51,10 @@
     "pass": true
   },
   "theorem4_post_limiter_fct": {
-    "min_u_before_fct": -26.48695968744716,
+    "min_u_before_fct": -26.486957555445937,
     "min_u_after_fct": 0.5,
     "u_min_bound": 0.5,
-    "post_fct_mass_err_fp64": 8.673617379884035e-18,
+    "post_fct_mass_err_fp64": 0.0,
     "post_fct_cross_barrier_leak": 0.0,
     "fct_active_edge_frac": 0.9963680387409201,
     "pass": true

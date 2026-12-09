@@ -88,6 +88,7 @@ class ConservativeMesh:
     # Lazily cached device/dtype-matched geometric invariants (never mutate semantics!)
     _inv_w_active: Optional[torch.Tensor] = None
     _edge_geom_cache: Optional[Tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None
+    _inc_gather_cache: Optional[Tuple[torch.Tensor, torch.Tensor]] = None
 
     def to(self, device: torch.device, dtype: Optional[torch.dtype] = None) -> "ConservativeMesh":
         dt = self.w.dtype if dtype is None else dtype
@@ -150,6 +151,34 @@ class ConservativeMesh:
             return torch.cat([dx.reshape(*lead, H * W), dy.reshape(*lead, (H - 1) * W)], dim=-1)
         return psi[..., self.v_idx] - psi[..., self.u_idx]
 
+    def _incidence_gather_tables(self, device: torch.device, dtype: torch.dtype) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Deterministic fixed-valence incidence table (inc_eids [N_v, D], inc_sign [N_v, D]) for zero-atomic div_DT."""
+        c = self._inc_gather_cache
+        if c is None or c[0].device != device or c[1].dtype != dtype:
+            u_np = self.u_idx.detach().cpu().numpy()
+            v_np = self.v_idx.detach().cpu().numpy()
+            deg = np.zeros(self.n_v, dtype=np.int32)
+            np.add.at(deg, u_np, 1)
+            np.add.at(deg, v_np, 1)
+            dmax = max(1, int(deg.max()))
+            eids = np.zeros((self.n_v, dmax), dtype=np.int64)
+            signs = np.zeros((self.n_v, dmax), dtype=np.float64)
+            pos = np.zeros(self.n_v, dtype=np.int32)
+            for eid in range(self.n_e):
+                u = int(u_np[eid])
+                v = int(v_np[eid])
+                eids[v, pos[v]] = eid
+                signs[v, pos[v]] = 1.0
+                pos[v] += 1
+                eids[u, pos[u]] = eid
+                signs[u, pos[u]] = -1.0
+                pos[u] += 1
+            t_eids = torch.from_numpy(eids).to(device=device, dtype=torch.long)
+            t_signs = torch.from_numpy(signs).to(device=device, dtype=dtype)
+            c = (t_eids, t_signs)
+            self._inc_gather_cache = c
+        return c
+
     def div_DT(self, j: torch.Tensor) -> torch.Tensor:
         """Extensive inflow-minus-outflow divergence (D^T j)_i = sum_{v=i} j_e - sum_{u=i} j_e."""
         if self.n_e == 0:
@@ -165,14 +194,11 @@ class ConservativeMesh:
             # Meridional: edge (i,j)->(i+1,j) contributes +jy[i-1,j] (rows 1..H-1) - jy[i,j] (rows 0..H-2)
             out = out + F.pad(jy, (0, 0, 1, 0)) - F.pad(jy, (0, 0, 0, 1))
             return out.reshape(*lead, nx)
-        out = j.new_zeros(j.shape[:-1] + (self.n_v,))
+        # Bitwise-deterministic zero-atomic gather incidence sum (eliminates CUDA scatter_add_ non-determinism!)
+        inc_eids, inc_signs = self._incidence_gather_tables(j.device, j.dtype)
         lead = j.shape[:-1]
         j_flat = j.reshape(-1, self.n_e)
-        out_flat = out.reshape(-1, self.n_v)
-        v_exp = self.v_idx.unsqueeze(0).expand(j_flat.shape[0], -1)
-        u_exp = self.u_idx.unsqueeze(0).expand(j_flat.shape[0], -1)
-        out_flat.scatter_add_(1, v_exp, j_flat)
-        out_flat.scatter_add_(1, u_exp, -j_flat)
+        out_flat = (j_flat[:, inc_eids] * inc_signs.unsqueeze(0)).sum(dim=-1)
         return out_flat.view(lead + (self.n_v,))
 
     def div_B(self, j: torch.Tensor) -> torch.Tensor:
