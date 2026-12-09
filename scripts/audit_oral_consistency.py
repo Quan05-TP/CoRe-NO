@@ -18,6 +18,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "paper" / "scripts"))
 import generate_oral_tables as gen
@@ -157,6 +159,8 @@ def audit(strict_ecco: bool = False) -> bool:
         errors.append("paper/main.tex must explicitly distinguish Intervention~A and Intervention~B")
     if "0.2649" in tex_nocomment:
         errors.append("Stale SWE s42 GW6 typo 0.2649 found in paper/main.tex (exact value is 0.2690)")
+    if "0.5273" in tex_nocomment or "0.5177" in tex_nocomment:
+        errors.append("Stale 64x128 120h numbers (0.5273/0.5177) found in paper/main.tex (exact: 0.3460/0.3487)")
     if "31.4" in tex_nocomment and "4.74" in tex_nocomment:
         errors.append("Unsupported VRAM claim (31.4 -> 4.74 GB) still in paper/main.tex")
     # Figure 1 caption must match rendered panels: (a) prior trade-offs, (b) LSFC-NO architecture, (c) fp64 contraction
@@ -214,6 +218,9 @@ def audit(strict_ecco: bool = False) -> bool:
         log_txt = log_p.read_text(encoding="utf-8", errors="replace")
         if "There were undefined citations" in log_txt or "There were undefined references" in log_txt:
             errors.append("Undefined citations or references in paper/main.log")
+        for err_ln in log_txt.splitlines():
+            if err_ln.startswith("! ") or "Misplaced alignment tab" in err_ln or "LaTeX Error:" in err_ln:
+                errors.append(f"LaTeX build error in paper/main.log: {err_ln.strip()}")
         for m in re.finditer(r"Overfull \\hbox \(([0-9.]+)pt too wide\)", log_txt):
             pt = float(m.group(1))
             if pt > 2.0:

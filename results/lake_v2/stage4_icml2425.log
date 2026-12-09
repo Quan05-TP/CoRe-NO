@@ -6,7 +6,7 @@ LakeV2GPUBundle ready in 4.6s | forcing_ch=14 static_dim=26 support_dim=30
   [loco_europe_Operator_ProbConserv_s13] DONE in 306.7s | best_val=2.5472
   [loco_europe_Operator_ProbConserv_s29] DONE in 292.0s | best_val=2.5063
   [loco_europe_Operator_ProbConserv_s47] DONE in 237.9s | best_val=2.5091
-/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/lowering.py:2412: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+<python_env> UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
   warnings.warn(
   [loco_europe_Localized_FNO_s13] DONE in 254.1s | best_val=2.5151
   [loco_europe_Localized_FNO_s29] DONE in 236.9s | best_val=2.6099

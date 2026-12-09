@@ -103,16 +103,16 @@ def build_fig1():
     _card(ax, 0.008, 0.560, 0.460, 0.428, "(a)", "Existing Conservation Trade-offs", fc="#F8FAFC", ec="#94A3B8")
     _node(ax, 0.022, 0.805, 0.432, 0.125,
           "1. Global Projections (MeanFix / ProbConserv)\n"
-          "Instant >90° & cross-land mass teleportation;\n"
-          "no interface fluxes $J$ for ocean-section transport",
-          fc="#FEF2F2", ec="#DC2626", tc="#7F1D1D", fs=7.2)
+          "Instant >90° & >3,300 km intra-basin leak (MeanFix\n"
+          "also leaks across land); no face fluxes $J$",
+          fc="#FEF2F2", ec="#DC2626", tc="#7F1D1D", fs=7.1)
     _node(ax, 0.022, 0.688, 0.432, 0.102,
           "2. Direct FV Flux (Direct-FV + FCT)\n"
           "No $H(\\mathrm{div})$ contraction: blows up on OOD jets",
           fc="#FFFBEB", ec="#D97706", tc="#78350F", fs=7.2)
     _node(ax, 0.022, 0.576, 0.432, 0.098,
           "3. Global Elliptic Solve (CoRe-NO v6.1 PCG)\n"
-          "16–35× latency wall on $\\mathbb{S}^2$/ECCO + far tail",
+          "15–35× latency wall on $\\mathbb{S}^2$/ECCO + far tail",
           fc="#F5F3FF", ec="#7C3AED", tc="#4C1D95", fs=7.2)
 
     # Panel (c): Top-right — fp64 Theorem Verification inside clean card

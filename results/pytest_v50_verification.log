@@ -1,5 +1,5 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/miniconda3/bin/python
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <python_env>
 cachedir: .pytest_cache
 rootdir: <work_dir>
 plugins: anyio-4.14.0
@@ -42,7 +42,7 @@ tests/test_models_v5_invariants.py::test_coreno_flux_2d_exact_conservation_super
 
 =============================== warnings summary ===============================
 ../../miniconda3/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
-  /root/miniconda3/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  <python_env> PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
   The CallSpec2 alias will be removed in pytest 10.
   Update imports to use CallSpec instead.
   See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
@@ -54,7 +54,7 @@ tests/test_lake_suite_locally.py::test_cluster_bootstrap_and_lake_model_shapes
     self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
 
 tests/test_lake_suite_locally.py: 14 warnings
-  /root/miniconda3/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  <python_env> DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

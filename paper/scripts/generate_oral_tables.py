@@ -71,7 +71,9 @@ def _fmt_gal(vals: List[float]) -> str:
         mn = float(np.min(fin))
         mx = float(np.max(fin))
         if mx > 1000.0:
-            return f"Blowup ({mn:.0f}--$10^{{{int(math.floor(math.log10(mx)))}}}$)"
+            exp = int(math.floor(math.log10(mx)))
+            mant = mx / (10.0 ** exp)
+            return f"Blowup ({mn:.0f}--${mant:.1f}\\!\\times\\!10^{{{exp}}}$)"
         return f"{float(np.mean(fin)):.1f} (3/3)"
     if len(fin) == 0:
         return "NaN (0/3)"
@@ -143,7 +145,7 @@ def build_tab1_swe128(write: bool = True) -> str:
         f"$^\\dagger$Seed 42 global \\texttt{{fp64}} PCG (capped at {v61_it} iters, \\texttt{{hit\\_cap={v61_cap}}}, \\texttt{{true\\_rel\\_res}} = {_fmt_sci(v61_res)}).}}",
         "\\label{tab:swe128}",
         "\\vspace{2pt}",
-        "\\setlength{\\tabcolsep}{1.8pt}",
+        "\\setlength{\\tabcolsep}{1.1pt}",
         "\\scriptsize",
         "\\begin{tabular}{@{}lccccccccc@{}}",
         "\\toprule",
@@ -258,9 +260,9 @@ def build_tab2_ecco(write: bool = True) -> str:
         "\\centering",
         f"\\caption{{\\textbf{{Benchmark \\textcircled{{2}}: Held-Out 2017 Stitched ECCO v4r4 Forced North Atlantic Heat Budget \\& $26.5^\\circ$N Model Transport (3 paired seeds 42/43/44, mean$\\pm$std).}} "
         f"Strictly same-year splits: Train 2014--2015 ({tr_n} transitions), Val 2016 ({va_n}), Held-Out Test 2017 (Jan~1--Sep~2, {te_n} transitions, {te_cl_pct:.3f}\\% median closure, 0 excluded by 1\\% gate) on $88\\!\\times\\!128$ stitched LLC90 Tile~10 + Tile~2 with daily surface/rim forcing. "
-        f"\\textbf{{$H$}} is terminal-day heat-content anomaly RMSE (GJ/m$^2$); \\textbf{{$Q_{{26.5}}$}} is time-mean ECCO model depth-integrated heat transport RMSE (PW) and correlation $r$ across 80 discrete faces of the $26.5^\\circ$N cut (mean face lat {sec_lat:.2f}$^\\circ$N, {n_win_30} overlapping 30\\,d windows, 3\\,d stride; no mooring obs.; lag-1 causal persistence $Q(t_0\\!-\\!1)$). "
+        f"\\textbf{{$H$}} is terminal-day heat-content anomaly RMSE (GJ/m$^2$); \\textbf{{$Q_{{26.5}}$}} is time-mean ECCO model depth-integrated heat transport RMSE (PW) and correlation $r$ across 80 discrete faces of the $26.5^\\circ$N cut (mean face lat {sec_lat:.2f}$^\\circ$N, {n_win_30} overlapping 30\\,d windows from 3 segments $\\ge 31$\\,d ending Jun~19; 1\\,d/5\\,d/15\\,d span Jan~1--Sep~2; no mooring obs.; lag-1 causal persistence $Q(t_0\\!-\\!1)$). "
         f"\\textbf{{Pac / Subp Leak}} reports Intervention~A (frozen-feature reconciliation) max Atlantic leak from a $+1$\\,GJ/m$^2$ bump in the {n_pac}-cell Eastern Pacific and max Subpolar ($>52^\\circ$N) leak from a Tropical ($<22^\\circ$N) bump ($>3{{,}}300$\\,km). "
-        f"\\textbf{{Lat.}} is $b\\!=\\!1$ p50 ms. Bold marks best 3-seed neural transport RMSE and zero-leakage locality. "
+        f"\\textbf{{Lat.}} is $b\\!=\\!1$ p50 ms (reusable cached \\texttt{{fp64}} mesh for \\texttt{{v6.1}}). Bold marks best 3-seed neural transport RMSE and zero-leakage locality. "
         f"$^\\dagger$Seed 42 residual-certified \\texttt{{fp64}} global PCG ({v61_it} iters, \\texttt{{hit\\_cap={v61_cap}}}, \\texttt{{true\\_rel\\_res}} = {_fmt_sci(v61_res)}).}}",
         "\\label{tab:ecco}",
         "\\vspace{2pt}",
@@ -357,8 +359,8 @@ def build_tab3_swe64_depth(write: bool = True) -> str:
         "\\centering",
         f"\\caption{{\\textbf{{$64\\!\\times\\!128$ 7-Way Gate \\& Single-Seed Depth Ablation ($k\\!=\\!1 \\to 2$, Seed 42).}} "
         f"Matched \\texttt{{aux}}=0.25 $\\to$ pure $k\\!=\\!8$ schedule. Moving $k\\!=\\!1\\!\\to\\!2$ lowers 1\\,h/24\\,h error for both variants, "
-        f"cuts Learned GW6 by {gw_drop_pct:.1f}\\% and extends Learned survival (${sl1:.0f}\\!\\to\\!{sl2:.0f}$\\,h, 120\\,h slightly up) at $+{dlat:.1f}$\\,ms (${sp_k2:.1f}\\times$ faster than residual-certified \\texttt{{v6.1 fp64}}, \\texttt{{true\\_rel\\_res}} = {_fmt_sci(v61_res)}, \\texttt{{hit\\_cap={v61_cap}}}), "
-        f"whereas Fixed trades lower 120\\,h error for mixed GW6 and shorter survival (${sf1:.0f}\\!\\to\\!{sf2:.0f}$\\,h).}}",
+        f"cuts Learned GW6 by {gw_drop_pct:.1f}\\% and extends Learned survival (${sl1:.0f}\\!\\to\\!{sl2:.0f}$\\,h, 120\\,h $0.3487\\!\\to\\!0.3492$) at $+{dlat:.1f}$\\,ms (${sp_k2:.1f}\\times$ faster than residual-certified \\texttt{{v6.1 fp64}}, \\texttt{{true\\_rel\\_res}} = {_fmt_sci(v61_res)}, \\texttt{{hit\\_cap={v61_cap}}}), "
+        f"whereas Fixed slightly worsens 120\\,h ($0.3460\\!\\to\\!0.3460$, $+2.6\\!\\times\\!10^{{-5}}$), GW6, and survival (${sf1:.0f}\\!\\to\\!{sf2:.0f}$\\,h). At $k\\!=\\!2$, Intervention~A leak beyond $90^\\circ$ is $1.96$--$5.22\\!\\times\\!10^{{-4}}$ (exact $0.0$ beyond $135^\\circ$).}}",
         "\\label{tab:swe64_depth}",
         "\\vspace{2pt}",
         "\\setlength{\\tabcolsep}{2.6pt}",

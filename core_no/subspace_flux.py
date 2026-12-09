@@ -89,36 +89,50 @@ class ConservativeMesh:
     _inv_w_active: Optional[torch.Tensor] = None
     _edge_geom_cache: Optional[Tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None
     _inc_gather_cache: Optional[Tuple[torch.Tensor, torch.Tensor]] = None
+    _view_cache: Optional[Dict[Tuple[str, str], "ConservativeMesh"]] = None
 
     def to(self, device: torch.device, dtype: Optional[torch.dtype] = None) -> "ConservativeMesh":
+        dev = torch.device(device)
         dt = self.w.dtype if dtype is None else dtype
-        return ConservativeMesh(
+        if self.w.device == dev and self.w.dtype == dt:
+            return self
+        key = (str(dev), str(dt))
+        if self._view_cache is None:
+            self._view_cache = {}
+        cached = self._view_cache.get(key)
+        if cached is not None:
+            return cached
+        view = ConservativeMesh(
             n_v=self.n_v,
             n_e=self.n_e,
-            w=self.w.to(device=device, dtype=dt),
-            u_idx=self.u_idx.to(device=device),
-            v_idx=self.v_idx.to(device=device),
-            edge_dir=self.edge_dir.to(device=device, dtype=dt),
-            cell_coords=self.cell_coords.to(device=device, dtype=dt),
+            w=self.w.to(device=dev, dtype=dt),
+            u_idx=self.u_idx.to(device=dev),
+            v_idx=self.v_idx.to(device=dev),
+            edge_dir=self.edge_dir.to(device=dev, dtype=dt),
+            cell_coords=self.cell_coords.to(device=dev, dtype=dt),
             grid_shape=self.grid_shape,
             periodic_x=self.periodic_x,
             periodic_y=self.periodic_y,
             geometry_name=self.geometry_name,
             max_vertex_degree=self.max_vertex_degree,
-            edge_hodge=None if self.edge_hodge is None else self.edge_hodge.to(device=device, dtype=dt),
+            edge_hodge=None if self.edge_hodge is None else self.edge_hodge.to(device=dev, dtype=dt),
             fast_sphere_ops=self.fast_sphere_ops,
         )
+        self._view_cache[key] = view
+        return view
 
     @property
     def active_mask(self) -> torch.Tensor:
         return self.w > 0
 
     def inv_w_active(self, device: torch.device, dtype: torch.dtype) -> torch.Tensor:
-        """Cached W^{-1} on active cells (0 on dry cells), matching target device & dtype."""
+        """Cached W^{-1} on active cells (0 on dry cells), matching target device & dtype (no artificial area floor)."""
         c = self._inv_w_active
         if c is None or c.device != device or c.dtype != dtype:
             w = self.w.to(device=device, dtype=dtype)
-            c = torch.where(w > 0, 1.0 / w.clamp_min(1e-30), torch.zeros_like(w))
+            active = w > 0
+            safe_w = torch.where(active, w, torch.ones_like(w))
+            c = torch.where(active, 1.0 / safe_w, torch.zeros_like(w))
             self._inv_w_active = c
         return c
 

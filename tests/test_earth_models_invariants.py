@@ -218,4 +218,20 @@ def test_zalesak_zero_headroom_sub_epsilon_admissibility():
     assert float(j_lim.abs().max().item()) == 0.0
 
 
+def test_exact_tiny_area_conservation_and_mesh_view_cache():
+    """Verify zero area-floor conservation on (1e-31, 1-1e-31) mesh and cached fp64 mesh view reuse."""
+    from core_no.subspace_flux import build_rect_mesh
+
+    w2d = torch.tensor([[1e-31, 1.0 - 1e-31]], dtype=torch.float64)
+    mesh_tiny = build_rect_mesh(1, 2, w_2d=w2d, periodic_x=False, periodic_y=False, dtype=torch.float64)
+    du = mesh_tiny.div_B(torch.tensor([[1.0]], dtype=torch.float64))
+    assert float((mesh_tiny.w * du).sum().abs().item()) < 1e-15
+
+    mesh_f32 = build_rect_mesh(4, 4, periodic_x=False, periodic_y=False, dtype=torch.float32)
+    v1 = mesh_f32.to(torch.device("cpu"), torch.float64)
+    v2 = mesh_f32.to(torch.device("cpu"), torch.float64)
+    assert v1 is v2
+
+
+
 

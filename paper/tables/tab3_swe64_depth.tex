@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{\textbf{$64\!\times\!128$ 7-Way Gate \& Single-Seed Depth Ablation ($k\!=\!1 \to 2$, Seed 42).} Matched \texttt{aux}=0.25 $\to$ pure $k\!=\!8$ schedule. Moving $k\!=\!1\!\to\!2$ lowers 1\,h/24\,h error for both variants, cuts Learned GW6 by 27.5\% and extends Learned survival ($564\!\to\!804$\,h, 120\,h slightly up) at $+1.4$\,ms ($13.6\times$ faster than residual-certified \texttt{v6.1 fp64}, \texttt{true\_rel\_res} = $5.58\!\times\!10^{-11}$, \texttt{hit\_cap=False}), whereas Fixed trades lower 120\,h error for mixed GW6 and shorter survival ($714\!\to\!486$\,h).}
+\caption{\textbf{$64\!\times\!128$ 7-Way Gate \& Single-Seed Depth Ablation ($k\!=\!1 \to 2$, Seed 42).} Matched \texttt{aux}=0.25 $\to$ pure $k\!=\!8$ schedule. Moving $k\!=\!1\!\to\!2$ lowers 1\,h/24\,h error for both variants, cuts Learned GW6 by 27.5\% and extends Learned survival ($564\!\to\!804$\,h, 120\,h $0.3487\!\to\!0.3492$) at $+1.4$\,ms ($13.6\times$ faster than residual-certified \texttt{v6.1 fp64}, \texttt{true\_rel\_res} = $5.58\!\times\!10^{-11}$, \texttt{hit\_cap=False}), whereas Fixed slightly worsens 120\,h ($0.3460\!\to\!0.3460$, $+2.6\!\times\!10^{-5}$), GW6, and survival ($714\!\to\!486$\,h). At $k\!=\!2$, Intervention~A leak beyond $90^\circ$ is $1.96$--$5.22\!\times\!10^{-4}$ (exact $0.0$ beyond $135^\circ$).}
 \label{tab:swe64_depth}
 \vspace{2pt}
 \setlength{\tabcolsep}{2.6pt}

@@ -377,7 +377,7 @@ LakeV2GPUBundle ready in 4.5s | forcing_ch=14 static_dim=26 support_dim=30
   dz=np.diff(z);g=-np.diff(t)/dz
 
 === 5-FOLD FAIR 3-SEED OOF: Abl_wo_DiffeoHead (steps=5000, bs=2048, lr=0.002) ===
-/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/lowering.py:2412: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+<python_env> UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
   warnings.warn(
   [Abl_wo_DiffeoHead_f0_s13] DONE in 203.6s | best_val=2.6319
   [Abl_wo_DiffeoHead_f1_s13] DONE in 192.1s | best_val=2.6795

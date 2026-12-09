@@ -3,7 +3,7 @@
 === STAGE 4 V2 SUITE: LOCO_EUROPE (tr=9626 | va=2330 | te=1253) ===
 ============================================================
 LakeV2GPUBundle ready in 4.5s | forcing_ch=14 static_dim=26 support_dim=30
-/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/lowering.py:2412: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+<python_env> UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
   warnings.warn(
   [loco_europe_CoReNO_s13] DONE in 220.8s | best_val=2.5148
   [loco_europe_CoReNO_s29] DONE in 334.0s | best_val=2.5853
