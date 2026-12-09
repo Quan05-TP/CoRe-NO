@@ -1,0 +1,39 @@
+\begin{table}[ht]
+\centering
+\caption{\textbf{Per-Seed Breakdown on $128\!\times\!256$ Spherical SWE (Seeds 42, 43, 44).} Reports individual 24\,h / 120\,h relative $L_2$ error, 1{,}460\,h survival (h), OOD Galewsky-family 24\,h error (explicitly flagging non-finite seeds), OOD gravity-wave 6\,h error, 24\,h $30^\circ$N transport error, max 120\,h mass drift, and $>90^\circ$ compact/dipole leak (m$^2$/s$^2$).}
+\label{tab:app_swe128_perseed}
+\vspace{2pt}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Seed} & \textbf{24h} & \textbf{120h} & \textbf{Surv} & \textbf{Gal24} & \textbf{GW6} & \textbf{Tr30} & \textbf{Mass Drift} & \textbf{Cmp / Dip $>90^\circ$} \\
+\midrule
+SFNO (Unconstr.) & 42 & 0.0987 & 0.6472 & 796 & 6.42 & 0.3468 & 0.1088 & $2.17\!\times\!10^{-4}$ & 0.00 / 0.000 \\
+SFNO (Unconstr.) & 43 & 0.1053 & 0.6090 & 1377 & 7.85 & 0.3514 & 0.1852 & $1.89\!\times\!10^{-4}$ & 0.00 / 0.000 \\
+SFNO (Unconstr.) & 44 & 0.1062 & 0.6109 & 1405 & 4.97 & 0.3577 & 0.2046 & $2.43\!\times\!10^{-4}$ & 0.00 / 0.000 \\
+\midrule
+MeanFix & 42 & 0.1005 & 0.6072 & 1460 & 8.65 & 0.3327 & 0.2542 & $2.33\!\times\!10^{-9}$ & 2.54 / 0.000 \\
+MeanFix & 43 & 0.0852 & 0.6369 & 1290 & 5.43 & 0.5223 & 0.1006 & $1.99\!\times\!10^{-9}$ & 2.54 / 0.000 \\
+MeanFix & 44 & 0.0937 & 0.5504 & 811 & 11.69 & 0.3300 & 0.1555 & $3.94\!\times\!10^{-9}$ & 2.54 / 0.000 \\
+\midrule
+ProbConserv & 42 & 0.0943 & 0.7377 & 441 & 13.72 & 0.3597 & 0.1392 & $3.65\!\times\!10^{-9}$ & 5.20 / 0.000 \\
+ProbConserv & 43 & 0.0818 & 0.5612 & 492 & NaN & 0.3432 & 0.1723 & $2.58\!\times\!10^{-9}$ & 4.09 / 0.000 \\
+ProbConserv & 44 & 0.0960 & 0.6142 & 1296 & 5.70 & 0.4201 & 0.1816 & $2.44\!\times\!10^{-9}$ & 5.33 / 0.000 \\
+\midrule
+Direct-FV+FCT$^*$ & 42 & 0.0622 & 0.3556 & 1146 & $8.0e+04$ & 0.1848 & 0.0544 & $3.85\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+Direct-FV+FCT$^*$ & 43 & 0.0680 & 0.4829 & 435 & 96.61 & 0.1721 & 0.0718 & $3.33\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+Direct-FV+FCT$^*$ & 44 & 0.0702 & 0.4067 & 498 & $7.8e+10$ & 0.1788 & 0.0705 & $2.50\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+\midrule
+v6.1 $H(\mathrm{div})$ fp64 & 42 & 0.0772 & 0.5203 & 644 & 20.97 & 0.3149 & 0.1862 & $4.14\!\times\!10^{-9}$ & 1.37 / 0.257 \\
+\midrule
+\textbf{LSFC-Fixed} & 42 & 0.0784 & 0.4708 & 375 & 27.14 & 0.2375 & 0.1282 & $2.18\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+\textbf{LSFC-Fixed} & 43 & 0.0874 & 0.4625 & 416 & NaN & 0.3174 & 0.1310 & $4.01\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+\textbf{LSFC-Fixed} & 44 & 0.0867 & 0.5361 & 475 & 16.21 & 0.2193 & 0.1791 & $1.91\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+\midrule
+\textbf{LSFC-Learned} & 42 & 0.0774 & 0.4893 & 464 & 11.44 & 0.2690 & 0.0762 & $3.13\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+\textbf{LSFC-Learned} & 43 & 0.0851 & 0.5134 & 515 & 55.18 & 0.2510 & 0.1262 & $2.79\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+\textbf{LSFC-Learned} & 44 & 0.0796 & 0.5458 & 1002 & 26.05 & 0.2553 & 0.1438 & $2.52\!\times\!10^{-9}$ & 0.00 / 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

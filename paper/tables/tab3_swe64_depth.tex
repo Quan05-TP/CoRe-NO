@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{\textbf{$64\!\times\!128$ 7-Way Apples-to-Apples Gate \& Depth Ablation ($k\!=\!1 \to 2$, Seed 42).} Matched \texttt{aux}=0.25 $\to$ pure $k\!=\!8$ protocol. Increasing depth from $k\!=\!1$ to $k\!=\!2$ strictly lowers 1h/10h/24h error, cuts GW6 error by 27.5\% for LSFC-Learned, boosts 1{,}460\,h stability ($564\!\to\!804$\,h), and keeps $>90^\circ$ leak at exact 0.00 at $+1.4$\,ms cost ($13.6\times$ faster than \texttt{v6.1 fp64}, whose \texttt{true\_rel\_res}$\,=\,5.58\!\times\!10^{-11}$, \texttt{hit\_cap=False}).}
+\label{tab:swe64_depth}
+\vspace{2pt}
+\setlength{\tabcolsep}{2.6pt}
+\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model ($64\!\times\!128$)} & \textbf{1h} & \textbf{24h} & \textbf{120h} & \textbf{GW6} & \textbf{Tr30} & \textbf{Lat.} \\
+\midrule
+SFNO (Unconstr.) & 0.0198 & 0.0983 & 0.8473 & 0.2203 & 0.1243 & 2.7 \\
++ MeanFix & 0.0190 & 0.0867 & 0.3259 & 0.1819 & 0.1294 & 2.8 \\
++ ProbConserv & 0.0190 & 0.0843 & 0.3527 & 0.1839 & 0.1912 & 3.0 \\
++ Direct-FV+FCT & 0.0293 & 0.1203 & 0.5025 & 0.1816 & 0.0953 & 4.9 \\
++ v6.1 fp64 (520 it.) & 0.0186 & 0.0850 & 0.3508 & 0.1560 & 0.1746 & 146.0 \\
+\midrule
+\textbf{+ LSFC-Fixed ($k\!=\!1$)} & 0.0213 & 0.0899 & 0.3460 & 0.1268 & 0.1246 & 8.4 \\
+\textbf{+ LSFC-Learned ($k\!=\!1$)} & 0.0196 & 0.0897 & 0.3487 & 0.1978 & 0.2022 & 9.4 \\
+\midrule
+\textbf{+ LSFC-Fixed ($k\!=\!2$)} & 0.0196 & 0.0866 & 0.3460 & 0.1645 & 0.1069 & 9.8 \\
+\textbf{+ LSFC-Learned ($k\!=\!2$)} & 0.0187 & 0.0863 & 0.3492 & 0.1434 & 0.1798 & 10.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

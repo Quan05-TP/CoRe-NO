@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Benchmark \textcircled{1}: $128\!\times\!256$ Rotating Spherical Shallow-Water Equations (3 paired seeds 42/43/44, mean$\pm$std).} All neural models share the identical SFNO backbone ($\sim$21.2M params, \texttt{embed\_dim}=128) and two-stage training protocol (Stage-1 \texttt{aux}=0.25 $\to$ Stage-2 pure $k\!=\!8$ rollout). \textbf{Surv} is mean stable rollout length out of 1{,}460\,h; \textbf{Gal24} is OOD Galewsky-jet 24\,h error (finite seeds); \textbf{GW6} is OOD gravity-wave 6\,h error; \textbf{Tr30$^\circ$N} is 24\,h meridional mass-transport error; \textbf{$>90^\circ$ Leak} is antipodal perturbation response (m$^2$/s$^2$); \textbf{Lat.} is idle-GPU $b\!=\!1$ p50 latency (Eager / \texttt{torch.compile}, Seed 42). Bold marks the best 3-seed conservative model excluding $^*$Direct-FV+FCT (exact global spectral Hodge potential $-\Delta_{\mathbb{S}^2}^{-1}$), which wins smooth ID error but suffers 3/3 catastrophic OOD Galewsky blowup ($96.6$--$7.8\!\times\!10^{10}$). $^\dagger$Seed 42 end-to-end trained global \texttt{fp64} PCG ($1000$ iters, \texttt{true\_rel\_res}$\,=\,2.97\!\times\!10^{-9}$).}
+\label{tab:swe128}
+\vspace{2pt}
+\setlength{\tabcolsep}{1.8pt}
+\scriptsize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{1h} $\downarrow$ & \textbf{10h} $\downarrow$ & \textbf{24h} $\downarrow$ & \textbf{120h} $\downarrow$ & \textbf{Surv} $\uparrow$ & \textbf{Gal24} $\downarrow$ & \textbf{GW6} $\downarrow$ & \textbf{Tr30} $\downarrow$ & \textbf{Leak / Lat.(ms)} \\
+\midrule
+Persistence (no dyn.) & 0.8951 & 1.2466 & 1.6205 & 3.0103 & -- & 0.360 & 1.3032 & 1.0420 & -- / -- \\
+Coarse SWE ($64\!\times\!128$) & 0.6075 & 0.7375 & 0.7567 & 0.7180 & -- & 0.018 & 0.0044 & 0.1712 & -- / 54.5 \\
+\midrule
+SFNO (Unconstrained) & 0.0162{\tiny$\pm$0.0003} & 0.0559{\tiny$\pm$0.0007} & 0.1034{\tiny$\pm$0.0033} & 0.6223{\tiny$\pm$0.0176} & 1193{\tiny$\pm$281} & 6.4 (3/3) & 0.3520{\tiny$\pm$0.0045} & 0.1662{\tiny$\pm$0.0413} & 0.00 / 2.7/2.2 \\
++ MeanFix & 0.0141{\tiny$\pm$0.0005} & 0.0472{\tiny$\pm$0.0017} & 0.0931{\tiny$\pm$0.0063} & 0.5982{\tiny$\pm$0.0359} & 1187{\tiny$\pm$275} & 8.6 (3/3) & 0.3950{\tiny$\pm$0.0901} & 0.1701{\tiny$\pm$0.0636} & 2.54 / 2.6/2.2 \\
++ ProbConserv & 0.0142{\tiny$\pm$0.0008} & 0.0483{\tiny$\pm$0.0028} & 0.0907{\tiny$\pm$0.0063} & 0.6377{\tiny$\pm$0.0739} & 743{\tiny$\pm$392} & 9.7 (2/3) & 0.3743{\tiny$\pm$0.0331} & 0.1644{\tiny$\pm$0.0182} & 4.87 / 2.8/2.3 \\
++ Direct-FV+FCT$^*$ & 0.0122{\tiny$\pm$0.0002} & 0.0377{\tiny$\pm$0.0010} & 0.0668{\tiny$\pm$0.0034} & 0.4151{\tiny$\pm$0.0523} & 693{\tiny$\pm$321} & Blowup (97--$10^{10}$) & 0.1786{\tiny$\pm$0.0052} & 0.0656{\tiny$\pm$0.0079} & 0.00 / 4.6/3.2 \\
++ v6.1 $H(\mathrm{div})$ fp64$^\dagger$ & 0.0131 & 0.0433 & 0.0772 & 0.5203 & 644 & 21.0 & 0.3149 & 0.1862 & 1.37 / 227.3/-- \\
+\midrule
+\textbf{+ LSFC-Fixed ($k\!=\!1$)} & 0.0134{\tiny$\pm$0.0002} & 0.0450{\tiny$\pm$0.0010} & 0.0841{\tiny$\pm$0.0041} & \textbf{0.4898{\tiny$\pm$0.0329}} & 422{\tiny$\pm$41} & 21.7 (2/3) & \textbf{0.2581{\tiny$\pm$0.0426}} & 0.1461{\tiny$\pm$0.0234} & \textbf{0.00} / 8.8/6.0 \\
+\textbf{+ LSFC-Learned ($k\!=\!1$)} & 0.0134{\tiny$\pm$0.0001} & 0.0444{\tiny$\pm$0.0015} & \textbf{0.0807{\tiny$\pm$0.0032}} & 0.5162{\tiny$\pm$0.0232} & 660{\tiny$\pm$243} & 30.9 (3/3) & \textbf{0.2584{\tiny$\pm$0.0077}} & \textbf{0.1154{\tiny$\pm$0.0286}} & \textbf{0.00} / 9.6/6.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\caption{\textbf{Checkpoint-Matched Idle-GPU Latency, VRAM, \& Parity Profile on $128\!\times\!256$ SWE (RTX 5090, Seed 42).} Measured identically in \texttt{eval()} mode on an idle GPU with CUDA event timing (\texttt{profile\_compiled\_swe.py}). Speedup is relative to residual-certified \texttt{v6.1 H(div) fp64} ($227.31$\,ms Eager $b\!=\!1$, \texttt{iters}=1000, \texttt{hit\_cap=True}, \texttt{true\_rel\_res\_max}=$2.97\!\times\!10^{-9}$).}
+\label{tab:app_latency}
+\vspace{2pt}
+\setlength{\tabcolsep}{4.0pt}
+\scriptsize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Params} & \textbf{Eager $b\!=\!1$ (p50/p95)} & \textbf{Comp. $b\!=\!1$ (p50)} & \textbf{Speedup vs v6.1} & \textbf{Eager / Comp. $b\!=\!8$} & \textbf{VRAM (MB)} & \textbf{Comp. Parity} \\
+\midrule
+SFNO (Unconstrained) & 21.24M & 2.66 / 2.74\,ms & 2.20\,ms & 85.4$\times$ / \textbf{103.5$\times$} & 24.9 / 24.4\,ms & 1288 & 0.0011 \\
+SFNO + MeanFix & 21.24M & 2.63 / 4.56\,ms & 2.23\,ms & 86.4$\times$ / \textbf{101.8$\times$} & 24.9 / 24.5\,ms & 1403 & 0.0012 \\
+SFNO + ProbConserv & 21.24M & 2.77 / 2.81\,ms & 2.28\,ms & 82.2$\times$ / \textbf{99.9$\times$} & 25.1 / 24.7\,ms & 1402 & 0.0012 \\
+SFNO + Direct-FV+FCT & 21.25M & 4.63 / 4.68\,ms & 3.19\,ms & 49.1$\times$ / \textbf{71.3$\times$} & 31.4 / 27.0\,ms & 1436 & 0.0437 \\
+SFNO + v6.1 $H(\mathrm{div})$ fp64 & 21.25M & 227.31 / 232.12\,ms & N/A & 1.0$\times$ / -- & 252.2 / N/A & 1491 & -- \\
+\textbf{LSFC-Fixed ($k\!=\!1$)} & 21.25M & 8.83 / 8.89\,ms & 6.02\,ms & 25.7$\times$ / \textbf{37.7$\times$} & 99.9 / 74.7\,ms & 1495 & 0.0092 \\
+\textbf{LSFC-Learned ($k\!=\!1$)} & 21.26M & 9.60 / 10.01\,ms & 6.56\,ms & 23.7$\times$ / \textbf{34.6$\times$} & 100.0 / 88.6\,ms & 1554 & 0.0059 \\
+\bottomrule
+\end{tabular}
+\end{table}

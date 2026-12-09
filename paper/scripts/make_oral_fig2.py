@@ -146,7 +146,7 @@ def build_fig2():
         "direct_fv_fct": (5, -2),
         "lsfc_fixed":    (7, -6),
         "lsfc_learned":  (6, 5),
-        "v61_hdiv_fp64": (-70, 11),
+        "v61_hdiv_fp64": (-50, 12),
     }
     short_p = {
         "unconstrained": "SFNO",
