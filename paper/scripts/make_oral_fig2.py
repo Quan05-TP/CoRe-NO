@@ -80,15 +80,15 @@ def build_fig2():
     ax.set_yscale("log")
     ax.set_xticks(x_pos)
     ax.set_xticklabels(horizons)
-    ax.set_ylim(8.5e-3, 4.4)
+    ax.set_ylim(8.5e-3, 5.2)
     ax.set_xlabel("Forecast lead time")
     ax.set_ylabel("Spherical Relative $L_2$ Error")
     ax.set_title("(a) 128×256 SWE Skill (3-Seed)", fontweight="bold", fontsize=8.0, pad=5)
     ax.grid(True, which="major", ls=":", lw=0.6, alpha=0.55)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper center", frameon=True, framealpha=0.95, ncol=2, fontsize=5.0,
-              borderpad=0.22, handlelength=1.15, handletextpad=0.35, columnspacing=0.55, labelspacing=0.22)
+    ax.legend(loc="upper center", frameon=True, framealpha=0.95, ncol=2, fontsize=5.5,
+              borderpad=0.20, handlelength=1.05, handletextpad=0.30, columnspacing=0.45, labelspacing=0.18)
 
     # ------------------------------------------------------------------
     # Panel (b): Grouped Physical Bars (GW6, Tr30N_24) + Teleportation text callout
@@ -123,16 +123,16 @@ def build_fig2():
 
     ax.set_xticks(xi)
     ax.set_xticklabels(short_names, fontsize=6.5)
-    ax.set_ylim(0, 0.72)
+    ax.set_ylim(0, 0.80)
     ax.set_ylabel("Relative Error (lower = better)")
     ax.set_title("(b) Wave, 30°N Flux & >90° Leak", fontweight="bold", fontsize=8.0, pad=5)
     ax.grid(True, axis="y", ls=":", lw=0.6, alpha=0.55)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=5.6, borderpad=0.22, labelspacing=0.2)
-    ax.text(0.98, 0.765, "Labels: >90° leak (m²/s²)",
+    ax.text(0.98, 0.785, "Reconcil. >90° leak (m²/s²)",
             transform=ax.transAxes, ha="right", va="top", fontsize=5.5, color="#334155",
-            bbox=dict(boxstyle="round,pad=0.2", fc="#F8FAFC", ec="#CBD5E1", lw=0.6))
+            bbox=dict(boxstyle="round,pad=0.18", fc="#F8FAFC", ec="#CBD5E1", lw=0.6))
 
     # ------------------------------------------------------------------
     # Panel (c): Checkpoint-Matched Pareto (Idle-GPU b=1 ms vs 120h Error, Seed 42)
@@ -155,7 +155,7 @@ def build_fig2():
         "direct_fv_fct": "Direct-FV* (OOD blowup)",
         "lsfc_fixed":    "LSFC-Fixed",
         "lsfc_learned":  "LSFC-Learn",
-        "v61_hdiv_fp64": "v6.1 fp64\n(227 ms, res 3e-9)",
+        "v61_hdiv_fp64": "v6.1 fp64\n(227 ms, cap 1k it.)",
     }
 
     for mode in s42_order:

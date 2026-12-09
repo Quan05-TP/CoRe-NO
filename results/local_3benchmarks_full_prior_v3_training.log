@@ -53,4 +53,4 @@
     ProbConserv_FullPriorLearnedMean seed 47 trained and evaluated
   ProbConserv_FullPriorLearnedMean (176.6s) | ID 1s=0.0661±0.0018 (ens=0.0618) Front=0.0274 ColF1=0.959 EvF1=0.994 | OOD 1s=0.4456±0.0182 (ens=0.3924) Front=0.1333 ColF1=0.772
 
-=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 27.09 min -> D:\Gemini project\core_no_icml\results\local_3benchmarks_full_prior_v3_report.json ===
+=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 27.09 min -> <repo_root>\results\local_3benchmarks_full_prior_v3_report.json ===

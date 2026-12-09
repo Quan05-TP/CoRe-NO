@@ -1330,14 +1330,19 @@ def zalesak_box_limit_mesh(
         P_minus.scatter_add_(1, u_exp, pos_j)
         P_minus.scatter_add_(1, v_exp, neg_j)
 
-    R_plus = torch.ones((B_sz, mesh.n_v), device=dev, dtype=dt)
-    R_minus = torch.ones((B_sz, mesh.n_v), device=dev, dtype=dt)
+    ones = torch.ones((B_sz, mesh.n_v), device=dev, dtype=dt)
+    R_plus = ones
+    R_minus = ones
     if u_max is not None:
         Q_plus = (w * (float(u_max) - b_flat)).clamp_min(0.0)
-        R_plus = torch.where(P_plus > eps, (Q_plus / P_plus.clamp_min(eps)).clamp(0.0, 1.0), R_plus)
+        lim_p = P_plus > Q_plus
+        safe_Pp = torch.where(lim_p, P_plus, ones)
+        R_plus = torch.where(lim_p, (Q_plus / safe_Pp).clamp(0.0, 1.0), ones)
     if u_min is not None:
         Q_minus = (w * (b_flat - float(u_min))).clamp_min(0.0)
-        R_minus = torch.where(P_minus > eps, (Q_minus / P_minus.clamp_min(eps)).clamp(0.0, 1.0), R_minus)
+        lim_m = P_minus > Q_minus
+        safe_Pm = torch.where(lim_m, P_minus, ones)
+        R_minus = torch.where(lim_m, (Q_minus / safe_Pm).clamp(0.0, 1.0), ones)
 
     # Edge-wise symmetric limiter factor:
     # If j_e >= 0 (flows u -> v): bounded by min(R_minus[u], R_plus[v])

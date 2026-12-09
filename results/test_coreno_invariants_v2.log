@@ -25,7 +25,7 @@
   Mamba_MultiTask        | params=  690.8K | loss=1.2361 | OK
   DeepONet               | params=  711.3K | loss=1.2151 | OK
   FNO1D                  | params= 1019.5K | loss=1.3200 | OK
-D:\anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<python_env>\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   warnings.warn(
   PatchTST               | params=  628.1K | loss=1.3071 | OK
   PGNN_PhysLoss          | params=  673.7K | loss=2.8082 | OK

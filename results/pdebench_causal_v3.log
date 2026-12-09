@@ -32,7 +32,7 @@
   Mamba_MultiTask        | params=  690.8K | loss=1.3479 | OK
   DeepONet               | params=  711.3K | loss=1.3402 | OK
   FNO1D                  | params= 1019.5K | loss=1.3848 | OK
-/root/autodl-tmp/core_no_icml/core_no/models.py:823: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   PatchTST               | params=  628.1K | loss=1.3466 | OK
   PGNN_PhysLoss          | params=  673.7K | loss=2.8633 | OK
@@ -69,7 +69,7 @@ Committed nested prior compat_1125
   [SYNTAX OK] stage5_cluster_bootstrap_v2.py
   [PASS] Exact Lon-Shift + Z_2 Hemisphere Reflection Invariance: max_diff = 0.0e+00 (shape=(200, 24))
   [PASS] 2.5-deg Cell Cluster Bootstrap: n_clusters=25 delta=-0.1484 CI=[-0.1549, -0.1419]
-/root/autodl-tmp/core_no_icml/core_no/models.py:823: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   [PASS] All LakeV2 model shapes (14-ch met, 26-dim inv static, 30-dim support) forward+backward OK!
 === ALL LAKE V3 LOCAL SMOKE TESTS PASSED 100%! ===
@@ -95,7 +95,7 @@ diffsorp Abl_wo_OrthoProj {'id': 0.0053, 'ood_init_tail': 0.0064, 'ood_time_extr
 diffsorp Localized_FNO_PriorResidual {'id': 0.0099, 'ood_init_tail': 0.0159, 'ood_time_extrap': 0.0131, 'ood_joint': 0.0208}
 diffsorp APHYNITY_FullPrior {'id': 0.009, 'ood_init_tail': 0.0147, 'ood_time_extrap': 0.01, 'ood_joint': 0.0177}
 diffsorp ProbConserv_FullPriorLearnedMean {'id': 0.0066, 'ood_init_tail': 0.0124, 'ood_time_extrap': 0.0104, 'ood_joint': 0.0169}
-/root/autodl-tmp/core_no_icml/core_no/models.py:823: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
 diffsorp PatchTST {'id': 0.023, 'ood_init_tail': 0.0299, 'ood_time_extrap': 0.0266, 'ood_joint': 0.0295}
 diffsorp Mamba_MultiTask {'id': 0.0108, 'ood_init_tail': 0.0278, 'ood_time_extrap': 0.0176, 'ood_joint': 0.0239}

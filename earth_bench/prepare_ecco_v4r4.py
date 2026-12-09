@@ -11,15 +11,15 @@ Zero-Login Public Reproducible Source (Path 2-NAS, Default) + Optional PO.DAAC P
 
 Preregistered Benchmark Protocol (frozen BEFORE seeing held-out 2017 test results):
   - Domain: Stitched Tile 10 + Tile 2 cropped to rows [1:89], cols [12:140] (88 x 128 grid,
-    lat [11.4N, 71.4N], lon [-119.5W, +11.5E]), covering the ENTIRE coast-to-coast North Atlantic
-    (Florida to Morocco at 26.5N RAPID-MOCHA, Gulf Stream, Labrador Sea, Subpolar Gyre) PLUS
-    land-separated basins (Eastern Pacific across Central America, Western Mediterranean) for a
-    real-Earth multi-basin zero-leakage test.
+    lat [11.44N, 71.41N], lon [-119.35W, +12.54E], wet lon [-116.59W, +12.54E]), covering the
+    coast-to-coast North Atlantic (Florida to Morocco at 26.5N RAPID-MOCHA, Gulf Stream, Labrador Sea,
+    Subpolar Gyre) PLUS land-separated ocean basins (263-cell Eastern Pacific across Central America
+    and 3 small Canadian Arctic channels totaling 61 cells) for a real-Earth multi-basin test.
   - Exact Closed Daily Finite-Volume Heat Budget on EVERY wet cell i:
       (H_i(t_{d+1}) - H_i(t_d)) / dt
         == -(1 / rA_i) * div_int(F_true(t_d)) + TFLUX_i(t_d) + F_open_bdry_i(t_d)   [W / m^2]
     where F_open_bdry_i is non-zero ONLY on the outer box rim (rows 0, 87 or cols 0, 127) and
-    verified to close to ~1.1e-4 (0.011%, residual dominated by static geothermal Q_geo ~ 0.1 W/m^2).
+    verified to close to ~0.024-0.027% median relative RMS (unmodeled residual e.g. geothermal/truncation).
   - Strict Temporal Splits (zero window leakage across year boundaries, full 4-season coverage):
       Train: 2014-2015 | Val: 2016 | Held-Out Test: 2017.
   - Preregistered Interior Cross-Section:
@@ -28,10 +28,10 @@ Preregistered Benchmark Protocol (frozen BEFORE seeing held-out 2017 test result
 
 Usage:
   1. Quick 1-day closure verification (zero login):
-       python -m earth_bench.prepare_ecco_v4r4 --mode nas-verify --out-dir /autodl-fs/data/core_no_oral/ecco_natl
+       python -m earth_bench.prepare_ecco_v4r4 --mode nas-verify --out-dir data/ecco_natl
   2. Build resumable per-year shards & merge:
-       python -m earth_bench.prepare_ecco_v4r4 --mode nas-build --out-dir /autodl-fs/data/core_no_oral/ecco_natl --years 2014,2015 --workers 6
-       python -m earth_bench.prepare_ecco_v4r4 --mode nas-merge --out-dir /autodl-fs/data/core_no_oral/ecco_natl --years 2014,2015,2016,2017
+       python -m earth_bench.prepare_ecco_v4r4 --mode nas-build --out-dir data/ecco_natl --years 2014,2015 --workers 6
+       python -m earth_bench.prepare_ecco_v4r4 --mode nas-merge --out-dir data/ecco_natl --years 2014,2015,2016,2017
 """
 from __future__ import annotations
 
@@ -152,11 +152,20 @@ def ensure_stitched_grid(grid_dir: Path) -> Dict[str, np.ndarray]:
     # On Tile 2: western face length = DYG, center spacing = DXC; southern face length = DXG, spacing = DYC.
     # On Tile 10 (rotated 90 CCW: row=89-i, col=j):
     #   western face of (r,c) is native southern face (j-1->j): face length = DXG10, spacing = DYC10!
-    #   southern face of (r,c) is native eastern/northern face: face length = DYG10, spacing = DXC10!
+    #   southern face of (r,c) (for r>=1) is the northern face of (r-1,c) == native western face of (j=c, i=90-r):
+    #   face length = _rot10(DYG10)[r-1, c], center spacing = _rot10(DXC10)[r-1, c] (matches Fy_10 shift)!
     dyG_w_full = np.concatenate([_rot10(g10["DXG"].values), g2["DYG"].values], axis=-1).astype(np.float64)
     dxC_w_full = np.concatenate([_rot10(g10["DYC"].values), g2["DXC"].values], axis=-1).astype(np.float64)
-    dxG_s_full = np.concatenate([_rot10(g10["DYG"].values), g2["DXG"].values], axis=-1).astype(np.float64)
-    dyC_s_full = np.concatenate([_rot10(g10["DXC"].values), g2["DYC"].values], axis=-1).astype(np.float64)
+    dxG_s_10_n = _rot10(g10["DYG"].values)
+    dyC_s_10_n = _rot10(g10["DXC"].values)
+    dxG_s_10 = np.empty_like(dxG_s_10_n)
+    dyC_s_10 = np.empty_like(dyC_s_10_n)
+    dxG_s_10[1:, :] = dxG_s_10_n[:-1, :]
+    dxG_s_10[0, :] = dxG_s_10_n[0, :]
+    dyC_s_10[1:, :] = dyC_s_10_n[:-1, :]
+    dyC_s_10[0, :] = dyC_s_10_n[0, :]
+    dxG_s_full = np.concatenate([dxG_s_10, g2["DXG"].values], axis=-1).astype(np.float64)
+    dyC_s_full = np.concatenate([dyC_s_10, g2["DYC"].values], axis=-1).astype(np.float64)
     g10.close()
     g2.close()
 
@@ -478,7 +487,7 @@ def build_year_shard(
     scratch_dir = out_dir / f"tmp_dl_{year}"
     scratch_dir.mkdir(parents=True, exist_ok=True)
 
-    # Calendar days in `year` PLUS Jan 1 of `year+1` (snapshot only, to close Dec 31!)
+    # Calendar days strictly within `year` (ZERO cross-year snapshots or targets!)
     d0 = datetime.date(year, 1, 1)
     d1 = datetime.date(year + 1, 1, 1)
     all_dates: List[Tuple[datetime.date, bool]] = []
@@ -486,13 +495,11 @@ def build_year_shard(
     while cur < d1:
         all_dates.append((cur, True))
         cur += datetime.timedelta(days=1)
-    if year < 2017:
-        all_dates.append((d1, False))
 
     # Query available folders once so we never waste time on known missing days!
     avail_snap = _list_available_doys("nctiles_daily_snapshots/THETA", year)
     avail_flux = _list_available_doys("nctiles_daily/TFLUX", year)
-    avail_snap_next = _list_available_doys("nctiles_daily_snapshots/THETA", year + 1) if year < 2017 else set()
+    avail_snap_next: set = set()
 
     tasks: List[Tuple[datetime.date, bool]] = []
     for dt_obj, need_flx in all_dates:
@@ -564,7 +571,7 @@ def build_year_shard(
         r1 = records[idx + 1]
         d_cur = datetime.date.fromisoformat(r0["date"])
         d_nxt = datetime.date.fromisoformat(r1["date"])
-        if d_cur.year != year or (d_nxt - d_cur).days != 1 or not r0.get("has_flux", False):
+        if d_cur.year != year or d_nxt.year != year or (d_nxt - d_cur).days != 1 or not r0.get("has_flux", False):
             continue
         Fx_arr[idx] = r0["Fx_int"]
         Fy_arr[idx] = r0["Fy_int"]
@@ -589,11 +596,16 @@ def build_year_shard(
         else:
             print(f"  [WARN {year}] Day {r0['date']} closure_rel_rms={rep['closure_rel_rms']:.4e} >= 1e-2 (excluded)", flush=True)
 
+    fin_closures = closure_rel[np.isfinite(closure_rel)]
     valid_closures = closure_rel[valid_step]
     summary = {
         "year": year,
         "n_snapshots": N,
+        "n_candidate_transitions": int(len(fin_closures)),
         "n_valid_transitions": int(valid_step.sum()),
+        "n_excluded_by_closure_gate": int(len(fin_closures) - int(valid_step.sum())),
+        "pre_gate_closure_rel_rms_median": float(np.median(fin_closures)) if len(fin_closures) else float("nan"),
+        "pre_gate_closure_rel_rms_max": float(np.max(fin_closures)) if len(fin_closures) else float("nan"),
         "closure_rel_rms_median": float(np.median(valid_closures)) if len(valid_closures) else float("nan"),
         "closure_rel_rms_max": float(np.max(valid_closures)) if len(valid_closures) else float("nan"),
         "Q_rapid_265_mean_PW": float(Q265_arr[valid_step].mean()) if valid_step.any() else float("nan"),

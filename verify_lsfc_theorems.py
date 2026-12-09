@@ -81,7 +81,8 @@ def verify_theorem1_conservation() -> Dict[str, float]:
     sig_eff = torch.exp(torch.randn(3, N_v, dtype=torch.float64) * 0.5)
     ds = torch.exp(torch.randn(3, N_e, dtype=torch.float64) * 0.5) * mesh_s2.edge_hodge.unsqueeze(0)
 
-    max_s2_err = 0.0
+    max_s2_mass_err = 0.0
+    max_s2_div_err = 0.0
     for k in (1, 2, 4):
         yu, yj = subspace_flux_correct(
             xu, xj, mesh_s2, part_s2, sig_eff, ds, rand_bases,
@@ -89,8 +90,11 @@ def verify_theorem1_conservation() -> Dict[str, float]:
         )
         mass = (mesh_s2.w.unsqueeze(0) * yu).sum(dim=-1).abs().max().item()
         div_err = (yu - mesh_s2.div_B(yj)).abs().max().item()
-        max_s2_err = max(max_s2_err, float(mass), float(div_err))
-    rep["s2_max_mass_and_div_err_fp64"] = max_s2_err
+        max_s2_mass_err = max(max_s2_mass_err, float(mass))
+        max_s2_div_err = max(max_s2_div_err, float(div_err))
+    rep["s2_max_mass_err_fp64"] = max_s2_mass_err
+    rep["s2_max_div_err_fp64"] = max_s2_div_err
+    rep["s2_max_mass_and_div_err_fp64"] = max(max_s2_mass_err, max_s2_div_err)
 
     # 1B: 2-basin disconnected ocean grid (12 x 20 with 1-cell continental wall at col 9)
     wet = torch.ones(12, 20, dtype=torch.float64)
@@ -115,7 +119,7 @@ def verify_theorem1_conservation() -> Dict[str, float]:
     east_err = float((mesh_oc.w[m_east.reshape(-1)] * yu_o[:, m_east.reshape(-1)]).sum(dim=-1).abs().max().item())
     rep["two_basin_west_mass_err_fp64"] = west_err
     rep["two_basin_east_mass_err_fp64"] = east_err
-    rep["pass"] = bool(max(max_s2_err, west_err, east_err) < 1e-13)
+    rep["pass"] = bool(max(rep["s2_max_mass_and_div_err_fp64"], west_err, east_err) < 1e-13)
     return rep
 
 
@@ -230,17 +234,57 @@ def verify_theorem3_contraction_and_convergence() -> Dict[str, object]:
     e_init = _joint_energy(u0_prior, xj, xu, xj, mesh.w, sig_eff, ds)
     d_init = _joint_dist(u0_prior, xj, u_star, j_star, mesh.w, sig_eff, ds)
 
-    # 3A: Rank-6 subspace monotone energy descent (k = 1, 2, 4, 8, 16)
+    # 3A: Deployed hybrid Schwarz+Edge operator E_code = F* (I - H_elem)^2 F (alpha=0.85, rank-6 fixed basis):
+    # Verify (i) exact G-self-adjointness and 0 <=_G E_code <=_G I, (ii) monotone energy descent,
+    # AND (iii) strict geometric convergence to global exact v6.1 solution y* even with compact rank-6 patches!
+    def _apply_E_code(zu_in: torch.Tensor, zj_in: torch.Tensor) -> tuple:
+        # For anchor_prior=False and k=1, y1 = (I - E_code) z => E_code z = z - y1!
+        yu1, yj1 = subspace_flux_correct(
+            zu_in, zj_in, mesh, part, sig_eff, ds, bases_r6,
+            k_passes=1, alpha=0.85, sweep_mode="schwarz", anchor_prior=False, solve_gram_fp64=True,
+        )
+        return zu_in - yu1, zj_in - yj1
+
+    def _g_inner(u1, j1, u2, j2) -> float:
+        val = (mesh.w.unsqueeze(0) * u1 * u2 / sig_eff).sum() + (j1 * j2 / ds).sum()
+        return float(val.item())
+
+    z1_u = torch.randn(1, N_v, dtype=torch.float64)
+    z1_j = torch.randn(1, N_e, dtype=torch.float64) * 1e-2
+    z2_u = torch.randn(1, N_v, dtype=torch.float64)
+    z2_j = torch.randn(1, N_e, dtype=torch.float64) * 1e-2
+    ez1_u, ez1_j = _apply_E_code(z1_u, z1_j)
+    ez2_u, ez2_j = _apply_E_code(z2_u, z2_j)
+    sym_lhs = _g_inner(z1_u, z1_j, ez2_u, ez2_j)
+    sym_rhs = _g_inner(ez1_u, ez1_j, z2_u, z2_j)
+    sym_rel_err = abs(sym_lhs - sym_rhs) / max(abs(sym_lhs), abs(sym_rhs), 1e-30)
+    rayleigh = _g_inner(z1_u, z1_j, ez1_u, ez1_j) / max(_g_inner(z1_u, z1_j, z1_u, z1_j), 1e-30)
+
+    # Confirm alpha in (0, 1) discrete-switch equivalence in Schwarz mode (0.25 === 0.85)
+    yu_a25, yj_a25 = subspace_flux_correct(
+        xu, xj, mesh, part, sig_eff, ds, bases_r6,
+        k_passes=1, alpha=0.25, sweep_mode="schwarz", anchor_prior=True, solve_gram_fp64=True,
+    )
+    yu_a85, yj_a85 = subspace_flux_correct(
+        xu, xj, mesh, part, sig_eff, ds, bases_r6,
+        k_passes=1, alpha=0.85, sweep_mode="schwarz", anchor_prior=True, solve_gram_fp64=True,
+    )
+    alpha_switch_diff = float(max((yu_a25 - yu_a85).abs().max().item(), (yj_a25 - yj_a85).abs().max().item()))
+
+    r6_ks = [1, 2, 4, 8, 16, 32, 64]
     e_r6 = [e_init]
-    for k in (1, 2, 4, 8, 16):
+    d_r6 = [d_init]
+    for k in r6_ks:
         yu, yj = subspace_flux_correct(
             xu, xj, mesh, part, sig_eff, ds, bases_r6,
             k_passes=k, alpha=0.85, sweep_mode="schwarz", anchor_prior=True, solve_gram_fp64=True,
         )
         e_r6.append(_joint_energy(yu, yj, xu, xj, mesh.w, sig_eff, ds))
+        d_r6.append(_joint_dist(yu, yj, u_star, j_star, mesh.w, sig_eff, ds))
     r6_monotone = all(e_r6[i + 1] <= e_r6[i] + 1e-12 for i in range(len(e_r6) - 1))
+    r6_rel_dist_k64 = d_r6[-1] / max(d_init, 1e-30)
 
-    # 3B: Full patch-spanning Schwarz sweeps -> geometric convergence to exact global v6.1 y*!
+    # 3B: Full patch-spanning Schwarz sweeps (alpha=1.0, identity patch basis) -> fast geometric convergence to y*!
     k_list = [1, 2, 4, 8, 16, 32, 64]
     e_full = [e_init]
     d_full = [d_init]
@@ -257,13 +301,27 @@ def verify_theorem3_contraction_and_convergence() -> Dict[str, object]:
     return {
         "energy_init": e_init,
         "energy_v61_exact_star": e_star,
-        "rank6_energies_k0_1_2_4_8_16": e_r6,
+        "hybrid_E_G_symmetry_rel_err": sym_rel_err,
+        "hybrid_E_rayleigh_quotient": rayleigh,
+        "schwarz_alpha_025_vs_085_max_diff": alpha_switch_diff,
+        "rank6_energies_k0_1_2_4_8_16": e_r6[:6],
+        "rank6_hybrid_energies_k0_to_64": e_r6,
+        "rank6_hybrid_G_dist_to_v61_star": d_r6,
+        "rank6_hybrid_rel_dist_at_k64": r6_rel_dist_k64,
         "rank6_monotone_descent": r6_monotone,
         "full_patch_energies_k0_to_64": e_full,
         "full_patch_G_dist_to_v61_star": d_full,
         "full_patch_rel_dist_at_k64": rel_dist_k64,
         "full_monotone_descent": full_monotone,
-        "pass": bool(r6_monotone and full_monotone and rel_dist_k64 < 1e-4),
+        "pass": bool(
+            sym_rel_err < 1e-12
+            and -1e-12 <= rayleigh <= 1.0 + 1e-12
+            and alpha_switch_diff == 0.0
+            and r6_monotone
+            and r6_rel_dist_k64 < 5e-2
+            and full_monotone
+            and rel_dist_k64 < 1e-4
+        ),
     }
 
 
@@ -296,6 +354,14 @@ def verify_theorem4_post_limiter_fct() -> Dict[str, float]:
     east = torch.zeros(12, 20, dtype=torch.bool); east[:, 10:] = True
     barrier_fct_leak = float((u_lim2 - u_lim)[:, east.reshape(-1)].abs().max().item())
 
+    # Exact zero-headroom sub-epsilon edge-case test (2x2 mesh, w=1/4, u_base=0, u_min=0, single edge flux=1e-31)
+    mesh_tiny = build_rect_mesh(2, 2, periodic_x=False, periodic_y=False, dtype=torch.float64)
+    u_base_tiny = torch.zeros(1, mesh_tiny.n_v, dtype=torch.float64)
+    j_tiny = torch.zeros(1, mesh_tiny.n_e, dtype=torch.float64)
+    j_tiny[0, 0] = 1e-31
+    u_lim_tiny, _, _ = zalesak_box_limit_mesh(u_base_tiny, j_tiny, mesh_tiny, u_min=0.0, u_max=None)
+    tiny_min_u = float(u_lim_tiny.min().item())
+
     return {
         "min_u_before_fct": min_u_unlim,
         "min_u_after_fct": min_u_lim,
@@ -303,7 +369,8 @@ def verify_theorem4_post_limiter_fct() -> Dict[str, float]:
         "post_fct_mass_err_fp64": mass_err,
         "post_fct_cross_barrier_leak": barrier_fct_leak,
         "fct_active_edge_frac": float((alpha_e < 1.0 - 1e-9).double().mean().item()),
-        "pass": bool(min_u_lim >= 0.5 - 1e-12 and mass_err < 1e-14 and barrier_fct_leak == 0.0),
+        "zero_headroom_1e31_min_u": tiny_min_u,
+        "pass": bool(min_u_lim >= 0.5 - 1e-12 and mass_err < 1e-14 and barrier_fct_leak == 0.0 and tiny_min_u >= 0.0),
     }
 
 
@@ -329,7 +396,16 @@ def verify_theorem5_gradcheck() -> Dict[str, object]:
         return yu.square().sum() + 0.5 * yj.square().sum()
 
     ok = torch.autograd.gradcheck(fn, (xu, xj, log_sig, log_ds, b0), eps=1e-6, atol=1e-5, rtol=1e-4)
-    return {"gradcheck_fp64_pass": bool(ok), "pass": bool(ok)}
+    return {
+        "gradcheck_fp64_pass": bool(ok),
+        "mesh_shape": [6, 6],
+        "n_colors": len(part.colors),
+        "rank": 4,
+        "pre_fct": True,
+        "atol": 1e-5,
+        "rtol": 1e-4,
+        "pass": bool(ok),
+    }
 
 
 def main():

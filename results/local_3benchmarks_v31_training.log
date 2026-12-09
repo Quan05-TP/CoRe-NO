@@ -101,4 +101,4 @@
     Abl_StaticDistGate seed 47 trained and evaluated
   Abl_StaticDistGate   (114.7s) | ID 1s=0.0699±0.0014 (ens=0.0657) Front=0.0321 ColF1=0.972 EvF1=0.994 | OOD 1s=0.4087±0.0144 (ens=0.4054) Front=0.1684 ColF1=0.803
 
-=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 41.5 min -> D:\Gemini project\core_no_icml\results\local_3benchmarks_subset_v31_report.json ===
+=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 41.5 min -> <repo_root>\results\local_3benchmarks_subset_v31_report.json ===

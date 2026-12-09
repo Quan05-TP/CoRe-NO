@@ -1,18 +1,20 @@
-"""Mechanical Zero-Drift Consistency Auditor for the ICML 2026 Oral Submission (LSFC-NO).
+r"""Strictly Read-Only Zero-Drift Consistency Auditor for the ICML 2026 Oral Submission (LSFC-NO).
 
-Verifies:
-  1. Independent fp64 verification of Theorems 1-5 (`results/lsfc_theorem_verification_report.json`: all_pass == True).
-  2. Exact byte-for-byte regeneration parity of all 6 LaTeX tables against verified JSONs on disk.
-  3. Zero pending stubs (when --strict-ecco is set, verifies full 3-seed ECCO v4r4 JSONs + Fig 3 PDF exist).
-  4. Double-blind hygiene and zero negative \\vspace in `paper/main.tex`.
-  5. Exact 8-page ICML main body in `paper/main.pdf` (Impact Statement / References start on page 9)
-     and zero undefined citations/references or severe Overfull \\hbox (> 2.0 pt) in `paper/main.log`.
+NEVER writes or mutates any file during auditing. Verifies:
+  1. Independent fp64 verification of Theorems 1-5 (`results/lsfc_theorem_verification_report.json`).
+  2. Exact raw byte-for-byte parity (`read_bytes() == fresh.encode('utf-8')`) of all 6 LaTeX tables
+     using `write=False` in `generate_oral_tables.py`.
+  3. Strict ECCO manifest, split-date, checkpoint-hash, and 263-cell Pacific mask checks (`--strict-ecco`).
+  4. Prose, operator-equation, and Figure-1 panel correspondence checks in `paper/main.tex`.
+  5. Double-blind hygiene across `paper/main.tex` AND all tracked text files (`git ls-files`).
+  6. Exact 8-page ICML main body in `paper/main.pdf` and clean XeLaTeX log (`Overfull \hbox <= 2.0 pt`).
 """
 from __future__ import annotations
 
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -21,8 +23,20 @@ sys.path.insert(0, str(ROOT / "paper" / "scripts"))
 import generate_oral_tables as gen
 
 
+def _check_split_dates(split_man: dict, label: str, errors: list) -> None:
+    tr = split_man["train"]
+    va = split_man["val"]
+    te = split_man["test"]
+    if tr["target_date_max"] > "2015-12-31":
+        errors.append(f"{label}: train target leaks past 2015 ({tr['target_date_max']})")
+    if va["input_date_min"] < "2016-01-01" or va["target_date_max"] > "2016-12-31":
+        errors.append(f"{label}: val dates cross year boundary ({va['input_date_min']}..{va['target_date_max']})")
+    if te["input_date_min"] < "2017-01-01" or te["target_date_max"] > "2017-12-31":
+        errors.append(f"{label}: test dates cross year boundary ({te['input_date_min']}..{te['target_date_max']})")
+
+
 def audit(strict_ecco: bool = False) -> bool:
-    errors = []
+    errors: list[str] = []
 
     # 1. Theorems 1-5 fp64 report
     thm_p = ROOT / "results" / "lsfc_theorem_verification_report.json"
@@ -41,8 +55,16 @@ def audit(strict_ecco: bool = False) -> bool:
         ):
             if not rep.get(k, {}).get("pass", False):
                 errors.append(f"{k} did not pass in fp64 report")
+        t3 = rep.get("theorem3_contraction_and_v61_convergence", {})
+        if t3.get("hybrid_E_G_symmetry_rel_err", 1.0) >= 1e-12:
+            errors.append("Theorem 3 hybrid_E_G_symmetry_rel_err >= 1e-12")
+        if t3.get("rank6_hybrid_rel_dist_at_k64", 1.0) >= 5e-2:
+            errors.append("Theorem 3 rank6_hybrid_rel_dist_at_k64 >= 5e-2")
+        t4 = rep.get("theorem4_post_limiter_fct", {})
+        if t4.get("zero_headroom_1e31_min_u", -1.0) < 0.0:
+            errors.append("Theorem 4 zero_headroom_1e31_min_u < 0.0")
 
-    # 2. Exact LaTeX table parity with verified JSONs on disk
+    # 2. Strictly READ-ONLY byte-for-byte LaTeX table parity with verified JSONs on disk
     tab_dir = ROOT / "paper" / "tables"
     builders = {
         "tab1_swe_128x256.tex": gen.build_tab1_swe128,
@@ -57,28 +79,71 @@ def audit(strict_ecco: bool = False) -> bool:
         if not p.exists():
             errors.append(f"Missing generated table {fname}")
             continue
-        on_disk = p.read_text(encoding="utf-8")
-        fresh = fn()
-        if on_disk != fresh:
-            errors.append(f"Drift detected in {fname}: disk contents differ from JSON-generated table")
-        if strict_ecco and fname == "tab2_ecco_natl.tex" and "PENDING_ECCO_DATA" in on_disk:
+        on_disk_bytes = p.read_bytes()
+        try:
+            fresh_bytes = fn(write=False).encode("utf-8")
+        except Exception as exc:
+            errors.append(f"Failed to regenerate {fname} in memory: {exc}")
+            continue
+        if on_disk_bytes != fresh_bytes:
+            errors.append(f"Byte-level drift detected in {fname}: disk bytes differ from JSON-generated table")
+        if strict_ecco and fname == "tab2_ecco_natl.tex" and b"PENDING_ECCO_DATA" in on_disk_bytes:
             errors.append("tab2_ecco_natl.tex still contains PENDING_ECCO_DATA placeholder")
 
-    # 3. Strict ECCO 3-seed + Figure 3 completeness check
+    # 3. Strict ECCO manifest, split dates, checkpoint SHA-256, and 263-cell Pacific mask checks
     if strict_ecco:
         decco = ROOT / "results" / "ecco_natl_v4r4"
-        if not (decco / "ecco_baselines_2017.json").exists():
+        man_p = decco / "ecco_split_closure_manifest.json"
+        if not man_p.exists():
+            errors.append("Missing results/ecco_natl_v4r4/ecco_split_closure_manifest.json")
+        else:
+            man = json.loads(man_p.read_text(encoding="utf-8"))
+            _check_split_dates(man["splits"], "manifest", errors)
+            if man["grid"]["n_pacific_intervention_cells"] != 263:
+                errors.append(f"Expected 263 Pacific cells in manifest, got {man['grid']['n_pacific_intervention_cells']}")
+            for yr in ("2014", "2015", "2016", "2017"):
+                if man["annual_closure_and_transport"][yr]["n_excluded_by_1pct_closure_gate"] != 0:
+                    errors.append(f"Year {yr} had non-zero closure gate exclusions")
+
+        base_p = decco / "ecco_baselines_2017.json"
+        if not base_p.exists():
             errors.append("Missing results/ecco_natl_v4r4/ecco_baselines_2017.json")
-        for mode in ("unconstrained", "mean_fix", "probconserv", "direct_fv_fct", "lsfc_fixed", "lsfc_learned"):
-            for s in (42, 43, 44):
-                if not (decco / f"res_ecco_{mode}_s{s}.json").exists():
-                    errors.append(f"Missing ECCO JSON res_ecco_{mode}_s{s}.json")
-        if not (decco / "res_ecco_v61_hdiv_fp64_s42.json").exists():
-            errors.append("Missing ECCO JSON res_ecco_v61_hdiv_fp64_s42.json")
+        else:
+            base = json.loads(base_p.read_text(encoding="utf-8"))
+            if "split_manifest" not in base:
+                errors.append("ecco_baselines_2017.json missing split_manifest")
+            else:
+                _check_split_dates(base["split_manifest"], "ecco_baselines_2017", errors)
+
+        ecco_files = [
+            f"res_ecco_{mode}_s{s}.json"
+            for mode in ("unconstrained", "mean_fix", "probconserv", "direct_fv_fct", "lsfc_fixed", "lsfc_learned")
+            for s in (42, 43, 44)
+        ] + ["res_ecco_v61_hdiv_fp64_s42.json"]
+        for fn in ecco_files:
+            fp = decco / fn
+            if not fp.exists():
+                errors.append(f"Missing ECCO JSON {fn}")
+                continue
+            rec = json.loads(fp.read_text(encoding="utf-8"))
+            sha = rec.get("ckpt_sha256", "")
+            if not (isinstance(sha, str) and len(sha) == 64 and all(c in "0123456789abcdef" for c in sha)):
+                errors.append(f"{fn} missing valid 64-hex ckpt_sha256")
+            if "split_manifest" not in rec:
+                errors.append(f"{fn} missing split_manifest")
+            else:
+                _check_split_dates(rec["split_manifest"], fn, errors)
+            cb = rec["eval_test_2017"]["continental_barrier_test"]
+            if cb.get("n_pacific_cells") != 263:
+                errors.append(f"{fn}: expected n_pacific_cells=263, got {cb.get('n_pacific_cells')}")
+            if rec["mode"] in ("lsfc_fixed", "lsfc_learned"):
+                if cb["atlantic_leak_max_GJ_m2"] != 0.0 or cb["intra_atl_trop_to_subpolar_max_GJ_m2"] != 0.0:
+                    errors.append(f"{fn}: non-zero LSFC Intervention A leak")
+
         if not (ROOT / "paper" / "figures" / "fig3_ecco_natl_rapid.pdf").exists():
             errors.append("Missing paper/figures/fig3_ecco_natl_rapid.pdf")
 
-    # 4. Double-blind & layout hygiene on paper/main.tex
+    # 4. Prose, operator-equation, Figure 1 correspondence, and double-blind checks in paper/main.tex
     tex_p = ROOT / "paper" / "main.tex"
     tex = tex_p.read_text(encoding="utf-8")
     tex_nocomment = "\n".join(re.sub(r"(?<!\\)%.*$", "", ln) for ln in tex.splitlines())
@@ -86,13 +151,49 @@ def audit(strict_ecco: bool = False) -> bool:
         errors.append("Negative \\vspace hack detected in paper/main.tex")
     if re.search(r"\\usepackage\[[^\]]*(accepted|preprint)[^\]]*\]\{icml2026\}", tex_nocomment):
         errors.append("Non-double-blind icml2026 option detected in paper/main.tex")
-    for forbidden in ("github.com/", "C:\\Users", "D:\\Gemini", "seetacloud", "autodl"):
-        if forbidden.lower() in tex_nocomment.lower():
-            errors.append(f"Forbidden identifying string '{forbidden}' in paper/main.tex")
-    if strict_ecco and "Figure 3 placeholder" in tex and not (ROOT / "paper" / "figures" / "fig3_ecco_natl_rapid.pdf").exists():
-        errors.append("Figure 3 PDF missing for main.tex")
+    if "H_{\\mathrm{elem}}" not in tex_nocomment:
+        errors.append("paper/main.tex missing exact implemented hybrid operator H_{\\mathrm{elem}}")
+    if "Intervention~A" not in tex_nocomment or "Intervention~B" not in tex_nocomment:
+        errors.append("paper/main.tex must explicitly distinguish Intervention~A and Intervention~B")
+    if "0.2649" in tex_nocomment:
+        errors.append("Stale SWE s42 GW6 typo 0.2649 found in paper/main.tex (exact value is 0.2690)")
+    if "31.4" in tex_nocomment and "4.74" in tex_nocomment:
+        errors.append("Unsupported VRAM claim (31.4 -> 4.74 GB) still in paper/main.tex")
+    # Figure 1 caption must match rendered panels: (a) prior trade-offs, (b) LSFC-NO architecture, (c) fp64 contraction
+    m_fig1 = re.search(r"\\label\{fig:paradigm\}", tex_nocomment)
+    if m_fig1:
+        fig1_ctx = tex_nocomment[max(0, m_fig1.start() - 1800) : m_fig1.start()]
+        if "(\\textbf{a})" not in fig1_ctx or "(\\textbf{b})" not in fig1_ctx or "(\\textbf{c})" not in fig1_ctx:
+            errors.append("Figure 1 caption missing (a)/(b)/(c) panel labels")
+        if "causality cone" in fig1_ctx.lower() or "propagation cone" in fig1_ctx.lower():
+            errors.append("Figure 1 caption still claims phantom causality/propagation-cone panel")
 
-    # 5. Compiled PDF exact 8-page main body + log audit
+    # 5. Repo-wide hygiene scan across ALL tracked text files (not just main.tex!)
+    global_forbidden = ("github.com/", "c:\\users", "d:\\gemini", "d:\\anaconda", "seetacloud")
+    oral_forbidden = ("autodl-tmp", "/autodl-fs")
+    try:
+        tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files"], text=True).splitlines()
+    except Exception:
+        tracked = ["paper/main.tex"]
+    for rel in tracked:
+        if rel in ("scripts/audit_oral_consistency.py", "scripts/audit_paper_consistency.py"):
+            continue
+        p = ROOT / rel
+        if not p.exists() or p.suffix.lower() in (".pdf", ".png", ".jpg", ".jpeg", ".npz", ".pt", ".pyc"):
+            continue
+        try:
+            txt = p.read_text(encoding="utf-8", errors="ignore").lower()
+        except Exception:
+            continue
+        for tok in global_forbidden:
+            if tok in txt:
+                errors.append(f"Forbidden workstation/identifying token '{tok}' in tracked file {rel}")
+        if rel.startswith(("paper/", "core_no/", "earth_bench/", "results/")):
+            for tok in oral_forbidden:
+                if tok in txt:
+                    errors.append(f"Forbidden server-path token '{tok}' in tracked file {rel}")
+
+    # 6. Compiled PDF exact 8-page main body + clean XeLaTeX log
     pdf_p = ROOT / "paper" / "main.pdf"
     log_p = ROOT / "paper" / "main.log"
     if not pdf_p.exists():
@@ -123,7 +224,7 @@ def audit(strict_ecco: bool = False) -> bool:
         for e in errors:
             print("  -", e)
         return False
-    print(f"AUDIT PASSED (strict_ecco={strict_ecco}): zero drift, 5/5 fp64 theorems, 6/6 table parity, exact 8-page main body, clean log!")
+    print(f"READ-ONLY AUDIT PASSED (strict_ecco={strict_ecco}): 0 bytes written, 5/5 fp64 theorems, 6/6 byte-exact tables, exact 8-page main body, clean hygiene & log!")
     return True
 
 

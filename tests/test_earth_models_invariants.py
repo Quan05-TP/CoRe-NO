@@ -192,3 +192,30 @@ def test_ecco_continental_barrier_and_section_divergence():
                 assert torch.allclose(q_flux, q_stor, atol=1e-5), f"{mode} Gauss section mismatch: {(q_flux - q_stor).abs().max()}"
 
 
+def test_ecco_strict_same_year_split_guard():
+    """Verify _strict_same_year_valid rejects cross-year targets like 2015-12-31->2016-01-01."""
+    from earth_bench.ecco_natl import _strict_same_year_valid
+
+    sh = {
+        "dates": ["2015-12-29", "2015-12-30", "2015-12-31", "2016-01-01"],
+        "valid_step": torch.tensor([True, True, True, False]),
+    }
+    strict = _strict_same_year_valid(sh, 2015)
+    assert strict.tolist() == [True, True, False, False]
+
+
+def test_zalesak_zero_headroom_sub_epsilon_admissibility():
+    """Verify exact Zalesak box admissibility even for flux=1e-31 when Q_minus=0."""
+    from core_no.subspace_flux import build_rect_mesh, zalesak_box_limit_mesh
+
+    mesh = build_rect_mesh(2, 2, periodic_x=False, periodic_y=False, dtype=torch.float64)
+    u_base = torch.zeros(1, mesh.n_v, dtype=torch.float64)
+    j = torch.zeros(1, mesh.n_e, dtype=torch.float64)
+    j[0, 0] = 1e-31
+    u_lim, j_lim, alpha_e = zalesak_box_limit_mesh(u_base, j, mesh, u_min=0.0, u_max=None)
+    assert float(u_lim.min().item()) >= 0.0
+    assert float(alpha_e[0, 0].item()) == 0.0
+    assert float(j_lim.abs().max().item()) == 0.0
+
+
+

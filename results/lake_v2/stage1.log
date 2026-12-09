@@ -20,13 +20,13 @@
   [pde_v5_f4] step 21/40 | huber=1.6862 (best=1.6612) | c1=1.06 b_Ri=1.01 c_sw=1.00 | 149.6s
   [pde_v5_f4] step 40/40 | huber=1.7126 (best=1.5322) | c1=1.19 b_Ri=0.99 c_sw=0.98 | 284.3s
   Simulated 2,639 lakes (1,150,961 obs) in 159.6s
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
 
 === STAGE 1 V2: 5-FOLD CROSS-FITTED PDE_CLASSICAL (40 STEPS, lr=0.06) ===
@@ -50,13 +50,13 @@
   [pde_classical_f4] step 21/40 | huber=1.7810 (best=1.7341) | c1=0.85 b_Ri=0.97 c_sw=1.00 | 116.7s
   [pde_classical_f4] step 40/40 | huber=1.8405 (best=1.6513) | c1=0.85 b_Ri=0.97 c_sw=1.00 | 221.5s
   Simulated 2,639 lakes (1,150,961 obs) in 120.6s
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [PDEv5_loco_europe] step  1/40 | huber=2.1735 (best=2.1735) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.4s
   [PDEv5_loco_europe] step 21/40 | huber=1.6140 (best=1.6140) | c1=0.93 b_Ri=1.04 c_sw=1.00 | 149.6s
@@ -66,16 +66,16 @@
   [PDEv5_loco_southhem] step 21/40 | huber=1.7474 (best=1.5541) | c1=0.91 b_Ri=1.08 c_sw=1.01 | 149.3s
   [PDEv5_loco_southhem] step 40/40 | huber=1.5511 (best=1.5511) | c1=0.96 b_Ri=1.09 c_sw=0.98 | 282.6s
   Simulated 13,209 lakes (5,623,690 obs) in 362.7s
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [PDEv5_compat_1125] step  1/40 | huber=1.8915 (best=1.8915) | c1=0.90 b_Ri=0.95 c_sw=0.87 | 7.2s
   [PDEv5_compat_1125] step 21/40 | huber=1.5485 (best=1.4953) | c1=0.89 b_Ri=1.02 c_sw=1.02 | 147.3s
   [PDEv5_compat_1125] step 40/40 | huber=1.5914 (best=1.3213) | c1=0.94 b_Ri=1.01 c_sw=1.02 | 282.5s
   Simulated 13,209 lakes (5,623,690 obs) in 356.6s
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
 === STAGE 1 V2 COMPLETE in 98.21 min ===

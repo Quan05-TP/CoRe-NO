@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{\textbf{$64\!\times\!128$ 7-Way Apples-to-Apples Gate \& Depth Ablation ($k\!=\!1 \to 2$, Seed 42).} Matched \texttt{aux}=0.25 $\to$ pure $k\!=\!8$ protocol. Increasing depth from $k\!=\!1$ to $k\!=\!2$ strictly lowers 1h/10h/24h error, cuts GW6 error by 27.5\% for LSFC-Learned, boosts 1{,}460\,h stability ($564\!\to\!804$\,h), and keeps $>90^\circ$ leak at exact 0.00 at $+1.4$\,ms cost ($13.6\times$ faster than \texttt{v6.1 fp64}, whose \texttt{true\_rel\_res}$\,=\,5.58\!\times\!10^{-11}$, \texttt{hit\_cap=False}).}
+\caption{\textbf{$64\!\times\!128$ 7-Way Gate \& Single-Seed Depth Ablation ($k\!=\!1 \to 2$, Seed 42).} Matched \texttt{aux}=0.25 $\to$ pure $k\!=\!8$ schedule. Moving $k\!=\!1\!\to\!2$ lowers 1\,h/24\,h error for both variants, cuts Learned GW6 by 27.5\% and extends Learned survival ($564\!\to\!804$\,h, 120\,h slightly up) at $+1.4$\,ms ($13.6\times$ faster than residual-certified \texttt{v6.1 fp64}, \texttt{true\_rel\_res} = $5.58\!\times\!10^{-11}$, \texttt{hit\_cap=False}), whereas Fixed trades lower 120\,h error for mixed GW6 and shorter survival ($714\!\to\!486$\,h).}
 \label{tab:swe64_depth}
 \vspace{2pt}
 \setlength{\tabcolsep}{2.6pt}

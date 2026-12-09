@@ -149,4 +149,4 @@
     Localized_FNO seed 47 trained and evaluated
   Localized_FNO        ( 9.6s) | ID 1s=0.2849±0.0056 (ens=0.2824) Front=0.1337 ColF1=0.750 EvF1=0.914 | OOD 1s=0.9300±0.0836 (ens=0.9237) Front=0.2058 ColF1=0.697
 
-=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 6.9 min -> D:\Gemini project\core_no_icml\results\local_3benchmarks_v3_report.json ===
+=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 6.9 min -> <repo_root>\results\local_3benchmarks_v3_report.json ===

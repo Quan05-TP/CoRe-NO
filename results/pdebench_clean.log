@@ -1,4 +1,4 @@
-[PDEBench-1D-DiffSorp] Loading /root/autodl-tmp/core_no_pdebench/data/1D_diff-sorp_NA_NA.h5 ...
+[PDEBench-1D-DiffSorp] Loading <work_dir> ...
   Loaded shape=(1600, 101, 64) | t=[0.0..500.0] | range=[0.000, 1.000]
   Cross-Fitted misspecified Linear Fickian D_eff = 1.65269e-04 (train RMSE=0.0383)
 
@@ -18,7 +18,7 @@
   DeepONet               (90.2s) | ID 1s=0.00100+-0.00000 ens=0.00090 Front=0.0214 | OOD 1s=0.00810+-0.00095 ens=0.00800 Front=0.0402 ColF1=0.000
   TCN_MultiTask          (117.1s) | ID 1s=0.00147+-0.00006 ens=0.00120 Front=0.0165 | OOD 1s=0.00897+-0.00084 ens=0.00860 Front=0.0309 ColF1=0.000
   Mamba_MultiTask        (203.1s) | ID 1s=0.00147+-0.00006 ens=0.00130 Front=0.0175 | OOD 1s=0.00933+-0.00110 ens=0.00910 Front=0.0309 ColF1=0.000
-/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   PatchTST               (136.6s) | ID 1s=0.00210+-0.00070 ens=0.00170 Front=0.0105 | OOD 1s=0.00737+-0.00126 ens=0.00670 Front=0.0296 ColF1=0.000
   PGNN_PhysLoss          (123.1s) | ID 1s=0.00147+-0.00006 ens=0.00130 Front=0.0165 | OOD 1s=0.00890+-0.00052 ens=0.00860 Front=0.0323 ColF1=0.000
@@ -45,4 +45,4 @@
   PatchTST               (137.8s) | ID 1s=0.06150+-0.00200 ens=0.05850 Front=0.0913 | OOD 1s=0.15397+-0.00534 ens=0.14880 Front=0.1763 ColF1=0.666
   PGNN_PhysLoss          (121.3s) | ID 1s=0.06317+-0.00351 ens=0.06120 Front=0.1062 | OOD 1s=0.17060+-0.01250 ens=0.16400 Front=0.1783 ColF1=0.713
 
-=== ALL OFFICIAL PDEBENCH BENCHMARKS COMPLETE in 73.46 min -> /root/autodl-tmp/core_no_pdebench/results/official_pdebench_icml_report.json ===
+=== ALL OFFICIAL PDEBENCH BENCHMARKS COMPLETE in 73.46 min -> <work_dir> ===

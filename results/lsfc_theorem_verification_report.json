@@ -1,5 +1,7 @@
 {
   "theorem1_conservation": {
+    "s2_max_mass_err_fp64": 2.7755575615628914e-17,
+    "s2_max_div_err_fp64": 0.0,
     "s2_max_mass_and_div_err_fp64": 2.7755575615628914e-17,
     "two_basin_west_mass_err_fp64": 2.0816681711721685e-17,
     "two_basin_east_mass_err_fp64": 8.673617379884035e-18,
@@ -17,6 +19,9 @@
   "theorem3_contraction_and_v61_convergence": {
     "energy_init": 211.60942608355498,
     "energy_v61_exact_star": 10.839145684393955,
+    "hybrid_E_G_symmetry_rel_err": 2.525025127231327e-16,
+    "hybrid_E_rayleigh_quotient": 0.7169002217809495,
+    "schwarz_alpha_025_vs_085_max_diff": 0.0,
     "rank6_energies_k0_1_2_4_8_16": [
       211.60942608355498,
       23.963266306619765,
@@ -25,6 +30,27 @@
       12.34185862564561,
       11.406787157431214
     ],
+    "rank6_hybrid_energies_k0_to_64": [
+      211.60942608355498,
+      23.963266306619765,
+      16.31201982369198,
+      13.770111934497775,
+      12.34185862564561,
+      11.406787157431214,
+      10.967950813794022,
+      10.857822011459609
+    ],
+    "rank6_hybrid_G_dist_to_v61_star": [
+      20.038477007954526,
+      5.1233037431379795,
+      3.3084359263247105,
+      2.4211428087181552,
+      1.7336164173493822,
+      1.06549657253063,
+      0.5075532078512934,
+      0.19326834746359017
+    ],
+    "rank6_hybrid_rel_dist_at_k64": 0.009644862101389734,
     "rank6_monotone_descent": true,
     "full_patch_energies_k0_to_64": [
       211.60942608355498,
@@ -57,10 +83,20 @@
     "post_fct_mass_err_fp64": 0.0,
     "post_fct_cross_barrier_leak": 0.0,
     "fct_active_edge_frac": 0.9963680387409201,
+    "zero_headroom_1e31_min_u": 0.0,
     "pass": true
   },
   "theorem5_autodiff_gradcheck": {
     "gradcheck_fp64_pass": true,
+    "mesh_shape": [
+      6,
+      6
+    ],
+    "n_colors": 6,
+    "rank": 4,
+    "pre_fct": true,
+    "atol": 1e-05,
+    "rtol": 0.0001,
     "pass": true
   },
   "all_pass": true

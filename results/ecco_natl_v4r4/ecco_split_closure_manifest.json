@@ -1,0 +1,714 @@
+{
+  "grid": {
+    "shape": [
+      88,
+      128
+    ],
+    "n_wet_cells": 6528,
+    "n_atlantic_cells": 6204,
+    "n_pacific_intervention_cells": 263,
+    "lat_range_deg": [
+      11.43858506250699,
+      71.409157802796
+    ],
+    "lon_range_all_deg": [
+      -119.35205101497091,
+      12.535766919449257
+    ],
+    "lon_range_wet_deg": [
+      -116.59081458419901,
+      12.535766919449257
+    ],
+    "tile10_tile2_seam_max_abs_lat_diff_deg": 0.0,
+    "tile10_tile2_seam_closure_rel_rms_median": 0.00022965979988563188,
+    "tile10_tile2_seam_closure_rel_rms_max": 0.0003939838209661532,
+    "tile10_south_hodge_alignment_max_rel_change": 0.05566472105359649,
+    "wet_components": [
+      {
+        "component_id": 1,
+        "n_cells": 263,
+        "lat_min": 11.43858506250699,
+        "lat_max": 29.24015766253398,
+        "lon_min": -115.50000000000001,
+        "lon_max": -86.50000000000001,
+        "is_atlantic": false
+      },
+      {
+        "component_id": 2,
+        "n_cells": 6204,
+        "lat_min": 11.43858506250699,
+        "lat_max": 71.409157802796,
+        "lon_min": -97.50000000000001,
+        "lon_max": 12.535766919449257,
+        "is_atlantic": true
+      },
+      {
+        "component_id": 3,
+        "n_cells": 26,
+        "lat_min": 67.77975796006798,
+        "lat_max": 71.32150109868134,
+        "lon_min": -92.19622098022691,
+        "lon_max": -85.82947176150935,
+        "is_atlantic": false
+      },
+      {
+        "component_id": 4,
+        "n_cells": 30,
+        "lat_min": 68.09472010661568,
+        "lat_max": 71.02725726450122,
+        "lon_min": -102.84181735281688,
+        "lon_max": -96.59980991689757,
+        "is_atlantic": false
+      },
+      {
+        "component_id": 5,
+        "n_cells": 5,
+        "lat_min": 68.68603393218791,
+        "lat_max": 69.23537798291501,
+        "lon_min": -116.59081458419901,
+        "lon_max": -113.96138218787905,
+        "is_atlantic": false
+      }
+    ]
+  },
+  "annual_closure_and_transport": {
+    "2014": {
+      "n_snapshots_raw_shard": 333,
+      "n_candidate_same_year_transitions": 308,
+      "n_valid_same_year_transitions": 308,
+      "n_excluded_by_1pct_closure_gate": 0,
+      "n_cross_year_transitions_dropped": 1,
+      "pre_gate_closure_rel_rms_median": 0.00024454611823080676,
+      "pre_gate_closure_rel_rms_max": 0.0003605838050177624,
+      "post_gate_closure_rel_rms_median": 0.00024454611823080676,
+      "post_gate_closure_rel_rms_max": 0.0003605838050177624,
+      "Q_rapid_265_mean_PW": 0.8004557496455699,
+      "Q_rapid_265_std_PW": 0.3129316893302967
+    },
+    "2015": {
+      "n_snapshots_raw_shard": 356,
+      "n_candidate_same_year_transitions": 338,
+      "n_valid_same_year_transitions": 338,
+      "n_excluded_by_1pct_closure_gate": 0,
+      "n_cross_year_transitions_dropped": 1,
+      "pre_gate_closure_rel_rms_median": 0.00024859149640078847,
+      "pre_gate_closure_rel_rms_max": 0.0003991900424158205,
+      "post_gate_closure_rel_rms_median": 0.00024859149640078847,
+      "post_gate_closure_rel_rms_max": 0.0003991900424158205,
+      "Q_rapid_265_mean_PW": 0.8573859167814166,
+      "Q_rapid_265_std_PW": 0.34152176804442397
+    },
+    "2016": {
+      "n_snapshots_raw_shard": 342,
+      "n_candidate_same_year_transitions": 321,
+      "n_valid_same_year_transitions": 321,
+      "n_excluded_by_1pct_closure_gate": 0,
+      "n_cross_year_transitions_dropped": 0,
+      "pre_gate_closure_rel_rms_median": 0.0002508194423320554,
+      "pre_gate_closure_rel_rms_max": 0.00035213550282800965,
+      "post_gate_closure_rel_rms_median": 0.0002508194423320554,
+      "post_gate_closure_rel_rms_max": 0.00035213550282800965,
+      "Q_rapid_265_mean_PW": 0.8293513128442862,
+      "Q_rapid_265_std_PW": 0.3694477109865688
+    },
+    "2017": {
+      "n_snapshots_raw_shard": 234,
+      "n_candidate_same_year_transitions": 222,
+      "n_valid_same_year_transitions": 222,
+      "n_excluded_by_1pct_closure_gate": 0,
+      "n_cross_year_transitions_dropped": 0,
+      "pre_gate_closure_rel_rms_median": 0.00027331088410876257,
+      "pre_gate_closure_rel_rms_max": 0.00036195766162586796,
+      "post_gate_closure_rel_rms_median": 0.00027331088410876257,
+      "post_gate_closure_rel_rms_max": 0.00036195766162586796,
+      "Q_rapid_265_mean_PW": 0.8309680282014932,
+      "Q_rapid_265_std_PW": 0.30500536778358317
+    }
+  },
+  "splits": {
+    "train": {
+      "years": [
+        2014,
+        2015
+      ],
+      "n_segments": 39,
+      "n_transitions": 646,
+      "input_date_min": "2014-01-01",
+      "input_date_max": "2015-12-30",
+      "target_date_min": "2014-01-02",
+      "target_date_max": "2015-12-31",
+      "segments": [
+        {
+          "year": 2014,
+          "n_transitions": 11,
+          "input_start": "2014-01-01",
+          "input_end": "2014-01-11",
+          "target_start": "2014-01-02",
+          "target_end": "2014-01-12"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-01-13",
+          "input_end": "2014-01-22",
+          "target_start": "2014-01-14",
+          "target_end": "2014-01-23"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 12,
+          "input_start": "2014-01-25",
+          "input_end": "2014-02-05",
+          "target_start": "2014-01-26",
+          "target_end": "2014-02-06"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 5,
+          "input_start": "2014-02-09",
+          "input_end": "2014-02-13",
+          "target_start": "2014-02-10",
+          "target_end": "2014-02-14"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-02-16",
+          "input_end": "2014-02-25",
+          "target_start": "2014-02-17",
+          "target_end": "2014-02-26"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 5,
+          "input_start": "2014-02-28",
+          "input_end": "2014-03-04",
+          "target_start": "2014-03-01",
+          "target_end": "2014-03-05"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-03-07",
+          "input_end": "2014-03-16",
+          "target_start": "2014-03-08",
+          "target_end": "2014-03-17"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 1,
+          "input_start": "2014-03-18",
+          "input_end": "2014-03-18",
+          "target_start": "2014-03-19",
+          "target_end": "2014-03-19"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 30,
+          "input_start": "2014-03-22",
+          "input_end": "2014-04-20",
+          "target_start": "2014-03-23",
+          "target_end": "2014-04-21"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 4,
+          "input_start": "2014-04-23",
+          "input_end": "2014-04-26",
+          "target_start": "2014-04-24",
+          "target_end": "2014-04-27"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 48,
+          "input_start": "2014-04-29",
+          "input_end": "2014-06-15",
+          "target_start": "2014-04-30",
+          "target_end": "2014-06-16"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 2,
+          "input_start": "2014-06-18",
+          "input_end": "2014-06-19",
+          "target_start": "2014-06-19",
+          "target_end": "2014-06-20"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 38,
+          "input_start": "2014-06-23",
+          "input_end": "2014-07-30",
+          "target_start": "2014-06-24",
+          "target_end": "2014-07-31"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-08-02",
+          "input_end": "2014-08-11",
+          "target_start": "2014-08-03",
+          "target_end": "2014-08-12"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 3,
+          "input_start": "2014-08-14",
+          "input_end": "2014-08-16",
+          "target_start": "2014-08-15",
+          "target_end": "2014-08-17"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 1,
+          "input_start": "2014-08-25",
+          "input_end": "2014-08-25",
+          "target_start": "2014-08-26",
+          "target_end": "2014-08-26"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 56,
+          "input_start": "2014-09-03",
+          "input_end": "2014-10-28",
+          "target_start": "2014-09-04",
+          "target_end": "2014-10-29"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-10-31",
+          "input_end": "2014-11-09",
+          "target_start": "2014-11-01",
+          "target_end": "2014-11-10"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 7,
+          "input_start": "2014-11-12",
+          "input_end": "2014-11-18",
+          "target_start": "2014-11-13",
+          "target_end": "2014-11-19"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 2,
+          "input_start": "2014-11-21",
+          "input_end": "2014-11-22",
+          "target_start": "2014-11-22",
+          "target_end": "2014-11-23"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 4,
+          "input_start": "2014-11-25",
+          "input_end": "2014-11-28",
+          "target_start": "2014-11-26",
+          "target_end": "2014-11-29"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 25,
+          "input_start": "2014-12-01",
+          "input_end": "2014-12-25",
+          "target_start": "2014-12-02",
+          "target_end": "2014-12-26"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 4,
+          "input_start": "2014-12-27",
+          "input_end": "2014-12-30",
+          "target_start": "2014-12-28",
+          "target_end": "2014-12-31"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 19,
+          "input_start": "2015-01-01",
+          "input_end": "2015-01-19",
+          "target_start": "2015-01-02",
+          "target_end": "2015-01-20"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 18,
+          "input_start": "2015-01-22",
+          "input_end": "2015-02-08",
+          "target_start": "2015-01-23",
+          "target_end": "2015-02-09"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 12,
+          "input_start": "2015-02-11",
+          "input_end": "2015-02-22",
+          "target_start": "2015-02-12",
+          "target_end": "2015-02-23"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 32,
+          "input_start": "2015-02-25",
+          "input_end": "2015-03-28",
+          "target_start": "2015-02-26",
+          "target_end": "2015-03-29"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 3,
+          "input_start": "2015-03-31",
+          "input_end": "2015-04-02",
+          "target_start": "2015-04-01",
+          "target_end": "2015-04-03"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 2,
+          "input_start": "2015-04-05",
+          "input_end": "2015-04-06",
+          "target_start": "2015-04-06",
+          "target_end": "2015-04-07"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 24,
+          "input_start": "2015-04-09",
+          "input_end": "2015-05-02",
+          "target_start": "2015-04-10",
+          "target_end": "2015-05-03"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 21,
+          "input_start": "2015-05-05",
+          "input_end": "2015-05-25",
+          "target_start": "2015-05-06",
+          "target_end": "2015-05-26"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 33,
+          "input_start": "2015-05-27",
+          "input_end": "2015-06-28",
+          "target_start": "2015-05-28",
+          "target_end": "2015-06-29"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 80,
+          "input_start": "2015-07-01",
+          "input_end": "2015-09-18",
+          "target_start": "2015-07-02",
+          "target_end": "2015-09-19"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 43,
+          "input_start": "2015-09-20",
+          "input_end": "2015-11-01",
+          "target_start": "2015-09-21",
+          "target_end": "2015-11-02"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 4,
+          "input_start": "2015-11-04",
+          "input_end": "2015-11-07",
+          "target_start": "2015-11-05",
+          "target_end": "2015-11-08"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 2,
+          "input_start": "2015-11-09",
+          "input_end": "2015-11-10",
+          "target_start": "2015-11-10",
+          "target_end": "2015-11-11"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 23,
+          "input_start": "2015-11-14",
+          "input_end": "2015-12-06",
+          "target_start": "2015-11-15",
+          "target_end": "2015-12-07"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 21,
+          "input_start": "2015-12-08",
+          "input_end": "2015-12-28",
+          "target_start": "2015-12-09",
+          "target_end": "2015-12-29"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 1,
+          "input_start": "2015-12-30",
+          "input_end": "2015-12-30",
+          "target_start": "2015-12-31",
+          "target_end": "2015-12-31"
+        }
+      ]
+    },
+    "val": {
+      "years": [
+        2016
+      ],
+      "n_segments": 18,
+      "n_transitions": 321,
+      "input_date_min": "2016-01-01",
+      "input_date_max": "2016-12-20",
+      "target_date_min": "2016-01-02",
+      "target_date_max": "2016-12-21",
+      "segments": [
+        {
+          "year": 2016,
+          "n_transitions": 16,
+          "input_start": "2016-01-01",
+          "input_end": "2016-01-16",
+          "target_start": "2016-01-02",
+          "target_end": "2016-01-17"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 9,
+          "input_start": "2016-01-19",
+          "input_end": "2016-01-27",
+          "target_start": "2016-01-20",
+          "target_end": "2016-01-28"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 40,
+          "input_start": "2016-01-30",
+          "input_end": "2016-03-09",
+          "target_start": "2016-01-31",
+          "target_end": "2016-03-10"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 4,
+          "input_start": "2016-03-12",
+          "input_end": "2016-03-15",
+          "target_start": "2016-03-13",
+          "target_end": "2016-03-16"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 5,
+          "input_start": "2016-03-18",
+          "input_end": "2016-03-22",
+          "target_start": "2016-03-19",
+          "target_end": "2016-03-23"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 8,
+          "input_start": "2016-03-28",
+          "input_end": "2016-04-04",
+          "target_start": "2016-03-29",
+          "target_end": "2016-04-05"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 13,
+          "input_start": "2016-04-07",
+          "input_end": "2016-04-19",
+          "target_start": "2016-04-08",
+          "target_end": "2016-04-20"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 25,
+          "input_start": "2016-04-22",
+          "input_end": "2016-05-16",
+          "target_start": "2016-04-23",
+          "target_end": "2016-05-17"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 15,
+          "input_start": "2016-05-19",
+          "input_end": "2016-06-02",
+          "target_start": "2016-05-20",
+          "target_end": "2016-06-03"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 40,
+          "input_start": "2016-06-04",
+          "input_end": "2016-07-13",
+          "target_start": "2016-06-05",
+          "target_end": "2016-07-14"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 44,
+          "input_start": "2016-07-16",
+          "input_end": "2016-08-28",
+          "target_start": "2016-07-17",
+          "target_end": "2016-08-29"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 6,
+          "input_start": "2016-08-31",
+          "input_end": "2016-09-05",
+          "target_start": "2016-09-01",
+          "target_end": "2016-09-06"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 28,
+          "input_start": "2016-09-08",
+          "input_end": "2016-10-05",
+          "target_start": "2016-09-09",
+          "target_end": "2016-10-06"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 1,
+          "input_start": "2016-10-08",
+          "input_end": "2016-10-08",
+          "target_start": "2016-10-09",
+          "target_end": "2016-10-09"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 15,
+          "input_start": "2016-10-10",
+          "input_end": "2016-10-24",
+          "target_start": "2016-10-11",
+          "target_end": "2016-10-25"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 5,
+          "input_start": "2016-10-27",
+          "input_end": "2016-10-31",
+          "target_start": "2016-10-28",
+          "target_end": "2016-11-01"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 29,
+          "input_start": "2016-11-02",
+          "input_end": "2016-11-30",
+          "target_start": "2016-11-03",
+          "target_end": "2016-12-01"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 18,
+          "input_start": "2016-12-03",
+          "input_end": "2016-12-20",
+          "target_start": "2016-12-04",
+          "target_end": "2016-12-21"
+        }
+      ]
+    },
+    "test": {
+      "years": [
+        2017
+      ],
+      "n_segments": 11,
+      "n_transitions": 222,
+      "input_date_min": "2017-01-01",
+      "input_date_max": "2017-09-01",
+      "target_date_min": "2017-01-02",
+      "target_date_max": "2017-09-02",
+      "segments": [
+        {
+          "year": 2017,
+          "n_transitions": 5,
+          "input_start": "2017-01-01",
+          "input_end": "2017-01-05",
+          "target_start": "2017-01-02",
+          "target_end": "2017-01-06"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 6,
+          "input_start": "2017-01-08",
+          "input_end": "2017-01-13",
+          "target_start": "2017-01-09",
+          "target_end": "2017-01-14"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 39,
+          "input_start": "2017-01-16",
+          "input_end": "2017-02-23",
+          "target_start": "2017-01-17",
+          "target_end": "2017-02-24"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 31,
+          "input_start": "2017-02-28",
+          "input_end": "2017-03-30",
+          "target_start": "2017-03-01",
+          "target_end": "2017-03-31"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 2,
+          "input_start": "2017-04-02",
+          "input_end": "2017-04-03",
+          "target_start": "2017-04-03",
+          "target_end": "2017-04-04"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 23,
+          "input_start": "2017-04-06",
+          "input_end": "2017-04-28",
+          "target_start": "2017-04-07",
+          "target_end": "2017-04-29"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 49,
+          "input_start": "2017-05-01",
+          "input_end": "2017-06-18",
+          "target_start": "2017-05-02",
+          "target_end": "2017-06-19"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 21,
+          "input_start": "2017-06-21",
+          "input_end": "2017-07-11",
+          "target_start": "2017-06-22",
+          "target_end": "2017-07-12"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 15,
+          "input_start": "2017-07-15",
+          "input_end": "2017-07-29",
+          "target_start": "2017-07-16",
+          "target_end": "2017-07-30"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 11,
+          "input_start": "2017-08-01",
+          "input_end": "2017-08-11",
+          "target_start": "2017-08-02",
+          "target_end": "2017-08-12"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 20,
+          "input_start": "2017-08-13",
+          "input_end": "2017-09-01",
+          "target_start": "2017-08-14",
+          "target_end": "2017-09-02"
+        }
+      ]
+    }
+  }
+}

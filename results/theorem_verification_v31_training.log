@@ -17,4 +17,4 @@ delta 4.0 {'mean_rmse': 1.4034200549115357, 'p95_rmse': 2.1592564367656157, 'cva
   df=128 (df/n=0.366) | Optimism Theo=0.967 Emp=1.278 | g_IS_bias=+0.2260 vs g_CF_bias=-0.0344 | ExRisk IS=0.19104 vs CF=0.00866
   df=256 (df/n=0.731) | Optimism Theo=1.935 Emp=4.390 | g_IS_bias=+0.5720 vs g_CF_bias=-0.1577 | ExRisk IS=2.08128 vs CF=0.15815
 
-=== ALL 3 THEOREMS VERIFIED in 488.1s -> D:\Gemini project\core_no_icml\results\theorem_verification_v3_report.json ===
+=== ALL 3 THEOREMS VERIFIED in 488.1s -> <repo_root>\results\theorem_verification_v3_report.json ===

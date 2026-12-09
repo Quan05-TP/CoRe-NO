@@ -2,9 +2,10 @@
 
 Preregistered Scientific Design (zero test-set leakage, independent section transport truth):
   - Domain: Stitched native ECCO v4r4 LLC90 Tile 10 (West) + Tile 2 (East), cropped to 88 x 128
-    (lat [11.4N, 71.4N], lon [-119.5W, +11.5E]), covering the ENTIRE coast-to-coast North Atlantic
-    (Florida to Morocco at 26.5N RAPID-MOCHA, Gulf Stream, Labrador Sea, Subpolar Gyre) PLUS
-    land-separated ocean basins (Eastern Pacific west of Central America, Western Mediterranean).
+    (lat [11.44N, 71.41N], lon [-119.35W, +12.54E], wet lon [-116.59W, +12.54E]), covering the
+    coast-to-coast North Atlantic (Florida to Morocco at 26.5N RAPID-MOCHA, Gulf Stream, Labrador Sea,
+    Subpolar Gyre) PLUS land-separated ocean basins (263-cell Eastern Pacific west of Central America
+    and 3 small Canadian Arctic channels totaling 61 cells).
   - Exact Closed Daily Finite-Volume Budget Dynamics (verified to ~1.1e-4 relative RMS):
         H(t_{d+1}) = H_base(t_d) + (dt / rA) * div_int(F_int(t_d)),
         H_base(t_d) = H(t_d) + dt * (TFLUX(t_d) + F_open_bdry(t_d)).
@@ -27,6 +28,7 @@ Preregistered Scientific Design (zero test-set leakage, independent section tran
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import math
@@ -457,6 +459,22 @@ class RegionalOceanHeatModel(nn.Module):
 # BENCHMARK DRIVER: LOAD STITCHED ECCO v4r4, TRAIN 7 COMPARATORS, SCORE 2017
 # ==============================================================================
 
+def _strict_same_year_valid(sh: Dict[str, object], yr: int) -> np.ndarray:
+    """Enforce strictly same-year consecutive daily transitions: d_cur.year == yr AND d_nxt.year == yr."""
+    valid_raw = sh["valid_step"].numpy().astype(bool)
+    dates = sh["dates"]
+    N = len(dates)
+    out = np.zeros(N, dtype=bool)
+    for i in range(N - 1):
+        if not valid_raw[i]:
+            continue
+        d0 = datetime.date.fromisoformat(dates[i])
+        d1 = datetime.date.fromisoformat(dates[i + 1])
+        if d0.year == yr and d1.year == yr and (d1 - d0).days == 1:
+            out[i] = True
+    return out
+
+
 def _build_split_tensors(
     dataset: Dict[str, object],
     years: List[int],
@@ -469,12 +487,14 @@ def _build_split_tensors(
     Depth = grid["Depth"].numpy().astype(np.float64)
     H_c, W_c = wet.shape
 
+    strict_valid_by_yr = {yr: _strict_same_year_valid(dataset["years"][yr], yr) for yr in years}
+
     if stats is None:
         # Compute training-period climatological means & scales STRICTLY on training years!
         H_list, H3_list, SST_list, ET_list, TF_list, FB_list, dH_list = [], [], [], [], [], [], []
         for yr in years:
             sh = dataset["years"][yr]
-            v = sh["valid_step"].numpy().astype(bool)
+            v = strict_valid_by_yr[yr]
             H_y = sh["H"].numpy().astype(np.float64)
             H3_y = sh["H_upper300"].numpy().astype(np.float64)
             SST_y = sh["SST"].numpy().astype(np.float64)
@@ -513,11 +533,11 @@ def _build_split_tensors(
 
         # Fit 2-harmonic seasonal climatology on Training years ONLY (zero leakage!)
         doy_all = np.concatenate([
-            dataset["years"][yr]["doy"].numpy()[:-1][dataset["years"][yr]["valid_step"].numpy()[:-1]]
+            dataset["years"][yr]["doy"].numpy()[:-1][strict_valid_by_yr[yr][:-1]]
             for yr in years
         ])
         Q265_all = np.concatenate([
-            dataset["years"][yr]["Q_rapid_265_PW"].numpy()[:-1][dataset["years"][yr]["valid_step"].numpy()[:-1]]
+            dataset["years"][yr]["Q_rapid_265_PW"].numpy()[:-1][strict_valid_by_yr[yr][:-1]]
             for yr in years
         ])
         ang = 2.0 * math.pi * doy_all / 365.25
@@ -544,11 +564,11 @@ def _build_split_tensors(
             "seas_coef_Q": coef_Q.astype(np.float64),
         }
 
-    # Build contiguous valid segments within each year
+    # Build contiguous valid segments within each year (zero cross-year inputs or targets!)
     segments: List[Dict[str, object]] = []
     for yr in years:
         sh = dataset["years"][yr]
-        valid = sh["valid_step"].numpy().astype(bool)
+        valid = strict_valid_by_yr[yr]
         N = len(valid)
         idx = 0
         while idx < N - 1:
@@ -579,7 +599,7 @@ def _build_split_tensors(
                 segments.append({
                     "year": yr,
                     "L": L,
-                    "dates": sh["dates"][idx : end + 1],
+                    "dates": list(sh["dates"][idx : end + 1]),
                     "doy": sh["doy"].numpy()[sl_s].astype(np.int32),
                     "state_norm": torch.from_numpy(state_norm),                   # [L+1, 4, H, W]
                     "dH_ext_norm": torch.from_numpy(dH_ext_norm.astype(np.float32)),  # [L, H, W]
@@ -589,7 +609,27 @@ def _build_split_tensors(
                 })
             idx = end + 1
 
-    return {"segments": segments, "years": years}, stats
+    manifest = {
+        "years": [int(y) for y in years],
+        "n_segments": len(segments),
+        "n_transitions": int(sum(s["L"] for s in segments)),
+        "input_date_min": min(s["dates"][0] for s in segments) if segments else None,
+        "input_date_max": max(s["dates"][-2] for s in segments) if segments else None,
+        "target_date_min": min(s["dates"][1] for s in segments) if segments else None,
+        "target_date_max": max(s["dates"][-1] for s in segments) if segments else None,
+        "segments": [
+            {
+                "year": int(s["year"]),
+                "n_transitions": int(s["L"]),
+                "input_start": s["dates"][0],
+                "input_end": s["dates"][-2],
+                "target_start": s["dates"][1],
+                "target_end": s["dates"][-1],
+            }
+            for s in segments
+        ],
+    }
+    return {"segments": segments, "years": years, "manifest": manifest}, stats
 
 
 def _assemble_step_input(
@@ -661,16 +701,26 @@ def evaluate_ecco_suite(
     seas_H = torch.from_numpy(stats["seas_coef_H"]).to(device)  # [5, H, W]
     seas_Q = stats["seas_coef_Q"]
 
+    # Per-connected-component masks to measure strict per-basin heat conservation (zero cross-basin cancellation!)
+    comp_lbl = grid["comp_label"].to(device=device)
+    comp_ids = [int(c.item()) for c in torch.unique(comp_lbl) if int(c.item()) > 0]
+    comp_masks = torch.stack([(comp_lbl == cid).to(torch.float32) for cid in comp_ids], dim=0).unsqueeze(1)  # [C, 1, H, W]
+    comp_weights = (comp_masks * w_2d).sum(dim=(-2, -1)).clamp_min(1e-30)  # [C, 1]
+
     leads = [1, 5, 15, 30]
     lead_h_mse: Dict[int, List[float]] = {k: [] for k in leads}
     lead_h_ref2: Dict[int, List[float]] = {k: [] for k in leads}
     lead_q_pred_flux: Dict[int, List[float]] = {k: [] for k in leads}
     lead_q_pred_stor: Dict[int, List[float]] = {k: [] for k in leads}
     lead_q_true: Dict[int, List[float]] = {k: [] for k in leads}
+    lead_start_dates: Dict[int, List[str]] = {k: [] for k in leads}
+    lead_end_dates: Dict[int, List[str]] = {k: [] for k in leads}
     flux_vs_stor_diffs: List[float] = []
     basin_mass_drifts: List[float] = []
+    global_mass_drifts: List[float] = []
 
-    # Stride evaluation starts cleanly by 3 days across every contiguous segment in 2017
+    # Stride evaluation starts cleanly by 3 days starting at index 1 in every contiguous segment
+    # so causal lag-1 transport persistence Q(t0 - 1) is strictly well-defined with ZERO day-1 lookahead!
     for seg in split["segments"]:
         L = int(seg["L"])
         s_all = seg["state_norm"].to(device)        # [L+1, 4, H, W]
@@ -678,9 +728,10 @@ def evaluate_ecco_suite(
         tf_all = seg["tf_norm"].to(device)          # [L, H, W]
         fb_all = seg["fb_norm"].to(device)          # [L, H, W]
         doy_all = seg["doy"]
+        seg_dates = seg["dates"]
         q_true_all = seg["Q_rapid_265_PW"]          # [L]
 
-        starts = list(range(0, L, 3))
+        starts = list(range(1, L, 3))
         if not starts:
             continue
         for t0 in starts:
@@ -717,14 +768,17 @@ def evaluate_ecco_suite(
                 else:
                     raise ValueError(f"Unknown baseline_kind: {baseline_kind}")
 
-                # Exact basin heat conservation check relative to H_base = h_prev + dH_ext_t
+                # Exact per-component AND global heat conservation check relative to H_base = h_prev + dH_ext_t
                 h_base = h_prev + dH_ext_t
-                drift = float((w_2d * (st_next[:, 0:1] - h_base)).sum().abs().item())
-                basin_mass_drifts.append(drift * H_scale * 1e-9)  # GJ/m^2
+                diff_base = st_next[:, 0:1] - h_base
+                comp_drift_loc = ((comp_masks * w_2d * diff_base).sum(dim=(-2, -1)).abs() / comp_weights).max()
+                glob_drift = (w_2d * diff_base).sum().abs()
+                basin_mass_drifts.append(float(comp_drift_loc.item()) * H_scale * 1e-9)  # max_C GJ/m^2
+                global_mass_drifts.append(float(glob_drift.item()) * H_scale * 1e-9)     # global GJ/m^2
 
                 # Storage-inferred 26.5N transport (PW) from regional budget north of 26.5N:
                 #   Q_stor = sum_{i in North_Atl} rA_i * ((H_next - H_prev - dH_ext) / DT_DAY) * 1e-15
-                dH_int_phys = (st_next[:, 0:1] - h_base) * H_scale  # J/m^2
+                dH_int_phys = diff_base * H_scale  # J/m^2
                 q_stor_day = float((rA_2d * dH_int_phys * north_mask).sum().item() / DT_DAY * 1e-15)
 
                 if j_final is not None:
@@ -734,7 +788,7 @@ def evaluate_ecco_suite(
                     ang_c = 2.0 * math.pi * float(doy_all[t]) / 365.25
                     q_flux_day = float(np.dot([1.0, math.sin(ang_c), math.cos(ang_c), math.sin(2 * ang_c), math.cos(2 * ang_c)], seas_Q))
                 elif baseline_kind == "persistence":
-                    q_flux_day = float(q_true_all[t0])
+                    q_flux_day = float(q_true_all[t0 - 1])
                 else:
                     q_flux_day = q_stor_day
 
@@ -752,14 +806,18 @@ def evaluate_ecco_suite(
                     lead_q_pred_flux[k].append(q_flux_cum / float(k))
                     lead_q_pred_stor[k].append(q_stor_cum / float(k))
                     lead_q_true[k].append(q_true_cum / float(k))
+                    lead_start_dates[k].append(seg_dates[t0])
+                    lead_end_dates[k].append(seg_dates[t0 + k])
 
-    def _q_metrics(pred_list: List[float], true_list: List[float]) -> Dict[str, float]:
+    def _q_metrics(pred_list: List[float], true_list: List[float]) -> Dict[str, Optional[float]]:
         p_a = np.asarray(pred_list, dtype=np.float64)
         t_a = np.asarray(true_list, dtype=np.float64)
         if len(p_a) == 0:
-            return {"bias_PW": float("nan"), "rmse_PW": float("nan"), "corr": float("nan")}
+            return {"bias_PW": None, "rmse_PW": None, "corr": None}
         err = p_a - t_a
-        corr = float(np.corrcoef(p_a, t_a)[0, 1]) if (np.std(p_a) > 1e-12 and np.std(t_a) > 1e-12) else 0.0
+        corr: Optional[float] = (
+            float(np.corrcoef(p_a, t_a)[0, 1]) if (np.std(p_a) > 1e-12 and np.std(t_a) > 1e-12) else None
+        )
         return {
             "bias_PW": float(np.mean(err)),
             "rmse_PW": float(np.sqrt(np.mean(err ** 2))),
@@ -776,6 +834,9 @@ def evaluate_ecco_suite(
             rel_l2 = float(math.sqrt(np.mean(lead_h_mse[k]) / max(np.mean(lead_h_ref2[k]), 1e-12)))
             horizons[f"{k}d"] = {
                 "n_windows": len(lead_h_mse[k]),
+                "first_start_date": lead_start_dates[k][0],
+                "last_start_date": lead_start_dates[k][-1],
+                "last_target_date": lead_end_dates[k][-1],
                 "H_rmse_GJ_m2": rmse_gj,
                 "H_rel_l2": rel_l2,
                 "Q265_flux": _q_metrics(lead_q_pred_flux[k], lead_q_true[k]),
@@ -785,16 +846,20 @@ def evaluate_ecco_suite(
     out: Dict[str, object] = {
         "horizons": horizons,
         "basin_conservation_max_drift_GJ_m2": float(max(basin_mass_drifts)) if basin_mass_drifts else 0.0,
-        "flux_vs_storage_max_diff_PW": float(max(flux_vs_stor_diffs)) if flux_vs_stor_diffs else float("nan"),
+        "global_conservation_max_drift_GJ_m2": float(max(global_mass_drifts)) if global_mass_drifts else 0.0,
+        "n_wet_components": len(comp_ids),
+        "flux_vs_storage_max_diff_PW": float(max(flux_vs_stor_diffs)) if flux_vs_stor_diffs else None,
     }
 
-    # Real-Earth Continental-Barrier Teleportation Test:
-    # Perturb raw_delta by +1.0 GJ/m^2 strictly inside the Eastern Pacific (wet & ~atl_mask & XC < -85W)
-    # and measure spurious heat leakage inside the North Atlantic (atl_mask)!
+    # Real-Earth Continental-Barrier Reconciliation-Operator Locality Test (Intervention A):
+    # Perturb raw_delta by +1.0 GJ/m^2 strictly inside the 263-cell Eastern Pacific connected component
+    # (wet & ~atl_mask & XC < -85W & YC < 35N, excluding Arctic channels) and measure spurious heat leakage
+    # inside the North Atlantic (atl_mask)!
     if model is not None:
         atl_2d = grid["atl_mask"].to(device=device, dtype=torch.bool)
         xc_2d = grid["XC"].to(device=device, dtype=torch.float32)
-        pac_2d = wet_2d & (~atl_2d) & (xc_2d < -85.0)
+        yc_2d = grid["YC"].to(device=device, dtype=torch.float32)
+        pac_2d = wet_2d & (~atl_2d) & (xc_2d < -85.0) & (yc_2d < 35.0)
         seg0 = split["segments"][0]
         st0 = seg0["state_norm"][:4].to(device)
         ext0 = seg0["dH_ext_norm"][:4].unsqueeze(1).to(device)
@@ -814,7 +879,6 @@ def evaluate_ecco_suite(
 
         # Intra-Atlantic Long-Range Locality Test (>3,300 km):
         # Perturb +1.0 GJ/m^2 strictly in Tropical Atlantic (<22N) -> measure leak in Subpolar Atlantic (>52N)!
-        yc_2d = grid["YC"].to(device=device, dtype=torch.float32)
         trop_2d = atl_2d & (yc_2d < 22.0)
         subp_2d = atl_2d & (yc_2d > 52.0)
         bump_trop = (1e9 / H_scale) * trop_2d.float().view(1, 1, H_c, W_c)
@@ -1123,12 +1187,19 @@ def main():
           f"val_segs={len(val_split['segments'])} ({sum(s['L'] for s in val_split['segments'])}d) | "
           f"test_segs={len(test_split['segments'])} ({sum(s['L'] for s in test_split['segments'])}d)", flush=True)
 
+    split_manifest = {
+        "train": train_split["manifest"],
+        "val": val_split["manifest"],
+        "test": test_split["manifest"],
+    }
+
     if args.eval_baselines:
-        base_res = {}
+        base_res = {"split_manifest": split_manifest}
         for bk in ("zero_transport", "persistence", "climatology"):
             base_res[bk] = evaluate_ecco_suite(None, test_split, stats, mesh, meta, grid, device, baseline_kind=bk)
         (out_dir / "ecco_baselines_2017.json").write_text(json.dumps(base_res, indent=2), encoding="utf-8")
-        for bk, br in base_res.items():
+        for bk in ("zero_transport", "persistence", "climatology"):
+            br = base_res[bk]
             h1, h5, h15, h30 = br["horizons"]["1d"], br["horizons"]["5d"], br["horizons"]["15d"], br["horizons"]["30d"]
             print(f"  [BASELINE {bk:14s}] H_RMSE(GJ/m2): 1d={h1['H_rmse_GJ_m2']:.3f} 5d={h5['H_rmse_GJ_m2']:.3f} "
                   f"15d={h15['H_rmse_GJ_m2']:.3f} 30d={h30['H_rmse_GJ_m2']:.3f} | "
@@ -1161,23 +1232,29 @@ def main():
         )
         test_ev = evaluate_ecco_suite(model, test_split, stats, mesh, meta, grid, device)
         prof_res = profile_ecco_latency(model, test_split, stats, device)
+        ckpt_path = out_dir / f"ckpt_ecco_{mode}{suffix}_s{args.seed}.pt"
+        torch.save(model.state_dict(), str(ckpt_path))
+        ckpt_sha256 = hashlib.sha256(ckpt_path.read_bytes()).hexdigest()
         rec = {
             "mode": mode, "seed": args.seed, "feat_dim": args.feat_dim,
             "k_passes": args.k_passes, "subspace_rank": args.subspace_rank,
             "v61_solve_fp64": bool(args.v61_fp64), "code_sha": code_sha,
+            "ckpt_sha256": ckpt_sha256,
+            "split_manifest": split_manifest,
             "mesh_meta": {k: v for k, v in meta.items() if not isinstance(v, list)},
             "train_info": tr_info, "profile": prof_res, "eval_test_2017": test_ev,
         }
         res_path.write_text(json.dumps(rec, indent=2), encoding="utf-8")
-        torch.save(model.state_dict(), str(out_dir / f"ckpt_ecco_{mode}{suffix}_s{args.seed}.pt"))
 
         hz = test_ev["horizons"]
         cb = test_ev["continental_barrier_test"]
+        r30 = hz["30d"]["Q265_flux"]["corr"]
+        r30_str = f"{r30:.3f}" if r30 is not None else "n/a"
         print(f"  [SUMMARY ECCO {mode:13s}] best=ep{tr_info['best_epoch']}({tr_info['selected_phase']}) "
               f"H_RMSE(GJ): 1d={hz['1d']['H_rmse_GJ_m2']:.3f} 5d={hz['5d']['H_rmse_GJ_m2']:.3f} "
               f"15d={hz['15d']['H_rmse_GJ_m2']:.3f} 30d={hz['30d']['H_rmse_GJ_m2']:.3f} | "
               f"Q265_PW(1d/30d): {hz['1d']['Q265_flux']['rmse_PW']:.3f}/{hz['30d']['Q265_flux']['rmse_PW']:.3f} "
-              f"(r={hz['30d']['Q265_flux']['corr']:.3f}) | AtlLeak={cb['atlantic_leak_max_GJ_m2']:.2e} "
+              f"(r={r30_str}) | AtlLeak={cb['atlantic_leak_max_GJ_m2']:.2e} "
               f"b1={prof_res['b1']['fwd_inf_p50_ms']:.2f}ms", flush=True)
 
 

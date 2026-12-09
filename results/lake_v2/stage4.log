@@ -26,13 +26,13 @@ LakeV2GPUBundle ready in 4.5s | forcing_ch=14 static_dim=26 support_dim=30
   [loco_europe_FNO1D_s13] DONE in 170.3s | best_val=2.5689
   [loco_europe_FNO1D_s29] DONE in 155.8s | best_val=2.6085
   [loco_europe_FNO1D_s47] DONE in 157.3s | best_val=2.5928
-/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   [loco_europe_PatchTST_s13] DONE in 145.2s | best_val=2.5326
-/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   [loco_europe_PatchTST_s29] DONE in 134.3s | best_val=2.4916
-/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   [loco_europe_PatchTST_s47] DONE in 133.7s | best_val=2.4728
   [loco_europe_PGNN_PhysLoss_s13] DONE in 165.6s | best_val=2.6202
@@ -43,302 +43,302 @@ LakeV2GPUBundle ready in 4.5s | forcing_ch=14 static_dim=26 support_dim=30
 === STAGE 4 V2 SUITE: LOCO_SOUTHHEM (tr=10527 | va=2553 | te=129) ===
 ============================================================
 LakeV2GPUBundle ready in 4.0s | forcing_ch=14 static_dim=26 support_dim=30
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_CoReNO_s13] DONE in 207.3s | best_val=2.4501
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_CoReNO_s29] DONE in 209.8s | best_val=2.5032
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_CoReNO_s47] DONE in 206.1s | best_val=2.5074
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Abl_wo_SupportGate_s13] DONE in 208.5s | best_val=2.4427
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Abl_wo_SupportGate_s29] DONE in 207.2s | best_val=2.5110
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Abl_wo_SupportGate_s47] DONE in 207.4s | best_val=2.4618
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Abl_wo_Physics_s13] DONE in 203.6s | best_val=2.5242
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Abl_wo_Physics_s29] DONE in 207.4s | best_val=2.5035
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Abl_wo_Physics_s47] DONE in 205.2s | best_val=2.5343
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_TCN_MultiTask_s13] DONE in 159.7s | best_val=2.4564
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_TCN_MultiTask_s29] DONE in 161.4s | best_val=2.5005
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_TCN_MultiTask_s47] DONE in 161.5s | best_val=2.4613
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Mamba_MultiTask_s13] DONE in 210.0s | best_val=2.4511
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Mamba_MultiTask_s29] DONE in 210.3s | best_val=2.4700
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_Mamba_MultiTask_s47] DONE in 210.0s | best_val=2.5789
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_DeepONet_s13] DONE in 116.1s | best_val=2.4856
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_DeepONet_s29] DONE in 123.2s | best_val=2.4923
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_DeepONet_s47] DONE in 137.9s | best_val=2.4725
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_FNO1D_s13] DONE in 155.0s | best_val=2.5182
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_FNO1D_s29] DONE in 152.8s | best_val=2.5060
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_FNO1D_s47] DONE in 158.4s | best_val=2.4991
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   [loco_southhem_PatchTST_s13] DONE in 130.1s | best_val=2.5612
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   [loco_southhem_PatchTST_s29] DONE in 130.2s | best_val=2.5619
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/core_no_icml/core_no/models.py:586: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
   [loco_southhem_PatchTST_s47] DONE in 131.7s | best_val=2.5348
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_PGNN_PhysLoss_s13] DONE in 166.0s | best_val=2.5200
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_PGNN_PhysLoss_s29] DONE in 164.4s | best_val=2.5172
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [loco_southhem_PGNN_PhysLoss_s47] DONE in 165.6s | best_val=2.5375
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
 
 ============================================================
 === STAGE 4 V2 SUITE: COMPAT_1125 (tr=10240 | va=1706 | te=1263) ===
 ============================================================
 LakeV2GPUBundle ready in 4.1s | forcing_ch=14 static_dim=26 support_dim=30
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_CoReNO_s13] DONE in 201.1s | best_val=2.5724
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_CoReNO_s29] DONE in 204.4s | best_val=2.6398
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_CoReNO_s47] DONE in 199.9s | best_val=2.5722
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_Abl_wo_SupportGate_s13] DONE in 206.2s | best_val=2.5994
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_Abl_wo_SupportGate_s29] DONE in 205.0s | best_val=2.6508
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_Abl_wo_SupportGate_s47] DONE in 203.9s | best_val=2.5888
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_Abl_wo_Physics_s13] DONE in 209.0s | best_val=2.6468
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_Abl_wo_Physics_s29] DONE in 205.6s | best_val=2.6284
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_Abl_wo_Physics_s47] DONE in 205.2s | best_val=2.7142
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_TCN_MultiTask_s13] DONE in 160.7s | best_val=2.7138
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_TCN_MultiTask_s29] DONE in 130.0s | best_val=2.7062
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
   [compat_1125_TCN_MultiTask_s47] DONE in 147.5s | best_val=2.7300
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: divide by zero encountered in divide
+<work_dir> RuntimeWarning: divide by zero encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
-/root/autodl-tmp/lake_long_20261125/scan.py:11: RuntimeWarning: invalid value encountered in divide
+<work_dir> RuntimeWarning: invalid value encountered in divide
   dz=np.diff(z);g=-np.diff(t)/dz
 === STAGE 4 V2 COMPLETE in 217.69 min ===

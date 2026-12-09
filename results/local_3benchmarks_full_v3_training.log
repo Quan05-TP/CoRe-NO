@@ -250,4 +250,4 @@
     Abl_wo_OrthoProj seed 47 trained and evaluated
   Abl_wo_OrthoProj     (128.6s) | ID 1s=0.1122±0.0025 (ens=0.1094) Front=0.0337 ColF1=0.967 EvF1=0.996 | OOD 1s=0.3789±0.0143 (ens=0.3704) Front=0.1532 ColF1=0.789
 
-=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 121.19 min -> D:\Gemini project\core_no_icml\results\local_3benchmarks_v3_report.json ===
+=== ALL 3 GENERAL PDE BENCHMARKS COMPLETE in 121.19 min -> <repo_root>\results\local_3benchmarks_v3_report.json ===

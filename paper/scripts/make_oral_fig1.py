@@ -89,8 +89,8 @@ def build_fig1():
     e_full = np.asarray(t3["full_patch_energies_k0_to_64"], dtype=float)
     e_star = float(t3["energy_v61_exact_star"])
     gap_full = np.maximum(e_full - e_star, 1e-12)
-    k_r6 = [0, 1, 2, 4, 8, 16]
-    e_r6 = np.asarray(t3["rank6_energies_k0_1_2_4_8_16"], dtype=float)
+    k_r6 = [0, 1, 2, 4, 8, 16, 32, 64]
+    e_r6 = np.asarray(t3["rank6_hybrid_energies_k0_to_64"], dtype=float)
     gap_r6 = np.maximum(e_r6 - e_star, 1e-12)
 
     fig = plt.figure(figsize=(6.75, 3.90), dpi=300)
@@ -112,24 +112,24 @@ def build_fig1():
           fc="#FFFBEB", ec="#D97706", tc="#78350F", fs=7.2)
     _node(ax, 0.022, 0.576, 0.432, 0.098,
           "3. Global Elliptic Solve (CoRe-NO v6.1 PCG)\n"
-          "15–19× latency wall on $\\mathbb{S}^2$ + non-zero far tail",
+          "16–35× latency wall on $\\mathbb{S}^2$/ECCO + far tail",
           fc="#F5F3FF", ec="#7C3AED", tc="#4C1D95", fs=7.2)
 
     # Panel (c): Top-right — fp64 Theorem Verification inside clean card
     _card(ax, 0.482, 0.560, 0.510, 0.428, "(c)", "fp64 Theorem Verification (Exact Contraction)", fc="#FFFFFF", ec="#94A3B8")
     ax_p = fig.add_axes([0.564, 0.635, 0.410, 0.285])
-    ax_p.semilogy(k_full, gap_full, "-o", color=C_BLUE, lw=1.6, ms=3.5, label=r"Full patch span $\to$ v6.1 exact")
-    ax_p.semilogy(k_r6, gap_r6, "--s", color=C_TEAL, lw=1.5, ms=3.5, label="Rank-6 LSFC subspace")
-    ax_p.set_xlabel("Symmetric Schwarz passes $k$", fontsize=7.6, labelpad=1.5)
+    ax_p.semilogy(k_full, gap_full, "-o", color=C_BLUE, lw=1.6, ms=3.5, label=r"Full-patch ($\alpha=1$) $\to$ v6.1")
+    ax_p.semilogy(k_r6, gap_r6, "--s", color=C_TEAL, lw=1.5, ms=3.5, label=r"Rank-6 hybrid $E_{\mathrm{sym}}$")
+    ax_p.set_xlabel("Symmetric hybrid sweeps $k$", fontsize=7.6, labelpad=1.5)
     ax_p.set_ylabel(r"$\mathcal{E}(y_k) - \mathcal{E}(y^\star)$", fontsize=7.8, labelpad=1.5)
     ax_p.set_xlim(-2, 66)
-    ax_p.set_ylim(1e-10, 8e2)
+    ax_p.set_ylim(1e-10, 8e3)
     ax_p.grid(True, which="major", ls=":", lw=0.6, alpha=0.55)
     ax_p.spines["top"].set_visible(False)
     ax_p.spines["right"].set_visible(False)
-    ax_p.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.9, borderpad=0.25)
-    ax_p.text(2.5, 4e-9, "Cons. ≤ 2.8e-17\nBarrier leak = 0.0\nGradcheck PASS",
-              fontsize=6.8, color="#14532D",
+    ax_p.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.6, borderpad=0.22)
+    ax_p.text(2.5, 4e-9, "Cons. ≤ 2.8e-17\nSym. err 2.5e-16\nBarrier leak = 0.0",
+              fontsize=6.7, color="#14532D",
               bbox=dict(boxstyle="round,pad=0.25", fc="#F0FDF4", ec="#16A34A", lw=0.75))
 
     # Panel (b): Bottom full width — Finite-Depth LSFC-NO Architecture Workflow
@@ -146,25 +146,25 @@ def build_fig1():
 
     # Column 2 (x = 0.240 .. 0.452, w = 0.212)
     _node(ax, 0.240, 0.140, 0.212, 0.318,
-          "Wet-Connected 4-Color\nOverlapping Patches\n(BFS splits dry barriers)\n\n"
-          "Fixed Geometric or\nFlow-Aligned Basis\n$F_p(h_\\theta, J_0)$, rank $r = 6$",
+          "Wet-Connected 4-Color\nOverlapping Patches\n(DFS splits dry barriers)\n\n"
+          "Fixed Geometric or\nFlow-Aligned Basis\n$\\Psi_m(h_\\theta, J_0)$, rank $r = 6$",
           fc="#F0F9FF", ec="#0284C7", tc="#0C4A6E", fs=7.1)
 
     # Column 3 (x = 0.478 .. 0.714, w = 0.236)
     _node(ax, 0.478, 0.140, 0.236, 0.318,
-          "Prior-Anchored Symmetric\nSchwarz Projection ($k = 1$)\n\n"
-          "$y_k = (Bj_0, j_0) + [I - E_{\\mathrm{sym}}^k]z_0$\n"
-          "Stacked $6\\times 6$ Cholesky\n"
+          "Prior-Anchored Hybrid\nSchwarz–Edge Sweep ($k = 1$)\n\n"
+          "$E_{\\mathrm{sym}} = F^*(I - H_{\\mathrm{elem}})^2 F$\n"
+          "Precomputed $6\\times 6$ Cholesky\n"
           "$O(N)$ GPU ops, zero PCG",
-          fc="#EEF2FF", ec="#4F46E5", tc="#312E81", fs=7.1, bold=True)
+          fc="#EEF2FF", ec="#4F46E5", tc="#312E81", fs=7.0, bold=True)
 
     # Column 4 (x = 0.742 .. 0.978, w = 0.236)
     _node(ax, 0.742, 0.310, 0.236, 0.168,
-          "Post-Limiter Zalesak FCT\nStrict $\\Phi \\geq \\Phi_{\\min} > 0$\nExact flux conservation\n0.00 remote & barrier leak",
-          fc="#F0FDF4", ec="#16A34A", tc="#14532D", fs=7.0, bold=True)
+          "Post-Limiter Zalesak FCT\nStrict $\\Phi \\geq \\Phi_{\\min} > 0$\nExact flux conservation\n0.00 reconcil. & barrier leak",
+          fc="#F0FDF4", ec="#16A34A", tc="#14532D", fs=6.9, bold=True)
     _node(ax, 0.742, 0.118, 0.236, 0.168,
-          "Two-Stage Calibration\nStage 1: Dual likelihood aux\n(cures $24\\times$ inversion)\nStage 2: Pure rollout ($k=8$)",
-          fc="#FFF7ED", ec="#EA580C", tc="#7C2D12", fs=7.0)
+          "Two-Stage Calibration\nStage 1: Dual likelihood aux\n(raw + flux-prior heads)\nStage 2: Pure rollout ($K$ steps)",
+          fc="#FFF7ED", ec="#EA580C", tc="#7C2D12", fs=6.9)
 
     # Clean non-overlapping arrows
     _arr(ax, 0.214, 0.390, 0.240, 0.355, color=C_BLUE)
@@ -176,7 +176,7 @@ def build_fig1():
     # Dedicated clean equation banner with full vertical breathing room (y = 0.052)
     ax.text(0.500, 0.056,
             r"Joint Hilbert metric $G=\mathrm{diag}(W\Sigma_{\mathrm{eff}}^{-1},\, D_s^{-1})$ on $\mathcal{V}=\{(BJ,\,J)\}$: "
-            r"exact $\langle \mathbf{1}_\mathcal{C}, BJ\rangle_W \equiv 0$, strict $k$-pass causal cone, $O(N)$ scaling.",
+            r"exact $\langle \mathbf{1}_\mathcal{C}, BJ\rangle_W \equiv 0$, finite reconcil. cone, $O(N)$ scaling.",
             fontsize=7.3, color=C_SLATE, ha="center", va="center",
             bbox=dict(boxstyle="round,pad=0.28", fc="#F8FAFC", ec="#CBD5E1", lw=0.8), zorder=5)
 

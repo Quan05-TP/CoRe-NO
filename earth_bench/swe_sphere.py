@@ -18,7 +18,7 @@ Strictly aligned with the corrected SFNO ICML'23 protocol & Codex Program-Chair 
       7. End-to-End Wall-Clock Latency Profiling (b=1 & b=16, p50/p95 ms, peak VRAM, ratio vs unconstrained SFNO).
 
 Usage:
-  python -m earth_bench.swe_sphere --out-dir /autodl-fs/data/core_no_oral/swe_w1 --nlat 64 --nlon 128 --modes unconstrained,mean_fix,probconserv,direct_fv_fct,v61_hdiv,lsfc_fixed,lsfc_learned --seed 42
+  python -m earth_bench.swe_sphere --out-dir results/swe_w1 --nlat 64 --nlon 128 --modes unconstrained,mean_fix,probconserv,direct_fv_fct,v61_hdiv,lsfc_fixed,lsfc_learned --seed 42
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 \begin{table}[ht]
 \centering
-\caption{\textbf{Checkpoint-Matched Idle-GPU Latency, VRAM, \& Parity Profile on $128\!\times\!256$ SWE (RTX 5090, Seed 42).} Measured identically in \texttt{eval()} mode on an idle GPU with CUDA event timing (\texttt{profile\_compiled\_swe.py}). Speedup is relative to residual-certified \texttt{v6.1 H(div) fp64} ($227.31$\,ms Eager $b\!=\!1$, \texttt{iters}=1000, \texttt{hit\_cap=True}, \texttt{true\_rel\_res\_max}=$2.97\!\times\!10^{-9}$).}
+\caption{\textbf{Checkpoint-Matched Latency, VRAM, \& Parity Profile on $128\!\times\!256$ SWE (RTX 5090, Seed 42).} Measured in \texttt{eval()} mode with CUDA event timing (\texttt{profile\_compiled\_swe.py}). Speedup ($b\!=\!1$) is relative to capped global \texttt{v6.1 H(div) fp64} (227.31\,ms Eager $b\!=\!1$, \texttt{iters}=1000, \texttt{hit\_cap=True}, \texttt{true\_rel\_res\_max}=$2.97\!\times\!10^{-9}$; at $b\!=\!8$, compiled \texttt{LSFC-Learned} gives 2.85$\times$). Comp.\ Parity is 1-step max normalized diff vs.\ Eager.}
 \label{tab:app_latency}
 \vspace{2pt}
 \setlength{\tabcolsep}{4.0pt}

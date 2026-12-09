@@ -5,7 +5,594 @@
   "k_passes": 1,
   "subspace_rank": 6,
   "v61_solve_fp64": true,
-  "code_sha": "b092901012b14910",
+  "code_sha": "a374239c714c202f",
+  "ckpt_sha256": "ff75543266320321a6b2da73f3cb17549f79c209bc4b6c692e713bc095dfdd2a",
+  "split_manifest": {
+    "train": {
+      "years": [
+        2014,
+        2015
+      ],
+      "n_segments": 39,
+      "n_transitions": 646,
+      "input_date_min": "2014-01-01",
+      "input_date_max": "2015-12-30",
+      "target_date_min": "2014-01-02",
+      "target_date_max": "2015-12-31",
+      "segments": [
+        {
+          "year": 2014,
+          "n_transitions": 11,
+          "input_start": "2014-01-01",
+          "input_end": "2014-01-11",
+          "target_start": "2014-01-02",
+          "target_end": "2014-01-12"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-01-13",
+          "input_end": "2014-01-22",
+          "target_start": "2014-01-14",
+          "target_end": "2014-01-23"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 12,
+          "input_start": "2014-01-25",
+          "input_end": "2014-02-05",
+          "target_start": "2014-01-26",
+          "target_end": "2014-02-06"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 5,
+          "input_start": "2014-02-09",
+          "input_end": "2014-02-13",
+          "target_start": "2014-02-10",
+          "target_end": "2014-02-14"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-02-16",
+          "input_end": "2014-02-25",
+          "target_start": "2014-02-17",
+          "target_end": "2014-02-26"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 5,
+          "input_start": "2014-02-28",
+          "input_end": "2014-03-04",
+          "target_start": "2014-03-01",
+          "target_end": "2014-03-05"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-03-07",
+          "input_end": "2014-03-16",
+          "target_start": "2014-03-08",
+          "target_end": "2014-03-17"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 1,
+          "input_start": "2014-03-18",
+          "input_end": "2014-03-18",
+          "target_start": "2014-03-19",
+          "target_end": "2014-03-19"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 30,
+          "input_start": "2014-03-22",
+          "input_end": "2014-04-20",
+          "target_start": "2014-03-23",
+          "target_end": "2014-04-21"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 4,
+          "input_start": "2014-04-23",
+          "input_end": "2014-04-26",
+          "target_start": "2014-04-24",
+          "target_end": "2014-04-27"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 48,
+          "input_start": "2014-04-29",
+          "input_end": "2014-06-15",
+          "target_start": "2014-04-30",
+          "target_end": "2014-06-16"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 2,
+          "input_start": "2014-06-18",
+          "input_end": "2014-06-19",
+          "target_start": "2014-06-19",
+          "target_end": "2014-06-20"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 38,
+          "input_start": "2014-06-23",
+          "input_end": "2014-07-30",
+          "target_start": "2014-06-24",
+          "target_end": "2014-07-31"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-08-02",
+          "input_end": "2014-08-11",
+          "target_start": "2014-08-03",
+          "target_end": "2014-08-12"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 3,
+          "input_start": "2014-08-14",
+          "input_end": "2014-08-16",
+          "target_start": "2014-08-15",
+          "target_end": "2014-08-17"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 1,
+          "input_start": "2014-08-25",
+          "input_end": "2014-08-25",
+          "target_start": "2014-08-26",
+          "target_end": "2014-08-26"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 56,
+          "input_start": "2014-09-03",
+          "input_end": "2014-10-28",
+          "target_start": "2014-09-04",
+          "target_end": "2014-10-29"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 10,
+          "input_start": "2014-10-31",
+          "input_end": "2014-11-09",
+          "target_start": "2014-11-01",
+          "target_end": "2014-11-10"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 7,
+          "input_start": "2014-11-12",
+          "input_end": "2014-11-18",
+          "target_start": "2014-11-13",
+          "target_end": "2014-11-19"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 2,
+          "input_start": "2014-11-21",
+          "input_end": "2014-11-22",
+          "target_start": "2014-11-22",
+          "target_end": "2014-11-23"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 4,
+          "input_start": "2014-11-25",
+          "input_end": "2014-11-28",
+          "target_start": "2014-11-26",
+          "target_end": "2014-11-29"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 25,
+          "input_start": "2014-12-01",
+          "input_end": "2014-12-25",
+          "target_start": "2014-12-02",
+          "target_end": "2014-12-26"
+        },
+        {
+          "year": 2014,
+          "n_transitions": 4,
+          "input_start": "2014-12-27",
+          "input_end": "2014-12-30",
+          "target_start": "2014-12-28",
+          "target_end": "2014-12-31"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 19,
+          "input_start": "2015-01-01",
+          "input_end": "2015-01-19",
+          "target_start": "2015-01-02",
+          "target_end": "2015-01-20"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 18,
+          "input_start": "2015-01-22",
+          "input_end": "2015-02-08",
+          "target_start": "2015-01-23",
+          "target_end": "2015-02-09"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 12,
+          "input_start": "2015-02-11",
+          "input_end": "2015-02-22",
+          "target_start": "2015-02-12",
+          "target_end": "2015-02-23"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 32,
+          "input_start": "2015-02-25",
+          "input_end": "2015-03-28",
+          "target_start": "2015-02-26",
+          "target_end": "2015-03-29"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 3,
+          "input_start": "2015-03-31",
+          "input_end": "2015-04-02",
+          "target_start": "2015-04-01",
+          "target_end": "2015-04-03"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 2,
+          "input_start": "2015-04-05",
+          "input_end": "2015-04-06",
+          "target_start": "2015-04-06",
+          "target_end": "2015-04-07"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 24,
+          "input_start": "2015-04-09",
+          "input_end": "2015-05-02",
+          "target_start": "2015-04-10",
+          "target_end": "2015-05-03"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 21,
+          "input_start": "2015-05-05",
+          "input_end": "2015-05-25",
+          "target_start": "2015-05-06",
+          "target_end": "2015-05-26"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 33,
+          "input_start": "2015-05-27",
+          "input_end": "2015-06-28",
+          "target_start": "2015-05-28",
+          "target_end": "2015-06-29"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 80,
+          "input_start": "2015-07-01",
+          "input_end": "2015-09-18",
+          "target_start": "2015-07-02",
+          "target_end": "2015-09-19"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 43,
+          "input_start": "2015-09-20",
+          "input_end": "2015-11-01",
+          "target_start": "2015-09-21",
+          "target_end": "2015-11-02"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 4,
+          "input_start": "2015-11-04",
+          "input_end": "2015-11-07",
+          "target_start": "2015-11-05",
+          "target_end": "2015-11-08"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 2,
+          "input_start": "2015-11-09",
+          "input_end": "2015-11-10",
+          "target_start": "2015-11-10",
+          "target_end": "2015-11-11"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 23,
+          "input_start": "2015-11-14",
+          "input_end": "2015-12-06",
+          "target_start": "2015-11-15",
+          "target_end": "2015-12-07"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 21,
+          "input_start": "2015-12-08",
+          "input_end": "2015-12-28",
+          "target_start": "2015-12-09",
+          "target_end": "2015-12-29"
+        },
+        {
+          "year": 2015,
+          "n_transitions": 1,
+          "input_start": "2015-12-30",
+          "input_end": "2015-12-30",
+          "target_start": "2015-12-31",
+          "target_end": "2015-12-31"
+        }
+      ]
+    },
+    "val": {
+      "years": [
+        2016
+      ],
+      "n_segments": 18,
+      "n_transitions": 321,
+      "input_date_min": "2016-01-01",
+      "input_date_max": "2016-12-20",
+      "target_date_min": "2016-01-02",
+      "target_date_max": "2016-12-21",
+      "segments": [
+        {
+          "year": 2016,
+          "n_transitions": 16,
+          "input_start": "2016-01-01",
+          "input_end": "2016-01-16",
+          "target_start": "2016-01-02",
+          "target_end": "2016-01-17"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 9,
+          "input_start": "2016-01-19",
+          "input_end": "2016-01-27",
+          "target_start": "2016-01-20",
+          "target_end": "2016-01-28"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 40,
+          "input_start": "2016-01-30",
+          "input_end": "2016-03-09",
+          "target_start": "2016-01-31",
+          "target_end": "2016-03-10"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 4,
+          "input_start": "2016-03-12",
+          "input_end": "2016-03-15",
+          "target_start": "2016-03-13",
+          "target_end": "2016-03-16"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 5,
+          "input_start": "2016-03-18",
+          "input_end": "2016-03-22",
+          "target_start": "2016-03-19",
+          "target_end": "2016-03-23"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 8,
+          "input_start": "2016-03-28",
+          "input_end": "2016-04-04",
+          "target_start": "2016-03-29",
+          "target_end": "2016-04-05"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 13,
+          "input_start": "2016-04-07",
+          "input_end": "2016-04-19",
+          "target_start": "2016-04-08",
+          "target_end": "2016-04-20"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 25,
+          "input_start": "2016-04-22",
+          "input_end": "2016-05-16",
+          "target_start": "2016-04-23",
+          "target_end": "2016-05-17"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 15,
+          "input_start": "2016-05-19",
+          "input_end": "2016-06-02",
+          "target_start": "2016-05-20",
+          "target_end": "2016-06-03"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 40,
+          "input_start": "2016-06-04",
+          "input_end": "2016-07-13",
+          "target_start": "2016-06-05",
+          "target_end": "2016-07-14"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 44,
+          "input_start": "2016-07-16",
+          "input_end": "2016-08-28",
+          "target_start": "2016-07-17",
+          "target_end": "2016-08-29"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 6,
+          "input_start": "2016-08-31",
+          "input_end": "2016-09-05",
+          "target_start": "2016-09-01",
+          "target_end": "2016-09-06"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 28,
+          "input_start": "2016-09-08",
+          "input_end": "2016-10-05",
+          "target_start": "2016-09-09",
+          "target_end": "2016-10-06"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 1,
+          "input_start": "2016-10-08",
+          "input_end": "2016-10-08",
+          "target_start": "2016-10-09",
+          "target_end": "2016-10-09"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 15,
+          "input_start": "2016-10-10",
+          "input_end": "2016-10-24",
+          "target_start": "2016-10-11",
+          "target_end": "2016-10-25"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 5,
+          "input_start": "2016-10-27",
+          "input_end": "2016-10-31",
+          "target_start": "2016-10-28",
+          "target_end": "2016-11-01"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 29,
+          "input_start": "2016-11-02",
+          "input_end": "2016-11-30",
+          "target_start": "2016-11-03",
+          "target_end": "2016-12-01"
+        },
+        {
+          "year": 2016,
+          "n_transitions": 18,
+          "input_start": "2016-12-03",
+          "input_end": "2016-12-20",
+          "target_start": "2016-12-04",
+          "target_end": "2016-12-21"
+        }
+      ]
+    },
+    "test": {
+      "years": [
+        2017
+      ],
+      "n_segments": 11,
+      "n_transitions": 222,
+      "input_date_min": "2017-01-01",
+      "input_date_max": "2017-09-01",
+      "target_date_min": "2017-01-02",
+      "target_date_max": "2017-09-02",
+      "segments": [
+        {
+          "year": 2017,
+          "n_transitions": 5,
+          "input_start": "2017-01-01",
+          "input_end": "2017-01-05",
+          "target_start": "2017-01-02",
+          "target_end": "2017-01-06"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 6,
+          "input_start": "2017-01-08",
+          "input_end": "2017-01-13",
+          "target_start": "2017-01-09",
+          "target_end": "2017-01-14"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 39,
+          "input_start": "2017-01-16",
+          "input_end": "2017-02-23",
+          "target_start": "2017-01-17",
+          "target_end": "2017-02-24"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 31,
+          "input_start": "2017-02-28",
+          "input_end": "2017-03-30",
+          "target_start": "2017-03-01",
+          "target_end": "2017-03-31"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 2,
+          "input_start": "2017-04-02",
+          "input_end": "2017-04-03",
+          "target_start": "2017-04-03",
+          "target_end": "2017-04-04"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 23,
+          "input_start": "2017-04-06",
+          "input_end": "2017-04-28",
+          "target_start": "2017-04-07",
+          "target_end": "2017-04-29"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 49,
+          "input_start": "2017-05-01",
+          "input_end": "2017-06-18",
+          "target_start": "2017-05-02",
+          "target_end": "2017-06-19"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 21,
+          "input_start": "2017-06-21",
+          "input_end": "2017-07-11",
+          "target_start": "2017-06-22",
+          "target_end": "2017-07-12"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 15,
+          "input_start": "2017-07-15",
+          "input_end": "2017-07-29",
+          "target_start": "2017-07-16",
+          "target_end": "2017-07-30"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 11,
+          "input_start": "2017-08-01",
+          "input_end": "2017-08-11",
+          "target_start": "2017-08-02",
+          "target_end": "2017-08-12"
+        },
+        {
+          "year": 2017,
+          "n_transitions": 20,
+          "input_start": "2017-08-13",
+          "input_end": "2017-09-01",
+          "target_start": "2017-08-14",
+          "target_end": "2017-09-02"
+        }
+      ]
+    }
+  },
   "mesh_meta": {
     "total_area_m2": 41316227296256.0,
     "n_wet_cells": 6528,
@@ -18,171 +605,171 @@
   },
   "train_info": {
     "n_params": 1009071,
-    "best_val_score": 0.12138578798568891,
+    "best_val_score": 0.11922877146242944,
     "best_epoch": 36,
     "selected_phase": "multi",
     "val_history": [
       {
         "ep": 5,
         "phase": "1step",
-        "tr": 0.11932889771897619,
-        "v1d": 0.04062240321143132,
-        "v5d": 0.09857978608257334,
-        "v15d": 0.198807608812453,
-        "score": 0.13710222087328477
+        "tr": 0.11971086136451582,
+        "v1d": 0.040312370585410276,
+        "v5d": 0.0993230243489017,
+        "v15d": 0.20663466028788383,
+        "score": 0.14117671156569447
       },
       {
         "ep": 10,
         "phase": "1step",
-        "tr": 0.11489608066111076,
-        "v1d": 0.03939052377638985,
-        "v5d": 0.09796376714954336,
-        "v15d": 0.2035652050531174,
-        "score": 0.13904983742669969
+        "tr": 0.11546387632445591,
+        "v1d": 0.03924720265946114,
+        "v5d": 0.09565594937483002,
+        "v15d": 0.1903467173463974,
+        "score": 0.13171958401753994
       },
       {
         "ep": 15,
         "phase": "1step",
-        "tr": 0.10978397090987461,
-        "v1d": 0.03860336068989163,
-        "v5d": 0.0971537656430556,
-        "v15d": 0.19695436491347093,
-        "score": 0.13534398428763048
+        "tr": 0.11040025513346602,
+        "v1d": 0.03867605651874502,
+        "v5d": 0.09533729613041234,
+        "v15d": 0.1911495017080411,
+        "score": 0.13191115099689327
       },
       {
         "ep": 20,
         "phase": "1step",
-        "tr": 0.10313972467329444,
-        "v1d": 0.03738043886094905,
-        "v5d": 0.09357723465713552,
-        "v15d": 0.18842942584240444,
-        "score": 0.12976397109053267
+        "tr": 0.10435262213392955,
+        "v1d": 0.037562073878960434,
+        "v5d": 0.09323478078225612,
+        "v15d": 0.1861313729544328,
+        "score": 0.12854853548768533
       },
       {
         "ep": 25,
         "phase": "1step",
-        "tr": 0.09551003193709909,
-        "v1d": 0.036927953667425455,
-        "v5d": 0.093866596131597,
-        "v15d": 0.19366106179907835,
-        "score": 0.13237610047250337
+        "tr": 0.09731102207811868,
+        "v1d": 0.03709406801873095,
+        "v5d": 0.0934787371729965,
+        "v15d": 0.1869312567513304,
+        "score": 0.12892806313131033
       },
       {
         "ep": 30,
         "phase": "1step",
-        "tr": 0.08766871345479314,
-        "v1d": 0.03713679033943636,
-        "v5d": 0.09372081254788557,
-        "v15d": 0.187853704880009,
-        "score": 0.12947045427225745
+        "tr": 0.08962632315914805,
+        "v1d": 0.03688427076882118,
+        "v5d": 0.09345088623821642,
+        "v15d": 0.18454240569034752,
+        "score": 0.1276833228704029
       },
       {
         "ep": 35,
         "phase": "1step",
-        "tr": 0.08007544969640128,
-        "v1d": 0.03888135659751742,
-        "v5d": 0.0987064852837648,
-        "v15d": 0.1946411174755198,
-        "score": 0.1347087756423928
+        "tr": 0.08228765882369948,
+        "v1d": 0.03785200293605768,
+        "v5d": 0.09834754860053499,
+        "v15d": 0.19153041832189788,
+        "score": 0.13283987432832098
       },
       {
         "ep": 36,
         "phase": "multi",
-        "tr": 0.10676837211940438,
-        "v1d": 0.03733525618122054,
-        "v5d": 0.08988532326906108,
-        "v15d": 0.17390627953745297,
-        "score": 0.12138578798568891
+        "tr": 0.10994265519548208,
+        "v1d": 0.036780005436233644,
+        "v5d": 0.08882732792062767,
+        "v15d": 0.17044914399798883,
+        "score": 0.11922877146242944
       },
       {
         "ep": 39,
         "phase": "multi",
-        "tr": 0.09235690848436207,
-        "v1d": 0.03830635311472609,
-        "v5d": 0.09138648034780364,
-        "v15d": 0.17389724326634046,
-        "score": 0.12202583636045654
+        "tr": 0.09477377636358142,
+        "v1d": 0.03740174374376844,
+        "v5d": 0.09079231635070986,
+        "v15d": 0.1718678487087114,
+        "score": 0.12065196800832234
       },
       {
         "ep": 40,
         "phase": "multi",
-        "tr": 0.08933016459923238,
-        "v1d": 0.0383769922502894,
-        "v5d": 0.09179307021280458,
-        "v15d": 0.1753829588634891,
-        "score": 0.1229047989456438
+        "tr": 0.09177767112851143,
+        "v1d": 0.0373360313015331,
+        "v5d": 0.09027450220795245,
+        "v15d": 0.17008605440506525,
+        "score": 0.11959258412522497
       },
       {
         "ep": 42,
         "phase": "multi",
-        "tr": 0.08574461110401899,
-        "v1d": 0.03876235024073702,
-        "v5d": 0.09338625031196832,
-        "v15d": 0.17814391020575246,
-        "score": 0.12484030024461412
+        "tr": 0.08794341469183564,
+        "v1d": 0.037819231644492884,
+        "v5d": 0.09244446979224355,
+        "v15d": 0.17551067695138228,
+        "score": 0.12305252574226277
       },
       {
         "ep": 45,
         "phase": "multi",
-        "tr": 0.08272997697349638,
-        "v1d": 0.0391141801003786,
-        "v5d": 0.09439098259553262,
-        "v15d": 0.1800381573633984,
-        "score": 0.12615920948043471
+        "tr": 0.08471812994685024,
+        "v1d": 0.038132131700586235,
+        "v5d": 0.09303486683441799,
+        "v15d": 0.17562272697974207,
+        "score": 0.12334824988031368
       },
       {
         "ep": 48,
         "phase": "multi",
-        "tr": 0.08130605577025563,
-        "v1d": 0.03939583893574041,
-        "v5d": 0.09506557563647616,
-        "v15d": 0.18118354627025043,
-        "score": 0.12699061361321615
+        "tr": 0.08323241525795311,
+        "v1d": 0.038173451774615515,
+        "v5d": 0.09337281900062261,
+        "v15d": 0.17651965725218596,
+        "score": 0.12390636468120286
       },
       {
         "ep": 50,
         "phase": "multi",
-        "tr": 0.08089278964325786,
-        "v1d": 0.03941476073524143,
-        "v5d": 0.09526771758628436,
-        "v15d": 0.1818792025495574,
-        "score": 0.12740286869771228
+        "tr": 0.0828113934257999,
+        "v1d": 0.03826317715999718,
+        "v5d": 0.09369004443682062,
+        "v15d": 0.17709262777132914,
+        "score": 0.12430596264871019
       }
     ],
-    "train_wall_sec": 3223.4255092144012
+    "train_wall_sec": 3102.9367306232452
   },
   "profile": {
     "b1": {
-      "fwd_inf_p50_ms": 101.4865951538086,
-      "fwd_inf_p95_ms": 101.92383728027343,
-      "fwd_p50_ms": 101.27590560913086,
-      "bwd_p50_ms": 75.99185562133789,
-      "total_p50_ms": 177.32110595703125,
-      "peak_vram_mb": 144.01123046875,
+      "fwd_inf_p50_ms": 99.51753234863281,
+      "fwd_inf_p95_ms": 99.64085540771484,
+      "fwd_p50_ms": 99.16873550415039,
+      "bwd_p50_ms": 74.3135986328125,
+      "total_p50_ms": 173.5259552001953,
+      "peak_vram_mb": 143.9658203125,
+      "pcg_stats": {
+        "iters": 470,
+        "max_iter": 1000,
+        "tol": 1e-10,
+        "hit_cap": false,
+        "true_rel_res_max": 8.228711447670252e-11,
+        "true_rel_res_mean": 8.228711447670252e-11,
+        "dtype": "torch.float64"
+      }
+    },
+    "b16": {
+      "fwd_inf_p50_ms": 104.17906951904297,
+      "fwd_inf_p95_ms": 104.54235076904297,
+      "fwd_p50_ms": 103.96876907348633,
+      "bwd_p50_ms": 84.12092590332031,
+      "total_p50_ms": 188.15078353881836,
+      "peak_vram_mb": 1217.109375,
       "pcg_stats": {
         "iters": 480,
         "max_iter": 1000,
         "tol": 1e-10,
         "hit_cap": false,
-        "true_rel_res_max": 5.719884794290357e-11,
-        "true_rel_res_mean": 5.719884794290357e-11,
-        "dtype": "torch.float64"
-      }
-    },
-    "b16": {
-      "fwd_inf_p50_ms": 113.75273895263672,
-      "fwd_inf_p95_ms": 114.18412475585937,
-      "fwd_p50_ms": 106.81532669067383,
-      "bwd_p50_ms": 84.47568130493164,
-      "total_p50_ms": 191.23708724975586,
-      "peak_vram_mb": 1216.109375,
-      "pcg_stats": {
-        "iters": 490,
-        "max_iter": 1000,
-        "tol": 1e-10,
-        "hit_cap": false,
-        "true_rel_res_max": 5.6900078836237883e-11,
-        "true_rel_res_mean": 3.931369110450928e-11,
+        "true_rel_res_max": 9.880293383334884e-11,
+        "true_rel_res_mean": 7.320732412002332e-11,
         "dtype": "torch.float64"
       }
     }
@@ -190,100 +777,114 @@
   "eval_test_2017": {
     "horizons": {
       "1d": {
-        "n_windows": 77,
-        "H_rmse_GJ_m2": 0.03628873988351202,
-        "H_rel_l2": 0.03397200024530038,
+        "n_windows": 75,
+        "first_start_date": "2017-01-02",
+        "last_start_date": "2017-09-01",
+        "last_target_date": "2017-09-02",
+        "H_rmse_GJ_m2": 0.03584420515872138,
+        "H_rel_l2": 0.033521210324366266,
         "Q265_flux": {
-          "bias_PW": -0.015423454777730213,
-          "rmse_PW": 0.17778413586469738,
-          "mae_PW": 0.136277090737648,
-          "corr": 0.8208704117776277,
-          "true_mean_PW": 0.8193886117972722,
-          "pred_mean_PW": 0.8039651570195422
+          "bias_PW": -0.07870838266864663,
+          "rmse_PW": 0.2140954400263619,
+          "mae_PW": 0.16317929132509715,
+          "corr": 0.7729293045333787,
+          "true_mean_PW": 0.8311568907039079,
+          "pred_mean_PW": 0.7524485080352612
         },
         "Q265_storage": {
-          "bias_PW": -0.015423429330278461,
-          "rmse_PW": 0.17778415209345863,
-          "mae_PW": 0.13627710864016077,
-          "corr": 0.8208703572835377,
-          "true_mean_PW": 0.8193886117972722,
-          "pred_mean_PW": 0.803965182466994
+          "bias_PW": -0.07870837139683595,
+          "rmse_PW": 0.2140954568233863,
+          "mae_PW": 0.1631792927546833,
+          "corr": 0.7729292623354906,
+          "true_mean_PW": 0.8311568907039079,
+          "pred_mean_PW": 0.7524485193070719
         }
       },
       "5d": {
-        "n_windows": 64,
-        "H_rmse_GJ_m2": 0.09199768810711159,
-        "H_rel_l2": 0.08582794510566814,
+        "n_windows": 60,
+        "first_start_date": "2017-01-09",
+        "last_start_date": "2017-08-26",
+        "last_target_date": "2017-08-31",
+        "H_rmse_GJ_m2": 0.08908731799017983,
+        "H_rel_l2": 0.0831740277736223,
         "Q265_flux": {
-          "bias_PW": -0.05116042072993226,
-          "rmse_PW": 0.14686120815937484,
-          "mae_PW": 0.1176454168566711,
-          "corr": 0.8310770289176596,
-          "true_mean_PW": 0.8218082910791693,
-          "pred_mean_PW": 0.770647870349237
+          "bias_PW": -0.061866150174001724,
+          "rmse_PW": 0.14186293911376607,
+          "mae_PW": 0.11092004413910876,
+          "corr": 0.8552580004386754,
+          "true_mean_PW": 0.8242617229829751,
+          "pred_mean_PW": 0.7623955728089733
         },
         "Q265_storage": {
-          "bias_PW": -0.05116040871439716,
-          "rmse_PW": 0.146861206642328,
-          "mae_PW": 0.11764541324636724,
-          "corr": 0.8310770230634418,
-          "true_mean_PW": 0.8218082910791693,
-          "pred_mean_PW": 0.7706478823647721
+          "bias_PW": -0.06186615694063705,
+          "rmse_PW": 0.14186293775346764,
+          "mae_PW": 0.110920041404996,
+          "corr": 0.8552580123004715,
+          "true_mean_PW": 0.8242617229829751,
+          "pred_mean_PW": 0.762395566042338
         }
       },
       "15d": {
-        "n_windows": 36,
-        "H_rmse_GJ_m2": 0.19188215425053465,
-        "H_rel_l2": 0.17989628911442027,
+        "n_windows": 33,
+        "first_start_date": "2017-01-17",
+        "last_start_date": "2017-08-17",
+        "last_target_date": "2017-09-01",
+        "H_rmse_GJ_m2": 0.19027151001455128,
+        "H_rel_l2": 0.17799504765432114,
         "Q265_flux": {
-          "bias_PW": -0.07859708213266416,
-          "rmse_PW": 0.1418297733495351,
-          "mae_PW": 0.11839129201809974,
-          "corr": 0.8080019808854809,
-          "true_mean_PW": 0.7846029501227766,
-          "pred_mean_PW": 0.7060058679901124
+          "bias_PW": -0.04201876849793757,
+          "rmse_PW": 0.11074280455348715,
+          "mae_PW": 0.09318819944095333,
+          "corr": 0.818638909706698,
+          "true_mean_PW": 0.7739277264430786,
+          "pred_mean_PW": 0.7319089579451411
         },
         "Q265_storage": {
-          "bias_PW": -0.07859706872719102,
-          "rmse_PW": 0.141829775560566,
-          "mae_PW": 0.11839129146963745,
-          "corr": 0.8080019146781375,
-          "true_mean_PW": 0.7846029501227766,
-          "pred_mean_PW": 0.7060058813955856
+          "bias_PW": -0.042018769614615675,
+          "rmse_PW": 0.11074280502384518,
+          "mae_PW": 0.09318820334796697,
+          "corr": 0.8186389097121475,
+          "true_mean_PW": 0.7739277264430786,
+          "pred_mean_PW": 0.731908956828463
         }
       },
       "30d": {
-        "n_windows": 12,
-        "H_rmse_GJ_m2": 0.3134329201968119,
-        "H_rel_l2": 0.3003398075452452,
+        "n_windows": 11,
+        "first_start_date": "2017-01-17",
+        "last_start_date": "2017-05-20",
+        "last_target_date": "2017-06-19",
+        "H_rmse_GJ_m2": 0.3076511887204002,
+        "H_rel_l2": 0.29469477393615356,
         "Q265_flux": {
-          "bias_PW": -0.0661731746911508,
-          "rmse_PW": 0.10343535745978664,
-          "mae_PW": 0.07480124914815361,
-          "corr": 0.5826338263234606,
-          "true_mean_PW": 0.7076545241217436,
-          "pred_mean_PW": 0.6414813494305928
+          "bias_PW": -0.03270637270959854,
+          "rmse_PW": 0.09530978040734363,
+          "mae_PW": 0.08567877715530405,
+          "corr": 0.4950528061509949,
+          "true_mean_PW": 0.7106348057668664,
+          "pred_mean_PW": 0.677928433057268
         },
         "Q265_storage": {
-          "bias_PW": -0.06617316653619731,
-          "rmse_PW": 0.10343535465348579,
-          "mae_PW": 0.07480124917918451,
-          "corr": 0.5826337799891719,
-          "true_mean_PW": 0.7076545241217436,
-          "pred_mean_PW": 0.6414813575855463
+          "bias_PW": -0.0327063707872502,
+          "rmse_PW": 0.09530977621122325,
+          "mae_PW": 0.08567877675249594,
+          "corr": 0.4950528593481951,
+          "true_mean_PW": 0.7106348057668664,
+          "pred_mean_PW": 0.6779284349796163
         }
       }
     },
-    "basin_conservation_max_drift_GJ_m2": 1.2336529307619808e-09,
-    "flux_vs_storage_max_diff_PW": 6.52670310241632e-07,
+    "basin_conservation_max_drift_GJ_m2": 2.3303618224673602e-08,
+    "global_conservation_max_drift_GJ_m2": 1.3226686864475725e-09,
+    "n_wet_components": 5,
+    "flux_vs_storage_max_diff_PW": 5.819798145623167e-07,
     "continental_barrier_test": {
       "pacific_bump_GJ_m2": 1.0,
-      "n_pacific_cells": 324,
+      "n_pacific_cells": 263,
       "n_atlantic_cells": 6204,
-      "atlantic_leak_max_GJ_m2": 4.511645101956674e-08,
-      "atlantic_leak_rms_GJ_m2": 5.266781455404157e-10,
-      "intra_atl_trop_to_subpolar_max_GJ_m2": 0.046164754778146744,
-      "intra_atl_trop_to_subpolar_rms_GJ_m2": 0.016243375837802887
+      "atlantic_leak_max_GJ_m2": 9.029417924466543e-08,
+      "atlantic_leak_rms_GJ_m2": 7.748353625380844e-10,
+      "intra_atl_trop_to_subpolar_max_GJ_m2": 0.04654935747385025,
+      "intra_atl_trop_to_subpolar_rms_GJ_m2": 0.016999226063489914
     }
   }
 }

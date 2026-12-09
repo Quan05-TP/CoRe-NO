@@ -65,7 +65,7 @@ def build_fig3():
     atl = grid_npz["atl_mask"].astype(bool)
     YC = grid_npz["YC"]
     XC = grid_npz["XC"]
-    pac = wet & (~atl) & (XC < -85.0)
+    pac = wet & (~atl) & (XC < -85.0) & (YC < 35.0)
 
     base = json.loads((DECCO / "ecco_baselines_2017.json").read_text(encoding="utf-8"))
 
@@ -92,12 +92,12 @@ def build_fig3():
     # Draw exact 26.5N RAPID-MOCHA coast-to-coast contour inside Atlantic!
     ax.contour(np.where(atl, YC, np.nan), levels=[26.5], colors=["#DC2626"], linewidths=1.8)
     ax.contour(np.where(atl, YC, np.nan), levels=[52.0], colors=["#7C3AED"], linewidths=1.1, linestyles=":")
-    ax.text(47, 17, "26.5°N RAPID", color="#991B1B", fontsize=5.6, fontweight="bold",
+    ax.text(47, 17, "26.5°N cut", color="#991B1B", fontsize=5.6, fontweight="bold",
             bbox=dict(boxstyle="round,pad=0.14", fc="#FEF2F2", ec="#DC2626", lw=0.6))
-    ax.text(3, 5, "E. Pac.", color="#7F1D1D", fontsize=5.3, fontweight="bold",
+    ax.text(3, 5, "E. Pac.", color="#7F1D1D", fontsize=5.5, fontweight="bold",
             bbox=dict(boxstyle="round,pad=0.12", fc="#FFFFFF", ec="#DC2626", lw=0.5, alpha=0.9))
-    ax.text(80, 74, "-38°W\nseam", color="#92400E", fontsize=5.2, fontweight="bold")
-    ax.text(26, 66, ">52°N\nSubpolar", color="#5B21B6", fontsize=5.2, fontweight="bold")
+    ax.text(80, 74, "-38°W\nseam", color="#92400E", fontsize=5.5, fontweight="bold")
+    ax.text(26, 66, ">52°N\nSubpolar", color="#5B21B6", fontsize=5.5, fontweight="bold")
 
     # Lon/Lat ticks from native XC/YC
     xt = [10, 45, 78, 112]
@@ -134,15 +134,15 @@ def build_fig3():
     ax.plot(xp, clim_q, color="#0F172A", marker="|", ls=":", lw=1.1, ms=5, label="Seasonal Clim.")
     ax.set_xticks(xp)
     ax.set_xticklabels(leads)
-    ax.set_ylim(0.0, 0.96)
+    ax.set_ylim(0.0, 1.05)
     ax.set_xlabel("Closed-loop lead time (2017)")
     ax.set_ylabel("26.5°N $Q$ RMSE (PW)")
-    ax.set_title("(b) 26.5°N RAPID Transport", fontweight="bold", fontsize=8.0, pad=5)
+    ax.set_title("(b) 26.5°N Model Transport", fontweight="bold", fontsize=8.0, pad=5)
     ax.grid(True, ls=":", lw=0.6, alpha=0.55)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper right", frameon=True, framealpha=0.95, ncol=2, fontsize=4.8,
-              borderpad=0.2, handlelength=1.1, handletextpad=0.3, columnspacing=0.45, labelspacing=0.2)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.95, ncol=2, fontsize=5.5,
+              borderpad=0.18, handlelength=1.0, handletextpad=0.25, columnspacing=0.40, labelspacing=0.18)
 
     # ------------------------------------------------------------------
     # Panel (c): 30d Q26.5 RMSE + Real-Earth Teleportation (Pac->Atl & >3300km Subpolar)
@@ -161,9 +161,9 @@ def build_fig3():
         rvals = [r["eval_test_2017"]["horizons"]["30d"]["Q265_flux"]["corr"] for r in recs]
         q30_m.append(float(np.mean(qvals)))
         q30_s.append(float(np.std(qvals)) if len(recs) > 1 else 0.0)
-        r30_m.append(float(np.mean(rvals)))
+        r30_m.append(float(np.mean([rv for rv in rvals if rv is not None])))
         pac_l.append(float(np.mean([r["eval_test_2017"]["continental_barrier_test"]["atlantic_leak_max_GJ_m2"] for r in recs])))
-        subp_l.append(float(np.mean([r["eval_test_2017"]["continental_barrier_test"].get("intra_atl_trop_to_subpolar_max_GJ_m2", 0.0) for r in recs])))
+        subp_l.append(float(np.mean([r["eval_test_2017"]["continental_barrier_test"]["intra_atl_trop_to_subpolar_max_GJ_m2"] for r in recs])))
 
     xi = np.arange(len(present))
     w = 0.37
@@ -172,27 +172,30 @@ def build_fig3():
     ax.bar(xi + w / 2, subp_l, w, color="#EF4444", edgecolor="#991B1B", lw=0.55,
            label=">3300km Subp. Leak (GJ/m²)")
 
-    ymax = max(max(q30_m) + max(q30_s), max(subp_l)) * 1.36
+    ymax = max(max(q30_m) + max(q30_s), max(subp_l)) * 1.44
     for i, (mk, _) in enumerate(present):
         top = max(q30_m[i] + q30_s[i], subp_l[i]) + ymax * 0.032
-        if subp_l[i] == 0.0 and pac_l[i] == 0.0 and mk.startswith("lsfc"):
-            ax.text(i, top + ymax * 0.012, f"0.00\nr={r30_m[i]:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color="#15803D")
+        if subp_l[i] == 0.0 and pac_l[i] == 0.0 and mk == "lsfc_fixed":
+            ax.text(i - 0.10, top + ymax * 0.008, f"0.00\nr={r30_m[i]:.2f}", ha="center", va="bottom", fontsize=5.5, fontweight="bold", color="#15803D")
+        elif subp_l[i] == 0.0 and pac_l[i] == 0.0 and mk == "lsfc_learned":
+            ax.text(i + 0.14, top + ymax * 0.13, f"0.00\nr={r30_m[i]:.2f}", ha="center", va="bottom", fontsize=5.5, fontweight="bold", color="#15803D")
         elif pac_l[i] > 1e-4:
-            ax.text(i, top, f"Pac:{pac_l[i]:.3f}", ha="center", va="bottom", fontsize=4.7, fontweight="bold", color="#B91C1C")
+            ax.text(i + 0.06, top, f"Pac\n{pac_l[i]:.3f}", ha="center", va="bottom", fontsize=5.5, fontweight="bold", color="#B91C1C")
         elif subp_l[i] > 1e-4:
-            ax.text(i, top, f"{subp_l[i]:.2f}", ha="center", va="bottom", fontsize=5.1, fontweight="bold", color="#B91C1C")
+            ax.text(i, top, f"{subp_l[i]:.2f}", ha="center", va="bottom", fontsize=5.6, fontweight="bold", color="#B91C1C")
         else:
-            ax.text(i, top, f"r={r30_m[i]:.2f}", ha="center", va="bottom", fontsize=4.7, color="#475569")
+            dx = -0.10 if mk == "unconstrained" else 0.0
+            ax.text(i + dx, top, f"r={r30_m[i]:.2f}", ha="center", va="bottom", fontsize=5.5, color="#475569")
 
     ax.set_xticks(xi)
-    ax.set_xticklabels([sn for _, sn in present], fontsize=5.9)
+    ax.set_xticklabels([sn for _, sn in present], fontsize=6.0)
     ax.set_ylim(0, ymax)
     ax.set_ylabel("Error (PW) / Leak (GJ/m²)")
-    ax.set_title("(c) 30d $Q_{26.5}$ & Ocean Locality", fontweight="bold", fontsize=8.0, pad=5)
+    ax.set_title("(c) 30d $Q_{26.5}$ & Reconcil. Locality", fontweight="bold", fontsize=8.0, pad=5)
     ax.grid(True, axis="y", ls=":", lw=0.6, alpha=0.55)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=5.2, borderpad=0.2)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=5.5, borderpad=0.2)
 
     fig.subplots_adjust(left=0.068, right=0.99, bottom=0.18, top=0.89)
     pdf_p = OUT / "fig3_ecco_natl_rapid.pdf"

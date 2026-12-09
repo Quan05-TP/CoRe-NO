@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/miniconda3/bin/python
 cachedir: .pytest_cache
-rootdir: /root/autodl-tmp/core_no_icml
+rootdir: <work_dir>
 plugins: anyio-4.14.0
 collecting ... collected 52 items
 
@@ -73,7 +73,7 @@ tests/test_models_v6_invariants.py::test_reproduce_all_cli_parsers PASSED [100%]
 
 tests/test_coreno_invariants.py::test_exact_invariants
 tests/test_lake_suite_locally.py::test_cluster_bootstrap_and_lake_model_shapes
-  /root/autodl-tmp/core_no_icml/core_no/models.py:996: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  <work_dir> UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
     self.encoder = nn.TransformerEncoder(enc_layer, num_layers=3)
 
 tests/test_lake_suite_locally.py: 14 warnings
