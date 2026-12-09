@@ -231,4 +231,3 @@ def test_exact_tiny_area_conservation_and_mesh_view_cache():
     v1 = mesh_f32.to(torch.device("cpu"), torch.float64)
     v2 = mesh_f32.to(torch.device("cpu"), torch.float64)
     assert v1 is v2
-

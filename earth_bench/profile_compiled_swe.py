@@ -8,6 +8,7 @@ parity check `max |y_compiled - y_eager|`).
 from __future__ import annotations
 
 import argparse
+import gc
 import hashlib
 import json
 import math
@@ -199,6 +200,11 @@ def main():
         c_120_str = f"{comp_rollout['120h']:.4f} (fld={max_field_diff_120h:.3f})" if comp_rollout else "N/A"
         print(f"  [{entry:16s}] sha={ckpt_sha[:10]} | eager b1={eager_b1['p50_ms']:6.2f}ms b8={eager_b8['p50_ms']:6.2f}ms "
               f"| comp b1={c_b1_str} | 120h eager={eager_rollout['120h']:.4f} (d_rec={max_4h_diff:.2e}) comp={c_120_str}", flush=True)
+        del model, y_eager, u120_eager
+        if not is_fp64:
+            torch._dynamo.reset()
+        gc.collect()
+        torch.cuda.empty_cache()
 
     out_path = work / f"profile_compiled_{args.nlat}x{args.nlon}_s{args.seed}.json"
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")

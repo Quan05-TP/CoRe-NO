@@ -152,21 +152,37 @@ def audit(strict_ecco: bool = False, allow_missing_log: bool = False) -> bool:
         if not prof_p.exists() or not ver_p.exists():
             errors.append("Missing SWE HEAD profile or rollout verification JSON")
         else:
+            import hashlib
+            h_src = hashlib.sha256()
+            for rel in ("core_no/subspace_flux.py", "core_no/models_earth.py", "earth_bench/swe_sphere.py"):
+                h_src.update((ROOT / rel).read_bytes())
+            expected_head_sha = h_src.hexdigest()[:16]
             prof = json.loads(prof_p.read_text(encoding="utf-8"))
             ver = json.loads(ver_p.read_text(encoding="utf-8"))
             if not prof.get("reusable_mesh_cache") or not ver.get("reusable_mesh_cache"):
                 errors.append("SWE HEAD profile/verify JSON missing reusable_mesh_cache=True")
+            if prof.get("head_code_sha") != expected_head_sha or ver.get("head_code_sha") != expected_head_sha:
+                errors.append(
+                    f"SWE HEAD head_code_sha mismatch: prof={prof.get('head_code_sha')} ver={ver.get('head_code_sha')} expected={expected_head_sha}"
+                )
             for mk in ("unconstrained", "mean_fix", "probconserv", "direct_fv_fct", "lsfc_fixed", "lsfc_learned", "v61_hdiv_fp64"):
                 pm = prof["models"].get(mk, {})
                 vm = ver["models"].get(mk, {})
                 sha_p = pm.get("ckpt_sha256", "")
                 sha_v = vm.get("ckpt_sha256", "")
-                if not (isinstance(sha_p, str) and len(sha_p) == 64 and sha_p == sha_v):
-                    errors.append(f"SWE {mk}: missing or mismatched 64-hex ckpt_sha256 between profile and verify JSON")
+                valid_hex = isinstance(sha_p, str) and len(sha_p) == 64 and all(c in "0123456789abcdef" for c in sha_p)
+                if not (valid_hex and sha_p == sha_v):
+                    errors.append(f"SWE {mk}: missing, non-hex, or mismatched 64-hex ckpt_sha256 between profile and verify JSON")
                 if pm.get("max_abs_diff_4horizons_vs_recorded", 1.0) > 1e-12:
                     errors.append(f"SWE {mk}: HEAD Eager 4-horizon diff vs recorded exceeds 1e-12")
-                if mk != "v61_hdiv_fp64" and not pm.get("compiled", {}).get("rollout_rel_l2"):
-                    errors.append(f"SWE {mk}: missing compiled 120h rollout_rel_l2")
+                if mk != "v61_hdiv_fp64":
+                    comp = pm.get("compiled", {})
+                    if not comp.get("rollout_rel_l2"):
+                        errors.append(f"SWE {mk}: missing compiled 120h rollout_rel_l2")
+                    elif comp.get("max_norm_field_diff_120h") != vm.get("max_norm_field_diff_120h_compiled_vs_eager"):
+                        errors.append(f"SWE {mk}: fieldwise 120h diff mismatch between profile and verify JSON")
+                    elif comp.get("abs_diff_120h_vs_eager") != vm.get("abs_diff_120h_compiled_vs_eager_head"):
+                        errors.append(f"SWE {mk}: scalar 120h compiled diff mismatch between profile and verify JSON")
 
     # 4. Prose, operator-equation, Figure 1 correspondence, and double-blind checks in paper/main.tex
     tex_p = ROOT / "paper" / "main.tex"
