@@ -131,6 +131,11 @@ def build_tab1_swe128(write: bool = True) -> str:
     best_h120 = min(float(np.mean([r["eval"]["id_grf"]["steps"]["120h"]["rel_l2_mean"] for r in recs_by_key[k]])) for k in elig_keys)
     best_gw6 = min(float(np.mean([r["eval"]["ood_gwave_family"]["steps"]["6h"]["rel_l2_mean"] for r in recs_by_key[k]])) for k in elig_keys)
     best_tr30 = min(float(np.mean([r["eval"]["id_grf"]["steps"]["24h"]["transport_30N_rel_err"] for r in recs_by_key[k]])) for k in elig_keys)
+    coarse_lat = float(coarse["wall_ms_per_sample_step"])
+    dfv_gal = [float(r["eval"]["ood_galewsky_family"]["steps"]["24h"]["rel_l2_mean"]) for r in recs_by_key["direct_fv_fct"]]
+    dfv_gmin, dfv_gmax = min(dfv_gal), max(dfv_gal)
+    dfv_exp = int(math.floor(math.log10(dfv_gmax)))
+    dfv_mant = dfv_gmax / (10.0 ** dfv_exp)
 
     lines = [
         "\\begin{table*}[t]",
@@ -140,8 +145,8 @@ def build_tab1_swe128(write: bool = True) -> str:
         "\\textbf{Surv} is mean stable rollout length out of 1{,}460\\,h; \\textbf{Gal24} is OOD Galewsky-family 24\\,h error (parentheses count finite seeds; censored seeds fail all 4 trajectories before 24\\,h); "
         "\\textbf{GW6} is OOD gravity-wave 6\\,h error; \\textbf{Tr30} is 24\\,h $30^\\circ$N mass-transport error; "
         "\\textbf{Leak} is Intervention~A (frozen-feature reconciliation $>90^\\circ$ max response, m$^2$/s$^2$; physical-IC Intervention~B in Table~\\ref{tab:app_swe128_perseed}); "
-        "\\textbf{Lat.} is $b\\!=\\!1$ p50 Eager / \\texttt{torch.compile} forward latency (Seed 42; Coarse SWE $54.5$\\,ms includes restriction/scoring overhead). "
-        "Bold marks the best 3-seed conservative model excluding $^*$Direct-FV+FCT (unscreened direct flux, which leads smooth ID but yields $96.6$--$7.84\\!\\times\\!10^{10}$ OOD Galewsky errors). "
+        f"\\textbf{{Lat.}} is $b\\!=\\!1$ p50 Eager / \\texttt{{torch.compile}} forward latency on \\texttt{{HEAD}} (Seed 42, reusable cached mesh; Coarse SWE ${coarse_lat:.1f}$\\,ms includes restriction/scoring overhead). "
+        f"Bold marks the best 3-seed conservative model excluding $^*$Direct-FV+FCT (unscreened direct flux, which leads smooth ID but yields ${dfv_gmin:.1f}$--${dfv_mant:.2f}\\!\\times\\!10^{{{dfv_exp}}}$ OOD Galewsky errors). "
         f"$^\\dagger$Seed 42 global \\texttt{{fp64}} PCG (capped at {v61_it} iters, \\texttt{{hit\\_cap={v61_cap}}}, \\texttt{{true\\_rel\\_res}} = {_fmt_sci(v61_res)}).}}",
         "\\label{tab:swe128}",
         "\\vspace{2pt}",
@@ -248,7 +253,21 @@ def build_tab2_ecco(write: bool = True) -> str:
     v61_cap = str(bool(v61_pcg["hit_cap"]))
     v61_res = float(v61_pcg["true_rel_res_max"])
     sec_lat = float(v61_rec["mesh_meta"]["section_mean_lat_deg"])
-    n_win_30 = int(v61_rec["eval_test_2017"]["horizons"]["30d"]["n_windows"])
+    hz_meta = v61_rec["eval_test_2017"]["horizons"]
+    n_w1 = int(hz_meta["1d"]["n_windows"])
+    n_w5 = int(hz_meta["5d"]["n_windows"])
+    n_w15 = int(hz_meta["15d"]["n_windows"])
+    n_w30 = int(hz_meta["30d"]["n_windows"])
+
+    def _fmt_md(iso_s: str) -> str:
+        mo = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+        _, m_s, d_s = iso_s.split("-")
+        return f"{mo[int(m_s) - 1]}~{int(d_s)}"
+
+    s1_rng = f"{_fmt_md(hz_meta['1d']['first_start_date'])}--{_fmt_md(hz_meta['1d']['last_target_date'])}"
+    s5_rng = f"{_fmt_md(hz_meta['5d']['first_start_date'])}--{_fmt_md(hz_meta['5d']['last_target_date'])}"
+    s15_rng = f"{_fmt_md(hz_meta['15d']['first_start_date'])}--{_fmt_md(hz_meta['15d']['last_target_date'])}"
+    s30_rng = f"{_fmt_md(hz_meta['30d']['first_start_date'])}--{_fmt_md(hz_meta['30d']['last_target_date'])}"
 
     # Best 3-seed mean transport RMSE (among 3-seed neural comparators)
     three_seed_keys = [mk for mk, _ in modes_spec if mk != "v61_hdiv_fp64"]
@@ -259,10 +278,10 @@ def build_tab2_ecco(write: bool = True) -> str:
         "\\begin{table*}[t]",
         "\\centering",
         f"\\caption{{\\textbf{{Benchmark \\textcircled{{2}}: Held-Out 2017 Stitched ECCO v4r4 Forced North Atlantic Heat Budget \\& $26.5^\\circ$N Model Transport (3 paired seeds 42/43/44, mean$\\pm$std).}} "
-        f"Strictly same-year splits: Train 2014--2015 ({tr_n} transitions), Val 2016 ({va_n}), Held-Out Test 2017 (Jan~1--Sep~2, {te_n} transitions, {te_cl_pct:.3f}\\% median closure, 0 excluded by 1\\% gate) on $88\\!\\times\\!128$ stitched LLC90 Tile~10 + Tile~2 with daily surface/rim forcing. "
-        f"\\textbf{{$H$}} is terminal-day heat-content anomaly RMSE (GJ/m$^2$); \\textbf{{$Q_{{26.5}}$}} is time-mean ECCO model depth-integrated heat transport RMSE (PW) and correlation $r$ across 80 discrete faces of the $26.5^\\circ$N cut (mean face lat {sec_lat:.2f}$^\\circ$N, {n_win_30} overlapping 30\\,d windows from 3 segments $\\ge 31$\\,d ending Jun~19; 1\\,d/5\\,d/15\\,d span Jan~1--Sep~2; no mooring obs.; lag-1 causal persistence $Q(t_0\\!-\\!1)$). "
+        f"Strictly same-year splits: Train 2014--2015 ({tr_n} transitions), Val 2016 ({va_n}), Held-Out Test 2017 (envelope Jan~1--Sep~2, {te_n} transitions, {te_cl_pct:.3f}\\% median closure, 0 excluded by 1\\% gate) on $88\\!\\times\\!128$ stitched LLC90 Tile~10 + Tile~2 with daily surface/rim forcing. "
+        f"\\textbf{{$H$}} is terminal-day heat-content anomaly RMSE (GJ/m$^2$); \\textbf{{$Q_{{26.5}}$}} is time-mean ECCO model depth-integrated heat transport RMSE (PW) and correlation $r$ across 80 discrete faces of the $26.5^\\circ$N cut (mean face lat {sec_lat:.2f}$^\\circ$N; realized window counts {n_w1}/{n_w5}/{n_w15}/{n_w30} spanning {s1_rng} at 1\\,d, {s5_rng} at 5\\,d, {s15_rng} at 15\\,d, and {s30_rng} at 30\\,d from 3 segments $\\ge 31$\\,d; no mooring obs.; lag-1 causal persistence $Q(t_0\\!-\\!1)$). "
         f"\\textbf{{Pac / Subp Leak}} reports Intervention~A (frozen-feature reconciliation) max Atlantic leak from a $+1$\\,GJ/m$^2$ bump in the {n_pac}-cell Eastern Pacific and max Subpolar ($>52^\\circ$N) leak from a Tropical ($<22^\\circ$N) bump ($>3{{,}}300$\\,km). "
-        f"\\textbf{{Lat.}} is $b\\!=\\!1$ p50 ms (reusable cached \\texttt{{fp64}} mesh for \\texttt{{v6.1}}). Bold marks best 3-seed neural transport RMSE and zero-leakage locality. "
+        f"\\textbf{{Lat.}} is 3-seed mean of per-seed $b\\!=\\!1$ p50 ms (reusable cached \\texttt{{fp64}} mesh for \\texttt{{v6.1}}). Bold marks best 3-seed neural transport RMSE and zero-leakage locality. "
         f"$^\\dagger$Seed 42 residual-certified \\texttt{{fp64}} global PCG ({v61_it} iters, \\texttt{{hit\\_cap={v61_cap}}}, \\texttt{{true\\_rel\\_res}} = {_fmt_sci(v61_res)}).}}",
         "\\label{tab:ecco}",
         "\\vspace{2pt}",
@@ -351,6 +370,15 @@ def build_tab3_swe64_depth(write: bool = True) -> str:
     gw_drop_pct = 100.0 * (1.0 - r_lk2["eval"]["ood_gwave_family"]["steps"]["6h"]["rel_l2_mean"] / r_lk1["eval"]["ood_gwave_family"]["steps"]["6h"]["rel_l2_mean"])
     sl1, sl2 = r_lk1["eval"]["id_long_1460h"]["mean_survival_hours"], r_lk2["eval"]["id_long_1460h"]["mean_survival_hours"]
     sf1, sf2 = r_fk1["eval"]["id_long_1460h"]["mean_survival_hours"], r_fk2["eval"]["id_long_1460h"]["mean_survival_hours"]
+    l120_1 = float(r_lk1["eval"]["id_grf"]["steps"]["120h"]["rel_l2_mean"])
+    l120_2 = float(r_lk2["eval"]["id_grf"]["steps"]["120h"]["rel_l2_mean"])
+    f120_1 = float(r_fk1["eval"]["id_grf"]["steps"]["120h"]["rel_l2_mean"])
+    f120_2 = float(r_fk2["eval"]["id_grf"]["steps"]["120h"]["rel_l2_mean"])
+    df120 = f120_2 - f120_1
+    k2_leaks = sorted([
+        float(r_lk2["eval"]["teleportation"]["compact_far90_max_m2s2"]),
+        float(r_fk2["eval"]["teleportation"]["compact_far90_max_m2s2"]),
+    ])
     dlat = r_lk2["profile"]["b1"]["fwd_inf_p50_ms"] - r_lk1["profile"]["b1"]["fwd_inf_p50_ms"]
     sp_k2 = r_v61["profile"]["b1"]["fwd_inf_p50_ms"] / r_lk2["profile"]["b1"]["fwd_inf_p50_ms"]
 
@@ -359,8 +387,8 @@ def build_tab3_swe64_depth(write: bool = True) -> str:
         "\\centering",
         f"\\caption{{\\textbf{{$64\\!\\times\\!128$ 7-Way Gate \\& Single-Seed Depth Ablation ($k\\!=\\!1 \\to 2$, Seed 42).}} "
         f"Matched \\texttt{{aux}}=0.25 $\\to$ pure $k\\!=\\!8$ schedule. Moving $k\\!=\\!1\\!\\to\\!2$ lowers 1\\,h/24\\,h error for both variants, "
-        f"cuts Learned GW6 by {gw_drop_pct:.1f}\\% and extends Learned survival (${sl1:.0f}\\!\\to\\!{sl2:.0f}$\\,h, 120\\,h $0.3487\\!\\to\\!0.3492$) at $+{dlat:.1f}$\\,ms (${sp_k2:.1f}\\times$ faster than residual-certified \\texttt{{v6.1 fp64}}, \\texttt{{true\\_rel\\_res}} = {_fmt_sci(v61_res)}, \\texttt{{hit\\_cap={v61_cap}}}), "
-        f"whereas Fixed slightly worsens 120\\,h ($0.3460\\!\\to\\!0.3460$, $+2.6\\!\\times\\!10^{{-5}}$), GW6, and survival (${sf1:.0f}\\!\\to\\!{sf2:.0f}$\\,h). At $k\\!=\\!2$, Intervention~A leak beyond $90^\\circ$ is $1.96$--$5.22\\!\\times\\!10^{{-4}}$ (exact $0.0$ beyond $135^\\circ$).}}",
+        f"cuts Learned GW6 by {gw_drop_pct:.1f}\\% and extends Learned survival (${sl1:.0f}\\!\\to\\!{sl2:.0f}$\\,h, 120\\,h ${l120_1:.4f}\\!\\to\\!{l120_2:.4f}$) at $+{dlat:.1f}$\\,ms (${sp_k2:.1f}\\times$ faster than residual-certified \\texttt{{v6.1 fp64}}, \\texttt{{true\\_rel\\_res}} = {_fmt_sci(v61_res)}, \\texttt{{hit\\_cap={v61_cap}}}), "
+        f"whereas Fixed slightly worsens 120\\,h (${f120_1:.4f}\\!\\to\\!{f120_2:.4f}$, $+{df120 * 1e5:.1f}\\!\\times\\!10^{{-5}}$), GW6, and survival (${sf1:.0f}\\!\\to\\!{sf2:.0f}$\\,h). At $k\\!=\\!2$, Intervention~A leak beyond $90^\\circ$ is ${k2_leaks[0] * 1e4:.2f}$--${k2_leaks[1] * 1e4:.2f}\\!\\times\\!10^{{-4}}$ (exact $0.0$ beyond $135^\\circ$).}}",
         "\\label{tab:swe64_depth}",
         "\\vspace{2pt}",
         "\\setlength{\\tabcolsep}{2.6pt}",
@@ -458,8 +486,8 @@ def build_tab_app_swe128_detail(write: bool = True) -> str:
     lines = [
         "\\begin{table}[ht]",
         "\\centering",
-        f"\\caption{{\\textbf{{Checkpoint-Matched Latency, VRAM, \\& Parity Profile on $128\\!\\times\\!256$ SWE (RTX 5090, Seed 42).}} "
-        f"Measured in \\texttt{{eval()}} mode with CUDA event timing (\\texttt{{profile\\_compiled\\_swe.py}}). Speedup ($b\\!=\\!1$) is relative to capped global \\texttt{{v6.1 H(div) fp64}} ({t_ref:.2f}\\,ms Eager $b\\!=\\!1$, \\texttt{{iters}}={v61_it}, \\texttt{{hit\\_cap={v61_cap}}}, \\texttt{{true\\_rel\\_res\\_max}}={_fmt_sci(v61_res)}; at $b\\!=\\!8$, compiled \\texttt{{LSFC-Learned}} gives {sp_b8_learn:.2f}$\\times$). Comp.\\ Parity is 1-step max normalized diff vs.\\ Eager.}}",
+        f"\\caption{{\\textbf{{Checkpoint-Matched \\texttt{{HEAD}} Latency, VRAM, \\& Parity Profile on $128\\!\\times\\!256$ SWE (RTX 5090, Seed 42).}} "
+        f"Measured on \\texttt{{HEAD}} with reusable cached mesh (\\texttt{{reusable\\_mesh\\_cache=True}}) in \\texttt{{eval()}} mode via CUDA events (\\texttt{{profile\\_compiled\\_swe.py}}), recording all 7 checkpoint SHA-256 digests. Speedup ($b\\!=\\!1$) is relative to capped global \\texttt{{v6.1 H(div) fp64}} ({t_ref:.2f}\\,ms Eager $b\\!=\\!1$, \\texttt{{iters}}={v61_it}, \\texttt{{hit\\_cap={v61_cap}}}, \\texttt{{true\\_rel\\_res\\_max}}={_fmt_sci(v61_res)}; at $b\\!=\\!8$, compiled \\texttt{{LSFC-Learned}} gives {sp_b8_learn:.2f}$\\times$). Comp.\\ Parity is 1-step max normalized diff vs.\\ Eager (120\\,h scalar/fieldwise parity in App.~\\ref{{app:swe}}).}}",
         "\\label{tab:app_latency}",
         "\\vspace{2pt}",
         "\\setlength{\\tabcolsep}{4.0pt}",

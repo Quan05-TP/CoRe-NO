@@ -409,6 +409,11 @@ def verify_theorem5_gradcheck() -> Dict[str, object]:
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description="Independent fp64 verification of LSFC-NO Theorems 1-5.")
+    ap.add_argument("--no-write", action="store_true", help="Run strictly in-memory without writing results/lsfc_theorem_verification_report.json.")
+    args = ap.parse_args()
+
     report = {
         "theorem1_conservation": verify_theorem1_conservation(),
         "theorem2_locality_and_barrier": verify_theorem2_locality_and_barrier(),
@@ -417,9 +422,10 @@ def main():
         "theorem5_autodiff_gradcheck": verify_theorem5_gradcheck(),
     }
     report["all_pass"] = all(v["pass"] for v in report.values())
-    out_path = Path("results/lsfc_theorem_verification_report.json")
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    if not args.no_write:
+        out_path = Path("results/lsfc_theorem_verification_report.json")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     assert report["all_pass"], "One or more LSFC theorem checks FAILED!"
 

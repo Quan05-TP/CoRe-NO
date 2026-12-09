@@ -1,6 +1,6 @@
 \begin{table}[ht]
 \centering
-\caption{\textbf{Checkpoint-Matched Latency, VRAM, \& Parity Profile on $128\!\times\!256$ SWE (RTX 5090, Seed 42).} Measured in \texttt{eval()} mode with CUDA event timing (\texttt{profile\_compiled\_swe.py}). Speedup ($b\!=\!1$) is relative to capped global \texttt{v6.1 H(div) fp64} (227.31\,ms Eager $b\!=\!1$, \texttt{iters}=1000, \texttt{hit\_cap=True}, \texttt{true\_rel\_res\_max}=$2.97\!\times\!10^{-9}$; at $b\!=\!8$, compiled \texttt{LSFC-Learned} gives 2.85$\times$). Comp.\ Parity is 1-step max normalized diff vs.\ Eager.}
+\caption{\textbf{Checkpoint-Matched \texttt{HEAD} Latency, VRAM, \& Parity Profile on $128\!\times\!256$ SWE (RTX 5090, Seed 42).} Measured on \texttt{HEAD} with reusable cached mesh (\texttt{reusable\_mesh\_cache=True}) in \texttt{eval()} mode via CUDA events (\texttt{profile\_compiled\_swe.py}), recording all 7 checkpoint SHA-256 digests. Speedup ($b\!=\!1$) is relative to capped global \texttt{v6.1 H(div) fp64} (231.37\,ms Eager $b\!=\!1$, \texttt{iters}=1000, \texttt{hit\_cap=True}, \texttt{true\_rel\_res\_max}=$2.97\!\times\!10^{-9}$; at $b\!=\!8$, compiled \texttt{LSFC-Learned} gives 3.77$\times$). Comp.\ Parity is 1-step max normalized diff vs.\ Eager (120\,h scalar/fieldwise parity in App.~\ref{app:swe}).}
 \label{tab:app_latency}
 \vspace{2pt}
 \setlength{\tabcolsep}{4.0pt}
@@ -9,13 +9,13 @@
 \toprule
 \textbf{Model} & \textbf{Params} & \textbf{Eager $b\!=\!1$ (p50/p95)} & \textbf{Comp. $b\!=\!1$ (p50)} & \textbf{Speedup vs v6.1} & \textbf{Eager / Comp. $b\!=\!8$} & \textbf{VRAM (MB)} & \textbf{Comp. Parity} \\
 \midrule
-SFNO (Unconstrained) & 21.24M & 2.66 / 2.74\,ms & 2.20\,ms & 85.4$\times$ / \textbf{103.5$\times$} & 24.9 / 24.4\,ms & 1288 & 0.0011 \\
-SFNO + MeanFix & 21.24M & 2.63 / 4.56\,ms & 2.23\,ms & 86.4$\times$ / \textbf{101.8$\times$} & 24.9 / 24.5\,ms & 1403 & 0.0012 \\
-SFNO + ProbConserv & 21.24M & 2.77 / 2.81\,ms & 2.28\,ms & 82.2$\times$ / \textbf{99.9$\times$} & 25.1 / 24.7\,ms & 1402 & 0.0012 \\
-SFNO + Direct-FV+FCT & 21.25M & 4.63 / 4.68\,ms & 3.19\,ms & 49.1$\times$ / \textbf{71.3$\times$} & 31.4 / 27.0\,ms & 1436 & 0.0437 \\
-SFNO + v6.1 $H(\mathrm{div})$ fp64 & 21.25M & 227.31 / 232.12\,ms & N/A & 1.0$\times$ / -- & 252.2 / N/A & 1491 & -- \\
-\textbf{LSFC-Fixed ($k\!=\!1$)} & 21.25M & 8.83 / 8.89\,ms & 6.02\,ms & 25.7$\times$ / \textbf{37.7$\times$} & 99.9 / 74.7\,ms & 1495 & 0.0092 \\
-\textbf{LSFC-Learned ($k\!=\!1$)} & 21.26M & 9.60 / 10.01\,ms & 6.56\,ms & 23.7$\times$ / \textbf{34.6$\times$} & 100.0 / 88.6\,ms & 1554 & 0.0059 \\
+SFNO (Unconstrained) & 21.24M & 2.67 / 2.73\,ms & 2.21\,ms & 86.5$\times$ / \textbf{104.7$\times$} & 24.9 / 24.5\,ms & 1288 & 0.0011 \\
+SFNO + MeanFix & 21.24M & 2.67 / 3.41\,ms & 2.23\,ms & 86.8$\times$ / \textbf{103.9$\times$} & 24.9 / 24.5\,ms & 1411 & 0.0012 \\
+SFNO + ProbConserv & 21.24M & 2.77 / 4.28\,ms & 2.25\,ms & 83.4$\times$ / \textbf{102.7$\times$} & 25.1 / 24.7\,ms & 1411 & 0.0012 \\
+SFNO + Direct-FV+FCT & 21.25M & 4.54 / 4.58\,ms & 3.17\,ms & 51.0$\times$ / \textbf{73.0$\times$} & 31.2 / 27.0\,ms & 1445 & 0.0437 \\
+SFNO + v6.1 $H(\mathrm{div})$ fp64 & 21.25M & 231.37 / 232.19\,ms & N/A & 1.0$\times$ / -- & 254.1 / N/A & 1505 & -- \\
+\textbf{LSFC-Fixed ($k\!=\!1$)} & 21.25M & 8.78 / 8.83\,ms & 5.86\,ms & 26.3$\times$ / \textbf{39.5$\times$} & 100.0 / 67.7\,ms & 1504 & 0.0092 \\
+\textbf{LSFC-Learned ($k\!=\!1$)} & 21.26M & 9.71 / 9.78\,ms & 6.42\,ms & 23.8$\times$ / \textbf{36.0$\times$} & 100.0 / 67.5\,ms & 1562 & 0.0059 \\
 \bottomrule
 \end{tabular}
 \end{table}

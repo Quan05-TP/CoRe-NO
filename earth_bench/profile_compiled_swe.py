@@ -8,6 +8,7 @@ parity check `max |y_compiled - y_eager|`).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -18,6 +19,20 @@ import torch
 
 from core_no.models_earth import SphericalSWEModel
 from core_no.subspace_flux import build_sphere_mesh
+from earth_bench.swe_sphere import area_weighted_rel_l2
+
+
+def _eval_120h_rollout(fn, u_seq: torch.Tensor, w2d: torch.Tensor, device: torch.device):
+    with torch.no_grad():
+        u_cur = u_seq[:, 0].to(device).clone()
+        errs: Dict[str, float] = {}
+        for step in range(1, 121):
+            u_cur = fn(u_cur)
+            if step in (1, 10, 24, 120):
+                u_ref = u_seq[:, step].to(device)
+                rl2 = area_weighted_rel_l2(u_cur, u_ref, w2d)
+                errs[f"{step}h"] = float(sum(rl2) / len(rl2))
+        return errs, u_cur.clone()
 
 
 def _time_cuda(fn, n_warm: int = 8, n_rep: int = 30) -> Dict[str, float]:
@@ -52,11 +67,21 @@ def main():
     args = p.parse_args()
 
     work = Path(args.work_dir)
+    repo_root = Path(__file__).resolve().parents[1]
+    h_all = hashlib.sha256()
+    for rel in ("core_no/subspace_flux.py", "core_no/models_earth.py", "earth_bench/swe_sphere.py"):
+        fp = repo_root / rel
+        if fp.exists():
+            h_all.update(fp.read_bytes())
+    head_code_sha = h_all.hexdigest()[:16]
+
     device = torch.device("cuda")
     data = torch.load(str(work / f"swe_data_{args.nlat}x{args.nlon}_ntr96.pt"), map_location="cpu", weights_only=False)
     mesh = build_sphere_mesh(args.nlat, args.nlon, grid_type="legendre-gauss", dtype=torch.float32, device=device)
+    w2d = mesh.w.view(1, 1, args.nlat, args.nlon).to(device)
 
-    u_test = data["test_grf_u"][:, 0].to(device).contiguous()  # [12, 3, H, W]
+    u_seq = data["test_grf_u"]  # [12, 121, 3, H, W]
+    u_test = u_seq[:, 0].to(device).contiguous()
     u_b1 = u_test[:1].contiguous()
     u_b8 = u_test[:8].contiguous()
 
@@ -67,6 +92,18 @@ def main():
         "nlon": args.nlon,
         "embed_dim": args.embed_dim,
         "seed": args.seed,
+        "head_code_sha": head_code_sha,
+        "reusable_mesh_cache": True,
+        "models": {},
+    }
+    rollout_verify: Dict[str, object] = {
+        "gpu": torch.cuda.get_device_name(device),
+        "torch_version": torch.__version__,
+        "seed": args.seed,
+        "nlat": args.nlat,
+        "nlon": args.nlon,
+        "head_code_sha": head_code_sha,
+        "reusable_mesh_cache": True,
         "models": {},
     }
 
@@ -77,6 +114,7 @@ def main():
         if not ckpt_path.exists():
             print(f"[SKIP] Missing checkpoint: {ckpt_path}", flush=True)
             continue
+        ckpt_sha = hashlib.sha256(ckpt_path.read_bytes()).hexdigest()
 
         model = SphericalSWEModel(
             nlat=args.nlat, nlon=args.nlon, mesh=mesh, reconcile_mode=mode,
@@ -98,7 +136,19 @@ def main():
         with torch.no_grad():
             y_eager = model(u_b1).clone()
 
+        # Exact HEAD Eager 120h rollout verification against recorded archive JSON
+        eager_rollout, u120_eager = _eval_120h_rollout(model, u_seq, w2d, device)
+        res_path = work / (f"res_{mode}_fp64_s{args.seed}.json" if is_fp64 else f"res_{mode}_s{args.seed}.json")
+        rec_steps = {}
+        max_4h_diff = None
+        if res_path.exists():
+            rec_orig = json.loads(res_path.read_text(encoding="utf-8"))
+            rec_steps = {h: float(rec_orig["eval"]["id_grf"]["steps"][h]["rel_l2_mean"]) for h in ("1h", "10h", "24h", "120h")}
+            max_4h_diff = max(abs(eager_rollout[h] - rec_steps[h]) for h in ("1h", "10h", "24h", "120h"))
+
         comp_info: Dict[str, object] = {"compiled_ok": False}
+        comp_rollout = None
+        max_field_diff_120h = None
         if not is_fp64:
             try:
                 torch._dynamo.reset()
@@ -108,31 +158,53 @@ def main():
                     y_comp = m_comp(u_b1)
                 max_diff = float(((y_comp - y_eager) / model.norm_std).abs().max().item())
                 comp_b8 = _time_cuda(lambda: m_comp(u_b8), n_warm=5, n_rep=30)
+                comp_rollout, u120_comp = _eval_120h_rollout(m_comp, u_seq, w2d, device)
+                max_field_diff_120h = float(((u120_comp - u120_eager) / model.norm_std).abs().max().item())
                 comp_info = {
                     "compiled_ok": True,
                     "b1": comp_b1,
                     "b8": comp_b8,
                     "max_norm_diff_vs_eager": max_diff,
+                    "rollout_rel_l2": comp_rollout,
+                    "abs_diff_120h_vs_eager": float(abs(comp_rollout["120h"] - eager_rollout["120h"])),
+                    "max_norm_field_diff_120h": max_field_diff_120h,
                 }
             except Exception as exc:
                 comp_info = {"compiled_ok": False, "error": str(exc)[:300]}
 
         rec = {
+            "ckpt_sha256": ckpt_sha,
             "n_params": int(sum(p.numel() for p in model.parameters())),
             "eager_b1": eager_b1,
             "eager_b8": eager_b8,
             "eager_peak_vram_mb": eager_vram_mb,
             "pcg_stats_b1": pcg_b1,
+            "eager_rollout_rel_l2": eager_rollout,
+            "recorded_rollout_rel_l2": rec_steps,
+            "max_abs_diff_4horizons_vs_recorded": max_4h_diff,
             "compiled": comp_info,
         }
         results["models"][entry] = rec
+        rollout_verify["models"][entry] = {
+            "ckpt_sha256": ckpt_sha,
+            "recorded_5ef85c7": rec_steps,
+            "eager_head": eager_rollout,
+            "compiled_head": comp_rollout,
+            "max_abs_diff_4horizons_eager_head_vs_recorded": max_4h_diff,
+            "abs_diff_120h_eager_head_vs_recorded": (abs(eager_rollout["120h"] - rec_steps["120h"]) if rec_steps else None),
+            "abs_diff_120h_compiled_vs_eager_head": (abs(comp_rollout["120h"] - eager_rollout["120h"]) if comp_rollout else None),
+            "max_norm_field_diff_120h_compiled_vs_eager": max_field_diff_120h,
+        }
         c_b1_str = f"{comp_info['b1']['p50_ms']:.2f}ms" if comp_info.get("compiled_ok") else "N/A"
-        print(f"  [{entry:16s}] eager b1={eager_b1['p50_ms']:6.2f}ms (p95={eager_b1['p95_ms']:6.2f}) "
-              f"b8={eager_b8['p50_ms']:6.2f}ms | compiled b1={c_b1_str} | vram={eager_vram_mb:.0f}MB", flush=True)
+        c_120_str = f"{comp_rollout['120h']:.4f} (fld={max_field_diff_120h:.3f})" if comp_rollout else "N/A"
+        print(f"  [{entry:16s}] sha={ckpt_sha[:10]} | eager b1={eager_b1['p50_ms']:6.2f}ms b8={eager_b8['p50_ms']:6.2f}ms "
+              f"| comp b1={c_b1_str} | 120h eager={eager_rollout['120h']:.4f} (d_rec={max_4h_diff:.2e}) comp={c_120_str}", flush=True)
 
     out_path = work / f"profile_compiled_{args.nlat}x{args.nlon}_s{args.seed}.json"
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
-    print(f"[SAVED] {out_path}", flush=True)
+    ver_path = work / f"verify_compiled_rollout_head_s{args.seed}.json"
+    ver_path.write_text(json.dumps(rollout_verify, indent=2), encoding="utf-8")
+    print(f"[SAVED] {out_path} and {ver_path}", flush=True)
 
 
 if __name__ == "__main__":

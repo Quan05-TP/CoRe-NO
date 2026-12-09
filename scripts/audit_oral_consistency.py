@@ -37,7 +37,7 @@ def _check_split_dates(split_man: dict, label: str, errors: list) -> None:
         errors.append(f"{label}: test dates cross year boundary ({te['input_date_min']}..{te['target_date_max']})")
 
 
-def audit(strict_ecco: bool = False) -> bool:
+def audit(strict_ecco: bool = False, allow_missing_log: bool = False) -> bool:
     errors: list[str] = []
 
     # 1. Theorems 1-5 fp64 report
@@ -145,6 +145,29 @@ def audit(strict_ecco: bool = False) -> bool:
         if not (ROOT / "paper" / "figures" / "fig3_ecco_natl_rapid.pdf").exists():
             errors.append("Missing paper/figures/fig3_ecco_natl_rapid.pdf")
 
+        # 3b. SWE HEAD profiling + checkpoint SHA + bitwise Eager & compiled 120h parity
+        dswe = ROOT / "results" / "swe_w3_128x256"
+        prof_p = dswe / "profile_compiled_128x256_s42.json"
+        ver_p = dswe / "verify_compiled_rollout_head_s42.json"
+        if not prof_p.exists() or not ver_p.exists():
+            errors.append("Missing SWE HEAD profile or rollout verification JSON")
+        else:
+            prof = json.loads(prof_p.read_text(encoding="utf-8"))
+            ver = json.loads(ver_p.read_text(encoding="utf-8"))
+            if not prof.get("reusable_mesh_cache") or not ver.get("reusable_mesh_cache"):
+                errors.append("SWE HEAD profile/verify JSON missing reusable_mesh_cache=True")
+            for mk in ("unconstrained", "mean_fix", "probconserv", "direct_fv_fct", "lsfc_fixed", "lsfc_learned", "v61_hdiv_fp64"):
+                pm = prof["models"].get(mk, {})
+                vm = ver["models"].get(mk, {})
+                sha_p = pm.get("ckpt_sha256", "")
+                sha_v = vm.get("ckpt_sha256", "")
+                if not (isinstance(sha_p, str) and len(sha_p) == 64 and sha_p == sha_v):
+                    errors.append(f"SWE {mk}: missing or mismatched 64-hex ckpt_sha256 between profile and verify JSON")
+                if pm.get("max_abs_diff_4horizons_vs_recorded", 1.0) > 1e-12:
+                    errors.append(f"SWE {mk}: HEAD Eager 4-horizon diff vs recorded exceeds 1e-12")
+                if mk != "v61_hdiv_fp64" and not pm.get("compiled", {}).get("rollout_rel_l2"):
+                    errors.append(f"SWE {mk}: missing compiled 120h rollout_rel_l2")
+
     # 4. Prose, operator-equation, Figure 1 correspondence, and double-blind checks in paper/main.tex
     tex_p = ROOT / "paper" / "main.tex"
     tex = tex_p.read_text(encoding="utf-8")
@@ -161,6 +184,10 @@ def audit(strict_ecco: bool = False) -> bool:
         errors.append("Stale SWE s42 GW6 typo 0.2649 found in paper/main.tex (exact value is 0.2690)")
     if "0.5273" in tex_nocomment or "0.5177" in tex_nocomment:
         errors.append("Stale 64x128 120h numbers (0.5273/0.5177) found in paper/main.tex (exact: 0.3460/0.3487)")
+    if "1-ULP" in tex_nocomment:
+        errors.append("Disproved 1-ULP Zalesak floating-point bound claim still in paper/main.tex")
+    if "227.31" in tex_nocomment or "34.6" in tex_nocomment or "37.7" in tex_nocomment or "18.6\\times" in tex_nocomment:
+        errors.append("Stale pre-HEAD SWE/ECCO latency or speedup token found in paper/main.tex")
     if "31.4" in tex_nocomment and "4.74" in tex_nocomment:
         errors.append("Unsupported VRAM claim (31.4 -> 4.74 GB) still in paper/main.tex")
     # Figure 1 caption must match rendered panels: (a) prior trade-offs, (b) LSFC-NO architecture, (c) fp64 contraction
@@ -214,6 +241,7 @@ def audit(strict_ecco: bool = False) -> bool:
             errors.append(f"ICML main-body page limit mismatch: 'Impact Statement' starts on page {impact_page} (expected 9 => exact 8-page main body)")
         doc.close()
 
+    log_status = "clean log"
     if log_p.exists():
         log_txt = log_p.read_text(encoding="utf-8", errors="replace")
         if "There were undefined citations" in log_txt or "There were undefined references" in log_txt:
@@ -225,19 +253,24 @@ def audit(strict_ecco: bool = False) -> bool:
             pt = float(m.group(1))
             if pt > 2.0:
                 errors.append(f"Overfull \\hbox ({pt:.2f}pt > 2.0pt) in paper/main.log")
+    else:
+        log_status = "log MISSING (skipped)"
+        if strict_ecco and not allow_missing_log:
+            errors.append("Missing paper/main.log under --strict-ecco (compile paper/main.tex or pass --allow-missing-log)")
 
     if errors:
         print("AUDIT FAILED:")
         for e in errors:
             print("  -", e)
         return False
-    print(f"READ-ONLY AUDIT PASSED (strict_ecco={strict_ecco}): 0 bytes written, 5/5 fp64 theorems, 6/6 byte-exact tables, exact 8-page main body, clean hygiene & log!")
+    print(f"READ-ONLY AUDIT PASSED (strict_ecco={strict_ecco}): 0 bytes written, 5/5 fp64 theorems, 6/6 byte-exact tables, exact 8-page main body, clean hygiene, {log_status}!")
     return True
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict-ecco", action="store_true")
+    ap.add_argument("--allow-missing-log", action="store_true")
     args = ap.parse_args()
-    ok = audit(strict_ecco=args.strict_ecco)
+    ok = audit(strict_ecco=args.strict_ecco, allow_missing_log=args.allow_missing_log)
     sys.exit(0 if ok else 1)

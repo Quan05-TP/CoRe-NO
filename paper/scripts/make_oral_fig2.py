@@ -148,6 +148,9 @@ def build_fig2():
         "lsfc_learned":  (6, 5),
         "v61_hdiv_fp64": (-50, 12),
     }
+    v61_b1 = float(prof42["v61_hdiv_fp64"]["eager_b1"]["p50_ms"])
+    sp_learn_c = v61_b1 / float(prof42["lsfc_learned"]["compiled"]["b1"]["p50_ms"])
+    sp_fixed_c = v61_b1 / float(prof42["lsfc_fixed"]["compiled"]["b1"]["p50_ms"])
     short_p = {
         "unconstrained": "SFNO",
         "mean_fix":      "MeanFix",
@@ -155,35 +158,35 @@ def build_fig2():
         "direct_fv_fct": "Direct-FV* (OOD blowup)",
         "lsfc_fixed":    "LSFC-Fixed",
         "lsfc_learned":  "LSFC-Learn",
-        "v61_hdiv_fp64": "v6.1 fp64\n(227 ms, cap 1k it.)",
+        "v61_hdiv_fp64": f"v6.1 fp64\n({v61_b1:.0f} ms, cap 1k it.)",
     }
 
     for mode in s42_order:
-        fn = "res_v61_hdiv_fp64_s42.json" if mode == "v61_hdiv_fp64" else f"res_{mode}_s42.json"
-        rec = json.loads((D128 / fn).read_text(encoding="utf-8"))
-        err120 = rec["eval"]["id_grf"]["steps"]["120h"]["rel_l2_mean"]
-        t_eager = prof42[mode]["eager_b1"]["p50_ms"]
+        pm = prof42[mode]
+        err120_eager = float(pm["eager_rollout_rel_l2"]["120h"])
+        t_eager = float(pm["eager_b1"]["p50_ms"])
         st = STYLES[mode]
         sc_kw = dict(color=st["color"], marker=st["marker"], s=36, zorder=5)
         if st["marker"] != "x":
             sc_kw.update(edgecolor="#0F172A", lw=0.5)
         else:
             sc_kw.update(lw=1.3)
-        ax.scatter(t_eager, err120, **sc_kw)
-        comp = prof42[mode].get("compiled", {})
+        ax.scatter(t_eager, err120_eager, **sc_kw)
+        comp = pm.get("compiled", {})
         if comp.get("compiled_ok") and mode.startswith("lsfc"):
-            t_comp = comp["b1"]["p50_ms"]
-            ax.scatter(t_comp, err120, color=st["color"], marker=st["marker"], s=28, facecolors="none", lw=1.2, zorder=5)
-            ax.annotate("", xy=(t_comp, err120), xytext=(t_eager, err120),
+            t_comp = float(comp["b1"]["p50_ms"])
+            err120_comp = float(comp["rollout_rel_l2"]["120h"])
+            ax.scatter(t_comp, err120_comp, color=st["color"], marker=st["marker"], s=28, facecolors="none", lw=1.2, zorder=5)
+            ax.annotate("", xy=(t_comp, err120_comp), xytext=(t_eager, err120_eager),
                         arrowprops=dict(arrowstyle="->", color=st["color"], lw=0.85))
         dx, dy = offsets[mode]
-        ax.annotate(short_p[mode], (t_eager, err120), xytext=(dx, dy), textcoords="offset points",
+        ax.annotate(short_p[mode], (t_eager, err120_eager), xytext=(dx, dy), textcoords="offset points",
                     fontsize=5.9, fontweight="bold" if mode.startswith("lsfc") else "normal",
                     color=st["color"])
 
     # Speedup callout box placed cleanly in empty lower-right area
-    ax.annotate("35–38× faster\n(torch.compile)", xy=(6.4, 0.460), xytext=(44, 0.395),
-                fontsize=6.0, fontweight="bold", color="#0F766E",
+    ax.annotate(f"{sp_learn_c:.1f}–{sp_fixed_c:.1f}× faster\n(torch.compile)", xy=(6.2, 0.460), xytext=(38, 0.395),
+                fontsize=5.9, fontweight="bold", color="#0F766E",
                 arrowprops=dict(arrowstyle="->", color="#0F766E", lw=0.95, connectionstyle="arc3,rad=-0.16"),
                 bbox=dict(boxstyle="round,pad=0.22", fc="#F0FDF4", ec="#16A34A", lw=0.7))
 

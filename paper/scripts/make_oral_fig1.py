@@ -112,7 +112,7 @@ def build_fig1():
           fc="#FFFBEB", ec="#D97706", tc="#78350F", fs=7.2)
     _node(ax, 0.022, 0.576, 0.432, 0.098,
           "3. Global Elliptic Solve (CoRe-NO v6.1 PCG)\n"
-          "15–35× latency wall on $\\mathbb{S}^2$/ECCO + far tail",
+          "15–36× latency wall on $\\mathbb{S}^2$/ECCO + far tail",
           fc="#F5F3FF", ec="#7C3AED", tc="#4C1D95", fs=7.2)
 
     # Panel (c): Top-right — fp64 Theorem Verification inside clean card
@@ -147,7 +147,7 @@ def build_fig1():
     # Column 2 (x = 0.240 .. 0.452, w = 0.212)
     _node(ax, 0.240, 0.140, 0.212, 0.318,
           "Wet-Connected 4-Color\nOverlapping Patches\n(DFS splits dry barriers)\n\n"
-          "Fixed Geometric or\nFlow-Aligned Basis\n$\\Psi_m(h_\\theta, J_0)$, rank $r = 6$",
+          "Fixed Geometric or\nFlow-Aligned Basis\n$\\Psi_m(h_\\theta, J_0)$, rank $\\leq 6$",
           fc="#F0F9FF", ec="#0284C7", tc="#0C4A6E", fs=7.1)
 
     # Column 3 (x = 0.478 .. 0.714, w = 0.236)
@@ -160,7 +160,7 @@ def build_fig1():
 
     # Column 4 (x = 0.742 .. 0.978, w = 0.236)
     _node(ax, 0.742, 0.310, 0.236, 0.168,
-          "Post-Limiter Zalesak FCT\nStrict $\\Phi \\geq \\Phi_{\\min} > 0$\nExact flux conservation\n0.00 reconcil. & barrier leak",
+          "Post-Limiter Zalesak FCT\nExact-real $\\Phi \\geq \\Phi_{\\min}$\nExact flux conservation\n0.00 reconcil. & barrier leak",
           fc="#F0FDF4", ec="#16A34A", tc="#14532D", fs=6.9, bold=True)
     _node(ax, 0.742, 0.118, 0.236, 0.168,
           "Two-Stage Calibration\nStage 1: Dual likelihood aux\n(raw + flux-prior heads)\nStage 2: Pure rollout ($K$ steps)",
