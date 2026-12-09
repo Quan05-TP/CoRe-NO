@@ -69,8 +69,8 @@ def build_fig3():
 
     base = json.loads((DECCO / "ecco_baselines_2017.json").read_text(encoding="utf-8"))
 
-    fig, axes = plt.subplots(1, 3, figsize=(6.75, 2.68), dpi=300,
-                             gridspec_kw={"width_ratios": [1.18, 1.06, 1.06], "wspace": 0.36})
+    fig, axes = plt.subplots(1, 3, figsize=(6.75, 2.70), dpi=300,
+                             gridspec_kw={"width_ratios": [1.18, 1.04, 1.06], "wspace": 0.42})
 
     # ------------------------------------------------------------------
     # Panel (a): Stitched LLC90 Tile 10 + Tile 2 North Atlantic Bathymetry
@@ -81,35 +81,37 @@ def build_fig3():
     cmap.set_bad(color="#E2E8F0")
     im = ax.imshow(depth_km, origin="lower", aspect="auto", cmap=cmap, vmin=0.0, vmax=5.5)
 
-    # Highlight Eastern Pacific perturbation basin (red hatch/overlay)
+    # Highlight Eastern Pacific perturbation basin (red) and Tropical Atlantic (<22N, orange) + Subpolar (>52N, purple outline)
     pac_rgba = np.zeros((*wet.shape, 4), dtype=np.float32)
-    pac_rgba[pac] = [0.86, 0.15, 0.15, 0.50]
+    pac_rgba[pac] = [0.86, 0.15, 0.15, 0.52]
     ax.imshow(pac_rgba, origin="lower", aspect="auto")
 
     # Draw -38W Tile 10 / Tile 2 seam (local col = 89 - 12 = 77.5)
-    ax.axvline(77.5, color="#F59E0B", ls="--", lw=1.1, label="Tile10/2 seam (-38°W)")
+    ax.axvline(77.5, color="#F59E0B", ls="--", lw=1.1)
 
     # Draw exact 26.5N RAPID-MOCHA coast-to-coast contour inside Atlantic!
     ax.contour(np.where(atl, YC, np.nan), levels=[26.5], colors=["#DC2626"], linewidths=1.8)
-    ax.text(56, 20, "26.5°N RAPID", color="#991B1B", fontsize=5.8, fontweight="bold",
+    ax.contour(np.where(atl, YC, np.nan), levels=[52.0], colors=["#7C3AED"], linewidths=1.1, linestyles=":")
+    ax.text(47, 17, "26.5°N RAPID", color="#991B1B", fontsize=5.6, fontweight="bold",
             bbox=dict(boxstyle="round,pad=0.14", fc="#FEF2F2", ec="#DC2626", lw=0.6))
-    ax.text(10, 10, "E. Pac.\n(+1 GJ)", color="#7F1D1D", fontsize=5.5, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.14", fc="#FFFFFF", ec="#DC2626", lw=0.5, alpha=0.88))
-    ax.text(80, 74, "-38°W\nseam", color="#92400E", fontsize=5.3, fontweight="bold")
+    ax.text(3, 5, "E. Pac.", color="#7F1D1D", fontsize=5.3, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.12", fc="#FFFFFF", ec="#DC2626", lw=0.5, alpha=0.9))
+    ax.text(80, 74, "-38°W\nseam", color="#92400E", fontsize=5.2, fontweight="bold")
+    ax.text(26, 66, ">52°N\nSubpolar", color="#5B21B6", fontsize=5.2, fontweight="bold")
 
     # Lon/Lat ticks from native XC/YC
     xt = [10, 45, 78, 112]
     ax.set_xticks(xt)
-    ax.set_xticklabels([f"{XC[44, c]:.0f}°" for c in xt], fontsize=6.4)
+    ax.set_xticklabels([f"{XC[44, c]:.0f}°" for c in xt], fontsize=6.2)
     yt = [8, 30, 56, 80]
     ax.set_yticks(yt)
-    ax.set_yticklabels([f"{YC[r, 64]:.0f}°N" for r in yt], fontsize=6.4)
+    ax.set_yticklabels([f"{YC[r, 64]:.0f}°N" for r in yt], fontsize=6.2)
     ax.set_xlabel("Longitude (stitched LLC90)")
     ax.set_ylabel("Latitude")
     ax.set_title("(a) Stitched ECCO v4r4 Grid", fontweight="bold", fontsize=8.0, pad=5)
-    cb = fig.colorbar(im, ax=ax, fraction=0.044, pad=0.02)
-    cb.ax.tick_params(labelsize=5.6)
-    cb.set_label("Depth (km)", fontsize=6.0)
+    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.025)
+    cb.ax.tick_params(labelsize=5.5)
+    cb.ax.set_title("km", fontsize=5.8, pad=3)
 
     # ------------------------------------------------------------------
     # Panel (b): 26.5N RAPID-MOCHA Transport RMSE (PW) across 1d..30d
@@ -132,55 +134,65 @@ def build_fig3():
     ax.plot(xp, clim_q, color="#0F172A", marker="|", ls=":", lw=1.1, ms=5, label="Seasonal Clim.")
     ax.set_xticks(xp)
     ax.set_xticklabels(leads)
+    ax.set_ylim(0.0, 0.96)
     ax.set_xlabel("Closed-loop lead time (2017)")
     ax.set_ylabel("26.5°N $Q$ RMSE (PW)")
     ax.set_title("(b) 26.5°N RAPID Transport", fontweight="bold", fontsize=8.0, pad=5)
     ax.grid(True, ls=":", lw=0.6, alpha=0.55)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="best", frameon=True, framealpha=0.94, ncol=2, fontsize=4.9,
-              borderpad=0.2, handlelength=1.15, columnspacing=0.5, labelspacing=0.2)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.95, ncol=2, fontsize=4.8,
+              borderpad=0.2, handlelength=1.1, handletextpad=0.3, columnspacing=0.45, labelspacing=0.2)
 
     # ------------------------------------------------------------------
-    # Panel (c): Held-Out 2017 30d Heat Content RMSE + Continental Leak
+    # Panel (c): 30d Q26.5 RMSE + Real-Earth Teleportation (Pac->Atl & >3300km Subpolar)
     # ------------------------------------------------------------------
     ax = axes[2]
     show = ["unconstrained", "mean_fix", "probconserv", "direct_fv_fct", "v61_hdiv_fp64", "lsfc_fixed", "lsfc_learned"]
     short = ["UNet", "Mean\nFix", "Prob\nCons", "Dir\nFV", "v6.1\nfp64", "LSFC\nFixed", "LSFC\nLearn"]
-    h30_m, h30_s, leaks, colors = [], [], [], []
-    for mk in show:
+    q30_m, q30_s, subp_l, pac_l, r30_m = [], [], [], [], []
+    present = []
+    for mk, sn in zip(show, short):
         recs = load_recs(mk)
         if not recs:
-            h30_m.append(0.0); h30_s.append(0.0); leaks.append(0.0)
+            continue
+        present.append((mk, sn))
+        qvals = [r["eval_test_2017"]["horizons"]["30d"]["Q265_flux"]["rmse_PW"] for r in recs]
+        rvals = [r["eval_test_2017"]["horizons"]["30d"]["Q265_flux"]["corr"] for r in recs]
+        q30_m.append(float(np.mean(qvals)))
+        q30_s.append(float(np.std(qvals)) if len(recs) > 1 else 0.0)
+        r30_m.append(float(np.mean(rvals)))
+        pac_l.append(float(np.mean([r["eval_test_2017"]["continental_barrier_test"]["atlantic_leak_max_GJ_m2"] for r in recs])))
+        subp_l.append(float(np.mean([r["eval_test_2017"]["continental_barrier_test"].get("intra_atl_trop_to_subpolar_max_GJ_m2", 0.0) for r in recs])))
+
+    xi = np.arange(len(present))
+    w = 0.37
+    ax.bar(xi - w / 2, q30_m, w, yerr=q30_s, color="#1D4ED8", edgecolor="#1E3A8A", lw=0.55,
+           capsize=1.7, error_kw={"lw": 0.75}, label="30d $Q_{26.5}$ RMSE (PW)")
+    ax.bar(xi + w / 2, subp_l, w, color="#EF4444", edgecolor="#991B1B", lw=0.55,
+           label=">3300km Subp. Leak (GJ/m²)")
+
+    ymax = max(max(q30_m) + max(q30_s), max(subp_l)) * 1.36
+    for i, (mk, _) in enumerate(present):
+        top = max(q30_m[i] + q30_s[i], subp_l[i]) + ymax * 0.032
+        if subp_l[i] == 0.0 and pac_l[i] == 0.0 and mk.startswith("lsfc"):
+            ax.text(i, top + ymax * 0.012, f"0.00\nr={r30_m[i]:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color="#15803D")
+        elif pac_l[i] > 1e-4:
+            ax.text(i, top, f"Pac:{pac_l[i]:.3f}", ha="center", va="bottom", fontsize=4.7, fontweight="bold", color="#B91C1C")
+        elif subp_l[i] > 1e-4:
+            ax.text(i, top, f"{subp_l[i]:.2f}", ha="center", va="bottom", fontsize=5.1, fontweight="bold", color="#B91C1C")
         else:
-            vals = [r["eval_test_2017"]["horizons"]["30d"]["H_rmse_GJ_m2"] for r in recs]
-            h30_m.append(float(np.mean(vals)))
-            h30_s.append(float(np.std(vals)) if len(recs) > 1 else 0.0)
-            leaks.append(float(np.mean([r["eval_test_2017"]["continental_barrier_test"]["atlantic_leak_max_GJ_m2"] for r in recs])))
-        colors.append(STYLES[mk]["color"])
-
-    xi = np.arange(len(show))
-    ax.bar(xi, h30_m, 0.62, yerr=h30_s, color=colors, edgecolor="#0F172A", lw=0.55, capsize=1.8, error_kw={"lw": 0.8})
-    z_h30 = base["zero_transport"]["horizons"]["30d"]["H_rmse_GJ_m2"]
-    ax.axhline(z_h30, color="#0F172A", ls="--", lw=0.9, label=f"Pure Forcing ({z_h30:.2f})")
-
-    ymax = max(max(h30_m) + max(h30_s), z_h30) * 1.28
-    for i, lv in enumerate(leaks):
-        top = h30_m[i] + h30_s[i] + ymax * 0.025
-        if lv > 1e-6:
-            ax.text(i, top, f"{lv:.2f}", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color="#B91C1C")
-        elif show[i].startswith("lsfc"):
-            ax.text(i, top, "0.00", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color="#15803D")
+            ax.text(i, top, f"r={r30_m[i]:.2f}", ha="center", va="bottom", fontsize=4.7, color="#475569")
 
     ax.set_xticks(xi)
-    ax.set_xticklabels(short, fontsize=6.0)
+    ax.set_xticklabels([sn for _, sn in present], fontsize=5.9)
     ax.set_ylim(0, ymax)
-    ax.set_ylabel("30d $H$ RMSE (GJ/m²)")
-    ax.set_title("(c) 30d Heat Skill & Pac→Atl Leak", fontweight="bold", fontsize=8.0, pad=5)
+    ax.set_ylabel("Error (PW) / Leak (GJ/m²)")
+    ax.set_title("(c) 30d $Q_{26.5}$ & Ocean Locality", fontweight="bold", fontsize=8.0, pad=5)
     ax.grid(True, axis="y", ls=":", lw=0.6, alpha=0.55)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=5.4, borderpad=0.2)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=5.2, borderpad=0.2)
 
     fig.subplots_adjust(left=0.068, right=0.99, bottom=0.18, top=0.89)
     pdf_p = OUT / "fig3_ecco_natl_rapid.pdf"

@@ -192,45 +192,46 @@ def build_tab2_ecco() -> str:
     base = json.loads(base_p.read_text(encoding="utf-8"))
     modes_spec = [
         ("unconstrained", "UNet (Unconstrained)"),
-        ("mean_fix",      "UNet + MeanFix (global)"),
-        ("probconserv",   "UNet + ProbConserv (basin)"),
-        ("direct_fv_fct", "UNet + Direct-FV"),
-        ("v61_hdiv_fp64", "UNet + v6.1 $H(\\mathrm{div})$ fp64$^\\dagger$"),
-        ("lsfc_fixed",    "\\textbf{LSFC-Fixed ($k\\!=\\!1$, ours)}"),
-        ("lsfc_learned",  "\\textbf{LSFC-Learned ($k\\!=\\!1$, ours)}"),
+        ("mean_fix",      "+ MeanFix (global)"),
+        ("probconserv",   "+ ProbConserv (basin)"),
+        ("direct_fv_fct", "+ Direct-FV"),
+        ("v61_hdiv_fp64", "+ v6.1 $H(\\mathrm{div})$ fp64$^\\dagger$"),
+        ("lsfc_fixed",    "\\textbf{+ LSFC-Fixed ($k\\!=\\!1$)}"),
+        ("lsfc_learned",  "\\textbf{+ LSFC-Learned ($k\\!=\\!1$)}"),
     ]
 
     lines = [
         "\\begin{table*}[t]",
         "\\centering",
         "\\caption{\\textbf{Benchmark \\textcircled{2}: Held-Out 2017 Stitched ECCO v4r4 North Atlantic Heat Budget \\& 26.5$^\\circ$N RAPID-MOCHA Transport (3 paired seeds 42/43/44, mean$\\pm$std).} "
-        "Trained strictly on 2014--2015, validated on 2016, and evaluated closed-loop on held-out 2017 across native $88\\!\\times\\!128$ stitched LLC90 Tile 10 + Tile 2 (0.024--0.025\\% budget closure). "
-        "\\textbf{$H$ RMSE} is full-depth heat-content anomaly error (GJ/m$^2$); \\textbf{$Q_{26.5}$} is signed coast-to-coast 26.5$^\\circ$N Atlantic heat transport RMSE (PW) and Pearson correlation $r$; "
-        "\\textbf{Pac$\\to$Atl Leak} is max spurious North Atlantic response (GJ/m$^2$) to a $+1$\\,GJ/m$^2$ Eastern Pacific perturbation across Central America; "
-        "\\textbf{Lat.} is $b\\!=\\!1$ p50 inference latency (ms). $^\\dagger$Seed 42 residual-certified \\texttt{fp64} global PCG.}",
+        "Trained strictly on 2014--2015 (648 transitions), validated on 2016 (321 transitions), and evaluated closed-loop on held-out 2017 (Jan~1--Sep~2, 222 transitions, 0.027\\% median closure) across native $88\\!\\times\\!128$ stitched LLC90 Tile~10 + Tile~2. "
+        "\\textbf{$H$} is full-depth heat-content anomaly RMSE (GJ/m$^2$); \\textbf{$Q_{26.5}$} is signed coast-to-coast 26.5$^\\circ$N transport RMSE (PW) and correlation $r$ (1d persistence uses $t_0$ truth); "
+        "\\textbf{Pac / Subp Leak} reports max Atlantic leak from a $+1$\\,GJ/m$^2$ Eastern Pacific bump across Central America and max Subpolar ($>52^\\circ$N) leak from a Tropical ($<22^\\circ$N) bump ($>3{,}300$\\,km); "
+        "\\textbf{Lat.} is $b\\!=\\!1$ p50 latency (ms). $^\\dagger$Seed 42 residual-certified \\texttt{fp64} global PCG (480 iters, \\texttt{hit\\_cap=False}, \\texttt{true\\_rel\\_res}$\\,=\\,5.72\\!\\times\\!10^{-11}$).}",
         "\\label{tab:ecco}",
         "\\vspace{2pt}",
-        "\\setlength{\\tabcolsep}{3.8pt}",
+        "\\setlength{\\tabcolsep}{2.8pt}",
         "\\scriptsize",
         "\\begin{tabular}{@{}lcccccccc@{}}",
         "\\toprule",
-        "\\textbf{Model} & \\textbf{1d $H$} $\\downarrow$ & \\textbf{5d $H$} $\\downarrow$ & \\textbf{15d $H$} $\\downarrow$ & \\textbf{30d $H$} $\\downarrow$ & \\textbf{$Q_{26.5}$ 1d} $\\downarrow$ & \\textbf{$Q_{26.5}$ 30d (PW / $r$)} & \\textbf{Pac$\\to$Atl Leak} & \\textbf{Lat. (ms)} \\\\",
+        "\\textbf{Model} & \\textbf{1d $H$} $\\downarrow$ & \\textbf{5d $H$} $\\downarrow$ & \\textbf{15d $H$} $\\downarrow$ & \\textbf{30d $H$} $\\downarrow$ & \\textbf{$Q_{26.5}$ 1d} $\\downarrow$ & \\textbf{$Q_{26.5}$ 30d (PW / $r$)} & \\textbf{Pac / Subp Leak} & \\textbf{Lat.} \\\\",
         "\\midrule",
     ]
 
     for bk, blab in [
         ("persistence", "Persistence"),
-        ("climatology", "Seasonal Climatology (2014--15)"),
-        ("zero_transport", "Pure Forcing (Zero Transport)"),
+        ("climatology", "Seasonal Clim. (2014--15)"),
+        ("zero_transport", "Pure Forcing (Zero Transp.)"),
     ]:
         if bk not in base:
             continue
         hz = base[bk]["horizons"]
         q30 = hz["30d"]["Q265_flux"]
+        q1_s = "--" if bk == "persistence" else f"{hz['1d']['Q265_flux']['rmse_PW']:.3f}"
         lines.append(
             f"{blab} & {hz['1d']['H_rmse_GJ_m2']:.3f} & {hz['5d']['H_rmse_GJ_m2']:.3f} & {hz['15d']['H_rmse_GJ_m2']:.3f} "
-            f"& {hz['30d']['H_rmse_GJ_m2']:.3f} & {hz['1d']['Q265_flux']['rmse_PW']:.3f} "
-            f"& {q30['rmse_PW']:.3f} / {q30['corr']:.2f} & -- & -- \\\\"
+            f"& {hz['30d']['H_rmse_GJ_m2']:.3f} & {q1_s} "
+            f"& {q30['rmse_PW']:.3f} / {q30['corr']:.2f} & -- / -- & -- \\\\"
         )
     lines.append("\\midrule")
 
@@ -250,9 +251,8 @@ def build_tab2_ecco() -> str:
         if recs:
             mode_recs[mk] = recs
 
-    # Determine best neural scores for bolding
-    best_h30 = min(
-        (float(np.mean([r["eval_test_2017"]["horizons"]["30d"]["H_rmse_GJ_m2"] for r in rs])) for rs in mode_recs.values()),
+    best_q1 = min(
+        (float(np.mean([r["eval_test_2017"]["horizons"]["1d"]["Q265_flux"]["rmse_PW"] for r in rs])) for rs in mode_recs.values()),
         default=1e9,
     )
     best_q30 = min(
@@ -273,16 +273,19 @@ def build_tab2_ecco() -> str:
         q1 = [r["eval_test_2017"]["horizons"]["1d"]["Q265_flux"]["rmse_PW"] for r in recs]
         q30 = [r["eval_test_2017"]["horizons"]["30d"]["Q265_flux"]["rmse_PW"] for r in recs]
         r30 = [r["eval_test_2017"]["horizons"]["30d"]["Q265_flux"]["corr"] for r in recs]
-        leak = float(np.mean([r["eval_test_2017"]["continental_barrier_test"]["atlantic_leak_max_GJ_m2"] for r in recs]))
+        pac_l = float(np.mean([r["eval_test_2017"]["continental_barrier_test"]["atlantic_leak_max_GJ_m2"] for r in recs]))
+        sub_l = float(np.mean([r["eval_test_2017"]["continental_barrier_test"].get("intra_atl_trop_to_subpolar_max_GJ_m2", 0.0) for r in recs]))
         lat = float(np.mean([r["profile"]["b1"]["fwd_inf_p50_ms"] for r in recs]))
 
-        leak_s = "\\textbf{0.00}" if (leak == 0.0 and mk.startswith("lsfc")) else (f"{leak:.2e}" if leak > 0 else "0.00")
-        b_h30 = abs(float(np.mean(h30)) - best_h30) < 1e-6
+        pac_s = "0.00" if pac_l == 0.0 else f"{pac_l:.3f}"
+        sub_s = "0.00" if sub_l == 0.0 else f"{sub_l:.3f}"
+        leak_s = f"\\textbf{{{pac_s} / {sub_s}}}" if (pac_l == 0.0 and sub_l == 0.0 and mk.startswith("lsfc")) else f"{pac_s} / {sub_s}"
+        b_q1 = abs(float(np.mean(q1)) - best_q1) < 1e-6
         b_q30 = abs(float(np.mean(q30)) - best_q30) < 1e-6
         q30_s = f"{_fmt_pm(q30, 3, bold=b_q30)} / {float(np.mean(r30)):.2f}"
         lines.append(
-            f"{mlab} & {_fmt_pm(h1, 3)} & {_fmt_pm(h5, 3)} & {_fmt_pm(h15, 3)} & {_fmt_pm(h30, 3, bold=b_h30)} "
-            f"& {_fmt_pm(q1, 3)} & {q30_s} & {leak_s} & {lat:.2f} \\\\"
+            f"{mlab} & {_fmt_pm(h1, 3)} & {_fmt_pm(h5, 3)} & {_fmt_pm(h15, 3)} & {_fmt_pm(h30, 3)} "
+            f"& {_fmt_pm(q1, 3, bold=b_q1)} & {q30_s} & {leak_s} & {lat:.1f} \\\\"
         )
 
     lines.extend([

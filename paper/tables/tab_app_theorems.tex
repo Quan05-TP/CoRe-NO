@@ -9,12 +9,12 @@
 \textbf{Theorem / Invariant} & \textbf{Measured \texttt{fp64} Quantity} & \textbf{Status} \\
 \midrule
 Thm.~1: $\mathbb{S}^2$ exact mass \& div conservation & max err = $2.78\!\times\!10^{-17}$ & PASS \\
-Thm.~1: Disconnected 2-basin conservation & West $1.04\!\times\!10^{-17}$, East $3.47\!\times\!10^{-18}$ & PASS \\
+Thm.~1: Disconnected 2-basin conservation & West $2.08\!\times\!10^{-17}$, East $8.67\!\times\!10^{-18}$ & PASS \\
 Thm.~2: $\mathbb{S}^2$ $64\!\times\!128$ causality cone & LSFC $k\!=\!1$ ($>90^\circ$): $\mathbf{0.0}$; $k\!=\!2$ ($>135^\circ$): $\mathbf{0.0}$ (v6.1: $0.185$; PC: $2.54$) & PASS \\
 Thm.~2: Land-barrier topological isolation & LSFC $k\!=\!4$: $\mathbf{0.0}$ across land (Global MeanFix: $47.37$) & PASS \\
 Thm.~3: Rank-6 Schwarz monotone descent & $E_G$: $211.61 \to 23.96 \to 16.31 \to 11.41$ & PASS \\
 Thm.~3: Full-patch convergence to global v6.1 & $E_G(k\!=\!64)=10.8391456846$ vs.\ $E^*=10.8391456844$ (rel $G$-dist $1.06\!\times\!10^{-6}$) & PASS \\
-Thm.~4: Post-limiter Zalesak FCT admissibility & $\min u: -26.49 \to 0.5000$ (mass err $8.67\!\times\!10^{-18}$, leak $\mathbf{0.0}$) & PASS \\
+Thm.~4: Post-limiter Zalesak FCT admissibility & $\min u: -26.49 \to 0.5000$ (mass err 0.0, leak $\mathbf{0.0}$) & PASS \\
 Thm.~5: End-to-end \texttt{fp64} autodiff \texttt{gradcheck} & exact Jacobian parity w.r.t.\ $(x_u, j_0, \Sigma_{\mathrm{eff}}, D_s, \Psi)$ & PASS \\
 \bottomrule
 \end{tabular}
