@@ -15,7 +15,7 @@ from engine import dump,load,fit,final_score,XC
 
 HERE=Path(__file__).resolve().parent
 BUDGET={'LDC':42,'LC':168,'LR':42,'HX':40,'AR':256,'AR0':256,'AG':256,'AA':256,'CH':64,'LK':3}
-CODE=['run.py','schedule.py','engine.py','network.py','episodes.py','conditional_layer.py','baselines.py','report.py','cht/score.py','tree_job.py']
+CODE=['run.py','schedule.py','engine.py','network.py','episodes.py','conditional_layer.py','baselines.py','report.py','cht/score.py','tree_job.py','lake_metric.py']
 
 
 def cli():
@@ -35,7 +35,7 @@ def cli():
     p.add_argument('--queries',type=int,default=512)
     p.add_argument('--support',type=int,default=4)
     p.add_argument('--support-points',type=int,default=64)
-    p.add_argument('--chunk',type=int,default=2048)
+    p.add_argument('--chunk',type=int,default=16384,help='Evaluation-only query chunk, reduce on small GPUs')
     p.add_argument('--width',type=int,default=64)
     p.add_argument('--lr',type=float,default=.001)
     p.add_argument('--bf16',action='store_true')
@@ -153,7 +153,9 @@ def one(row,a,d,phase):
         if not receipt.exists():
             subprocess.run([sys.executable,'-B',str(HERE/'tree_job.py'),phase,str(a.data),
                            str(folder),str(row['seed']),str(a.steps)],check=True)
-        valid_fit(folder)
+        model=valid_fit(folder)
+        if phase=='score':
+            require(load(receipt)['checkpoint_sha256']==model['sha256'],'tree score mismatch')
         return
     if phase=='score':
         frozen=load(a.out/'freeze.json')['models']
@@ -212,15 +214,26 @@ def worker(device,a,phase,queue,deadline):
 def dispatch(a,rows,phase,devices,deadline):
     # First seed for each recipe completes LR selection before later seeds.
     ctx=mp.get_context("spawn")
+    extra=[]
+    cpu=[r for r in rows if r['device']=='cpu']
+    if cpu and devices!=['cpu']:
+        q=ctx.Queue()
+        for r in cpu:q.put([r])
+        q.put(None)
+        proc=ctx.Process(target=worker,args=('cpu',a,phase,q,deadline))
+        proc.start()
+        q.cancel_join_thread()
+        extra.append(proc)
     queue=ctx.Queue()
     grouped={}
     for row in rows:
+        if extra and row['device']=='cpu':continue
         key=(row['task'],row['method']) if phase=='fit' and not a.no_tune else row['run']
         grouped.setdefault(key,[]).append(row)
-    if not grouped:return
+    if not grouped and not extra:return
     for group in sorted(grouped.values(),key=lambda rr:-sum(r['mid_min'] for r in rr)):
         queue.put(group)
-    jobs=[]
+    jobs=extra
     for device in devices[:len(grouped)]:
         queue.put(None)
         p=ctx.Process(target=worker,args=(device,a,phase,queue,deadline))

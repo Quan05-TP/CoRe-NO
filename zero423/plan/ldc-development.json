@@ -1,0 +1,40 @@
+{
+  "scope": "Validation only, fixed sparse probes. Not central-region performance.",
+  "source": "8cba54f5c899155b8b2d77c51ec7711955757097359f59084978425f3b2771b6",
+  "train": 3159,
+  "validation": 790,
+  "controls": {
+    "train_mean": 0.7225900888442993,
+    "ridge_lambda1": 0.12370078215540128
+  },
+  "models": {
+    "P": {
+      "nrmse": 0.03494321479636932,
+      "shuffled_nrmse": 1.004249915533683
+    },
+    "MIMO": {
+      "nrmse": 0.10345276610672334,
+      "shuffled_nrmse": 1.0000203717564684
+    },
+    "F": {
+      "nrmse": 0.026861311145205256,
+      "shuffled_nrmse": 1.0049896955780317
+    },
+    "I": {
+      "nrmse": 0.08523978674278959,
+      "shuffled_nrmse": 0.9947865797061055
+    },
+    "S": {
+      "nrmse": 0.028878632461591083,
+      "shuffled_nrmse": 1.0029498897538436
+    },
+    "D": {
+      "nrmse": 0.08700242734315825,
+      "shuffled_nrmse": 1.0010603150565873
+    },
+    "B": {
+      "nrmse": 0.08963944839141146,
+      "shuffled_nrmse": 1.000014863868799
+    }
+  }
+}

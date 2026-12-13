@@ -22,7 +22,7 @@ def open_view(root,task,name):
     if p.is_dir():
         return {f.stem:np.load(f,mmap_mode="r",allow_pickle=False) for f in p.glob('*.npy')}
     with np.load(p.with_suffix(".npz"),allow_pickle=False) as f:
-        return {k:f[k] for k in ('x','y','q','group','mask','weight','episode','core') if k in f}
+        return {k:f[k] for k in ('x','y','q','group','mask','weight','episode','core','station_group','weather_cell') if k in f}
 
 
 def standard(a,mask=None):
@@ -49,6 +49,9 @@ class View:
         if self.mask is not None and self.mask.all():self.mask=None
         self.weight=d.get("weight")
         self.core=d.get("core")
+        self.stations,self.cells=d.get('station_group'),d.get('weather_cell')
+        if self.stations is not None:
+            require(task=='LK' and self.stations.shape==self.cells.shape==self.groups.shape,'bad lake clusters')
         self.base,self.name=Path(root)/task,name
         self.n=len(self.x)
         self.din=self.x.shape[-1]

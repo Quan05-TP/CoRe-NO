@@ -122,7 +122,11 @@ def evaluate(net,train,view,args,device,seed,final=False,k=None,x_override=None)
             require((core_denom>0).all(),'empty core')
             core_losses.extend(core_sum/core_denom)
         rel.extend(np.sqrt(sums/np.maximum(truth_norm,1e-12)))
-    out=scores(losses,view.groups[ids],view.ys)
+    if view.stations is not None:
+        from lake_metric import lake_scores
+        out=lake_scores(np.asarray(losses),view.groups[ids],view.stations[ids],view.cells[ids],view.ys)
+    else:
+        out=scores(losses,view.groups[ids],view.ys)
     out.update(cases=n,mean_relative_l2=np.mean(rel,axis=0).tolist())
     if denom:out.update(raw_normal_90_coverage=float(coverage/denom),mean_standardized_width=float(width/denom))
     if core_losses:out['core']=scores(core_losses,view.groups[ids],view.ys)
@@ -154,6 +158,7 @@ def fit(row,folder,args,device):
     path=folder/'best.pt'
     last=folder/'last.pt'
     begin=0
+    prior_seconds=0.
     history=[]
     best=math.inf
     if last.exists():
@@ -162,6 +167,7 @@ def fit(row,folder,args,device):
         opt.load_state_dict(st['opt'])
         schedule.load_state_dict(st['sched'])
         begin=st['step']
+        prior_seconds=st.get('seconds',0.)
         history=st['history']
         best=st['best']
         rng.bit_generator.state=st['rng']
@@ -194,13 +200,13 @@ def fit(row,folder,args,device):
             checkpoint(path,net.state_dict())
             best=err
         checkpoint(last,dict(network=net.state_dict(),opt=opt.state_dict(),sched=schedule.state_dict(),
-             step=step,history=history,best=best,best_sha=digest(path),
+             step=step,history=history,best=best,best_sha=digest(path),seconds=prior_seconds+time.monotonic()-start,
              best_state=torch.load(path,map_location='cpu',weights_only=True),
              rng=rng.bit_generator.state,torch=torch.random.get_rng_state(),
              cuda=torch.cuda.get_rng_state(device) if device.type=='cuda' else None))
-        dump(folder/'progress.json',dict(step=step,steps=args.steps,best=best,seconds=time.monotonic()-start))
+        dump(folder/'progress.json',dict(step=step,steps=args.steps,best=best,seconds=prior_seconds+time.monotonic()-start))
     result=dict(run=row['run'],seed=seed,parameters=params,history=history,
-                checkpoint=path.name,sha256=digest(path),seconds=time.monotonic()-start,
+                checkpoint=path.name,sha256=digest(path),seconds=prior_seconds+time.monotonic()-start,
                 peak_bytes=torch.cuda.max_memory_allocated(device) if device.type=='cuda' else None)
     dump(folder/'fit.json',result)
     return result

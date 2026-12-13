@@ -9,12 +9,12 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from engine import fit,load
-from episodes import View, support
+from engine import fit,load,dump
+from episodes import View, support,digest
 from other_data import publish,save_split
 from network import ResponseOperator
 from schedule import design,budget
-from run import inspect_data
+from run import inspect_data,dispatch,one
 
 
 class Runtime(unittest.TestCase):
@@ -90,6 +90,19 @@ class Runtime(unittest.TestCase):
             torch.testing.assert_close(m,torch.cat([net(x,q[:,:3]),net(x,q[:,3:])],1))
             x[:,2,8]+=1
             self.assertFalse(torch.equal(net(x,q),m))
+
+    def test_cpu_lane_and_stale_scores(self):
+        # A CPU-only group in a GPU job must never create a CUDA worker.
+        row=next(r for r in design() if r['method']=='XGB')
+        args=SimpleNamespace(out=self.root,no_tune=False)
+        dest=self.root/row['run']
+        dest.mkdir()
+        (dest/'best.ubj').write_bytes(b'test')
+        dump(dest/'fit.json',dict(checkpoint='best.ubj',sha256=digest(dest/'best.ubj')))
+        dispatch(args,[row],'fit',['cuda:0'],float('inf'))
+        dump(dest/'scores.json',dict(checkpoint_sha256='incorrect'))
+        with self.assertRaisesRegex(ValueError,'tree score mismatch'):
+            one(row,args,torch.device('cpu'),'score')
 
 
 if __name__=='__main__':unittest.main()

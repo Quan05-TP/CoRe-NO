@@ -27,6 +27,8 @@ def populate(root):
             q=rng.uniform(size=(n,k,2))
             y=(q[...,:1]+x[:,0:1,-1:])*np.arange(1,c+1)
             extra={}
+            if t=='LK':
+                extra.update(station_group=np.arange(n),weather_cell=np.arange(n)//3)
             if t=='AF':
                 mask=np.ones((n,k),bool)
                 mask[::2,-2:]=False

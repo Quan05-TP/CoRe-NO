@@ -19,6 +19,7 @@ def features(x,q):
 
 def evaluate(net,view):
     groups={}
+    losses=[]
     for i in range(view.n):
         keep=view.mask[i] if view.mask is not None else slice(None)
         q=(view.q if view.q.ndim==2 else view.q[i])[keep]
@@ -27,6 +28,12 @@ def evaluate(net,view):
         pred=net.predict(features(x,q[None]))
         mse=float(np.mean((pred-(y-view.ym[0])/view.ys[0])**2))
         groups.setdefault(str(view.groups[i]),[]).append(mse)
+        losses.append([mse])
+    if view.stations is not None:
+        from lake_metric import lake_scores
+        result=lake_scores(np.asarray(losses),view.groups,view.stations,view.cells,view.ys)
+        result['cases']=view.n
+        return result
     per_group={k:[float(np.mean(v))] for k,v in groups.items()}
     e=float(np.sqrt(np.mean(list(per_group.values()))))
     return dict(error=e,physical_rmse=[float(e*view.ys[0])],groups=len(groups),cases=view.n,

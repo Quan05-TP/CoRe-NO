@@ -1,4 +1,4 @@
 *.py text eol=lf
 *.sh text eol=lf
 *.md text eol=lf
-plan/general-runs.csv -text
+plan/general-runs.csv -text whitespace=cr-at-eol

@@ -1,6 +1,6 @@
 """Summaries are generated only from frozen held-out receipts."""
 from collections import defaultdict
-import csv
+import csv,json
 import numpy as np
 from engine import dump,load
 
@@ -17,12 +17,20 @@ def summarize(root,rows):
             primary=v.get('core',v)
             val=min(s.get('score',s['validation'].get('error') if isinstance(s['validation'],dict) else np.inf)
                     for s in rec['history'])
-            results[(row['task'],name,row['method'])].append((val,primary['mse_by_group']))
+            group_errors=primary['mse_by_group']
+            if row['task']=='XC':
+                # Darcy normalization changes with support count and seed.
+                # The single-channel contrast must use a common physical scale.
+                factor=(primary['physical_rmse'][0]/primary['error'])**2 if primary['error'] else 1.
+                group_errors={k:[v[0]*factor] for k,v in group_errors.items()}
+            results[(row['task'],name,row['method'])].append((val,group_errors))
             table.append([row['task'],row['method'],row['seed'],name,val,primary['error'],v['error'],
-                          primary['groups'],rec['seconds'],rec.get('peak_bytes')])
+                          primary['groups'],rec['seconds'],rec.get('peak_bytes'),
+                          json.dumps(primary['physical_rmse']),json.dumps(v.get('mean_relative_l2'))])
     with (root/'metrics.csv').open('w',encoding='utf8',newline='') as f:
         w=csv.writer(f)
-        w.writerow(['task','method','seed','view','validation','primary_nrmse','all_nrmse','groups','fit_wall_s','peak_bytes'])
+        w.writerow(['task','method','seed','view','validation','primary_nrmse','all_nrmse','groups','fit_wall_s','peak_bytes',
+                    'primary_physical_rmse','all_mean_relative_l2'])
         w.writerows(table)
     pool={}
     for key,items in results.items():
