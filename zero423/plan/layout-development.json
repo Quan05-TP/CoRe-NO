@@ -1,0 +1,23 @@
+{
+  "scope": "Exploratory validation only. F is an extra control outside the 423-row matrix. No central labels.",
+  "source": "b7a30e37438dc2283f4ffc03569baabf14e2e7ad53ff414a5a3210abc98b6037",
+  "train": 3159,
+  "validation": 790,
+  "models": {
+    "P": {
+      "nrmse": 0.11597298087864856
+    },
+    "S": {
+      "nrmse": 0.11272651929582916
+    },
+    "DK": {
+      "nrmse": 0.11985793257754279
+    },
+    "MIMO": {
+      "nrmse": 0.252179494380067
+    },
+    "F": {
+      "nrmse": 0.13319274368279435
+    }
+  }
+}

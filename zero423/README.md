@@ -46,10 +46,24 @@ For a fitting-only run, use run.py train with the same options and --generate-ch
     python -B -m unittest zero423.cht.test_cht
     (cd zero423 && python -B -m unittest test_runner test_baselines test_lake_metric test_public test_other)
     python -B zero423/dev_ldc.py --data /data/zero423 --out /results/ldc-development
+    python -B zero423/dev_layout.py --data /data/zero423 --out /results/rotating-development
     python -B zero423/rehearsal.py /scratch/fixture
     python -B zero423/run.py all --devices cpu --data /scratch/fixture --out /scratch/demo --steps 1 --validate 1 --no-tune --demo --tasks LDC HX AR CH OP RP AA AG LK LDN HXN AF OD ON RW RN XC LR LC AR0 --queries 8 --support-points 3 --width 16 --support 2 --batch 2 --chunk 1024
 
 The rehearsal uses synthetic inputs and a tiny CH simulation. It establishes execution only. For a real development check, [the LDC diagnostic](dev_ldc.py) uses 3,159 training and 790 validation cases with 42 fixed probes, one seed, 500 steps and a fixed learning rate. A shuffled-driver control deranges validation inputs without changing source context. This check cannot measure central-region error.
+
+### Early validation results
+
+The [rotating-probe diagnostic](dev_layout.py) keeps the same cases, seed, training steps and per-case supervision count. Probe positions vary across examples. F is an extra development control for LR and does not change the formal 423 rows. The table shows minimum validation NRMSE over five validation checkpoints. Each layout uses its own training scales. Read the ranking within each column.
+
+| Method | [Fixed probes](plan/ldc-development.json) | [Rotating probes](plan/layout-development.json) |
+| --- | ---: | ---: |
+| P | 0.03494 | 0.11597 |
+| S | 0.02888 | 0.11273 |
+| F | 0.02686 | 0.13319 |
+| MIMO | 0.10345 | 0.25218 |
+
+F leads for fixed probes. For rotating probes, P improves over F by 12.9%, while S leads both. These exploratory results leave the value of the private term unresolved. A decisive check will require targets with actual response sensors, multiple seeds, unseen-region scores and comparable upstream controls. Do not use these validation numbers as test results.
 
 Evaluation uses training-standardized errors and physical RMSE. LDC and HX score a permanently excluded central region. Airfoil comparisons report a core metric as well as the full region, with area weights. LK averages profiles within station and stations within lake before averaging lakes. A separate weather-cell reweighting is available in per-fit scores. Compare XC support sizes using physical units because normalization changes with support. The summary uses 10,000 paired group bootstrap draws conditional on fitted models. It selects the external comparison using validation error. The three-task exploratory contrast takes the geometric mean of LDC, HX and AR error ratios. The intervals do not cover seed or model-selection uncertainty.
 
