@@ -40,11 +40,24 @@ Audit exits 2 for incomplete inputs, including absent CH before generation. It c
 
 For a fitting-only run, use run.py train with the same options and --generate-ch. Use run.py score only after the global freeze. An explicit selection or --stage core creates a separate experiment and cannot be resumed as the full matrix. To avoid any early test access during development use smoke, which never scores or freezes.
 
+## Starting before the last input arrives
+
+The [rolling coordinator](rolling.py) can run the same 423 configurations while input preparation proceeds. Start it on one four-GPU node using a fresh output directory. For clusters that accept a single ZIP entry point see [the offline package builder](cluster/README.md). [Compact AirfRANS transport](AIR_STREAM.md) describes the optional cache and its validation.
+
+    python -u -B zero423/rolling.py all --data /data/zero423 --out /results/rolling-v1 --devices 0,1,2,3 --generate-ch --idle-minutes 20 --poll-seconds 4
+
+Publish each complete task directory by renaming it into the data root on the same filesystem, or publish its provenance.json last. Keep each published view immutable. The coordinator records the first verified digest of each view. XC needs RP, RW, RN and RD. Without CH, one GPU runs the paired simulator and then returns to fitting. The remaining GPUs take ready configurations from either stage and an independent CPU process fits XGBoost. The first seed for a method and task must finish tuning before its other seeds start. This changes dispatch order relative to launch.sh.
+
+Use rolling.json for current activity, input errors and training counts. A completed fit has a verified checkpoint and receipt. The count excludes tuning trials, data generation and prediction. The pilot.csv file records completed pilot fit times in minutes. All 423 receipts and a second input audit are required to write freeze.json. Test scoring and aggregation follow the freeze. Check the final complete state together with metrics.csv and summary.json.
+
+If no training or verification can proceed for 20 minutes, the command exits with code 75. Reissue the same command against the same persistent inputs and outputs once missing data arrive. A failed fit writes an error file. Investigate it before resuming. A change to the training code or experimental protocol requires a new output directory. Keep data preparation caches separate from training views.
+
 ## Verification and interpretation
 
     python -B zero423/conditional_layer.py
     python -B -m unittest zero423.cht.test_cht
-    (cd zero423 && python -B -m unittest test_runner test_baselines test_lake_metric test_public test_other)
+    (cd zero423 && python -B -m unittest test_runner test_rolling test_baselines test_lake_metric test_public test_other)
+    python -B zero423/cluster/test_cluster.py
     python -B zero423/dev_ldc.py --data /data/zero423 --out /results/ldc-development
     python -B zero423/dev_layout.py --data /data/zero423 --out /results/rotating-development
     python -B zero423/rehearsal.py /scratch/fixture
