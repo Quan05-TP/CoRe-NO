@@ -1,0 +1,115 @@
+{
+  "status": "design_only_no_jobs_submitted",
+  "base_minutes": "assumptions for train + validation per fit, not measured throughput",
+  "pilot_overrides_minutes": {},
+  "eta_excludes": [
+    "engineering",
+    "network and queue",
+    "public data download and conversion before submission",
+    "non-automatic model revisions",
+    "paper writing",
+    "external extensions"
+  ],
+  "parallel_cards": 4,
+  "effective_efficiency": 0.73,
+  "development_rows_included": 12,
+  "stages": {
+    "stage1": {
+      "fits": 171,
+      "device": {
+        "gpu": 171
+      },
+      "tracks": {
+        "partial": 15,
+        "strict": 138,
+        "forward": 18
+      },
+      "scenarios": {
+        "fast": {
+          "card_hours": 29.71,
+          "development_reserve_card_h": 4.46,
+          "fit_wall_h": 10.17,
+          "cpu_inference_audit_wall_h": 4,
+          "simulation_wall_h": 2,
+          "total_wall_h": 17.7,
+          "pilot_fit_wall_h": 0.85,
+          "mean_gpu_fit_minutes": 10.42,
+          "mean_gpu_fit_cap_for_72h_min": 58.8
+        },
+        "mid": {
+          "card_hours": 75.52,
+          "development_reserve_card_h": 18.88,
+          "fit_wall_h": 25.86,
+          "cpu_inference_audit_wall_h": 8,
+          "simulation_wall_h": 6,
+          "total_wall_h": 46.33,
+          "pilot_fit_wall_h": 2.25,
+          "mean_gpu_fit_minutes": 26.5,
+          "mean_gpu_fit_cap_for_72h_min": 47.54
+        },
+        "slow": {
+          "card_hours": 217.02,
+          "development_reserve_card_h": 75.96,
+          "fit_wall_h": 74.32,
+          "cpu_inference_audit_wall_h": 16,
+          "simulation_wall_h": 18,
+          "total_wall_h": 134.33,
+          "pilot_fit_wall_h": 6.87,
+          "mean_gpu_fit_minutes": 76.15,
+          "mean_gpu_fit_cap_for_72h_min": 28.84
+        }
+      }
+    },
+    "full": {
+      "fits": 423,
+      "device": {
+        "gpu": 420,
+        "cpu": 3
+      },
+      "tracks": {
+        "partial": 45,
+        "strict": 228,
+        "forward": 54,
+        "transfer": 15,
+        "native": 36,
+        "layout": 45
+      },
+      "scenarios": {
+        "fast": {
+          "card_hours": 88.53,
+          "development_reserve_card_h": 13.28,
+          "fit_wall_h": 30.32,
+          "cpu_inference_audit_wall_h": 10,
+          "simulation_wall_h": 2,
+          "total_wall_h": 46.87,
+          "pilot_fit_wall_h": 0.85,
+          "mean_gpu_fit_minutes": 12.65,
+          "mean_gpu_fit_cap_for_72h_min": 21.76
+        },
+        "mid": {
+          "card_hours": 229.1,
+          "development_reserve_card_h": 57.27,
+          "fit_wall_h": 78.46,
+          "cpu_inference_audit_wall_h": 18,
+          "simulation_wall_h": 6,
+          "total_wall_h": 122.07,
+          "pilot_fit_wall_h": 2.25,
+          "mean_gpu_fit_minutes": 32.73,
+          "mean_gpu_fit_cap_for_72h_min": 16.02
+        },
+        "slow": {
+          "card_hours": 655.97,
+          "development_reserve_card_h": 229.59,
+          "fit_wall_h": 224.65,
+          "cpu_inference_audit_wall_h": 36,
+          "simulation_wall_h": 18,
+          "total_wall_h": 357.27,
+          "pilot_fit_wall_h": 6.87,
+          "mean_gpu_fit_minutes": 93.71,
+          "mean_gpu_fit_cap_for_72h_min": 5.56
+        }
+      }
+    }
+  },
+  "matrix_sha256": "f908b8a859657322bab28f758a8cdd26dc3a7a7b6cb682a6d460098892392cc3"
+}
