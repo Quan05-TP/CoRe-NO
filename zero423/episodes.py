@@ -3,7 +3,6 @@ from pathlib import Path
 import hashlib
 import json
 import numpy as np
-import torch
 
 
 def digest(path):
@@ -105,6 +104,7 @@ class View:
 
 
 def to_tensor(v,device):
+    import torch
     return torch.as_tensor(np.ascontiguousarray(v),dtype=torch.float32,device=device)
 
 
