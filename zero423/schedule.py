@@ -85,7 +85,7 @@ def design():
 
 def budget(rows,measure=None,eff=.73):
     measure=measure or {}
-    report={"status":"design_only_no_jobs_submitted",
+    report={"status":"partial_pilot_estimate" if measure else "design_only_no_jobs_submitted",
         "base_minutes":"assumptions for train + validation per fit, not measured throughput",
         "pilot_overrides_minutes":{a+"-"+b:t for (a,b),t in measure.items()},
         "eta_excludes":["engineering","network and queue","public data download and conversion before submission",
@@ -141,4 +141,3 @@ def main():
     print(json.dumps(report,indent=2))
 
 if __name__=="__main__":main()
-
