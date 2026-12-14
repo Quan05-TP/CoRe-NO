@@ -54,6 +54,8 @@ If no training or verification can proceed for 20 minutes, the command exits wit
 
 ## Verification and interpretation
 
+For a completed full run, follow the [offline receipt checks](audit/README.md) to reproduce the frozen contrasts, examine sensitivity to reference choice and export per-method tables.
+
     python -B zero423/conditional_layer.py
     python -B -m unittest zero423.cht.test_cht
     (cd zero423 && python -B -m unittest test_runner test_rolling test_baselines test_lake_metric test_public test_other)
