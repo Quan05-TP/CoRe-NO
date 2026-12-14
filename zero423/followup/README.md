@@ -17,7 +17,7 @@ python -B -m followup.compare "$SCREEN/results.zip" "$EXTENDED/results.zip" --ou
 Run CPU tests from the repository root.
 
 ```bash
-python -B -m unittest zero423.followup.test_analyze zero423.followup.test_cohort zero423.followup.test_geometry zero423.followup.test_innovation zero423.followup.test_panel zero423.followup.test_spatial
+python -B -m unittest zero423.followup.test_analyze zero423.followup.test_cohort zero423.followup.test_geometry zero423.followup.test_innovation zero423.followup.test_panel zero423.followup.test_spatial zero423.followup.test_observable
 python -B -m zero423.followup.decompose --self-test
 python -B -m zero423.followup.transfer_stats --self-test
 ```
@@ -54,5 +54,7 @@ Innovation uses a geometry FNO backbone with pressure values suppressed, five in
 The 18-model extension runs 5000 steps on LDC CNO, HX GINO and AR geometry FNO with and without pressure, latent recurrence and Innovation. It also compares a constant-source panel approximation with one circulation mode estimated by linearizing Bernoulli pressure at the taps. Only the prior starts from a trailing-edge Kutta condition. The pressure update preserves the collocation constraint but can violate Kutta. The panel views retain GF0 turbulent viscosity, including the free-stream control. Mix views use the same shrinkage learned for the pressure-conditioned panel relative to GF0.
 
 ## Statistics
+
+For exact replay of the GPU study use commit `ecbb59f`. A subsequent refactor implements the same one-mode formula through `observable.observable_update` and limits duplicate-point resampling to the affected case. Earlier development batches could resample other profiles when any profile contained repeated vertices. The original full-core replay runs one case per solve. The generalized inference module needs a prescribed feasible basis and Jacobian. Its masked, nuisance-projected ridge solve alone makes no claim of cross-equation transfer.
 
 The main RMSE averages seeds after taking the square root within each seed. The combined table also reports pooled RMSE with a single square root after seed averaging. Decomposition uses additive MSE. Bootstrap intervals resample aligned groups jointly across methods and seeds. They are conditional on the trained seeds and sampled nodes, with no multiple-comparison correction. Deterministic controls appear in all three seed columns for pairing and are one estimate each. A ranking alone does not identify a causal mechanism or establish transfer to other equations.

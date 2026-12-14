@@ -65,6 +65,16 @@ class TestPanel(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'duplicate'):
             panel.panels(bad)
 
+    def test_duplicate_does_not_resample_other_cases(self):
+        batch = self.x.clone()
+        batch[0, 5] = batch[0, 2]
+        batch[1, 128] = batch[1, 125]
+        mixed = panel.panels(batch)
+        for i in range(len(batch)):
+            individual = panel.panels(batch[i:i+1])
+            torch.testing.assert_close(tuple(field[i:i+1] for field in mixed), individual,
+                                       rtol=0., atol=0.)
+
     def test_boundary(self):
         p, z, _, flow, gamma = self.solution
         start, t, length = p

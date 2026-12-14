@@ -5,6 +5,10 @@ neural geometry model. No volume labels enter the panel solve.
 """
 import math
 import torch
+if __package__:
+    from .observable import observable_update
+else:
+    from observable import observable_update
 
 
 def _rot(v):
@@ -27,13 +31,15 @@ def panels(x):
         curve = torch.cat((nose, row, tail), 1)
         length = curve.diff(dim=1).norm(dim=-1).cumsum(1)
         arc = torch.cat((length[:, :1]*0, length), 1)
-        if torch.cat((nose, result, tail), 1).diff(dim=1).norm(dim=-1).min() < 1.e-9:
+        short = torch.cat((nose, result, tail), 1).diff(dim=1).norm(dim=-1).amin(dim=1) < 1.e-9
+        if short.any():
             query = length[:, -1:] * torch.linspace(0., 1., result.shape[1]+2, device=x.device, dtype=x.dtype)[1:-1]
             j = torch.searchsorted(arc, query).clamp(1, arc.shape[1]-1)
             u = arc.gather(1, j-1)
             factor = (query-u)/(arc.gather(1, j)-u).clamp_min(1.e-12)
             k = j[..., None].expand(-1, -1, 2)
-            result = torch.lerp(curve.gather(1, k-1), curve.gather(1, k), factor[..., None])
+            replacement = torch.lerp(curve.gather(1, k-1), curve.gather(1, k), factor[..., None])
+            result = torch.where(short[:, None, None], replacement, result)
         return result
     contour = torch.cat((tail, nodes(top).flip(1), nose, nodes(bottom), tail), 1)
     edge = contour.diff(dim=1)
@@ -95,10 +101,10 @@ def solve(x):
     residual = taps[..., 8]/speed[:, 0].square()-expected
     mask = taps[..., 7]
     def update(r, visible):
-        def project(w):
-            return visible*(w-(w*visible).sum(1, True)/visible.sum(1, True).clamp_min(1))
-        j = project(jac)
-        return ((_dot(j, project(r)))/(_dot(j, j)+.5)).clamp(-.2, .2)
+        basis = jac[..., None]
+        delta = observable_update(r, basis, precision=visible, nuisance=torch.ones_like(basis),
+                                  ridge=.5)
+        return delta[:, 0].clamp(-.2, .2)
     return p, z, speed, flow, torch.stack((gamma, gamma+update(residual, mask),
                     gamma+update(residual.roll(4, 1), mask*mask.roll(4, 1))), 1)
 
