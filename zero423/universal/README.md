@@ -36,3 +36,15 @@ python universal/blind_stats.py "$NEW/results.zip" --sha256 "$SHA256" --out "$TA
 ```
 
 Use the printed final digest for SHA256. The 423 references selected by validation and the strongest observed historical scores are separate comparisons. Historical outcomes informed development. The fresh CH primary comparison uses the standard grid, all 32 families and the original validation-selected NP. Report the other baselines and command differences as diagnostics. Grid resolutions reuse families. The 10,000 paired bootstrap replicates condition on fitted weights. The blind cohort is internally generated with the same solver. Independent evaluation on other systems is still needed.
+
+## Additional frozen diagnostics
+
+After the above job completes, use a separate directory for STRESS. The evaluator requires the original frozen training receipts and weights, the new CH families and the same source dependencies. The two-job cluster deployment stages the training dependencies for the first job and adds only `stress.py` and `stress_run.py` for the second.
+
+```sh
+python -u -m universal.stress_run "$OLD" "$NEW" "$STRESS"
+python universal/stress_stats.py "$NEW/results.zip" "$STRESS/results.zip" --unified-sha256 "$SHA256" --sha256 "$STRESS_SHA256" --out "$TABLES"
+python -B -m unittest universal.test_stress universal.test_stress_stats
+```
+
+The three airfoil shifts retain every core node. CH uses the central quarter of the domain, with no source probes there, at all three resolutions. DropCorrection and DropDirect replace one expert at a time with the frozen background. DropKernel switches to the response-free kernel. Equal averages the same predictions, with the same spatial extension. The Half intervention imputes alternating instruments with the expected reading. Noise adds one deterministic Gaussian draw scaled by 10% of the training cross-fit residual RMS. Expected imputes all readings. These perturbations leave sensor locations and weights fixed. All comparisons in this stage are exploratory.
