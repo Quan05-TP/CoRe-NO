@@ -78,6 +78,16 @@ class Merge(unittest.TestCase):
         self.assertFalse(list((self.out/"done").iterdir()))
         self.assertEqual(len(list((self.out/"unscored").rglob("*.pt"))),2)
 
+    def test_parallel_runtime_preserved(self):
+        for key in [self.tune,self.fit,self.ablate]:
+            self.record(key)
+        config = dict(self.stamp,lanes=6,threads=1,scheduler="e"*64)
+        (self.src/"lanes.json").write_text(json.dumps(config))
+        plan = self.ingest()
+        self.assertEqual(plan["track_runtimes"]["HX"]["single"]["lanes"],6)
+        self.assertEqual(plan["cross_track_unmatched"],["HX"])
+        self.assertEqual(plan,self.resume())
+
     def test_whole_foreign_block_exposure_integrity(self):
         self.stamp["gpu"]="other"
         for row in self.rows:

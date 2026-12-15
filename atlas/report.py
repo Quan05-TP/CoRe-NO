@@ -142,6 +142,11 @@ def generate(root, matrix, partial=False, reps=10000, figures=True):
     root, matrix = Path(root),Path(matrix)
     destination = root/'report'
     destination.mkdir(exist_ok=True)
+    ledger = root/'imports.json'
+    runtimes = json.loads(ledger.read_text(encoding='utf8'))['track_runtimes'] if ledger.exists() else {}
+    unmatched = {task for task, tracks in runtimes.items()
+                 if 'joint' in tracks and tracks['single'] != tracks['joint']}
+    (destination/'runtimes.json').write_text(json.dumps(runtimes, indent=2),encoding='utf8')
     with matrix.open(encoding='utf-8-sig', newline='') as f:
         rows = [x for x in csv.DictReader(f) if x['stage']=='fit']
     ids = {row['id'] for row in rows}
@@ -214,7 +219,7 @@ def generate(root, matrix, partial=False, reps=10000, figures=True):
         rivals = {m:panel[m] for m in panel if m!='QPE'}
         if track=='joint':
             single = data.get(('single',task,layer,view,ctx),{}).get('QPE')
-            if single:
+            if single and task not in unmatched:
                 rivals['QPE_single'] = single
         if view=='active4':
             if track!='single':
@@ -264,10 +269,10 @@ def generate(root, matrix, partial=False, reps=10000, figures=True):
     (destination/'issues.txt').write_text('\n'.join(issues),encoding='utf8')
     pd.DataFrame(comparisons).to_csv(destination/'comparisons.csv',index=False)
     pd.DataFrame(acquisition).to_csv(destination/'noninferiority.csv',index=False)
-    _write(destination,primary,comparisons,acquisition,partial,issues,reps,table,figures)
+    _write(destination,primary,comparisons,acquisition,partial,issues,reps,table,figures,unmatched)
 
 
-def _write(destination,primary,comparisons,acquisition,partial,issues,reps,table,figures):
+def _write(destination,primary,comparisons,acquisition,partial,issues,reps,table,figures,unmatched=()):
     complete = len(primary)==6 and not issues and not partial
     lines = ['# Atlas results' if complete else '# Atlas diagnostics — incomplete, no confirmatory claims',
              '', f'{reps:,} paired resamples of seeds and groups. Ratios below one favor QPE.',
@@ -281,6 +286,9 @@ def _write(destination,primary,comparisons,acquisition,partial,issues,reps,table
         lines.append('|{task}|{rival}|{qpe:.5g}|{rival_rmse:.5g}|{gain:.2%} '
                      '[{lo95:.2%}, {hi95:.2%}]|{padj:.4g}|{winning_seeds}/{seeds}|'
                      .format(**r,padj=r.get('holm',np.nan)))
+    if unmatched:
+        lines.extend(['', 'Joint versus single-task comparisons excluded for different training runtimes '
+                      'on '+', '.join(sorted(unmatched))+'. See runtimes.json for details.'])
     if complete:
         source = defaultdict(list)
         for r in primary:
