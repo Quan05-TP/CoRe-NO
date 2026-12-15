@@ -53,12 +53,16 @@ independent physical systems.
 From zero423 run the following with the original campaign and the previous
 universal run in separate, read-only input directories. The runner checks
 their frozen digests. Use the staged source files from the previous run and
-include followup/geometry.py, universal/guard.py and intervention/. The empty
-package markers used in the previous deployment must be preserved.
+include followup/geometry.py, universal/guard.py and intervention/. Use a clean
+LF checkout on Linux. The empty package markers under followup and universal
+match the previous deployment. For a fresh checkout, the following archives
+all the runner's source directories. Put SOURCE_ZIP outside these directories.
 
 ```sh
 python -B -m unittest discover -s intervention -t .
+python -B -m zipfile -c "$SOURCE_ZIP" *.py cht universal followup intervention
 python -B -u -m intervention.run "$OLD" "$UNIFIED" "$OUT"
+python -B -m intervention.audit "$OUT/results.zip" --sha256 "$SHA256" --original "$ARCHIVE423" --deployment "$SOURCE_ZIP" --out "$TABLES"
 ```
 
 Use a fresh output directory. The runner requires four A800 devices. Existing
@@ -66,3 +70,14 @@ completed blocks are usable only with the exact same design. Review state.json,
 freeze.json and the final results.zip checksum. The original campaign stores
 historical checkpoints and evaluation scores separately. Data, weights and
 machine-specific connection details remain outside the repository.
+
+Here SHA256 is the digest printed by the run, ARCHIVE423 contains the original
+score receipts and SOURCE_ZIP is the exact staged code archive. For a new run,
+retain a copy of the files used to compute design.json at those relative paths.
+The audit checks the files listed by the design. It writes per-arm budgets,
+paired comparisons and a compact key table. Extra diagnostics break down
+standardized errors by channel and omit one training seed at a time.
+For each thermal pair with errors a and b in physical units, the mean squared
+field error equals the squared error of the pair mean plus (a − b)²/4.
+The reported upper bound on field improvement holds that mean fixed.
+These diagnostics do not alter the frozen hypotheses or checkpoints.
