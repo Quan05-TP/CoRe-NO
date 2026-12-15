@@ -49,10 +49,10 @@ def preflight(root):
     return hashes
 
 
-def init_worker(rank):
+def init_worker(rank,threads=2):
     import torch
     global DEVICE
-    torch.set_num_threads(2)
+    torch.set_num_threads(threads)
     if rank>=0:
         torch.cuda.set_device(rank)
         torch.backends.cuda.matmul.allow_tf32=False
@@ -147,6 +147,12 @@ def schedule(rows,root,out,pools,score=False,smoke=0):
     write(dict(stage=stage,count=len(done),remaining=0,active=[],at=time.time()),out/'progress.json')
 
 
+def worker_ranks(lanes):
+    if not 1<=lanes<=8:
+        raise ValueError('select one to eight concurrent fits per GPU')
+    return list(range(4))*lanes
+
+
 def launch(args):
     import torch
     from .train import write
@@ -164,7 +170,10 @@ def launch(args):
         if args.check: return
         if torch.cuda.device_count()!=4 or not all('A800' in torch.cuda.get_device_name(i) for i in range(4)):
             raise RuntimeError('requires four allocated A800 devices')
-    lock=dict(inputs=inputs,manifest=digest(MATRIX),smoke=smoke,
+    runtime={} if smoke else dict(gpu=[torch.cuda.get_device_name(i) for i in range(4)],
+                                   torch=str(torch.__version__),cuda=torch.version.cuda,
+                                   lanes_per_gpu=args.lanes_per_gpu)
+    lock=dict(inputs=inputs,manifest=digest(MATRIX),smoke=smoke,runtime=runtime,
               code={str(p.relative_to(HERE.parent)):digest(p) for p in
                     [*HERE.rglob('*.py'),*(HERE.parent/'zero423').rglob('*.py')]},
               ids=[r['id'] for r in rows])
@@ -177,14 +186,21 @@ def launch(args):
     if not smoke:
         from .merge import import_shards
         import_shards(args.imports,out,rows,inputs,torch.cuda.get_device_name(0))
-    ranks=([-1] if args.cpu or not torch.cuda.is_available() else [0]) if smoke else range(4)
-    pools=[ProcessPoolExecutor(1,mp_context=mp.get_context('spawn'),initializer=init_worker,initargs=(rank,)) for rank in ranks]
+    ranks=([-1] if args.cpu or not torch.cuda.is_available() else [0]) if smoke else worker_ranks(args.lanes_per_gpu)
+    threads=1 if args.lanes_per_gpu>1 else 2
+    pools=[ProcessPoolExecutor(1,mp_context=mp.get_context('spawn'),initializer=init_worker,initargs=(rank,threads)) for rank in ranks]
     try:
         schedule(rows,root,out,pools,smoke=smoke)
         freeze(rows,out)
-        schedule(rows,root,out,pools,score=True,smoke=smoke)
     finally:
         for pool in pools: pool.shutdown(wait=True)
+    # Release all training caches. Dense scoring gets a full GPU per worker.
+    scoring=[ProcessPoolExecutor(1,mp_context=mp.get_context('spawn'),initializer=init_worker,
+                                 initargs=(rank,)) for rank in ranks[:4]]
+    try:
+        schedule(rows,root,out,scoring,score=True,smoke=smoke)
+    finally:
+        for pool in scoring: pool.shutdown(wait=True)
     if not smoke:
         from .report import generate
         generate(out,MATRIX,False,figures=True)
@@ -199,9 +215,11 @@ def main():
     p.add_argument('--models',nargs='+',default=['QPE','FNO'])
     p.add_argument('--cpu',action='store_true')
     p.add_argument('--check',action='store_true')
+    p.add_argument('--lanes-per-gpu',type=int,default=1,choices=range(1,9))
     p.add_argument('--imports',nargs='*',type=Path,default=[],help='Stopped Linux shard directories for a formal launch')
     args=p.parse_args()
     if args.imports and (args.smoke or args.check): p.error('imports require a formal launch')
+    if args.smoke and args.lanes_per_gpu!=1: p.error('smoke diagnostics use one worker')
     if args.smoke<0 or (args.cpu and not args.smoke): p.error('invalid diagnostic flags')
     args.out.mkdir(parents=True,exist_ok=True)
     for k in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS'): os.environ[k]='1'

@@ -73,6 +73,8 @@ The full Linux coordinator requires exactly four visible A800 GPUs. After all ni
 python -u -m atlas.run --root "$DATA" --out "$OUT"
 ```
 
+The default is a single training worker per A800. To share each GPU among several fits, supply `--lanes-per-gpu 3` on the initial launch and all resumes. The lock records concurrency and accelerator runtime. Budget CPU RAM for a separate training cache per worker. Choose the count before the run, based on measurements for the largest tasks. The coordinator frees the training caches before scoring with one worker per GPU.
+
 Alternatively, start disjoint task groups on single-GPU Linux hosts before the formal launch. Each line below runs on its own host with one visible GPU and its own data and output directories. Choose the lane count for the available CPU, RAM and GPU memory. The example uses six concurrent fits per GPU.
 
 ```sh

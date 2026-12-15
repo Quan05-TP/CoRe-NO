@@ -4,10 +4,19 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from .lanes import choose, pin
-from .run import manifest
+from .run import manifest, worker_ranks
 
 
 class LaneTests(unittest.TestCase):
+    def test_four_gpu_order(self):
+        for lanes in (1, 3, 6):
+            ranks = worker_ranks(lanes)
+            self.assertEqual(ranks[:4], list(range(4)))
+            self.assertEqual([ranks.count(i) for i in range(4)], [lanes]*4)
+        for bad in (0, 9):
+            with self.assertRaises(ValueError):
+                worker_ranks(bad)
+
     def test_dag(self):
         rows = manifest()
         done, active, failed = set(), {}, set()
