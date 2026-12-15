@@ -2,6 +2,8 @@
 
 This branch implements a research protocol for reconstructing an interior field from external measurements, boundary conditions and a small bank of partially labelled **source** cases. In the strict track, the target supplies no interior field values at inference. The source, validation and target cases are separated before fitting. Other tracks have different information budgets. A PDE-OBS experiment, for example, observes part of the target field.
 
+The [cross-system follow-up](universal/README.md) fits a response-aware estimator and matched controls on seven of these splits, then evaluates a new set of paired CH simulations.
+
 ## What runs
 
 [The matrix](plan/general-runs.csv) contains 141 task–method pairs, each with seeds 13, 29 and 47. There are 420 GPU fits and 3 CPU XGBoost fits. The first 171 include 12 timing runs. The remaining 252 complete the suite. Two short validation trials at one eighth of the full steps per neural recipe are extra work and do not count as separate evidence. [The budget](plan/general-budget.json) is a set of assumptions before GPU timing.

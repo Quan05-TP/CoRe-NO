@@ -1,0 +1,38 @@
+# Zero interior reconstruction across physical systems
+
+A common training and selection rule is evaluated on seven splits across five systems. Fit new weights per split. The protocol does not test zero-shot transfer of a shared checkpoint between PDEs. Every target supplies zero interior measurements. Sparse labels belong only to source training and validation cases.
+
+| Split | Target observations | Main scoring unit |
+| --- | --- | --- |
+| LDC, HX | External conditions | Unseen center, grouped by case |
+| AR, AA, AG | Airfoil geometry, flow conditions and 16 pressure readings | Area-weighted core by case, three shifts of one dataset |
+| CH | Commands and solid temperature readings | Pair of interventions on the same family |
+| LK | External lake features | Profiles nested in stations, then lakes |
+
+## Estimator and controls
+
+1. Fit a background field without the response values and a sparse kernel regression. Fit MIMO with the available observations. For CH and airfoils also fit a direct readout, a response-aware kernel and a conditional correction to the frozen background.
+2. For the correction, predict the external readings from drivers by grouped cross-fitting on source training data. Keep duplicate driver programs together. Project the unexpected part onto empirical sensor modes. A bias-free linear map of those modes depends on driver and query features. Zero innovation recovers the background in this branch. The full mixture can also use direct measurements.
+3. Compute an error Gram matrix per output channel and validation group. Fit two simplex mixtures with diagonal regularization, one using only response-free experts and one using all experts. Let the response-free prediction be B, the difference between mixtures be D and the squared-error target be Y. With b equal to the group inner product of Y − B with D, use a step between zero and one proportional to mean(b) − 1.64 SE(b), divided by the mean squared norm of D plus a small risk penalty. Validation also selects checkpoints. Treat this as empirical shrinkage, with no coverage or improvement guarantee.
+4. On fixed source probes, use blocked omissions of source locations to choose the extension of mean and anomaly fields separately. The extension preserves predictions at measured locations. For scattered probes the main estimate equals the risk-weighted mixture.
+
+Compare Unified to the individual experts, simple averages and extension controls. Blind drops response experts. Shifted moves standardized residuals within a sensor bank. NoGate uses the unrestricted mixture. Augmented and Lift use airfoil-specific panel predictions with the same learned turbulent viscosity. Report them separately. Equal input access does not imply equal training cost.
+
+## Run and audit
+
+From the repository root, run the CPU tests and short simulator check with NumPy and PyTorch installed.
+
+```sh
+python -B -m unittest zero423.universal.test_model zero423.universal.test_response zero423.universal.test_kernel zero423.universal.test_extend zero423.universal.test_stats zero423.universal.test_blind_stats zero423.universal.test_risk
+python -B -m zero423.universal.blind
+```
+
+From `zero423`, provide absolute paths. OLD must contain the archived 423 data, results manifest, scores and fitted CH checkpoints. NEW must be a separate output directory. The runner requires four A800 GPUs. It checks the archived manifest and input hashes, fits 66 networks with 5,000 optimizer steps each, records model and calibration receipts, scores historical splits and generates 32 fresh CH families before scoring frozen models again. A retry should use unchanged source files and the same output directory. Use a clean output for each new design.
+
+```sh
+python -u -m universal.run "$OLD" "$NEW"
+python universal/stats.py "$ARCHIVE423" "$NEW/results.zip" --sha256 "$SHA256" --out "$TABLES"
+python universal/blind_stats.py "$NEW/results.zip" --sha256 "$SHA256" --out "$TABLES"
+```
+
+Use the printed final digest for SHA256. The 423 references selected by validation and the strongest observed historical scores are separate comparisons. Historical outcomes informed development. The fresh CH primary comparison uses the standard grid, all 32 families and the original validation-selected NP. Report the other baselines and command differences as diagnostics. Grid resolutions reuse families. The 10,000 paired bootstrap replicates condition on fitted weights. The blind cohort is internally generated with the same solver. Independent evaluation on other systems is still needed.
