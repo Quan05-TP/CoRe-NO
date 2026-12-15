@@ -48,3 +48,15 @@ python -B -m unittest universal.test_stress universal.test_stress_stats
 ```
 
 The three airfoil shifts retain every core node. CH uses the central quarter of the domain, with no source probes there, at all three resolutions. DropCorrection and DropDirect replace one expert at a time with the frozen background. DropKernel switches to the response-free kernel. Equal averages the same predictions, with the same spatial extension. The Half intervention imputes alternating instruments with the expected reading. Noise adds one deterministic Gaussian draw scaled by 10% of the training cross-fit residual RMS. Expected imputes all readings. These perturbations leave sensor locations and weights fixed. All comparisons in this stage are exploratory.
+
+## Bounded update after failure on shifted inputs
+
+The first independent CH cohort exposed a large extrapolation error. The following rule was designed after seeing that failure. Preserve that cohort as development evidence. Use GUARD as a fresh directory for the second cohort with 16 new in-distribution and 16 new shifted families. Keep the first stage frozen. Airfoil cases are still retrospective.
+
+For each case, compare exogenous features with training ranges and the largest standardized innovation with the 99th percentile of held-out source residual peaks. Decay the contribution from Unified to zero at a quarter-range overshoot or twice the peak reference. Bound the deviation from Direct by at most one source standard deviation per channel, with a tighter limit when Direct and Anchor agree. This constrains a change in predictions. Direct itself can still be inaccurate. The single primary contrast is Guarded versus Direct on the complete standard grid, using all 32 new families. The command difference, other grids, central slab and ablations are exploratory.
+
+```sh
+python -u -m universal.guard_run "$OLD" "$NEW" "$GUARD"
+python universal/guard_stats.py "$NEW/results.zip" "$GUARD/results.zip" --unified-sha256 "$SHA256" --sha256 "$GUARD_SHA256" --out "$TABLES"
+python -B -m unittest universal.test_guard universal.test_guard_stats
+```
