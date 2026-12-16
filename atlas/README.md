@@ -119,6 +119,25 @@ Recovery waits for the prior coordinator lock. It requires complete, pinned inpu
 
 For a uniform QPE revision after a numerical failure, add `--drained-restart-qpe` to the recovery command. Start this waiter and create the old output's `DRAIN` marker. Leave the marker in place. After all active rows finish, this mode verifies already pinned inputs, transfers only successful baseline fits and records all excluded QPE and ablation receipts in `migration.json`. It permits pending data, clears deferrals and reruns every QPE configuration, seed and ablation. The old and new directories contain overlapping baseline IDs. Count only the new directory for the formal run. Resume the new directory with `atlas.stream_run` and the same lane count.
 
+### Split the queue across two four-card nodes
+
+Both nodes must mount the same private working directory at the same absolute path. Copy [bridge_lanes.py](bridge_lanes.py) to that directory outside the immutable training packages. Use identical copies, source paths and PyTorch runtimes. The worker executes only manifest IDs. The coordinator owns scheduling and the scoring barrier. There are five concurrent fits per GPU in this example and one scoring worker per GPU after the global freeze.
+
+```sh
+# Run in the shared directory on both hosts
+export PYTHONPATH="$PWD/src_stable"
+
+# Second node
+python -u bridge_lanes.py worker --bridge dual --root data --out run_stable --lanes-per-gpu 5
+
+# First node for migration from a failed and deliberately drained run
+python -u bridge_lanes.py coordinator --bridge dual -- --root data --prior run \
+    --prior-code src --out run_stable --drained-restart-qpe \
+    --qpe-before "$OLD_SHA256" --qpe-after "$NEW_SHA256"
+```
+
+Keep the bridge and output directories separate. Inspect the two host records in `run_stable/bridge-*.json`, worker heartbeats under `dual/`, and `run_stable/stream_progress.json`. Training lanes 0–19 run on the first node and 20–39 on the second. The index within a node modulo four identifies its GPU. After an interrupted session, wait for both prior processes and workers to exit. Start a fresh worker and replace the migration command with `python -u bridge_lanes.py resume --bridge dual -- --root data --out run_stable --lanes-per-gpu 5` if the new output has already been published. A healthy heartbeat alone does not establish GPU activity. Check device counters and row progress on both hosts.
+
 ## Interpret the export
 
 The integrated runner hashes all splits at preflight and uses training and validation for fitting. Its scoring stage opens test examples after `freeze.json` is written. This is an application-level barrier. The runner does not enforce filesystem isolation. Earlier work already examined some benchmark splits. Lake reuses 491 training, 361 validation and 748 test profiles after exclusions, with 67 test entities across 58 weather cells. It provides retrospective evidence only.
