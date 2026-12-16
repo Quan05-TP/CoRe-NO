@@ -62,11 +62,16 @@ def eliminate(child: Message, transition: torch.Tensor):
     chol = _chol(eye + _t(l) @ j @ l)
     h = l @ torch.cholesky_solve(_t(l), chol)
     h = _sym(h)
-    gain = transition - h @ (j @ transition)
-    offset = h @ b
+    # B = I + L' J L.  Work in the whitened basis to avoid subtracting
+    # nearly equal matrices in A - H J A under precise observations.
+    w = torch.linalg.solve_triangular(l, transition, upper=False)
+    u = torch.cholesky_solve(w, chol)
+    gain = l @ u
+    t = torch.linalg.solve_triangular(chol, _t(l) @ b, upper=False)
+    offset = l @ torch.linalg.solve_triangular(_t(chol), t, upper=True)
     logdet_half = chol.diagonal(dim1=-2, dim2=-1).log().sum(-1)[..., None, None]
-    msg = Message(_sym(_t(transition) @ j @ gain), _t(gain) @ b,
-                  a + .5 * _t(b) @ offset - logdet_half)
+    msg = Message(_sym(_t(w) @ (w - u)), _t(gain) @ b,
+                  a + .5 * _t(t) @ t - logdet_half)
     return msg, Conditional(gain, offset, h)
 
 
@@ -89,8 +94,9 @@ def tree_posterior(leaf: Message, transitions):
         raise ValueError("tree must terminate in one root")
     chol = _chol(_eye(msg.j) + msg.j)
     cov = torch.cholesky_solve(_eye(msg.j).expand_as(msg.j), chol)
-    mean = cov @ msg.b
-    logz = (msg.a + .5 * _t(msg.b) @ mean).squeeze(-1).squeeze(-1)
+    t = torch.linalg.solve_triangular(chol, msg.b, upper=False)
+    mean = torch.linalg.solve_triangular(_t(chol), t, upper=True)
+    logz = (msg.a + .5 * _t(t) @ t).squeeze(-1).squeeze(-1)
     logz = logz - chol.diagonal(dim1=-2, dim2=-1).log().sum(-1)
     moments = [(mean, cov)]
     for gain, offset, noise in reversed(saved):
@@ -338,17 +344,17 @@ class QPE(nn.Module):
         ix, dy, _, noise = self._read(batch['sx'],fine,level,sensor=True,
                                        swap=batch.get('swap_partition',False))
         valid = batch['tm'][:,None,None,:,None] & ~batch['mask'][:,None,:,None,None]
-        dy = dy * valid
-        chol = _chol(dy @ _t(dy) + torch.diag_embed(noise))
+        dy = dy.double() * valid
+        chol = _chol(dy @ _t(dy) + torch.diag_embed(noise.double()))
         whitened = torch.linalg.solve_triangular(chol,dy,upper=False)
-        sketch = torch.randn(b,1,ix.size(1),32,4,device=dy.device,dtype=dy.dtype)
+        sketch = torch.randn(b,1,ix.size(1),32,4,device=dy.device,dtype=fine.dtype).double()
         signal = _t(whitened) @ sketch
         pooled = dy.new_zeros(b,self.k,n,self.d,4)
         pooled.scatter_add_(2,ix[:,None,:,None,None].expand_as(signal),signal)
-        on_parent = _t(raw) @ pooled
+        on_parent = _t(raw.double()) @ pooled
         region = on_parent.unflatten(2,(parent_count,-1)).sum(3)
         siblings = region.repeat_interleave(n//parent_count,2)-on_parent
-        return siblings/siblings.norm(dim=-2,keepdim=True).clamp_min(1e-6)
+        return (siblings/siblings.norm(dim=-2,keepdim=True).clamp_min(1e-6)).to(fine.dtype)
 
     def _auxiliary(self, batch, level, parent, fine, coarse, transition, raw):
         """Closure on the same physical query panel and virtual evidence.
@@ -440,7 +446,7 @@ class QPE(nn.Module):
             mix_mean = (prior*weights[...,None]).sum(1)
             # Inverse CDF stratification, common across candidate sites.
             which = (weights.cumsum(1).unsqueeze(-1) < self.uniform).sum(1).clamp_max(self.k-1)
-            draw = ymu[...,None] + chol @ self.normal.t()
+            draw = ymu[...,None] + chol @ self.normal.to(chol).t()
             draws = draw.gather(1, which[:,None,None,None,:].expand_as(draw[:, :1]))
             residual = draws - ymu[...,None]
             z = torch.linalg.solve_triangular(chol, residual, upper=False)
@@ -455,7 +461,7 @@ class QPE(nn.Module):
                                 batch['mask'].to(base).mean(-1,keepdim=True).expand_as(base)), -1)
         if self.variant == 'NoGain':
             return base
-        return base * (2*self.calibration(feat).squeeze(-1).sigmoid())
+        return base * (2*self.calibration(feat.to(self.calibration[0].weight)).squeeze(-1).sigmoid())
 
     def forward(self, batch):
         # Do not autocast the analytic likelihood, compression or solves.
@@ -477,10 +483,16 @@ class QPE(nn.Module):
             transitions.append(a)
             if self.training and self._counter%(4*(len(levels)-1)) == i*4:
                 aux = 4*self._auxiliary(batch, levels[i],levels[i+1],h,parent,a,raw)
-        shift = _prior_shift(force, transitions)
+        # The small precision blocks can be ill-conditioned when a high
+        # confidence reading is repeated at many sites. Keep factorization,
+        # log evidence subtraction and posterior covariances in FP64 together.
+        # Neural features and learned heads retain the original parameter dtype.
+        transitions = [a.double() for a in transitions]
+        shift = _prior_shift(force.double(), transitions)
         def read(pos, sensor=False):
-            return _shift_readout(self._read(pos,features[0],levels[0],sensor,
-                                             batch.get('swap_partition',False)),shift)
+            index, d, off, noise = self._read(pos, features[0], levels[0], sensor,
+                                              batch.get('swap_partition',False))
+            return _shift_readout(Readout(index,d.double(),off.double(),noise.double()),shift)
         query = read(batch['q'])
         if batch['sx'].size(1):
             sensors = read(batch['sx'], sensor=True)
@@ -488,7 +500,7 @@ class QPE(nn.Module):
             evidence = likelihood(sensors, batch['sy'], observed, leaves)
         else:
             sensors = None
-            zeros = torch.zeros_like(force)
+            zeros = torch.zeros_like(shift)
             evidence = Message(zeros.expand(-1,-1,-1,-1,self.d), zeros, zeros[..., :1,:])
         moments, logz, saved = tree_posterior(evidence, transitions)
         log_prior_evidence = prior_logits + logz
@@ -509,7 +521,7 @@ class QPE(nn.Module):
                         - log_prior_evidence.logsumexp(-1))
                 return -(logp/valid.sum((1,2)).clamp_min(1)).mean()
 
-        out = dict(mean=mean, var=var, nll=nll, aux=aux)
+        out = dict(mean=mean.to(force), var=var.to(force), nll=nll, aux=aux)
         if sensors is not None and batch.get('acquisition', True):
-            out['gain'] = self._gain(batch,query,sensors,moments,saved,weights)
+            out['gain'] = self._gain(batch,query,sensors,moments,saved,weights).to(force)
         return out

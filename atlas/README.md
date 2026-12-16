@@ -94,6 +94,29 @@ The importer checks source, data, configuration dependencies and weight hashes. 
 
 The 785 hours sum per-row wall-time caps. Actual GPU usage depends on contention, hardware, validation and early completion. Data preparation, scoring and reporting take additional time. Review `imports.json` for `cross_track_unmatched` and retain the original concurrency logs. Equal time limits on unlike GPUs, or different numbers of simultaneous fits, do not establish compute parity. Report actual steps, elapsed times and hardware alongside errors.
 
+## Start before all inputs arrive
+
+Use separate immutable source trees for successive deployments. Construct inputs in staging directories and publish each complete task with an atomic rename. In a four-A800 environment, launch the following from the deployment root with the source tree on `PYTHONPATH`.
+
+```sh
+python -u -m atlas.stream_run --root data --out run --lanes-per-gpu 5
+```
+
+The coordinator verifies inputs as they arrive. Each lane runs an independent fit and the score stage uses one worker per GPU. Keep the same lane count when resuming. Inspect `stream_progress.json`, `events.jsonl` and `failure/`. The optional `--defer` flag reserves named tasks for stopped shards. Write an empty JSON list to `run/import_request.json` to release those tasks for fresh training when all inputs are verified. For a deliberate pause, create `run/DRAIN`, wait for workers to finish and remove that marker before resuming.
+
+The training loop charges isolated nonfinite gradient batches to wall time and records their indices without stepping the optimizer. A fourth event or a repeat within 100 steps fails the row. Exposure and diagnostic runs fail on the first such event. Compare successful updates as well as elapsed time.
+
+### Recover a numerically failed stream
+
+The QPE neural layers retain their parameter precision. Gaussian updates, marginal evidence and sensor whitening use FP64. Whitened triangular solves avoid cancellation when readings have small noise and correlated loadings. To use this revision on a prior failed stream, prepare a copy of the old source with only the QPE replacement, the recovery module and any regression tests added. Record the approved raw SHA-256 digests of both QPE files independently. Run the following with the replacement on `PYTHONPATH`.
+
+```sh
+python -u -m atlas.recover_stream --root data --prior run --prior-code src \
+    --out run_fp64 --qpe-before "$OLD_SHA256" --qpe-after "$NEW_SHA256"
+```
+
+Recovery waits for the prior coordinator lock. It requires complete, pinned inputs, an empty import history and a settled failure record. It verifies weights and exposure milestones, preserves the original output, then fits missing rows in a fresh directory. It discards prior optimizer states and scores. All final scoring uses the replacement implementation after a new freeze. Publish the migration log alongside results. Successful fits carried from the earlier revision retain their original training arithmetic. Such a run mixes numerical revisions. Refit affected panels from scratch on one revision before making a strict matched-compute claim.
+
 ## Interpret the export
 
 The integrated runner hashes all splits at preflight and uses training and validation for fitting. Its scoring stage opens test examples after `freeze.json` is written. This is an application-level barrier. The runner does not enforce filesystem isolation. Earlier work already examined some benchmark splits. Lake reuses 491 training, 361 validation and 748 test profiles after exclusions, with 67 test entities across 58 weather cells. It provides retrospective evidence only.
