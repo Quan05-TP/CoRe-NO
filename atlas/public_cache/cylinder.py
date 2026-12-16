@@ -208,8 +208,17 @@ def main():
         _,meta=fetch(a.raw,items[0])
         staging=a.root/'.CY-staging'
         if marker.exists():
-            if json.loads(marker.read_text(encoding='utf8'))!=stamp or not staging.is_dir():
+            previous=json.loads(marker.read_text(encoding='utf8'))
+            old=dict(stamp['source'])
+            old['public.py']='37daf507533613103f9f9a562bdae38015e8043029db33666cbdf6510179c0a2'
+            old['public_cy.py']='6295cd793f38bde2e721d02fa5da493325b248aa35bf1b902d8efb6fd31ef0f8'
+            # Prior accepted trajectories are byte-identical. Restore checks
+            # their individual hashes, then resumes at the rejected trajectory.
+            if previous not in (stamp,dict(stamp,source=old)) or not staging.is_dir():
                 raise ValueError('different staging setup')
+            if previous!=stamp:
+                write_json(marker.with_name('stream-v1.json'),previous)
+                write_json(marker,stamp)
         else:
             staging.mkdir()
             write_json(marker,stamp)

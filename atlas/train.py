@@ -156,6 +156,7 @@ def fit(row,root,out,device,smoke=0):
     limit=smoke or (5000 if exposure else 10**9)
     j=step=best_step=0
     best_val=float('inf')
+    invalid=[]
     used=0.
     if last.exists():
         state=torch.load(last,map_location='cpu',weights_only=False)
@@ -163,6 +164,7 @@ def fit(row,root,out,device,smoke=0):
         model.load_state_dict(state['model'])
         if opt: opt.load_state_dict(state['opt'])
         step,j,best_val,best_step,used=state['counters']
+        invalid=state.get('invalid',[])
         torch.set_rng_state(state['cpu_rng'])
         if device.type=='cuda': torch.cuda.set_rng_state(state['gpu_rng'],device)
         random.setstate(state['random'])
@@ -190,7 +192,7 @@ def fit(row,root,out,device,smoke=0):
             save(dict(key=key,config=config,model=model.state_dict(),opt=opt.state_dict() if opt else None,
                       cpu_rng=torch.get_rng_state(),gpu_rng=torch.cuda.get_rng_state(device) if device.type=='cuda' else None,
                       random=random.getstate(),numpy=np.random.get_state(),phase=getattr(model.model,'_counter',0),
-                      counters=(step,j,best_val,best_step,start_used+time.monotonic()-start)),last)
+                      invalid=invalid,counters=(step,j,best_val,best_step,start_used+time.monotonic()-start)),last)
             checkpoint=time.monotonic()
             print('progress',key,step,round(elapsed),flush=True)
         lr=rate*min(1.,max(.01,frac/.05))*(.5+.5*math.cos(math.pi*max(0.,min(1.,(frac-.05)/.95))))
@@ -199,14 +201,27 @@ def fit(row,root,out,device,smoke=0):
         sample=streams.sample(seed,step,heldout)
         loss=loss_on(model,sample)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(params,1.,error_if_nonfinite=True)
+        try:
+            torch.nn.utils.clip_grad_norm_(params,1.,error_if_nonfinite=True)
+        except RuntimeError as exc:
+            if 'non-finite' not in str(exc) or exposure or smoke:
+                raise
+            # Never step Adam on invalid gradients. Retain the time charge
+            # and log each missed minibatch. Repeated divergence fails closed.
+            if len(invalid)>=3 or (invalid and step-invalid[-1]<100):
+                raise
+            invalid.append(step)
+            print('SKIP_INVALID',key,step,flush=True)
+            opt.zero_grad(set_to_none=True)
+            step+=1
+            continue
         opt.step()
         step+=1
     from .run import digest
     result=dict(key=key,config=config,steps=step,best_step=best_step,val=best_val,checks=j,
                 seconds=start_used+time.monotonic()-start,params=sum(p.numel() for p in params),
                 peak_bytes=torch.cuda.max_memory_allocated(device) if device.type=='cuda' else None,
-                smoke=bool(smoke),sha256=digest(best))
+                smoke=bool(smoke),sha256=digest(best),skipped_batches=invalid,updates=step-len(invalid))
     write(result,out/'done'/(key+'.json'))
     if last.exists(): last.unlink()
     return result

@@ -35,6 +35,10 @@ def verify(path):
     # A correction to the OLBC boundary filter does not invalidate Lake/HX/LDC.
     needed={'public.py','public_prior.py'} if path.name in ('Lake','HX','LDC') else set(current)
     compatible=all(pins.get(k)==current[k] for k in needed)
+    # v1.1 changes only the minimum support check for full CY test meshes.
+    # Keep the exact v1 compiler digest in existing non-CY data receipts.
+    if path.name!='CY' and pins.get('public.py')=='37daf507533613103f9f9a562bdae38015e8043029db33666cbdf6510179c0a2':
+        compatible=all(pins.get(k)==current[k] for k in needed-{'public.py','public_cy.py'})
     if path.name in ('Lake','HX','LDC') and pins.get('public.py')=='b48c3530d18faa2c4d3102b8aa239a3507a5cd1df4be019acb3045197290041e':
         compatible=pins.get('public_prior.py')==current['public_prior.py']
     if report['task']!=path.name or not compatible:

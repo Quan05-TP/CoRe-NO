@@ -65,15 +65,23 @@ def _nll(b, mu, diag, factors=None):
     def evaluate(y):
         with torch.autocast(device_type=y.device.type, enabled=False):
             valid = (b["cm"][:, None].bool() & (b["w"][..., None] > 0))
-            inv = (valid.float()/diag).flatten(1)
-            r = (y.float() - mu.float()).masked_fill(~valid, 0).flatten(1)
+            # Keep the likelihood and its adjoint in double precision. Even
+            # finite residuals can overflow when squared before normalization.
+            diag64 = diag.double()
+            inv = (valid/diag64).flatten(1)
+            r = (y.double() - mu.double()).masked_fill(~valid, 0).flatten(1)
             n = valid.sum((1, 2)).clamp_min(1)
-            score = (r.square()*inv).sum(1) + (diag.log()*valid).sum((1, 2))
+            score = (diag64.log()*valid).sum((1, 2))
             if factors is not None:
-                h = factors.mT * inv[:, None]
-                L = torch.linalg.cholesky(torch.eye(h.size(1), device=h.device) + h @ factors)
-                t = torch.linalg.solve_triangular(L, h @ r.unsqueeze(-1), upper=False)
-                score = score - t.square().sum((1, 2)) + 2*L.diagonal(dim1=1, dim2=2).log().sum(1)
+                a = factors.double()
+                h = a.mT * inv[:, None]
+                L = torch.linalg.cholesky(torch.eye(h.size(1), device=h.device, dtype=h.dtype) + h @ a)
+                # Woodbury quadratic as a sum of squares at the posterior
+                # mode. Avoid subtracting two large, nearly equal quantities.
+                mode = torch.cholesky_solve(h @ r.unsqueeze(-1), L)
+                r = r - (a @ mode).squeeze(-1)
+                score = score + mode.square().sum((1, 2)) + 2*L.diagonal(dim1=-2, dim2=-1).log().sum(1)
+            score = score + (r.square()*inv).sum(1)
             return .5*(score/n + 1.8378770664093453).mean()
     return evaluate
 
@@ -299,21 +307,23 @@ class GlobalGaussian(nn.Module):
         m, v, Y = self._dist(self.sensor(h[:, -k:]), 32)
         y, seen = readings(b)
         with torch.autocast(device_type=z.device.type, enabled=False):
-            inv = seen.float()/v
-            r = (y - m).flatten(1).unsqueeze(-1)
-            f = Y.flatten(1, 2)
-            eye = torch.eye(self.rank, device=z.device)
+            inv = seen/v.double()
+            r = (y.double() - m.double()).flatten(1).unsqueeze(-1)
+            f = Y.double().flatten(1, 2)
+            eye = torch.eye(self.rank, device=z.device, dtype=f.dtype)
             wt = f.mT * inv.flatten(1).unsqueeze(1)
             prec = eye + wt @ f
             L = torch.linalg.cholesky(prec)
             rhs = wt @ r
             update = torch.cholesky_solve(rhs, L)
-            mean = u + (A.flatten(1, 2) @ update).view_as(u)
+            a = A.double().flatten(1, 2)
+            mean = (u + (a @ update).view_as(u)).to(u)
             # Banded latent dimension. Never materialize a Q-by-Q covariance.
-            basis = torch.linalg.solve_triangular(L, A.flatten(1, 2).mT, upper=False).mT
-            var = d + basis.square().sum(-1).view_as(u)
-            nll = ((r.squeeze(-1).square()*inv.flatten(1)).sum(1)
-                   - (rhs * update).sum((1, 2)) + (seen*v.log()).sum((1, 2))
+            basis = torch.linalg.solve_triangular(L, a.mT, upper=False).mT
+            var = (d + basis.square().sum(-1).view_as(u)).to(d)
+            residual = (r - f @ update).squeeze(-1)
+            nll = ((residual.square()*inv.flatten(1)).sum(1)
+                   + update.square().sum((1, 2)) + (seen*v.double().log()).sum((1, 2))
                    + 2*L.diagonal(dim1=-2, dim2=-1).log().sum(1))
             result = {"mean": mean, "var": var, "nll": _nll(b, mean, d, basis),
                       "aux": .05*(nll/seen.sum((1, 2)).clamp_min(1)).mean()}
@@ -324,7 +334,8 @@ class GlobalGaussian(nn.Module):
                 w = (w / w.sum((1, 2), keepdim=True).clamp_min(1e-8)).reshape(B, -1, 1)
                 risk = basis.mT @ (basis * w)
                 g = torch.linalg.solve_triangular(L, f.mT, upper=False).mT.view_as(Y)
-                g = g * (b["tm"][:, None].float()/v).sqrt()[..., None]
+                # Never differentiate sqrt(0) on padded history channels.
+                g = g * (b["tm"][:, None] * v.double().rsqrt())[..., None]
                 saved = torch.linalg.solve(eye + g.mT @ g, g.mT) @ g
-                result["gain"] = (saved * risk[:, None]).sum((-1, -2)).clamp_min(0)
+                result["gain"] = (saved * risk[:, None]).sum((-1, -2)).clamp_min(0).to(u)
             return result

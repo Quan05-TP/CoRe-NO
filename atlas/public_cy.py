@@ -80,7 +80,9 @@ def cylinder_cases(d,split,trajectory):
     downstream,lateral=(offsets/(2*radius)).T
     wake=(kind==0)&(downstream>=1)&(downstream<=6)&(np.abs(lateral)<=1.5)
     universe=np.flatnonzero(kind==0) if split=='train' else np.flatnonzero(wake)
-    if len(universe)<64:
+    # Training and validation sample 64 distinct queries. The test metric
+    # integrates every wake node, even when a mesh has fewer than 64.
+    if len(universe)<(1 if split=='test' else 64):
         raise ValueError('insufficient wake support')
     # Group by full geometry + inlet signature, to catch accidental overlap.
     identity=hashlib.sha256(d['mesh_pos'].tobytes()+velocity[:,inlet].tobytes()).hexdigest()
