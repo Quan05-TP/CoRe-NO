@@ -11,6 +11,11 @@ blocks on that lock until all original workers exit. An unsuccessful migration
 never publishes a partial NEW_OUT. A no-failure exit creates no new run.
 Resume an already published output with atlas.stream_run, no deferrals and
 the lane count recorded in NEW_OUT/stream_lock.json.
+
+Add --drained-restart-qpe to transfer a deliberately drained fit queue.
+Keep the prior DRAIN file in place. All QPE rows and ablations are restarted
+under the new solver; verified baseline fits are retained. Pending data can
+finish compiling independently before the new coordinator freezes the run.
 """
 from __future__ import annotations
 
@@ -80,7 +85,7 @@ def runtime(lanes):
                 lanes_per_gpu=lanes)
 
 
-def verify_locks(args, rows, tasks):
+def verify_locks(args, rows, tasks, drained=None):
     old = args.prior
     stamp = record(old,'stream_lock.json')
     code = inventory(args.prior_code)
@@ -99,13 +104,28 @@ def verify_locks(args, rows, tasks):
     require(not os.path.lexists(old/'imports.json'), 'foreign shard ledger')
     if deferred or os.path.lexists(old/'import_request.json'):
         require(stream_run.read(path(old,'import_request.json'))==[], 'shard imports unsupported')
-    require(record(old,'imported.json')=={'ledger':None}, 'prior imports not committed empty')
+    committed = os.path.lexists(old/'imported.json')
+    if drained is None or committed:
+        require(record(old,'imported.json')=={'ledger':None}, 'prior imports not committed empty')
+    if drained is not None:
+        expected_defer = [] if committed else deferred
+        require(drained['deferred']==expected_defer, 'deferred tasks changed')
+        require(not os.path.lexists(old/'lock.json') or committed,
+                'partial import transaction')
+        change['purpose'] = 'Restart all QPE and ablation rows with FP64 analytic solves'
     hashes = {}
     for task in tasks:
+        if drained is not None and not os.path.lexists(old/(task+'.pin')):
+            continue
         h = stream_run.verify_one(args.root,task)
         require(path(old,task+'.pin').read_text()==h, 'input pin '+task)
         hashes[task] = h
-    require(record(old,'lock.json')==dict(common,inputs=hashes), 'prior lock mismatch')
+    if drained is not None:
+        require({p.stem for p in old.glob('*.pin')}==hashes.keys(), 'unknown input pin')
+        require(drained['pending_inputs']==sorted(set(tasks)-hashes.keys()), 'pending input mismatch')
+        require(not committed or len(hashes)==len(tasks), 'missing committed inputs')
+    if drained is None or committed:
+        require(record(old,'lock.json')==dict(common,inputs=hashes), 'prior lock mismatch')
     fresh = dict(common,code=replacement,deferred=[])
     return stamp, fresh, hashes, change
 
@@ -120,12 +140,18 @@ def checked_ids(old, directory, suffix, allowed):
     return found
 
 
-def check_progress(old, rows, progress):
+def check_progress(old, rows, progress, drained=False):
     phase = progress.get('stage')
     require(phase in ('fit','score'), 'unknown phase')
-    require(not progress['active'] and not progress['draining'] and not progress['deferred']
-            and not progress['pending_inputs'] and not progress['input_errors']
-            and not progress['import_error'], 'source not settled')
+    if drained:
+        require(phase=='fit' and progress['active']=={} and progress['draining'] is True
+                and not progress['input_errors'] and not progress['import_error']
+                and os.path.lexists(old/'DRAIN'), 'source not drained')
+        path(old,'DRAIN')
+    else:
+        require(not progress['active'] and not progress['draining'] and not progress['deferred']
+                and not progress['pending_inputs'] and not progress['input_errors']
+                and not progress['import_error'], 'source not settled')
     all_ids = {r['id'] for r in rows}
     final_ids = {r['id'] for r in rows if r['stage']=='fit'}
     done = checked_ids(old,'done','.json',all_ids)
@@ -195,12 +221,36 @@ def carry(old, stage, rows, done):
 
 def stage_run(args, stage, rows, tasks, progress):
     old = args.prior
-    done = check_progress(old,rows,progress)
-    prior, fresh, hashes, change = verify_locks(args,rows,tasks)
+    drained = getattr(args,'drained_restart_qpe',False)
+    done = check_progress(old,rows,progress,drained)
+    prior, fresh, hashes, change = verify_locks(args,rows,tasks,progress if drained else None)
     require(progress['lanes_per_gpu']==(1 if progress['stage']=='score'
             else prior['runtime']['lanes_per_gpu']), 'concurrency conflict')
     for d in ('state','done','weights','scores','scored','failure'):
         (stage/d).mkdir()
+    extra = {}
+    if drained:
+        from .episodes import domains
+        excluded = {}
+        for row in rows:
+            key = row['id']
+            if key not in done and key not in progress['failed']:
+                continue
+            require(row['task'] not in progress['deferred'] and set(domains(row))<=hashes.keys(),
+                    'dispatched without verified data '+key)
+            require(stream_run.dependencies(row)<=done, 'unsettled dependency '+key)
+            if key in done and (row['model']=='QPE' or row['track']=='ablate'):
+                receipt = 'done/'+key+'.json'
+                item = record(old,receipt)
+                require(item.get('key')==key and item.get('smoke') is False,
+                        'wrong excluded receipt '+key)
+                h = run.digest(path(old,'weights/'+key+'.pt'))
+                require(item['sha256']==h, 'changed excluded weight '+key)
+                excluded[key] = dict(receipt=run.digest(path(old,receipt)),weight=h,
+                                     reason='restart entire QPE family under one solver')
+        done -= excluded.keys()
+        extra = dict(mode='drained-restart-qpe',excluded=excluded,
+                     pending_inputs=progress['pending_inputs'],prior_deferred=progress['deferred'])
     audit = carry(old,stage,rows,done)
     if progress['stage']=='score':
         # Regenerate from the copied files to validate the previous global
@@ -211,10 +261,14 @@ def stage_run(args, stage, rows, tasks, progress):
     for task,h in hashes.items():
         (stage/(task+'.pin')).write_text(h)
     write_json(stage/'stream_lock.json',fresh)
-    write_json(stage/'lock.json',dict({k:v for k,v in fresh.items() if k!='deferred'},inputs=hashes))
-    write_json(stage/'imported.json',{'ledger':None})
+    if len(hashes)==len(tasks):
+        write_json(stage/'lock.json',dict({k:v for k,v in fresh.items() if k!='deferred'},inputs=hashes))
+        write_json(stage/'imported.json',{'ledger':None})
     require(stream_run.restore(rows,stage)==done,'bad migration')
     provenance = ['stream_lock.json','lock.json','stream_progress.json','imported.json']
+    if drained:
+        provenance += ['DRAIN','import_request.json']+[t+'.pin' for t in hashes]
+        provenance = [name for name in provenance if os.path.lexists(old/name)]
     if progress['stage']=='score':
         provenance.append('freeze.json')
     source = {f:run.digest(path(old,f)) for f in provenance}
@@ -222,7 +276,7 @@ def stage_run(args, stage, rows, tasks, progress):
     write_json(stage/'migration.json',dict(version=1,created=time.time(),prior_lock=prior,
                new_lock=fresh,source_digests=source,transition=change,inputs=hashes,
                failed=failures,stage=progress['stage'],copied=audit,scores_copied=0,
-               optimizer_states_copied=0))
+               optimizer_states_copied=0,**extra))
     return fresh['runtime']['lanes_per_gpu']
 
 
@@ -262,6 +316,8 @@ def main():
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--qpe-before',required=True)
     parser.add_argument('--qpe-after',required=True)
+    parser.add_argument('--drained-restart-qpe',action='store_true',
+                        help='require a drained fit queue and re-fit all QPE and ablation rows')
     parser.add_argument('--poll-seconds',type=float,default=10)
     parser.add_argument('--idle-minutes',type=float,default=1440)
     args = parser.parse_args()
