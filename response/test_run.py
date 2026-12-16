@@ -88,7 +88,7 @@ class ResponseChecks(unittest.TestCase):
 
     def test_plan(self):
         jobs=verify(plan('cluster'))
-        self.assertEqual(len(jobs),630)
+        self.assertEqual(len(jobs),660)
         for j in jobs:
             if j['track']=='transfer':
                 self.assertFalse(set(j['targets'])&set(j['domains']))
@@ -108,11 +108,12 @@ class ResponseChecks(unittest.TestCase):
             rows=[row('AR',m,7,**opts) for m in ('Response','TNP')]
             rows += [row('HX',m,7,'transfer',domains=['AR'],targets=['HX'],**opts)
                      for m in ('Response','Unpaired','PairAttention')]
-            rows += [row('HX','DriverRidge',7,'transfer',domains=['AR'],targets=['HX'],
-                         seconds=120,batch_size=2,val_cases=1,checks=1)]
+            rows += [row('HX',m,7,'transfer',domains=['AR'],targets=['HX'],
+                         seconds=120,batch_size=2,val_cases=1,checks=1)
+                     for m in ('DriverRidge','DriverPRESS')]
             args=SimpleNamespace(root=root,out=out,gpus=0,node=0,nodes=1)
             execute(args,dict(version=1,evaluation='frozen',rows=rows))
-            self.assertEqual(len(json.loads((out/'freeze.json').read_text())['weights']),6)
+            self.assertEqual(len(json.loads((out/'freeze.json').read_text())['weights']),7)
             self.assertTrue((out/'report'/'comparisons.csv').is_file())
             self.assertTrue((out/'finished.json').is_file())
             with self.assertRaises(FileExistsError):

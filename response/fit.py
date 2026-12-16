@@ -17,9 +17,9 @@ VARIANTS = {"Response", "Direct", "Unpaired", "NoInnovation", "PairTNP"}
 def build_model(row, streams, device):
     """Recreate both trainable weights and any source-only anchor statistics."""
     task = row["task"]
-    if row['model']=='DriverRidge':
+    if row['model'] in ('DriverRidge','DriverPRESS'):
         from .model import DriverRidge
-        return DriverRidge().to(device)
+        return DriverRidge(press=row['model']=='DriverPRESS').to(device)
     if row["model"] in VARIANTS:
         from .model import ResponseOperator
         model = ResponseOperator(variant=row["model"]).to(device)

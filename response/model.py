@@ -106,11 +106,16 @@ def pair_residual(weights, q, ref_q, ref_w, residual, bandwidth=.12):
 
 class DriverRidge(nn.Module):
     """Closed-form control using only observable moments and reference fields."""
+    def __init__(self, press=False):
+        super().__init__()
+        self.press = press
+
     def forward(self, b):
         if b.get('support') is None:
             return {'mean':b['q'].new_zeros((*b['q'].shape[:2],4))}
         sb, labels, _ = b['support']
-        return {'mean':pair_residual(driver_weights(b,sb), b['q'],sb['q'],sb['w'],labels)}
+        alpha = driver_weights(b,sb,True)[0] if self.press else driver_weights(b,sb)
+        return {'mean':pair_residual(alpha, b['q'],sb['q'],sb['w'],labels)}
 
 
 class ResponseOperator(nn.Module):

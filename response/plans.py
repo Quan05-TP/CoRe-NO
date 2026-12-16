@@ -28,8 +28,8 @@ def suite(which):
                            ('LDC',['Response','TNP']), ('Lake',['Response','LakeDirect'])]:
             for arm in arms:
                 yield row(task,arm,13,budget='time',seconds=25,checks=3,val_cases=64)
-        for arm in ('Response','PairAttention','Unpaired','DriverRidge'):
-            if arm=='DriverRidge':
+        for arm in ('Response','PairAttention','Unpaired','DriverRidge','DriverPRESS'):
+            if arm in ('DriverRidge','DriverPRESS'):
                 yield row('HX',arm,13,'transfer','time',seconds=360,checks=1,
                           domains=['LDC','AR'],targets=['HX'],val_cases=16,batch_size=4)
                 continue
@@ -54,7 +54,7 @@ def suite(which):
         for arm in ('Response','TNP','GlobalGaussian','GINO','Direct'):
             yield row('public6',arm,seed,'joint',seconds=1500,domains=PUBLIC,targets=PUBLIC)
         for t in PUBLIC:
-            for a in ('Response','Unpaired','PairAttention','Direct','TNP','GlobalGaussian','DriverRidge'):
+            for a in ('Response','Unpaired','PairAttention','Direct','TNP','GlobalGaussian','DriverRidge','DriverPRESS'):
                 yield row(t,a,seed,'transfer',seconds=1200,batch_size=6,
                           domains=[s for s in PUBLIC if s!=t],targets=[t],val_cases=48)
         for t in ('AR','CY','HX','LDC'):
