@@ -178,7 +178,7 @@ def paired(values,boot,names,tag):
 
 
 def _arm_summary(task,arm,rows):
-    neural = arm not in STATIC
+    neural = arm not in STATIC and any(r['params'] for r in rows)
     matched = [r for r in rows if r.get('matched_errors') is not None]
     complete = neural and len(matched)==len(rows)
     def average(key):

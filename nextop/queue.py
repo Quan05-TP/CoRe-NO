@@ -48,11 +48,15 @@ def plan(args):
     from atlas import train,episodes,baseline_operators
     from zero423 import baselines
     src=Path(__file__).parent
-    code={p+'.py':sha(src/(p+'.py')) for p in ('data','synthetic','runner','response','kernel','queue')}
+    code={p+'.py':sha(src/(p+'.py')) for p in ('data','synthetic','runner','response','kernel','queue',
+                                                'lift','mesh','propagate')}
+    priors=('__init__','geometry_response','shared_center','continuation','hxldc_operator',
+            'patches','external','kernel')
+    prior_files={p+'.py':sha(src.parent/'fieldcv'/(p+'.py')) for p in priors}
     for m in (train,episodes,baseline_operators,baselines):
         code[m.__name__]=sha(Path(m.__file__))
     spec={k:v for k,v in vars(args).items() if k not in ('root','out','slot')}
-    spec.update(code=code,torch=str(torch.__version__),cuda=torch.version.cuda,
+    spec.update(code=code,priors=prior_files,torch=str(torch.__version__),cuda=torch.version.cuda,
                 gpu=torch.cuda.get_device_name(),split='val',data_seed=data.DATA_SEED)
     return spec
 

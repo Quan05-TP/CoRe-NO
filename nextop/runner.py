@@ -16,8 +16,12 @@ from atlas.train import error, seed_all
 from . import data, response
 
 MODELS=('Response','Free','Direct','InSample')
-CONTROLS=('DeepONet','FNO','CNO','GINO','Transolver','GlobalGaussian','TNP')
-ARMS=(*MODELS,'Base','Kernel',*CONTROLS)
+CONTROLS=('DeepONet','FNO','CNO','GINO','Transolver','GlobalGaussian','TNP',
+          'MIMONet','LearnedCondensation')
+LIFTS=('Lift','JointLift','RawLift','Conditional','DualConditional','LinearConditional',
+       'SharedJoint','SignLift')
+PROPAGATORS=('Propagate','JointModes','NoTrend','ModeOnly','MeshDual','MeshLinear','NoMesh')
+ARMS=(*MODELS,'Base','Kernel',*CONTROLS,*LIFTS,*PROPAGATORS)
 DEFAULT=('Response','Free','Direct','InSample','Base','Kernel','DeepONet','FNO',
          'GINO','GlobalGaussian','Transolver')
 clock=time.perf_counter
@@ -48,6 +52,7 @@ class Fit(nn.Module):
     def __init__(self,train,arm):
         super().__init__()
         self.arm=arm
+        self.mesh=False
         if arm in (*MODELS,'Base'):
             self.ref=response.Reference(train)
             if arm in MODELS:
@@ -55,6 +60,27 @@ class Fit(nn.Module):
         elif arm=='Kernel':
             from .kernel import Kernel
             self.model=Kernel(train)
+        elif arm in PROPAGATORS:
+            from .propagate import WavePacket,Propagator
+            from .mesh import Mesh,applicable
+            self.mesh=(arm!='NoMesh' and applicable(train))
+            if self.mesh:
+                mode={'MeshDual':'dual','MeshLinear':'linear'}.get(arm,'geometry')
+                self.model=Mesh(train,mode)
+            else:
+                self.coordinates=WavePacket(train)
+                self.model=Propagator(arm,enabled=self.coordinates.enabled)
+        elif arm in LIFTS:
+            from .lift import Coordinates, Lift
+            if arm.endswith('Conditional') or arm=='SharedJoint':
+                from .mesh import applicable, Mesh
+                self.mesh=applicable(train)
+            if self.mesh:
+                self.model=Mesh(train,{'Conditional':'geometry','SharedJoint':'geometry','DualConditional':'dual',
+                                       'LinearConditional':'linear'}[arm])
+            else:
+                self.coordinates=Coordinates(train,force_all=arm=='RawLift',signed_only=arm=='SignLift')
+                self.model=Lift(arm)
         elif arm in CONTROLS:
             self.model=baselines.build(arm,None)
             mu,sd=response.scale_fit(train['x'][...,2:],train['xm'],(0,1))
@@ -67,6 +93,8 @@ class Fit(nn.Module):
         response.valid_inputs(d)
         if self.arm in (*MODELS,'Base'):
             return packet(self.ref,d)
+        if self.arm in LIFTS or self.arm in PROPAGATORS:
+            return d if self.mesh else self.coordinates(d)
         if self.arm=='Kernel':
             return d
         x=d['x']
@@ -174,6 +202,8 @@ def run(train,val,task,arm,seed,seconds,batch=16,matched=200,max_steps=None):
             for k,p in model.named_parameters():
                 p.data=snapshot[k]
     result=dict(task=task,arm=arm,seed=seed,steps=step,seconds=elapsed,setup=setup,
+                mesh=model.mesh,signed=(model.coordinates.signed.tolist()
+                                        if hasattr(model,'coordinates') else None),
                 cap=seconds,batch=batch,matched_steps=matched,
                 matched_seconds=prefix_time if snapshot is not None else None,
                 params=sum(p.numel() for p in params),inference=cost,
