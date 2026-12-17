@@ -21,7 +21,8 @@ import numpy as np
 COHORTS = dict(public=('AR','CY','LDC','HX','EL','PO'),lake=('Lake',),
                twins=('Darcy','Transport'),synthetic=('Coated','Pulse'))
 COHORT = {t:group for group,tasks in COHORTS.items() for t in tasks}
-STATIC = ('Base','Kernel')
+STATIC = ('Base','Kernel','Variational','WeakModes','FlowPotential','FlowRidge',
+          'Continuity','ContinuityPRESS','NoFlux')
 MATCHED = 200
 
 

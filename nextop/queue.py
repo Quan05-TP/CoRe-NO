@@ -1,6 +1,6 @@
 """Linux multi-host runner. Use one process per visible GPU with shared storage.
 
-A nonblocking file lock assigns one model at a time. Each worker keeps its
+Exactly eight disjoint static shards assign each model once. Each worker keeps its
 last task in memory. No gradient accumulation or other compute jobs share
 the assigned device. Queue metadata and artifacts live outside the dataset.
 """
@@ -45,15 +45,16 @@ def locked(p,wait=False):
 
 
 def plan(args):
-    from atlas import train,episodes,baseline_operators
+    from atlas import train,episodes,baseline_operators,qpe,baseline_experts
     from zero423 import baselines
     src=Path(__file__).parent
     code={p+'.py':sha(src/(p+'.py')) for p in ('data','synthetic','runner','response','kernel','queue',
-                                                'lift','mesh','propagate')}
+                                                'lift','mesh','propagate','experts','variational',
+                                                'continuity','flow')}
     priors=('__init__','geometry_response','shared_center','continuation','hxldc_operator',
             'patches','external','kernel')
     prior_files={p+'.py':sha(src.parent/'fieldcv'/(p+'.py')) for p in priors}
-    for m in (train,episodes,baseline_operators,baselines):
+    for m in (train,episodes,baseline_operators,baselines,qpe,baseline_experts):
         code[m.__name__]=sha(Path(m.__file__))
     spec={k:v for k,v in vars(args).items() if k not in ('root','out','slot')}
     spec.update(code=code,priors=prior_files,torch=str(torch.__version__),cuda=torch.version.cuda,
@@ -77,7 +78,7 @@ def warmup(device):
 
 
 def worker(args):
-    assert torch.cuda.device_count()==1
+    assert torch.cuda.device_count()==1 and 0<=args.slot<8
     device=torch.device('cuda')
     root=Path(args.out)
     for folder in ('locks','failure','worker','panel'):
@@ -104,7 +105,7 @@ def worker(args):
     active=None
     while True:
         claimed=False
-        for task,arm,seed,key in jobs:
+        for task,arm,seed,key in jobs[args.slot::8]:
             receipt=root/(key+'.json')
             error=root/'failure'/(key+'.json')
             if receipt.exists() or error.exists():
@@ -143,6 +144,15 @@ def worker(args):
         if not claimed:
             break
     status('drained')
+    if args.slot != 0:
+        return
+    deadline=time.time()+3600
+    while not all((root/(k+'.json')).exists() for *_,k in jobs):
+        if list((root/'failure').glob('*.json')):
+            raise RuntimeError('incomplete queue, see failure directory')
+        if time.time()>deadline:
+            raise RuntimeError('missing shard')
+        time.sleep(3)
     with locked(root/'finish.lock',True):
         if not (root/'complete.json').exists() and all((root/(k+'.json')).exists() for *_,k in jobs):
             hashes={k:sha(root/(k+'.json')) for *_,k in jobs}

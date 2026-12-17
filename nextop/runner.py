@@ -21,7 +21,13 @@ CONTROLS=('DeepONet','FNO','CNO','GINO','Transolver','GlobalGaussian','TNP',
 LIFTS=('Lift','JointLift','RawLift','Conditional','DualConditional','LinearConditional',
        'SharedJoint','SignLift')
 PROPAGATORS=('Propagate','JointModes','NoTrend','ModeOnly','MeshDual','MeshLinear','NoMesh')
-ARMS=(*MODELS,'Base','Kernel',*CONTROLS,*LIFTS,*PROPAGATORS)
+SPECIAL=('ReflectionDirect','IDWRidge','RotationDirect','PanelDirect','PressureGF',
+         'MGN_history','XRIGNO','XGAOT')
+TRACES=('Continuity','ContinuityPRESS','NoFlux')
+FLOWS=('Flow','FlowRidge','FlowStraight','FlowPotential')
+WEAK=('Variational','WeakModes')
+PREVIOUS=('QPE','NoCompression')
+ARMS=(*MODELS,'Base','Kernel',*CONTROLS,*LIFTS,*PROPAGATORS,*SPECIAL,*TRACES,*FLOWS,*WEAK,*PREVIOUS)
 DEFAULT=('Response','Free','Direct','InSample','Base','Kernel','DeepONet','FNO',
          'GINO','GlobalGaussian','Transolver')
 clock=time.perf_counter
@@ -60,6 +66,22 @@ class Fit(nn.Module):
         elif arm=='Kernel':
             from .kernel import Kernel
             self.model=Kernel(train)
+        elif arm in SPECIAL:
+            from . import experts
+            self.expert=experts.build(train,arm)
+        elif arm in PREVIOUS:
+            from atlas.qpe import QPE
+            self.model=QPE(variant=arm)
+        elif arm in TRACES:
+            from .continuity import Continuity
+            self.mesh=True
+            self.model=Continuity(train,arm)
+        elif arm in FLOWS:
+            from .flow import Flow
+            self.model=Flow(train,arm)
+        elif arm in WEAK:
+            from .variational import Variational
+            self.model=Variational(train,order=12 if arm=='WeakModes' else 0)
         elif arm in PROPAGATORS:
             from .propagate import WavePacket,Propagator
             from .mesh import Mesh,applicable
@@ -95,8 +117,12 @@ class Fit(nn.Module):
             return packet(self.ref,d)
         if self.arm in LIFTS or self.arm in PROPAGATORS:
             return d if self.mesh else self.coordinates(d)
-        if self.arm=='Kernel':
+        if self.arm in ('Kernel',*WEAK,*TRACES,*PREVIOUS):
             return d
+        if self.arm in FLOWS:
+            return self.model.encode(d)
+        if self.arm in SPECIAL:
+            return self.expert.encode(d)
         x=d['x']
         v=((x[...,2:]-self.mu)/self.sd).clamp(-8,8)
         return dict(d,x=torch.cat((x[...,:2],v),-1).masked_fill(~d['xm'][...,None],0.))
@@ -112,8 +138,10 @@ class Fit(nn.Module):
             raise ValueError('labels passed to model')
         if self.arm=='Base':
             return {'mean':d['base']}
-        if self.arm in CONTROLS:
+        if self.arm in (*CONTROLS,*PREVIOUS):
             return self.model(dict(d,acquisition=False))
+        if self.arm in SPECIAL:
+            return self.expert(d)
         return {'mean':self.model(d)}
 
 
@@ -142,6 +170,10 @@ def score(pred,d):
 
 
 def run(train,val,task,arm,seed,seconds,batch=16,matched=200,max_steps=None):
+    if arm in SPECIAL:
+        from .experts import EXPERTS
+        if arm not in EXPERTS[task]:
+            raise ValueError('wrong system for expert')
     device=train['x'].device
     if device.type=='cuda':
         torch.cuda.empty_cache()
