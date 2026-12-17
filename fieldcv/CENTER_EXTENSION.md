@@ -46,4 +46,21 @@ python -B -m fieldcv.cavity_audit --root "$ROOT" --out "$OUT/cavity"
 python -B -m fieldcv.hx_swirl_run --root "$ROOT" --out "$OUT/swirl/audit"
 python -B -m fieldcv.hx_swirl_report --root "$ROOT" --out "$OUT/swirl"
 python -B -m fieldcv.shared_center_run --root "$ROOT" --out "$OUT/shared"
+python -B -m fieldcv.shared_center_report --root "$ROOT" --out "$OUT/shared"
+python -B -m fieldcv.shared_center_report --root "$ROOT" --out "$OUT/shared" --timing
+python -B -m fieldcv.shared_center_adaptive --root "$ROOT" --out "$OUT/shared"
+~~~
+
+## Stronger kernel control and final merge
+
+After the 12 development panels showed that adaptive regression could close the LDC gap with the same priors, we added three separate controls before Atlas scoring. The comparison of interest is the shared predictor versus history_inner_lift. The latter uses the lag feature, inner weighting and inferred radial powers with a 60-candidate adaptive regressor. History_stretch_inner uses the same driver and weighting with the stretch bank alone. These controls have a separate lock and do not change either earlier plan. Their SHA-256 is `9ffc5136377213f0355450b7392ef6bc8903bf4810add4c55454dcde749fd905`.
+
+On a fresh checkout, seal these controls after the first two plans and before either scoring run. The GPU scoring command runs separately at the shared Linux root once the 160 additional checkpoints are frozen and the entire Atlas archive has passed review. It validates the archive, hashes each prediction before decoding labels and writes the full ordered loss arrays and a manifest. Bring both files in `center16b/score` to the reporting machine. The local merge checks group identity, seed order, receipt hashes, the two GPU budgets and the formal audit digest.
+
+~~~sh
+python -B -m fieldcv.center_control seal --root "$ROOT"
+HASH=9ffc5136377213f0355450b7392ef6bc8903bf4810add4c55454dcde749fd905
+python -B -m fieldcv.center_control score --root "$ROOT" --sha256 "$HASH" --atlas-run run_gg --audit review/audit.json
+CUDA_VISIBLE_DEVICES="$GPU" python -B -u center16b_code/center_gpu_score.py --out center16b
+python -B -m fieldcv.center_compare --gpu center16b/score --out combined
 ~~~
