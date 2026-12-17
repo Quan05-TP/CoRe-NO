@@ -1,6 +1,6 @@
 # Reconstructing response fields with a permanent spatial gap
 
-This is a development experiment. Its real-data loader only accepts training and validation files. The official Atlas test protocol, previously chosen training budgets, and score receipts remain separate. A task label selects a data adapter. The predictive modules only receive tensors.
+The development data loader accepts only training and validation files. Post-freeze replay uses separate, explicit scoring modules. See [the complete comparison](RESULTS.md) and [mechanism assumptions](MECHANISMS.md). The official Atlas test protocol, previously chosen training budgets, and score receipts remain separate. A task label selects a data adapter. The predictive modules only receive tensors.
 
 ## Evidence and protocol
 
@@ -15,12 +15,20 @@ python -B -m unittest nextop.test_data nextop.test_response nextop.test_kernel n
 python -B -m nextop.runner --root "$DATA" --out "$OUT" --seeds 13 29 47 --save-weights
 ```
 
-For a Linux cluster with a shared filesystem supporting flock, launch one process per dedicated GPU. Each process needs a unique slot and exactly one visible device. Use identical settings and source files across hosts.
+For a Linux cluster with shared storage, launch exactly eight processes with disjoint slots 0 through 7, one per dedicated GPU. The static partition prevents duplicate fitting even with host-local locks. Each process needs a unique slot and exactly one visible device. Use identical settings and source files across hosts.
 
 ```sh
 CUDA_VISIBLE_DEVICES="$DEVICE" python -B -m nextop.queue --root "$DATA" --out "$OUT" --slot "$SLOT" --save-weights
 python -B -m nextop.audit --run "$OUT" --out "$REPORT" --tasks HX LDC PO CY EL AR Coated Pulse Transport Darcy Lake --controls Free Direct InSample Base Kernel DeepONet FNO GINO GlobalGaussian Transolver --seeds 13 29 47
 ```
+
+To repeat the full 705-fit design on the current checkout, use the following command once per device. Export the same absolute DATA, NEXTOP_CENTER_ROOT and fresh OUT on each host. The source tree must remain unchanged. Prepare the public, Lake and twins views using the [Atlas protocol](../atlas/README.md). Lake requires private data. Keep test access restricted to the evaluation stage. Use a dedicated output folder outside the repository. The wrapper invokes both training and scoring and requires access to both at their respective stages.
+
+```sh
+CUDA_VISIBLE_DEVICES="$DEVICE" SLOT="$SLOT" bash nextop/reproduce.sh
+```
+
+The consolidated launcher implements the stage commands used on the cluster. It uses the current checkout throughout. The original execution had three versioned source trees, separate launchers and explicit digest checks. Save the produced digests independently. For an independent public comparison, use previously unseen objects. Replaying the existing splits remains retrospective.
 
 The default pilot has 363 fits. Wall time starts before model construction and includes analytic solves and training-feature preparation. Data materialization and final inference are separate. Timed methods check the synchronized clock in blocks of four updates, so use the actual elapsed seconds. The 200-update snapshot shares initial step sizes and object indices, but may be absent for slower models. Compare analytic methods at their measured cost. Neither wall time nor update count equates FLOPs or inference cost. All seeds use one panel, so the three deterministic kernel repeats do not add independent statistical evidence.
 
