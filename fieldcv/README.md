@@ -1,5 +1,7 @@
 # Cross-system field reconstruction on development splits
 
+See [the paired contiguous-block experiments](BLOCKS.md) for the latest study.
+
 See [spatial holdouts and the compute audit](SPATIAL.md) for the multiscale experiments.
 
 This local extension is independent of the running Atlas and Response studies. It needs NumPy and SciPy. The optional frozen-checkpoint diagnostic also uses the original response package and PyTorch. Invoke modules from the repository root. DATA contains HX, LDC, AR and Lake. PO_ROOT contains a PO directory. All experiments read train and val only.
