@@ -1,0 +1,12 @@
+{
+  "bank": "46981485f3398ceba1a931044d21fee2977d8160d1dbede349258579822be89b",
+  "methods": "Post-score per-trajectory label oracles except Trace. No model selection.",
+  "outputs": {
+    "span.csv": "b71ef2dfed005c86f357c3df74399492ba84763197b07401852c89b05d58402e",
+    "span_detail.csv": "b4419d4bb343d61b1d2667ee11fe557ab7b58422ad1c2e4fba1a62677197cb2c"
+  },
+  "public_manifest": "4bb81d1dc210b777c3d916c1af97b4f578de3eb86aac89b0db320b0ce618e02e",
+  "scipy": "1.13.1",
+  "scored_sha256": "acde33060dbc5a02249f1b078540d6c461ea3eda91958e93da1d4132f96b307f",
+  "seal": "43634979b89364c25a620f93b07fbb2c791cdeb0518770e348df54f89a6fca70"
+}
