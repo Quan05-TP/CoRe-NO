@@ -10,7 +10,7 @@ import torch
 from torch import nn
 
 ARMS=("Shared","Anchor","Second","Third","Fourth","Fifth","Sixth","Ridge","Kernel","Direct","Residual","Tether","NoGate","Scalar")
-NEURAL=ARMS[5:]+("Shared",)
+NEURAL=("Direct","Residual","Tether","NoGate","Scalar","Shared")
 
 
 def packet(data, device):
