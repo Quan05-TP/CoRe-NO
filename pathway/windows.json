@@ -1,0 +1,74 @@
+[
+  {
+    "field": "t0_fields/pressure",
+    "frames": [
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "public_sha": "bf76c28171e41cfde7088ca071b75cb89a67cc6684420aadcc7966a1e64f3b5e",
+    "raw_sha": "614a026da265aac1847015b752a958a6cdd78aa21537750e053020ee86b8dd1a",
+    "revision": "8df383a3223f40f7ce66fe77b4ff4d7006dbc272",
+    "source_sha": "cc98c9f2ef8b6a4dde8d7ea365d7b2b9f11877f3237840b2c4079850e7366098",
+    "task": "Maze",
+    "test_partition": "official test"
+  },
+  {
+    "field": "t0_fields/pressure",
+    "frames": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "public_sha": "bb587e38428fe94b86893faa3022f678fe0bd278b85be1599ed96173c7bf2f91",
+    "raw_sha": "cc8a3b3eaea925812c2d96f062f3ecc03d7e5f8abfc62c6e17129024cde70d6b",
+    "revision": "c17cd1d16fd351594ccea628e575650b404c4a91",
+    "source_sha": "23061a64ebf99bce02157b56746faf2b38216d055cf97e9d2fd43deb3776222a",
+    "task": "Acoustic",
+    "test_partition": "custom holdout from official train (64)"
+  },
+  {
+    "field": "pressure",
+    "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "public_sha": "e3dafa9f1a2e7ef5b67db4807c16e99b732bd36c52ab1917b310112cb29b2167",
+    "raw_sha": "6d349f6d949eb87e704a1b91f65e7e5b81220a64afb3d14008023660745ef38f",
+    "revision": null,
+    "source_sha": "e1045d04baed998cb68b2808fd1202aaf63b9be588aab9c7bb03ac16fd9798cc",
+    "task": "CFD",
+    "test_partition": "custom holdout from official train (64)"
+  },
+  {
+    "field": "t0_fields/buoyancy",
+    "frames": [
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102
+    ],
+    "public_sha": "f8d450b4151c6476a4edc7df77bf987748966f9c1de0405c8d1845105848b93e",
+    "raw_sha": "620e3dd50b3197b7f0d8ea24b75cd38c3cdd1988bac0a97bcb689ef1d661b655",
+    "revision": "10e143ebedae8a9b1c699b95d5b1eb8feaae09b5",
+    "source_sha": "bbf5211d17a436574c3406dd9950cea111ebf3c297f9b83591564c842f0f4e82",
+    "task": "RB",
+    "test_partition": "custom holdout from official valid (7), official train (57)"
+  }
+]
