@@ -4,8 +4,8 @@ python -B -m ident.ambiguity CACHE --out OUT
 
 CACHE may be a panels root or one of its dense/sparse folders. Distances
 are RMS across measured cells (outside) and across all withheld cells
-(inside), in units of the training center anomaly scale. Multiply either
-distance by scale for the corresponding difference in physical units.
+(inside), in units of the training center anomaly scale. Multiply exterior distances by xscale and interior distances by scale
+for physical units. The two scales differ on the cross-response probes.
 
 For two possible fields i,j let d_x,d_y denote those distances. At any
 exterior RMS noise budget eps >= d_x/2 the same measurement (x_i+x_j)/2
@@ -28,7 +28,7 @@ import re
 
 import numpy as np
 
-from . import panels
+from . import panels, crossfield
 
 
 EPS = (0., .01, .025, .05, .1, .2, .3, .5, .75, 1.)
@@ -113,11 +113,22 @@ def _statistics(draws, metrics, base, epsilon=None):
 
 
 def analyze(folder, task, repeats=2000, seed=7421, eps=EPS):
-    if task not in panels.TASKS or repeats < 1 or not all(np.isfinite(e) and e >= 0 for e in eps):
+    if task not in (*panels.TASKS, *crossfield.TASKS) or repeats < 1 or not all(np.isfinite(e) and e >= 0 for e in eps):
         raise ValueError("invalid task, repetitions or noise radii")
     (train, val), layout, scale, pins = _load(Path(folder), task)
     climate = task in panels.CLIMATE
-    base = dict(task=task, layout=layout, scale=scale)
+    xscale = scale
+    if task in crossfield.TASKS:
+        receipt = Path(folder).parent/(task+".source.json")
+        info = json.loads(receipt.read_bytes())
+        if info["task"] != task or info["y_scale"] != scale:
+            raise ValueError("cross-response scales mismatch")
+        for split in ("train","val"):
+            if info["splits"][split]["panels"][layout] != pins[f"{task}.{split}.npz"]:
+                raise ValueError("cross-response input mismatch")
+        xscale = info["x_scales"][layout]
+        pins[receipt.name] = panels.digest(receipt)
+    base = dict(task=task, layout=layout, scale=scale, xscale=xscale)
     vx, vy, vg, years = val
     draws = list(_draws(years, climate, seed, repeats))
     stats, pairs, bounds = [], [], []
@@ -132,7 +143,7 @@ def analyze(folder, task, repeats=2000, seed=7421, eps=EPS):
             return dict(base, kind=kind, epsilon=e, query=str(vg[i]), ref_split=ref_split,
                         reference=str(g[j]), exterior_rms=float(dx[i, j]),
                         center_rms=float(dy[i, j]), required_noise=float(dx[i, j]/2),
-                        radius=float(dy[i, j]/2), physical_noise=float(scale*dx[i, j]/2),
+                        radius=float(dy[i, j]/2), physical_noise=float(xscale*dx[i, j]/2),
                         physical_radius=float(scale*dy[i, j]/2))
 
         ids = np.arange(len(vg))
@@ -157,7 +168,7 @@ def analyze(folder, task, repeats=2000, seed=7421, eps=EPS):
                 pairs.extend(pair(i, best[i], "max_radius", e) for i in ids[hit])
                 stats.extend(_statistics(draws, dict(coverage=hit.astype(float),
                                                      radius_zero_if_unmatched=r), base, e))
-            record = dict(base, ref_split=ref_split, epsilon=e, physical_epsilon=scale*e,
+            record = dict(base, ref_split=ref_split, epsilon=e, physical_epsilon=xscale*e,
                           queries=len(vg), matched=int(hit.sum()), radius=0., physical_radius=0.,
                           admissible_pairs=int(feasible.sum())//(2 if ref_split == "val" else 1))
             if hit.any():
@@ -213,7 +224,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache", type=Path)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--tasks", nargs="+", choices=panels.TASKS)
+    p.add_argument("--tasks", nargs="+", choices=(*panels.TASKS, *crossfield.TASKS))
     p.add_argument("--repeats", type=int, default=2000)
     p.add_argument("--seed", type=int, default=7421)
     print(json.dumps(run(**vars(p.parse_args())), indent=2))

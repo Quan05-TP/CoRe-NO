@@ -14,6 +14,7 @@ prepare_data() {
     py pure "$base/external" "$base/pure"
     py crossfield "$base/external" "$base/cross"
     py ambiguity "$base/idData" --out "$base/ambiguity"
+    py ambiguity "$base/cross" --out "$base/ambiguityX" --tasks RBv WaveNext FlowNext
 }
 slot_worker() {
     local slot=$1
@@ -61,8 +62,10 @@ score_all() {
             hash=$(awk -v key="${kind}_${layout}/frozen.json" '$2==key {print $1}' "$base/commitments.sha256")
             py finalize evaluate "$base" "$kind" "$layout" --digest "$hash"
             py stress "$base/${kind}_${layout}"
+            py parameters "$base/${kind}_${layout}"
         done
     done
+    py digest "$base" "$base/summary"
 }
 case "$mode" in
     prepare) prepare_data ;;
