@@ -1,0 +1,84 @@
+{
+  "archive_sha256": "d8240b163faca9d16d5e7dd926dc81b7bdb6ecf0f2c70a447e0a33a31439fba3",
+  "arrays_in_archive": false,
+  "device": "NVIDIA A800 80GB PCIe",
+  "fits": 240,
+  "matrix_sha256": "17ec93a8daaffeb5da8ed2cfb87ea804144b27efc64f851622e26c5d1cb86ffe",
+  "slots": 8,
+  "suites": {
+    "steps": {
+      "device_records": 168,
+      "predictions": 552,
+      "seal": "fae90c35875d085a32186528d6b464c57a2ce00b75d3def014e7613ea6c0885d",
+      "updates": {
+        "ConvGRU": [
+          512,
+          512
+        ],
+        "FNO": [
+          512,
+          512
+        ],
+        "Set": [
+          512,
+          512
+        ],
+        "UNet": [
+          512,
+          512
+        ],
+        "Wave": [
+          512,
+          512
+        ]
+      }
+    },
+    "time": {
+      "device_records": 168,
+      "predictions": 552,
+      "seal": "89b84de0db3eb06662ccc8db875b013619246d6381e157cdf9fccd6778ce37d2",
+      "updates": {
+        "ConvGRU": [
+          1024,
+          1040
+        ],
+        "FNO": [
+          2736,
+          2752
+        ],
+        "Set": [
+          1728,
+          1728
+        ],
+        "UNet": [
+          1888,
+          1920
+        ],
+        "Wave": [
+          1744,
+          1744
+        ]
+      }
+    }
+  },
+  "tables": {
+    "steps/report/Modes/detail.csv": "5eb3f7a12d492fabb78ef866ff7c31b716580b2052a771564aea0756ed48a1cc",
+    "steps/report/Modes/fixed.csv": "753a4a45e88738ab770c92ae63a01c07c9d75242fbfd805b88b77611613598a8",
+    "steps/report/Modes/summary.csv": "6bfaa416d46ebbcc52909d8ce8500fd825c1f42be4ee671fcfceb58a27a32123",
+    "steps/report/Shrink/detail.csv": "880df4bfd2c0d4f1fcfd51a7f7f6f431cbfed9adc1e26aa914114ce3b610e814",
+    "steps/report/Shrink/fixed.csv": "be8e98a726c488c523b33ee0a854c3ae871e8cd8ec9567a4ea97ad65c64abde9",
+    "steps/report/Shrink/summary.csv": "2c6cf2cee8d96d67001ee7914568156ce5ebbbdab965f574434dc024ecd1d747",
+    "steps/report/Wave/detail.csv": "8f09888e215d807a9962a4b29f604b003e33f1dd31dfb941e63c82ebc198185a",
+    "steps/report/Wave/fixed.csv": "259bfb0ec07236a212c79bcb6dd86d6d5b33dd40b49b08ecf359247ffbb91382",
+    "steps/report/Wave/summary.csv": "46399c97d48bcfd99e5d589aa17c68898f0c0fd17ace49a09b68299d9eef49d2",
+    "time/report/Modes/detail.csv": "26695699cef4c5a37c0688e7eb97dbc06ab85c11020c0e0507b3e1fdece7a934",
+    "time/report/Modes/fixed.csv": "551df99f2f4386530fb5900803dac7a903aa4c9887ade1447b6396208548aa62",
+    "time/report/Modes/summary.csv": "b3118922bac6e525aab661f93332a08b51c94e4fb2dbd6762061bcc5b1016cd0",
+    "time/report/Shrink/detail.csv": "7eed8cbfe85045585ed120c688c5baae3ef4326cfa7f71697305beacf2bb3582",
+    "time/report/Shrink/fixed.csv": "640461b2f2457fea4c1c93249d8e462e2d7d24cf3b2d68a730821371cfb9697e",
+    "time/report/Shrink/summary.csv": "11717fcb27fd34786f5c23e667324bff70a7a4606e450d068d911be1ee9968a4",
+    "time/report/Wave/detail.csv": "24dd9b9acc31dec4d0ee840c17695a754e999979002114bc6ac2a7561dd4b055",
+    "time/report/Wave/fixed.csv": "7e782c7ab7efc009b12d648d7b5076ff6fe1d49eb17e84d123db8fcbc86d73d6",
+    "time/report/Wave/summary.csv": "dab67d990d43fdb312ea7a3666b1efbf083326313212d99b7a84c6f7018f2ad0"
+  }
+}

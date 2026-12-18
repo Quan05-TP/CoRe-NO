@@ -1,0 +1,101 @@
+{
+  "archive_sha256": "160ce2e67afd425ee73c4d8fd81b51ccb1619a7632631d67ff97c0b66d68436a",
+  "arrays_in_archive": true,
+  "device": "NVIDIA A800 80GB PCIe",
+  "fits": 384,
+  "matrix_sha256": "89650b54494d5829717ab96163abc837e7c6bcb30b147f926384eaf70de8d3f6",
+  "slots": 8,
+  "suites": {
+    "one": {
+      "device_records": 128,
+      "predictions": 480,
+      "seal": "f2e386611ffa55ead8d18a74de8cfe34fe1832ee8c1f2d2de0782fbea679e8b5",
+      "updates": {
+        "ConvGRU": [
+          512,
+          512
+        ],
+        "FNO": [
+          512,
+          512
+        ],
+        "MLP": [
+          512,
+          512
+        ],
+        "UNet": [
+          512,
+          512
+        ]
+      }
+    },
+    "order": {
+      "device_records": 0,
+      "predictions": 96,
+      "seal": "8ff99e6d0c7ebd70adbd404bd05229ec07213dccc6b1f721d7928059ade0dea3",
+      "updates": {}
+    },
+    "small": {
+      "device_records": 128,
+      "predictions": 480,
+      "seal": "06c2b93f5b2bf892eca9d62208363a6d4600922164399dc853c0aa0acafeb749",
+      "updates": {
+        "ConvGRU": [
+          512,
+          512
+        ],
+        "FNO": [
+          512,
+          512
+        ],
+        "MLP": [
+          512,
+          512
+        ],
+        "UNet": [
+          512,
+          512
+        ]
+      }
+    },
+    "three": {
+      "device_records": 128,
+      "predictions": 480,
+      "seal": "dcc73f0aeda9b2524e8874aa154060cc9ff3c7a33de4621e683bc3954ea60b00",
+      "updates": {
+        "ConvGRU": [
+          512,
+          512
+        ],
+        "FNO": [
+          512,
+          512
+        ],
+        "MLP": [
+          512,
+          512
+        ],
+        "UNet": [
+          512,
+          512
+        ]
+      }
+    }
+  },
+  "tables": {
+    "one/detail.csv": "313689e15f50d67e1541ad970c58adeddc1781aba7480309b8d262638464f73c",
+    "one/fixed.csv": "f543265d663db37c6ba4c4a7c1e58d38ad1c11faab88c47d90b70af541bb6ff4",
+    "one/summary.csv": "f4222976e1bbdd8309554665c3e850d78fcae6c46a8f069eb53f4a54a3875b2f",
+    "order/detail.csv": "537ae00b5f891d2e76dc398b2d63ba5883522936769b74be564eb3cd671de12e",
+    "order/fixed.csv": "9a519c7cccf6ef6d00c2659108a0228e9b1ff0689908c33cf42e7ff109d87172",
+    "order/summary.csv": "3d91eeea7de141a09a4440d709228d40af1e76deade10bce5a901a7f0718fa27",
+    "small/detail.csv": "408dc1c3e3ecbbd48dc553728d2c532b2c15b9e0c9e243e019ea3939a9d6f757",
+    "small/fixed.csv": "1f62039b7d3ad922692f6bb03087075eea1d59535d4e9a46cbce764b7bfc9263",
+    "small/summary.csv": "5aa089921f35a44a93c5b335bbd7b498aacd32455465ab55315533fa52936478",
+    "three/detail.csv": "8bfe52dabb075537af2f533d53b3369b55dbc10d58338a507737d8c0a310bf5e",
+    "three/fixed.csv": "5e05421831a43a5585cad86f6fa5c04a1146d15df6f018bf13caade01636b2a7",
+    "three/paired_one.csv": "ae7c757eadcd4c6e8496baa8d7787bed7ea8018dfcf212e8039b797b19ecff05",
+    "three/paired_small.csv": "2a39f1940272967629b949c2f18cdce137db08d98fd38a8d43f695fbc21aa93f",
+    "three/summary.csv": "a702d2ad037e1fd43e33f7bcefe672175efc2c806cf98603d327748a6fc78ff6"
+  }
+}
