@@ -1,0 +1,16 @@
+{
+  "readings_per_example": 75,
+  "identical": true,
+  "field": {
+    "mse": 0.19950774699577292,
+    "rmse": 0.4466629008500403
+  },
+  "change": {
+    "mse": 0.13091906162913663,
+    "rmse": 0.36182739203816044
+  },
+  "revealed_signs": [
+    1.0,
+    -1.0
+  ]
+}

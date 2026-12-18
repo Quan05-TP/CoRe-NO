@@ -1,0 +1,71 @@
+{
+  "choices": {
+    "ring": {
+      "index": 0,
+      "worst": 1.0,
+      "mean": 1.0,
+      "removed": [],
+      "added": [],
+      "field_mean": 1.0,
+      "change_mean": 1.0
+    },
+    "minimax": {
+      "index": 0,
+      "worst": 1.0,
+      "mean": 1.0,
+      "removed": [],
+      "added": [],
+      "field_mean": 1.0,
+      "change_mean": 1.0
+    },
+    "mean": {
+      "index": 4266,
+      "worst": 1.0193800945260933,
+      "mean": 0.9894412108174958,
+      "removed": [
+        [
+          15,
+          14
+        ]
+      ],
+      "added": [
+        [
+          19,
+          10
+        ]
+      ],
+      "field_mean": 0.9904750606867947,
+      "change_mean": 0.9884073609481974
+    },
+    "forced": {
+      "index": 945,
+      "worst": 1.0017152529550803,
+      "mean": 1.000010463271755,
+      "removed": [
+        [
+          4,
+          13
+        ]
+      ],
+      "added": [
+        [
+          4,
+          12
+        ]
+      ],
+      "field_mean": 0.9999241768888236,
+      "change_mean": 1.0000967496546858
+    }
+  },
+  "laws": 44,
+  "endpoints": [
+    "field",
+    "change"
+  ],
+  "swaps": 4275,
+  "criterion": "worst ratio across all 88 kriging risks, unchanged allowed",
+  "diagnostics": [
+    "mean ratio across 88",
+    "forced swap with smallest worst ratio"
+  ]
+}
