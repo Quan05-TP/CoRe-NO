@@ -37,7 +37,13 @@ Each stability decision requires eight wins and upper pointwise 95% ratio bounds
 * [Pooled H2 increments](results/H2/motion.csv) expose a direction error. Phase predicts 74.3%, 19.4% and 16.7% of true RMS motion in CFD, acoustics and RB, with cosines of 0.256, 0.039 and 0.055. Its pooled change MSE exceeds the zero-change reference in all three. Spectrum predicts less motion with higher cosine in all three. This diagnostic uses a different aggregation from the primary mean trajectory RMSE.
 * [Longer training](results/long4096/steps/report/Wave/summary.csv) and [heavier increment loss](results/delta2048/steps/report/Wave/summary.csv) are exploratory Wave runs on the older Evolve panel. The second run also changes validation and training length. Neither establishes the effect of a single hyperparameter on Phase.
 
-The next falsifiable test would pair exterior sites at different depths while preserving 75 values. Compare that design with a single ring using identical model budgets and held-out trajectories. Estimate whether normal differences help determine propagation direction before increasing model capacity. The current experiment does not prove the task is unidentifiable.
+## Post-score tests of propagation direction
+
+The [paired sensor experiment](PAIRED.md) reused H2 and retrained all seven models. Replacing near-boundary coverage with depth pairs raised mean field RMSE by 7.28% for Phase and 2.20% for Spectrum. This design gives no evidence to replace the original ring.
+
+A second diagnostic asks whether adjusting the predicted motion amplitude alone could rescue Phase. For pooled predicted and observed increments with RMS ratio r and cosine c, scaling predictions by a gives normalized MSE of (ar − c)² + 1 − c². The minimum over one scalar per family is 1 − c². The [H2 post-score lower bounds](results/H2/amplitude.csv) use target labels and cannot be used as deployable scores. Even with the optimal scalar, Phase reaches 0.9347, 0.9985 and 0.9970 in CFD, acoustics and RB. Unadjusted Spectrum reaches 0.8235, 0.9926 and 0.9968. No family-wide scalar on Phase increments can close those gaps in this pooled metric. This bound does not apply to spatially or temporally varying corrections or to the mean trajectory RMSE.
+
+Run `python -B -m phase.amplitude phase/results/H2/motion.csv amplitude-copy.csv` to reproduce the decomposition.
 
 ## Reproduction and audit
 
