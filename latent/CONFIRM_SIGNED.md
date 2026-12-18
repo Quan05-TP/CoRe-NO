@@ -1,0 +1,5 @@
+# H5 • confirmation after Signed on H4
+
+H5 follows the unchanged H3 and H4 holdout procedure and excludes every earlier trajectory, including H4. Reuse all 552 fits byte for byte. The trigger for H5 was a pass for Signed against the five matched neural controls on H4. Retain every other comparison, particularly the original Trace, the 36-arm maximum over the reference set, Positive and NoAlignment. Score field and increment separately. Require a pass on both on each of H4 and H5 for a replicated claim. Use the same eight seed checks and the same three pointwise confidence limits. No new parameters or scoring thresholds may depend on H5.
+
+The motion diagnostic computes the cosine between pooled target and predicted increments. Report it alongside the fraction of traces where the fixed high-contrast gate zeros the innovation. Analyze the failure of the learned operator to improve its own initial state separately from its comparison to trained residual networks. Keep the original H3/H4 comparison of Observer and Trace separate from the exploratory Signed result and its confirmation.
