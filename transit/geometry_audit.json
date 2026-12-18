@@ -1,0 +1,59 @@
+[
+  {
+    "task": "Acoustic",
+    "sha256": "8a16170c993396df3e3d62b5b0b3a25ed532bae577f2241be74b9b11a548ad27",
+    "n": 48,
+    "blocks": 48,
+    "sine_exterior_change_energy_pct": 0.6162950238350506,
+    "skill_vs_zero_pct": {
+      "original": -16.621650506993802,
+      "moved": -22.049433569923238,
+      "common14": -17.78448890593234
+    },
+    "swap_rmse_gain_pct": -2.3006262499837282,
+    "added_site_vs_common14_pct": -1.7943874209279453,
+    "swap_rmse_gain_ci95": [
+      -11.403275651139404,
+      3.693676414905826
+    ],
+    "wins": 25
+  },
+  {
+    "task": "RB",
+    "sha256": "5ed54efdbf0424e5d8e1d63161aa92df7d10c8b74d5359006f019612144070fa",
+    "n": 48,
+    "blocks": 26,
+    "sine_exterior_change_energy_pct": 0.5610365315978272,
+    "skill_vs_zero_pct": {
+      "original": 3.1563196552243933,
+      "moved": 2.1049267977703567,
+      "common14": 3.971686497906768
+    },
+    "swap_rmse_gain_pct": -0.5413644971645093,
+    "added_site_vs_common14_pct": -0.9673056069759101,
+    "swap_rmse_gain_ci95": [
+      -2.86892650881672,
+      1.4512472109848562
+    ],
+    "wins": 19
+  },
+  {
+    "task": "CFD",
+    "sha256": "5768c7835e9ee4cc477e1d058d02f58407be06e393e1d08c18feb6c26dc806a5",
+    "n": 48,
+    "blocks": 48,
+    "sine_exterior_change_energy_pct": 0.15385613137190868,
+    "skill_vs_zero_pct": {
+      "original": 1.0350088297028437,
+      "moved": 2.2203886805333917,
+      "common14": 2.7849336925729884
+    },
+    "swap_rmse_gain_pct": 0.6006926321931116,
+    "added_site_vs_common14_pct": -0.28993848461993377,
+    "swap_rmse_gain_ci95": [
+      -0.18888553386119888,
+      1.3741760737036726
+    ],
+    "wins": 30
+  }
+]

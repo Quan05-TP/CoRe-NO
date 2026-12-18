@@ -1,0 +1,26 @@
+{
+  "lattice_index": [
+    3,
+    1
+  ],
+  "design_rank": [
+    1,
+    2
+  ],
+  "blind_center_cells": 11,
+  "wave": {
+    "observed_max_gap": 4.163336342344337e-15,
+    "shifted_observed_max_gap": 1.5,
+    "center_minimax_rmse": 0.6218671481916375
+  },
+  "diffusion": {
+    "observed_max_gap": 4.884981308350689e-15,
+    "shifted_observed_max_gap": 1.7320508075688772,
+    "center_minimax_rmse": 0.043102291105271126
+  },
+  "advection": {
+    "observed_max_gap": 3.6637359812630166e-15,
+    "shifted_observed_max_gap": 1.344205103172534,
+    "center_minimax_rmse": 0.3593925072508809
+  }
+}
