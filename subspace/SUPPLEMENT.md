@@ -1,0 +1,7 @@
+## Additional prior and fixed-network checks
+
+The original Scope tests remain primary. During the first group of source fits, before any H7 score, we added another group to test whether the learned filter adds value to a stronger prior. The analytic SpectralProbe uses temporal curvature, directional transport and five masked sensor groups. Its coefficients used historical training and validation diagnostics from all three familiar families. It receives no system name at inference. Its three variants are included in the original comparison.
+
+LocalScope and five controls share the stronger prior, the same paired augmentation, source selection, checkpoint options and 12-second cap. The local correction is fixed. The learned component can alter law weights and band amplitudes with smaller limits on the deviations. Report the larger comparison pool including these six arms alongside the original pool. Track the number of selected updates to avoid interpreting fallback to a prior as success.
+
+For all three Scope fits freeze the selected network, then suppress both, either, or rotate the two sets of masking features by two rank groups. This is a diagnostic intervention on the neural evidence. Prior evidence and implicit dependence of predictions on the current query remain. Compare with retraining each available ablation. No edited network qualifies as a competitor or a selected method. Score mean trajectory RMSE also by depth into the blind region to distinguish near-boundary gains from deep reconstruction.

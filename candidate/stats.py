@@ -1,4 +1,4 @@
-"""Paired percent RMSE gains on H6 and the two external families.
+"""Paired percent RMSE gains on H6, H7 and the external families.
 
 Every bootstrap replicate re-selects the best control. Repeated predictions of
 a deterministic arm preserve pairing and never increase the trajectory count.
@@ -15,7 +15,7 @@ from chronos.report import BOOT, _blocks, _counts
 def _conditions(task, ids):
     if task in ("CFD", "RB", "Acoustic"):
         return _blocks(task, ids)
-    if task not in ("Gray", "Active"):
+    if task not in ("Gray", "Active", "Shear"):
         raise ValueError("unknown task " + str(task))
     names = []
     for group in ids:
@@ -36,7 +36,7 @@ def _weights(task, ids, draws):
     obs = _counts(len(ids), draws, rng)
     seed = _counts(8, draws, np.random.default_rng(BOOT))
     blocked = obs
-    if task in ("RB", "Gray", "Active"):
+    if task in ("RB", "Gray", "Active", "Shear"):
         # Resampling a physical condition retains all of its trajectories.
         # Renormalize by sampled count to retain trajectory-weighted means.
         blocked = _counts(nb, draws, rng)[:, block]
