@@ -92,6 +92,10 @@ def work(args):
             elif arm in classical.ARMS:
                 m=classical.fit(arm,x,y)
                 params=m.params
+            elif arm=='Adaptive':
+                from . import adaptive
+                m=adaptive.fit(x,y)
+                params=m.params
             else:
                 from . import response
                 m=response.fit(arm,x,y,seed)

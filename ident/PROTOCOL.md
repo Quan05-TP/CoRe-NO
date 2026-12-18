@@ -25,8 +25,8 @@ non-identifiable. Classical inverse methods can still exploit priors under these
   sources. That source weighting differs from the equal-family evaluation.
 * Separate follow-up probes use exterior buoyancy to estimate interior vertical velocity,
   and present exterior pressure to estimate future interior pressure. The probes reuse
-  trajectories and do not enlarge the independent family count. No target-time,
-  target-channel or center readings enter the inputs. Probe forecasts and their
+  trajectories and do not enlarge the independent family count. No velocity enters the buoyancy inputs. No future frame or center
+  reading enters the pressure inputs. Probe forecasts and their
   cross-object contrasts are scored separately.
 
 All inputs map to 20 by 20 index grids, with center rows and columns [5, 15) withheld.
@@ -100,3 +100,16 @@ calibration diagnostic freezes validation-only error radii for the in-domain tas
 Eight validation years cannot yield a finite distribution-free 90% annual maximum
 radius. A finite 8/9 sensitivity calculation is secondary. Dependence and model
 development on validation data can invalidate exchangeability.
+
+
+## Supplementary comparisons specified before opening scores
+
+The earlier adaptive separable kernel is added alongside the ten controls, using
+the same registered grid points and channel zero. For transfer, the same four
+project ablations are added on the same source blocks. Report the strongest
+of all 15 alternatives, the expanded external minimum over 11 controls, and
+the adaptive kernel itself separately from the original ten. Probe results use
+the three tasks with equal weight. Their center targets are vertical velocity at
+index 100 from exterior buoyancy at 100, acoustic pressure at 60 from pressure
+at 50, and CFD pressure at 13 from pressure at 10. The strength of claims on
+these related trajectories cannot be increased by pooling them with the primary tasks.

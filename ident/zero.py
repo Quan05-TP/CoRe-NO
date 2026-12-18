@@ -77,6 +77,10 @@ def _fit(args, arm, seed, data):
     elif arm in classical.ARMS:
         model = classical.fit(arm, x, y, _partition(x, 3, 7319))
         params = model.params
+    elif arm == 'Adaptive':
+        from . import adaptive
+        model = adaptive.fit(x, y)
+        params = model.params
     else:
         model = response.fit(arm, x, y, seed, _partition(x, 4, seed))
         params = model.params
@@ -114,7 +118,7 @@ def _fold(args, family, seed, device):
     data = tuple(torch.as_tensor(a, device=device) for a in data)
     fitted = []
     # Finish and save all fits for this fold before opening any held-out input.
-    for arm in ARMS:
+    for arm in args.arms:
         key = f"{family}.{arm}.{seed}"
         print("start", key, flush=True)
         model, row = _fit(args, arm, seed, data)
@@ -170,6 +174,7 @@ def main(argv=None):
     p.add_argument("cache", type=Path)
     p.add_argument("pure", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--arms", nargs="+", default=ARMS, choices=runner.BASE + response.ARMS + ("Adaptive",))
     p.add_argument("--layout", required=True, choices=("dense", "sparse"))
     p.add_argument("--slot", required=True, type=int, choices=range(len(runner.SEEDS)))
     p.add_argument("--device", default="cuda")
