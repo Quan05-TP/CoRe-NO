@@ -45,8 +45,11 @@ echo "$pin"
 mkdir "$b/labels"
 cp RAW/*.test.npz RAW/*.source.json MAZE_RAW/Maze.{test.npz,source.json} "$b/labels/"
 python -Bu -m pathway.score "$b" "$b/report" "$pin"
+python -Bu -m pathway.attribution "$b" "$b/report/diagnostics.csv" "$pin"
 ```
 
 Use the current candidate/stats.py when scoring. Maze uses the same trajectory resampling as Acoustic. Compare replay CSVs byte for byte when scoring an existing seal. Multiplying training fits by the number of test tasks would count the Acoustic fold twice. Maze reuses these weights. The timers in compute.csv cover one synchronized forward call over either 64 trajectories or 128 for the combined Acoustic and Maze query. Fresh methods receive a warm-up. This is a training-time matched design with separate inference measurements.
 
 The model-matched sanity checks can be regenerated with `python -B -m pathway.known`. Recreating sealed predictions requires the original mounted archives. Training with a time limit produces a different step count from run to run. In this experiment the scoring environment used a separate copy of the updated candidate package on the compute volume. The per-file code inventory in audit.json covers the modules staged on that volume, with stats.py pinned separately.
+
+The five core CSVs have hashes in audit.json. The auxiliary diagnostics.csv is a separate post-seal calculation. Compare it independently between scoring jobs. Run `python -B -m pathway.spacing` to reproduce the hypothetical sampling study. With Matplotlib available, run `python -B -m pathway.plot` from the repository root to render the depth profile from the published errors.csv.

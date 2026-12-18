@@ -50,6 +50,19 @@ def verify(folder):
         raise ValueError("arm inventory")
     if len(audit["deployable"])!=135 or set(actual)!={(t,a) for t in ("Acoustic","RB","CFD","Maze") for a in audit["arms"]}:
         raise ValueError("arm names")
+    diagnostics=read(folder/"diagnostics.csv")
+    if len(diagnostics)!=4*2*2*16:
+        raise ValueError("diagnostic count")
+    for r in diagnostics:
+        delta=float(r["skill"])-float(r["reference_skill"])
+        if abs(delta-float(r["incremental_skill"]))>1.e-8 or abs(
+                delta-float(r["twice_alignment"])+float(r["correction_energy"]))>1.e-8:
+            raise ValueError("decomposition")
+        if r["stratum"]=="all" and r["area"]=="center":
+            for col,metric in (("arm","skill"),("base","reference_skill")):
+                err=actual[r["task"],r[col]]
+                if abs(float(r[metric])-float(err["center_pooled_skill"]))>1.e-8:
+                    raise ValueError("pooled motion")
     for row in read(folder/"contrasts.csv"):
         t,m,a,c=[row[k] for k in ("task","metric","primary","control")]
         if row["comparison"]=="full":
