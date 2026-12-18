@@ -63,6 +63,7 @@ score_all() {
             py finalize evaluate "$base" "$kind" "$layout" --digest "$hash"
             py stress "$base/${kind}_${layout}"
             py parameters "$base/${kind}_${layout}"
+            py localize "$base" "${kind}_${layout}"
         done
     done
     py digest "$base" "$base/summary"

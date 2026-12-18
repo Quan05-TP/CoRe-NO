@@ -21,7 +21,7 @@ def blocked(root, draws=10000):
         return m.group(1)+" / "+m.group(2)
     pairs = [physical(g) for g in groups]
     names = sorted(set(pairs))
-    matrix = np.equal.outer(names,pairs)
+    matrix = np.array([[name == pair for pair in pairs] for name in names], dtype=bool)
     if len(names)!=35 or not (matrix.sum(0)==1).all():
         raise ValueError("require 35 distinct parameter combinations")
     raw = np.array([[scores[task,a,s]["errors"] for s in seeds] for a in arms],dtype=float)

@@ -1,0 +1,60 @@
+{
+  "probe_dense": {
+    "costs": "5d9f4dd5082a7abe91041a3d792e3638f44ad47154c1fbf6387aa4c1bd5c5057",
+    "fits": 384,
+    "forecasts": 384,
+    "frozen": "92d27f74c57565fc3ac508118ca687bb8dd4d21a069a15f0fc54547f7259d3bb",
+    "kind": "probe",
+    "layout": "dense",
+    "seal": "bfe3a07042e48371299346a3c2e1cf8b1abf42db047347310aa88515b01bb025"
+  },
+  "probe_sparse": {
+    "costs": "fdfad1225fc5358b86a3280ace7468e5f6aea19d08206f999ea7352447e97690",
+    "fits": 384,
+    "forecasts": 384,
+    "frozen": "e366f2de868e2b5ca77a0c09ea6d0621f082221c1afc22318c5fb54f3e49a0de",
+    "kind": "probe",
+    "layout": "sparse",
+    "seal": "9d4b51d9f56b4aea21af46708f52b933658f157ed13865feec91defdd2ffd03d"
+  },
+  "transfer_dense": {
+    "costs": "b3190ff90e0d4c85107ce8dab3eb44207dc6069db8a62cb734dabbf28a34086d",
+    "fits": 640,
+    "forecasts": 896,
+    "frozen": "75cda44155488af9200c742763ded98ae036c8a92c2b9b9381a78abfe82ac0c5",
+    "kind": "transfer",
+    "layout": "dense",
+    "seal": "4a346bdc1f4b97bec7a5807b23703c520778dc6bdd114cfc4b9132787abf143f"
+  },
+  "transfer_sparse": {
+    "costs": "15991ccc8c771fe46d11cfb53d23c056ce893db70fc6210db8d5965edc0f803d",
+    "fits": 640,
+    "forecasts": 896,
+    "frozen": "fb0ec5c92ad96b58db147991ef3343d0b0c388f79c64c23db497e30fc49b80e4",
+    "kind": "transfer",
+    "layout": "sparse",
+    "seal": "c4301d39a4c3ebf55e85839202f04a9366265cca981a967088bc23f9d0c0288e"
+  },
+  "within_dense": {
+    "confidence": "811a7ff9dc5b8c5f702c1bab70771ae52a47b6230de707cc830e739076e28c23",
+    "costs": "476c83b65d8d0b35b49c001ddf09ad6d78f9eaf697fbd21bb2fc23fd737f87d4",
+    "fits": 896,
+    "forecasts": 896,
+    "frozen": "87cfea9a8665953e7381097475713d571e626ebe6b0e867b60e04c239aea1199",
+    "idF": "7224eb8f5864c632641b9cb50750021a00bbc38f556a9a18c08b8ed9b2fa92e3",
+    "kind": "within",
+    "layout": "dense",
+    "seal": "347c2751c6fb8b5edc98e209d18cb0315dfc5d6fb0be5f0dbabd8e49b98956b7"
+  },
+  "within_sparse": {
+    "confidence": "f41862e1b26676c50bb2d69a7303b0d3cc9fb99afa299dc9adc41d044f6f59f9",
+    "costs": "c40da2b0fd341fd98a6677eec272460f7bb30f3d08dab1736540d4e96b9ee05d",
+    "fits": 896,
+    "forecasts": 896,
+    "frozen": "77bcd4428114055ae406a1026865641555824c9ffd3999fab3717b26158b4152",
+    "idF": "9116bcd1de4f3699120d8cbedc09dba3541b863ddefd345dbaeca59f2bda56a8",
+    "kind": "within",
+    "layout": "sparse",
+    "seal": "e662c3aac72fc2fd6b3914d55c9341aeca7782c91ffda6c010935c556c805c8c"
+  }
+}
