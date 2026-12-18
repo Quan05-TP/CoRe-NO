@@ -1,4 +1,4 @@
-"""Three synthetic boundary-response problems on (0,1)^2.
+"""Three source mechanisms and one combined boundary-response problem on (0,1)^2.
 
 The first temperature or concentration u is the observed field. The common
 equation, with known spatial data and zero top and bottom values, is
@@ -9,7 +9,8 @@ equation, with known spatial data and zero top and bottom values, is
 Drift uses a constant divergence-free drift b with reaction. Radiant uses a
 positive heterogeneous conductor and a fourth-power sink (positive data,
 zero reference temperature). Exchange couples two diffusive continua with
-complementary permeability. Inactive terms vanish. These are independent
+complementary permeability. Combined holds out the simultaneous action of
+drift and radiation. Inactive terms vanish. These are independent
 random media in a shared family, not real data or community benchmarks.
 
 The 256 external tokens are a known 16 x 16 coefficient raster in increasing

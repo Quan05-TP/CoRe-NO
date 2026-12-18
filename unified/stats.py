@@ -221,8 +221,8 @@ def _summary(tables,stamp):
     def fmt(v):
         return 'n/a' if v is None else f'{v:.5g}'
     rows = [r for r in tables['contrasts'] if r['comparison']==BEST]
-    lines = [f"# Public comparison for {stamp['primary']}",'',
-             'Lower ratios favor the primary method. Each system uses the lowest test '
+    lines = [f"# Paired comparison for {stamp['primary']}",'',
+             'Lower ratios favor the primary method. Each system uses the lowest evaluated '
              'error among controls, averaged over all objects and seeds. This retrospective '
              'choice gives a conservative comparison for the primary method.','',
              '|Task|Best control|Primary error|Control error|Ratio|Simultaneous 95% interval|'
