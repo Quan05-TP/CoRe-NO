@@ -1,0 +1,43 @@
+{
+  "files": {
+    "phase_confirm.zip": "b6d86fcef460749ca2381cf9410c5702cfbd58dc165f1fdf44dad423359d7058",
+    "phase_cost.zip": "1555b3980f3439f24ada5f90f9f1cbbaf1b7972397e5d3f0a962904366fdc7c0",
+    "phase_diagnostics.zip": "6c48b3aa8ad17bb0c091245a0675dba30c63fbaae29b26931a8ccc7d064f5988",
+    "phase_matched.zip": "8af0a7152ba4f2c0bbc68c1f721eb8018bc99759047000e3bb73c60fc6a2e4f4",
+    "phase_transfer.zip": "ea4f5a4ab0e341599a24b520dc07740edd6d214111a0cab1f86284d3f3e25912"
+  },
+  "seals": {
+    "delta2048/steps": {
+      "count": 552,
+      "sha256": "d1f88d0225b03bdd3ff6d0135512547a09741005dd88cd95fc724e38c684f1d9"
+    },
+    "long4096/steps": {
+      "count": 552,
+      "sha256": "af31680c91c45246568126f96fb5a3bfa66f71a55f611fbeec1f267f3cb70f45"
+    },
+    "phase_prior/time": {
+      "count": 240,
+      "sha256": "105afe296d080ec07e3c60b2218eb804d24be67cbdc25fdac60e3e87d4e38b3c"
+    },
+    "phase_reorder/time": {
+      "count": 240,
+      "sha256": "75ba061dac4cd99591f0912d57e0d1a63e8a641ded6b3431dc4e1ec1519be1eb"
+    },
+    "phase_results/steps": {
+      "count": 768,
+      "sha256": "2c579ae2173bd7a0f728ae05bf0713d7790f9b400c02f647608a0c0916c1cd94"
+    },
+    "phase_results/time": {
+      "count": 768,
+      "sha256": "bf448c3d52b21e7ca271b65b84c04dc5df5f3008f03d43e603168cd7ab5af4b0"
+    },
+    "phase_robust/time": {
+      "count": 240,
+      "sha256": "749d8de9535eec0baf016a53b6b9a07c9f2790e0dd3b3c8bed90b86cc3df98e1"
+    },
+    "second_result": {
+      "count": 696,
+      "sha256": "6974d9d2406f5221b7de126f336b01e5873e4259a8e544a4a6595a74dca04799"
+    }
+  }
+}
