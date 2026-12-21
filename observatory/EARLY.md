@@ -1,0 +1,11 @@
+# Additional early-stopping experiment
+
+Fixed after inspecting only source-domain optimization diagnostics, while the A800 jobs are running and before opening any H10 test responses. This supplement cannot replace the two primary tests in PROTOCOL.md or create new independent systems.
+
+On H9 and Target, train full, static, gate-only, shrink-only, no-warp, FNO and ConvGRU. Use the same 384 examples, 48 selection examples, objective, analytic prior, FP32 settings, seeds 0–7 and batch of 64 as the new main experiment. The supplement matches 512 AdamW updates at fixed learning rate 0.002, weight decay 0.0005, with the same replacement batches within seed. This is a matched-update experiment on one workstation GPU, not time or FLOP matching. Keep the earliest strict minimum over the prior and steps 16, 32, 64, 128, 256, 384, 512. Also report the last checkpoint and the trajectory of source loss, with no target-based choices.
+
+Gate-only trains the trust network with all other parameters at initialization. No-warp fixes the per-example spatial adaptation network to zero. Shrink-only preserves midpoint correction and replaces the modal change by zero inside the gate, allowing spatially varying attenuation of the initial change without injecting a new signed change. It still learns features using the modal branch. All controls are trained separately. Static is the same fixed-pole control as in the primary experiment.
+
+After sealing every forecast and completing the main prediction seal, report the center change error of each selected model against its same-layout prior, the full model versus shrink-only and versus the two matched neural models, and full versus its own last update. Use the primary paired intervals descriptively. A midpoint improvement alone cannot support a claim about recovered dynamics. The baseline here is stored in FP32 as actually consumed by the neural model. Maze uses the Acoustic fit. Do not count supplemental fits among the 1,200 main fits.
+
+Run `python -Bu -m observatory.early ROOT` on the prepared cache, layouts and unlabeled queries. Record the printed digest outside ROOT. Only after both seals exist, run `python -Bu -m observatory.early_score ROOT MAIN_REPORT EARLY_REPORT EARLY_DIGEST`. The score script also verifies the local primary audit.
