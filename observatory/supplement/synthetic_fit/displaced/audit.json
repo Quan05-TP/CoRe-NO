@@ -1,0 +1,12 @@
+{
+  "files": {
+    "diagnostics.csv": "beab9dbbb47d7a4356bc0297c0296594c07d020ef57941e64a6d6846fd181858",
+    "effects.csv": "0f039413892d58691cd194e09b5edb970a0cae7df4b902c2d43e886d083f1d82",
+    "fits.csv": "a4cdb78f179737a3f178b66eacc2ea7b7150476b3a434513a1f836b4d26ec643",
+    "scores.csv": "95b33f582acfc455ee9be9f69e3976689009f681999cfee324216c7f1302c7f6",
+    "summary.csv": "6da21a6592f393a735eba2f32fcfa3fc06bee4fe253faf2f69200accd1b9ba77"
+  },
+  "interpretation": "coherent source and query displacement within one dictionary range",
+  "primary": "full vs FrozenBasis, descriptive, fixed fitted seeds",
+  "seal": "e70c6619d58065ca672282c316aa80bb68d623b933f1aa9c6770fbdd0dd269fa"
+}

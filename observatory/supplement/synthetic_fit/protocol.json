@@ -1,0 +1,105 @@
+{
+  "arms": [
+    "full",
+    "direct",
+    "static"
+  ],
+  "batch": 16,
+  "design": "Acoustic.Target",
+  "files": {
+    "inputs.py": "94665cd4b783b942edd4013a3fb1b8bf54c07df5795451ac24e66a949d4e50d9",
+    "modes.py": "2982f0cb3d8d8e11fbd50185620cde914c0205ae50ec544db4debd30a9d4aad7",
+    "physical.py": "8d5fe9278163bbca3095917213542d4b56f2fe42028b1a1c774e0ad92396316b",
+    "train.py": "283887dd7f351b5ce797152344cbb78f1572ecf3cc7b05595d34c672ab93e592"
+  },
+  "fit_code": "4f16f3e26411e5b7e0372b25bae2f82928e8b3ba08afb80e5bb55537a32c53bf",
+  "layout_sha": "9845cefb5b9b6cdc6da9add47ef36c37ec7127959a449f0e870358c374bdd0ae",
+  "min_steps": 1200,
+  "patience": 8,
+  "seeds": [
+    18311,
+    18312,
+    18313
+  ],
+  "sites": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      12,
+      19
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      19,
+      12
+    ]
+  ],
+  "source": {
+    "fixed": [
+      "source"
+    ],
+    "mixed": [
+      "source",
+      "wave",
+      "advection"
+    ]
+  },
+  "step_cap": 3000,
+  "threads": {
+    "libiomp": 1,
+    "libopenblas": 1
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "torch": "2.6.0+cu126"
+  }
+}

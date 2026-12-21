@@ -1,0 +1,34 @@
+{
+  "fixed.DMDModal": {
+    "condition": 3.031423920162921,
+    "rank": 11,
+    "validation_loss": 0.0011058322255002196
+  },
+  "fixed.Linear": {
+    "validation_loss": 0.0011058322435116303
+  },
+  "fixed.PencilModal": {
+    "bottom_gap": 388442.48303947604,
+    "condition": 3.031423511730215,
+    "eigengap": 0.020345897137799777,
+    "nullity": 11,
+    "rank": 11,
+    "validation_loss": 0.0011058322478111591
+  },
+  "mixed.DMDModal": {
+    "condition": 2.850507676643069,
+    "rank": 11,
+    "validation_loss": 0.3034279499992415
+  },
+  "mixed.Linear": {
+    "validation_loss": 0.2535042267305076
+  },
+  "mixed.PencilModal": {
+    "bottom_gap": 512221.5202133038,
+    "condition": 3.0314238918121204,
+    "eigengap": 0.023855176892939287,
+    "nullity": 11,
+    "rank": 11,
+    "validation_loss": 0.00208331396539949
+  }
+}

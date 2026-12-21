@@ -10,6 +10,8 @@ establish a win on the first.
 - [Calibration](calibrate.py) uses 24 separate validation objects per source, with a constant-scale control and a Trace comparison. These are empirical transfer intervals.
 - [Station design](DESIGN.md) uses source data alone. An explicit [synthetic experiment](conditional.py) tests both noisy recovery and exact aliasing.
 - [Sampling and public data replay](DATA.md) explain the 976-window inventory. [Lake validation](LAKE.md) is a separate retrospective experiment.
+- [Controlled learning](SYNTHETIC_FIT.md) evaluates the actual operator on known recoverable dynamics and spatial distribution shifts. A copy of the [layout](supplement/synthetic_fit/Acoustic.json) and [results](supplement/synthetic_fit/summary.csv) are available.
+- The [early selection](EARLY.md), [mode coupling](COUPLING.md) and [spatial versus temporal allocation](ALLOCATION.md) experiments are supplementary. Their [prediction digests](pre_score.json) were saved before real-data scoring.
 
 ## Reproduction
 

@@ -1,0 +1,27 @@
+{
+  "bootstrap": "trajectory only, fixed fitted seeds, pointwise",
+  "bootstrap_seed": 178891,
+  "claim": "synthetic diagnostic, no measured PDE trajectories",
+  "draws": 5000,
+  "effects": 840,
+  "files": {
+    "conditioning.json": "2c1ddfa8a6b80d9c01d451706c927bc271dc9187bfc07ee6c7458b666aa35498",
+    "diagnostics.csv": "48d52767bae7c075bfe3f0f8a70dab2e394efdcd2ca3b465da1bae45bb614305",
+    "effects.csv": "a8645e24e7b2cc7255923b9b71244d7ca28032efe569037459d9ac897ec24a2b",
+    "fits.csv": "f462d201d700d0e3563e888183c491b557e698e15cbdf47bcd55b744802efaa7",
+    "protocol.json": "94e61599c326717efcb4a9231abbbad7bc1101614df1497f18598f2ad04e848d",
+    "scores.csv": "72bc422d8f60b1d69f18563949fc4359e65b8b19757f0aad3f27b9252e639f76",
+    "seal.json": "063c8a5de34e25aef0100ea003d95f2d47ab2730dc226c5785ef10c3c2390cb2",
+    "summary.csv": "0e127397dde88921cdcfba1177c51c0903d445d0a809bd8780f8bfbb4fe01e08",
+    "timings.csv": "cc693f37eef7616cc0970d00561e51eda2032db7ed967ba94a425002ed2035c1"
+  },
+  "heldout_seeds": {
+    "advection": 981211,
+    "wave": 970211
+  },
+  "repeated": "same trajectories per family across shifts and noise",
+  "score_rows": 912,
+  "script": "7d7a18e4a586ec4f680abf3933b93b90f4c57df32fd1ad3d62c4a1968511caaf",
+  "summaries": 432,
+  "validation": "shared basis only"
+}
