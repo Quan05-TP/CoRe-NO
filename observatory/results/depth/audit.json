@@ -1,0 +1,10 @@
+{
+  "files": {
+    "analytic_cost.csv": "0c161ac1be7abe0ba4631bbcdb7878bd46f1331132a1c00897e12e5a5fc289a9",
+    "center.npz": "147b95fd368f782e15167031dde30ad1808e3c7542643d8888bce2b1dfaa4192",
+    "depth.csv": "68d50979721ef588bf54f7ab00b8479ddfcad3ab5b7dcbc45291f41170c23e0e",
+    "inference.csv": "af69573c95fcbdc18e6493eb6b56aece691de66f85744a47196f4fe79ccbb29b"
+  },
+  "primary": "3357062b9c9afc859fb6c5e9be5715f8c75cef52bc3e1b71ff98a9306e707b54",
+  "scoring": "d75ec09408dc0ab3291bb872cc7d50d0814c369ba53c14b5852ca3de30b27e2b"
+}

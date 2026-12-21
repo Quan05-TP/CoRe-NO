@@ -1,0 +1,16 @@
+{
+  "coupling": "3b62a1bfd128cab9258a6d4dc5d86ff86d33d7cff5b5cec2f914f08cc5bca2eb",
+  "early": "4472178a74a7a0f0640ac6cd70cf57e873d05b122071936e2f1e03162b5f3e61",
+  "files": {
+    "contrasts.csv": "f395b8b34421d3e071c7691322011ce5017eff6de2f41235e67115833fa45903",
+    "curves.csv": "1e13bef9dee13c8a9a0cee4710d736ac82675c8908726f2711024422ba0d85f6",
+    "errors.csv": "2dcbe8042781a5deeb2ac18d87eecc9dc032c35d351bf8984e2a60bbceccd1a3",
+    "macro.csv": "d0483fe91c185617a9a20492b89f4faabca5e6eb07139a73b8892a8d3c699876",
+    "protocol.json": "f0ea516a1c32410b20d8d877ee22de2367cda22ab876c6fbe104025a47c00996",
+    "seal.json": "3b62a1bfd128cab9258a6d4dc5d86ff86d33d7cff5b5cec2f914f08cc5bca2eb"
+  },
+  "labels": "2f96de7df63826dda1b7eb529b8ede71075e7c7915e6bf85077759f406661dae",
+  "primary": "3357062b9c9afc859fb6c5e9be5715f8c75cef52bc3e1b71ff98a9306e707b54",
+  "scoring": "c2fa781971247fd7251ebbe278335780bd9e790dd9c2e776ba3e55cf8e376a4c",
+  "statistics": "dbf88adced89f1d20d3ad2a570b12e6af4fbb0fb584feae6187858ddeb3a9da0"
+}

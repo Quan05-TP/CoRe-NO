@@ -1,0 +1,22 @@
+{
+  "allocation": "80a1c8637a7c44896b40644bfe2856c665392605ec10389c2b620160991b0d37",
+  "files": {
+    "contrasts.csv": "1674357695bde228501e6015203499f31b24bd1c222b7cacfb221a78e6cd4765",
+    "errors.csv": "318f6f4965e228f716ed0b520f53b9e7116dd0a0e6aed06fdfbde704cc1729b6",
+    "macro.csv": "d25de6a35f9248d5104596f2dd2b6bf34260ea7366a6e4065e8d7f8377ba1b9d",
+    "protocol.json": "dee6a352c678dad1a1c2a9f2438edff26f346dd62358b5374cedf2bee7c5bb8b",
+    "seal.json": "80a1c8637a7c44896b40644bfe2856c665392605ec10389c2b620160991b0d37",
+    "selection.json": "c1423d2a70f3fc222b8264a74d14f96dba1e206aa825a5bc4e94b3d54c5ec146",
+    "trajectories.csv": "6a63e8d8082bb12832d5d8e575782b30d030ba9b91b59d4d697cf6e69baa1200"
+  },
+  "labels": "2f96de7df63826dda1b7eb529b8ede71075e7c7915e6bf85077759f406661dae",
+  "primary": "3357062b9c9afc859fb6c5e9be5715f8c75cef52bc3e1b71ff98a9306e707b54",
+  "rows": {
+    "contrasts": 432,
+    "errors": 96,
+    "macro": 216,
+    "trajectories": 6144
+  },
+  "scoring": "9bc346bdd1b83679eb9c11c603152c1d30248e3879a79c70c68b29c46c98e3c3",
+  "statistics": "dbf88adced89f1d20d3ad2a570b12e6af4fbb0fb584feae6187858ddeb3a9da0"
+}

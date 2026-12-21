@@ -1,0 +1,1622 @@
+{
+  "Acoustic.H9.15x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1848409457213147,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1478029964859138,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0525843547000384,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9868562188085178,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.3650539869732983,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.180741688741868,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0677410019103115,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9936974571263623,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.2211953778346138,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.129158144188523,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0339651503613252,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9849818631901979,
+        "reg": 10.0
+      }
+    ],
+    "selected": 11
+  },
+  "Acoustic.H9.15x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.223944489861414,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.1473255660613793,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0382759328530733,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9858467955415614,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.H9.15x5.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.07927381414472,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0594968324334155,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0067223442879996,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9771733329179387,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.267732062151998,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.1294186655946812,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0330668874298066,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9855196958919926,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.1921484487792344,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0926740566587607,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0099643789978066,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.984637422112725,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.H9.15x5.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.2080151141602482,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.1321298362507317,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0302660084673079,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9859383367809279,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.H9.25x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.8517701480854396,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.8190972625391707,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.7742427131410315,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.768013965588975,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.972651634916534,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9201748178908193,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.8206444657850867,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.7912928455283051,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0585297297134202,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9061193640988918,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.8146222847230774,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.8054000848185122,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.H9.25x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.2215420045241248,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9991132593353974,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.8417698807355792,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.7970468910428039,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.Shift.15x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.183549113204106,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1463470666530218,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0508077634425208,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9857223094760998,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.373122339263232,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.187087109665595,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0673519684723918,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9922783364031518,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.233943631554247,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.1358905363829148,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0316622899150987,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.984640990586222,
+        "reg": 10.0
+      }
+    ],
+    "selected": 11
+  },
+  "Acoustic.Shift.15x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.236846894805568,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.1539203794427202,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0360088435687433,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9854602384468848,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.Shift.15x5.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.075788663178766,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0560857412313098,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.004987836322823,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9773253666775662,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.266551033400412,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.1313180693823945,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0329372599155155,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.986080645745464,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.2007056707543413,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.094955628053474,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0103380691800632,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9851521751404576,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.Shift.15x5.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.2181298664659448,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.1364837184483132,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.030448377966228,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9865617077428291,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.Shift.25x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.8540005163183363,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.8221867087910278,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.77548233742066,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.7680260697505883,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9805518095942557,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9274946716210944,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.823489717229919,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.7913776664011053,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0667495058963647,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.914930240063024,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.8157781735551269,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.8054640844481886,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "Acoustic.Shift.25x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.2345571980924737,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.012367421034653,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.8450832228737384,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.7970754088440727,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "CFD.H9.15x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1638012616663687,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.110135467060773,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.993349072929174,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9453657970252705,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.2599314675980624,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.06980104561023,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9634978688121364,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.943810602402657,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0876296724735148,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9805047139691956,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9485214721710461,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9459674004106792,
+        "reg": 10.0
+      }
+    ],
+    "selected": 7
+  },
+  "CFD.H9.15x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.0176278257988463,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9783363140627558,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9490481513494835,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9458383621507775,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "CFD.H9.15x5.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1290867660833666,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0881318117304732,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9834088216291853,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9406509835693493,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.2622855899901202,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0760338627576338,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9621434974322911,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9394782151851416,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.1140213759963276,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.988458874101088,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.944864933003677,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9426607926441856,
+        "reg": 10.0
+      }
+    ],
+    "selected": 7
+  },
+  "CFD.H9.15x5.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.0749063218226587,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0020385381365442,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9519424378698984,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9405228642787531,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "CFD.H9.25x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.8281109197748556,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.7857400648360456,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.7514437186306617,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.7475635748119531,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.850685360251077,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.7927864178133044,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.7557580525789523,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.7573515923719344,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.8167371974795881,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.7737271034778043,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.753388997016482,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.7666552192423316,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "CFD.H9.25x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 0.8471969939795887,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.7911390593180023,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.7578368119514431,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.7625519594795396,
+        "reg": 10.0
+      }
+    ],
+    "selected": 2
+  },
+  "CFD.Shift.15x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1659898771006338,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1110772321141855,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9938943069213723,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9452583527493208,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.2550774603822863,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0657600328572403,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9623354095819217,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9433181298395342,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0830807541084362,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9785473016264605,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9479680002350568,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9454909812939354,
+        "reg": 10.0
+      }
+    ],
+    "selected": 7
+  },
+  "CFD.Shift.15x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.0163580608572031,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9774053324127131,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9486102950829783,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9453642203777065,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "CFD.Shift.15x5.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1219073056222593,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0804451578483818,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9791902395157357,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9401861561610053,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.2543407351679403,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0670988393338288,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9587704483716335,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9390176965005973,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.10566599807051,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9838367209077742,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9436881609143528,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9424287234166236,
+        "reg": 10.0
+      }
+    ],
+    "selected": 7
+  },
+  "CFD.Shift.15x5.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.069002865870392,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9981383339676407,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9503875452113674,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9402402644463564,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "CFD.Shift.25x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.827153566644543,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.7854016098761322,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.750280202100798,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.7465298100836736,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.8493584995033222,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.789971910730347,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.7536197410526698,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.7558730707898866,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.8134577331840789,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.7716425252232009,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.7511938834980126,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.7655834719426892,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "CFD.Shift.25x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 0.8443155616099425,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.7894940496753694,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.7554606176933626,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.7610898331438216,
+        "reg": 10.0
+      }
+    ],
+    "selected": 2
+  },
+  "RB.H9.15x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.154627717289706,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1194327285013814,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0324322970832156,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9768618682513392,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.320153593789651,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.152441931102192,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0490931786962499,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9862750753371335,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.1945717701008094,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0997735058542668,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0225975232301405,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9791407630852254,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.H9.15x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.1771696533826317,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.114271051752269,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0268783663729089,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9803915302080499,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.H9.15x5.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0935092119544108,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0743897992891942,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0200176958154572,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9732212770472346,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.278249954392004,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.164769223178219,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0537268455950979,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9836446050286698,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.2375123535507544,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.1195224201384317,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.020507579077839,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9788738728759284,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.H9.15x5.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.2296257709369112,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.152129474931276,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0458767623368004,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9822032262325653,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.H9.25x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1116269434521178,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0806029316134078,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9910768374146649,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9434564416394441,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.3428001617886334,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.1562276152102682,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0129923416762552,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9514354243410583,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.2286827129980273,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0891424984047424,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9768238833695868,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9593884715359331,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.H9.25x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.2270825608129856,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.1315097116416315,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0024827577474902,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9556898503461985,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.Shift.15x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.14629051517712,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.112144963587347,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0298963650646256,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9780330678700023,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.3191884812058368,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.1442362979357836,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0472912192379507,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9881858357589651,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.1875679595266673,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0947931225567198,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0246583568971548,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9802663033558998,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.Shift.15x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.1742565460811183,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.1115114597037288,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0291511901069639,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9816251110848584,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.Shift.15x5.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0882829149691455,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0691610477906333,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0170513907521888,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9742430480659096,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.2811782281243955,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.1631492799292815,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0524258829723323,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9856915628467643,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.2411435159795252,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.118010144262636,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.0228627104087165,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9800061493761874,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.Shift.15x5.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.2374024719222798,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.1533106928129497,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0477236238186134,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9841025434633796,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.Shift.25x3.KRR": {
+    "candidates": [
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.1129301887932275,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 1.0817794068834585,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9902645929574468,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 0.5,
+        "loss": 0.9432425853933205,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.3400231058248657,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.1576276499417057,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 1.0107040817790338,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 1.0,
+        "loss": 0.9511021940412868,
+        "reg": 10.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.2310028425179749,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 1.086793974616365,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9753531671699459,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": 2.0,
+        "loss": 0.9593535386727505,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  },
+  "RB.Shift.25x3.Ridge": {
+    "candidates": [
+      {
+        "kernel_scale": null,
+        "loss": 1.229659280247999,
+        "reg": 0.01
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.129651331705617,
+        "reg": 0.1
+      },
+      {
+        "kernel_scale": null,
+        "loss": 1.0000900141053501,
+        "reg": 1.0
+      },
+      {
+        "kernel_scale": null,
+        "loss": 0.9555088730269437,
+        "reg": 10.0
+      }
+    ],
+    "selected": 3
+  }
+}

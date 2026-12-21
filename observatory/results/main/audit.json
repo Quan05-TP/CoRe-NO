@@ -1,0 +1,24 @@
+{
+  "files": {
+    "compute.csv": "b8edfe87d07aee0a3eb1d6de302fcc7234b4116f7740e2a2fd35c7be0ae5bb1b",
+    "contrasts.csv": "3612e19572fbb6a7e13d89eeabd6ee3e321e02aa1cb71a22f12298d329f3e524",
+    "coverage.csv": "3cf5a0c62f5fa0742817285978c7018becd0bde03433639302e7b1ed22d2efcc",
+    "diagnostics.csv": "3b730c88358c1c3881a46870e2652ab33fa3917a2aa53ddff3f4fa994c7daa56",
+    "errors.csv": "6fa92b61df0e796749ec7d45c8bd5316aa7498e2d6ebb44bd1364afebc6c33fb",
+    "macro.csv": "fb82455bdf0e034aed4b2b110b60b66a9b21c5dabb787ff97b9e346964405368",
+    "seal.json": "3357062b9c9afc859fb6c5e9be5715f8c75cef52bc3e1b71ff98a9306e707b54",
+    "trajectories.csv": "021827ddbe64da5ff2756fb2dd30b8bfef6c6562e17786e117306529646802e5"
+  },
+  "labels": "2f96de7df63826dda1b7eb529b8ede71075e7c7915e6bf85077759f406661dae",
+  "pin": "3357062b9c9afc859fb6c5e9be5715f8c75cef52bc3e1b71ff98a9306e707b54",
+  "rows": {
+    "contrasts": 612,
+    "coverage": 144,
+    "diagnostics": 192,
+    "errors": 696,
+    "macro": 216,
+    "trajectories": 10752
+  },
+  "scoring": "5a1aa4d75855e7446dfce5368d765f370c530bc5017f74b791a9df48a1dad0ac",
+  "statistics": "dbf88adced89f1d20d3ad2a570b12e6af4fbb0fb584feae6187858ddeb3a9da0"
+}

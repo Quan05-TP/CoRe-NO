@@ -1,5 +1,11 @@
 # H10 · Reconstructing a hidden change from 75 exterior observations
 
+**Results** · [Read the complete Chinese report](RESULTS_ZH.md) or the [primary score check](results/verified/SUMMARY.md).
+Neither primary test passed. The reconstruction did not stably beat the strongest
+same-layout control on any of the four panels. CFD benefited substantially
+from changing sensor locations. The model fell back to its analytic prior on
+that panel. The measured gains cannot be attributed to its learned update.
+
 The [protocol](PROTOCOL.md) fixes the primary model, comparisons, held-out
 panels and analysis before primary training and scoring. The two tasks are
 to improve a reconstruction at fixed measurements and to place the same

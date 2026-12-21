@@ -1,0 +1,68 @@
+{
+  "accepted_gpu_hours": 22.465564749726195,
+  "fit_count": 1200,
+  "max_abs_fallback_difference_pp": 1.0800353500428628e-06,
+  "median_paired_speed_pct": 181.6786444520183,
+  "primary": [
+    {
+      "adjusted_lower": -3.9151078430656847,
+      "control": "Cone",
+      "control_error": 0.05118382929605544,
+      "designated": 1,
+      "error": 0.05195341089854113,
+      "gain_pct": -1.5035639440619253,
+      "pooled_skill_pct": -2.7386561180226865,
+      "seed_wins": 0,
+      "stable": false,
+      "task": "Acoustic"
+    },
+    {
+      "adjusted_lower": -0.3992552471900218,
+      "control": "SpectralProbe",
+      "control_error": 0.017140646113036055,
+      "designated": 1,
+      "error": 0.0171406461509372,
+      "gain_pct": -2.2111852349127048e-07,
+      "pooled_skill_pct": 0.6137703164195929,
+      "seed_wins": 0,
+      "stable": false,
+      "task": "RB"
+    },
+    {
+      "adjusted_lower": -4.023449986182481,
+      "control": "SpectralPrior",
+      "control_error": 4.362903912915346,
+      "designated": 0,
+      "error": 4.3781000855404475,
+      "gain_pct": -0.34830408664552337,
+      "pooled_skill_pct": 56.907883823257954,
+      "seed_wins": 0,
+      "stable": false,
+      "task": "CFD"
+    },
+    {
+      "adjusted_lower": -9.128460133632448,
+      "control": "Harmonic",
+      "control_error": 0.031127617940406367,
+      "designated": 0,
+      "error": 0.03209538513168859,
+      "gain_pct": -3.1090306785922506,
+      "pooled_skill_pct": -4.476715018811683,
+      "seed_wins": 0,
+      "stable": false,
+      "task": "Maze"
+    }
+  ],
+  "primary_count": 2,
+  "primary_stable": 0,
+  "rows": {
+    "contrasts": 612,
+    "coverage": 144,
+    "diagnostics": 192,
+    "errors": 696,
+    "macro": 216,
+    "trajectories": 10752
+  },
+  "seal": "3357062b9c9afc859fb6c5e9be5715f8c75cef52bc3e1b71ff98a9306e707b54",
+  "sealed_paths": 655
+}
