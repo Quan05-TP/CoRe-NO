@@ -1,0 +1,12 @@
+{
+  "archive": "41bbc00535b8f6bc7b24e606fe0db4c11239474a33a6ba06bd916b52f142cb0e",
+  "audit": "b100f7f590b0c76e4641deb95fb1e07907ebe57397d1ce604c19daa2f1ea6d18",
+  "checked_rows": 153,
+  "code": "48efc78f602ad7caa02bcc94a016bef2b28801721755b707a56ed9875945a300",
+  "intervals": "pointwise paired 10000 resamples",
+  "matched": "2d6d09e4fdf13d094ae45918196288b4ac16db05f61e2994fa0c3fd7ff94ad9d",
+  "models": 51,
+  "seal": "69fb51ba453331a00911bdcc477f7e5e8ff450fa7256664194490eaba1526ed7",
+  "seed": 20621,
+  "stage": "post-hoc independent reduction"
+}

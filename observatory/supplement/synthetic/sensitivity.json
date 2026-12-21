@@ -1,0 +1,9 @@
+{
+  "draws": 2000,
+  "purpose": "post-hoc, reselect controls within each draw",
+  "rows": 180,
+  "scores_sha256": "6cb67e8c4a055abb13e9e5ebb4beba670e5ef9229d5b6611958cbc52551b3fcc",
+  "sha256": "dabeb29904d897e16c44bc49a0dedc37e61ca62fe723c7973b05756835d4e4eb",
+  "simultaneous": false,
+  "unit": "paired trajectory"
+}

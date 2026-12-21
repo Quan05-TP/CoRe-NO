@@ -1,0 +1,32 @@
+{
+  "draws": 2000,
+  "interpretation": "matched synthetic paths, pointwise intervals, folds reuse paths",
+  "layout_sha256": {
+    "Acoustic": "9845cefb5b9b6cdc6da9add47ef36c37ec7127959a449f0e870358c374bdd0ae",
+    "CFD": "1621ca0b4bbcbfbae19b3168a37b2776b44d67ab557fbb89854162cab856a7b9",
+    "RB": "2e98b340ba827a92ea53c8533105dd7df76094a4edb94ee80c00de214cbfb28d"
+  },
+  "noise": "one Gaussian field scaled to latent RMS, common across layouts",
+  "observations": [
+    5,
+    15
+  ],
+  "pairs": 54,
+  "score_rows": 720,
+  "sha256": {
+    "modal.csv": "6cb67e8c4a055abb13e9e5ebb4beba670e5ef9229d5b6611958cbc52551b3fcc",
+    "twins.csv": "9ca42e1645ed4eb5e0e6917cda79ccdbd991e841b16e1cabd7d7d86568b29f1a"
+  },
+  "source_count": 128,
+  "source_seed": 22398,
+  "target_center": [
+    4,
+    4
+  ],
+  "target_seeds": [
+    511891,
+    511892,
+    511893,
+    511894
+  ]
+}

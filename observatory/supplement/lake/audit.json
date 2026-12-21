@@ -1,0 +1,14 @@
+{
+  "comparison": "Target_Hybrid vs Validation_Hybrid on all",
+  "conditional_on": "source models, grouped folds, probe policies",
+  "draws": 10000,
+  "pointwise": true,
+  "scored": {
+    "effects.csv": "15a16b1ecead7d3f15aeb81514aec4ea2d0069ba5932af2a43fa0c2e293e6d16",
+    "entities.csv": "c28929c1e937fc3eee5ef64219eb48d1608aa37b3ecb6ba802530d173b1955b5",
+    "summary.csv": "c8b9cc6073f81d83c08fa996a4bf2f46dafb1a44d712def7ec62beafb8f9c492"
+  },
+  "seal_sha256": "69fb51ba453331a00911bdcc477f7e5e8ff450fa7256664194490eaba1526ed7",
+  "sensitivity": "connected components sharing reanalysis cells",
+  "unit": "lake"
+}

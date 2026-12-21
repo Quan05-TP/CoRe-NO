@@ -1,0 +1,143 @@
+{
+  "action_counts": {
+    "DeepVariance": {
+      "1": 0,
+      "3": 0,
+      "5": 456
+    },
+    "Fixed1": {
+      "1": 456,
+      "3": 0,
+      "5": 0
+    },
+    "Fixed3": {
+      "1": 0,
+      "3": 456,
+      "5": 0
+    },
+    "Fixed5": {
+      "1": 0,
+      "3": 0,
+      "5": 456
+    },
+    "Random": {
+      "1": 154,
+      "3": 159,
+      "5": 143
+    },
+    "Target": {
+      "1": 0,
+      "3": 0,
+      "5": 456
+    },
+    "Validation": {
+      "1": 0,
+      "3": 0,
+      "5": 456
+    },
+    "Variance": {
+      "1": 17,
+      "3": 0,
+      "5": 439
+    }
+  },
+  "action_winner": 5,
+  "counts": {
+    "test": {
+      "deep_entities": 89,
+      "entities": 126,
+      "groups": 130,
+      "profiles": 456,
+      "queries": 9054,
+      "selection": "3399f772f7cfca27facb7644d59316fb7faab01b2f7625d594edb91ddb4ea605",
+      "weather_cells": 86,
+      "years": [
+        2015,
+        2023
+      ]
+    },
+    "train": {
+      "deep_entities": 244,
+      "entities": 299,
+      "groups": 614,
+      "profiles": 2875,
+      "queries": 44028,
+      "selection": "496973eac0920d5d842260858c16f894046681b95e9a1f696ca378efaadcb2a2",
+      "weather_cells": 134,
+      "years": [
+        1985,
+        2014
+      ]
+    },
+    "val": {
+      "deep_entities": 52,
+      "entities": 64,
+      "groups": 149,
+      "profiles": 938,
+      "queries": 16089,
+      "selection": "d157af92f2cdf2bac7734b9755d8ba4a81965c7dd7db112c79b3278d6247d2da",
+      "weather_cells": 54,
+      "years": [
+        1989,
+        2014
+      ]
+    }
+  },
+  "input": {
+    "code": "5443ce7f19df332c4a1010fe0f5755d81ac44a88d444e2231d3121cc1e513a8b",
+    "historical_selection": "0ed894db1a9c0c31dceb38ae489309400434aeb5203409537e1b932bfe58c9b5",
+    "pilot": "cabfc39ca790ed01af9cf618ae0dba8eecf63e40c951cc1066e0b46db9d85472",
+    "plan": "1368116ab7f717fe20566aaaa21c41db2b86cc3f6ff0ad7c3fe1fdc6283624fd",
+    "source": {
+      "all13k_profiles_packed.pt": "41bbc00535b8f6bc7b24e606fe0db4c11239474a33a6ba06bd916b52f142cb0e",
+      "lakes.parquet": "a38d5ef9e0f02f9cc099920350b70d36d516d9a39ed27a811226c2f33ebf7266",
+      "meteorology_full10_13k.npz": "6e21e24968c8fd76056e76de993e9abee96281fc2b3de66815acd66881288364",
+      "profiles.parquet": "47902118e709144d66ed85c6df62c6a9aba79332532efd1cca5ff9ebe80deb8c",
+      "splits.parquet": "6acfb0dfa253df7dd2304cadbe122ca52d146df1d93b24b544fa0a7e650127ca"
+    }
+  },
+  "model_winner": [
+    5,
+    "ExtraTrees"
+  ],
+  "novel_entities": 25,
+  "validation": {
+    "1": {
+      "Copy": 8.553459807723598,
+      "Direct": 3.7783344951943674,
+      "ExtraTrees": 3.6797746478506825,
+      "Hybrid": 3.868995157694908,
+      "Residual": 4.068464740947907,
+      "Ridge": 5.14188386630231
+    },
+    "3": {
+      "Copy": 7.8862629265195086,
+      "Direct": 3.80381272116246,
+      "ExtraTrees": 3.6504151012094095,
+      "Hybrid": 3.7712931707478146,
+      "Residual": 3.8291371713402254,
+      "Ridge": 4.9313161997682435
+    },
+    "5": {
+      "Copy": 6.003982172995922,
+      "Direct": 3.0600302770021,
+      "ExtraTrees": 2.828954947049468,
+      "Hybrid": 2.9475069221944517,
+      "Residual": 2.9236650046463732,
+      "Ridge": 3.7149744537938307
+    },
+    "None": {
+      "Direct": 4.222133686596834,
+      "ExtraTrees": 4.145893307865415,
+      "Ridge": 5.199331917132472
+    }
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "sklearn": "1.5.1",
+    "torch": "2.6.0+cu126"
+  },
+  "weather_overlap": 65,
+  "zero_winner": "ExtraTrees"
+}
