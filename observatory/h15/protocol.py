@@ -34,6 +34,7 @@ PILOT=16
 HOLDOUT="285e549b3602bf034821ef119d25305ef6dd5dabfcd58b98fee10eb0561d730b"
 
 STRESS="d0edbe703753d54464da32a42e6162b3f61922412bc97464556169e8c6ed190e"
+WINDOWS="ca3863ef8e5be6d3d82ba0eccef5a9b6057e202b072805c2c32e30e79ec45ac5"
 def design(root,key,stress=False):
     manifest=(root/"stress"/"manifest.json" if stress else root/"query.json")
     if not manifest.exists() and not stress:manifest=root/"curator"/"holdout.json"
