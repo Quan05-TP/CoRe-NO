@@ -94,18 +94,19 @@ def one(root,record,j,t,length):
     label=panels.coarsen(a[keep:,:,:,0])[:,panels.CORE].astype("f4") if keep<length else np.zeros((0,100),"f4")
     npfile(p,x=ext,y=label,offset=off,size=size,raw=sha(b))
 
-def main(root,workers,supplement=False):
+def main(root,workers,supplement=False,velocity=False):
+    if velocity and not supplement:raise ValueError("velocity only is a supplement")
     plan=selection(supplement)
-    write(root/("extra.json" if supplement else "plan.json"),plan)
+    if not velocity:write(root/("extra.json" if supplement else "plan.json"),plan)
     with ThreadPoolExecutor(workers)as pool:
         links=sorted(set(r["url"] for r in plan))
         digest=list(pool.map(lambda u:check_header(root,u),links))
-        write(root/"headers.json",dict(zip(links,digest)))
+        if not velocity:write(root/"headers.json",dict(zip(links,digest)))
         print("headers checked",flush=True)
         m=len(plan)//4
         order=[r for i in range(m) for r in plan[i::m]]
         jobs={(pool.submit(one,root,r,*piece)):(r["group"],piece)for r in order for piece in pieces(r)
-              if not supplement or piece[0]==0}
+              if not supplement or piece[0]==int(velocity)}
         failed=[]
         for i,f in enumerate(as_completed(jobs)):
             try:f.result()
@@ -121,5 +122,6 @@ if __name__=="__main__":
     parser.add_argument("root",type=Path)
     parser.add_argument("--workers",type=int,default=10)
     parser.add_argument("--supplement",action="store_true")
+    parser.add_argument("--velocity",action="store_true")
     args=parser.parse_args()
-    main(args.root,args.workers,args.supplement)
+    main(args.root,args.workers,args.supplement,args.velocity)

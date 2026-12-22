@@ -191,7 +191,7 @@ def _run(root,slot,stage):
     if stage in ("field","travel"):
         layout=("Thermal1Now","Thermal2Now","Edge1","PlanEarly",
                 "LineEarly","FourComb","Normal2Retarded","Plates0")[slot]
-    if stage=="orbit":
+    if stage in ("orbit","quotient"):
         layout=("Thermal1Now","Thermal2Now","Edge1","PlanEarly",
                 "LineEarly","FourComb","PlateFast","Plates0")[slot]
     t0=time.monotonic()
@@ -222,6 +222,8 @@ def _run(root,slot,stage):
         order=("Travel","Free","NoFlux","Geometry")
     if stage=="orbit":
         order=("Sym","Thermal","Twin","Dihedral","Eight","Unit")
+    if stage=="quotient":
+        order=("Phase","Plain","Full","FullPlain","Odd","OddGate","DualGate")
     for arm in order:
         seedall(seed)
         row=base/f"{layout}_{arm}.json"
@@ -236,15 +238,18 @@ def _run(root,slot,stage):
         elif stage=="orbit":
             from .orbit import Orbit
             m=Orbit(plan,arm).cuda()
+        elif stage=="quotient":
+            from .quotient import Quotient
+            m=Quotient(plan,arm).cuda()
         else:m=(op.Transport(lib,plan,arm)if arm in TRANSFER else readers.Competitor(arm,plan)).cuda()
         prior=diagnostics(m,valid)if arm=="Path"else {}
         cost=elapsed(clock)+(priorcost if arm in TRANSFER else 0)
-        r,saved,fixed=train(m,fit,dev,seed,arm,cap=max({"try2":24.,"long":65.,"field":50.,"travel":46.,"orbit":48.}.get(stage,13.),cost+7.),base=cost,
-                            batch=256,limit=200000 if stage in ("long","field","travel","orbit") else (40000 if stage=="try2" else 12000))
+        r,saved,fixed=train(m,fit,dev,seed,arm,cap=max({"try2":24.,"long":65.,"field":50.,"travel":46.,"orbit":48.,"quotient":47.}.get(stage,13.),cost+7.),base=cost,
+                            batch=256,limit=200000 if stage in ("long","field","travel","orbit","quotient") else (40000 if stage=="try2" else 12000))
         r["diagnostics"]=diagnostics(m,valid)
         r["prior"]=prior
         row.write_text(json.dumps(r,allow_nan=False))
-        if stage in ("try2","long","field","travel","orbit"):
+        if stage in ("try2","long","field","travel","orbit","quotient"):
             torch.save(dict(weights=saved,prior=lib if arm in TRANSFER else None),row.with_suffix(".pt"))
         print(layout,arm,r["steps"],r["chosen"],round(r["prework"],2),
               {k:round(v[0],3)for k,v in r["diagnostics"].items()},flush=True)

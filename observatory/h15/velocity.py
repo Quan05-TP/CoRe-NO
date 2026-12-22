@@ -1,4 +1,4 @@
-"""Additional velocity histories reserved for the 128-case mechanistic audit."""
+"""Additional velocity histories for the mechanistic audit."""
 from pathlib import Path
 import numpy as np
 import sys
@@ -10,7 +10,7 @@ def curate(root,previous,name):
     stations=paired.SITES.T
     def reduce(x):
         return x[...,stations[0],stations[1]]
-    if name=="Acoustic":
+    if name in ("Acoustic","MoreWave"):
         rows=[]
         for g in d["group"]:
             f=root/"acoustic"/"parts"/g
