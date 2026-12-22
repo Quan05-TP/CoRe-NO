@@ -1,5 +1,8 @@
 # H11 · Inferring hidden motion from exterior histories
 
+**[H11 evaluation and diagnostics in Chinese](RESULTS_ZH.md)** · Neither primary test passed.
+The [score archive](results/audit.json) includes per-trajectory RMSEs and resampling results.
+
 The scientific question is whether a trajectory-specific model can detect
 when it has learned a useful direction of motion at unmeasured sites, and
 whether spending some readings on a second acquisition improves that decision.

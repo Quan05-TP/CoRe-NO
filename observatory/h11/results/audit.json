@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "acquisition": 824,
+    "compute": 192,
+    "contrasts": 296,
+    "coverage": 64,
+    "diagnostics": 32,
+    "errors": 1312,
+    "inference": 512,
+    "leave_condition": 5,
+    "macro": 148
+  },
+  "files": {
+    "acquisition.csv": "3a687da7640dfdabf1029e9178de4680a5bafa86a0507b016df895d9df6afe3a",
+    "center.npz": "a9048088d1e57bf19c66ab3581265ba6efd20f14a0b6adc6db805429c40e4bd5",
+    "compute.csv": "0d392c1308edaf363bbc116c7c67df97f2f937ecca000e395e0d6ab773239608",
+    "contrasts.csv": "832ef0ea20e21b6dd3962c62232507bdc627243588a63278e3c95fa4c2690728",
+    "coverage.csv": "11454f0e896f1a0aaa8cc0ca63528309cf9aa792acd63a45b151060a1ee9a4f0",
+    "diagnostics.csv": "71b4827869e806d4adce11d61e0ce6b87ee01e6a58375cb1f35dff79fc7d0194",
+    "errors.csv": "97d1cbaf000164c134419ab3f2b7f2cef07a6aa7ec99cb5bdbd946e285100ddd",
+    "inference.csv": "fa67236e11484a8d5ab920746eaa0807b748241a2afbc647d20c8d13bf7d11ff",
+    "leave_condition.csv": "ecdaf10ae8fbf9ce42513190b84bf4e4a07247781eb2f53aaead0af6aa498ab7",
+    "macro.csv": "2818dfa9f4641a1d890ca53b4733bed5857471d15ab310029687841151da5cf0",
+    "seal.json": "9a620ebdbd7f6f02da53421ea0958be64eb4b2fbf15c1fca7c690d20c96bdeae",
+    "selection.json": "e56a32ae3d6b6fb0a032d054ddb9d6872d4f3fadc651557c948bd22bf386c022"
+  },
+  "labels": "53cead8635a6a21fe5ce57fd3cb14d1afb0cb391a642fdac94205b374f2570f0",
+  "pin": "9a620ebdbd7f6f02da53421ea0958be64eb4b2fbf15c1fca7c690d20c96bdeae",
+  "stats": "dbf88adced89f1d20d3ad2a570b12e6af4fbb0fb584feae6187858ddeb3a9da0"
+}
