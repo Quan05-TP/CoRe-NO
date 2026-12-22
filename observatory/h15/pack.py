@@ -19,7 +19,8 @@ def on_grid(plan,grid):
     return np.array([plans.LAGS.index(-t)*len(sites)+np.where((sites==[a,b]).all(1))[0].item()
                       for a,b,t,c in plan])
 
-# Different simulation seeds across all six archives.
+# Seeds are distinct within each archive. The two multi-channel archive
+# pairs reuse some numbers across wave/flow, strictly within partition.
 SETTINGS={"wave":(128,1024,"base"),"flow":(92,512,"base"),
           "widewave":(64,1024,"wide"),"wideflow":(64,512,"wide"),
           "transport":(128,512,"multi"),"thermalV":(48,512,"multi"),

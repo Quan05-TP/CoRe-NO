@@ -76,3 +76,28 @@ batches, including every selected reading, the 16 targets, and the split
 index. A shared-file preparation race during development led to six worker
 exits. Only the completed archive passed to training, and all six exited
 workers were relaunched. Production uses one designated writer.
+
+The 6,112 batch files use 5,344 distinct integer seed values. There are
+384 shared values between transport and thermalV, and another 384 between
+reflect and noslip. The solvers initialize different fields, but the batch
+pairs need not be independent. All repeated values belong to the same split
+in both generators. No seed crosses a development, calibration, design or
+fitting boundary. Population counts below the batch level refer to
+trajectories, not independent simulation interventions.
+
+### Boundary provenance
+
+The acoustic inclusion overview and the [published generation
+code](https://huggingface.co/datasets/polymathic-ai/acoustic_scattering_inclusions/blob/c17cd1d16fd351594ccea628e575650b404c4a91/generation/acoustics_2d_interface_random_medium.py)
+give different descriptions of the reflective faces. The generation code
+assigns a wall on the lower side and extrapolation on the upper side of each
+coordinate. The original numerical prior uses this orientation. The fourth
+wave panel tests a boundary shift motivated by the overview. The fourth
+pair is called "match" in development scripts only for historical reasons.
+No conclusion relies on the source integrator being identical to the target.
+
+We separately test an unseen topology using [The Well maze
+data](https://huggingface.co/datasets/polymathic-ai/acoustic_scattering_maze),
+96 SHA-ordered trajectories from train files 12 and 13. Stored time coordinates
+are used to validate the archive (4/201 per step). Pressure-only estimator,
+history up to frame 50. Keep its scores apart from the primary comparison.

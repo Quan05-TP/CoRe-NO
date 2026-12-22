@@ -11,19 +11,23 @@ def build(data,name,variant,group,width=160):
 def work(root,slot,stage="separate"):
     out=root/stage
     out.mkdir(exist_ok=True)
-    seed=27873
+    seed=27873 if stage!="bridge" else 4765
     name=trials.LAYOUTS[slot]
     units=8 if slot in (2,3,4,5)else 4
     data,tests=panels.collect(root,name,"complete")
     print("loaded",name,units,flush=True)
     order=("Causal","Base","White","Inward","All","Reverse","Spectral")
     if stage=="coherence":order=("Causal","Pair","Raw","White","Solo","Odd","Even","Cosine")
+    if stage=="bridge":order=("Both","Real","Bare","Point","Reverse","Direct","Full","Unseen")
     for arm in order:
         f=out/f"{name}_{units}_{arm}.json"
         if f.exists():continue
         fit.seedall(seed)
         start=time.monotonic()
-        if stage=="coherence":
+        if stage=="bridge":
+            from . import reconstruct
+            model=reconstruct.Bridge(pack.layout(name),innovation.products(data["fit"]),units,arm).cuda()
+        elif stage=="coherence":
             from . import coherence
             model=coherence.Coherence(pack.layout(name)[:,:3],innovation.products(data["fit"]),arm,units).cuda()
         else:model=build(data,name,arm,units).cuda()

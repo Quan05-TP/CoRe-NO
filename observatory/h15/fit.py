@@ -44,7 +44,7 @@ def seedall(seed):
     torch.backends.cudnn.allow_tf32=False
 
 def train(model,fit,dev,seed,arm,cap=16.,batch=256,limit=12000,base=0.,formal=False,
-          warm_lr=.0017,freeze=False):
+          warm_lr=.0017,freeze=False,fixed_steps=512,objective=None,anneal=False):
     """One common optimization rule. Charge all work in this function.
 
     Validation and graph preparation are inside the clock. Checkpoint at
@@ -65,7 +65,9 @@ def train(model,fit,dev,seed,arm,cap=16.,batch=256,limit=12000,base=0.,formal=Fa
     ids=torch.arange(batch,device="cuda")%len(z)
     def step():
         zz,yy=z.index_select(0,ids),y.index_select(0,ids)
-        if isinstance(model,op.Transport):
+        if objective is not None:
+            loss=objective(model,zz,yy)
+        elif isinstance(model,op.Transport):
             loss=op.loss(model,zz,yy)
         else:loss=op.objective(model(zz),yy)
         loss.backward()
@@ -98,22 +100,27 @@ def train(model,fit,dev,seed,arm,cap=16.,batch=256,limit=12000,base=0.,formal=Fa
             values.append(float(rms(v-d).mean()/rms(d).mean()))
         err=sum(values)/len(values)
         if not math.isfinite(err):raise FloatingPointError(arm)
-        snap=state(model) if err<best else None
+        snap=state(model) if err<best or (formal and steps==fixed_steps) else None
         now=base+elapsed(begin)
         if now<=cap:
             record.append([steps,now,err,values])
-            if snap is not None:
+            if err<best:
                 best=err
                 saved=snap
                 beststep=steps
-            if steps==512:fixed=saved
+            if steps==fixed_steps:fixed=snap if formal else saved
         model.train()
         return now
     now=base+elapsed(begin)
-    if isinstance(model,op.Transport):now=check()
+    if isinstance(model,op.Transport) and not formal:now=check()
     last=now
     step_rate=.0005
-    while now+step_rate*block<cap and steps<limit:
+    stop=cap-(.25 if formal else 0.)
+    while now+step_rate*block<stop and steps<limit:
+        if anneal and steps>=fixed_steps:
+            # Use a warm-up plateau through the matched-work checkpoint.
+            progress=max(0.,min(1.,(now-fixed_time)/max(.01,stop-fixed_time)))
+            opt.param_groups[0]["lr"]=warm_lr*(.12+.88*.5*(1+math.cos(math.pi*progress)))
         events[0].record()
         draws=sample(counts,batch*block,g).view(len(counts),block,-1).transpose(0,1).reshape(block,batch)
         for idx in draws.unbind(0):
@@ -129,7 +136,11 @@ def train(model,fit,dev,seed,arm,cap=16.,batch=256,limit=12000,base=0.,formal=Fa
             raise FloatingPointError((arm,steps))
         steps+=block
         now=base+elapsed(begin)
-        if steps in (16,32,64,128,256,512,1024,2048,4096,8192) or (steps>512 and now-last>=cap*.13):
+        if formal:
+            if steps in (64,256,fixed_steps,1024,2048,4096,8192,16384,32768,65536) or (steps>fixed_steps and now-last>=cap*.12):
+                now=last=check()
+            if steps==fixed_steps:fixed_time=now
+        elif steps in (16,32,64,128,256,512,1024,2048,4096,8192) or (steps>512 and now-last>=cap*.13):
             now=last=check()
     if now<cap and (not record or steps!=record[-1][0]):check()
     if saved is None:raise ValueError(("no checkpoint",arm,cap,base,elapsed(begin)))
@@ -137,7 +148,8 @@ def train(model,fit,dev,seed,arm,cap=16.,batch=256,limit=12000,base=0.,formal=Fa
     model.eval()
     return dict(seed=seed,arm=arm,params=sum(t.numel()for t in p),prework=base,cap=cap,
         funding=base+elapsed(begin),updates=updates,steps=steps,chosen=beststep,
-        checks=record,dev=best),saved,fixed
+        checks=record,dev=best,batch=batch,fixed_steps=fixed_steps if fixed is not None else None,
+        anneal=anneal,lr=warm_lr),saved,fixed
 
 
 def take(data,index,limit=None):

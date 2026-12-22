@@ -14,7 +14,7 @@ def normalize(x,plan):
     return z*s
 
 def sources(root,name,view="all"):
-    if view not in ("all","first","wide","last","match","complete","pair"):
+    if view not in ("all","first","wide","last","match","complete","pair","common"):
         raise ValueError(view)
     available=[i for i,(a,b)in enumerate(SOURCES)
         if pack.on_grid(pack.layout(name),pack.SETTINGS[a][2]) is not None]
@@ -23,6 +23,9 @@ def sources(root,name,view="all"):
     if view=="last":available=[2]
     pairs=[SOURCES[i]for i in available]
     if view=="match":return [EXTRA]
+    if view=="common":
+        if 1 not in available:raise ValueError("missing scalar archive")
+        return [SOURCES[1],SOURCES[2],EXTRA]
     if view=="pair":return [SOURCES[2],EXTRA]
     if view=="complete":return pairs+[EXTRA]
     return pairs
