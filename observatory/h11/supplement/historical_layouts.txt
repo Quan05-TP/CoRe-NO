@@ -1,0 +1,8 @@
+Acoustic Trace 64 Base=0.051324838 Joint=0.051326679 Active=0.051296739 Geometry=0.051207131 Fixed=0.051207131 Random=0.051273925 Joint_vs_Base=-0.0036 Joint_vs_Geometry=-0.2335 Joint_vs_Active=-0.0584 Joint_wins_vs_Base=34
+Acoustic SpectralProbe 64 Base=0.051279268 Joint=0.051243214 Active=0.051299957 Geometry=0.051274191 Fixed=0.051274191 Random=0.051277323 Joint_vs_Base=0.0703 Joint_vs_Geometry=0.0604 Joint_vs_Active=0.1106 Joint_wins_vs_Base=35
+RB Trace 64 Base=0.017188996 Joint=0.017215339 Active=0.017201699 Geometry=0.017225611 Fixed=0.017225611 Random=0.017260632 Joint_vs_Base=-0.1533 Joint_vs_Geometry=0.0596 Joint_vs_Active=-0.0793 Joint_wins_vs_Base=32
+RB SpectralProbe 64 Base=0.017193033 Joint=0.017177341 Active=0.017174583 Geometry=0.017166385 Fixed=0.017166385 Random=0.017164161 Joint_vs_Base=0.0913 Joint_vs_Geometry=-0.0638 Joint_vs_Active=-0.0161 Joint_wins_vs_Base=33
+CFD Trace 64 Base=5.3145497 Joint=5.4192356 Active=5.0881382 Geometry=4.8551143 Fixed=4.9509272 Random=5.0209864 Joint_vs_Base=-1.9698 Joint_vs_Geometry=-11.6191 Joint_vs_Active=-6.5072 Joint_wins_vs_Base=32
+CFD SpectralProbe 64 Base=4.3133875 Joint=4.2603929 Active=4.1249218 Geometry=3.8561379 Fixed=4.1793191 Random=4.2958567 Joint_vs_Base=1.2286 Joint_vs_Geometry=-10.4834 Joint_vs_Active=-3.2842 Joint_wins_vs_Base=32
+Maze Trace 64 Base=0.03117404 Joint=0.031173644 Active=0.03120891 Geometry=0.03117935 Fixed=0.03117935 Random=0.031193186 Joint_vs_Base=0.0013 Joint_vs_Geometry=0.0183 Joint_vs_Active=0.1130 Joint_wins_vs_Base=33
+Maze SpectralProbe 64 Base=0.031149017 Joint=0.031159648 Active=0.031139157 Geometry=0.031134675 Fixed=0.031134675 Random=0.031130521 Joint_vs_Base=-0.0341 Joint_vs_Geometry=-0.0802 Joint_vs_Active=-0.0658 Joint_wins_vs_Base=35
