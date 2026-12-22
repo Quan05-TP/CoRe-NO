@@ -2,6 +2,8 @@
 
 [Protocol](PROTOCOL.md) · [Data provenance](DATA.md) · [Experiment matrix](protocol.py)
 
+[盲测结果与误差归因](RESULTS_ZH.md) · [Reproducible risk tables](results/receipt.json)
+
 The task is to predict the *signed change* of a field at 16 points inside
 a 100-cell unseen region. Two subsequent frames define the target. Only
 older values measured outside the region are allowed. Readers have no

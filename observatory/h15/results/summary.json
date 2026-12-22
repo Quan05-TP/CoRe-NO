@@ -1,0 +1,123 @@
+{
+  "files": {
+    "acquisition.csv": "a503fa868deb5a2da8fa16b7df0946b928cc2d9543d68c5b82c30348cca7601d",
+    "analytic.csv": "f8231f662ad5a14edeba0334e930cdb293e9d3e0d832a5fea5ca994d10b53a62",
+    "blocks.csv": "67db000845a2d4fba8058a97c37792858e36ff5720136b95461881a6d0af4761",
+    "comparisons.csv": "3a2a503773bebf534acc2ac4f2b986ed21ca386035c6ed94921381dee96ed659",
+    "costs.json": "ac95b056e79d01d1ed1743e834a110127112f8603012766311c5387ffdb70252",
+    "diagnostics.json": "be2c7538d0d3dcbc3ded8b48d6ef8ac904313e60e4530591012c53083a6da082",
+    "modal.csv": "4c8a0181dd80ef0da0ae85c6373e51942af9eb55bf1f51724d4e74279ddf1df5",
+    "neighbors.csv": "9afac5951724a7935bba456fa401cdc866a0f0d80ecf4cd6b67503966a726a26",
+    "neural.csv": "cfad255a4a062158017c0879b51bfebb4c40cb93c316c377433db33d6f07db83",
+    "policy.csv": "0c2ece628566560bad8c667e7b52abe87e4f0a290894b79041e0c3c064b0a380",
+    "rankings.csv": "8de96996c669a080bf46dab073f4afdb22fd55a6a73e36a1027776436d94bd22",
+    "signal.csv": "11f31e4c67c9971fee5e1728a52f8cbbb5d5080e7b610b359c196d7aa71eb20c",
+    "temporal.csv": "3bb2a42892d364db3fb66a214c0b62b8c300d62fa02231a691099e2c227a790c",
+    "tournament.json": "29c9b3c837cc18946223c0c53560f5655e1447d0da4b1ddff10b44348e48575e"
+  },
+  "independent": 535,
+  "primary": "Synthesis.Joint",
+  "resamples": 10000,
+  "seal": "28a36418f3759b6567dbd8f5880de6bdf33ece06972e433e624ccf50e548021b",
+  "trajectories": 769,
+  "verdict": {
+    "both/all": {
+      "both": false,
+      "gain": -1.7269759520642913,
+      "lower": -5.489233306669511,
+      "pressure": false,
+      "thermal": false
+    },
+    "both/decision": {
+      "both": false,
+      "gain": 0.02115633562585484,
+      "lower": -0.12054805516715977,
+      "pressure": false,
+      "thermal": false
+    },
+    "both/full_budget": {
+      "both": false,
+      "gain": -5.325817112889709,
+      "lower": -15.499278716784064,
+      "pressure": false,
+      "thermal": false
+    },
+    "both/same_updates": {
+      "both": false,
+      "gain": -0.7222385203834669,
+      "lower": -2.7803987153078586,
+      "pressure": false,
+      "thermal": false
+    },
+    "both/standard": {
+      "both": false,
+      "gain": 3.8972991599876825,
+      "lower": -0.4009992061715044,
+      "pressure": true,
+      "thermal": false
+    },
+    "both/static": {
+      "both": false,
+      "gain": -3.564143491889471,
+      "lower": -10.873236303202825,
+      "pressure": false,
+      "thermal": false
+    },
+    "both/with_calibration": {
+      "both": false,
+      "gain": -2.667710293124126,
+      "lower": -6.440395756667593,
+      "pressure": false,
+      "thermal": false
+    },
+    "excluded/all": {
+      "both": false,
+      "gain": -2.0627869230220974,
+      "lower": -3.635891121087492,
+      "pressure": false,
+      "thermal": false
+    },
+    "excluded/decision": {
+      "both": false,
+      "gain": 0.11177628052075894,
+      "lower": 0.027979648810555757,
+      "pressure": true,
+      "thermal": false
+    },
+    "excluded/full_budget": {
+      "both": false,
+      "gain": -2.1240671410101664,
+      "lower": -3.7704564958980247,
+      "pressure": false,
+      "thermal": false
+    },
+    "excluded/same_updates": {
+      "both": false,
+      "gain": 0.02425579394600974,
+      "lower": -0.9605243758560447,
+      "pressure": false,
+      "thermal": false
+    },
+    "excluded/standard": {
+      "both": false,
+      "gain": -2.0627869230220974,
+      "lower": -3.635891121087492,
+      "pressure": false,
+      "thermal": false
+    },
+    "excluded/static": {
+      "both": false,
+      "gain": -0.021043974994378045,
+      "lower": -1.1095877816154214,
+      "pressure": false,
+      "thermal": false
+    },
+    "excluded/with_calibration": {
+      "both": false,
+      "gain": -2.0627869230220974,
+      "lower": -3.635891121087492,
+      "pressure": false,
+      "thermal": false
+    }
+  }
+}
