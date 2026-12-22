@@ -105,3 +105,39 @@ Before reading any target response for scoring, lock all prediction arrays,
 training receipts, source code and input identities in a SHA-256 manifest.
 The 673 primary and reference trajectories and the 96 stress trajectories
 are never used to select among methods, checkpoints or budgets.
+
+## Locked model matrix and comparisons
+
+Use Synthesis.Joint, scalar two-action policy and raw output as the single
+primary configuration. It is specified before formal fitting and before
+evaluating any query. It had the best average source validation among eight
+methods in all four geometries of the two-seed compare stage. The later
+development sweeps test failure mechanisms. They cannot replace the
+primary hypothesis. Report all such alternatives, including any that
+outperform the nominated design. A win against only the smaller standard
+family is insufficient to claim best among all tested methods.
+
+* Main uses 26 neural estimators on both geometries with eight seeds, 416 fits.
+* Exclusion uses 11 on each geometry for each source family with eight seeds,
+  352 fits. It excludes the opposite family from both learned predictors
+  and the acquisition regression. The first two numerical archives do not
+  enter these experiments.
+* Retain twelve analytic predictions per training pool and layout. Exact
+  ridge, Gaussian KRR and adaptive kernel regression on 1,152 supports
+  complement full-fold regression, multiple-bandwidth Nyström regression,
+  full-data kernel stacking, neighborhoods, latent law mixtures, scalar GP,
+  original and stabilized Trace and zero increment. Repeated analytic
+  predictions share weights across random seeds. Only selected actions vary.
+* Compare raw to raw as primary. Report the paired 2,048-step comparison,
+  thresholded and corrected alternatives and the best alternative with
+  extra calibration separately. A calibrated result cannot replace raw.
+  Standard neural comparisons cover MLP, DeepONet, SHRED-style GRU,
+  a gated linear mixture, FNO, UNet, self-attention and a set network.
+  These are sparse-input implementations in a common framework.
+  No claim covers an untested method or an original implementation
+  with its own architecture search.
+* The temporal extension uses both fixed geometries under the same count
+  and independently chosen actions per time. Include a predeclared subset
+  of 12 neural models and both Trace variants on the paired source fit.
+  Measure the spatial RMSE for each time and report complex temporal
+  alignment and lagged correlation as diagnostics only.

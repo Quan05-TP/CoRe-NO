@@ -13,11 +13,17 @@ BATCH=384
 FIXED=2048
 PRIMARY="Synthesis.Joint"
 NEURAL=(PRIMARY,"Co.Causal","Co.Raw","Orbit","Innov.Reverse","Co.Solo",
+        "Synthesis.Uniform","Retarded.Resolved","Retarded.NoBand","Retarded.NoOdd",
+        "Dispatch.Soft","Dispatch.NoLaw","Dispatch.Uniform",
         "Bridge.Real","Spectra","Synthesis.Empty","Synthesis.Flat",
         "Lattice","MLP","DeepONet","SHRED","AdaptiveLinear","FNO","UNet","Attention","Set")
 ANALYTIC=("Hold","Trace","TraceJ0","GP","Ridge","Support","Nystrom","Neighbors","Adaptive","FullAKR")
 CLOSED=tuple(s for s in ANALYTIC if s!="Support")+("SupportRidge","SupportKRR","SupportAKR")
-STRICT=(PRIMARY,"Co.Raw","Orbit","SHRED","FNO","DeepONet","MLP","Lattice")
+STRICT=(PRIMARY,"Co.Raw","Orbit","SHRED","FNO","DeepONet","MLP","Lattice",
+        "Synthesis.Uniform","Retarded.Resolved","Dispatch.Soft")
+STANDARD=("MLP","DeepONet","SHRED","AdaptiveLinear","FNO","UNet","Attention","Set")
+REPLAY=(PRIMARY,"Synthesis.Uniform","Retarded.Resolved","Dispatch.Soft","Co.Raw",
+        "Co.Causal","Orbit","FNO","DeepONet","SHRED","MLP","UNet")
 ACQUISITION=("FourComb","Thermal1Now","PlateFast","WSix","Drift","Joint")
 CAP=104.
 TRANSFER_CAP=68.
