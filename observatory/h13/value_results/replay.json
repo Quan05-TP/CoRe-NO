@@ -1,0 +1,15 @@
+{
+  "analysis": "post-hoc only, truth oracles are not deployable",
+  "counts": {
+    "matches": 18,
+    "summary": 201,
+    "truth_oracles": 960
+  },
+  "max_abs_average_rmse_difference": {
+    "Acoustic": 1.3877787807814457e-17,
+    "RB": 6.938893903907228e-18,
+    "Radiative": 2.7755575615628914e-17
+  },
+  "pin": "b8650bc05ae22705b299ddc5637fd849792b8da6eae67cdeb8c624eae9d8602c",
+  "source_sha256": "5fb8951d6db4c3b6a245a2253a99016d24642a2b5a8d06399b40c8269cb416e9"
+}
