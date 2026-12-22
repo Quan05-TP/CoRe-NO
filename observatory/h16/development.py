@@ -9,7 +9,8 @@ from observatory.h15.source import rms,norm
 
 DEV=("Clock.Full","Clock.Static","Clock.NoPhase","Clock.Only","Clock.Single",
      "Evolution.Joint","Evolution.OneScale","Evolution.NoTransport",
-     "Synthesis.Joint","Synthesis.Uniform","Dispatch.Soft","Orbit")
+     "Synthesis.Joint","Synthesis.Uniform","Dispatch.Soft","Orbit",
+     "Packet.Full","Packet.NoStation","Packet.NoSplit","Packet.Flat","Retarded.NoOdd")
 
 def diagnostics(m,x,y):
     z,s=norm(x)

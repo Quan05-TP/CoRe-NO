@@ -53,7 +53,7 @@ def train(a,f,y,seed,steps=1490,batch=384):
     g=torch.Generator(device=f.device).manual_seed(seed)
     torch.manual_seed(seed)
     model=Gain().to(f.device)
-    optimizer=torch.optim.AdamW(model.parameters(),lr=.003,weight_decay=.004)
+    optimizer=torch.optim.AdamW(model.parameters(),lr=.003,weight_decay=.004,fused=f.is_cuda)
     U=laws.dct().to(f.device)
     target=y@U
     d,b=costs(target,a)
@@ -62,8 +62,8 @@ def train(a,f,y,seed,steps=1490,batch=384):
     harm=(-b).relu()
     label=(d>0).float()
     res=(target-a).abs().clamp_min(1.e-6).log()*.25
-    for j in range(steps):
-        ids=torch.randint(len(a),(batch,),device=a.device,generator=g)
+    ids=torch.arange(batch,device=f.device)%len(f)
+    def step():
         p,u,v,w,scale,correction=model(f[ids])
         binary=nn.functional.binary_cross_entropy_with_logits(p,label[ids])
         # Poisson deviance for continuous nonnegative quantities targets
@@ -73,9 +73,25 @@ def train(a,f,y,seed,steps=1490,batch=384):
         loss=binary+.16*avg+1.5*(w-d1[ids]).square().mean()+.3*(scale-res[ids]).square().mean()
         corrected=(1.+.85*correction.tanh())*a[ids]
         loss=loss+3.*(rms(corrected-target[ids])/(.25+rms(target[ids]))).mean()
-        optimizer.zero_grad(set_to_none=True)
         loss.backward()
+        return loss
+    graph=None
+    if f.is_cuda:
+        for _ in range(3):
+            optimizer.zero_grad(set_to_none=True)
+            step()
+        graph=torch.cuda.CUDAGraph()
+        optimizer.zero_grad(set_to_none=True)
+        with torch.cuda.graph(graph,stream=torch.cuda.current_stream()):
+            loss=step()
+    for indices in torch.randint(len(a),(steps,batch),device=a.device,generator=g).unbind():
+        ids.copy_(indices)
+        if graph is not None:graph.replay()
+        else:
+            optimizer.zero_grad(set_to_none=True)
+            loss=step()
         optimizer.step()
+    if not torch.isfinite(loss):raise ValueError("invalid modal fit")
     return model.eval()
 
 @torch.no_grad()
