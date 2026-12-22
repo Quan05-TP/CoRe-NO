@@ -67,7 +67,9 @@ def auc(prob,truth):
     from scipy.stats import rankdata
     p=prob.ravel()
     y=truth.ravel().astype(bool)
-    n=y.sum()
+    # Platform NumPy int may be int32 (Win64). Rank sums of 100k entries
+    # already exceed 2^31. Use Python integers for both combinatorial terms.
+    n=int(y.sum())
     if not 0<n<len(p):return None
     return float((rankdata(p)[y].sum()-n*(n+1)/2)/(n*(len(p)-n)))
 

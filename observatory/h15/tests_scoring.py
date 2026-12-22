@@ -5,6 +5,15 @@ import numpy as np, unittest
 from . import resample as rs,contest,panels_score as ps,scores_diagnostics as sd,protocol as P,score
 
 class Tests(unittest.TestCase):
+    def test_large_auc(self):
+        from .mechanism import auc
+        # Scores are increasing, with ties within each class.
+        truth=np.arange(102400)>=52000
+        self.assertAlmostEqual(auc(truth.astype(float),truth),1.)
+        self.assertAlmostEqual(auc((-1.)*truth,truth),0.)
+        self.assertAlmostEqual(auc(np.ones_like(truth,float),truth),.5)
+        self.assertIsNone(auc(np.ones(10),np.ones(10)))
+
     def test_blocked(self):
         b=np.repeat(np.arange(7),19)
         ic=np.tile(np.arange(19),7)
