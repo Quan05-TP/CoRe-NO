@@ -49,3 +49,66 @@ python -Bu -m observatory.h16.sound ROOT 7 800
 python -Bu -m observatory.h16.cases ROOT
 python -Bu -m observatory.h16.cases ROOT H14_CURATOR H15_CURATOR
 ~~~
+
+
+## Execution and replay
+
+Use the [locked comparison](PROTOCOL.md) and [rationale](concept.md).
+Use Python with NumPy, SciPy, PyTorch, CuPy for the CUDA toolkit, and Bash
+with flock. The source archive from H15 is read-only. Transfer the blind
+directory and the two development inputs. Leave the reference directory,
+index and case records with the curator. The numerical source and historical
+development directories are available on shared storage.
+
+~~~bash
+export PYTHONPATH=.:..
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -Bu -m unittest observatory.h16.tests observatory.h16.tests_inference
+python -Bu -m observatory.h16.rehearsal 10000
+python -Bu -m observatory.h16.archive RUN H15_RUN
+# On each of two four-card nodes set OFFSET to 0 or 4
+for i in 0 1 2 3
+do
+    CUDA_VISIBLE_DEVICES=$i bash observatory/h16/run.sh RUN H15_RUN "$((OFFSET+i))" &
+done
+wait
+# Once, after all eight success messages
+python -Bu -m observatory.h16.seal RUN
+~~~
+
+Before scoring, record the SHA-256 commitment independently. Copy only the
+sealed inventory and seal.json from RUN to REPLAY. The digests include
+the training receipts and program sources. The sealing pass also reads and
+hashes the actual snapshots. The replay pass verifies saved predictions
+and metadata and does not require model weights.
+
+~~~bash
+python -Bu -m observatory.h16.seal REPLAY "$SHA256"
+python -Bu -m observatory.h16.score ROOT REPLAY "$SHA256" REPORT
+python -Bu -m observatory.h16.verify REPLAY "$SHA256" REPORT RESULTS
+python -Bu -m observatory.h16.verify RESULTS
+~~~
+
+The public replay recomputes the nomination, rankings, paired intervals,
+source comparisons and verdict from the archived numeric risks. Recomputing
+the original predictions requires the private run artifacts. The per-GPU
+wall-clock budget may produce different update counts when retraining.
+
+
+## Exterior station audit
+
+Run the first command after sealing on the compute host. Transfer only
+the three ATLAS files to the offline scoring host. The second command
+uses the sealed predictions to check eligibility before reading outcomes.
+
+~~~bash
+python -Bu -m observatory.h16.station RUN ATLAS
+python -Bu -m observatory.h16.station ROOT REPLAY "$SHA256" ATLAS STATION.json
+~~~
+
+This diagnostic compares rankings of sixteen source-derived linear
+maps on withheld stations and the deep target. All input histories at
+the queried station are set to zero weight in the corresponding exterior
+prediction. The diagnostic selects a chart with all station residuals.
+It is a descriptive test of transfer, with neither a new blind submission
+nor a claim that a deployed gate has never seen the exterior readings.
