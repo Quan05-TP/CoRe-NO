@@ -91,7 +91,7 @@ def step_cpu(p,q,a,b,c,damp):
     drag[:,:,-1]+=b[:,:,-1].sqrt()*(c/2)
     return p+((p-q)*(1-drag)+c*c*r)/(1+drag)
 
-def rollout(batch,n,seed,device,debug=False):
+def rollout(batch,n,seed,device,debug=False,archive=layout):
     if n%20:raise ValueError("resolution")
     gen=torch.Generator(device=device).manual_seed(seed)
     p,rho,label=init(batch,n,device,gen)
@@ -128,21 +128,22 @@ def rollout(batch,n,seed,device,debug=False):
         raise ValueError("unstable solution")
     speed=2./rho.sqrt()
     truth=torch.stack((speed.mean((1,2)),speed.std((1,2)),label.float()),1)
-    return layout.compress(stack,truth)
+    return archive.compress(stack,truth)
 
 
-def simulate(root,slot,batches,batch,n,offset=0):
+def simulate(root,slot,batches,batch,n,offset=0,extended=0):
     device="cuda"
     torch.set_num_threads(1)
-    target=root/"wave"
+    from . import paired
+    target=root/("widewave" if extended else "wave")
     target.mkdir(parents=True,exist_ok=True)
     start=time.monotonic()
     for k in range(offset,offset+batches):
         dest=target/f"s{slot:02d}.{k:04d}.npz"
         if dest.exists():
             continue
-        seed=2415000+8*k+slot
-        data=rollout(batch,n,seed,device,debug=(k==offset))
+        seed=2415000+8*k+slot+1000000*extended
+        data=rollout(batch,n,seed,device,debug=(k==offset),archive=paired if extended else layout)
         cpu={name:v.cpu().numpy()for name,v in data.items()}
         tmp=dest.with_suffix(".tmp")
         with tmp.open("wb")as f:

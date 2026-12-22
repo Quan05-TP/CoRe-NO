@@ -24,7 +24,7 @@ def url(kind,chunk,partition):
     return (BASE+kind+"/resolve/"+REVISIONS[kind]+"/data/"+
             partition+"/acoustic_scattering_"+kind+f"_chunk_{chunk}.hdf5")
 
-def selection():
+def selection(supplement=False):
     used=history.exclusions() | set(history.plan()["groups"]["test"])
     valid=[]
     for kind,part,chunks in [("inclusions","train",(14,15)),("discontinuous","test",(18,19))]:
@@ -32,11 +32,12 @@ def selection():
             short=f"Acoustic-{part}-acoustic_scattering_{kind}_chunk_{chunk}"
             if any(g.startswith(short+"-") for g in used):
                 raise ValueError("old trajectory")
-            ids=sorted(range(100),key=lambda i:sha(("h15-paired-v1/"+short+str(i)).encode()))[:32]
+            order=sorted(range(100),key=lambda i:sha(("h15-paired-v1/"+short+str(i)).encode()))
+            ids=order[32:] if supplement else order[:32]
             for j in ids:
                 valid.append(dict(group=short+f"-{j:03d}",family=kind,episode=j,
                                   url=url(kind,chunk,part),chunk=chunk,partition=part))
-    if len(set(r["group"]for r in valid))!=128:
+    if len(set(r["group"]for r in valid))!=(272 if supplement else 128):
         raise ValueError("count")
     return valid
 
@@ -93,16 +94,18 @@ def one(root,record,j,t,length):
     label=panels.coarsen(a[keep:,:,:,0])[:,panels.CORE].astype("f4") if keep<length else np.zeros((0,100),"f4")
     npfile(p,x=ext,y=label,offset=off,size=size,raw=sha(b))
 
-def main(root,workers):
-    plan=selection()
-    write(root/"plan.json",plan)
+def main(root,workers,supplement=False):
+    plan=selection(supplement)
+    write(root/("extra.json" if supplement else "plan.json"),plan)
     with ThreadPoolExecutor(workers)as pool:
         links=sorted(set(r["url"] for r in plan))
         digest=list(pool.map(lambda u:check_header(root,u),links))
         write(root/"headers.json",dict(zip(links,digest)))
         print("headers checked",flush=True)
-        order=[r for i in range(32) for r in plan[i::32]]
-        jobs={(pool.submit(one,root,r,*piece)):(r["group"],piece)for r in order for piece in pieces(r)}
+        m=len(plan)//4
+        order=[r for i in range(m) for r in plan[i::m]]
+        jobs={(pool.submit(one,root,r,*piece)):(r["group"],piece)for r in order for piece in pieces(r)
+              if not supplement or piece[0]==0}
         failed=[]
         for i,f in enumerate(as_completed(jobs)):
             try:f.result()
@@ -117,5 +120,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("root",type=Path)
     parser.add_argument("--workers",type=int,default=10)
+    parser.add_argument("--supplement",action="store_true")
     args=parser.parse_args()
-    main(args.root,args.workers)
+    main(args.root,args.workers,args.supplement)

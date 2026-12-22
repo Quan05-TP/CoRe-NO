@@ -31,6 +31,9 @@ def one(x,y,library):
     return res
 
 def main(root,slot,part="quick"):
+    from . import paired,wide
+    menu=paired if part=="wide" else plans
+    load=wide.load if part=="wide" else source.load
     torch.set_num_threads(1)
     started=time.monotonic()
     target=root/("survey_"+part)
@@ -39,16 +42,16 @@ def main(root,slot,part="quick"):
         sets={n:source.arrays([p for p in source.paths(root,n,"fit")if int(p.stem[4:])<52],"cuda") for n in source.FAMILIES}
         valid={n:source.arrays([p for p in source.paths(root,n,"design")if int(p.stem[4:])<52],"cuda")for n in source.FAMILIES}
     else:
-        sets={n:source.load(root,n,"fit")for n in source.FAMILIES}
-        valid={n:source.load(root,n,"design")for n in source.FAMILIES}
+        sets={n:load(root,n,"fit")for n in source.FAMILIES}
+        valid={n:load(root,n,"design")for n in source.FAMILIES}
     for n in ("oldAcoustic","oldRB"):
-        valid[n]=source.load(root,n,"design")
-    for i in range(slot,len(plans.NAMES),8):
-        plan=plans.NAMES[i]
+        valid[n]=load(root,n,"design")
+    for i in range(slot,len(menu.NAMES),8):
+        plan=menu.NAMES[i]
         path=target/(plan+".json")
         if path.exists():continue
-        index=torch.as_tensor(plans.INDEX[i],device="cuda")
-        lib={"Trace2":laws.tensors(laws.condition(laws.covariance(plans.PLANS[i])),"cuda")}
+        index=torch.as_tensor(menu.INDEX[i],device="cuda")
+        lib={"Trace2":laws.tensors(laws.condition(laws.covariance(menu.PLANS[i])),"cuda")}
         for n,(x,y)in sets.items():
             z=read(x,index)
             for k in (1,8,24,64):

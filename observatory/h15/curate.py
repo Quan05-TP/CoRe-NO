@@ -16,7 +16,7 @@ def put(root,name,x,y,group,block,initial,source):
         raise ValueError("curated arrays")
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError("finite values required")
-    blind=name in ("Acoustic","RB","FreshRB")
+    blind=name in ("Acoustic","MoreWave","RB","FreshRB")
     if blind:
         npfile(root/"answers"/(name+".npz"),group=group,y=y.astype("f4"))
     npfile(dest/(name+".npz"),x=x.astype("f4"),group=group,block=np.array(block),
@@ -47,7 +47,8 @@ def convection(root,part='test'):
                 x.append(_exterior(a))
             else:
                 y.append(coarsen(a)[:,8:12,8:12])
-        groups.extend(f"{part}/{ra}/{i+(40 if part=='train' else 0)}"for i in range(len(a)))
+        off={"train":40,"dev":21}.get(part,0)
+        groups.extend(f"{part}/{ra}/{i+off}"for i in range(len(a)))
         blocks.extend([ra]*len(a))
         xs.append(pick(np.stack(x,1)))
         ys.append((y[1]-y[0]).reshape(len(a),16))
@@ -58,12 +59,15 @@ def convection(root,part='test'):
         other=json.loads((root/"audit"/"RB.json").read_bytes())["initial"]
         if set(other)&set(initial):
             raise ValueError("overlap in split "+part+"; do not export")
-    put(root,{"test":"RB","val":"valRB","train":"FreshRB"}[part],np.concatenate(xs),np.concatenate(ys),
+        if part=="dev":
+            fresh=json.loads((root/"audit"/"FreshRB.json").read_bytes())["initial"]
+            if set(fresh)&set(initial):raise ValueError("holdout leakage")
+    put(root,{"test":"RB","val":"valRB","train":"FreshRB","dev":"oldDev"}[part],np.concatenate(xs),np.concatenate(ys),
         groups,blocks,initial,audit)
 
-def wave(root,previous):
+def wave(root,previous,supplement=False):
     initial,groups,blocks,xs,ys,audit=[],[],[],[],[],[]
-    for row in acoustic.selection():
+    for row in acoustic.selection(supplement):
         name=row["group"]
         folder=root/"acoustic"/"parts"/name
         initial.append(str(read(folder/"0.0.npz")["initial"]))
@@ -74,9 +78,11 @@ def wave(root,previous):
         xs.append(pick(np.concatenate([p["x"] for p in parts])[:,0][None]))
         ys.append(deep(np.concatenate([p["y"]for p in parts])))
     past=json.loads((previous/"acoustic"/"initial.json").read_bytes())["records"]
-    if len(set(initial))!=128 or set(initial)&{r["sha256"]for r in past}:
+    prev={r["sha256"]for r in past}
+    if supplement:prev.update(json.loads((root/"audit"/"Acoustic.json").read_bytes())["initial"])
+    if len(set(initial))!=(272 if supplement else 128) or set(initial)&prev:
         raise ValueError("reuse of startup pressure")
-    put(root,"Acoustic",np.concatenate(xs),np.concatenate(ys),groups,blocks,initial,audit)
+    put(root,"MoreWave"if supplement else "Acoustic",np.concatenate(xs),np.concatenate(ys),groups,blocks,initial,audit)
 
 
 def historical(root,previous):
@@ -101,8 +107,10 @@ if __name__=="__main__":
     for command in sys.argv[3:]:
         if command=="old":historical(root,previous)
         elif command=="Acoustic":wave(root,previous)
+        elif command=="MoreWave":wave(root,previous,True)
         elif command=="RB":convection(root)
         elif command=="FreshRB":convection(root,"train")
+        elif command=="oldDev":convection(root,"dev")
         elif command=="valRB":convection(root,"val")
         else:raise ValueError(command)
         print("curated",command,flush=True)

@@ -15,20 +15,20 @@ def odd(x):
     return (x-x.flip(-1).roll(1,-1))*.5
 
 class Box:
-    def __init__(self,batch,n,seed,device="cuda",dt=.035):
+    def __init__(self,batch,n,seed,device="cuda",dt=.035,aspect=math.pi,wall=0.):
         self.n=n
         self.dt=dt
         self.batch=batch
         gen=torch.Generator(device=device).manual_seed(seed)
         def uniform(*s):
             return torch.rand(s,device=device,generator=gen)
-        k=torch.fft.fftfreq(n,1./n,device=device)[:,None]
+        k=torch.fft.fftfreq(n,1./n,device=device)[:,None]*(math.pi/aspect)
         l=torch.fft.rfftfreq(n,1./n,device=device)[None,:]*(math.pi/2)
         d=k*k+l*l
         # The k_z=0 plane is identically zero for odd states. With rfft2
         # an anti-Hermitian residue here is initially invisible in real
         # space, yet can grow exponentially through the buoyancy term.
-        cut=(k.abs()<n/3)&(l>0)&(l<(math.pi/2)*n/3)
+        cut=(k.abs()<(n/3)*(math.pi/aspect))&(l>0)&(l<(math.pi/2)*n/3)
         k,l=k*cut,l*cut
         self.cut=cut
         self.dx=(1j*k)[None]
@@ -60,13 +60,21 @@ class Box:
         self.wz=weights(n//2,device)
         self.z=2.*(torch.arange(n//2,device=device)+.5)/n
         self.mirror=(-torch.arange(n,device=device))%n
+        self.wall=wall
+        if wall:
+            z=torch.arange(n,device=device)*(2.*math.pi/n)
+            self.brake=wall*torch.exp(-.5*(z.sin()/.145)**2)
 
     def rhs(self,q):
         vel=q[:,0:1]*self.v
         val=torch.fft.irfft2(torch.cat((vel,q),1))
         u,w,omega,theta=val.unbind(1)
         flux=torch.fft.rfft2(torch.stack((u*omega,u*theta,w*omega,w*theta),1))
-        return (q.flip(1)*self.force-flux[:,:2]*self.dx-flux[:,2:]*self.dz)
+        result=q.flip(1)*self.force-flux[:,:2]*self.dx-flux[:,2:]*self.dz
+        if self.wall:
+            curl=torch.fft.rfft2(val[:,:2]*self.brake)
+            result[:,0]+=curl[:,0]*self.dz-curl[:,1]*self.dx
+        return result
 
     def step(self,q):
         a=q*self.half
@@ -83,15 +91,22 @@ class Box:
         v=.5*(v[:,:,:n//2]+v[:,:,1:n//2+1])-self.z+2.
         return (self.wx@v)@self.wz.T
 
+    def velocities(self,q):
+        n=self.n
+        v=torch.fft.irfft2(q[:,:1]*self.v)
+        v=.5*(v[...,:n//2]+v[...,1:n//2+1])
+        return (self.wx@v)@self.wz.T
+
 def weights(n,device):
     edge=torch.arange(n,device=device)
     a=torch.arange(20,device=device)[:,None]*(n/20)
     return (torch.minimum(edge+1,a+n/20)-torch.maximum(edge,a)).clamp_min(0)/(n/20)
 
 
-def simulate(root,slot,batches,batch,n,offset=0):
+def simulate(root,slot,batches,batch,n,offset=0,extended=0,mode=0):
     torch.set_num_threads(1)
-    target=root/"flow"
+    from . import paired
+    target=root/("thermalV" if extended==2 else ("wideflow" if extended else "flow"))
     target.mkdir(parents=True,exist_ok=True)
     start=time.monotonic()
     s=torch.cuda.Stream()
@@ -102,9 +117,11 @@ def simulate(root,slot,batches,batch,n,offset=0):
         dest=target/f"s{slot:02d}.{k:04d}.npz"
         if dest.exists():
             continue
-        seed=4515000+8*k+slot
+        seed=4515000+8*k+slot+1000000*extended
         with torch.cuda.stream(s):
-            b=Box(batch,n,seed,dt=dt)
+            aspect=(math.pi,2.,4.)[mode%3]
+            wall=(0.,0.,2.6,4.5,1.5,0.)[(mode+slot*3)%6] if extended==2 else 0.
+            b=Box(batch,n,seed,dt=dt,aspect=aspect,wall=wall)
             if graph is None:
                 box=b
                 tmp=b.state.clone()
@@ -123,15 +140,21 @@ def simulate(root,slot,batches,batch,n,offset=0):
             for _ in range(warm):
                 graph.replay()
             stride=round((.125,.25,.5,.5,.5,.75,1.,.5)[(k+slot)%8]/(2*dt))
-            ans=[]
+            ans,vec=[],[]
             for i in range(43):
                 if i:
                     for _ in range(stride):
                         graph.replay()
                 ans.append(box.frame(box.state))
+                if extended==2 and 32<=i<=40:
+                    vec.append(box.velocities(box.state))
             stack=torch.stack(ans,1)
             clean=torch.isfinite(stack).flatten(1).all(1)&(stack.abs().amax((1,2,3))<5.)
-            result=layout.compress(stack[clean],b.truth[clean])
+            result=(paired if extended else layout).compress(stack[clean],b.truth[clean])
+            if vec:
+                vel=torch.stack(vec,1).flip(1)
+                result["velocity"]=vel[:,:,:,paired.SITES[:,0],paired.SITES[:,1]]
+                result["geometry"]=vel.new_tensor([aspect,wall])
             cpu={name:v.cpu().numpy()for name,v in result.items()}
         if len(cpu["x"])!=batch or box.state[...,0].abs().max().item()!=0.:
             print("unstable",k,len(cpu["x"]),batch,"finite",
