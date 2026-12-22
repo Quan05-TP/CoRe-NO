@@ -35,6 +35,7 @@ from observatory.h13 import acoustic as a
 EXCLUSIONS = "0dab52461268da598ce40069425ddbeccd6c0c9f2e7f777c7400d0277090aa6f"
 SELECTION = "d1ce8698d4ae91ea279158c81257e5fb1ae5bfafb9afecbea7144e1be0a56e94"
 CLOCKS = "6772a8d32d88a74978955e743c9e878e29acf7f6f2e8bad2d4eeeebf7d215042"
+INITIAL = "33334bb21942ab34363136900e30ecdcfae9d42419b82970333e30aaf1708b34"
 MANIFESTS = dict(train="1eedd98439e80a9c8faacdaabafc5e89e598a3846cbd786834c92ede4977345e",
                  val="e16534c20d35d29da5fa60071db98e1d5253e85a7a7bf662612dafd91c77e58a",
                  cal="f99b77750980431c789688763d3bd6a772cf92b8a8570209164a8fe73b3aecb9",
@@ -288,6 +289,8 @@ def initial_audit(root, workers=4):
     ids = sum(doc["groups"].values(), [])
     with ThreadPoolExecutor(workers) as pool:
         v, rows = zip(*pool.map(lambda g: initial_one(root, g), ids))
+    if a.net.json_digest(rows) != INITIAL:
+        raise ValueError("changed initial pressure history")
     report = initial_report(np.stack(v), rows, len(ids) - len(doc["groups"]["test"]))
     a.io.json_save(root / "initial.json", report)
     print("Acoustic initial audit", {k: v for k, v in report.items() if k != "records"})
