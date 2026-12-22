@@ -47,3 +47,30 @@ cannot establish or exclude a cause for the statistical lag.
 ~~~bash
 python -Bm observatory.h17.dispersion dispersion.csv
 ~~~
+
+
+## Why the full kernel result cannot be used as evidence of a win
+
+A fit-only check found an extremely weak external trace in the reflect
+solver on the shorter layout. This trajectory has nonzero interior change.
+Its ratio of target RMS to floored observation standard deviation is
+150669.78. In contrast the 99.99th percentile is below 2.51. This single
+point has enormous influence in normalized least squares. A normalized
+covariance of inputs alone is unaffected by the response outlier.
+
+[Controlled check](leverage.json) using [leverage.py](leverage.py) on
+a laptop. Select 6,144 evenly spaced rows per simulator from the eight
+numerical fit partitions, use 4,608 for the small regression and 512
+each for validation, unused calibration and evaluation. Swap the last
+reflect fitting row for row 441260 from the full source. The change
+raises the original stack evaluation error from 0.03832 to 471.54.
+The robust kernel error goes from 0.038260 to 0.038259. This is an
+intentional challenge on the source distribution. It cannot quantify
+the exact contribution to the full H15 error.
+
+[bounded.py](bounded.py) reuses the feature banks and all source samples
+with weights 1 / (0.25 + RMS of normalized response). Every response
+then has weighted RMS below one. It also computes Gram matrices and
+solves in float64, and allows the validation set to prefer an individual
+predictor. The original and robust kernels must both be reported. No
+held samples are changed, downweighted or discarded by either comparator.
