@@ -21,7 +21,12 @@ __device__ __forceinline__ Interface jump(const float *p,const float *v,
     int j=max(0,min(n-1,i+edge)), k=max(0,min(n-1,i+edge+1));
     int l=idx+(j-i)*stride, r=idx+(k-i)*stride;
     float dx=p[r]-p[l];
+    #ifdef REFLECT_X
+    float dv=(stride==n && i+edge==-1) ? (2.f*v[r]):
+             (stride==n && i+edge==n-1) ? (-2.f*v[l]):(v[r]-v[l]);
+    #else
     float dv=(i+edge==-1) ? (2.f*v[r]): (v[r]-v[l]);
+    #endif
     float a=z[l], b=z[r], d=1.f/(a+b);
     Interface h;
     h.lm=(b*dv-dx)*d;
@@ -55,16 +60,19 @@ def mc(x,y):
     return torch.where(x*y<=0,0.,x.sign()*torch.minimum(.5*(x+y).abs(),
                         2*torch.minimum(x.abs(),y.abs())))
 
-def reference(p,v,z,dim,dt):
+def reference(p,v,z,dim,dt,both=False):
     n=p.shape[dim]
     ix=torch.arange(n,device=p.device)
     def take(t,i):return t.index_select(dim,(ix+i).clamp(0,n-1))
     def jump(i):
         delta=take(p,i+1)-take(p,i)
         left=take(v,i).clone()
-        if 0<=-1-i<n:
+        if 0<=-1-i<n and (not both or dim==1):
             left.select(dim,-1-i).neg_()
-        diff=take(v,i+1)-left
+        right=take(v,i+1).clone()
+        if both and dim==1 and 0<=n-1-i<n:
+            right.select(dim,n-1-i).neg_()
+        diff=right-left
         a,b=take(z,i),take(z,i+1)
         return (b*diff-delta)/(a+b),(a*diff+delta)/(a+b)
     a,b,c,d=map(jump,[-2,-1,0,1])
@@ -78,15 +86,18 @@ def reference(p,v,z,dim,dt):
     return p-q*(b[1]+c[0]+r2-l2-r1+l1),v-q/z*(b[1]-c[0]+r2*z/r+l2-r1-l1*z/l)
 
 
-def rollout(n,batch,seed,check=False):
+def rollout(n,batch,seed,check=False,shift=False):
     import cupy as cp
     device="cuda"
     gen=torch.Generator(device=device).manual_seed(seed)
-    p,rho,label=waves.init(batch,n,device,gen)
+    if shift:
+        from .contrast import domain
+        p,rho,label=domain(batch,n,device,gen)
+    else:p,rho,label=waves.init(batch,n,device,gen)
     u,w=torch.zeros_like(p),torch.zeros_like(p)
     q,v,o=torch.empty_like(p),torch.empty_like(u),torch.empty_like(w)
     z=2*rho.sqrt()
-    fn=cp.RawKernel(_SWEEP,"sweep")
+    fn=cp.RawKernel(("#define REFLECT_X 1\n" if shift else "")+_SWEEP,"sweep")
     channel={a.data_ptr():cp.from_dlpack(a) for a in (p,u,w,z,q,v,o)}
     stream=cp.cuda.ExternalStream(torch.cuda.current_stream().cuda_stream or 0)
     nsub=math.ceil(n/101*2*math.sqrt(math.e)/.89)
@@ -104,14 +115,14 @@ def rollout(n,batch,seed,check=False):
             step(p,w,q,o,2)
             step(q,u,p,v,1)
             if check and j==1:
-                a,b=reference(q,u,z,1,dt)
+                a,b=reference(q,u,z,1,dt,shift)
                 torch.testing.assert_close(a,p,atol=1.e-5,rtol=1.e-5)
                 torch.testing.assert_close(b,v,atol=1.e-5,rtol=1.e-5)
         else:
             step(p,u,q,v,1)
             step(q,w,p,o,2)
             if check and j==0:
-                a,b=reference(q,w,z,2,dt)
+                a,b=reference(q,w,z,2,dt,shift)
                 torch.testing.assert_close(a,p,atol=1.e-5,rtol=1.e-5)
                 torch.testing.assert_close(b,o,atol=1.e-5,rtol=1.e-5)
         u,v=v,u

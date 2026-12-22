@@ -21,7 +21,8 @@ def on_grid(plan,grid):
 # Different simulation seeds across all six archives.
 SETTINGS={"wave":(128,1024,"base"),"flow":(92,512,"base"),
           "widewave":(64,1024,"wide"),"wideflow":(64,512,"wide"),
-          "transport":(128,512,"multi"),"thermalV":(48,512,"multi")}
+          "transport":(128,512,"multi"),"thermalV":(48,512,"multi"),
+          "reflect":(192,512,"multi"),"noslip":(48,384,"multi")}
 LAYOUTS=("PlateFast","Thermal1Now","Thermal2Now","LineEarly","PlanEarly","Edge1",
          "FourComb","Normal2Retarded","Plates0","Normal1Retarded",
          "WClose","WSix","UClose","Joint","Drift","InwardClose","InwardSix","WEcho","UEcho")

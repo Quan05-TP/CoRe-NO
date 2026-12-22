@@ -103,16 +103,48 @@ def weights(n,device):
     return (torch.minimum(edge+1,a+n/20)-torch.maximum(edge,a)).clamp_min(0)/(n/20)
 
 
+class PlateBox(Box):
+    """Project the discrete wall velocity to zero, minimum kinetic energy.
+
+    In the retained sine basis w vanishes on both plates. The two remaining
+    tangential velocity constraints split by even and odd vertical index.
+    At each horizontal wave number least energy change is proportional to
+    vertical wave number. This is a Galerkin prior at finite resolution.
+    """
+    def __init__(self,batch,n,seed,device="cuda",dt=.02,aspect=math.pi,wall=0.):
+        super().__init__(batch,n,seed,device,dt,aspect,wall)
+        l=self.dz.imag[0]
+        basis=torch.stack([l*((torch.arange(l.shape[-1],device=device)%2)==i)
+                             for i in (0,1)],-1)
+        trace=basis*self.v[0].imag.abs().ne(0)[...,None]
+        gram=(trace*self.v[0].imag[...,None]).sum(1,keepdim=True)
+        self.trace=(basis!=0)*self.v[0].imag[...,None]
+        self.lift=basis/gram.clamp_min(1.e-9)
+        self.state=self.enforce(self.state)
+
+    def enforce(self,q):
+        v=q[:,0]
+        a=((v*self.trace[:,:,0]).sum(-1,keepdim=True)*self.lift[:,:,0]+
+           (v*self.trace[:,:,1]).sum(-1,keepdim=True)*self.lift[:,:,1])
+        return torch.stack((v-a,q[:,1]),1)
+
+    def step(self,q):return self.enforce(super().step(q))
+
+    def wall_error(self):
+        u=torch.fft.irfft2(self.state[:,:1]*self.v)
+        return u[...,::self.n//2].abs().amax().item()
+
 def simulate(root,slot,batches,batch,n,offset=0,extended=0,mode=0):
     torch.set_num_threads(1)
     from . import paired
-    target=root/("thermalV" if extended==2 else ("wideflow" if extended else "flow"))
+    target=root/{0:"flow",1:"wideflow",2:"thermalV",3:"noslip"}[extended]
     target.mkdir(parents=True,exist_ok=True)
     start=time.monotonic()
     s=torch.cuda.Stream()
     s.wait_stream(torch.cuda.current_stream())
     graph=None
     dt=1/(48 if n<=64 else 72)
+    if extended==3:dt=1/(48 if n<=80 else 64)
     for k in range(offset,offset+batches):
         dest=target/f"s{slot:02d}.{k:04d}.npz"
         if dest.exists():
@@ -121,7 +153,7 @@ def simulate(root,slot,batches,batch,n,offset=0,extended=0,mode=0):
         with torch.cuda.stream(s):
             aspect=(math.pi,2.,4.)[mode%3]
             wall=(0.,0.,2.6,4.5,1.5,0.)[(mode+slot*3)%6] if extended==2 else 0.
-            b=Box(batch,n,seed,dt=dt,aspect=aspect,wall=wall)
+            b=(PlateBox if extended==3 else Box)(batch,n,seed,dt=dt,aspect=aspect,wall=wall)
             if graph is None:
                 box=b
                 tmp=b.state.clone()
@@ -139,14 +171,15 @@ def simulate(root,slot,batches,batch,n,offset=0,extended=0,mode=0):
             warm=round((24+((k*17+slot*11)%32))/(2*dt))
             for _ in range(warm):
                 graph.replay()
-            stride=round((.125,.25,.5,.5,.5,.75,1.,.5)[(k+slot)%8]/(2*dt))
+            cadence=(.125,.25,.5,.5,.5,.75,1.,.5)if extended!=3 else (.25,.5,.5,.375,.5,.5,.625,.75)
+            stride=round(cadence[(k+slot)%8]/(2*dt))
             ans,vec=[],[]
             for i in range(43):
                 if i:
                     for _ in range(stride):
                         graph.replay()
                 ans.append(box.frame(box.state))
-                if extended==2 and 32<=i<=40:
+                if extended>=2 and 32<=i<=40:
                     vec.append(box.velocities(box.state))
             stack=torch.stack(ans,1)
             clean=torch.isfinite(stack).flatten(1).all(1)&(stack.abs().amax((1,2,3))<5.)
@@ -156,6 +189,9 @@ def simulate(root,slot,batches,batch,n,offset=0,extended=0,mode=0):
                 result["velocity"]=vel[:,:,:,paired.SITES[:,0],paired.SITES[:,1]]
                 result["geometry"]=vel.new_tensor([aspect,wall])
             cpu={name:v.cpu().numpy()for name,v in result.items()}
+            if extended==3:
+                cpu["wall_residual"]=box.wall_error()
+                if not cpu["wall_residual"]<.00005:raise ValueError("plate constraint")
         if len(cpu["x"])!=batch or box.state[...,0].abs().max().item()!=0.:
             print("unstable",k,len(cpu["x"]),batch,"finite",
                   torch.isfinite(stack).flatten(1).all(1).sum().item(),

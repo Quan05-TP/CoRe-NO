@@ -3,6 +3,7 @@ import torch,numpy as np
 from . import pack,source,paired,multi
 from .source import rms,norm
 SOURCES=(("wave","flow"),("widewave","wideflow"),("transport","thermalV"))
+EXTRA=("reflect","noslip")
 FAMILIES=("wave","flow")
 
 def normalize(x,plan):
@@ -13,13 +14,18 @@ def normalize(x,plan):
     return z*s
 
 def sources(root,name,view="all"):
-    loc=root/"panels"
+    if view not in ("all","first","wide","last","match","complete","pair"):
+        raise ValueError(view)
     available=[i for i,(a,b)in enumerate(SOURCES)
         if pack.on_grid(pack.layout(name),pack.SETTINGS[a][2]) is not None]
     if view=="first":available=available[:1]
     if view=="wide":available=[1]
     if view=="last":available=[2]
-    return [(SOURCES[i][0],SOURCES[i][1])for i in available]
+    pairs=[SOURCES[i]for i in available]
+    if view=="match":return [EXTRA]
+    if view=="pair":return [SOURCES[2],EXTRA]
+    if view=="complete":return pairs+[EXTRA]
+    return pairs
 
 def rows(root,n,name,device):
     base=root/"panels"/n

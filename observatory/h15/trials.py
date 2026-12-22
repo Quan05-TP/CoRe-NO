@@ -13,15 +13,23 @@ def work(root,slot,stage="trials"):
     target.mkdir(exist_ok=True)
     seed=661
     name=LAYOUTS[slot]
-    for view in ("all","last","first"):
+    variants=("Eight","Thermal","Lattice")
+    views=("all","last","first")
+    if stage=="spectra":
+        views=("all",)
+        variants=("Spectra","Thermal","Mix","Empty","Strict","NoCross","NoRotation","Frozen")
+    for view in views:
         data,tests=panels.collect(root,name,view)
         print("ready",slot,name,view,[len(x)for x,y in data["fit"]],flush=True)
-        for kind in ("Eight","Thermal","Lattice"):
+        for kind in variants:
             f=target/f"{name}_{view}_{kind}.json"
             if f.exists():continue
             fit.seedall(seed)
             start=time.monotonic()
-            m=make(name,kind).cuda()
+            if stage=="spectra":
+                from .spectra import Advance
+                m=Advance(pack.layout(name)[:,:3],kind).cuda()
+            else:m=make(name,kind).cuda()
             record,w,_=fit.train(m,data["fit"],data["dev"],seed,kind,cap=46.,
                 base=fit.elapsed(start),batch=384,limit=128000)
             record.update(layout=name,view=view,diagnostics=fit.diagnostics(m,tests))
