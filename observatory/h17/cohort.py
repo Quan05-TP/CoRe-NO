@@ -4,7 +4,6 @@ import sys,json,re
 import numpy as np
 from observatory.h15.ranges import read,sha,write,npfile
 from observatory.h16 import cases
-from . import confined,materials
 
 SEED=623452
 PLANS=cases.PLANS
@@ -20,6 +19,7 @@ def previous(h14,h15,h16):
     return a|old
 
 def exterior(root,archive,key):
+    from . import confined
     f=root/archive
     meta=doc(f/"proof"/(key+".json"))
     src=f/"cache"/(key+".npz")
@@ -30,6 +30,7 @@ def exterior(root,archive,key):
     return meta,cases.columns(d,confined.LAGS)
 
 def items(root):
+    from . import confined,materials
     for spec in materials.files():
         key=spec["name"]
         q,z=exterior(root,"materials",key)
@@ -55,6 +56,7 @@ def items(root):
 def permutation():return np.random.default_rng(SEED).permutation(N)
 
 def export(root,h14,h15,h16):
+    from . import confined
     old=previous(h14,h15,h16)
     used=set()
     records={}
