@@ -1,5 +1,7 @@
 # H12 • Which changes can we recover, and where should we measure?
 
+[八卡正式结果与观测价值审计](RESULTS_ZH.md) · [Audit](results/audit.json) · [Panel estimates](results/contrasts.csv)
+
 [Protocol](PROTOCOL.md) · [Trajectory selection](DATA.md) · [Acquisition derivation](POLICY.md) · [Previous experiment](../h11/RESULTS_ZH.md)
 
 For a new trajectory the only measurements are five frames at ten exterior sites,
