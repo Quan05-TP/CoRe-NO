@@ -3,6 +3,14 @@ from pathlib import Path
 import numpy as np,sys,torch,time,json
 from . import fit,panels,reader,trials
 def design(stage,slot):
+    if stage=="posterior":
+        arms=("Dispatch.Soft","Dispatch.NoLaw","Dispatch.NoOdd","Dispatch.Uniform","Dispatch.Blind",
+              "Synthesis.Uniform","Synthesis.Joint")
+        return ("FourComb","Thermal1Now")[slot%2],arms,780+slot//2,78.,.00135,True
+    if stage=="delay":
+        arms=("Retarded.Resolved","Retarded.NoBand","Retarded.NoOdd","Retarded.NoDelay",
+              "Retarded.NoRange","Synthesis.Uniform","Co.Causal","Synthesis.Joint")
+        return ("FourComb","Thermal1Now")[slot%2],arms,3481+slot//2,86.,.00135,True
     if stage=="synth":
         arms=("Synthesis.Joint","Synthesis.Flat","Synthesis.Causal","Synthesis.Rev",
               "Synthesis.Empty","Synthesis.Solo","Synthesis.Pixel","Synthesis.Uniform")
@@ -18,7 +26,7 @@ def work(root,slot,stage):
     out=root/stage
     out.mkdir(exist_ok=True)
     fit.seedall(seed)
-    view="common" if stage=="compare" else "complete"
+    view="common" if stage in ("compare","delay","posterior") else "complete"
     data,tests=panels.collect(root,name,view)
     print("loaded",name,seed,flush=True)
     for arm in arms:

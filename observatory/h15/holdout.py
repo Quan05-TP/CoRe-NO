@@ -60,3 +60,31 @@ def export(root,plans=screen.NAMES):
     write(root/"curator"/"holdout.json",dict(inventory=inventory,queries=files,pilot=digest(path/"pilot.npz")))
     print("held inputs",len(x),len(plans),digest(root/"curator"/"holdout.json"))
 if __name__=="__main__":export(Path(sys.argv[1]))
+
+def stress(root,plans):
+    d=read(root/"wide"/"Maze.npz")
+    j=json.loads((root/"audit"/"Maze.json").read_bytes())
+    if digest(root/"answers"/"Maze.npz")!=j["response"]:raise ValueError("label integrity")
+    if set(d)!={"x","group","block"}or len(d["group"])!=96 or list(d["group"])!=j["group"]:
+        raise ValueError("order")
+    x=d["x"].reshape(96,-1)
+    out=root/"stress"
+    order=np.random.default_rng(7150023).permutation(len(x))
+    npfile(root/"curator"/"maze_order.npz",order=order)
+    files={}
+    pilot=None
+    for name in plans:
+        plan=pack.layout(name)
+        idx=multi.index(plan)
+        if np.any(plan[:,3]!=0)or len(set(idx))!=75 or np.any(plan[:,2]>0):
+            raise ValueError("invalid maze layout")
+        y=x[order[:,None],idx[None,:]]
+        if pilot is None:pilot=y[:,:16].copy()
+        if not np.array_equal(y[:,:16],pilot):raise ValueError("pilot mismatch")
+        file=out/(name+".npz")
+        npfile(file,x=y)
+        files[name]=dict(sha=digest(file),layout=sha(plan.astype("<i8").tobytes()))
+    npfile(out/"pilot.npz",x=pilot)
+    write(out/"manifest.json",dict(queries=files,pilot=digest(out/"pilot.npz"),
+          response=j["response"],audit=digest(root/"audit"/"Maze.json")))
+    print("stress",digest(out/"manifest.json"))

@@ -199,5 +199,8 @@ def predict(name,data,x,arms):
         elif m=="Nystrom":out[m]=nystrom(train,val,x)
         elif m=="Neighbors":out[m]=manifold(train,val,x)
         elif m=="Adaptive":out[m]=adaptive(train,val,x,name)
+        elif m=="FullAKR":
+            from . import stack
+            out[m]=stack.predict(name,train,val,x)
         else:raise ValueError(m)
     return out

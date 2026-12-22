@@ -15,7 +15,7 @@ PRIMARY="Synthesis.Joint"
 NEURAL=(PRIMARY,"Co.Causal","Co.Raw","Orbit","Innov.Reverse","Co.Solo",
         "Bridge.Real","Spectra","Synthesis.Empty","Synthesis.Flat",
         "Lattice","MLP","DeepONet","SHRED","AdaptiveLinear","FNO","UNet","Attention","Set")
-ANALYTIC=("Hold","Trace","TraceJ0","GP","Ridge","Support","Nystrom","Neighbors","Adaptive")
+ANALYTIC=("Hold","Trace","TraceJ0","GP","Ridge","Support","Nystrom","Neighbors","Adaptive","FullAKR")
 CLOSED=tuple(s for s in ANALYTIC if s!="Support")+("SupportRidge","SupportKRR","SupportAKR")
 STRICT=(PRIMARY,"Co.Raw","Orbit","SHRED","FNO","DeepONet","MLP","Lattice")
 ACQUISITION=("FourComb","Thermal1Now","PlateFast","WSix","Drift","Joint")
@@ -27,18 +27,20 @@ RATE=.00135
 PILOT=16
 HOLDOUT="285e549b3602bf034821ef119d25305ef6dd5dabfcd58b98fee10eb0561d730b"
 
-def design(root,key):
-    manifest=root/"query.json"
+STRESS="d0edbe703753d54464da32a42e6162b3f61922412bc97464556169e8c6ed190e"
+def design(root,key,stress=False):
+    manifest=(root/"stress"/"manifest.json" if stress else root/"query.json")
+    if not manifest.exists() and not stress:manifest=root/"curator"/"holdout.json"
     raw=manifest.read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=HOLDOUT:raise ValueError("holdout manifest")
+    if hashlib.sha256(raw).hexdigest()!=(STRESS if stress else HOLDOUT):raise ValueError("holdout manifest")
     source=json.loads(raw)
-    f=root/"blind"/(key+".npz")
+    f=root/("stress" if stress else "blind")/(key+".npz")
     receipt=source["pilot"] if key=="pilot" else source["queries"][key]["sha"]
     if hashlib.sha256(f.read_bytes()).hexdigest()!=receipt:raise ValueError("input checksum")
     with np.load(f)as d:
         if d.files!=["x"]:raise ValueError("input fields")
         x=d["x"]
-    if x.shape!=(673,PILOT if key=="pilot"else 75)or not np.isfinite(x).all():
+    if x.shape!=(96 if stress else 673,PILOT if key=="pilot"else 75)or not np.isfinite(x).all():
         raise ValueError("input shape")
     if key!="pilot":
         a=hashlib.sha256(pack.layout(key).astype("<i8").tobytes()).hexdigest()

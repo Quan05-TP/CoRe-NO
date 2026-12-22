@@ -19,6 +19,12 @@ def geometry(name):
 def make(name,kind,data,depth=4,width=192):
     p=geometry(name)
     k=group(name)
+    if kind.startswith("Dispatch."):
+        from . import dispatch
+        return dispatch.Dispatch(p,data["fit"],k,kind[9:],width,depth)
+    if kind.startswith("Retarded."):
+        from . import retarded
+        return retarded.Retarded(p,retarded.joint(data["fit"]),k,kind[9:],width,depth)
     if kind=="Lattice":return fields.Lattice(p,h=160)
     if kind.startswith("Orbit"):
         if kind=="Orbit8":return orbit.Orbit(p,"Eight",h=224)

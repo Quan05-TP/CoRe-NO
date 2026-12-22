@@ -70,3 +70,37 @@ if __name__=="__main__":
         seq=incremental(n)
         assert abs(seq[-1]-out["relative_null_energy"]*np.sum(H*H))<1.e-6
         print(json.dumps(out))
+
+def conduction(name,diffusivity=.00005,count=96):
+    """Exact no-flow solutions of thermal Boussinesq equations.
+
+    With vertical-only temperatures the buoyancy force is a vertical
+    gradient absorbed into pressure. Flow at rest solves both no-slip
+    and free-slip boundaries. The departure from the stationary conductive
+    profile solves 1D Dirichlet diffusion on [0,2]. Compute exact cell means.
+    The uncertain initial data are coefficients of vertical sine modes.
+    """
+    plan=pack.layout(name)
+    t0=plan[:,2].min()
+    def design(z):
+        k=np.arange(1,count+1)[None,:]*np.pi/2
+        h=.1
+        t=z[:,2,None]-t0
+        ab=z[:,1,None]
+        vals=np.sin(k*(ab+.5)*h)*np.sinc(.5*k*h/np.pi)
+        return vals*np.exp(-diffusivity*k*k*t)*(z[:,3,None]==0)
+    A=design(plan)
+    q=np.column_stack([layout.CENTER,np.ones(16),np.zeros(16)])
+    B=design(q+[0,0,1,0])-design(q)
+    P,rank=project(A,tol=1.e-13)
+    u,s,v=np.linalg.svd(B@P,full_matrices=False)
+    w=P@v[0]
+    w/=np.linalg.norm(w)
+    obs=A@w
+    response=B@w
+    amp=np.sqrt(np.mean(response**2))
+    if abs(obs).max()>1.e-9 or amp<1.e-10:raise ValueError("unresolved numerical rank")
+    return dict(layout=name,diffusivity=diffusivity,rank=rank,dimension=count,
+        max_mismatch=float(2*abs(obs).max()),response_gap=float(2*amp),min_max_rmse=float(amp),
+        relative_null_energy=float((s@s)/np.sum(B*B)),
+        response_ambiguity_rank=int(np.linalg.matrix_rank(B@P,tol=1.e-9))),w,B,A
