@@ -27,7 +27,7 @@ def expand(root,previous,names):
                 rows.append(z0[:,paired.SITES[:,0],paired.SITES[:,1]])
             z=np.stack(rows)
         else:
-            part={"RB":"test","FreshRB":"train","oldDev":"dev"}[name]
+            part={"RB":"test","FreshRB":"train","oldDev":"dev","MoreRB":"extra"}[name]
             from .rbc import RA
             rows=[]
             for ra in RA:

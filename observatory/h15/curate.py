@@ -16,7 +16,7 @@ def put(root,name,x,y,group,block,initial,source):
         raise ValueError("curated arrays")
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError("finite values required")
-    blind=name in ("Acoustic","MoreWave","RB","FreshRB")
+    blind=name in ("Acoustic","MoreWave","RB","FreshRB","MoreRB")
     if blind:
         npfile(root/"answers"/(name+".npz"),group=group,y=y.astype("f4"))
     npfile(dest/(name+".npz"),x=x.astype("f4"),group=group,block=np.array(block),
@@ -47,7 +47,7 @@ def convection(root,part='test'):
                 x.append(_exterior(a))
             else:
                 y.append(coarsen(a)[:,8:12,8:12])
-        off={"train":40,"dev":21}.get(part,0)
+        off={"train":40,"dev":21,"extra":31}.get(part,0)
         groups.extend(f"{part}/{ra}/{i+off}"for i in range(len(a)))
         blocks.extend([ra]*len(a))
         xs.append(pick(np.stack(x,1)))
@@ -59,10 +59,13 @@ def convection(root,part='test'):
         other=json.loads((root/"audit"/"RB.json").read_bytes())["initial"]
         if set(other)&set(initial):
             raise ValueError("overlap in split "+part+"; do not export")
-        if part=="dev":
+        if part in ("dev","extra"):
             fresh=json.loads((root/"audit"/"FreshRB.json").read_bytes())["initial"]
             if set(fresh)&set(initial):raise ValueError("holdout leakage")
-    put(root,{"test":"RB","val":"valRB","train":"FreshRB","dev":"oldDev"}[part],np.concatenate(xs),np.concatenate(ys),
+        if part=="extra":
+            dev=json.loads((root/"audit"/"oldDev.json").read_bytes())["initial"]
+            if set(dev)&set(initial):raise ValueError("development leakage")
+    put(root,{"test":"RB","val":"valRB","train":"FreshRB","dev":"oldDev","extra":"MoreRB"}[part],np.concatenate(xs),np.concatenate(ys),
         groups,blocks,initial,audit)
 
 def wave(root,previous,supplement=False):
@@ -110,6 +113,7 @@ if __name__=="__main__":
         elif command=="MoreWave":wave(root,previous,True)
         elif command=="RB":convection(root)
         elif command=="FreshRB":convection(root,"train")
+        elif command=="MoreRB":convection(root,"extra")
         elif command=="oldDev":convection(root,"dev")
         elif command=="valRB":convection(root,"val")
         else:raise ValueError(command)

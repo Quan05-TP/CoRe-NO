@@ -2,12 +2,13 @@
 import json,hashlib,os,time,sys
 import numpy as np
 from pathlib import Path
-from . import paired,plans,multi
+from . import paired,plans,multi,aperture
 
 def layout(name):
     if name in multi.NAMES:
         return multi.MENU[name]
-    p=paired.MENU[name]if name in paired.NAMES else plans.MENU[name]
+    if name in aperture.MENU:p=aperture.MENU[name]
+    else:p=paired.MENU[name]if name in paired.NAMES else plans.MENU[name]
     return np.column_stack([p,np.zeros(len(p),int)])
 
 def on_grid(plan,grid):
@@ -90,3 +91,34 @@ def build(root,archive,layouts=LAYOUTS):
 
 if __name__=="__main__":
     for archive in sys.argv[2:]:build(Path(sys.argv[1]),archive)
+
+def verify(root,archive,layouts=LAYOUTS):
+    """Read back every selected value and label, including the batch split."""
+    count,bs,view=SETTINGS[archive]
+    target=root/"panels"/archive
+    names=[n for n in layouts if on_grid(layout(n),view)is not None]
+    idx=np.stack([on_grid(layout(n),view)for n in names])
+    panels=[np.load(target/(n+".npy"),mmap_mode="r")for n in names]
+    meta=np.load(target/"meta.npy")
+    pos=0
+    max_wall=0.
+    for k in range(count):
+        for j in range(8):
+            with np.load(root/archive/f"s{j:02}.{k:04}.npz")as d:
+                x=d["x"]
+                n=len(x)
+                if "wall_residual" in d:max_wall=max(max_wall,float(d["wall_residual"]))
+                if archive=="flow" and "background"not in d:
+                    from .rolls import weights
+                    w=int(d["n"])
+                    z=weights(w//2,"cpu").numpy()@((np.arange(w//2)+.5)/w)
+                    x=x-z[plans.SITES[:,1]].astype("f4")
+                v=x.reshape(n,-1)
+                if view=="multi":v=np.column_stack((v,d["velocity"].reshape(n,-1)))
+                for a,p in zip(panels,idx):
+                    if not np.array_equal(a[pos:pos+n],v[:,p]):raise ValueError((archive,j,k,"reading"))
+                if (not np.array_equal(meta[pos:pos+n,:16],d["y"])or
+                       np.any(meta[pos:pos+n,16:]!=[k%16,k,j])):raise ValueError((archive,j,k,"label"))
+                pos+=n
+    if not all(len(a)==pos for a in [*panels,meta]):raise ValueError("length")
+    print("PACK VERIFIED",archive,pos,len(names),max_wall,flush=True)

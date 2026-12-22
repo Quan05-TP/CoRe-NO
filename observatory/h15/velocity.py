@@ -24,7 +24,7 @@ def curate(root,previous,name):
     else:
         from ident.crossfield import _exterior
         from .rbc import RA
-        part={"oldDev":"dev","RB":"test","FreshRB":"train"}[name]
+        part={"oldDev":"dev","RB":"test","FreshRB":"train","MoreRB":"extra"}[name]
         rows=[]
         for ra in RA:
             x=[]

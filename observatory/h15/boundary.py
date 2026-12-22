@@ -4,20 +4,23 @@ from pathlib import Path
 import torch
 from . import trials,pack,panels,orbit,fit,spectra
 
-def await_inputs(root):
-    # Last writer has the lock. All eight must have produced every batch.
+def await_inputs(root,slot):
+    # One explicit writer. Advisory flock is not necessarily distributed
+    # across nodes of a shared filesystem.
     stop=time.monotonic()+1020.
     while time.monotonic()<stop:
         if all((root/"noslip"/f"s{j:02}.{47:04}.npz").exists() for j in range(8)):
             break
         time.sleep(2)
     else:raise TimeoutError("noslip generators")
-    import fcntl
-    with (root/"logs"/"pack4.lock").open("w") as f:
-        fcntl.flock(f,fcntl.LOCK_EX)
+    if slot==0:
         for name in ("reflect","noslip"):
-            if not (root/"panels"/name/"meta.npy").exists():pack.build(root,name)
-        fcntl.flock(f,fcntl.LOCK_UN)
+            pack.build(root,name)
+    while time.monotonic()<stop:
+        if all((root/"panels"/n/(a+".npy")).is_file()
+            for n in ("reflect","noslip") for a in ("meta",*pack.LAYOUTS)):return
+        time.sleep(1)
+    raise TimeoutError("waiting for completed panels")
 
 def make(name,arm):
     p=pack.layout(name)[:,:3]
@@ -30,7 +33,7 @@ def make(name,arm):
     raise ValueError(arm)
 
 def work(root,slot):
-    await_inputs(root)
+    await_inputs(root,slot)
     name=trials.LAYOUTS[slot]
     seed=3384
     dest=root/"boundary"

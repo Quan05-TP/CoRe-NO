@@ -146,8 +146,9 @@ def pack_frame(root,part,ra,idx,records):
 def main(root,part="test",workers=14):
     # The last writer batch in the published train files is used exclusively
     # as an additional holdout. Never fit or tune on these trajectories.
-    episodes={"test":range(20),"val":range(10),"train":range(40,50),"dev":range(21,31)}[part]
-    partition="train" if part=="dev" else part
+    episodes={"test":range(20),"val":range(10),"train":range(40,50),"dev":range(21,31),
+              "extra":range(31,40)}[part]
+    partition="train" if part in ("dev","extra") else part
     tasks=[(ra,e)for e in episodes for ra in RA]
     with ThreadPoolExecutor(workers)as pool:
         result={pool.submit(layout,root,partition,ra,i):(ra,i) for ra,i in tasks}
@@ -172,6 +173,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("root",type=Path)
     parser.add_argument("--workers",type=int,default=14)
-    parser.add_argument("--part",choices=["val","test","train","dev"],default="test")
+    parser.add_argument("--part",choices=["val","test","train","dev","extra"],default="test")
     opt=parser.parse_args()
     main(opt.root,opt.part,opt.workers)
