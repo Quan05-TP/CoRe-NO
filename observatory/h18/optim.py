@@ -34,6 +34,7 @@ def train(model,fit,dev,seed,arm,cap=16.,batch=256,limit=12000,base=0.,formal=Fa
         a,s=norm(x)
         groups.append((a,d,s))
     g=torch.Generator(device="cuda").manual_seed(491+seed)
+    ema=getattr(model,"update_teacher",None)
     p=[p for p in model.parameters()if p.requires_grad]
     opt=torch.optim.AdamW(p,lr=warm_lr,weight_decay=.001,fused=True)
     ids=torch.arange(batch,device="cuda")%len(z)
@@ -101,6 +102,7 @@ def train(model,fit,dev,seed,arm,cap=16.,batch=256,limit=12000,base=0.,formal=Fa
             ids.copy_(idx)
             graph.replay()
             opt.step()
+            if ema is not None:ema()
         events[1].record()
         events[1].synchronize()
         dt=events[0].elapsed_time(events[1])*.001

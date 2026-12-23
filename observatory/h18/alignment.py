@@ -34,7 +34,7 @@ def check(root,old,secs,seeds,arms):
                     torch.cuda.empty_cache()
                     t=time.monotonic()
                     model=scout.make(plan,name,data).cuda()
-                    dense=name.startswith(("Pencil.","Advance.","Triad.","Direct.","Path.","Flow.","Refract.","Relay."))
+                    dense=name.startswith(("Pencil.","Advance.","Triad.","Direct.","Path.","Flow.","Refract.","Relay.","Opening.","Adapted."))
                     rows=losses.dense_rows(data,2)if dense else data["fit"]
                     def obj(m,z,y):return losses.learn(m,z,y,64,64,version or "Aligned")
                     r,_,_=optim.train(model,rows,data["dev"],seed,label,cap=secs,base=fit.elapsed(t),

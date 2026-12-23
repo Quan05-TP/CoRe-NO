@@ -115,3 +115,38 @@ large learned adjustment on this panel is questionable. Even halving
 the amplitude fails to restore a positive gain at the group level.
 The larger data and training budget of the confirmation experiment can
 change these rankings. The screens are not confirmatory comparisons.
+
+
+## Joint temporal and spatial contrasts
+
+The [aperture screen](open_pilot.json) has two new seeds, 339004 and
+470200, nine arms and two layouts at 16 seconds each. Run the
+[alignment script](alignment.py) with the thickgen directory as the first
+input. All use the same two numerical additions as the thicker wall
+check. Causal and retrospective prediction errors are combined with
+same-site temporal differences, derivatives in frame units and short
+and opposite-face spatial contrasts. The learned relative mixing and
+output scale are shared between orientations. Explicit statistics of
+the 16 pilot values include soft fractions of nearly stationary sensors.
+The table uses the same units and layouts as above.
+
+|Family and operation|Sound|Maze|Ocean|Forcing|
+|---|---:|---:|---:|---:|
+|Opening.Kinetic|3.65|−1.23|14.71|6.89|
+|Opening.Free|2.34|−1.55|16.74|6.04|
+|Opening.NoPilot|3.51|−1.98|15.17|6.28|
+|Opening.NoLag|2.70|−1.07|14.98|3.26|
+|Opening.Fixed|3.31|−1.20|17.50|3.05|
+|Advance.Kinetic|3.24|−1.58|15.61|6.34|
+|Dispatch.NoLaw|2.43|−2.62|13.62|7.58|
+
+NoPilot removes pilot statistics with the original samples intact.
+NoLag removes the explicitly routed space and time differences and
+their products, retaining RMS scale features. Fixed removes the
+adaptive mixing term, retaining the learned global gain. Direction
+agreement on maze is still poor. The 24 s one-seed [comparison screen](modern_pilot.json)
+with seed 539064 includes the [adapted controls](REFERENCES.md).
+Their widely different update counts make long-budget and equal-step
+measurements essential. Use [bench](bench.py) to extend development with
+a fixed subset of all ten previous numerical sources, drawn only from
+their fitting partitions. The paired origin indices stay together.

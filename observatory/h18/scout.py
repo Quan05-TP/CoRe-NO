@@ -8,6 +8,12 @@ from pathlib import Path
 
 def make(name,arm,data):
     fam,kind=(arm+".").split(".")[:2]
+    if fam=="Adapted":
+        from . import references
+        return references.build(name,kind)
+    if fam=="Opening":
+        from .aperture import build
+        return build(name,kind,data)
     if fam=="Surface":return moments.build(name,kind,data)
     if fam=="Pencil":return pencil.build(name,kind,data)
     if fam=="Advance":return advance.build(name,kind,data)

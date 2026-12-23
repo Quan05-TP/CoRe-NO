@@ -76,8 +76,13 @@ def paired(pred,truth,tags,variant="Aligned"):
     return diff,con
 
 def learn(model,z,y,count,links,variant="Aligned"):
-    p,f=fields(model,z,count)
-    risk=operator.objective(p,y[:,:16])
+    if count and hasattr(model,"learning"):
+        full,extra=model.learning(z,y,count)
+        p,f=full[:,model.central],full[-count:]
+    else:
+        p,f=fields(model,z,count)
+        extra=0.
+    risk=operator.objective(p,y[:,:16])+extra
     if not count:return risk
     target=y[-count:,16:516].reshape(count,5,100)
     pred=f.reshape(count,5,100)
