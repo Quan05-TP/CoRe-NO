@@ -66,3 +66,22 @@ columns already informed development. They are not new test evidence.
 |Free changes and consistency|2.23|−3.76|−0.33|13.82|5.21|0.96|
 |Synthesis.Uniform|1.73|−2.70|0.24|13.36|5.19|−0.02|
 |Dispatch.Soft|2.14|−4.44|−0.66|14.07|1.65|0.20|
+
+
+The second check uses a response-selected spatial dictionary. Nine
+methods, two new seeds (390071, 542179) and two layouts give 36 cells at
+17 seconds each. See the [full logs](pencil_pilot.json). In ordinary
+acoustics response selection gains 2.85% versus 2.30% for energy
+selection. Their mean gains on the historical maze are −1.50% and
+−1.73%. On the short layout, mean gains on historical ocean and
+forcing are (14.95%, 5.08%) for response selection and
+(14.88%, 6.76%) for energy selection. In this repetition the implicit
+advance gains 15.29% and 7.15%, and the matched free decoder gains 14.54%
+and 7.32%. There is no global winner. The reduced signal in the maze
+warrants a specific check of direction rather than a claim of successful
+recovery.
+
+These analyses motivate separate controls for the transport law,
+dictionary criterion, adjacent-origin penalty, and the loss of late
+measurements. [Theory](MOTION.md), [identical-history pairs](WITNESS.md),
+[prospective data](DATA.md).

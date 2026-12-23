@@ -1,0 +1,106 @@
+# Recoverable evolution from anonymous exterior signals
+
+The key estimation problem is to decide which interior modes of an
+evolving field can be predicted from an acquired scalar trace. A mode
+carrying high kinetic energy need not have a detectable projection on
+the available measurements. Exact observability, statistical
+predictability and a positive gain in a chosen loss are distinct.
+See [counterexamples](WITNESS.md) and [risk criteria](THEORY.md).
+
+## A population criterion for the spatial representation
+
+Use fixed units per observation, center the trace, and divide by its
+standard deviation with a floor. Use source trajectories only. Write X
+for the normalized trace, Hⱼ for the equally normalized interior changes
+in the five supervised windows, G for E[XXᵀ] and Cⱼ for E[XHⱼᵀ]. The implementation sums the
+within-source empirical moments. Accordingly the quoted ridge parameter
+on that sum is divided by the number of sources on the average.
+To reduce sensitivity to near-silent exteriors, the H in this projection
+has an additional common multiplier 1/(0.13 + RMS of all five changes).
+This multiplier uses training labels. It determines the basis, never a
+test normalization.
+
+For a spatial matrix U with r orthonormal columns, the decrease in ridge
+squared risk by predicting UᵀHⱼ from X is
+
+    tr Uᵀ Cⱼᵀ (G+λI)⁻¹ Cⱼ U .
+
+Substitute the minimizing ridge map (G+λI)⁻¹ Cⱼ U and cancel the
+constant term. Summing over j gives tr UᵀBU where B is the sum of those
+positive semidefinite matrices. In an eigenbasis for B, the coefficients
+multiplying the ordered eigenvalues are the diagonal entries of the
+rank-r projector onto U. They are in [0,1] and sum to r. Hence the first
+r eigenvectors maximize the **regularized linear decrease**. Compare with
+ranking by tr Uᵀ E[HⱼHⱼᵀ] U in the same units. Those two optima need not
+agree. They give different spatial dictionaries to the very same nonlinear
+operator. The theorem does not imply that either dictionary minimizes
+the final neural risk or transfers to a new population.
+
+
+## Two operators and their falsifiers
+
+[Pencil](pencil.py) projects consecutive interior changes onto the learned
+spatial basis and regresses the next state. Clamping singular values to
+one gives the closest contraction in Frobenius norm. A learned Cayley
+rotation and a convex blend of this empirical advance with the identity
+are followed by a conditional rotation of displacement and quadrature.
+The phases, damping, initial complex amplitudes and steady component come
+from the exterior trace. In row-vector notation the mixing is
+
+    Q = (I−K)⁻¹(I+K) [0.65 I + 0.35 A] ,    Kᵀ = −K,   ‖A‖₂ ≤ 1.
+
+Both quadratures use Q. After mixing the two components rotate together
+at the rate assigned to the new mode with nonnegative damping. For a
+fixed trace the update on these coordinates has norm at most one. The
+steady offset is added after propagation. Each frame is decoded using
+the same U. This constraint permits transient sign reversal at a given
+location. It does not enforce conservation in physical space. Compare
+with energy-selected U, constant rates, separate modes and no prior.
+
+[Advance](advance.py) uses two complex components per carrier. Temporal
+rotation and spatial propagation have different eigenvectors. Along time
+a shared pair evolves by R diag(exp(i t ω)) Rᵀ. Along inward distance
+the spatial detector has a second mixing angle and applies different
+complex phase and attenuation to each incident mode. Evaluate the
+signed real field from the transported pair in every orientation. An
+implicit version learns the observation of each quadrature independently
+at each location. A direct version lifts the time restriction too.
+Holding the trace fixed gives a unitary group in time for each latent
+pair. Changing the trace changes the estimate. Spatial and temporal
+operators generally do not commute. No global semigroup is claimed.
+
+
+## What can be learned from adjacent forecast origins?
+
+We supervise five hidden increments with midpoints −3.5, −1.5, −0.5,
+0.5 and 1.5 measured relative to a cutoff. A second trace advances the
+cutoff by one frame. Three increments are identical across the two
+origins. The other increments test a change in the target interval.
+[Pair losses](losses.py) compare the predictions in common units and the
+change in the two predicted sequences against the true changes. The same
+units apply to both members of each pair. No neighboring trace ever
+enters a forward call for an individual query.
+
+If two information sets are nested, conditional expectation on the
+larger set need not agree with the earlier forecast. Their *difference*
+can carry useful information. The actual layouts also discard old
+readings on advancing the origin. Penalizing disagreement is a modeling
+choice, not an identification theorem. Report variants that omit the
+paired loss and variants that permute the neighbors. Include a free
+decoder and the standard readers with the identical paired supervision.
+The source-only paired checks are linked in [DEVELOPMENT](DEVELOPMENT.md).
+
+## Learnable decisions
+
+[risk](risk.py) approximates the conditional reduction in RMSE along
+rays in prediction space. The norm is convex. Therefore the gain relative
+to zero is concave in amplitude and its consecutive secants are
+nonincreasing. By the reverse triangle inequality these secants, divided
+by prediction RMS, lie in [−1,1]. For each predictor a disjoint calibration
+fold supplies paired targets at nine amplitudes and four spatial bands.
+Each band moves on its own ray with the rest fixed. At inference the
+bounded monotone output is accumulated with zero anchor. A separate
+joint selector evaluates the sixteen subsets and five scalar choices.
+A marginal optimum in each band need not maximize joint utility. Evaluate
+both decisions on the entire population, including every refusal, and
+report the raw reader without postprocessing.
