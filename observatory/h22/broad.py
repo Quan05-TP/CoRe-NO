@@ -44,7 +44,7 @@ def evaluate(model,data):
         result.append(100.*(1.-float(err)))
     return result
 
-def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3,cross=None):
+def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3,cross=None,profile=None):
     C.N=b*10//16
     C.LINKS=b*6//16
     C.CROSSED=b//4
@@ -96,17 +96,20 @@ def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3,cross=None):
         from .revealtest import verify
         comparisons=verify(model,hist,cross,mode)
     return dict(method=tag,mode=mode,response=comparisons,curve=curve,choice=chosen,seed=seed,dev=best,
-        score=dict(zip(hist,v)),trainable=sum(p.numel()for p in model.parameters()),
+        score=dict(zip(hist,v)),depths=profile(model) if profile else {},trainable=sum(p.numel()for p in model.parameters()),
         duration=time.perf_counter()-t)
 
 def run(sim,cross,out,mode,tags,steps,seeds):
     torch.set_num_threads(1)
     d=dataset(sim,cross,mode)
     hist=screen.history(sim,mode)
+    from . import diagnose
+    fields=diagnose.load(sim)
+    profile=lambda model:diagnose.historical(model,hist,fields,mode)
     with out.open("x",encoding="utf8")as f:
         for j,seed in enumerate(seeds):
             for tag in tags[::(-1)**j]:
-                r=experiment(d,hist,mode,tag,seed,steps,cross=cross)
+                r=experiment(d,hist,mode,tag,seed,steps,cross=cross,profile=profile)
                 f.write(json.dumps(r,allow_nan=False)+"\n")
                 f.flush()
 
