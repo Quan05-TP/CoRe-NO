@@ -875,3 +875,31 @@ The counterexample establishes a failure mode. Other explanations
 for low utility include misspecified candidates and the objective's
 preference for worst-case performance. Both are still possible
 with a correct derivative.
+
+
+### Gradient control on five local models
+
+[20 matched development fits](tangent_pilot.json), two seeds and
+both layouts. Each fit gets 24 s. The roster and eligibility had
+already been locked for the H19 eight-card trial. This experiment
+does not change the submitted code or protocol.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Shelter.Tangent|0.00|-0.05|-0.02|0.00|0.84|0.01|
+|Shelter.Deferred|3.98|10.03|1.41|-1.51|13.33|1.96|
+|Shelter.Joint|0.00|0.00|0.01|0.00|0.01|-0.07|
+|Shelter.Fixed|-0.06|-0.12|-0.01|-0.02|0.06|-0.02|
+|Shelter.Shrink|12.80|22.09|0.42|-0.27|16.33|0.05|
+
+Tangent fixes the derivative on the smooth example but still rarely
+acts. On Layer and Gauss its robust improvement exceeded 1e−8
+of mean hold MSE for 3.52% and 4.30% of rows. With an identical
+contamination fraction, comparing Deferred to Fixed isolates removing
+the robust decision during training. Deferred acts on 99.61% of cases
+on each wave panel and regains some predictive skill. Its candidate
+bound fails on 60.55% and 50.78% of all rows, respectively. This is
+failure of the learned set as a certificate on real data. The test
+shows why it is essential to evaluate both abstention frequency
+and errors when making a positive claim. No public prediction is
+reinterpreted as a certified improvement.
