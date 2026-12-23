@@ -71,6 +71,9 @@ class Response(blend.Dual):
 
 def build(name,arm,data):
     label,kind=arm.split(".")
+    if label=="Bridge":
+        from .bridge import Bridge
+        return Bridge(name,kind,data)
     if label=="Response":return Response(name,kind,data)
     if label=="Match":
         from .matched import Matched

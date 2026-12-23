@@ -228,3 +228,43 @@ comparisons do not establish a need for either mechanism. Reweighting
 gradients at initialization systematically hurts at least one wave system.
 No method reliably beats persistence in maze propagation. Compare full
 training, ablated retraining and frozen interventions independently.
+
+## Learning the actual effect of adding observations
+
+[56 fits](revisions_pilot.json), two new seeds and two layouts per model,
+24 seconds per fit. Each adjacent pair presents a different private
+history. Fit a predictor on the common measurements alone, then measure
+the change in vector RMSE after adding the private ones. Compare the same
+target across three spatial bands and the core region. Forecast directly
+rewards improvement. Correction also conditions its weight on predicted
+improvement, stopped for this term. Reversed interchanges the roles of
+adjacent views. Ungated removes the value head from the objective. These
+fits use only training pairs. The same observations, including the meters
+outside the shared history, are available to every deployed comparison.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Dual.Transfer|11.16|21.72|1.91|-1.29|15.07|1.14|
+|Dual.Transfer+Unpaired|10.17|19.62|1.16|-2.41|14.18|1.53|
+|Dual.Transfer+Revision|9.81|21.78|1.26|-2.34|15.55|3.22|
+|Dual.Transfer+Forecast|11.72|20.54|0.98|-1.78|17.85|2.02|
+|Dual.Transfer+Correction|10.33|17.51|1.01|-2.58|14.69|-0.58|
+|Dual.Transfer+Reversed|9.98|19.28|0.66|-2.00|16.35|0.53|
+|Dual.Transfer+Ungated|10.42|17.31|1.05|-2.50|15.25|0.93|
+|Flow.Joint|11.70|21.79|1.68|-3.37|14.33|4.93|
+|Flow.Joint+Forecast|8.83|16.91|0.48|-3.22|13.86|3.94|
+|Flow.Joint+Unpaired|6.65|19.02|0.95|-4.56|12.87|3.20|
+|Arrival.Fixed|11.70|22.50|2.13|-2.14|15.20|4.87|
+|Arrival.Fixed+Forecast|8.50|18.44|1.02|-3.42|14.65|2.88|
+|Gate.Joint|10.69|21.94|1.97|-2.02|17.32|3.32|
+|Gate.Joint+Forecast|8.94|18.37|0.99|-3.31|14.79|2.03|
+
+Forecast improves Oceananigans on Dual.Transfer but reduces Wave-Gauss
+and ordinary acoustic skill. The same training intervention hurts all
+four primary development columns on Arrival.Fixed. We retain these
+as development diagnostics. The data do not support always rewarding
+revisions over the current paired baseline. Independent of this test,
+[Bridge](bridge.py) measures prediction error on actually observed faces
+at deployment. Reference predictions for every side exclude **every**
+reading on that side. Predictive evidence thus concerns an observable
+region. Its transfer to an entirely hidden region must still be tested.

@@ -38,13 +38,13 @@ def mini(root,name,device="cuda",mode="both"):
 
 
 def model(name,arm,data):
-    if arm.startswith(("Spectral.","Response.","Match.","Arrival.","Gate.","Exchange.")):
+    if arm.startswith(("Spectral.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
         from . import response
         return response.build(name,arm,data)
     return pilot.make(name,arm,data)
 
 def dense(arm):
-    return arm.startswith(("Spectral.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
+    return arm.startswith(("Spectral.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
 
 
 def train(d,name,arm,secs,seed,batch=360):
@@ -53,6 +53,9 @@ def train(d,name,arm,secs,seed,batch=360):
     start=time.monotonic()
     label,_,method=arm.partition("+")
     m=model(name,label,d).cuda()
+    from . import changes
+    if method in ("Correction","Reversed","Forecast","Ungated"):
+        m.revisions=changes.Revisions(name).cuda()
     has=dense(label)
     paired=len(d["aux"])
     n=paired*batch//len(d["fit"])if has else 0
@@ -63,7 +66,7 @@ def train(d,name,arm,secs,seed,batch=360):
         rows=units.attach(rows,units.precondition(m,d["fit"],method))
         def objective(model,z,y):return units.objective(model,z,y,n,n)
     else:
-        def objective(model,z,y):return losses.learn(model,z,y,n,n,method or "Consistency")
+        def objective(model,z,y):return changes.train(model,z,y,n,n,method or "Consistency")
     rec,_,early=optim.train(m,rows,d["dev"],seed,arm,cap=secs,base=fit.elapsed(start),limit=250000,
                         batch=batch,formal=True,fixed_steps=512,anneal=True,warm_lr=.00135,
                         npaired=paired,objective=objective if n or weighted else None)

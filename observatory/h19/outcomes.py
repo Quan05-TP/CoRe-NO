@@ -51,7 +51,7 @@ def load(root,replay,pin):
         xs.append(x)
         ys.append(answer)
         hidden.append(h)
-    groups=["inclusions","discontinuous","maze","forced","volume","smoke"]
+    groups=["Wave-Layer","Wave-Gauss","Forced","Volume","inclusions","discontinuous","maze"]
     if block!=np.repeat(groups,cohort.SIZES).tolist():raise ValueError("panels")
     if len(set(units))!=1000 or len(set(shard))!=68:raise ValueError("units")
     inverse=np.argsort(cohort.permutation())
