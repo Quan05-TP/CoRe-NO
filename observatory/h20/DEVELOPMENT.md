@@ -87,3 +87,49 @@ a lower Brier score does not imply a higher AUROC.
 |Gain when calibrated utility is positive|10.05|20.52|0.65|−1.60|19.43|5.42|
 
 The last two rows use zero predictions elsewhere and count all cases.
+
+
+## Does learning products improve the first moment?
+
+[Joint decoder](joint.py) with five dense targets on the last six
+simulation sources. Estimate three factors. The first carries signed
+predictions and all three contribute to the positive semidefinite
+matrix of radially normalized second moments. Supervise the
+facewise complex cross products at one quarter cycle per saved
+frame and spatial cosine mode products between the last three
+increments. The products are unchanged under simultaneous sign
+reversal of every response. This property is covered by a
+[test](tests_joint.py). A separate score is needed for direction.
+
+24 fits on the same two seeds and six arrays at 4,608 updates,
+288 samples per step. [Driver](joint_dev.py). First and Full
+both receive signed dense supervision. First drops the moment loss.
+Point uses the product of the point prediction alone.
+Diagonal removes phase labels and uses only the diagonal of the
+scale-time matrix. Shuffle circularly shifts product targets by
+one row within the dense half of a batch, including six shifts across
+simulation source boundaries. Stop blocks the direct gradient of the
+moment loss to the signed output. Its shared trunk still gets gradients
+from the remaining factors. Rigid removes depth-dependent scale rotation.
+
+|Arm|Wall s|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|First-pace-phase|100.95|11.517|20.769|.712|−.975|19.889|3.446|
+|Full-pace-phase|101.56|11.922|20.368|.605|−.925|20.117|3.741|
+|Phase-pace-phase|103.20|11.116|20.204|.648|−.889|19.494|4.203|
+|Scale-pace-phase|101.26|11.547|20.762|.633|−1.045|19.492|3.396|
+|Point-pace-phase|102.72|12.130|20.310|.724|−.998|19.756|4.663|
+|First-pace-direct|36.09|11.550|20.801|.614|−1.224|20.133|6.401|
+|Full-pace-direct|37.43|11.585|20.911|.611|−1.026|21.393|5.935|
+|Full-pace-rigid|103.31|11.780|21.891|.637|−.828|19.536|3.389|
+|Full-equal-phase|103.32|11.828|21.100|.542|−.947|20.279|3.697|
+|Diagonal-pace-phase|103.09|11.673|20.789|.611|−1.053|20.236|4.182|
+|Shuffle-pace-phase|101.68|11.918|20.850|.672|−.991|20.963|4.224|
+|Stop-pace-phase|100.41|11.662|20.588|.585|−1.030|20.115|4.052|
+
+The two-seed mean for Full-pace-phase exceeds Shuffle on only Layer
+and Maze, with a difference of just .004 point on Layer. A physical
+interpretation of the auxiliary loss as the cause of progress is
+unsupported. The next [timed screen](timed.py) uses [a dictionary
+shared across the batch](carrier.py) and a within-source permutation.
+It scores the depth and cross-scale products directly.
