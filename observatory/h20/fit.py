@@ -80,7 +80,7 @@ def risk(model,w,m):
     mult=.25*sd+(y.square().mean(1)+1.e-16).sqrt()
     return ((y-yhat).square().mean(1)+1e-16).sqrt()/mult
 
-def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cuda",patterns=None):
+def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cuda",patterns=None,make=None,criterion=None):
     torch.manual_seed(seed)
     t0=time.perf_counter()
     gen=torch.Generator(device=device).manual_seed(seed+1)
@@ -92,13 +92,14 @@ def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cud
     dev_idx=sample(valid,gen)
     dev=v[dev_idx]
     dev_m=torch.as_tensor(masks(1992,len(dev),design,patterns),device=device)
-    model=Masked(kind,g=g).to(device)
+    model=(Masked if make is None else make)(kind,g=g).to(device)
+    objective=risk if criterion is None else criterion
     opt=torch.optim.AdamW(model.parameters(),lr=.0012,weight_decay=.001,
                           **({"fused":True}if device=="cuda"else {}))
     ids=sample(train,gen)
     mi=torch.randint(len(m),(bs,),generator=gen,device=device)
     def backward():
-        loss=risk(model,w[ids],m[mi]).mean()
+        loss=objective(model,w[ids],m[mi]).mean()
         loss.backward()
         return loss
     if device=="cuda":
