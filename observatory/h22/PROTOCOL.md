@@ -81,7 +81,11 @@ cannot support a replicated performance claim.
   intervals. Conventional methods can ignore labels. Only training
   rows may define the propagation operators. No public deployment
   field is used in supervised fitting. The new simulations have a
-  reserved confirmation partition outside the public contest.
+  reserved confirmation partition outside the public contest. Apply
+  the [registered pilot-only clock adjustment](RESOLVABLE.md) to 34
+  of 416 slab starts. Keep all groups intact. The full run uses
+  corrected windows throughout, including the confirmation partition.
+  Retain the original histories for replay of earlier diagnostics only.
 * A shared minibatch contains 20 rows per source. Sample the first
   six sources individually, then five complete quartets per new
   population, then ten time pairs per remaining population. The

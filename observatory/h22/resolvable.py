@@ -134,5 +134,34 @@ def rest(old,new):
             copy(old/f,new/f)
         print("copied",name,n,flush=True)
 
+def verify(root):
+    """Verify replacement witnesses and time grid without seeing a forecast."""
+    from . import crossslab as S
+    f=root/"changes.json"
+    doc=json.loads(f.read_bytes())
+    records=doc["records"]
+    if doc["order"]!=list(CENSUS)or [v["index"]for v in records]!=list(CENSUS):
+        raise ValueError("repair census")
+    for r in records:
+        i=r["index"]
+        p=root/"slab"/f"{i:04d}.npz"
+        if r["sha"]!=digest(p) or r["fold"]!=blocks.fold(i,"slab"):
+            raise ValueError("repair record")
+        n,dt,burn,gap=S.config(i)
+        cfg=r["cfg"]
+        steps,g=round(burn/dt),round(gap/dt)
+        shift=r["shift"]
+        start=steps-shift*g
+        if start<0 or shift<1 or cfg!=[n,dt,start*dt,gap] or r["original"]!=[n,dt,burn,gap]:
+            raise ValueError("shift grid")
+        with np.load(p,allow_pickle=False)as v:
+            if v["unit"]!=35463202+i or int(v["steps"])!=start or v["cfg"].tolist()!=cfg:
+                raise ValueError("changed simulation")
+            if v["original"].tolist()!=r["original"] or int(v["shift"])!=shift:
+                raise ValueError("changed times")
+    bad,pil=scan(root)
+    if bad or len(pil)!=COUNT*32 or doc["unique"]!=len(pil):raise ValueError("resolution")
+    return digest(f)
+
 if __name__=="__main__":
     {"slab":run,"others":rest}[sys.argv[1]](*map(Path,sys.argv[2:]))

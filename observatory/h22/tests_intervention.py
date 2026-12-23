@@ -73,7 +73,7 @@ class Confirm(unittest.TestCase):
             original=[]
             expected=[]
             for k,count in zip(I.NAMES,I.ROWS):
-                fs=I.files(base/"blocks",k)
+                fs=I.files(base/"resolved",k)
                 for f in fs:
                     f.parent.mkdir(exist_ok=True,parents=True)
                     n=count//len(fs)
@@ -83,9 +83,10 @@ class Confirm(unittest.TestCase):
                     np.savez(f,x=x,d=d)
                     original.append(a)
                     expected.append(d[:,bank.CENTER])
-            x,doc=I.prepare(base/"blocks",path)
+            x,doc=I.prepare(base/"resolved",path)
             np.testing.assert_array_equal(x,np.vstack(original))
-            text=json.dumps({"intervention":doc}).encode()
+            (base/"resolved"/"changes.json").write_bytes(b"fixture")
+            text=json.dumps({"intervention":doc,"resolution":sha256(b"fixture").hexdigest()}).encode()
             (path/"data.json").write_bytes(text)
             receipt=dict(stock=sha256(text).hexdigest())
             probe,ys=S.responses(base/"run",receipt)

@@ -26,20 +26,29 @@ therefore requires access to those files for exact reproduction.
   access to label trees at the operating-system or mount level on a
   shared machine. The program enforces a receipt in the scorer and
   does not provide operating-system isolation.
-* Generate the [new simulation bank](CROSSED.md) in BLOCKS, then verify
+* Generate the [new simulation bank](CROSSED.md) in BLOCKS, apply the
+  [timing correction](RESOLVABLE.md) into HOME/resolved, then verify
   and pack it into HOME/pack. The last line gives STOCK, the SHA-256
   digest of data.json. Preserve it in the external record.
 * Set RUN to HOME/trial22, initially absent. Keep all logs outside RUN.
   Its parent contains pack and blind. Stage only SIM, pack and blind
-  on workers. For scoring restore sealed and the 18 reserved archives in HOME/blocks after the publication gates. The additional [intervention checks](INTERVENTION.md) use the recorded archive hashes.
+  on workers. For scoring restore sealed and the 18 reserved archives and changes.json in HOME/resolved after the publication gates. The additional [intervention checks](INTERVENTION.md) use the recorded archive hashes.
 
 ~~~sh
-python -Bm observatory.h22.blocks audit BLOCKS strata/68 bumps/68 bumpforce/1056 slab/416
-python -Bm observatory.h22.supply SIM HOME/blind BLOCKS HOME/pack
+python -Bm observatory.h22.resolvable slab BLOCKS HOME/resolved
+python -Bm observatory.h22.resolvable others BLOCKS HOME/resolved
+python -Bm observatory.h22.blocks audit HOME/resolved strata/68 bumps/68 bumpforce/1056 slab/416
+python -Bm observatory.h22.supply SIM HOME/blind HOME/resolved HOME/pack
 python -Bm unittest discover -s observatory/h22 -t . -p 'tests_*.py'
-python -Bm observatory.h22.check SIM BLOCKS cpu
-python -Bm observatory.h22.validate SIM BLOCKS cpu
+python -Bm observatory.h22.check SIM HOME/resolved cpu
+python -Bm observatory.h22.validate SIM HOME/resolved cpu
+python -Bu -m observatory.h22.headroom SIM HOME/pack STOCK
 ~~~
+
+The last command runs six timed preflights with distinct non-trial
+seeds. It checks both snapshots, calibration, auxiliary arrays and
+timing on simulation data. It saves no weights, scores or predictions.
+Keep the timing log separately. These six fits do not enter selection.
 
 ## One host
 

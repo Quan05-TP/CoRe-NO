@@ -107,8 +107,15 @@ python -Bm unittest discover -s observatory/h22 -t . -p 'tests_*.py'
 python -Bm observatory.h22.blocks wave BLOCKS 0 68
 python -Bm observatory.h22.crossheat build BLOCKS 0 1056
 python -Bm observatory.h22.crossslab build BLOCKS 0 416
-python -Bm observatory.h22.blocks audit BLOCKS strata/68 bumps/68 bumpforce/1056 slab/416
+python -Bm observatory.h22.resolvable slab BLOCKS HOME/resolved
+python -Bm observatory.h22.resolvable others BLOCKS HOME/resolved
+python -Bm observatory.h22.blocks audit HOME/resolved strata/68 bumps/68 bumpforce/1056 slab/416
 ~~~
+
+Follow the [registered correction](RESOLVABLE.md) of duplicate pilot
+histories before auditing. The original BLOCKS directory is retained
+for replay of the diagnostic screens. Only HOME/resolved may supply
+the [full comparison](RUN.md).
 
 ### Disjoint evaluation ledger
 

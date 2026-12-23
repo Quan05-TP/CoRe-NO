@@ -22,13 +22,17 @@ def responses(root,receipt):
     if E.digest(depot/"data.json")!=receipt["stock"]:raise ValueError("data drift")
     doc=json.loads((depot/"data.json").read_bytes())
     x=I.read(depot,doc)
-    raw,hashes=I.raw(root.parent/"blocks")
+    from . import resolvable
+    archives=root.parent/"resolved"
+    if resolvable.digest(archives/"changes.json")!=doc["resolution"]:
+        raise ValueError("replay change log")
+    raw,hashes=I.raw(archives)
     if hashes!=doc["intervention"]["archives"]or not np.array_equal(raw,x[:I.TOTAL]):
         raise ValueError("factorial archive changed")
     ys=[]
     for name,n in zip(NAMES,I.ROWS):
         values=[]
-        for f in I.files(root.parent/"blocks",name):
+        for f in I.files(archives,name):
             with np.load(f,allow_pickle=False)as u:
                 if not np.array_equal(u["x"][:,124:],u["d"][:,bank.CENTER]):
                     raise ValueError(f)

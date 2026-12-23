@@ -42,3 +42,20 @@ modify the public data on this basis is admissible.
 python -Bm observatory.h22.resolvable slab BLOCKS HOME/resolved
 python -Bm observatory.h22.resolvable others BLOCKS HOME/resolved
 ~~~
+
+
+### Completed repair
+
+[Per-start receipts](changes.json), SHA-256
+`a234bb5af67669190fa411eed997e3a9001d44f5832686c52fee29b999a13caf`.
+All 34 starts had a valid clock. The shift ranged from one to 46
+recording intervals (median 20). There are 30 training changes, two
+validation changes, one design change and one confirmation change.
+The calibration files are unchanged. Across all 416 final files the
+13,312 pilot rows now have 13,312 distinct bit patterns. The updated
+archive checksum in file order is
+`4a69d3e46dade591dce968cfdcb54a9afaf6ca598be38edc47336792c70f85df`.
+The independent seed and label consistency audit also passed for
+3,072 training quartets and 64 quartets on each other split. Keeping
+eight views from one group together is still required. Distinguishable
+prefixes do not imply independent views or distinguishable hidden laws.

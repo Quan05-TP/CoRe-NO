@@ -68,7 +68,9 @@ def audit_pilots(x,folds):
     return duplicate
 
 def stock(sim,folder,cross,root):
+    from . import resolvable
     exterior.check(sim)
+    repair=resolvable.verify(cross)
     root.mkdir(parents=True,exist_ok=True)
     meta={}
     folds={}
@@ -83,7 +85,7 @@ def stock(sim,folder,cross,root):
     probe,receipt=intervention.prepare(cross,root)
     folds["confirm"]=[probe,-probe[:intervention.ACOUSTIC]]
     pilot=audit_pilots(panel.release(folder),folds)
-    doc=dict(files=meta,pilot=pilot,intervention=receipt,old=exterior.SIM,order=SOURCES,blind=panel.PANEL)
+    doc=dict(files=meta,pilot=pilot,intervention=receipt,resolution=repair,old=exterior.SIM,order=SOURCES,blind=panel.PANEL)
     D.dump(root/"data.json",doc)
     return pilot,exterior.digest(root/"data.json")
 
