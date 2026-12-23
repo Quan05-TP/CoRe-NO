@@ -63,3 +63,26 @@ python -Bm observatory.h22.openings create CASES 6 8 160
 python -Bm observatory.h22.openings test CASES SHA256 CONFIG grid80.json 80
 python -Bm observatory.h22.openings test CASES SHA256 CONFIG grid160.json 160
 ~~~
+
+
+### Results on the fixed menu
+
+The 16 held material pairs at [80](sensor22_80.json) and [160](sensor22_160.json)
+gave the following means of the normalized worst obstruction. Lower is
+better. Random averages the sixteen arrays on each material pair.
+
+|Grid|Target|Twelve|Thermal1Now|Volume|Random|Small penalty|
+|---|---:|---:|---:|---:|---:|---:|
+|80|.81114|.84950|.81449|.82125|.82239|.80931|
+|160|.80934|.84825|.81050|.81975|.82119|.80615|
+
+Target helps against the long array on 15/16 and 14/16 pairs, and against
+Volume on 12/16 at both resolutions. Against the short array the counts are
+8 and 7. Pointwise 95% paired bootstrap intervals for the reduction in
+percentage points are [2.45, 5.17] and [2.48, 5.25] vs long,
+[0.53, 1.53] and [0.54, 1.58] vs Volume and [-1.34, 1.96] and
+[-1.67, 1.83] vs short (10,000 means, NumPy generator 74312,
+unstratified resampling of paired media). These diagnostics do not justify
+choosing a different penalty on the evaluation data. Neither a universal
+acquisition win nor a forecast improvement is established. The ambiguity
+left even after targeting is large, conditional on the source basis.
