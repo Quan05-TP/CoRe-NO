@@ -9,6 +9,7 @@ from . import bank as B
 MANIFESTS=(
     ("blind.json","table.npz",928,"56dd2bd6bc37fd37e15eb35609e4af7413d7b8775399b032933672f8b0ffa244"),
     ("extra.json","extra.npz",173,"29213ec518da609117ec465b586aefbfcbbc78cc65b5d3815c88412923949463"),
+    ("thermal.json","thermal.npz",130,"8d6235170a6a86444102875b0288576c2356074d44ff5dcd12eb3f66c88e0f8b"),
 )
 COUNT=sum(v[2]for v in MANIFESTS)
 digest=exterior.digest
@@ -42,4 +43,4 @@ def check_disjoint(folder,other):
     if test & pilots(exterior.release(other)):raise ValueError("H21 collision")
     return len(test)
 
-PANEL="dbd82878692748efa08d74e6ffd73bfb75a0a2dd9c3ccbcd9a0bd30a91d6d961"
+PANEL="096c7190a1ddac3716b2d1e6316f1877ce95bb47b4e14c59735de03e6b0735f1"

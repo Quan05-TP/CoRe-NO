@@ -2,23 +2,24 @@
 from pathlib import Path
 import json
 import numpy as np
-from . import reserve,outgroup,panel,bank
+from . import reserve,outgroup,panel,bank,turbulent
 from ..h21.panels import aligned
 from ..h20 import stream
 
-MAIN=("Wave-Layer","Wave-Gauss","Forced","Volume","Elastic")
+MAIN=("Wave-Layer","Wave-Gauss","Forced","Volume","Elastic","Turbulent")
 ALL=MAIN+("Convection",)
-SHAPE=((240,1),(240,1),(48,5),(26,8),(20,8),(1,13))
-MASS=np.array([1/6.,1/6.,1/4.,1/4.,1/6.])
+SHAPE=((240,1),(240,1),(48,5),(26,8),(20,8),(10,13),(1,13))
+MASS=np.array([1/6.]*6)
 CENTER=bank.CENTER
 
 def rosters():
     return [list(reserve.roster()),[("Elastic",i,len(outgroup.CUTS))for i in outgroup.SAMPLE]+[
-           ("Convection",0,len(outgroup.CUTOFF))]]
+           ("Convection",0,len(outgroup.CUTOFF))],
+            [("Turbulent",i,len(turbulent.CUTS))for i in range(turbulent.COUNT)]]
 
 def indices():
     first,extra=reserve.perm(),outgroup.perm()
-    idx=np.r_[first,len(first)+extra][panel.permutation()]
+    idx=np.r_[first,len(first)+extra,len(first)+len(extra)+turbulent.perm()][panel.permutation()]
     # idx maps row in public observation table to row in full roster.
     if not np.array_equal(np.sort(idx),np.arange(panel.COUNT)):raise ValueError("permutation")
     return idx
@@ -32,7 +33,7 @@ def groups():
             lut[key].append(index[n:n+c])
             n+=c
     if n!=len(index):raise ValueError("count")
-    result={k:np.stack(v)for k,v in lut.items()}
+    result={k:np.stack(lut[k])for k in ALL}
     if [z.shape for z in result.values()]!=list(SHAPE):raise ValueError("shape")
     return result
 
@@ -44,7 +45,7 @@ def load(root,pin,labels,blind):
     inputs=[]
     targets=[]
     a,b,t=np.transpose(stream.GRID)
-    for name,expected,(key,*_)in zip(("cohort","outgroup"),rosters(),panel.MANIFESTS):
+    for name,expected,(key,*_)in zip(("cohort","outgroup","turbulent"),rosters(),panel.MANIFESTS):
         f=labels/(name+".json")
         if panel.digest(f)!=json.loads((blind/key).read_bytes())["cohort"]:raise ValueError("hash")
         source=json.loads(f.read_bytes())["entries"]

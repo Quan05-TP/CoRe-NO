@@ -85,7 +85,14 @@ def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3):
     model.eval()
     v=evaluate(model,list(hist.values()))
     print(tag,mode,seed,chosen,np.round(v,2),flush=True)
-    return dict(method=tag,mode=mode,curve=curve,choice=chosen,seed=seed,dev=best,
+    comparisons={}
+    if isinstance(model,C.balance.Receiver):
+        for option in ("NoForce","CommonForce","IndependentForce","MeanForce","Balance"):
+            model.variant=option
+            comparisons[option]=evaluate(model,list(hist.values()))
+        model.variant=tag
+        print(tag,"same fit",[(k,np.round(q,2))for k,q in comparisons.items()],flush=True)
+    return dict(method=tag,mode=mode,response=comparisons,curve=curve,choice=chosen,seed=seed,dev=best,
         score=dict(zip(hist,v)),trainable=sum(p.numel()for p in model.parameters()),
         duration=time.perf_counter()-t)
 

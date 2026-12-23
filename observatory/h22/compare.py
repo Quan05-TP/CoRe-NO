@@ -11,7 +11,7 @@ from ..h19 import matrix as M
 from ..h20 import joint as J
 from ..h21 import matches as H,radii as R
 from ..h21.aligned import signed
-from . import optimizer,supply,sector,beacon,movement,schur
+from . import optimizer,supply,sector,beacon,movement,schur,balance
 
 MODES=H.MODES
 BATCH=320
@@ -32,7 +32,7 @@ H21=("Full-pace-coherent","Full-pace-direct","First-pace-direct","First-pace-coh
 ORIGINAL=M.STD+FAMILY+H21
 LOCAL=("Hybrid","Direct","Moving","Resolve","NoTargets","FalseBlocks","Registered",
        "FreeClock","Unlinked","MatchedGate","NoShift","Sector","Mirror","Wall","NoSector",
-       "NoPrior","ClockShare","FastRate")
+       "NoPrior","ClockShare","FastRate","NoForce","Balance","DirectForce","CommonForce","BalanceRaw")
 NEURAL=ORIGINAL+LOCAL
 
 def build(arm,mode,data,h=192,k=32,depth=4):
@@ -41,6 +41,7 @@ def build(arm,mode,data,h=192,k=32,depth=4):
     if arm in schur.OPTIONS:
         return schur.Resolve(mode,fit,arm,h,k,depth,crossed=fit[supply.CROSS])
     if arm in movement.OPTIONS:return movement.Movement(mode,fit,arm,h,k,depth)
+    if arm in balance.RULES:return balance.Receiver(mode,fit,arm,h,k,depth)
     if arm in sector.RULES:return sector.Model(mode,fit,arm,h,k,depth)
     if arm in beacon.RULES:return beacon.Model(mode,fit,arm,h,k,depth)
     raise ValueError(arm)
@@ -88,6 +89,7 @@ def tasks(arm,d):
     def estimate(m,z,y):
         if arm in H.ALIGNED:return aligned(m,z,y,N)
         if H.native(arm):return m.loss(z,y,N)
+        if isinstance(m,balance.Receiver):return balance.objective(m,z,y,N)
         if isinstance(m,sector.Model):return sector.objective(m,z,y,N)
         if isinstance(m,beacon.Model):return beacon.objective(m,z,y,N)
         if isinstance(m,schur.Resolve):return schur.objective(m,z,y,N)
