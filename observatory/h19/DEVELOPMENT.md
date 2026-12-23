@@ -812,3 +812,66 @@ deficit on the two wave panels is 0.34 and 1.40 points, but it
 performs better on maze pressure and historical convection.
 Passage.Fixed remains competitive with fewer degrees of freedom.
 The full eight-seed comparison keeps both mechanisms and controls.
+
+
+## Decisions robust to candidate ambiguity
+
+[48 development trials](shelter_pilot.json) use the same training
+conditions as above. [Shelter](shelter.py) estimates four fields, then
+protects against contamination of their posterior weights. Joint
+takes five steps toward a separating direction for this set. Fixed
+holds the contamination fraction at .44. All includes its whole
+hull. Shrink keeps the posterior direction and only adjusts magnitude.
+Mean uses the unmodified posterior mean.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Shelter.Joint|-0.12|-0.02|0.01|-0.02|-0.00|0.00|
+|Shelter.Fixed|-0.13|0.08|-0.03|0.00|0.00|0.00|
+|Shelter.All|-0.05|-0.09|-0.02|-0.02|0.00|0.00|
+|Shelter.Shrink|11.30|22.76|0.60|-0.67|15.54|-0.06|
+|Shelter.Mean|9.14|21.72|1.58|-4.45|13.21|3.27|
+|Shelter.Point|0.00|0.00|0.00|0.00|0.00|0.00|
+|Shelter.Free|0.00|0.00|0.00|0.00|0.00|0.00|
+|Scenarios.Joint|11.86|21.45|2.10|-3.18|15.04|1.63|
+|Scenarios.Mean|10.31|23.00|1.36|-3.02|14.39|5.43|
+|Passage.Fixed|11.71|22.77|1.69|-1.22|16.31|2.42|
+|Arrival.Fixed|12.39|22.49|1.53|-2.03|16.01|3.96|
+|Dual.Transfer|12.84|23.35|1.73|-1.87|14.96|1.02|
+
+On the candidate set, Shelter.Joint obtains a nonnegative lower
+bound for every development row. Strictly positive at tolerance
+1e−8 of the mean hold MSE occurs on 3.91%, 1.95%, 7.13%, 8.33%,
+0.18% and 0.00% of rows in table order. On real responses the
+corresponding bound is violated on 2.34%, 1.17%, 3.50%, 5.21%,
+0.18% and 0.00%. A small unconditional violation rate can be
+misleading with so few active forecasts. The gains in the table
+use mean RMSE. The bound tests use mean square error.
+
+The posterior direction with no iterative rotation entirely changes
+the outcome on the two wave archives. Joint often stops improving
+early and predicts almost no change. Both cases remain in the
+prospective tournament. A guarantee over the estimated set does not
+ensure a nontrivial guarantee over reality.
+
+
+### A local failure of differentiation
+
+Consider two scenarios with x-coordinates −1.64 and 2.36 and
+probabilities .68 and .32. Set $y=d+tx$ and contamination to .5.
+The resulting segment joins $(-1,d-t)$ and $(1,d+t)$.
+Near $t=0$ its nearest point to zero is
+$(-dt,d)/(1+t^2)$. Its derivative at zero is $(-d,0)$.
+Detaching the five line searches as in Joint gives horizontal
+derivative zero and can send a vertical gradient through a tie in
+the rescaling bound. This is a concrete mismatch between the
+forward and backward maps. At $d$ equal to 1, .1, .01 and .001,
+propagating the derivative through the selected line searches
+recovers the correct horizontal derivative and a vertical derivative
+below 1e−12 in magnitude. [Regression tests](tests_shelter.py)
+also check 250 random fields for bitwise equality of the forward
+decisions. At vertex switches one should not assume differentiability.
+The counterexample establishes a failure mode. Other explanations
+for low utility include misspecified candidates and the objective's
+preference for worst-case performance. Both are still possible
+with a correct derivative.

@@ -1,6 +1,6 @@
 """Developer checks on simulated conditions. No blind data are accessed."""
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch as mock_patch
 import sys,time
 import numpy as np,torch
 from . import matrix as B,local,registered,predict
@@ -11,7 +11,7 @@ from ..h15.source import norm
 def test(root,layout,arms,cap=12.,mode="both"):
     data=local.mini(root,layout,mode=mode)
     x,r=kernels.pooled(data["design"],170)
-    with patch.object(B,"FIXED",128):
+    with mock_patch.object(B,"FIXED",128):
         for arm in arms:
             m,w,early,record=registered.optim(layout,arm,data,6103,cap,mode)
             cal,n,rate=registered.calibrate(m,data,6103)

@@ -6,7 +6,8 @@ the exact layout, use [run.sh](run.sh) once per GPU with global slots
 across machines. [eight.sh](eight.sh) wraps these steps for an existing
 allocation with eight visible GPUs on a **single host**. It does not
 allocate hardware. Both require Linux, Bash, flock, Python, NumPy,
-SciPy and CUDA PyTorch. Collection also uses requests and h5py.
+SciPy, CUDA PyTorch with fused AdamW, and CuPy matched to CUDA.
+Collection also uses requests and h5py.
 The optional offline conic tests use Clarabel.
 
 1. The curator prepares [the public archives](DATA.md). Build the

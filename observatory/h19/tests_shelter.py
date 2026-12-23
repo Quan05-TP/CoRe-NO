@@ -52,3 +52,37 @@ class Hull(unittest.TestCase):
             self.assertGreater(float(m.cover.weight.grad.abs().sum()),0.)
             m.action="mean"
             torch.testing.assert_close(m(z),M.S.combine(q,w))
+
+
+    def test_rotating_face_jacobian(self):
+        # The nearest point on y = d + x*t is
+        # (-d*t, d)/(1+t*t), with derivative (-d,0) at zero tilt.
+        for d in (1.,.1,.01,.001):
+            x=torch.tensor([-1.64,2.36],dtype=torch.float64)
+            w=x.new_tensor([[.68,.32]])
+            def path(t,tracked):
+                v=torch.stack((x,d+t*x),1)[None]
+                p,r,c=M.fit_hull(v,w,x.new_tensor([[.5]]),5,track=tracked)
+                return M.S.combine(v,p*r)[0]
+            t=x.new_tensor(0.)
+            true=x.new_tensor([-d,0.])
+            got=torch.autograd.functional.jacobian(lambda a:path(a,True),t)
+            approx=torch.autograd.functional.jacobian(lambda a:path(a,False),t)
+            torch.testing.assert_close(got,true,atol=1.e-9,rtol=1.e-8)
+            self.assertLess(abs(float(approx[0])),1.e-9)
+            eps=d*1.e-5
+            diff=(path(t+eps,False)-path(t-eps,False))/(2.*eps)
+            torch.testing.assert_close(diff,true,atol=3.e-6,rtol=1.e-5)
+            torch.testing.assert_close(path(t,True),path(t,False),atol=0.,rtol=0.)
+
+    def test_same_decision(self):
+        torch.manual_seed(19317)
+        a=torch.randn(250,4,16,requires_grad=True)
+        alpha=torch.rand(250,1,requires_grad=True)
+        w=torch.randn(250,4,requires_grad=True).softmax(-1)
+        ref=M.fit_hull(a,w,alpha)
+        actual=M.fit_hull(a,w,alpha,track=True)
+        for u,v in zip(ref,actual):torch.testing.assert_close(u,v,rtol=0.,atol=0.)
+        y=M.S.combine(a,actual[0]*actual[1])
+        g=torch.autograd.grad(y.sum(),(a,w,alpha))
+        self.assertTrue(all(torch.isfinite(q).all()for q in g))

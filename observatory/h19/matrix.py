@@ -35,7 +35,7 @@ DELETIONS=("Arrival.Flat","Arrival.Reverse","Arrival.Separate","Arrival.Mixed","
            "Passage.FixedUnpaired","Passage.FixedMislinked",
            "Scenarios.Free","Scenarios.Mean","Scenarios.Equal","Scenarios.Point",
            "Fiber.Exact","Fiber.Blind","Ray.Off","Symbol.Equal",
-           "Shelter.Shrink","Shelter.All","Shelter.Fixed","Shelter.Mean",
+           "Shelter.Shrink","Shelter.All","Shelter.Fixed","Shelter.Mean","Shelter.Tangent","Shelter.Deferred",
            "Caustic.Static","Caustic.Sharp","Caustic.Independent","Caustic.Separate","Caustic.Constant",
            "Gate.JointUnpaired","Gate.JointMislinked","Arrival.FixedUnpaired","Arrival.FixedMislinked")
 BARE=tuple(k+"Bare"for k in NOMINEES)

@@ -153,3 +153,43 @@ improvement after the best nonnegative scalar rescaling. Use the
 closed-form worst MSE gain and the same 256 histories per layout and
 law set. The exact conic solution and alternative actions cannot
 change the blind point forecasts or the ranking.
+
+## Final inventory before eight-device training
+
+Retain the six nominees in listed tie order. Arrival.Fixed and
+Arrival.Joint share the same clock across two propagation directions.
+Passage.Fixed transports a scale frame with coherent phase spread.
+Passage.Rigid fixes the orientation along a path. Caustic.Joint
+allows propagation speed to move the envelope. Shelter.Joint acts on
+a candidate set in field space. The risk criterion alone decides
+among the six. Do not change the candidate list after seeing the
+fresh development or main fits.
+
+|Stage|Entrants per regime|Layouts|Seeds per layout|Regimes|Fits|
+|---|---:|---:|---:|---:|---:|
+|Development|26|2|4|1|208|
+|Policy probes|1|2|8|4|64|
+|Mixed|99|2|8|1|1,584|
+|Opposite family|26|2|8|2|832|
+|Original|13|2|8|1|208|
+
+These 2,624 main, exclusion and reference fits have 32 shared
+policy records. Development seeds are 21377 to 21380. Evaluation
+seeds are 124231, 201449, 305937, 408521, 523211, 640997, 751759,
+877811. Thirteen additional non-SGD estimators bring the mixed
+comparison to 112 entries including the nominee. There are 79
+dense mixed readers and 16 full-field certificate readers. Expect
+10,886 files in the seal. The [assignment](matrix.py) rotates both
+layout and method order across devices. Use the [eight-device
+instructions](QUICKSTART.md) and publish the exact code digest.
+
+Two diagnostic mixed readers were added after a preflight on local
+development examples exposed a derivative discrepancy. Shelter.Tangent
+tracks the line searches during differentiation. Shelter.Deferred fits
+the posterior mean and applies the fixed contamination decision at
+inference. They are competitors and cannot replace the primary.
+The [derivative test](tests_shelter.py) specifies the counterexample.
+
+The separately collected H20 observation study has its own starts
+and uses no H19 test results to alter this schedule. No decision in
+that study can replace a registered H19 forecast.

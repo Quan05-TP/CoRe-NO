@@ -65,3 +65,31 @@ used 17 and 18 microsteps, superseded by 17 and 51 in the final check.
 python -Bm observatory.h19.precision new_checks.json
 python -Bm unittest discover -s observatory/h19 -t .
 ~~~
+
+
+## Forced walls on four grids
+
+One quarter of the 384 roll batches use static wall variations
+from [the sine Galerkin simulator](../h16/heated.py). Another
+quarter use moving forcing. The remaining half covers slow and
+broad regimes. The static branch has 24 batches for each
+resolution. At the shortest and longest spacing in each grid we
+ran the actual GPU path on 12 trajectories with two adjacent
+origins. All 8 checks found finite field values, identical
+overlapping intervals and exact center labels. The largest
+reported wall residual was 1.70e−7. A small wall residual does
+not measure interior accuracy.
+
+|Resolution|Short-step endpoint SD|Long-step endpoint SD|
+|---|---:|---:|
+|96 × 64|.07316|.04324|
+|120 × 80|.05668|.04211|
+|144 × 80|.09427|.03997|
+|160 × 96|.05670|.04580|
+
+The [CUDA control test](preflight.py) also checks output shape,
+finite values and the zero Hold rule for the 13 non-SGD readers
+under both acquisition layouts. It uses 1,140 synthetic design-fold
+queries selected from a reduced training archive for each layout.
+Reproduce on the [development](DEVELOPMENT.md) archive with
+`python -Bm observatory.h19.preflight DEV_ROOT plates controls`.
