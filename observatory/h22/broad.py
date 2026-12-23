@@ -85,6 +85,7 @@ def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3,cross=None,pr
     final=evaluate(model,list(hist.values()))
     if not np.isfinite(final).all():
         raise ValueError("bad final predictions")
+    final_profile=profile(model) if profile else {}
     model.load_state_dict(saved)
     model.eval()
     v=evaluate(model,list(hist.values()))
@@ -100,7 +101,7 @@ def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3,cross=None,pr
         from .revealtest import verify
         comparisons=verify(model,hist,cross,mode)
     return dict(method=tag,mode=mode,response=comparisons,curve=curve,choice=chosen,seed=seed,dev=best,
-        fixed=dict(zip(hist,final)),score=dict(zip(hist,v)),depths=profile(model) if profile else {},trainable=sum(p.numel()for p in model.parameters()),
+        final_profile=final_profile,fixed=dict(zip(hist,final)),score=dict(zip(hist,v)),depths=profile(model) if profile else {},trainable=sum(p.numel()for p in model.parameters()),
         duration=time.perf_counter()-t)
 
 def run(sim,cross,out,mode,tags,steps,seeds):

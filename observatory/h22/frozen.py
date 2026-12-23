@@ -15,7 +15,7 @@ def programs():
     for folder in groups:
         for f in sorted((repo/folder).rglob("*.py")):
             pin[f.relative_to(repo).as_posix()]=digest(f)
-    for f in [base/"PROTOCOL.md",base/"geometry.json",base/"four.sh",base/"four.sh"]:
+    for f in [base/"PROTOCOL.md",base/"geometry.json",base/"four.sh"]:
         pin[f.relative_to(repo).as_posix()]=digest(f)
     return pin
 

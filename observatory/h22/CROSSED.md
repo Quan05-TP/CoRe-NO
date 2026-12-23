@@ -123,3 +123,30 @@ parts of the original training splits.
 |Cohort|4979cc7e8929bbb58717fe06cce9f2a66737407ca4f3574cf7da68c1233074a0|
 |Exterior table|66039ba3d00e45d062663e1501cf2cd897251de296493280d5bc82b16a5c3be2|
 |Manifest|56dd2bd6bc37fd37e15eb35609e4af7413d7b8775399b032933672f8b0ffa244|
+
+
+### Independent check of the three-dimensional temperature channel
+
+[Verification routine](initial.py) · [50 records](initial.json).
+The [data card](https://huggingface.co/datasets/tmarkmann/dataset-rbc-fno)
+and the authors' [Field3D enumeration](https://github.com/HammerLabML/RBC-FNO-Surrogate/blob/main/src/rbc_fno_surrogate/data/dataset.py)
+give different channel orders. The latter sets T=0. Their
+[normalization](https://github.com/HammerLabML/RBC-FNO-Surrogate/blob/main/src/rbc_fno_surrogate/data/datamodule_3d.py)
+also assigns a mean of .5 to the first channel. [Earlier work](../h18/DATA.md)
+confirmed this in the official test split. We repeated that physical
+check on the initial state only of **all 50** train starts, including
+the 26 reserved here. Every re-downloaded compressed body and channel-0
+tensor matched its original hash. No training or scoring input changed.
+
+Take the horizontal mean at each height. Compare it to
+$1-(z+0.5)/32$ with $z=0,\dots,31$. The largest absolute difference
+on channel 0 across 1,600 height levels is 0.000673 or less.
+All 250 other channel/start combinations have maximum differences
+of at least 0.9838. Only channel 0 passes the predefined tolerance
+of 0.012 across all starts. A channel misidentification therefore
+does not explain any statistical gap between the simulated
+temperature and this archive.
+
+~~~sh
+python -Bm observatory.h22.initial PREVIOUS_ARCHIVE CURRENT_ARCHIVE CHECK.jsonl
+~~~

@@ -31,7 +31,7 @@ therefore requires access to those files for exact reproduction.
   digest of data.json. Preserve it in the external record.
 * Set RUN to HOME/trial22, initially absent. Keep all logs outside RUN.
   Its parent contains pack and blind. Stage only SIM, pack and blind
-  on workers. Restore sealed for scoring after the publication gates.
+  on workers. For scoring restore sealed and the 18 reserved archives in HOME/blocks after the publication gates. The additional [intervention checks](INTERVENTION.md) use the recorded archive hashes.
 
 ~~~sh
 python -Bm observatory.h22.blocks audit BLOCKS strata/68 bumps/68 bumpforce/1056 slab/416
