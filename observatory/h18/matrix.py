@@ -28,7 +28,7 @@ COMPARISONS=("Synthesis.Uniform","Dispatch.Soft","Dispatch.NoLaw","Evolution.Joi
              "Path.Coupled","Path.Isolated","Path.Free","Flow.Free","Flow.Joint","Refract.Full")
 DELETIONS=("Opening.Free","Opening.Shallow","Opening.Separate","Opening.Constant","Opening.Scramble",
            "Opening.NoPilot","Opening.NoLag","Opening.KineticUnpaired","Opening.KineticMislinked",
-           "Rim.Off","Rim.Exact","Rim.Shuffle","Transfer.Untied","Transfer.Single","Transfer.Separate")
+           "Rim.Off","Rim.Exact","Rim.Shuffle","Transfer.Untied","Transfer.Single","Transfer.Separate","Transfer.Uniform")
 BARE=tuple(k+"Bare"for k in NOMINEES)
 EXTRA=("Advance.Kinetic","Pencil.Response","Pencil.Energy")
 MAIN=NOMINEES+COMPARISONS+DELETIONS+BARE+EXTRA+STD

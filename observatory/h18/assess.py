@@ -1,5 +1,6 @@
 """Frozen-forecast tests of sensing, modal utility and full-field dynamics."""
 import numpy as np
+from . import causal
 from . import matrix as B,outcomes as O,tournament as T,risk as credit
 from ..h15 import mechanism as M,laws,resample as R,recovery
 from ..h16.assess import action_loss,correl
@@ -161,12 +162,39 @@ def aligned(p,y):
                 previous_diff=float((prev-here).mean()),later_diff=float((after-here).mean()),
                 previous_wins=int((prev>here).sum()),later_wins=int((after>here).sum()))
 
+def changes(a,ix,p,y):
+    """Frozen interventions expose the difference between fitting and predicting."""
+    m=shell()
+    areas={"deep":m>=4,"near":m==1,"all":m>=1}
+    output={}
+    for label in ("Off","Single","Uniform","Separate"):
+        if label not in a:continue
+        alt=a[label][:,ix].reshape(p.shape)
+        sample={}
+        for name,mask in areas.items():
+            truth=y[:,-1,mask]
+            r0=T.rmse(alt[:,:,-1,mask],truth)
+            r=T.rmse(p[:,:,-1,mask],truth)
+            sample[name]=dict(intervened=float(r0.mean()),full=float(r.mean()),
+                gain=float(R.ratio(r.mean(),r0.mean())),positive_seeds=int((r.mean(1)<r0.mean(1)).sum()),
+                positive_rate=float((r<r0).mean()))
+            if "fit"in a:
+                before,after,g=np.moveaxis(a["fit"][:,ix],2,0)
+                sample[name].update(pre=float(before.mean()),post=float(after.mean()),
+                    feedback=float(g.mean()),violations=int((after>before*1.0002+1.e-6).sum()),
+                    corr=correl(before-after,r0-r),external_gain_internal_loss=float(
+                        ((before>after)&(r>r0)).mean()))
+        sample["phase"]=causal.distance_phase(alt,y)
+        sample["scale"]=causal.scales(alt,y)
+        output[label]=sample
+    return output
+
 def propagation(join,reps=10000):
     mode="both"
     primary=join["proof"]["primary"]
     policy=O.policy(join,mode)
     shell_map=shell()
-    rows=[];lag=[];parts={};intervals={}
+    rows=[];lag=[];parts={};intervals={};interventions={};scale=[];phase=[]
     for arm in B.MAIN:
         if not B.dense(arm):continue
         a=O.choose(O.pull(join,mode,arm,field=True),policy["action"])
@@ -175,6 +203,9 @@ def propagation(join,reps=10000):
             ix=join["subsets"][panel]
             y=join["hidden"][ix]
             p=x[:,ix]
+            for q in causal.distance_phase(p,y):phase.append(dict(arm=arm,panel=panel,**q))
+            for q in causal.scales(p,y):scale.append(dict(arm=arm,panel=panel,**q))
+            if "Off" in a or "Single"in a:interventions[arm+"/"+panel]=changes(a,ix,p,y)
             mid=p[:,:,-1,3:7,3:7].reshape(8,len(ix),16)
             if arm=="Flow.Joint":
                 parts[panel]=branches({k:v[:,ix]for k,v in a.items()},join["response"][ix],mid)
@@ -195,7 +226,7 @@ def propagation(join,reps=10000):
                     rows.append(dict(**index,midpoint=t,rmse=r,hold=h,gain=float(R.ratio(r,h)),
                                      align=M.coherent(q,z),energy=float((q*q).sum()/max(1.e-24,(z*z).sum())),
                                      sign=float(((q*v)>0).mean())))
-    return dict(depth=rows,lag=lag,parts=parts,uncertainty=intervals)
+    return dict(depth=rows,lag=lag,phase=phase,scale=scale,parts=parts,uncertainty=intervals,interventions=interventions)
 
 
 def lag_bounds(p,y,panel,join,reps=10000):

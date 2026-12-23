@@ -113,6 +113,15 @@ def field(root,key,trained,raw,arm):
         if d["weights"].min()<0:raise ValueError("negative posterior")
         np.testing.assert_allclose(d["weights"].sum(1),1.,atol=.00001)
         expected.update(["weights","paths"])
+    if arm in ("Rim.Joint","Dual.Rim"):
+        if d["fit"].shape!=(n,3)or d["Off"].shape!=x.shape:raise ValueError("rim")
+        pre,post,g=d["fit"].T
+        if (pre<0).any()or (post<0).any()or (g<0).any()or (g>1).any():raise ValueError("trace")
+        expected.update(["fit","Off"])
+    if arm in ("Transfer.Joint","Dual.Transfer"):
+        for option in ("Uniform","Single","Separate"):
+            if d[option].shape!=x.shape:raise ValueError(option)
+            expected.add(option)
     if set(d)!=expected:raise ValueError("fields")
 
 def index(root,full=False,old=None):

@@ -86,7 +86,7 @@ def material(join,dest,reps=10000):
         print("evaluated",mode,len(table),flush=True)
     ranking=T.competition(risks,primary,T.metadata(join),reps)
     trace=assess.propagation(join,reps)
-    for name in ("lag","depth"):csvfile(dest/(name+".csv"),trace.pop(name))
+    for name in ("lag","depth","phase","scale"):csvfile(dest/(name+".csv"),trace.pop(name))
     csvfile(dest/"conditions.csv",conditions(join,risks,primary))
     write(dest/"propagation.json",trace)
     write(dest/"tournament.json",ranking)

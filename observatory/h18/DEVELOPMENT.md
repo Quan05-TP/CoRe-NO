@@ -188,3 +188,36 @@ recovers positive mean improvement on maze. The signed cosine on this
 panel is near zero. Tests of abstention must count its actual cost.
 The repetitive use of these four development panels precludes inference
 of new-system superiority from their rankings.
+
+
+## Path selection, temporal revision and sensitivity to distance
+
+[Exchange screen](exchange_pilot.json) uses the same twelve-source
+subset as the previous screen with seeds 145702 and 242550 at 26 s
+per reader. Values are percent reductions vs a zero increment with
+FourHybrid for pressure and Thermal1Now for heat. Every prediction
+has one origin only. The settings are in [bench](bench.py) and the
+candidate names in the log.
+
+|Choice|Sound|Maze|Ocean|Forcing|
+|---|---:|---:|---:|---:|
+|Transfer.Joint|6.98|−1.28|20.42|11.90|
+|Transfer.Flat|3.62|−0.76|20.95|7.37|
+|Transfer.Untied|7.16|−0.97|20.26|12.36|
+|Transfer.Separate|7.21|−0.99|21.66|12.64|
+|Transfer.Uniform|7.22|−1.11|19.33|13.68|
+|Transfer.Single|7.41|−1.17|19.36|12.70|
+|Transfer.Joint plus regret|6.69|−1.12|20.70|12.37|
+|Transfer.Joint without overlap|5.93|−2.49|18.59|10.41|
+|Opening.Kinetic|7.43|−1.30|18.79|10.31|
+|Flow.Joint|8.06|−1.31|16.09|15.30|
+|Dispatch.NoLaw|5.66|−5.59|16.16|12.24|
+
+Removing distance variation hurts sound and forced convection.
+Coupling scales more aggressively is unconvincing on these panels.
+The nominal speed reference and learned path scores do not appear to
+solve the main issue. Penalizing disagreement on paired forecasts has
+a consistently better *mean* than training without links in these four
+panels, across only two development seeds. The most favorable thermal
+profile changes between tests. This motivated crossing the station
+encoder and local trace encoder with both decoders.

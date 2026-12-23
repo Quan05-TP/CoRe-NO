@@ -33,6 +33,29 @@ def branch(model,z,s):
     p,w=[torch.cat(a) for a in zip(*values)]
     return dict(paths=p*s[:,None],weights=w)
 
+@torch.no_grad()
+def switches(model,arm,z,s):
+    """Deploy weights once. Intervention forecasts are for diagnosis only."""
+    from .boundary import Rim
+    if arm not in ("Rim.Joint","Dual.Rim","Transfer.Joint","Dual.Transfer"):return {}
+    mode=model.advance.kind
+    if mode!="Joint":raise ValueError(mode)
+    out={}
+    try:
+        if arm in ("Rim.Joint","Dual.Rim"):
+            raw,pre,post,g=[torch.cat(t)for t in zip(*(Rim.trace(model,v)for v in z.split(128)))]
+            def residual(est):
+                return ((est-raw).square().mean(-1,keepdim=True).sqrt()*s)
+            out["fit"]=torch.cat([residual(pre),residual(post),g],1)
+            variants=("Off",)
+        else:variants=("Single","Uniform","Separate")
+        for option in variants:
+            model.advance.kind=option
+            out[option]=decoded(model,z,s)
+    finally:
+        model.advance.kind=mode
+    return out
+
 def neural_output(model,cal,x):
     z,s=norm(x)
     pred=fit.evaluate(model,z)*s
@@ -84,6 +107,7 @@ def neural(root,slot,stage,device="cuda"):
             dump.mkdir(exist_ok=True)
             values=dict(hidden=y)
             if arm=="Flow.Joint":values.update(branch(model,z,s))
+            values.update(switches(model,arm,z,s))
             common.makefile(dump/(key+".npz"),values,dict(train=meta["sha"],key=key))
         common.makefile(f,out,dict(mode=mode,layout=name,arm=arm,slot=slot,seed=seed,
                   train=meta["sha"],seconds=cost,full=full))

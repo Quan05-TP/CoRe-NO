@@ -51,7 +51,7 @@ def gain(gram,identity,delta,iterations=5):
     transfer has eigenvalues bounded by one in exact arithmetic.
     """
     B=gram+delta*identity
-    x=identity/B.trace().clamp_min(1.e-6)
+    x=identity/(B*identity).sum().clamp_min(1.e-6)
     for _ in range(iterations):
         x=x@(2.*identity-B@x)
     return x
