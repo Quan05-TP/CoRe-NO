@@ -98,3 +98,40 @@ greedy design to frame 8. A high recovery fraction alone would be
 insufficient evidence of a superior temporal policy. The data support
 testing which cross-coordinate couplings are repeatable, alongside a
 fixed-index restriction, full covariance and strong last-frame control.
+
+## Held test commitment
+
+Freeze the complete fixed linear maps and acquisition order on all 80
+training groups before opening any of the 10 test groups' outcomes.
+Each method receives the same scalar at index zero, at most 75 subsequent
+coordinates, and one matrix fit for each of three prefixes. Compute is
+limited by a common 1,568 by 1,568 covariance, the corresponding response
+moment and 75 Schur steps, without a wall-time claim. The Auto methods
+use two half-sample moments in addition to the full moment. Competitors
+can use the same estimate. Simpler restrictions can be faster.
+
+Use Conditional_Auto for both outcomes. The 75-reading endpoint averages
+the ratio of within-group squared errors to within-group variation,
+one vote per group. Score skill as 100 times one minus the ratio.
+For single-realization scores replace both quantities by uncentered
+squared error and the error of carrying the delivered initial field
+forward. Conditional_Auto uses a source-only diagonal initial predictor.
+For each target, the same coefficient is used independently on each
+realization. No other realizations are available in deployment. Report
+the prefixes at 16 and 40, and four horizons separately, as diagnostics.
+
+Compare to every rule in [the roster](repeat_freeze.py), including
+same-coordinate, full covariance, last-frame, joint magnitude, static,
+uniform and random decisions. Three alternate center rules are scored
+only in the second race since the contrast cancels the center. Reselect
+the best competing rule after every bootstrap draw, using 10,000 paired
+resamples of ten entire groups. Report the 2.5% and 97.5% endpoints
+and how many groups beat every other rule. All five systems count.
+Positive lower endpoints in both races are required to report a stable
+gain on a system. This is a measurement decision experiment on scalar
+spectra, separate from the eight-replica reconstruction experiments.
+
+Run `python -m observatory.h19.repeat_freeze SOURCE FROZEN`, then commit
+the digest of FROZEN/lock.json. Only after that step run
+`python -m observatory.h19.repeat_score SOURCE LABELS FROZEN DIGEST OUT`.
+Verification from published statistics takes just OUT and DIGEST.
