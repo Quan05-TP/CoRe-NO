@@ -32,7 +32,6 @@ def unit(p):
 def truth(a,y):
     den=unit(a)
     d=2*a*y-a.square()
-    value=(y.square().sum(1,keepdim=True)-(a-y).square().sum(1,keepdim=True))
     mag=4.*(torch.linalg.vector_norm(y,dim=1,keepdim=True)+
             torch.linalg.vector_norm(a-y,dim=1,keepdim=True))
     shares=d/mag.clamp_min(1.e-20)

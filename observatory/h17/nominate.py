@@ -22,8 +22,9 @@ def evaluate(docs):
             heat=np.mean([gain(b,k)for k in ("ocean","older","heating")])
             # Prioritize the two new solvers. Checkpoint selection already
             # considered the full ten-solver validation performance.
-            x=100*(1-a["checks"][min(range(len(a["checks"])),key=lambda i:a["checks"][i][2])][3][-2])
-            y=100*(1-b["checks"][min(range(len(b["checks"])),key=lambda i:b["checks"][i][2])][3][-1])
+            def best(row):return min(row["checks"],key=lambda x:x[2])[3]
+            x=100*(1-best(a)[-2])
+            y=100*(1-best(b)[-1])
             wave=.6*pressure+.4*x
             flow=.6*heat+.4*y
             score=.325*(wave+flow)+.35*min(wave,flow)

@@ -30,7 +30,7 @@ class Operators(unittest.TestCase):
             d2=m.phase_map(h,3.1,-2.3)
             torch.testing.assert_close(d1@d2,m.phase_map(h,4.8,-1.8),atol=3.e-6,rtol=2.e-5)
             self.assertLessEqual(float(torch.linalg.svdvals(d1).max()),1.000001)
-            if kind=="Isolated":self.assertFalse(d1[...,0,1].any())
+            if kind=="Isolated":self.assertFalse(d1[...,0,1].abs().any())
     def test_physical_readout(self):
         h=torch.randn(9,2,64)
         m=P.Transfer(64,k=24)
