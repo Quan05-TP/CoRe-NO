@@ -11,7 +11,7 @@ from ..h19 import matrix as M
 from ..h20 import joint as J
 from ..h21 import matches as H,radii as R
 from ..h21.aligned import signed
-from . import optimizer,supply,sector,beacon,movement,schur,balance,reveals,relay,accord,sharing
+from . import optimizer,supply,sector,beacon,movement,schur,balance,reveals,relay,accord,sharing,polarity
 
 MODES=H.MODES
 BATCH=320
@@ -30,9 +30,11 @@ H21=("Full-pace-coherent","Full-pace-direct","First-pace-direct","First-pace-coh
      "Full-pace-fixed","Aligned.Radius","Aligned.Joint","Aligned.Move","Aligned.First",
      "Aligned.Direct","Aligned.Signed","Shell.Move-pace-coherent")
 ORIGINAL=M.STD+FAMILY+H21
-LOCAL=("Hybrid","Direct","Moving","Resolve","NoTargets","FalseBlocks","Registered",
-       "FreeClock","Unlinked","MatchedGate","NoShift","Sector","Mirror","Wall","NoSector",
-       "NoPrior","ClockShare","FastRate","NoForce","Balance","DirectForce","CommonForce","BalanceRaw")
+LOCAL=("Hybrid","Direct","Registered","Sector","FastRate","NoForce","Balance",
+       "NoParity","NoAffinity","Revelation","RandomReveal","FinalReveal",
+       "Relay","Crest","OnlyPhase","OnlyScale","MuteRelay","FalseRelay",
+       "Accord","BlindAccord","SourceOnly","Discord","Sharing","Confuse",
+       "Polarity","Symmetric","LatentSign")
 NEURAL=ORIGINAL+LOCAL
 
 def build(arm,mode,data,h=192,k=32,depth=4):
@@ -41,6 +43,7 @@ def build(arm,mode,data,h=192,k=32,depth=4):
     if arm in schur.OPTIONS:
         return schur.Resolve(mode,fit,arm,h,k,depth,crossed=fit[supply.CROSS])
     if arm in movement.OPTIONS:return movement.Movement(mode,fit,arm,h,k,depth)
+    if arm in polarity.RULES:return polarity.Reader(mode,data,arm,h,k,depth)
     if arm in sharing.RULES:return sharing.Share(mode,data,arm,h,k,depth)
     if arm in accord.RULES:return accord.Accord(mode,data,arm,h,k,depth)
     if arm in relay.RULES:return relay.Relay(mode,data,arm,h,k,depth)
@@ -93,6 +96,7 @@ def tasks(arm,d):
     def estimate(m,z,y):
         if arm in H.ALIGNED:return aligned(m,z,y,N)
         if H.native(arm):return m.loss(z,y,N)
+        if isinstance(m,polarity.Reader):return polarity.objective(m,z,y,N)
         if isinstance(m,sharing.Share):return sharing.objective(m,z,y,N)
         if isinstance(m,accord.Accord):return accord.objective(m,z,y,N)
         if isinstance(m,relay.Relay):return relay.objective(m,z,y,N)

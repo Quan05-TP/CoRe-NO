@@ -4,7 +4,7 @@
 random fields in a fresh temporary directory. No paths to any of the
 actual responses are accepted. It tests every permutation, the cut at
 six increments, all seven cluster shapes, both timing budgets,
-three information designs, the expanded comparison, all 18 tabulations,
+three information designs, the expanded comparison, all 19 tabulations,
 replay, and rejection of a wrong or tampered receipt. It uses 32
 resamples and two nominal seeds for speed. Synthetic outcomes are
 manufactured precisely to win the timed contest and fail the fixed-step

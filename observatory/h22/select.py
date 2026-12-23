@@ -7,8 +7,7 @@ from ..h21.select import dump,name,order,historical,gain
 from ..h21 import exterior as E
 from . import compare as B,supply,frozen,shards
 
-CANDIDATES=("Sector","FastRate","Balance","NoForce","BalanceRaw","DirectForce",
-            "Registered","Hybrid")
+CANDIDATES=("Sector","FastRate","Balance","NoForce","Crest","Accord","Sharing","Polarity")
 MONITORS=("Full-pace-coherent","Arrival.Fixed","Flow.Free","Aligned.Joint")
 SCREEN=CANDIDATES+MONITORS
 check=B.check

@@ -11,8 +11,9 @@ from . import compare as B,select as D,curvature,panel,supply,frozen,shards
 FIELDS=B.LOCAL+B.H21+("Flow.Free","Flow.Joint","Arrival.Fixed","Passage.Fixed",
                    "Passage.Rigid","Dual.Transfer","Opening.Free","Opening.Kinetic")
 RADIAL=("Aligned.Signed","Aligned.Radius")
-EXTENDED=tuple(dict.fromkeys((*D.SCREEN,"NoForce","CommonForce","DirectForce","FastRate",
+EXTENDED=tuple(dict.fromkeys((*D.SCREEN,"NoForce","OnlyPhase","OnlyScale","FastRate",
                             "Aligned.Radius","Flow.Joint","Balance")))
+POLAR=tuple(k for k in B.LOCAL if k in B.polarity.RULES)
 BALANCED=tuple(k for k in B.LOCAL if k in B.balance.RULES)
 
 ORDERED=tuple(k for k in B.LOCAL if k in B.reveals.RULES and k not in
@@ -113,6 +114,12 @@ def aux(m,u,arm,data):
         c=f[:,0,400:].reshape(-1,10,10)[:,3:7,3:7].reshape(-1,16)
         np.testing.assert_allclose(c,data["pred"],atol=2.e-5,rtol=5.e-4)
         data.update(fields=f,amp=amp)
+    if arm in POLAR:
+        rows=[]
+        for t,g in chunks:
+            f,odd,even,a=m.decode(t)
+            rows.append(torch.cat([odd[:,m.central]*g,even[:,m.central]*g,a],1))
+        data["components"]=torch.cat(rows).cpu().numpy()
     if arm in ORDERED:
         old,decision,moment=map(torch.cat,zip(*(m.early(x)for x in u.split(96))))
         data.update(old=old.cpu().numpy(),decision=decision.cpu().numpy(),moment=moment.cpu().numpy())
@@ -163,7 +170,9 @@ def replica(arm,mode,d,u,seed,f,pin,slot=0):
     pred=B.forecast(m,u)
     r["inference"]=B.F.elapsed(t)
     result=dict(pred=pred.cpu().numpy())
+    t=time.monotonic()
     aux(m,u,arm,result)
+    r["auxiliary"]=B.F.elapsed(t)
     t=time.monotonic()
     a=torch.cat([x for x,y in d["cal"]])
     cal=B.forecast(m,a).cpu().numpy()

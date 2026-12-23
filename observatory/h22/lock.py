@@ -15,6 +15,7 @@ def outputs(arm):
         many=(arm in B.H.ALIGNED and arm.split(".")[1]not in ("Ring","First","Signed","Odd")
               or arm in B.H.TARGETS and arm.split("-")[0] not in ("First","Point"))
         sizes.update(fields=(N,3 if many else 1,500),amp=(N,1))
+    if arm in U.POLAR:sizes["components"]=(N,33)
     if arm in U.ORDERED:sizes.update(old=(N,2,500),decision=(N,2,12),moment=(N,2,10))
     if arm in U.RADIAL:sizes.update(h=(N,13,16),c=(N,13),r=(N,13))
     if arm in U.BALANCED:sizes["force"]=(N,24)
@@ -33,6 +34,8 @@ def arrays(f,shapes):
             if "fields"in shapes:
                 a=v["fields"][:,0,400:].reshape(-1,10,10)[:,3:7,3:7].reshape(-1,16)
                 np.testing.assert_allclose(a,v["pred"],atol=2.e-5,rtol=5.e-4)
+        if "components" in shapes and np.abs(v["components"][:,-1]).max()>1.00001:
+            raise ValueError("polarity")
         if "bound" in shapes:
             a=v["bound"]
             for i,j in [(4,6),(6,8),(8,9),(9,7),(7,5)]:

@@ -115,6 +115,28 @@ def options(y,p,f):
          detail_negative=(coord[:,1]<0.).mean(),correction=Q.rms(p-raw).mean(),
          ratio_raw=R.divide(Q.rms(raw).mean(),base.mean()),ratio=R.divide(amt.mean(),base.mean()))
 
+def signs(y,p,c):
+    odd,even,q=c[:,:16],c[:,16:32],c[:,32:]
+    used=odd+q*even
+    logged={"deployed":p,"odd":odd,"even":even,"native":odd+even,
+            "reverse":odd-even,"symmetric_law":used}
+    # Equally likely gauge reversals at FIXED layout with the
+    # **paired** transformed response. Only the odd and symmetric-law
+    # actions are exactly equivariant by construction.
+    signal=Q.rms(y)
+    err=lambda k:Q.rms(y-k)
+    g=lambda h:Q.gain(h.mean(),signal.mean())
+    invg=g(.5*(err(odd+even)+err(odd-even)))
+    a=err(odd+even)
+    b=err(odd-even)
+    result=dict(even_norm=R.divide(Q.rms(even).mean(),signal.mean()),
+                odd_norm=R.divide(Q.rms(odd).mean(),signal.mean()),
+                reflected_pair=invg,q_mean=q.mean(),q_abs=np.abs(q).mean(),
+                corr=corr(q[:,0],b-a),native_advantage=(a<b).mean(),
+                q_choice=((q[:,0]>0)==(a<b)).mean())
+    for k,v in logged.items():result["gain_"+k]=g(err(v))
+    return result
+
 def process(root,Y,groups,choice,names):
     torch.set_num_threads(1)
     y=Y[:,P.CENTER]
@@ -123,6 +145,7 @@ def process(root,Y,groups,choice,names):
     actions=[]
     force=[]
     partial=[]
+    polarity=[]
     u,_=T.controls(root)
     for arm in names:
         for seed in B.SEEDS[:1]if arm in B.M.CLOSED else B.SEEDS:
@@ -132,6 +155,7 @@ def process(root,Y,groups,choice,names):
                 keys=["pred"]
                 if arm in U.EXTENDED:keys.append("bound")
                 if arm in U.BALANCED:keys.append("force")
+                if arm in U.POLAR:keys.append("components")
                 data=R.arrays(root,arm,seed,choice,keys)
             for key,q in groups.items():
                 j=q.ravel()
@@ -144,6 +168,8 @@ def process(root,Y,groups,choice,names):
                     release.extend(dict(**start,**r)for r in v)
                 if arm in U.BALANCED:
                     force.append(dict(**start,**options(y[j],a,data["force"][j])))
+                if arm in U.POLAR:
+                    polarity.append(dict(**start,**signs(y[j],a,data["components"][j])))
             if arm in U.ORDERED:
                 for mode in B.MODES:
                     f=root/"trial"/(D.name(seed,mode,arm)+".npz")
@@ -158,7 +184,7 @@ def process(root,Y,groups,choice,names):
                         parts=pair_assay(b[j],a[j],Y[j],h[j],m[j])
                         partial.extend(dict(**start,**r)for r in parts)
         print(arm,len(detail),len(partial),flush=True)
-    return dict(texture=detail,quadrature=actions,actions=release,force=force,reveals=partial)
+    return dict(texture=detail,quadrature=actions,actions=release,force=force,reveals=partial,polarity=polarity)
 
 def score(root,pin,out,work):
     _,Y,groups,choice,_,names=T.evidence(root,pin,out,work)

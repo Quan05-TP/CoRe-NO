@@ -66,7 +66,7 @@ def unit(root,analytic,arm,mode,seed):
     row=dict(arm=arm,layout=mode,seed=seed,steps=rec["steps"],chosen=rec["chosen"],
              selection_s=step(rec["chosen"]),fixed_s=step(B.FIXED),last_s=last,
              funding_s=rec["funding"],forecast_s=rec["inference"],
-             calibration_s=rec["calibration"],peak_bytes=rec["peak"])
+             calibration_s=rec["calibration"],aux_s=rec["auxiliary"],peak_bytes=rec["peak"])
     return p,q,row
 
 def gather(root,names,choice,y,groups):

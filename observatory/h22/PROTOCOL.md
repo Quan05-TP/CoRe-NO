@@ -69,3 +69,168 @@ tests. The panels are not six statistically independent laws of
 physics. Even with non-overlap of data, choice of questions and
 development work are informed by earlier tests. The one-run condition
 cannot support a replicated performance claim.
+
+## Training and selection
+
+* Use the same 16 populations for every fit. The 132,864 earlier
+  simulation windows and the [crossed simulations](CROSSED.md)
+  supply 65,536 additional windows from each of two acoustic
+  generators, 16,384 from heating, and 12,288 from 3D slab convection.
+  In total there are 292,608 fitting windows. The last ten populations
+  have dense signed labels on the entire missing patch at five time
+  intervals. Conventional methods can ignore labels. Only training
+  rows may define the propagation operators. No public deployment
+  field is used in supervised fitting. The new simulations have a
+  reserved confirmation partition outside the public contest.
+* A shared minibatch contains 20 rows per source. Sample the first
+  six sources individually, then five complete quartets per new
+  population, then ten time pairs per remaining population. The
+  registered sampler and sampling seeds are identical across arms.
+  Fit each array separately, using the same two layouts for every
+  family. The layout does not reveal which archive is presented.
+* Every neural run uses 39 seconds, including model creation, any
+  training-fold priors, graph capture, fused AdamW, validation and
+  checkpoint copies after loading the common data. Initial learning
+  rate .00135, weight decay .001, 320 rows per step. Use a constant
+  learning rate up to step 1,024, followed by time-based cosine decay.
+  Do not select a checkpoint whose validation did not finish in budget.
+  Choose the earliest minimum of mean relative validation risk over
+  all 16 populations. Also save the independent fixed-work comparison
+  at 1,024 updates, using identical draws for each seed. Save actual
+  durations including final-block and restoration overhead, step
+  counts, inference times, and auxiliary computation. These controls
+  do not imply identical FLOPs. Calibration and unscored diagnostics
+  cannot change a primary prediction.
+* Use [the multi-host assignment](shards.py) at one or eight devices.
+  Every seed uses exactly one device for both arrays and all methods.
+  Keep one hardware class within the trial. Reversed array order on
+  alternate seeds and seeded method permutations reduce order effects.
+  A failed run must be reported, including any retry. Resume only
+  verified artifacts. Any failure to reach the common step must be
+  resolved before a successful trial is claimed.
+* Run the [selection rule](select.py) with seeds 129481 and 951393,
+  both layouts and two snapshots. Eligible methods in tie order are
+  Sector, FastRate, Balance, NoForce, Crest, Accord, Sharing and
+  Polarity. Full-pace-coherent, Arrival.Fixed, Flow.Free and
+  Aligned.Joint are monitors, ineligible to become the proposed method.
+  For each fit and checkpoint let W, T and P be the mean percentage
+  reductions of central vector RMSE over Hold for historical
+  Layer/Gauss, Ocean/Heating and Pressure/Maze. Let V be the mean
+  percentage reduction on the ten dense simulation validation sources.
+  Use $.30(W+T)+.20\min(W,T)+.10(P+V)$. Average over the eight
+  fit-checkpoint combinations. Nominate **one** highest-scoring
+  eligible method. Publish the receipt before deployment forecasts.
+  Neither time budget nor family can have its own nominee.
+
+## Opposition
+
+[Full roster](compare.py). Use eight distinct evaluation seeds
+173628, 237917, 336553, 467173, 539121, 628525, 755493, 848239.
+Each of the 70 neural entrants receives two fits per seed, one per
+layout, for 1,120 main fits plus 48 selection fits. In particular
+the 43 prior entrants include the conventional MLP, DeepONet, SHRED,
+AdaptiveLinear, FNO, UNet, Attention and Set networks, five direct
+variants, three adapted models, 15 older physical or free decoders
+and 12 H21 controls. These are the repository implementations on
+the same observations, not published scores on full-state tasks.
+The other 27 entrants include candidates, simpler alternatives,
+[sign](POLARITY.md), [prefix](REVEAL.md), [phase and scale](RELAY.md),
+[sharing](SHARING.md), [agreement](ACCORD.md) and
+[decision](CONVEX.md) controls.
+
+Compare all 13 non-SGD estimators, namely Hold, Trace, TraceJ0, GP,
+Ridge, Nystrom, Neighbors, Adaptive, FullAKR, SupportRidge, SupportKRR,
+SupportAKR and BoundedAKR. Share the input receipts, simulation
+sources and validation access. Count the support group as one
+calculation returning three predictors. Retain these results in
+both budget tables. Report the full time and any exceedance separately.
+They do not receive fictitious updates or earn a second fit by
+repeating the seed axis.
+
+## Primary and stricter criteria
+
+For an episode with 16 signed changes y and estimate a, the loss
+is $\sqrt{\operatorname{mean}_j(a_j-y_j)^2}$ in physical data units.
+Average losses over episodes within a cluster, then clusters, then
+training seeds. No ensembling or removal of cases. Compare the named
+nominee to **every other reader** at the same receipt. For a panel
+with nominee risk r and minimum competitor risk b use
+$100(1-r/b)$. Also report the two same-design fixed layout contests
+and the expanded test. The expanded test adds every fixed choice
+for every method, including the nominated architecture, to the pilot
+opposition. It asks whether the *combination* of reader and acquisition
+beats the best available single fixed choice. A primary win need not
+imply any gain from pilot routing. Keep Trace, the other kernel
+controls and the prior generations visible separately from the full
+competition against ablations.
+
+[Resampling](paired_risk.py) uses 10,000 paired draws of whole
+clusters with replacement for each main panel. Recompute the best
+rival in every draw. Report the 2.5th and 97.5th percentiles with
+fixed seeds, then resample the eight training seeds jointly across
+all readers and tasks. The macro is the arithmetic mean of the six
+main relative gains, giving half the weight to each family. A stable
+panel win requires a positive point estimate, strictly positive
+lower endpoints under both schemes, and all eight seed comparisons
+strictly above zero against the best rival for that seed. A broad
+win requires all six, positive macro lower endpoints, and repetition
+of this result for both budgets and both the shared and expanded
+competitions. This is a demanding empirical rule. It does not
+guarantee simultaneous coverage, prevent selection bias over earlier
+experiments, or warrant claims on new systems. Report all failures.
+
+Publish a digest of the inventory before any scoring. Only the curator
+reads response files. Verify the receipt, episode mapping, masks, inputs,
+pilot routing and all prediction hashes. Store the raw risks aggregated
+by cluster for [independent replay](tournament.py). Registration and
+file verification detect accidental changes. The local file system is
+not an independent human custodian.
+
+## Mechanism checks
+
+The table of central errors is primary throughout. Evaluate the
+following secondary outcomes on the time-selected forecasts.
+No result on these outcomes may change the primary action.
+
+1. On Layer, Gauss and Elastic, use [signed quadratures](channel.py)
+   of four consecutive increments and the real and imaginary parts
+   of the depth 1 to depth 5 product. Include both signed response
+   error and product error, as the latter is invariant to a global
+   sign reversal. Also compare the first factor against the full
+   second moment where available. Retain all ten depth pairs.
+   Evaluate Relay, OnlyPhase, OnlyScale, MuteRelay and FalseRelay
+   together. Compare own reuse of the mean and the centered
+   [texture](offset.py). Test reflected orientation using the
+   three [polarity controls](POLARITY.md).
+2. On Forced, Volume, Turbulent and descriptively on Convection,
+   report signed area means of nested squares, their orthogonal
+   contrasts and central texture, plus the low-to-high and
+   high-to-low products across time. Use the same readers and
+   the same physical measurements as for the acoustic checks.
+   A high product score without the signed changes is inconclusive.
+   Compare Accord to BlindAccord, SourceOnly and Discord, and
+   Sharing to Confuse. Failure to beat the shuffled control weakens
+   the proposed mechanism even when overall risk decreases.
+3. Evaluate calibrated usefulness and [decision rules](decisions.py)
+   without test-fitted thresholds. Include empirical Brier loss,
+   AUC when the event varies, calibration error, gain and fraction
+   of releases. Compare accepted and unconditional risk. Abstention
+   predicts zero and always contributes to the risk. At a fixed
+   layout evaluate Revelation and randomized batch order, predicting
+   the value of batches 3–5 and batch 5 respectively, including the
+   deepest two-by-two square. Compare against zero predicted benefit.
+   The paired prefix study assumes offline availability and cannot
+   certify real-time prediction. Compare the predicted force surfaces
+   with actual improvement and report the consequences of applying
+   the prescribed actions. Estimated bounds are conditional on
+   calibration generalizing.
+4. Report [directional attribution](direction.py) with separate
+   hindsight rescaling for each sample and a common multiplier
+   fit to a panel. These upper envelopes use labels and are excluded
+   from the contest. Interpret neither thresholding nor the existence
+   of a better hindsight direction as evidence of identifiability.
+
+Report implementation and scoring changes with rationale. A claim of
+consistent superiority requires the stated comparisons, not a favorable
+selection of physics conditions or a single positive theoretical bound.
+No publication category follows from passing an experiment.

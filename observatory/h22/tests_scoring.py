@@ -53,7 +53,7 @@ def fitrow(arm,mode,seed):
                 checks=[[B.FIXED,1.,.7,[.7]*16]],peak=0,device="synthetic",slot=0,
                 hist=[21.,14.,-.5,-1.,13.,9.],early=[13.,10.,.2,.1,9.,10.],
                 fixed_steps=B.FIXED,cap=B.CAP,batch=B.BATCH,lr=B.LR,
-                funding=1.,inference=.1,calibration=.1)
+                funding=1.,inference=.1,calibration=.1,auxiliary=.1)
 
 def forecasts(root,nom,x,y,rng):
     # Everything in this function is a fixture with known synthetic errors.
@@ -88,6 +88,7 @@ def forecasts(root,nom,x,y,rng):
         v["early"]=-t if arm==D.CANDIDATES[0]else t*.5
         v["cal"][:]=[.6,.3,.28,.18,.9,.75]
         if "fields"in v:v["fields"][:,0,P.CENTER]=t
+        if "components"in v:v["components"][:,-1]=0.
         if "bound"in v:v["bound"][:]=0.
         if "r"in v:v["r"][:]=np.arange(1,14)*.06
         if "force"in v:
@@ -114,11 +115,11 @@ def simulation():
         use(panel,PANEL=pin,MANIFESTS=manifests)
         # Two real seeds for exercising paired inference. The synthetic
         # champion wins every panel at the time cap, loses at fixed work.
-        arms=("Balance","Aligned.Radius","Revelation","Sharing")
+        arms=("Balance","Aligned.Radius","Revelation","Sharing","Polarity")
         use(B,NEURAL=arms,SEEDS=B.SEEDS[:2])
         use(D,SCREEN=arms,CANDIDATES=arms[:2],MONITORS=arms[2:])
         use(U,FIELDS=arms,BALANCED=("Balance",),EXTENDED=("Balance",),
-               RADIAL=("Aligned.Radius",),ORDERED=("Revelation",))
+               RADIAL=("Aligned.Radius",),ORDERED=("Revelation",),POLAR=("Polarity",))
         use(T,BASE=("Hold","Trace","Sharing"))
         stock="8"*64
         root=top/"trial22"
@@ -166,7 +167,7 @@ def simulation():
             module.score(root,lockpin,out,top)
         for name in ("acquire","main","risk","runtime","closed","prob","decision","bins",
                 "rays","spectrum","direction","texture","actions","quadrature","force",
-                "reveals","signed","moments"):
+                "reveals","polarity","signed","moments"):
             with (out/(name+".csv")).open()as f:
                 rows=list(csv.DictReader(f))
             assert rows and all("nan"not in r.values() for r in rows),name
