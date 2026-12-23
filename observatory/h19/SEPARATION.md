@@ -148,3 +148,54 @@ Use the same action and readings in this comparison. A separate
 control uses the posterior mean direction followed by the identical
 scale correction. Other controls keep the contamination fixed, use
 the entire hull, or use the mean directly.
+
+
+## How much sensor error admits a stationary center?
+
+The previous result assumes exact readings. Here permit additive
+errors on **all** 75 components with Euclidean norm at most
+$\epsilon\|x\|_2$. A compatible zero response precludes any strict
+uniform improvement over Hold. The smallest such noise level for a
+single law is
+
+$$
+\delta_j=\min_{\|b\|\le1,\ H_j b=0}\|A_j b-x\|/\|x\|.
+$$
+
+Take the minimum over laws. This is an upper bound on the noise
+required to destroy strict improvement, because a mixture of responses
+can also have a convex hull containing zero. A nonzero minimum does
+not prove recovery. Let $Z$ span the null space of $H_j$ orthonormally.
+Use the thin SVD $A_j Z=U S V^\top$. The optimum has coordinates
+$S(S^2+\lambda I)^{-1}U^\top x$ on the nonzero singular directions.
+Choose $\lambda=0$ if the coordinates fit inside the ball. Otherwise
+bisect to unit norm. This follows from the normal equations of the
+convex constrained least squares problem. An independent lower bound
+on the unnormalized distance is $n^\top x-\|Z^\top A_j^\top n\|$ for
+any unit vector $n$. The residual direction gives equality at positive
+distance. [Tests](tests_null_response.py) use the unreduced matrices.
+
+[Counts](null_response.json) with a feasible zero increment across all
+16 cells for at least one law. Same 256 histories per row, relative
+tolerances in the column headers. This asks about *possible* error,
+without assuming that any particular noise process generates it.
+
+|History|Family|Step|Median distance|0.001%|0.1%|1%|5%|
+|---|---|---:|---:|---:|---:|---:|---:|
+|Twelve|Wave|1|< 1e-12|256|256|256|256|
+|Twelve|Thermal|.0200|.5691%|4|44|168|250|
+|Twelve|Thermal|.0125|.1725%|15|100|215|256|
+|Thermal1Now|Wave|1|< 1e-12|256|256|256|256|
+|Thermal1Now|Thermal|.0200|.2226%|0|46|254|256|
+|Thermal1Now|Thermal|.0125|.4191%|0|9|230|256|
+
+In both wave panels a **single admissible trajectory** already
+explains each history with a stationary center to numerical precision.
+Under one percent perturbations even the two best exact-history
+thermal settings usually admit zero. This limits extrapolation of
+the noiseless result to real instruments. It does not preclude
+average predictive gain on a particular population.
+
+~~~sh
+python -Bm observatory.h19.null_response distances.json
+~~~

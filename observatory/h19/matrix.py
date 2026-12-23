@@ -24,26 +24,35 @@ ANALYTIC=prev.ANALYTIC
 CLOSED=prev.CLOSED
 ADAPTED=prev.ADAPTED
 STD=prev.STD
-NOMINEES=("Arrival.Fixed","Arrival.Joint","Gate.Joint")
+NOMINEES=("Arrival.Fixed","Arrival.Joint","Passage.Fixed","Passage.Rigid","Caustic.Joint","Shelter.Joint")
 COMPARISONS=("Synthesis.Uniform","Dispatch.Soft","Dispatch.NoLaw","Evolution.Joint","Packet.NoSplit",
              "Path.Coupled","Path.Isolated","Path.Free","Flow.Free","Flow.Joint","Refract.Full",
              "Dispatch.Uniform","Dual.Transfer","Dual.Free","Dual.Kinetic","Rim.Joint","Transfer.Joint",
              "Opening.Free","Opening.Kinetic","Dual.Rim","Dual.NoSite","Transfer.Untied")
 DELETIONS=("Arrival.Flat","Arrival.Reverse","Arrival.Separate","Arrival.Mixed","Arrival.Frozen",
-           "Gate.Frozen","Gate.Separate","Gate.Single","Gate.Flat","Gate.Even","Gate.Blind","Gate.NoFlow",
+           "Gate.Frozen","Gate.Separate","Gate.Single","Gate.Flat",
+           "Passage.Separate","Passage.Sharp","Passage.Even","Passage.Reset","Passage.Frozen",
+           "Passage.FixedUnpaired","Passage.FixedMislinked",
+           "Scenarios.Free","Scenarios.Mean","Scenarios.Equal","Scenarios.Point",
+           "Fiber.Exact","Fiber.Blind","Ray.Off","Symbol.Equal",
+           "Shelter.Shrink","Shelter.All","Shelter.Fixed","Shelter.Mean",
+           "Caustic.Static","Caustic.Sharp","Caustic.Independent","Caustic.Separate","Caustic.Constant",
            "Gate.JointUnpaired","Gate.JointMislinked","Arrival.FixedUnpaired","Arrival.FixedMislinked")
 BARE=tuple(k+"Bare"for k in NOMINEES)
-EXTRA=("Response.Joint","Match.Joint","Cone.Joint")
+EXTRA=("Response.Joint","Match.Joint","Cone.Joint","Gate.Joint","Ray.Joint","Symbol.Joint",
+       "Scenarios.Joint","Fiber.Joint","Meridian.Joint","Passage.Joint")
 MAIN=NOMINEES+COMPARISONS+DELETIONS+BARE+EXTRA+STD
-STRICT=NOMINEES+("Dual.Transfer","Dual.Free","Path.Isolated","Opening.Free","Path.Free",
+STRICT=NOMINEES+("Dual.Transfer","Dual.Free","Path.Isolated","Opening.Free","Opening.Kinetic","Path.Free",
                  "Flow.Joint","Flow.Free","Dispatch.NoLaw","Synthesis.Uniform","FNO","SHRED","UNet","DeepONet",
                  "Direct.FNO","Direct.SHRED","Direct.UNet")+ADAPTED
 REF=NOMINEES+("Dual.Transfer","Dual.Free","Flow.Free","Flow.Joint","Path.Free","Dispatch.NoLaw","Synthesis.Uniform")
 ARMS=dict(both=MAIN,flow=STRICT,wave=STRICT,original=REF)
 STAGES=("main","strict","reference")
 REGIMES=tuple(ARMS)
-DEV=NOMINEES+("Dual.Transfer","Dual.Free","Flow.Free","Flow.Joint","Transfer.Joint","Gate.Frozen",
-    "Gate.Separate","Gate.Single","Arrival.Flat","Arrival.Separate","Arrival.Mixed","Dispatch.NoLaw","Synthesis.Uniform")
+DEV=NOMINEES+("Dual.Transfer","Dual.Free","Flow.Free","Flow.Joint","Transfer.Joint","Gate.Joint",
+    "Passage.Reset","Passage.Sharp","Symbol.Joint","Symbol.Equal","Scenarios.Joint","Scenarios.Free",
+    "Fiber.Joint","Shelter.Shrink","Caustic.Static","Arrival.Flat","Arrival.Separate","Arrival.Mixed",
+    "Dispatch.NoLaw","Synthesis.Uniform")
 NEW=("Response.","Match.","Arrival.","Gate.","Ray.","Meridian.","Passage.","Symbol.","Scenarios.","Fiber.","Caustic.","Shelter.")
 SWITCHES={"Caustic.Joint":("static","independent","reverse","flat","separate","sharp","swap","constant","counter"),
           "Shelter.Joint":("reverse","flat","mean","median","shrink","invert","fixed","all","noscale"),

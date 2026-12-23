@@ -738,3 +738,40 @@ uncorrelated with error. The most probable single trajectory from
 Joint produces −8.85% on Maze and −1.23% on Ocean. Selecting the most
 probable trajectory does not capture the full decision problem. Keep
 both tied and unconstrained initial conditions as controls.
+
+
+## Fit a family constrained by the measured differences
+
+[48 fits](fiber_pilot.json), two seeds with 24 s per reader.
+[Fiber](FIBERS.md) propagates a measured minimum-norm part and
+a learned ambiguous part. Exact reproduces every observed
+time difference in the assumed bank, Static uses fixed regularization,
+Joint adjusts regularization, Blind removes the explicit pseudoinverse
+but still receives the full exterior history. Untied adds a learnable
+term to the observed component.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Fiber.Joint|6.02|15.03|-0.39|-4.88|12.28|-1.69|
+|Fiber.Exact|5.05|11.79|-1.01|-6.98|2.92|-16.07|
+|Fiber.Static|4.66|11.06|-0.97|-5.56|7.40|-3.79|
+|Fiber.Blind|7.38|18.09|0.45|-2.48|14.55|-0.33|
+|Fiber.Point|6.68|14.71|-1.00|-4.39|11.13|-3.21|
+|Fiber.Single|5.37|14.85|-0.49|-4.93|9.57|-5.04|
+|Fiber.Equal|6.69|15.40|-0.48|-5.79|11.30|-3.00|
+|Fiber.Untied|7.02|15.06|-0.59|-4.99|10.99|-4.57|
+|Fiber.Mean|5.38|13.09|-0.40|-5.48|10.47|-4.70|
+|Scenarios.Joint|10.87|21.78|1.74|-2.61|16.16|2.64|
+|Passage.Fixed|10.63|22.69|1.85|-1.26|15.09|2.60|
+|Dual.Transfer|10.19|20.75|2.02|-2.42|16.89|3.07|
+
+Even when individual training-bank histories admit exact solutions,
+the assumed propagation basis can extrapolate incorrectly at the target.
+In the short layout the condition number exceeds 200. With **frozen**
+weights of Fiber.Joint, forcing exact consistency reduces Ocean from
++12.28% to −536.48% and Heating from −1.69% to −705.23%. Refitting
+the Exact control is considerably better than this intervention, yet
+worse than Blind in all six columns. This test challenges the chosen
+bank and assignment of null-space coefficients. It cannot rule out
+other physical laws or better inverses. Retain the exact, blind and
+regularized variants in the frozen trial.
