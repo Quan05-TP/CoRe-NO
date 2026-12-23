@@ -37,14 +37,18 @@ def diagnose(y,a):
     zero=s==0
     p=np.divide((a*y).mean(-1),s,out=np.zeros_like(t),where=~zero)
     pp=np.maximum(0.,p)
-    residual=np.sqrt((t*t-pp**2).clip(0.))
+    # Direct residuals avoid subtracting almost equal energies
+    # when a prediction is already very close to its target.
+    unit=np.divide(a,s[:,None],out=np.zeros_like(a),where=~zero[:,None])
+    residual=R.rms(y-pp[:,None]*unit)
+    unoriented=R.rms(y-p[:,None]*unit)
     penalty=(s-pp)**2+2*s*(-p).clip(0.)
     np.testing.assert_allclose(e*e,residual**2+penalty,rtol=3.e-10,atol=1.e-19)
     gain=lambda v:R.gain(v.mean(),t.mean())if t.mean()>0 else ""
     g=slope_fit(t,p,s)
     y2=(t*t).mean()
     return dict(actual=gain(e),opportunity=gain(residual),
-             signed_axis=gain(np.sqrt((t*t-p*p).clip(0.))),
+             signed_axis=gain(unoriented),
              wrong_way=float(((p<=0)&~zero).mean()),abstain=zero.mean(),
              ratio=recover.divide(s.mean(),t.mean()),mse=recover.divide((e*e).mean(),y2),
              direction_mse=recover.divide((residual**2).mean(),y2),

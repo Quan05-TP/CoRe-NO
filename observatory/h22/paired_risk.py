@@ -2,7 +2,11 @@
 import numpy as np
 from . import outcomes as P
 
-def rms(x):return np.sqrt(np.mean(x.astype(np.float64)**2,axis=-1))
+def rms(x):
+    # Match the reduction order for a column-indexed target (F order)
+    # and the same target minus a contiguous zero prediction (C order).
+    u=np.ascontiguousarray(x,dtype=np.float64)
+    return np.sqrt(np.mean(u*u,axis=-1))
 def gain(a,b):return 100.*(1.-a/np.maximum(1.e-25,b))
 def bands(x):
     return np.quantile(x,[.025,.975],axis=0).tolist()

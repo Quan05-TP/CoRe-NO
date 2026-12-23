@@ -93,3 +93,40 @@ Compute the same scores with the spatial mean removed at all times.
 A texture-only score need not agree in sign with the marginal change
 in vector RMSE from adding texture to the same predicted mean.
 All numerical scores in this section are exploratory.
+
+### Historical results, long layout
+
+[All nine fits](relay22long.json) use the [16-source screen](SHARE.md).
+The first three columns give the reduction in mean vector RMSE at the
+center relative to zero, in percent. For each of the same panels also
+report percentage reduction in pooled squared error on depth-five
+complex responses and on the product from depth one to five,
+respectively. All values here have a zero reference. Positive numbers
+are improvements. The complete file includes the version that first
+removes the instantaneous spatial mean. One seed, checkpoints chosen
+on simulation only.
+
+|Model|Layer|Gauss|Heating|Layer deep|Layer pair|Gauss deep|Gauss pair|Heating deep|Heating pair|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Relay|14.69|22.87|7.63|19.41|11.23|18.08|16.71|9.63|8.93|
+|Muted|15.78|23.80|11.65|18.85|11.60|20.80|19.95|14.35|9.91|
+|Crest|14.37|23.76|12.35|21.00|12.29|20.82|17.80|13.32|11.62|
+|False|13.95|22.35|9.44|18.39|7.77|19.78|17.90|16.43|10.58|
+|Phase only|14.48|23.28|12.36|20.44|12.24|20.48|18.98|16.09|10.47|
+|Scale only|15.55|22.94|9.88|21.84|13.31|20.71|20.12|12.13|9.59|
+|Energy|15.05|21.58|11.88|20.98|11.35|19.16|16.17|14.09|9.24|
+|Detail|14.10|23.05|11.81|20.88|11.30|18.20|15.63|10.18|6.86|
+|No metric|13.79|23.00|9.21|18.45|8.70|17.82|16.73|13.31|9.81|
+
+Two important reversals argue against a simple physical interpretation.
+The best phase scores on Layer come from **scale** features, including
+a depth-five score of 24.32 after removal of the instantaneous mean,
+versus 21.74 with no relay. The best deep score on Heating comes from
+scrambled locations. The strength of cross-frequency regularization
+and a physically correct transfer map can produce different effects.
+The same carrier with both gradient types disabled remains best on
+both wave endpoints. Relay alone has failed the endpoint comparison.
+
+~~~sh
+python -Bm observatory.h22.broad SIM BLOCKS long.jsonl Twelve Relay,MuteRelay,Crest,FalseRelay,OnlyPhase,OnlyScale,EnergyRelay,DetailRelay,NoMetric 2304 929419
+~~~
