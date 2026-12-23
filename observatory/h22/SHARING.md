@@ -82,3 +82,56 @@ No single development fit establishes transfer. In particular,
 breaking the correspondence between systems and their signatures
 can still act as regularization. Distinguish a predictive improvement
 from evidence about its mechanism.
+
+
+### Historical results
+
+[Long](sharing22long.json) and [short](sharing22short.json) use the
+[16-source protocol](SHARE.md), one seed 929419. The first table
+reports the simulated-validation checkpoint for each long model.
+The second is the same experiment at the short times. Interpret the
+columns in [the same units](RELAY.md), with endpoint RMSE and deep
+or between-depth complex squared errors all relative to zero.
+The terminal scores, irrespective of validation, are included in the
+fixed field of every record.
+
+|Model|Steps|Layer|Gauss|Heating|Layer deep|Layer pair|Gauss deep|Gauss pair|Heating deep|Heating pair|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Sharing|2304|15.90|23.11|9.01|19.82|11.91|20.11|18.48|12.54|8.82|
+|MuteShare|2304|15.78|23.80|11.65|18.85|11.60|20.80|19.95|14.35|9.91|
+|Confuse|2304|14.29|23.12|11.11|19.40|12.60|20.84|20.43|14.05|9.51|
+|OnlyTrace|2304|14.67|23.28|11.67|20.34|13.95|18.39|18.05|13.93|10.01|
+|TurnShare|1920|14.60|23.89|11.14|19.80|10.16|18.88|17.92|12.04|9.46|
+|SmoothShare|2304|15.30|22.46|9.55|18.99|11.41|19.79|18.39|10.63|10.66|
+|NoDepthShare|1920|14.85|21.85|9.97|19.03|10.20|19.66|18.42|17.18|11.65|
+|FineShare|2304|15.41|24.06|11.56|20.13|12.68|20.58|19.60|11.50|9.83|
+|PaceShare|2304|14.57|22.88|10.77|18.77|12.49|21.28|20.49|10.29|7.07|
+
+|Model|Steps|Layer|Gauss|Heating|Layer deep|Layer pair|Gauss deep|Gauss pair|Heating deep|Heating pair|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Sharing|2304|12.88|18.63|14.22|16.86|11.73|15.67|14.53|18.76|10.30|
+|MuteShare|1920|13.02|19.84|10.91|16.05|10.54|16.31|14.64|14.84|8.56|
+|Confuse|2304|13.74|20.07|12.65|16.33|10.91|17.92|15.87|18.17|11.05|
+|OnlyTrace|2304|13.36|20.73|13.90|17.00|12.27|17.63|16.16|19.60|12.11|
+|TurnShare|2304|13.91|20.39|13.21|14.48|9.35|17.91|16.99|15.60|8.87|
+|SmoothShare|2304|13.10|19.04|12.72|16.80|11.58|17.86|17.02|18.50|10.88|
+|NoDepthShare|2304|12.26|20.04|13.14|14.96|10.21|16.44|14.25|17.01|9.33|
+|FineShare|1920|12.25|17.79|11.00|13.99|6.96|17.36|14.70|17.88|11.00|
+|PaceShare|2304|12.62|20.21|14.86|14.68|10.54|16.34|15.54|16.54|9.77|
+
+For Heating in the short-array experiment, selecting via simulation
+makes Sharing appear 3.31 points better than MuteShare. At step
+2,304 on **both** models, MuteShare achieves 13.37 and Sharing
+14.22. The 0.85 point difference is much smaller. The long-layout difference at the same step is −2.64
+points. No sampling significance is implied. The direction of
+change also reverses on Layer. At step 2,304 the short-layout
+version of MuteShare scores 14.16 on Layer and 20.81 on Gauss.
+Both exceed Sharing. Even at the validation-selected snapshot
+OnlyTrace has higher deep Heating and pair skill than Sharing.
+The signed matrix is not demonstrated to be a reliable source
+of transfer.
+
+~~~sh
+python -Bm observatory.h22.broad SIM BLOCKS long.jsonl Twelve Sharing,MuteShare,Confuse,OnlyTrace,TurnShare,SmoothShare,NoDepthShare,FineShare,PaceShare 2304 929419
+python -Bm observatory.h22.broad SIM BLOCKS short.jsonl Thermal1Now Sharing,MuteShare,Confuse,OnlyTrace,TurnShare,SmoothShare,NoDepthShare,FineShare,PaceShare 2304 929419
+~~~
