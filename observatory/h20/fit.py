@@ -80,9 +80,10 @@ def risk(model,w,m):
     mult=.25*sd+(y.square().mean(1)+1.e-16).sqrt()
     return ((y-yhat).square().mean(1)+1e-16).sqrt()/mult
 
-def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cuda",patterns=None,make=None,criterion=None):
+def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cuda",patterns=None,make=None,criterion=None,cap=None,start=None):
     torch.manual_seed(seed)
-    t0=time.perf_counter()
+    t0=time.perf_counter() if start is None else start
+    if cap is not None and cap<=0:raise ValueError("budget")
     gen=torch.Generator(device=device).manual_seed(seed+1)
     w,n=read(out,"fit",device)
     v,nv=read(out,"dev",device)
@@ -99,7 +100,8 @@ def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cud
     ids=sample(train,gen)
     mi=torch.randint(len(m),(bs,),generator=gen,device=device)
     def backward():
-        loss=objective(model,w[ids],m[mi]).mean()
+        args=(ids,) if getattr(objective,'uses_index',False) else ()
+        loss=objective(model,w[ids],m[mi],*args).mean()
         loss.backward()
         return loss
     if device=="cuda":
@@ -112,6 +114,8 @@ def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cud
             loss=backward()
     records=[]
     best=float('inf')
+    progress=0.
+    stop="updates"
     for step in range(1,updates+1):
         ids.copy_(sample(train,gen))
         mi.random_(len(m),generator=gen)
@@ -120,12 +124,23 @@ def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cud
             opt.zero_grad(set_to_none=True)
             loss=backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(),.5)
-        opt.param_groups[0]["lr"]=.00135*min(1.,step/64)*(.12+.88*math.cos(.5*math.pi*step/updates)**2)
+        if cap is None:progress=step/updates
+        elif step==1 or step%16==0:
+            if device=="cuda":torch.cuda.synchronize()
+            progress=min(1.,(time.perf_counter()-t0)/cap)
+        opt.param_groups[0]["lr"]=.00135*min(1.,step/64)*(.12+.88*math.cos(.5*math.pi*progress)**2)
         opt.step()
-        if step==updates or step%512==0:
+        if cap is not None and progress>=1.:
+            stop="time"
+            break
+        if step==updates or step%512==0 or (cap is not None and step%128==0):
             with torch.no_grad():
                 val=torch.cat([risk(model,x,q)for x,q in zip(dev.split(bs),dev_m.split(bs))]).mean().item()
-                records.append([step,val,loss.item(),time.perf_counter()-t0])
+                elapsed=time.perf_counter()-t0
+                if cap is not None and elapsed>cap:
+                    stop="time"
+                    break
+                records.append([step,val,loss.item(),elapsed])
                 if val<best:
                     best=val
                     chosen={k:t.detach().clone()for k,t in model.state_dict().items()}
@@ -133,7 +148,8 @@ def fit(out,seed,kind="direct",g=4,design="vary",updates=4096,bs=288,device="cud
     if not np.isfinite(best):raise ValueError("non-finite checkpoint")
     model.load_state_dict(chosen)
     model.eval()
-    return model,dict(seed=seed,design=design,kind=kind,g=g,n=sum(map(int,n)),steps=updates,batch=bs,
+    if cap is not None and device=="cuda":torch.cuda.synchronize()
+    return model,dict(seed=seed,design=design,kind=kind,g=g,n=sum(map(int,n)),steps=step,batch=bs,cap=cap,stop=stop,
                       selected=epoch,val=best,records=records,wall=time.perf_counter()-t0,
                       params=sum(p.numel()for p in model.parameters()))
 
