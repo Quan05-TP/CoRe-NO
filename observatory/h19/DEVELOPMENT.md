@@ -775,3 +775,40 @@ worse than Blind in all six columns. This test challenges the chosen
 bank and assignment of null-space coefficients. It cannot rule out
 other physical laws or better inverses. Retain the exact, blind and
 regularized variants in the frozen trial.
+
+
+## Coherent spread in space and time
+
+[56 development trials](caustic_pilot.json). In [Caustic](caustic.py)
+we propagate the same wave number perturbation through the delay and
+the distance. Independent redraws remove only the mixed term in the
+exponent. Static suppresses the temporal contribution to the width,
+Sharp uses a single frequency and Separate removes rotation between
+scales. The network learns the sign and bandwidth probabilities at once.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Caustic.Joint|11.04|23.26|2.15|-3.83|15.06|1.97|
+|Caustic.Independent|10.70|21.86|1.99|-2.10|16.03|0.97|
+|Caustic.Static|10.63|20.90|2.17|-3.05|15.61|2.00|
+|Caustic.Counter|10.05|21.41|2.46|-3.87|15.06|2.52|
+|Caustic.Constant|11.46|20.68|1.80|-2.58|14.38|2.03|
+|Caustic.Sharp|10.31|20.28|2.11|-3.84|12.62|2.53|
+|Caustic.Even|9.59|22.52|2.13|-2.56|15.31|0.93|
+|Caustic.Uniform|11.15|20.31|1.96|-3.64|13.32|3.25|
+|Caustic.Separate|10.87|22.51|2.36|-2.09|14.85|2.34|
+|Caustic.Frozen|10.21|21.23|2.25|-2.40|13.84|2.92|
+|Passage.Fixed|12.30|23.92|2.00|-1.02|14.34|1.47|
+|Passage.Rigid|11.80|22.42|1.81|-1.29|15.65|0.35|
+|Symbol.Joint|9.72|22.33|2.12|-2.77|15.65|2.11|
+|Dual.Transfer|11.84|21.76|2.15|-1.80|15.93|0.90|
+
+Holding the fitted weights fixed and changing the sign of the spatial
+frequency pushes Layer from +11.04 to −9.27 and Gauss from +23.26 to
+−16.58. Retaining the phase and reversing just the envelope velocity
+leaves +6.28 and +14.15. This is sensitivity to a fitted convention.
+Refitting with independent frequency errors tests necessity. Its
+deficit on the two wave panels is 0.34 and 1.40 points, but it
+performs better on maze pressure and historical convection.
+Passage.Fixed remains competitive with fewer degrees of freedom.
+The full eight-seed comparison keeps both mechanisms and controls.
