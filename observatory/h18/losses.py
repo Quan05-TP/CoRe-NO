@@ -86,5 +86,19 @@ def learn(model,z,y,count,links,variant="Aligned"):
     cost=risk+.24*aux+.06*dt
     if links and variant!="Unpaired":
         diff,con=paired(pred[-links:],target[-links:],y[-links:,-1],variant)
-        cost=cost+.30*diff+.075*con
+        if variant=="Consistency":cost=cost+.375*con
+        elif variant=="Change":cost=cost+.375*diff
+        elif variant=="Revision":
+            # Fit the center of the two forecasts. Differences in
+            # overlapping predictions are allowed without penalty.
+            x=physical_pair(y[-links:,-1],pred[-links:])
+            v=physical_pair(y[-links:,-1],target[-links:])
+            a,b=x[::2,2:],x[1::2,1:4]
+            c,d=v[::2,2:],v[1::2,1:4]
+            center=operator.objective((a+b)*.5,(c+d)*.5)
+            # Both forecasts change target at the leading edge.
+            # Compare their increment to the true increment in training.
+            rate=operator.objective(x[1::2,-1]-x[::2,-1],v[1::2,-1]-v[::2,-1])
+            cost=cost+.23*center+.145*rate
+        else:cost=cost+.30*diff+.075*con
     return cost

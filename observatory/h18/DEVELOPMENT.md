@@ -35,3 +35,34 @@ All four acquisition scripts write a curator-side record. The only
 evaluation files intended for fitting machines are the anonymous x-only
 views in the blind folder. Exterior variability and time ordering were
 checked on the archive before modeling. Hidden responses are quarantined.
+
+
+## Linked-origin sanity checks
+
+The local endpoint-only screen [advance](advance_pilot.json) used seed
+104723. The linked [single-seed run](paired_pilot.json) used seed 417003
+and 19 s per cell. The [three-seed repetition](aligned_pilot.json) used
+76251, 89013, 94701 and 15 seconds per fit. The latter uses the same
+loss change for the free control. All neural fits use the same AdamW
+configuration and checkpoint rule within each repetition. The two new
+simulators contributed eight batches of 320 neighboring pairs each.
+Use the first seven batches of each to rehearse fitting and hold the
+eighth for model development. Include the same numerical subset of the
+eight historical solvers in every arm. No held response archive in the
+prospective trial contributes to a screen.
+
+Mean improvement over a zero increment (%) across the three new seeds.
+Pressure uses FourHybrid, temperature Thermal1Now. Each panel uses the
+same field, weights and units for every method in that column. These
+columns already informed development. They are not new test evidence.
+
+|Architecture and objective|Sound|Maze|Legacy sound|Ocean|Forcing|Legacy heat|
+|---|---:|---:|---:|---:|---:|---:|
+|Kinetic consistency|2.79|−2.04|0.74|12.93|6.27|−0.50|
+|Kinetic changes and consistency|2.78|−3.05|−0.17|12.86|6.68|−0.57|
+|Kinetic without links|2.19|−4.09|−1.07|13.69|7.33|−0.36|
+|Implicit consistency|2.97|−2.44|0.41|11.73|6.58|−0.85|
+|Free consistency|2.28|−2.89|−0.24|13.62|4.74|−0.01|
+|Free changes and consistency|2.23|−3.76|−0.33|13.82|5.21|0.96|
+|Synthesis.Uniform|1.73|−2.70|0.24|13.36|5.19|−0.02|
+|Dispatch.Soft|2.14|−4.44|−0.66|14.07|1.65|0.20|

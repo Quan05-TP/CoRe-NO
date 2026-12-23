@@ -1,0 +1,578 @@
+[
+  {
+    "ambiguity_rank": 16,
+    "candidates": 6225,
+    "collision_gap": 0.21490184597179574,
+    "design": {
+      "fraction": 0.012244211100325014,
+      "gap": 0.05443988151831975,
+      "point": [
+        10,
+        3,
+        -24,
+        2
+      ]
+    },
+    "dt": null,
+    "family": "wave",
+    "layout": "FourHybrid",
+    "lower_bound": 0.10745092298589787,
+    "max_disagreement": 2.5912431922403556e-16,
+    "median_fraction": 0.000226850961191533,
+    "norm_columns": 448,
+    "pair_max": {
+      "fraction": 0.0058866794602131026,
+      "gap": 0.2223318500779168,
+      "point": [
+        4,
+        6,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 1.4809522590461452,
+    "rank": 75,
+    "remaining": 1.4628191669568809,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 16,
+    "candidates": 6241,
+    "collision_gap": 0.2180091351676644,
+    "design": {
+      "fraction": 0.011211321397766488,
+      "gap": 0.025498334852147288,
+      "point": [
+        9,
+        16,
+        -24,
+        2
+      ]
+    },
+    "dt": null,
+    "family": "wave",
+    "layout": "Thermal1Now",
+    "lower_bound": 0.1090045675838322,
+    "max_disagreement": 1.474514954580286e-16,
+    "median_fraction": 5.701702465127749e-05,
+    "norm_columns": 448,
+    "pair_max": {
+      "fraction": 0.005355241453165071,
+      "gap": 0.2113151153103094,
+      "point": [
+        4,
+        8,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 1.501499931904387,
+    "rank": 75,
+    "remaining": 1.4846661335890847,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 16,
+    "candidates": 4125,
+    "collision_gap": 0.004197254978228726,
+    "design": {
+      "fraction": 0.026539464526787074,
+      "gap": 0.10192439675344253,
+      "point": [
+        7,
+        4,
+        -24,
+        2
+      ]
+    },
+    "dt": 0.002,
+    "family": "heat",
+    "layout": "FourHybrid",
+    "lower_bound": 0.002098627489114363,
+    "max_disagreement": 3.191891195797325e-16,
+    "median_fraction": 0.00039837058838383644,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.006102426465799364,
+      "gap": 0.22122570249894688,
+      "point": [
+        19,
+        9,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 0.0003882995078024347,
+    "rank": 75,
+    "remaining": 0.0003779942467894388,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 12,
+    "candidates": 4141,
+    "collision_gap": 0.000867116849730236,
+    "design": {
+      "fraction": 0.049232446022330616,
+      "gap": 2.597297474712587e-05,
+      "point": [
+        8,
+        0,
+        -24,
+        0
+      ]
+    },
+    "dt": 0.002,
+    "family": "heat",
+    "layout": "Thermal1Now",
+    "lower_bound": 0.000433558424865118,
+    "max_disagreement": 1.97758476261356e-16,
+    "median_fraction": 0.0002929368913557786,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 6.926953976296293e-05,
+      "gap": 0.2852993339884287,
+      "point": [
+        16,
+        17,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 0.00040537279419157983,
+    "rank": 75,
+    "remaining": 0.00038541529998262425,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 16,
+    "candidates": 4125,
+    "collision_gap": 0.005311861765108192,
+    "design": {
+      "fraction": 0.058209547464021766,
+      "gap": 0.12440502498448455,
+      "point": [
+        12,
+        4,
+        -24,
+        0
+      ]
+    },
+    "dt": 0.005,
+    "family": "heat",
+    "layout": "FourHybrid",
+    "lower_bound": 0.002655930882554096,
+    "max_disagreement": 3.5388358909926865e-16,
+    "median_fraction": 0.001023911396185974,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.006870169444264407,
+      "gap": 0.23899320217238193,
+      "point": [
+        0,
+        9,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 0.0004538606877267675,
+    "rank": 75,
+    "remaining": 0.00042744166248241417,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 14,
+    "candidates": 4141,
+    "collision_gap": 0.0008167801400209279,
+    "design": {
+      "fraction": 0.055224377074508293,
+      "gap": 1.8062112601482938e-06,
+      "point": [
+        9,
+        3,
+        -16,
+        0
+      ]
+    },
+    "dt": 0.005,
+    "family": "heat",
+    "layout": "Thermal1Now",
+    "lower_bound": 0.00040839007001046396,
+    "max_disagreement": 1.249000902703301e-16,
+    "median_fraction": 0.0002569498907758709,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 3.458831999215676e-05,
+      "gap": 0.2869127270341324,
+      "point": [
+        16,
+        2,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 0.0005273593037340011,
+    "rank": 75,
+    "remaining": 0.0004982362146908387,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 16,
+    "candidates": 4125,
+    "collision_gap": 0.004035919197923575,
+    "design": {
+      "fraction": 0.10536000169977511,
+      "gap": 0.03368656475450232,
+      "point": [
+        8,
+        4,
+        -16,
+        2
+      ]
+    },
+    "dt": 0.01,
+    "family": "heat",
+    "layout": "FourHybrid",
+    "lower_bound": 0.0020179595989617874,
+    "max_disagreement": 2.8449465006019636e-16,
+    "median_fraction": 0.004255356025021148,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.012995270184557622,
+      "gap": 0.2553318098779819,
+      "point": [
+        0,
+        9,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 0.00023703551364593565,
+    "rank": 75,
+    "remaining": 0.00021206145152529663,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 14,
+    "candidates": 4141,
+    "collision_gap": 0.00036171109783327763,
+    "design": {
+      "fraction": 0.07795975412860787,
+      "gap": 5.15243241173205e-05,
+      "point": [
+        9,
+        3,
+        -16,
+        0
+      ]
+    },
+    "dt": 0.01,
+    "family": "heat",
+    "layout": "Thermal1Now",
+    "lower_bound": 0.00018085554891663882,
+    "max_disagreement": 6.938893903907228e-17,
+    "median_fraction": 0.0009724548478844274,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.000563909354587472,
+      "gap": 0.30480502405016324,
+      "point": [
+        16,
+        10,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 0.0002962641160513812,
+    "rank": 75,
+    "remaining": 0.000273167438406927,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 16,
+    "candidates": 4125,
+    "collision_gap": 0.0009389006482768156,
+    "design": {
+      "fraction": 0.20068335372037047,
+      "gap": 0.02403406191106897,
+      "point": [
+        0,
+        9,
+        0,
+        0
+      ]
+    },
+    "dt": 0.025,
+    "family": "heat",
+    "layout": "FourHybrid",
+    "lower_bound": 0.0004694503241384078,
+    "max_disagreement": 1.3877787807814457e-16,
+    "median_fraction": 0.023464147681742608,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.005231845363683077,
+      "gap": 0.46393550452570786,
+      "point": [
+        19,
+        5,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 3.431747166313921e-05,
+    "rank": 75,
+    "remaining": 2.7430526358575785e-05,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 14,
+    "candidates": 4141,
+    "collision_gap": 3.6092899220106165e-05,
+    "design": {
+      "fraction": 0.14627013593351318,
+      "gap": 0.006024259098474894,
+      "point": [
+        3,
+        9,
+        -4,
+        2
+      ]
+    },
+    "dt": 0.025,
+    "family": "heat",
+    "layout": "Thermal1Now",
+    "lower_bound": 1.8046449610053083e-05,
+    "max_disagreement": 4.2934406030425976e-17,
+    "median_fraction": 0.007468393841852846,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.0026316933899381773,
+      "gap": 0.376696976732556,
+      "point": [
+        19,
+        9,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 3.468506210589191e-05,
+    "rank": 75,
+    "remaining": 2.9611673356799543e-05,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 14,
+    "candidates": 4125,
+    "collision_gap": 4.387909442367246e-05,
+    "design": {
+      "fraction": 0.2829773537249642,
+      "gap": 0.0013397884892354566,
+      "point": [
+        6,
+        4,
+        -8,
+        2
+      ]
+    },
+    "dt": 0.05,
+    "family": "heat",
+    "layout": "FourHybrid",
+    "lower_bound": 2.193954721183623e-05,
+    "max_disagreement": 1.6653345369377348e-16,
+    "median_fraction": 0.0337494149348519,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.0034322304164106235,
+      "gap": 0.3169107718984513,
+      "point": [
+        19,
+        9,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 5.278092111541904e-06,
+    "rank": 75,
+    "remaining": 3.7845115731010247e-06,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 10,
+    "candidates": 4141,
+    "collision_gap": 4.4126065747412206e-07,
+    "design": {
+      "fraction": 0.2284926620919445,
+      "gap": 0.00013456452131163483,
+      "point": [
+        3,
+        9,
+        -4,
+        2
+      ]
+    },
+    "dt": 0.05,
+    "family": "heat",
+    "layout": "Thermal1Now",
+    "lower_bound": 2.2063032873706103e-07,
+    "max_disagreement": 3.916680348103885e-18,
+    "median_fraction": 0.032598188312653084,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.0034399438582429706,
+      "gap": 0.29545889747285947,
+      "point": [
+        16,
+        6,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 6.064632910652309e-06,
+    "rank": 75,
+    "remaining": 4.678908792287821e-06,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 5,
+    "candidates": 4125,
+    "collision_gap": 1.4942949299011098e-08,
+    "design": {
+      "fraction": 0.26731344912654587,
+      "gap": 3.373659378143173e-07,
+      "point": [
+        3,
+        9,
+        -8,
+        2
+      ]
+    },
+    "dt": 0.1,
+    "family": "heat",
+    "layout": "FourHybrid",
+    "lower_bound": 7.471474649505549e-09,
+    "max_disagreement": 1.5265566588595902e-16,
+    "median_fraction": 0.024928792541834333,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.0019005048828394245,
+      "gap": 0.2264516601519488,
+      "point": [
+        2,
+        9,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 6.0971409831829e-07,
+    "rank": 75,
+    "remaining": 4.4672931971617514e-07,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 0,
+    "candidates": 4141,
+    "collision_gap": 6.358258512087382e-11,
+    "design": {
+      "fraction": 0.5494545509899059,
+      "gap": 2.398919343965531e-07,
+      "point": [
+        1,
+        9,
+        -8,
+        2
+      ]
+    },
+    "dt": 0.1,
+    "family": "heat",
+    "layout": "Thermal1Now",
+    "lower_bound": 3.179129256043691e-11,
+    "max_disagreement": 3.368174248671433e-13,
+    "median_fraction": 0.07157267284473423,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 0.004984946102870931,
+      "gap": 0.2625695440147868,
+      "point": [
+        13,
+        18,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 2.0475806329468614e-06,
+    "rank": 64,
+    "remaining": 9.225281356555357e-07,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 0,
+    "candidates": 4125,
+    "collision_gap": 2.259162759758863e-14,
+    "design": {
+      "fraction": 0.19200865865446987,
+      "gap": 2.2932863670773285e-13,
+      "point": [
+        0,
+        9,
+        0,
+        0
+      ]
+    },
+    "dt": 0.5,
+    "family": "heat",
+    "layout": "FourHybrid",
+    "lower_bound": 1.1295813798794315e-14,
+    "max_disagreement": 4.3247519982054154e-13,
+    "median_fraction": 0.0018724784028973705,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 7.589044515851948e-05,
+      "gap": 0.24768957420748347,
+      "point": [
+        17,
+        16,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 1.073777545648175e-06,
+    "rank": 41,
+    "remaining": 8.676029594180845e-07,
+    "sigma": 0.003
+  },
+  {
+    "ambiguity_rank": 0,
+    "candidates": 4141,
+    "collision_gap": 8.800818570967799e-16,
+    "design": {
+      "fraction": 0.3794570160013859,
+      "gap": 5.5700979994069816e-15,
+      "point": [
+        0,
+        9,
+        0,
+        0
+      ]
+    },
+    "dt": 0.5,
+    "family": "heat",
+    "layout": "Thermal1Now",
+    "lower_bound": 4.4004092854838996e-16,
+    "max_disagreement": 3.164991218876539e-15,
+    "median_fraction": 0.007980217413698818,
+    "norm_columns": 126,
+    "pair_max": {
+      "fraction": 1.2546326364025782e-05,
+      "gap": 0.2687655142714074,
+      "point": [
+        8,
+        3,
+        -24,
+        0
+      ]
+    },
+    "prior_variance": 1.7054292386853955e-06,
+    "rank": 18,
+    "remaining": 1.0582921487742288e-06,
+    "sigma": 0.003
+  }
+]

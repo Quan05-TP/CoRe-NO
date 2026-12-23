@@ -1,0 +1,2210 @@
+[
+  {
+    "chosen": 512,
+    "dev": 0.9714450240135193,
+    "model": "Advance.Kinetic+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.3633,
+        "gain": 5.05678,
+        "half": 3.54993,
+        "rms": 0.28119
+      },
+      "legacy": {
+        "cos": 0.18357,
+        "gain": 1.29512,
+        "half": 1.42021,
+        "rms": 0.19636
+      },
+      "maze": {
+        "cos": -0.02638,
+        "gain": -1.95042,
+        "half": -0.78561,
+        "rms": 0.08731
+      },
+      "ocean": {
+        "cos": 0.42936,
+        "gain": 11.63594,
+        "half": 7.44111,
+        "rms": 0.31324
+      },
+      "older": {
+        "cos": 0.09742,
+        "gain": -1.51862,
+        "half": -0.20187,
+        "rms": 0.18279
+      },
+      "pressure": {
+        "cos": 0.24938,
+        "gain": 3.38312,
+        "half": 2.71884,
+        "rms": 0.24182
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 76251,
+    "steps": 2048
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9766959071159362,
+    "model": "Advance.Kinetic",
+    "panels": {
+      "heating": {
+        "cos": 0.38096,
+        "gain": 5.64246,
+        "half": 3.92156,
+        "rms": 0.29563
+      },
+      "legacy": {
+        "cos": 0.14169,
+        "gain": 0.06273,
+        "half": 1.06768,
+        "rms": 0.2369
+      },
+      "maze": {
+        "cos": -0.01904,
+        "gain": -3.27741,
+        "half": -1.24427,
+        "rms": 0.13162
+      },
+      "ocean": {
+        "cos": 0.38057,
+        "gain": 9.2475,
+        "half": 6.87472,
+        "rms": 0.35777
+      },
+      "older": {
+        "cos": 0.10026,
+        "gain": -1.53964,
+        "half": 0.03602,
+        "rms": 0.22127
+      },
+      "pressure": {
+        "cos": 0.25987,
+        "gain": 3.20249,
+        "half": 3.0593,
+        "rms": 0.29817
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 76251,
+    "steps": 2640
+  },
+  {
+    "chosen": 512,
+    "dev": 0.984237676858902,
+    "model": "Advance.Kinetic+Unpaired",
+    "panels": {
+      "heating": {
+        "cos": 0.36298,
+        "gain": 5.38833,
+        "half": 3.93826,
+        "rms": 0.31155
+      },
+      "legacy": {
+        "cos": 0.14226,
+        "gain": -1.34007,
+        "half": 0.68251,
+        "rms": 0.27564
+      },
+      "maze": {
+        "cos": -0.01112,
+        "gain": -3.94278,
+        "half": -1.52047,
+        "rms": 0.15045
+      },
+      "ocean": {
+        "cos": 0.38234,
+        "gain": 9.51959,
+        "half": 6.83976,
+        "rms": 0.36076
+      },
+      "older": {
+        "cos": 0.12785,
+        "gain": -2.14062,
+        "half": -0.08157,
+        "rms": 0.25063
+      },
+      "pressure": {
+        "cos": 0.21534,
+        "gain": 1.65474,
+        "half": 2.29892,
+        "rms": 0.30338
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 76251,
+    "steps": 2640
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9735060811042786,
+    "model": "Advance.Implicit+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.3022,
+        "gain": 3.30765,
+        "half": 2.42031,
+        "rms": 0.24213
+      },
+      "legacy": {
+        "cos": 0.19619,
+        "gain": 1.03328,
+        "half": 1.55333,
+        "rms": 0.2245
+      },
+      "maze": {
+        "cos": -0.00693,
+        "gain": -2.08031,
+        "half": -0.79991,
+        "rms": 0.0936
+      },
+      "ocean": {
+        "cos": 0.40327,
+        "gain": 10.37547,
+        "half": 7.15263,
+        "rms": 0.32264
+      },
+      "older": {
+        "cos": 0.15151,
+        "gain": -0.25501,
+        "half": 0.50193,
+        "rms": 0.19564
+      },
+      "pressure": {
+        "cos": 0.24722,
+        "gain": 3.11776,
+        "half": 2.82535,
+        "rms": 0.26228
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 76251,
+    "steps": 2496
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9825676262378693,
+    "model": "Flow.Free+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.34626,
+        "gain": 4.3759,
+        "half": 3.26429,
+        "rms": 0.28478
+      },
+      "legacy": {
+        "cos": 0.16264,
+        "gain": 0.2732,
+        "half": 1.14014,
+        "rms": 0.23355
+      },
+      "maze": {
+        "cos": -0.04068,
+        "gain": -3.23535,
+        "half": -1.2483,
+        "rms": 0.1253
+      },
+      "ocean": {
+        "cos": 0.39058,
+        "gain": 10.12725,
+        "half": 7.44715,
+        "rms": 0.35921
+      },
+      "older": {
+        "cos": 0.05181,
+        "gain": -2.20512,
+        "half": -0.19209,
+        "rms": 0.22678
+      },
+      "pressure": {
+        "cos": 0.22947,
+        "gain": 2.41794,
+        "half": 2.63497,
+        "rms": 0.2929
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 76251,
+    "steps": 3296
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9829307615756988,
+    "model": "Flow.Free",
+    "panels": {
+      "heating": {
+        "cos": 0.36987,
+        "gain": 4.99198,
+        "half": 3.83375,
+        "rms": 0.32906
+      },
+      "legacy": {
+        "cos": 0.18151,
+        "gain": 0.31521,
+        "half": 1.2112,
+        "rms": 0.25261
+      },
+      "maze": {
+        "cos": -0.0353,
+        "gain": -4.67806,
+        "half": -1.8712,
+        "rms": 0.15686
+      },
+      "ocean": {
+        "cos": 0.36674,
+        "gain": 8.70387,
+        "half": 6.50226,
+        "rms": 0.36555
+      },
+      "older": {
+        "cos": 0.19636,
+        "gain": -0.53108,
+        "half": 0.64864,
+        "rms": 0.24243
+      },
+      "pressure": {
+        "cos": 0.22481,
+        "gain": 1.92034,
+        "half": 2.2783,
+        "rms": 0.2916
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 76251,
+    "steps": 3456
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9886977791786193,
+    "model": "Synthesis.Uniform",
+    "panels": {
+      "heating": {
+        "cos": 0.22521,
+        "gain": 1.90361,
+        "half": 1.30727,
+        "rms": 0.15274
+      },
+      "legacy": {
+        "cos": 0.14432,
+        "gain": 0.58352,
+        "half": 0.93393,
+        "rms": 0.19159
+      },
+      "maze": {
+        "cos": 0.00956,
+        "gain": -1.94657,
+        "half": -0.74974,
+        "rms": 0.09716
+      },
+      "ocean": {
+        "cos": 0.34488,
+        "gain": 6.6292,
+        "half": 4.43801,
+        "rms": 0.25546
+      },
+      "older": {
+        "cos": 0.21035,
+        "gain": -0.11052,
+        "half": 0.42697,
+        "rms": 0.17497
+      },
+      "pressure": {
+        "cos": 0.18564,
+        "gain": 1.6459,
+        "half": 1.63599,
+        "rms": 0.21938
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 76251,
+    "steps": 3792
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9843454599380493,
+    "model": "Dispatch.Soft",
+    "panels": {
+      "heating": {
+        "cos": 0.29896,
+        "gain": 3.59063,
+        "half": 2.60225,
+        "rms": 0.24872
+      },
+      "legacy": {
+        "cos": 0.16659,
+        "gain": -0.33647,
+        "half": 1.05648,
+        "rms": 0.26195
+      },
+      "maze": {
+        "cos": 0.01945,
+        "gain": -3.62537,
+        "half": -1.28295,
+        "rms": 0.16764
+      },
+      "ocean": {
+        "cos": 0.35219,
+        "gain": 7.80559,
+        "half": 6.40052,
+        "rms": 0.38232
+      },
+      "older": {
+        "cos": 0.16112,
+        "gain": -1.71272,
+        "half": 0.37621,
+        "rms": 0.27739
+      },
+      "pressure": {
+        "cos": 0.23934,
+        "gain": 2.27246,
+        "half": 2.6952,
+        "rms": 0.30739
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 76251,
+    "steps": 3408
+  },
+  {
+    "chosen": 512,
+    "dev": 0.969703471660614,
+    "model": "Advance.Kinetic+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.30661,
+        "gain": 2.73431,
+        "half": 2.64104,
+        "rms": 0.33348
+      },
+      "legacy": {
+        "cos": 0.13112,
+        "gain": -0.74083,
+        "half": 0.69201,
+        "rms": 0.22355
+      },
+      "maze": {
+        "cos": -0.00054,
+        "gain": -1.98245,
+        "half": -0.74304,
+        "rms": 0.09448
+      },
+      "ocean": {
+        "cos": 0.39887,
+        "gain": 10.16749,
+        "half": 7.05149,
+        "rms": 0.33332
+      },
+      "older": {
+        "cos": 0.12771,
+        "gain": -0.68804,
+        "half": 0.26107,
+        "rms": 0.1934
+      },
+      "pressure": {
+        "cos": 0.22475,
+        "gain": 2.1974,
+        "half": 2.63767,
+        "rms": 0.2871
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 89013,
+    "steps": 2656
+  },
+  {
+    "chosen": 512,
+    "dev": 0.980856043100357,
+    "model": "Advance.Kinetic",
+    "panels": {
+      "heating": {
+        "cos": 0.34382,
+        "gain": 4.21017,
+        "half": 3.36581,
+        "rms": 0.32451
+      },
+      "legacy": {
+        "cos": 0.14743,
+        "gain": -1.39288,
+        "half": 0.89693,
+        "rms": 0.291
+      },
+      "maze": {
+        "cos": -0.0196,
+        "gain": -3.83961,
+        "half": -1.53667,
+        "rms": 0.13954
+      },
+      "ocean": {
+        "cos": 0.39336,
+        "gain": 9.26687,
+        "half": 7.4562,
+        "rms": 0.40885
+      },
+      "older": {
+        "cos": 0.14906,
+        "gain": -1.39306,
+        "half": 0.35423,
+        "rms": 0.25302
+      },
+      "pressure": {
+        "cos": 0.24548,
+        "gain": 2.58461,
+        "half": 2.91649,
+        "rms": 0.3136
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 89013,
+    "steps": 2672
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9831102192401886,
+    "model": "Advance.Kinetic+Unpaired",
+    "panels": {
+      "heating": {
+        "cos": 0.35035,
+        "gain": 4.56883,
+        "half": 3.1863,
+        "rms": 0.27311
+      },
+      "legacy": {
+        "cos": 0.1178,
+        "gain": -1.4439,
+        "half": 0.74525,
+        "rms": 0.28414
+      },
+      "maze": {
+        "cos": -0.00632,
+        "gain": -3.81466,
+        "half": -1.48343,
+        "rms": 0.15154
+      },
+      "ocean": {
+        "cos": 0.37072,
+        "gain": 8.26977,
+        "half": 6.4223,
+        "rms": 0.38302
+      },
+      "older": {
+        "cos": 0.11746,
+        "gain": -2.0777,
+        "half": -0.0676,
+        "rms": 0.24468
+      },
+      "pressure": {
+        "cos": 0.22758,
+        "gain": 1.73916,
+        "half": 2.64493,
+        "rms": 0.32797
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 89013,
+    "steps": 2688
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9763230800628662,
+    "model": "Advance.Implicit+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.237,
+        "gain": 0.61501,
+        "half": 1.48981,
+        "rms": 0.32838
+      },
+      "legacy": {
+        "cos": 0.17588,
+        "gain": 0.06928,
+        "half": 1.31559,
+        "rms": 0.24686
+      },
+      "maze": {
+        "cos": -0.02132,
+        "gain": -2.74953,
+        "half": -1.03666,
+        "rms": 0.10654
+      },
+      "ocean": {
+        "cos": 0.3891,
+        "gain": 8.86276,
+        "half": 6.32141,
+        "rms": 0.31851
+      },
+      "older": {
+        "cos": 0.08963,
+        "gain": -1.36105,
+        "half": 0.00528,
+        "rms": 0.20802
+      },
+      "pressure": {
+        "cos": 0.24849,
+        "gain": 2.99599,
+        "half": 2.97891,
+        "rms": 0.29028
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 89013,
+    "steps": 2656
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9809580326080323,
+    "model": "Flow.Free+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.36704,
+        "gain": 4.95837,
+        "half": 4.05248,
+        "rms": 0.35924
+      },
+      "legacy": {
+        "cos": 0.13111,
+        "gain": -0.79843,
+        "half": 0.71044,
+        "rms": 0.25273
+      },
+      "maze": {
+        "cos": -0.01488,
+        "gain": -2.97956,
+        "half": -1.10366,
+        "rms": 0.12274
+      },
+      "ocean": {
+        "cos": 0.39089,
+        "gain": 9.45584,
+        "half": 7.32632,
+        "rms": 0.38387
+      },
+      "older": {
+        "cos": 0.08409,
+        "gain": -2.32586,
+        "half": -0.18393,
+        "rms": 0.24562
+      },
+      "pressure": {
+        "cos": 0.2248,
+        "gain": 2.27017,
+        "half": 2.62004,
+        "rms": 0.29257
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 89013,
+    "steps": 3584
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9815992474555969,
+    "model": "Flow.Free",
+    "panels": {
+      "heating": {
+        "cos": 0.32725,
+        "gain": 2.9785,
+        "half": 3.07631,
+        "rms": 0.36009
+      },
+      "legacy": {
+        "cos": 0.12989,
+        "gain": -0.88292,
+        "half": 0.67783,
+        "rms": 0.25702
+      },
+      "maze": {
+        "cos": 0.01799,
+        "gain": -3.11515,
+        "half": -1.13804,
+        "rms": 0.14551
+      },
+      "ocean": {
+        "cos": 0.39624,
+        "gain": 8.99488,
+        "half": 7.09925,
+        "rms": 0.39358
+      },
+      "older": {
+        "cos": 0.10757,
+        "gain": -2.61952,
+        "half": -0.07973,
+        "rms": 0.27075
+      },
+      "pressure": {
+        "cos": 0.2344,
+        "gain": 2.31992,
+        "half": 2.92053,
+        "rms": 0.32147
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 89013,
+    "steps": 3552
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9889365077018738,
+    "model": "Synthesis.Uniform",
+    "panels": {
+      "heating": {
+        "cos": 0.31086,
+        "gain": 2.63332,
+        "half": 1.71714,
+        "rms": 0.18955
+      },
+      "legacy": {
+        "cos": 0.12809,
+        "gain": 0.13192,
+        "half": 0.80301,
+        "rms": 0.19013
+      },
+      "maze": {
+        "cos": 0.00487,
+        "gain": -1.99753,
+        "half": -0.72392,
+        "rms": 0.10192
+      },
+      "ocean": {
+        "cos": 0.3113,
+        "gain": 4.80112,
+        "half": 3.20279,
+        "rms": 0.21804
+      },
+      "older": {
+        "cos": 0.13043,
+        "gain": -0.29117,
+        "half": 0.35982,
+        "rms": 0.17316
+      },
+      "pressure": {
+        "cos": 0.19513,
+        "gain": 1.86064,
+        "half": 1.71096,
+        "rms": 0.21213
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 89013,
+    "steps": 4016
+  },
+  {
+    "chosen": 512,
+    "dev": 0.986278635263443,
+    "model": "Dispatch.Soft",
+    "panels": {
+      "heating": {
+        "cos": 0.27868,
+        "gain": 2.76769,
+        "half": 2.69594,
+        "rms": 0.32802
+      },
+      "legacy": {
+        "cos": 0.14853,
+        "gain": -1.5125,
+        "half": 0.77881,
+        "rms": 0.28094
+      },
+      "maze": {
+        "cos": -0.00367,
+        "gain": -4.74263,
+        "half": -1.81777,
+        "rms": 0.17139
+      },
+      "ocean": {
+        "cos": 0.40759,
+        "gain": 10.21455,
+        "half": 8.05188,
+        "rms": 0.4292
+      },
+      "older": {
+        "cos": 0.19811,
+        "gain": -0.92279,
+        "half": 0.82237,
+        "rms": 0.27414
+      },
+      "pressure": {
+        "cos": 0.22307,
+        "gain": 1.78592,
+        "half": 2.68676,
+        "rms": 0.32358
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 89013,
+    "steps": 3568
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9760632455348969,
+    "model": "Advance.Kinetic+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.31963,
+        "gain": 3.76755,
+        "half": 2.62774,
+        "rms": 0.25689
+      },
+      "legacy": {
+        "cos": 0.20659,
+        "gain": 1.67596,
+        "half": 1.89508,
+        "rms": 0.22167
+      },
+      "maze": {
+        "cos": 0.00102,
+        "gain": -2.19572,
+        "half": -0.82453,
+        "rms": 0.10038
+      },
+      "ocean": {
+        "cos": 0.40825,
+        "gain": 10.17102,
+        "half": 7.05972,
+        "rms": 0.32695
+      },
+      "older": {
+        "cos": 0.11423,
+        "gain": -0.55531,
+        "half": 0.29792,
+        "rms": 0.18488
+      },
+      "pressure": {
+        "cos": 0.23537,
+        "gain": 2.78376,
+        "half": 2.83332,
+        "rms": 0.27899
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 94701,
+    "steps": 2528
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9833923220634461,
+    "model": "Advance.Kinetic",
+    "panels": {
+      "heating": {
+        "cos": 0.22824,
+        "gain": 1.82873,
+        "half": 1.43356,
+        "rms": 0.19773
+      },
+      "legacy": {
+        "cos": 0.15555,
+        "gain": 0.81459,
+        "half": 1.10316,
+        "rms": 0.1866
+      },
+      "maze": {
+        "cos": 0.02274,
+        "gain": -2.03245,
+        "half": -0.77364,
+        "rms": 0.0965
+      },
+      "ocean": {
+        "cos": 0.37444,
+        "gain": 7.56632,
+        "half": 5.02602,
+        "rms": 0.26201
+      },
+      "older": {
+        "cos": 0.11926,
+        "gain": -0.26381,
+        "half": 0.26733,
+        "rms": 0.1563
+      },
+      "pressure": {
+        "cos": 0.22383,
+        "gain": 2.55069,
+        "half": 2.16327,
+        "rms": 0.22663
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 94701,
+    "steps": 2560
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9837659657001495,
+    "model": "Advance.Kinetic+Unpaired",
+    "panels": {
+      "heating": {
+        "cos": 0.27868,
+        "gain": 2.18584,
+        "half": 1.96987,
+        "rms": 0.27078
+      },
+      "legacy": {
+        "cos": 0.15787,
+        "gain": -0.42419,
+        "half": 1.09762,
+        "rms": 0.27802
+      },
+      "maze": {
+        "cos": -0.0347,
+        "gain": -4.52411,
+        "half": -1.69044,
+        "rms": 0.16006
+      },
+      "ocean": {
+        "cos": 0.40033,
+        "gain": 9.33269,
+        "half": 6.86904,
+        "rms": 0.35375
+      },
+      "older": {
+        "cos": 0.08573,
+        "gain": -1.97198,
+        "half": -0.11678,
+        "rms": 0.23418
+      },
+      "pressure": {
+        "cos": 0.25946,
+        "gain": 3.17612,
+        "half": 3.31364,
+        "rms": 0.31942
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 94701,
+    "steps": 2672
+  },
+  {
+    "chosen": 512,
+    "dev": 0.976431131362915,
+    "model": "Advance.Implicit+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.27386,
+        "gain": 3.18035,
+        "half": 2.54703,
+        "rms": 0.28797
+      },
+      "legacy": {
+        "cos": 0.14068,
+        "gain": 0.12956,
+        "half": 0.94703,
+        "rms": 0.22047
+      },
+      "maze": {
+        "cos": -0.03025,
+        "gain": -2.50046,
+        "half": -0.96812,
+        "rms": 0.10496
+      },
+      "ocean": {
+        "cos": 0.41985,
+        "gain": 11.3144,
+        "half": 7.71288,
+        "rms": 0.33834
+      },
+      "older": {
+        "cos": 0.13492,
+        "gain": -1.30397,
+        "half": 0.01495,
+        "rms": 0.2006
+      },
+      "pressure": {
+        "cos": 0.23522,
+        "gain": 2.79647,
+        "half": 2.65459,
+        "rms": 0.2653
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 94701,
+    "steps": 2720
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9793751895427704,
+    "model": "Flow.Free+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.34335,
+        "gain": 4.33101,
+        "half": 3.12667,
+        "rms": 0.29272
+      },
+      "legacy": {
+        "cos": 0.14534,
+        "gain": -0.19773,
+        "half": 0.98736,
+        "rms": 0.25108
+      },
+      "maze": {
+        "cos": 0.00977,
+        "gain": -2.44206,
+        "half": -0.89765,
+        "rms": 0.11456
+      },
+      "ocean": {
+        "cos": 0.38729,
+        "gain": 9.09178,
+        "half": 6.71707,
+        "rms": 0.35137
+      },
+      "older": {
+        "cos": 0.16846,
+        "gain": -0.85052,
+        "half": 0.36411,
+        "rms": 0.22538
+      },
+      "pressure": {
+        "cos": 0.22852,
+        "gain": 2.15176,
+        "half": 2.54519,
+        "rms": 0.29247
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 94701,
+    "steps": 3504
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9837510824203491,
+    "model": "Flow.Free",
+    "panels": {
+      "heating": {
+        "cos": 0.31328,
+        "gain": 3.5239,
+        "half": 2.85309,
+        "rms": 0.29245
+      },
+      "legacy": {
+        "cos": 0.16111,
+        "gain": -0.42332,
+        "half": 1.01275,
+        "rms": 0.27272
+      },
+      "maze": {
+        "cos": 0.01335,
+        "gain": -3.47921,
+        "half": -1.16431,
+        "rms": 0.15975
+      },
+      "ocean": {
+        "cos": 0.40246,
+        "gain": 9.62144,
+        "half": 8.0724,
+        "rms": 0.42384
+      },
+      "older": {
+        "cos": 0.1074,
+        "gain": -2.30402,
+        "half": -0.14662,
+        "rms": 0.25844
+      },
+      "pressure": {
+        "cos": 0.24168,
+        "gain": 2.46285,
+        "half": 2.83867,
+        "rms": 0.31508
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 94701,
+    "steps": 3536
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9873680055141449,
+    "model": "Synthesis.Uniform",
+    "panels": {
+      "heating": {
+        "cos": 0.33296,
+        "gain": 3.66,
+        "half": 2.76204,
+        "rms": 0.29064
+      },
+      "legacy": {
+        "cos": 0.15989,
+        "gain": -0.00463,
+        "half": 1.1884,
+        "rms": 0.26303
+      },
+      "maze": {
+        "cos": 0.00311,
+        "gain": -4.15236,
+        "half": -1.49621,
+        "rms": 0.16171
+      },
+      "ocean": {
+        "cos": 0.39333,
+        "gain": 8.889,
+        "half": 6.90762,
+        "rms": 0.38907
+      },
+      "older": {
+        "cos": 0.11087,
+        "gain": -2.1683,
+        "half": -0.04861,
+        "rms": 0.25964
+      },
+      "pressure": {
+        "cos": 0.22154,
+        "gain": 1.6958,
+        "half": 2.38568,
+        "rms": 0.30826
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 94701,
+    "steps": 3952
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9882861733436584,
+    "model": "Dispatch.Soft",
+    "panels": {
+      "heating": {
+        "cos": 0.33233,
+        "gain": 4.54834,
+        "half": 3.22284,
+        "rms": 0.28105
+      },
+      "legacy": {
+        "cos": 0.17006,
+        "gain": -0.1294,
+        "half": 1.30236,
+        "rms": 0.2763
+      },
+      "maze": {
+        "cos": -0.00343,
+        "gain": -4.95522,
+        "half": -1.81783,
+        "rms": 0.1837
+      },
+      "ocean": {
+        "cos": 0.37513,
+        "gain": 8.58514,
+        "half": 7.12581,
+        "rms": 0.42176
+      },
+      "older": {
+        "cos": 0.12533,
+        "gain": -2.69512,
+        "half": -0.26739,
+        "rms": 0.27363
+      },
+      "pressure": {
+        "cos": 0.23962,
+        "gain": 2.36242,
+        "half": 2.88753,
+        "rms": 0.32307
+      }
+    },
+    "plan": "FourHybrid",
+    "seed": 94701,
+    "steps": 3504
+  },
+  {
+    "chosen": 1024,
+    "dev": 0.9685325503349305,
+    "model": "Advance.Kinetic+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.47096,
+        "gain": 8.11918,
+        "half": 7.19044,
+        "rms": 0.49343
+      },
+      "legacy": {
+        "cos": 0.07205,
+        "gain": 0.17034,
+        "half": 0.21502,
+        "rms": 0.08519
+      },
+      "maze": {
+        "cos": -0.00577,
+        "gain": -1.07267,
+        "half": -0.42307,
+        "rms": 0.05929
+      },
+      "ocean": {
+        "cos": 0.43302,
+        "gain": 13.59934,
+        "half": 10.1946,
+        "rms": 0.50106
+      },
+      "older": {
+        "cos": 0.16908,
+        "gain": -0.42276,
+        "half": 0.56511,
+        "rms": 0.22014
+      },
+      "pressure": {
+        "cos": 0.05274,
+        "gain": 0.0171,
+        "half": 0.22039,
+        "rms": 0.10283
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 76251,
+    "steps": 3184
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9741845190525055,
+    "model": "Advance.Kinetic",
+    "panels": {
+      "heating": {
+        "cos": 0.44653,
+        "gain": 9.29492,
+        "half": 6.52063,
+        "rms": 0.3687
+      },
+      "legacy": {
+        "cos": 0.00659,
+        "gain": -0.54344,
+        "half": -0.07219,
+        "rms": 0.10997
+      },
+      "maze": {
+        "cos": 0.00068,
+        "gain": -1.23634,
+        "half": -0.4499,
+        "rms": 0.07745
+      },
+      "ocean": {
+        "cos": 0.44708,
+        "gain": 14.47728,
+        "half": 9.89926,
+        "rms": 0.43519
+      },
+      "older": {
+        "cos": 0.09807,
+        "gain": -0.5334,
+        "half": 0.48074,
+        "rms": 0.20877
+      },
+      "pressure": {
+        "cos": 0.09444,
+        "gain": 0.20987,
+        "half": 0.36653,
+        "rms": 0.12017
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 76251,
+    "steps": 3680
+  },
+  {
+    "chosen": 512,
+    "dev": 0.977126806974411,
+    "model": "Advance.Kinetic+Unpaired",
+    "panels": {
+      "heating": {
+        "cos": 0.4889,
+        "gain": 10.43127,
+        "half": 7.1043,
+        "rms": 0.38578
+      },
+      "legacy": {
+        "cos": 0.04589,
+        "gain": -0.45382,
+        "half": 0.07384,
+        "rms": 0.13679
+      },
+      "maze": {
+        "cos": 0.02673,
+        "gain": -1.82528,
+        "half": -0.61977,
+        "rms": 0.10276
+      },
+      "ocean": {
+        "cos": 0.42215,
+        "gain": 12.18932,
+        "half": 9.79059,
+        "rms": 0.46776
+      },
+      "older": {
+        "cos": 0.1768,
+        "gain": 0.30892,
+        "half": 1.05138,
+        "rms": 0.23134
+      },
+      "pressure": {
+        "cos": 0.05406,
+        "gain": -0.3264,
+        "half": 0.15254,
+        "rms": 0.13511
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 76251,
+    "steps": 3584
+  },
+  {
+    "chosen": 912,
+    "dev": 0.9696959912776947,
+    "model": "Advance.Implicit+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.38134,
+        "gain": 5.11018,
+        "half": 5.76203,
+        "rms": 0.49228
+      },
+      "legacy": {
+        "cos": 0.05346,
+        "gain": -0.01242,
+        "half": 0.16867,
+        "rms": 0.09919
+      },
+      "maze": {
+        "cos": -0.04724,
+        "gain": -1.29095,
+        "half": -0.54258,
+        "rms": 0.06165
+      },
+      "ocean": {
+        "cos": 0.42307,
+        "gain": 14.13147,
+        "half": 10.54221,
+        "rms": 0.51257
+      },
+      "older": {
+        "cos": 0.15952,
+        "gain": -0.04408,
+        "half": 0.7089,
+        "rms": 0.21588
+      },
+      "pressure": {
+        "cos": 0.0733,
+        "gain": 0.22531,
+        "half": 0.35961,
+        "rms": 0.11328
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 76251,
+    "steps": 3440
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9721778333187103,
+    "model": "Flow.Free+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.3552,
+        "gain": 4.12535,
+        "half": 3.90716,
+        "rms": 0.36382
+      },
+      "legacy": {
+        "cos": 0.02288,
+        "gain": -0.3706,
+        "half": -0.07327,
+        "rms": 0.08316
+      },
+      "maze": {
+        "cos": 0.02176,
+        "gain": -0.62659,
+        "half": -0.19878,
+        "rms": 0.06155
+      },
+      "ocean": {
+        "cos": 0.41627,
+        "gain": 11.98744,
+        "half": 8.49682,
+        "rms": 0.40065
+      },
+      "older": {
+        "cos": 0.19465,
+        "gain": 0.11376,
+        "half": 0.66768,
+        "rms": 0.18434
+      },
+      "pressure": {
+        "cos": 0.04712,
+        "gain": 0.03554,
+        "half": 0.19545,
+        "rms": 0.09543
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 76251,
+    "steps": 4912
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9767346322536469,
+    "model": "Flow.Free",
+    "panels": {
+      "heating": {
+        "cos": 0.30811,
+        "gain": 3.55586,
+        "half": 2.73464,
+        "rms": 0.27652
+      },
+      "legacy": {
+        "cos": 0.06716,
+        "gain": 0.02308,
+        "half": 0.16186,
+        "rms": 0.09205
+      },
+      "maze": {
+        "cos": -0.04552,
+        "gain": -1.35032,
+        "half": -0.5589,
+        "rms": 0.06375
+      },
+      "ocean": {
+        "cos": 0.44812,
+        "gain": 13.82336,
+        "half": 8.55598,
+        "rms": 0.34648
+      },
+      "older": {
+        "cos": 0.21084,
+        "gain": 0.86177,
+        "half": 0.8599,
+        "rms": 0.16336
+      },
+      "pressure": {
+        "cos": 0.07767,
+        "gain": 0.23037,
+        "half": 0.29911,
+        "rms": 0.09532
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 76251,
+    "steps": 5232
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9787090957164765,
+    "model": "Synthesis.Uniform",
+    "panels": {
+      "heating": {
+        "cos": 0.37846,
+        "gain": 5.4903,
+        "half": 4.95769,
+        "rms": 0.4226
+      },
+      "legacy": {
+        "cos": 0.10501,
+        "gain": 0.22907,
+        "half": 0.36312,
+        "rms": 0.12256
+      },
+      "maze": {
+        "cos": 0.01116,
+        "gain": -1.84519,
+        "half": -0.70932,
+        "rms": 0.09471
+      },
+      "ocean": {
+        "cos": 0.44438,
+        "gain": 14.1703,
+        "half": 10.89354,
+        "rms": 0.49995
+      },
+      "older": {
+        "cos": 0.16874,
+        "gain": -0.28429,
+        "half": 0.70177,
+        "rms": 0.23192
+      },
+      "pressure": {
+        "cos": 0.06056,
+        "gain": -0.20016,
+        "half": 0.23949,
+        "rms": 0.13769
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 76251,
+    "steps": 5552
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9801036775112152,
+    "model": "Dispatch.Soft",
+    "panels": {
+      "heating": {
+        "cos": 0.27752,
+        "gain": 1.74586,
+        "half": 2.59483,
+        "rms": 0.36199
+      },
+      "legacy": {
+        "cos": 0.0051,
+        "gain": -0.4905,
+        "half": -0.03291,
+        "rms": 0.11496
+      },
+      "maze": {
+        "cos": -0.01773,
+        "gain": -1.97749,
+        "half": -0.77041,
+        "rms": 0.09493
+      },
+      "ocean": {
+        "cos": 0.38604,
+        "gain": 10.93524,
+        "half": 9.12315,
+        "rms": 0.50196
+      },
+      "older": {
+        "cos": 0.20296,
+        "gain": 0.59589,
+        "half": 1.3456,
+        "rms": 0.25212
+      },
+      "pressure": {
+        "cos": 0.06153,
+        "gain": -0.06312,
+        "half": 0.24368,
+        "rms": 0.1243
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 76251,
+    "steps": 5264
+  },
+  {
+    "chosen": 1024,
+    "dev": 0.9730330169200897,
+    "model": "Advance.Kinetic+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.41228,
+        "gain": 6.0437,
+        "half": 5.43905,
+        "rms": 0.45605
+      },
+      "legacy": {
+        "cos": 0.08837,
+        "gain": -0.16358,
+        "half": 0.14518,
+        "rms": 0.11507
+      },
+      "maze": {
+        "cos": -0.0006,
+        "gain": -0.88301,
+        "half": -0.31719,
+        "rms": 0.06301
+      },
+      "ocean": {
+        "cos": 0.47082,
+        "gain": 15.10695,
+        "half": 13.03154,
+        "rms": 0.5936
+      },
+      "older": {
+        "cos": 0.1319,
+        "gain": -0.29159,
+        "half": 1.11751,
+        "rms": 0.26293
+      },
+      "pressure": {
+        "cos": 0.07511,
+        "gain": -0.01829,
+        "half": 0.34968,
+        "rms": 0.13353
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 89013,
+    "steps": 3696
+  },
+  {
+    "chosen": 944,
+    "dev": 0.975971233844757,
+    "model": "Advance.Kinetic",
+    "panels": {
+      "heating": {
+        "cos": 0.42359,
+        "gain": 6.26279,
+        "half": 6.17346,
+        "rms": 0.47653
+      },
+      "legacy": {
+        "cos": 0.02013,
+        "gain": -1.35927,
+        "half": -0.22537,
+        "rms": 0.15666
+      },
+      "maze": {
+        "cos": -0.00022,
+        "gain": -2.46849,
+        "half": -0.8601,
+        "rms": 0.11053
+      },
+      "ocean": {
+        "cos": 0.39443,
+        "gain": 10.4513,
+        "half": 9.16101,
+        "rms": 0.51183
+      },
+      "older": {
+        "cos": 0.09093,
+        "gain": -1.58612,
+        "half": 0.13377,
+        "rms": 0.2521
+      },
+      "pressure": {
+        "cos": 0.05886,
+        "gain": -0.51143,
+        "half": 0.19436,
+        "rms": 0.15816
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 89013,
+    "steps": 3472
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9799103140830994,
+    "model": "Advance.Kinetic+Unpaired",
+    "panels": {
+      "heating": {
+        "cos": 0.39782,
+        "gain": 6.64918,
+        "half": 6.10115,
+        "rms": 0.46187
+      },
+      "legacy": {
+        "cos": 0.06733,
+        "gain": -0.22482,
+        "half": 0.24309,
+        "rms": 0.14439
+      },
+      "maze": {
+        "cos": 0.0066,
+        "gain": -2.24786,
+        "half": -0.79287,
+        "rms": 0.11042
+      },
+      "ocean": {
+        "cos": 0.43555,
+        "gain": 13.03861,
+        "half": 11.13639,
+        "rms": 0.52207
+      },
+      "older": {
+        "cos": 0.16918,
+        "gain": -1.09017,
+        "half": 0.37811,
+        "rms": 0.23862
+      },
+      "pressure": {
+        "cos": 0.05293,
+        "gain": -0.41045,
+        "half": 0.19107,
+        "rms": 0.14831
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 89013,
+    "steps": 3824
+  },
+  {
+    "chosen": 960,
+    "dev": 0.974171233177185,
+    "model": "Advance.Implicit+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.45667,
+        "gain": 6.61951,
+        "half": 7.92289,
+        "rms": 0.60541
+      },
+      "legacy": {
+        "cos": 0.05612,
+        "gain": -0.20161,
+        "half": 0.13054,
+        "rms": 0.1188
+      },
+      "maze": {
+        "cos": 0.00223,
+        "gain": -1.70931,
+        "half": -0.58988,
+        "rms": 0.08217
+      },
+      "ocean": {
+        "cos": 0.40564,
+        "gain": 11.49594,
+        "half": 10.33151,
+        "rms": 0.56837
+      },
+      "older": {
+        "cos": 0.18359,
+        "gain": -0.60899,
+        "half": 0.76008,
+        "rms": 0.25184
+      },
+      "pressure": {
+        "cos": 0.04832,
+        "gain": -0.23947,
+        "half": 0.21764,
+        "rms": 0.12798
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 89013,
+    "steps": 3712
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9760517418384552,
+    "model": "Flow.Free+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.38418,
+        "gain": 5.69823,
+        "half": 5.59894,
+        "rms": 0.46239
+      },
+      "legacy": {
+        "cos": 0.05299,
+        "gain": 0.07747,
+        "half": 0.21126,
+        "rms": 0.0988
+      },
+      "maze": {
+        "cos": -0.00621,
+        "gain": -1.7621,
+        "half": -0.6759,
+        "rms": 0.07723
+      },
+      "ocean": {
+        "cos": 0.44237,
+        "gain": 14.75446,
+        "half": 11.02548,
+        "rms": 0.48518
+      },
+      "older": {
+        "cos": 0.06975,
+        "gain": -0.82345,
+        "half": 0.35926,
+        "rms": 0.21117
+      },
+      "pressure": {
+        "cos": 0.07547,
+        "gain": 0.14372,
+        "half": 0.34089,
+        "rms": 0.11534
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 89013,
+    "steps": 5136
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9758247852325439,
+    "model": "Flow.Free",
+    "panels": {
+      "heating": {
+        "cos": 0.43183,
+        "gain": 7.39098,
+        "half": 7.02249,
+        "rms": 0.47451
+      },
+      "legacy": {
+        "cos": 0.00983,
+        "gain": -0.43956,
+        "half": 0.00859,
+        "rms": 0.11765
+      },
+      "maze": {
+        "cos": 0.0222,
+        "gain": -1.31795,
+        "half": -0.451,
+        "rms": 0.08766
+      },
+      "ocean": {
+        "cos": 0.42991,
+        "gain": 12.84887,
+        "half": 10.53364,
+        "rms": 0.52113
+      },
+      "older": {
+        "cos": 0.21552,
+        "gain": 0.91577,
+        "half": 1.25793,
+        "rms": 0.22677
+      },
+      "pressure": {
+        "cos": 0.0861,
+        "gain": 0.30944,
+        "half": 0.46728,
+        "rms": 0.12559
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 89013,
+    "steps": 5296
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9825488328933716,
+    "model": "Synthesis.Uniform",
+    "panels": {
+      "heating": {
+        "cos": 0.34479,
+        "gain": 5.11336,
+        "half": 3.75708,
+        "rms": 0.29075
+      },
+      "legacy": {
+        "cos": -0.00057,
+        "gain": -1.01163,
+        "half": -0.31391,
+        "rms": 0.10245
+      },
+      "maze": {
+        "cos": -0.01548,
+        "gain": -1.57156,
+        "half": -0.63567,
+        "rms": 0.0726
+      },
+      "ocean": {
+        "cos": 0.42979,
+        "gain": 11.94626,
+        "half": 7.90849,
+        "rms": 0.36228
+      },
+      "older": {
+        "cos": 0.17456,
+        "gain": 0.19817,
+        "half": 0.56943,
+        "rms": 0.17428
+      },
+      "pressure": {
+        "cos": 0.04861,
+        "gain": -0.12887,
+        "half": 0.14944,
+        "rms": 0.1054
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 89013,
+    "steps": 6096
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9780212104320526,
+    "model": "Dispatch.Soft",
+    "panels": {
+      "heating": {
+        "cos": 0.17721,
+        "gain": 0.09199,
+        "half": 1.12987,
+        "rms": 0.255
+      },
+      "legacy": {
+        "cos": -0.0231,
+        "gain": -0.66758,
+        "half": -0.208,
+        "rms": 0.08487
+      },
+      "maze": {
+        "cos": -0.01625,
+        "gain": -1.10517,
+        "half": -0.43253,
+        "rms": 0.06627
+      },
+      "ocean": {
+        "cos": 0.48964,
+        "gain": 16.45305,
+        "half": 11.12429,
+        "rms": 0.42747
+      },
+      "older": {
+        "cos": 0.1033,
+        "gain": -0.51277,
+        "half": 0.42009,
+        "rms": 0.18984
+      },
+      "pressure": {
+        "cos": 0.03573,
+        "gain": -0.06005,
+        "half": 0.14532,
+        "rms": 0.09487
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 89013,
+    "steps": 5344
+  },
+  {
+    "chosen": 960,
+    "dev": 0.9668792426586151,
+    "model": "Advance.Kinetic+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.37737,
+        "gain": 4.63858,
+        "half": 5.02363,
+        "rms": 0.47868
+      },
+      "legacy": {
+        "cos": 0.07826,
+        "gain": 0.16857,
+        "half": 0.25076,
+        "rms": 0.09535
+      },
+      "maze": {
+        "cos": 0.01951,
+        "gain": -0.59098,
+        "half": -0.1979,
+        "rms": 0.05256
+      },
+      "ocean": {
+        "cos": 0.36669,
+        "gain": 10.07605,
+        "half": 8.61951,
+        "rms": 0.48504
+      },
+      "older": {
+        "cos": 0.12619,
+        "gain": -0.78127,
+        "half": 0.42302,
+        "rms": 0.21487
+      },
+      "pressure": {
+        "cos": 0.06368,
+        "gain": 0.08857,
+        "half": 0.26761,
+        "rms": 0.10387
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 94701,
+    "steps": 3696
+  },
+  {
+    "chosen": 928,
+    "dev": 0.974112582206726,
+    "model": "Advance.Kinetic",
+    "panels": {
+      "heating": {
+        "cos": 0.4182,
+        "gain": 4.48415,
+        "half": 6.83228,
+        "rms": 0.54226
+      },
+      "legacy": {
+        "cos": 0.03145,
+        "gain": -0.93408,
+        "half": -0.08579,
+        "rms": 0.1513
+      },
+      "maze": {
+        "cos": 0.01065,
+        "gain": -2.25366,
+        "half": -0.80025,
+        "rms": 0.11184
+      },
+      "ocean": {
+        "cos": 0.44547,
+        "gain": 13.66509,
+        "half": 11.69445,
+        "rms": 0.57898
+      },
+      "older": {
+        "cos": 0.21687,
+        "gain": 0.39559,
+        "half": 1.34502,
+        "rms": 0.27085
+      },
+      "pressure": {
+        "cos": 0.06474,
+        "gain": -0.6005,
+        "half": 0.17008,
+        "rms": 0.16231
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 94701,
+    "steps": 3504
+  },
+  {
+    "chosen": 512,
+    "dev": 0.9784955680370331,
+    "model": "Advance.Kinetic+Unpaired",
+    "panels": {
+      "heating": {
+        "cos": 0.36145,
+        "gain": 4.9069,
+        "half": 5.22808,
+        "rms": 0.45713
+      },
+      "legacy": {
+        "cos": 0.06638,
+        "gain": -0.09583,
+        "half": 0.25711,
+        "rms": 0.13311
+      },
+      "maze": {
+        "cos": -0.01727,
+        "gain": -2.08354,
+        "half": -0.7949,
+        "rms": 0.09748
+      },
+      "ocean": {
+        "cos": 0.47696,
+        "gain": 15.84886,
+        "half": 11.2371,
+        "rms": 0.48348
+      },
+      "older": {
+        "cos": 0.152,
+        "gain": -0.29931,
+        "half": 0.60748,
+        "rms": 0.22325
+      },
+      "pressure": {
+        "cos": 0.06897,
+        "gain": -0.09212,
+        "half": 0.32536,
+        "rms": 0.14109
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 94701,
+    "steps": 3680
+  },
+  {
+    "chosen": 960,
+    "dev": 0.9715352952480316,
+    "model": "Advance.Implicit+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.44316,
+        "gain": 7.99744,
+        "half": 7.20224,
+        "rms": 0.50856
+      },
+      "legacy": {
+        "cos": 0.04141,
+        "gain": -0.35745,
+        "half": 0.00742,
+        "rms": 0.1025
+      },
+      "maze": {
+        "cos": 0.00091,
+        "gain": -1.01242,
+        "half": -0.36726,
+        "rms": 0.0661
+      },
+      "ocean": {
+        "cos": 0.38182,
+        "gain": 9.57221,
+        "half": 9.47482,
+        "rms": 0.57168
+      },
+      "older": {
+        "cos": 0.09309,
+        "gain": -1.9003,
+        "half": -0.12901,
+        "rms": 0.23003
+      },
+      "pressure": {
+        "cos": 0.06122,
+        "gain": -0.0543,
+        "half": 0.22732,
+        "rms": 0.11453
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 94701,
+    "steps": 3600
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9781311988830567,
+    "model": "Flow.Free+Consistency",
+    "panels": {
+      "heating": {
+        "cos": 0.32831,
+        "gain": 4.39274,
+        "half": 2.957,
+        "rms": 0.23947
+      },
+      "legacy": {
+        "cos": -0.0099,
+        "gain": -0.37975,
+        "half": -0.09323,
+        "rms": 0.07653
+      },
+      "maze": {
+        "cos": -0.00076,
+        "gain": -0.92454,
+        "half": -0.37035,
+        "rms": 0.05413
+      },
+      "ocean": {
+        "cos": 0.47569,
+        "gain": 14.12469,
+        "half": 8.77497,
+        "rms": 0.33994
+      },
+      "older": {
+        "cos": 0.1727,
+        "gain": 0.69429,
+        "half": 0.66825,
+        "rms": 0.14077
+      },
+      "pressure": {
+        "cos": 0.04027,
+        "gain": 0.12931,
+        "half": 0.20282,
+        "rms": 0.0823
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 94701,
+    "steps": 4912
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9762367188930512,
+    "model": "Flow.Free",
+    "panels": {
+      "heating": {
+        "cos": 0.34534,
+        "gain": 4.68487,
+        "half": 3.57897,
+        "rms": 0.29329
+      },
+      "legacy": {
+        "cos": 0.01934,
+        "gain": -0.35204,
+        "half": -0.03988,
+        "rms": 0.08759
+      },
+      "maze": {
+        "cos": 0.03092,
+        "gain": -0.59699,
+        "half": -0.19121,
+        "rms": 0.05631
+      },
+      "ocean": {
+        "cos": 0.47895,
+        "gain": 14.79737,
+        "half": 9.60025,
+        "rms": 0.37951
+      },
+      "older": {
+        "cos": 0.19388,
+        "gain": 1.11551,
+        "half": 0.96614,
+        "rms": 0.15188
+      },
+      "pressure": {
+        "cos": 0.05151,
+        "gain": 0.08351,
+        "half": 0.21183,
+        "rms": 0.08842
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 94701,
+    "steps": 4880
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9844426989555359,
+    "model": "Synthesis.Uniform",
+    "panels": {
+      "heating": {
+        "cos": 0.33023,
+        "gain": 4.96873,
+        "half": 3.76921,
+        "rms": 0.30251
+      },
+      "legacy": {
+        "cos": 0.00362,
+        "gain": -0.69813,
+        "half": -0.17755,
+        "rms": 0.099
+      },
+      "maze": {
+        "cos": -0.00256,
+        "gain": -1.24412,
+        "half": -0.47058,
+        "rms": 0.07389
+      },
+      "ocean": {
+        "cos": 0.45309,
+        "gain": 13.95136,
+        "half": 10.04081,
+        "rms": 0.42022
+      },
+      "older": {
+        "cos": 0.13169,
+        "gain": 0.02321,
+        "half": 0.48443,
+        "rms": 0.16786
+      },
+      "pressure": {
+        "cos": 0.05349,
+        "gain": -0.04014,
+        "half": 0.18327,
+        "rms": 0.09932
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 94701,
+    "steps": 5952
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9810677886009216,
+    "model": "Dispatch.Soft",
+    "panels": {
+      "heating": {
+        "cos": 0.24724,
+        "gain": 3.12086,
+        "half": 2.01417,
+        "rms": 0.19372
+      },
+      "legacy": {
+        "cos": 0.01875,
+        "gain": -0.33759,
+        "half": -0.05774,
+        "rms": 0.08539
+      },
+      "maze": {
+        "cos": 0.0175,
+        "gain": -0.90325,
+        "half": -0.31087,
+        "rms": 0.06811
+      },
+      "ocean": {
+        "cos": 0.48547,
+        "gain": 14.81887,
+        "half": 9.94543,
+        "rms": 0.39117
+      },
+      "older": {
+        "cos": 0.16867,
+        "gain": 0.51885,
+        "half": 0.80997,
+        "rms": 0.17905
+      },
+      "pressure": {
+        "cos": 0.05044,
+        "gain": 0.09528,
+        "half": 0.21659,
+        "rms": 0.09253
+      }
+    },
+    "plan": "Thermal1Now",
+    "seed": 94701,
+    "steps": 4960
+  }
+]

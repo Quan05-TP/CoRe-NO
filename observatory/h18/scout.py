@@ -2,13 +2,14 @@
 from ..h17 import sandbox,archive,matrix
 from ..h15 import fit,operator
 from ..h15.source import rms,norm
-from . import moments,losses,scattering,advance
+from . import moments,losses,scattering,advance,pencil
 import sys,json,time,torch
 from pathlib import Path
 
 def make(name,arm,data):
     fam,kind=(arm+".").split(".")[:2]
     if fam=="Surface":return moments.build(name,kind,data)
+    if fam=="Pencil":return pencil.build(name,kind,data)
     if fam=="Advance":return advance.build(name,kind,data)
     if fam=="Triad":return scattering.build(name,kind,data)
     return matrix.network(name,arm,data)

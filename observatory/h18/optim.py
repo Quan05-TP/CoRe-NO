@@ -1,6 +1,6 @@
 """Time-capped H15 optimization with one sampler change for neighboring windows."""
 import torch,math,time
-from ..h15.fit import bundle,state,elapsed,evaluate,seedall,forward,op,rms
+from ..h15.fit import bundle,state,elapsed,evaluate,seedall,forward,op,rms,norm
 
 def sample(chunks,n,gen,npaired):
     if n%len(chunks) or (n//len(chunks))%2 or not 0<=npaired<=len(chunks):raise ValueError("batch")
