@@ -40,14 +40,22 @@ def sample(size,start,m,generator):
 
 def build(fit,mode,tag,h,k,depth):
     pairs=[(x,y[:,:16])for x,y in fit]
+    from . import projected
+    from . import movement
+    if tag in movement.OPTIONS:return movement.Movement(mode,pairs,tag,h,k,depth)
+    if tag in projected.OPTIONS:return projected.Project(mode,pairs,tag,h,k,depth)
     if tag=="Flow":
         return X.ascent.Flow(B.geometry(mode)[0],pairs,8 if mode=="Twelve"else 4,"Free",h,k)
     if tag=="Arrival":
-        from ..h19 import arrival
+        from ..h19 import arrival,geometry
         return arrival.Arrival(mode,"Fixed",dict(fit=pairs),h,k)
     return X.Exchange(mode,pairs,tag,h,k,depth)
 
 def objective(m,z,y,weight):
+    from . import projected
+    from . import movement
+    if isinstance(m,movement.Movement):return movement.objective(m,z,y,len(z),weight)
+    if isinstance(m,projected.Project):return projected.objective(m,z,y,len(z),weight)
     if isinstance(m,X.Exchange):return X.risk(m,z,y,len(z),weight)
     v,_,f=m.decode(*m.encode(z),len(z))
     target=y[:,16:516].reshape(-1,5,100)
