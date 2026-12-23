@@ -77,6 +77,14 @@ def identity(root,stage,key,task,tr,source):
         if stage=="main":
             from . import uncertainty as U
             extra=d.pop("equivalent")
+            from . import separation
+            if arm in separation.subset():
+                a=d.pop("patch")
+                if a.shape!=(len(U.PANELS)*U.SIZE,4,16):raise ValueError("patch")
+                np.testing.assert_allclose(a[:,0].sum(-1)*.25,extra[:,0],rtol=1.e-5,atol=1.e-7)
+                if not np.array_equal(a[:,3,0],extra[:,1]):raise ValueError("modal belief")
+                if a[:,2].min()<0. or a[:,2].max()>2. or a[:,3].min()<0. or a[:,3].max()>1.:
+                    raise ValueError("modal value")
             if extra.shape!=(len(U.PANELS)*U.SIZE,len(U.COLUMNS))or extra[:,1].min()<0 or extra[:,1].max()>1:
                 raise ValueError("witness output")
         if set(d)!={"raw","early","prob","credit","utility","soft","decision"}:

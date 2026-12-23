@@ -21,7 +21,12 @@ def test(root,layout,arms,cap=12.,mode="both"):
             model.load_state_dict(w)
             from . import uncertainty as U
             with torch.no_grad():
-                eq=U.captures(predict.neural_output(model,cal,U.live(layout,"cuda")))
+                from . import separation
+                rep=predict.neural_output(model,cal,U.live(layout,"cuda"))
+                eq=U.captures(rep)
+                patch=separation.collect(rep)
+                assert patch.isfinite().all()and patch.shape==(len(eq),4,16)
+                torch.testing.assert_close(patch[:,0].sum(-1)*.25,eq[:,0])
                 assert torch.isfinite(eq).all() and eq.shape==(len(U.PANELS)*U.SIZE,len(U.COLUMNS))
             assert all(t.isfinite().all()for t in out.values())
             if B.dense(arm):

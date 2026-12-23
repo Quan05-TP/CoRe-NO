@@ -145,3 +145,11 @@ predictions, probes, checkpoints and mechanism outputs using
 in a separate process. [Verify](verify.py) independently from exported
 losses and cluster identities. Any repairs needed after the seal
 must be documented and preserve the locked predictions.
+
+
+The [joint field certificate](SEPARATION.md) additionally tests all
+nominees and specified controls for full-field improvement and
+improvement after the best nonnegative scalar rescaling. Use the
+closed-form worst MSE gain and the same 256 histories per layout and
+law set. The exact conic solution and alternative actions cannot
+change the blind point forecasts or the ranking.

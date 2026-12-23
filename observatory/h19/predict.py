@@ -128,7 +128,10 @@ def neural(root,slot,stage,device="cuda"):
         if stage=="main":
             from . import uncertainty as U
             model.load_state_dict(ck["weights"])
-            out["equivalent"]=U.captures(neural_output(model,cal,U.live(name,device)))
+            from . import separation
+            stress=neural_output(model,cal,U.live(name,device))
+            out["equivalent"]=U.captures(stress)
+            if arm in separation.subset():out["patch"]=separation.collect(stress)
         common.makefile(f,out,dict(mode=mode,layout=name,arm=arm,slot=slot,seed=seed,
                   train=meta["sha"],seconds=cost,full=full))
         del ck,model,cal

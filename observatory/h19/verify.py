@@ -52,6 +52,17 @@ def check(folder):
                 if (value or "")!=rec[name]:raise ValueError("guarantee record")
             elif not np.isclose(value,float(rec[name]),rtol=1.e-6,atol=5.e-9):
                 raise ValueError(("guarantee",rec["model"],name,value,rec[name]))
+    from . import separation
+    fields=read(folder/"patch.npz")
+    stats=separation.results(fields["pred"],fields["methods"])
+    earlier=list(csv.DictReader(io.StringIO((folder/"patch.csv").read_text())))
+    if len(earlier)!=len(stats):raise ValueError("patch inventory")
+    for p,q in zip(earlier,stats):
+        for k,v in q.items():
+            if isinstance(v,str):
+                if p[k]!=v:raise ValueError("patch label")
+            elif not np.isclose(float(p[k]),v,rtol=1.e-6,atol=5.e-9):
+                raise ValueError(("patch",q["model"],k,p[k],v))
     expected=T.restore(folder/"risk",primary,summary["draws"])
     equal(expected,seal.doc(folder/"tournament.json"))
     equal(expected["verdict"],summary["verdict"])

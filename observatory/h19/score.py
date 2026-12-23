@@ -131,6 +131,11 @@ def main(root,replay,pin,dest):
     npfile(dest/"stress.npz",trace=samples,methods=np.asarray(B.MAIN))
     stress=U.record(samples,B.MAIN)
     csvfile(dest/"guarantee.csv",stress)
+    from . import separation
+    fields=separation.read_fields(replay)
+    methods=separation.subset()
+    npfile(dest/"patch.npz",pred=fields,methods=np.asarray(methods))
+    csvfile(dest/"patch.csv",separation.results(fields,methods))
     from observatory.h15.ranges import read
     cache={}
     for mode in B.REGIMES:

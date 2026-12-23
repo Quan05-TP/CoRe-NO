@@ -133,3 +133,8 @@ in the primary tournament.
 The [last reading experiment](LAST_READING.md) uses independent
 74-scalar histories. It asks whether an exterior measurement can
 resolve compatible trajectories when the propagation law is unknown.
+
+
+[Full field separation](SEPARATION.md) gives an exact condition for
+improvement over zero on all compatible responses. It permits a joint
+field decision when no individual cell can be certified.
