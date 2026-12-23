@@ -6,7 +6,7 @@ import torch
 from observatory.h15 import pack
 from observatory.h15.ranges import write
 from ..h17 import evidence as E,stock as prior
-from . import chambers,slices
+from . import chambers,slices,warming
 from .cohort import PLANS
 
 # Alternating acoustic and flow order for every regime. No IDs in input arrays.
@@ -53,7 +53,10 @@ def extra(root,src):
                 if int(d["seed"])!=base+8*i+slot:raise ValueError("seed")
                 grid=int(d["n"])
                 if src=="slices":
-                    if grid!=slices.config(slot,i)[0] or float(d["wall"])>.0002:
+                    grid0,steps,_,half,_,gap=warming.settings(slot,i)
+                    if str(d["schema"])!=warming.schema(slot,i) or int(d["half"])!=half or float(d["cadence"])!=gap/steps:
+                        raise ValueError("thermal schedule")
+                    if grid!=grid0 or float(d["wall"])>.0002:
                         raise ValueError("thermal grid or boundary")
                 elif (grid,int(d["cut"]),float(d["cadence"]))!=chambers.config(slot,i):
                     raise ValueError("pressure resolution")

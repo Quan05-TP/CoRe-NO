@@ -71,6 +71,7 @@ class Channel(nn.Module):
         self.shift=nn.Parameter(torch.zeros(k,2))
         self.decay=nn.Parameter(torch.full((k,2),-1.5))
         op.register(self,dict(base=frequencies(k),freq=r,dist=torch.arange(10)+1.,
+                  shuffle=torch.tensor([5.,10.,2.,9.,1.,7.,3.,8.,6.,4.]),
                   grid=torch.tensor([-3.,-1.,0.,1.,2.])))
     def geometry(self):
         # Projection onto transverse profiles of two interfering branches.
@@ -81,6 +82,7 @@ class Channel(nn.Module):
         if self.kind=="Separate":rot=rot*0.
         d=self.dist
         if self.kind=="Shallow":d=torch.ones_like(d)
+        if self.kind=="Scramble":d=self.shuffle
         ph=unit(q[...,None]*d)
         mag=torch.exp(-torch.nn.functional.softplus(self.decay)[...,None]*d*.16)
         weights=self.space

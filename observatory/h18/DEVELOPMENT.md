@@ -150,3 +150,41 @@ Their widely different update counts make long-budget and equal-step
 measurements essential. Use [bench](bench.py) to extend development with
 a fixed subset of all ten previous numerical sources, drawn only from
 their fitting partitions. The paired origin indices stay together.
+
+
+## Ten prior solvers plus two paired additions
+
+[76 retrainings](base_pilot.json) use 28 s per arm on a single
+development GPU with seeds 458907 and 790111. Use the two plans
+independently, 360 examples per batch with 30 per source. The four
+most recent solvers provide a field for the dense objective. Adjacent
+origins come from seeds 28820100 + 8i + j for rooms and 98225570 + 8i + j
+for rolls, i=0,1 and j=0…3, with 320 pairs per batch. They predate
+the new slow and forced branches. These are separate from the full
+training inventory. Source validation is a slice of the numerical
+training subset during these screens. Selection of updates uses only
+the corresponding validation loss. Use [bench](bench.py) and the
+records for the exact arm list.
+
+|Choice|Sound|Maze|Ocean|Forcing|
+|---|---:|---:|---:|---:|
+|Opening.Kinetic|7.53|−1.41|19.94|14.95|
+|Opening.Free|7.20|−2.14|17.14|13.25|
+|Opening.Shallow|3.78|−1.17|20.32|9.42|
+|Opening.Separate|7.52|−1.66|17.80|13.41|
+|Opening.Kinetic without overlap|6.39|−2.65|16.01|11.69|
+|Opening.Kinetic plus changes|6.36|−2.25|17.70|12.76|
+|Advance.Kinetic|7.80|−1.75|15.41|14.65|
+|Flow.Joint|7.84|−1.26|15.54|15.67|
+|Flow.Free|7.43|−1.88|11.46|14.77|
+|Dispatch.NoLaw|5.96|−5.39|12.89|12.72|
+
+Shallow removes the normal distance dependence in both phase and
+attenuation. Separate disables exchange of the two scales in space
+and time. The thermal rankings disagree. In particular, Shallow works
+well on Ocean and loses much of the improvement on Forcing. Overlap
+has a stronger effect than scale exchange on pressure. No tested arm
+recovers positive mean improvement on maze. The signed cosine on this
+panel is near zero. Tests of abstention must count its actual cost.
+The repetitive use of these four development panels precludes inference
+of new-system superiority from their rankings.

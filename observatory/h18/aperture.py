@@ -109,7 +109,8 @@ class Aperture(P.Path):
         elif kind.startswith("Pencil"):
             self.advance=pencil.Stage(h,k,pencil.subspace(data,k,"Response"),"Response")
         else:
-            scheme=dict(Separate="Separate",NoMix="NoTimeMix",Shallow="Shallow",Implicit="Implicit").get(kind,"Kinetic")
+            scheme=dict(Separate="Separate",NoMix="NoTimeMix",Shallow="Shallow",Implicit="Implicit",
+                        Scramble="Scramble",Static="Static",Constant="Constant").get(kind,"Kinetic")
             self.advance=advance.Channel(h,k,scheme)
 
     def encode(self,z):

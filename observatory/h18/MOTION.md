@@ -104,3 +104,42 @@ joint selector evaluates the sixteen subsets and five scalar choices.
 A marginal optimum in each band need not maximize joint utility. Evaluate
 both decisions on the entire population, including every refusal, and
 report the raw reader without postprocessing.
+
+
+## Transmitted phase under competing paths
+
+[Exchange](exchange.py) assigns a nonnegative distribution to each mode
+pair over three paths, using the same exterior measurements that launch
+the mode. The complete distance on each path is traversed before the
+three complex amplitudes are combined. In the normal eigenbasis a path
+with multiplier b has multiplier exp(−βd + i b k d) at distance d,
+where b is 1, 0.48 or 0. All paths have the same positive β per mode.
+Their corresponding time scales are 1, 0.43 and 0.16. The reference
+frequency uses the magnitude of the normal and transverse wavenumber
+pair, a signed reference speed and a bounded adjustment. A stationary
+term in distance can still evolve in time. The direction and frequency
+need not be the ones in the true PDE. The transverse reference is an
+initialization-based prior. Both transverse profiles are trainable.
+One intervention unties this reference frequency from the spatial
+wavenumber. A second holds the incident rotation fixed at zero and
+prevents mixing. Other controls force uniform path probabilities, a
+single path or no depth variation.
+
+[Revision](revision.py) adds a reference forecast using only common
+measurements for the three overlapping increments. Advancing the cutoff
+by one frame leaves 16 readings in common on FourHybrid and 55 on
+Thermal1Now. Both views are centered independently and scaled to the
+larger of their two normalizers for computing the loss. Centering over
+the overlap again removes the separate offsets before the reference
+prediction. For error e relative to the reference and a correction c,
+the reduction of RMS equals
+
+    [2〈e,c〉 − ‖c‖²] / [‖e‖ + ‖e−c‖].
+
+Use RMS units and the corresponding inner product, with a numerical
+floor at the origin. Ground penalizes the negative part of this gain
+and excess loss relative to the paired view. Regret penalizes the
+amount by which the disagreement exceeds the absolute gap between
+the two errors, detaching the latter. Neither loss needs a neighbor
+in deployment. The two inputs with a common response are alternative
+views. They cannot establish causality of the unobserved dynamics.

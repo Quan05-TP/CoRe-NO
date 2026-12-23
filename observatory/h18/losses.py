@@ -63,7 +63,7 @@ def paired(pred,truth,tags,variant="Aligned"):
     y=physical_pair(tags,truth)
     a,b=x[::2],x[1::2]
     c,d=y[::2],y[1::2]
-    if variant=="Shuffled":
+    if variant in ("Shuffled","Mislinked"):
         b=b.roll(1,0)
         d=d.roll(1,0)
     # Compare the intervention produced by shifting the measurement origin.
@@ -91,7 +91,14 @@ def learn(model,z,y,count,links,variant="Aligned"):
     cost=risk+.24*aux+.06*dt
     if links and variant!="Unpaired":
         diff,con=paired(pred[-links:],target[-links:],y[-links:,-1],variant)
-        if variant=="Consistency":cost=cost+.375*con
+        if variant=="Ground":
+            blind,regret=model.revision(z[-links:],pred[-links:],target[-links:],y[-links:,-1])
+            cost=cost+.13*blind+.34*regret+.11*con
+        elif variant=="Regret":
+            from .revision import scaled,legal_revision
+            _,e,t=scaled(z[-links:],pred[-links:],target[-links:],y[-links:,-1])
+            cost=cost+.375*legal_revision(e,t)
+        elif variant in ("Consistency","Mislinked"):cost=cost+.375*con
         elif variant=="Change":cost=cost+.375*diff
         elif variant=="Revision":
             # Fit the center of the two forecasts. Differences in

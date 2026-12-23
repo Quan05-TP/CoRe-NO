@@ -36,7 +36,13 @@ under observatory/h18 unless linked elsewhere.
   The dataset card puts temperature fourth. The actual conductive
   profile agrees with the first mean 0.5 and three zero velocity means
   in the [authors' 3D normalization code](https://github.com/HammerLabML/RBC-FNO-Surrogate/blob/main/src/rbc_fno_surrogate/data/datamodule_3d.py).
-  Record this discrepancy before any scoring. Use four parallel
+  The authors' [Field3D enumeration](https://github.com/HammerLabML/RBC-FNO-Surrogate/blob/main/src/rbc_fno_surrogate/data/dataset.py)
+  explicitly assigns T to zero. The test file attributes are dt=0.5,
+  timesteps=500, steps=1000 and the archive has 1,000 frames. The card
+  lists dt=0.01. The mapping from integrator steps to saved frames has
+  not been independently verified. Report phase in archive frames only.
+  No field identifier, time scale or Rayleigh value enters inference.
+  Record these discrepancies before scoring. Use four parallel
   vertical sections and two disjoint horizontal half-periods each.
   The query sees one section at a time. There are 160 observations in
   20 clusters, with a shared Rayleigh number. This setting tests

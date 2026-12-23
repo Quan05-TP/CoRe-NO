@@ -11,7 +11,7 @@ import torch
 from pathlib import Path
 from ..h15 import rolls
 from ..h17 import cavity
-from . import sequence
+from . import sequence,warming
 
 BASE=18150400
 NSTEPS=32
@@ -60,29 +60,32 @@ def simulate(root,slot,count=NSTEPS,bs=BATCH):
             f=dest/f"s{slot:02d}.{i:04d}.npz"
             if f.exists():continue
             seed=BASE+8*i+slot
-            n,steps,aspect,half,warm,gap=config(slot,i)
-            raw=rolls.PlateBox(bs,n,seed,dt=.5/steps,aspect=aspect)
-            if init!=(n,steps,aspect,half):
-                init=(n,steps,aspect,half)
+            key=warming.schema(slot,i)
+            n,steps,aspect,half,warm,gap=warming.settings(slot,i)
+            raw=warming.model(key,n,steps,aspect,bs,seed)
+            if init!=(key,n,steps,aspect,half):
+                init=(key,n,steps,aspect,half)
                 box=raw
+                clean=warming.model(key,n,steps,aspect,bs,seed)
+                warming.advance(box)
+                warming.advance(box)
                 q=box.state.clone()
-                for _ in range(4):q=box.step(q)
+                warming.reset(box,clean)
                 graph=torch.cuda.CUDAGraph()
                 with torch.cuda.graph(graph,stream=stream):
-                    box.state.copy_(box.step(box.step(box.state)))
+                    warming.advance(box)
                 graph.replay()
                 graph.replay()
                 torch.testing.assert_close(box.state,q,atol=.0002,rtol=.003)
                 # Restore the original before the real burn-in.
-                raw=rolls.PlateBox(bs,n,seed,dt=.5/steps,aspect=aspect)
-            box.state.copy_(raw.state)
-            box.half.copy_(raw.half)
-            out=episode(graph.replay,origin(box,seed,half,"cuda"),steps*warm,gap)
+                raw=clean
+            warming.reset(box,raw)
+            out=warming.gen(box,seed,half,steps,warm,gap,graph.replay,"cuda")
             w=box.wall_error()
             if w>.0002 or not torch.isfinite(box.state).all()or box.frame(box.state).abs().max()>10:
                 raise ValueError(("unstable",seed,w))
-            params=raw.truth.repeat_interleave(2,0).cpu().numpy()
-            cavity.save(out,f,n=n,seed=seed,wall=w,cadence=gap/steps,params=params,half=half)
+            params=warming.params(raw,key).repeat_interleave(2,0).cpu().numpy()
+            cavity.save(out,f,n=n,seed=seed,wall=w,cadence=gap/steps,params=params,half=half,schema=key)
             if i%4==0 or i==count-1:
                 print(slot,i,seed,n,round(time.monotonic()-t,1),float(out["y"].std()),flush=True)
     print("SLICES COMPLETE",slot,flush=True)

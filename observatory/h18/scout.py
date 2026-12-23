@@ -11,6 +11,12 @@ def make(name,arm,data):
     if fam=="Adapted":
         from . import references
         return references.build(name,kind)
+    if fam=="Relay":
+        from . import revision
+        return revision.build(name,kind,data)
+    if fam=="Transfer":
+        from . import exchange
+        return exchange.build(name,kind,data)
     if fam=="Opening":
         from .aperture import build
         return build(name,kind,data)
