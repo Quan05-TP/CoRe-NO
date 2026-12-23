@@ -1,0 +1,2774 @@
+{
+ "Twelve/acoustic/0.02": {
+  "median": 0.17304784774819781,
+  "average": 0.11039607019287523,
+  "n": 256,
+  "members": 96,
+  "flat": [
+   {
+    "inactive": 0.06640625,
+    "inconclusive": 0.15234375,
+    "dual_gap": 4.5947076005026233e-10,
+    "radau": {
+     "accept": 0.78125,
+     "guarantee": 0.11593665693225422,
+     "gain": 0.11772591136153467,
+     "width": 0.01850861484586208,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.0,
+     "best_gain": 0.11773694262833903
+    },
+    "old": {
+     "accept": 0.78125,
+     "guarantee": 0.11581638886771398,
+     "gain": 0.11772591136153467,
+     "width": 0.018729165373364737,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.0,
+     "best_gain": 0.11773694262833903
+    }
+   },
+   {
+    "inactive": 0.6796875,
+    "inconclusive": 0.17578125,
+    "dual_gap": 5.200921485148946e-09,
+    "radau": {
+     "accept": 0.14453125,
+     "guarantee": 0.07645749050770027,
+     "gain": 0.08753667705236332,
+     "width": 0.24359039027033264,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.08753667705236332
+    },
+    "old": {
+     "accept": 0.14453125,
+     "guarantee": 0.0749625717186668,
+     "gain": 0.08753667705236332,
+     "width": 0.24848699553051745,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.08753667705236332
+    }
+   },
+   {
+    "inactive": 0.984375,
+    "inconclusive": 0.015625,
+    "dual_gap": 1.6967354007912938e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 1.0316614207880537,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 1.0812625537406897,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.268960178075652e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.2300720811840304,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.422374777258518,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.227770983300516e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.0910919963114396,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.4055654840057756,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.5721162866254588e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.5179489153252606,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.8225139862696835,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   }
+  ],
+  "tilted": [
+   {
+    "inactive": 0.06640625,
+    "inconclusive": 0.15234375,
+    "dual_gap": 4.5947076005026233e-10,
+    "radau": {
+     "accept": 0.78125,
+     "guarantee": 0.09368633036292186,
+     "gain": 0.021516597227430063,
+     "width": 0.014956479261108532,
+     "failed": 0.30078125,
+     "missed": 0.09765625,
+     "overclaim": 0.62890625,
+     "best_gain": 0.08003457921696969
+    },
+    "old": {
+     "accept": 0.78125,
+     "guarantee": 0.09358914389985858,
+     "gain": 0.021516597227430063,
+     "width": 0.01513470218152105,
+     "failed": 0.30078125,
+     "missed": 0.09765625,
+     "overclaim": 0.62890625,
+     "best_gain": 0.08003457921696969
+    }
+   },
+   {
+    "inactive": 0.6796875,
+    "inconclusive": 0.17578125,
+    "dual_gap": 5.200921485148946e-09,
+    "radau": {
+     "accept": 0.14453125,
+     "guarantee": 0.061783924980776096,
+     "gain": -0.03328290812229767,
+     "width": 0.19684101974265653,
+     "failed": 0.109375,
+     "missed": 0.0859375,
+     "overclaim": 0.125,
+     "best_gain": 0.06283591236264456
+    },
+    "old": {
+     "accept": 0.14453125,
+     "guarantee": 0.06057590795457387,
+     "gain": -0.03328290812229767,
+     "width": 0.20079787851537892,
+     "failed": 0.109375,
+     "missed": 0.0859375,
+     "overclaim": 0.125,
+     "best_gain": 0.06283591236264456
+    }
+   },
+   {
+    "inactive": 0.984375,
+    "inconclusive": 0.015625,
+    "dual_gap": 1.6967354007912938e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 0.8336670665526293,
+     "failed": 0.0,
+     "missed": 0.0078125,
+     "overclaim": 0.0,
+     "best_gain": 0.002055293180851662
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 0.8737488513059299,
+     "failed": 0.0,
+     "missed": 0.0078125,
+     "overclaim": 0.0,
+     "best_gain": 0.002055293180851662
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.268960178075652e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 1.8020811989862633,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 1.9574775541239007,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.227770983300516e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.4978559293618097,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.751976307144717,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.5721162866254588e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.842791339702266,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.0889049038546212,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   }
+  ],
+  "front": [
+   {
+    "inactive": 0.06640625,
+    "inconclusive": 0.15234375,
+    "dual_gap": 4.5947076005026233e-10,
+    "radau": {
+     "accept": 0.78125,
+     "guarantee": 0.1159107194713332,
+     "gain": 0.12821213163782774,
+     "width": 0.018504474080663486,
+     "failed": 0.16015625,
+     "missed": 0.21875,
+     "overclaim": 0.375,
+     "best_gain": 0.2804771843150704
+    },
+    "old": {
+     "accept": 0.78125,
+     "guarantee": 0.11579047831328058,
+     "gain": 0.12821213163782774,
+     "width": 0.018724975266389006,
+     "failed": 0.16015625,
+     "missed": 0.21875,
+     "overclaim": 0.375,
+     "best_gain": 0.2804771843150704
+    }
+   },
+   {
+    "inactive": 0.6796875,
+    "inconclusive": 0.17578125,
+    "dual_gap": 5.200921485148946e-09,
+    "radau": {
+     "accept": 0.14453125,
+     "guarantee": 0.07644038536404135,
+     "gain": 0.09185117868712508,
+     "width": 0.24353589399283462,
+     "failed": 0.02734375,
+     "missed": 0.49609375,
+     "overclaim": 0.06640625,
+     "best_gain": 0.2990284923414909
+    },
+    "old": {
+     "accept": 0.14453125,
+     "guarantee": 0.07494580101968393,
+     "gain": 0.09185117868712508,
+     "width": 0.24843140377975895,
+     "failed": 0.02734375,
+     "missed": 0.49609375,
+     "overclaim": 0.06640625,
+     "best_gain": 0.2990284923414909
+    }
+   },
+   {
+    "inactive": 0.984375,
+    "inconclusive": 0.015625,
+    "dual_gap": 1.6967354007912938e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 1.031430616498078,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.0,
+     "best_gain": 0.013117275790555815
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 1.0810206526373192,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.0,
+     "best_gain": 0.013117275790555815
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.268960178075652e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.2295731673030605,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.421832841232556,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.227770983300516e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.090400454223035,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.4048035876048215,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.5721162866254588e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.517161876394453,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.8216588097468964,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   }
+  ]
+ },
+ "Twelve/thermal/0.02": {
+  "median": 12.31993018957428,
+  "average": 10.287998848605383,
+  "n": 256,
+  "members": 96,
+  "flat": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.185298784625813e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 1.7472387086717205,
+     "gain": 1.755864623282834,
+     "width": 0.02690540795376349,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 1.755864623282834
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 1.7405066453029014,
+     "gain": 1.755864623282834,
+     "width": 0.039145988301107694,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 1.755864623282834
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.01171875,
+    "dual_gap": 0.005847565131383792,
+    "radau": {
+     "accept": 0.98828125,
+     "guarantee": 5.651876912441171,
+     "gain": 5.821055984975143,
+     "width": 0.3313407493492794,
+     "failed": 0.0,
+     "missed": 0.0078125,
+     "overclaim": 0.0,
+     "best_gain": 5.82243100778921
+    },
+    "old": {
+     "accept": 0.98828125,
+     "guarantee": 5.525749521870547,
+     "gain": 5.821055984975143,
+     "width": 0.49417562011830923,
+     "failed": 0.0,
+     "missed": 0.0078125,
+     "overclaim": 0.0,
+     "best_gain": 5.82243100778921
+    }
+   },
+   {
+    "inactive": 0.0078125,
+    "inconclusive": 0.1171875,
+    "dual_gap": 0.1552244843349756,
+    "radau": {
+     "accept": 0.875,
+     "guarantee": 9.040202539874867,
+     "gain": 9.978398329721085,
+     "width": 1.198009451046664,
+     "failed": 0.0,
+     "missed": 0.0234375,
+     "overclaim": 0.0,
+     "best_gain": 9.987650186781211
+    },
+    "old": {
+     "accept": 0.8671875,
+     "guarantee": 8.258597190314497,
+     "gain": 9.967277011491172,
+     "width": 1.9025894468110773,
+     "failed": 0.0,
+     "missed": 0.03125,
+     "overclaim": 0.0,
+     "best_gain": 9.987650186781211
+    }
+   },
+   {
+    "inactive": 0.1796875,
+    "inconclusive": 0.234375,
+    "dual_gap": 0.2718947189767532,
+    "radau": {
+     "accept": 0.5859375,
+     "guarantee": 7.352508640430072,
+     "gain": 8.82958828776023,
+     "width": 2.1889080325877033,
+     "failed": 0.0,
+     "missed": 0.0546875,
+     "overclaim": 0.0,
+     "best_gain": 8.936618198098694
+    },
+    "old": {
+     "accept": 0.55078125,
+     "guarantee": 5.531077783830352,
+     "gain": 8.740957602965441,
+     "width": 3.71952678821897,
+     "failed": 0.0,
+     "missed": 0.08984375,
+     "overclaim": 0.0,
+     "best_gain": 8.936618198098694
+    }
+   },
+   {
+    "inactive": 0.5234375,
+    "inconclusive": 0.25390625,
+    "dual_gap": 0.17570857963706488,
+    "radau": {
+     "accept": 0.22265625,
+     "guarantee": 2.6624715786749067,
+     "gain": 3.3453585294283585,
+     "width": 2.781723509655072,
+     "failed": 0.0,
+     "missed": 0.04296875,
+     "overclaim": 0.0,
+     "best_gain": 3.5731784735076655
+    },
+    "old": {
+     "accept": 0.14453125,
+     "guarantee": 1.30461887239988,
+     "gain": 2.9183275130640625,
+     "width": 4.871400017089504,
+     "failed": 0.0,
+     "missed": 0.12109375,
+     "overclaim": 0.0,
+     "best_gain": 3.5731784735076655
+    }
+   },
+   {
+    "inactive": 0.96875,
+    "inconclusive": 0.03125,
+    "dual_gap": 0.015985261393257934,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.153321200659996,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 5.4291005280591405,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   }
+  ],
+  "tilted": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.185298784625813e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 1.2367235421326688,
+     "gain": 0.6562953233144516,
+     "width": 0.019044078672226034,
+     "failed": 0.0703125,
+     "missed": 0.0,
+     "overclaim": 0.98046875,
+     "best_gain": 0.8805496153615293
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 1.231958479858106,
+     "gain": 0.6562953233144516,
+     "width": 0.027708157489730812,
+     "failed": 0.0703125,
+     "missed": 0.0,
+     "overclaim": 0.9765625,
+     "best_gain": 0.8805496153615293
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.01171875,
+    "dual_gap": 0.005847565131383792,
+    "radau": {
+     "accept": 0.98828125,
+     "guarantee": 4.000489000249923,
+     "gain": 2.012289299789404,
+     "width": 0.2345282892110676,
+     "failed": 0.15234375,
+     "missed": 0.0078125,
+     "overclaim": 0.94140625,
+     "best_gain": 2.9211798097251265
+    },
+    "old": {
+     "accept": 0.98828125,
+     "guarantee": 3.9112140131217843,
+     "gain": 2.012289299789404,
+     "width": 0.3497854187381966,
+     "failed": 0.15234375,
+     "missed": 0.0078125,
+     "overclaim": 0.93359375,
+     "best_gain": 2.9211798097251265
+    }
+   },
+   {
+    "inactive": 0.0078125,
+    "inconclusive": 0.1171875,
+    "dual_gap": 0.1552244843349756,
+    "radau": {
+     "accept": 0.875,
+     "guarantee": 6.398800147468225,
+     "gain": 3.1471430555994515,
+     "width": 0.8479702770168055,
+     "failed": 0.203125,
+     "missed": 0.05078125,
+     "overclaim": 0.7890625,
+     "best_gain": 5.310886653707031
+    },
+    "old": {
+     "accept": 0.8671875,
+     "guarantee": 5.845567362697223,
+     "gain": 3.1863943180223386,
+     "width": 1.3466832827171065,
+     "failed": 0.1953125,
+     "missed": 0.0546875,
+     "overclaim": 0.734375,
+     "best_gain": 5.310886653707031
+    }
+   },
+   {
+    "inactive": 0.1796875,
+    "inconclusive": 0.234375,
+    "dual_gap": 0.2718947189767532,
+    "radau": {
+     "accept": 0.5859375,
+     "guarantee": 5.204223374988295,
+     "gain": 2.8270411802280173,
+     "width": 1.5493441634672105,
+     "failed": 0.1796875,
+     "missed": 0.12109375,
+     "overclaim": 0.41796875,
+     "best_gain": 6.213222334794657
+    },
+    "old": {
+     "accept": 0.55078125,
+     "guarantee": 3.914985442275475,
+     "gain": 2.7495934917876883,
+     "width": 2.6327406334080874,
+     "failed": 0.171875,
+     "missed": 0.15625,
+     "overclaim": 0.35546875,
+     "best_gain": 6.213222334794657
+    }
+   },
+   {
+    "inactive": 0.5234375,
+    "inconclusive": 0.25390625,
+    "dual_gap": 0.17570857963706488,
+    "radau": {
+     "accept": 0.22265625,
+     "guarantee": 1.8845400260789698,
+     "gain": 0.9672840824603912,
+     "width": 1.968948452790205,
+     "failed": 0.08203125,
+     "missed": 0.203125,
+     "overclaim": 0.13671875,
+     "best_gain": 4.527204589451157
+    },
+    "old": {
+     "accept": 0.14453125,
+     "guarantee": 0.9234301329290496,
+     "gain": 0.9574357651015823,
+     "width": 3.448054953441397,
+     "failed": 0.046875,
+     "missed": 0.26953125,
+     "overclaim": 0.0625,
+     "best_gain": 4.527204589451157
+    }
+   },
+   {
+    "inactive": 0.96875,
+    "inconclusive": 0.03125,
+    "dual_gap": 0.015985261393257934,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.2319712500686024,
+     "failed": 0.0,
+     "missed": 0.08984375,
+     "overclaim": 0.0,
+     "best_gain": 1.1856265618648654
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.842804307351891,
+     "failed": 0.0,
+     "missed": 0.08984375,
+     "overclaim": 0.0,
+     "best_gain": 1.1856265618648654
+    }
+   }
+  ],
+  "front": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.185298784625813e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 1.7502619924339424,
+     "gain": 1.7470715900460758,
+     "width": 0.026951962945121487,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.52734375,
+     "best_gain": 1.750111072257117
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 1.7435182804347626,
+     "gain": 1.7470715900460758,
+     "width": 0.03921372342522066,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.48828125,
+     "best_gain": 1.750111072257117
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.01171875,
+    "dual_gap": 0.005847565131383792,
+    "radau": {
+     "accept": 0.98828125,
+     "guarantee": 5.661656473534143,
+     "gain": 5.779874477063271,
+     "width": 0.33191407519325156,
+     "failed": 0.00390625,
+     "missed": 0.00390625,
+     "overclaim": 0.3828125,
+     "best_gain": 5.797058337857941
+    },
+    "old": {
+     "accept": 0.98828125,
+     "guarantee": 5.535310842095805,
+     "gain": 5.779874477063271,
+     "width": 0.4950307025524235,
+     "failed": 0.00390625,
+     "missed": 0.00390625,
+     "overclaim": 0.2578125,
+     "best_gain": 5.797058337857941
+    }
+   },
+   {
+    "inactive": 0.0078125,
+    "inconclusive": 0.1171875,
+    "dual_gap": 0.1552244843349756,
+    "radau": {
+     "accept": 0.875,
+     "guarantee": 9.05584499182511,
+     "gain": 9.867831042975647,
+     "width": 1.2000823919117911,
+     "failed": 0.0078125,
+     "missed": 0.0234375,
+     "overclaim": 0.17578125,
+     "best_gain": 9.924563225252214
+    },
+    "old": {
+     "accept": 0.8671875,
+     "guarantee": 8.272887214144836,
+     "gain": 9.858785677988026,
+     "width": 1.905881537211874,
+     "failed": 0.0078125,
+     "missed": 0.03125,
+     "overclaim": 0.08984375,
+     "best_gain": 9.924563225252214
+    }
+   },
+   {
+    "inactive": 0.1796875,
+    "inconclusive": 0.234375,
+    "dual_gap": 0.2718947189767532,
+    "radau": {
+     "accept": 0.5859375,
+     "guarantee": 7.365230840249642,
+     "gain": 8.747513022524894,
+     "width": 2.192695546039114,
+     "failed": 0.0078125,
+     "missed": 0.05859375,
+     "overclaim": 0.07421875,
+     "best_gain": 9.01086288520614
+    },
+    "old": {
+     "accept": 0.55078125,
+     "guarantee": 5.540648323658967,
+     "gain": 8.678399082996998,
+     "width": 3.725962763387195,
+     "failed": 0.00390625,
+     "missed": 0.08984375,
+     "overclaim": 0.015625,
+     "best_gain": 9.01086288520614
+    }
+   },
+   {
+    "inactive": 0.5234375,
+    "inconclusive": 0.25390625,
+    "dual_gap": 0.17570857963706488,
+    "radau": {
+     "accept": 0.22265625,
+     "guarantee": 2.6670785090566773,
+     "gain": 3.333361515158194,
+     "width": 2.786536784152707,
+     "failed": 0.0078125,
+     "missed": 0.0546875,
+     "overclaim": 0.03515625,
+     "best_gain": 3.646442521539667
+    },
+    "old": {
+     "accept": 0.14453125,
+     "guarantee": 1.3068762817814596,
+     "gain": 2.9103038558983347,
+     "width": 4.879829102650544,
+     "failed": 0.00390625,
+     "missed": 0.12890625,
+     "overclaim": 0.00390625,
+     "best_gain": 3.646442521539667
+    }
+   },
+   {
+    "inactive": 0.96875,
+    "inconclusive": 0.03125,
+    "dual_gap": 0.015985261393257934,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.1587774584315933,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 5.438494614504506,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   }
+  ]
+ },
+ "Twelve/thermal/0.0125": {
+  "median": 7.902957631941709,
+  "average": 7.356520902901764,
+  "n": 256,
+  "members": 96,
+  "flat": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.494766898954783e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 1.3290351937557743,
+     "gain": 1.333053563556059,
+     "width": 0.020244735844641693,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 1.333053563556059
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 1.3248990343171705,
+     "gain": 1.333053563556059,
+     "width": 0.0280774794357918,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 1.333053563556059
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.01953125,
+    "dual_gap": 0.005790609415593118,
+    "radau": {
+     "accept": 0.98046875,
+     "guarantee": 4.15321166085907,
+     "gain": 4.224542576027725,
+     "width": 0.26367756187496955,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 4.224542576027725
+    },
+    "old": {
+     "accept": 0.98046875,
+     "guarantee": 4.080092071015151,
+     "gain": 4.224542576027725,
+     "width": 0.37064100556328816,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 4.224542576027725
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.203125,
+    "dual_gap": 0.1594581237697498,
+    "radau": {
+     "accept": 0.79296875,
+     "guarantee": 6.246844495839254,
+     "gain": 6.617896339006246,
+     "width": 1.0783266062990249,
+     "failed": 0.0,
+     "missed": 0.02734375,
+     "overclaim": 0.0,
+     "best_gain": 6.622126631291189
+    },
+    "old": {
+     "accept": 0.79296875,
+     "guarantee": 5.793247167649046,
+     "gain": 6.617896339006246,
+     "width": 1.5839485583968578,
+     "failed": 0.0,
+     "missed": 0.02734375,
+     "overclaim": 0.0,
+     "best_gain": 6.622126631291189
+    }
+   },
+   {
+    "inactive": 0.25390625,
+    "inconclusive": 0.2890625,
+    "dual_gap": 0.29008906118383443,
+    "radau": {
+     "accept": 0.45703125,
+     "guarantee": 4.576418839432737,
+     "gain": 5.2441543636433146,
+     "width": 2.206943322610045,
+     "failed": 0.0,
+     "missed": 0.02734375,
+     "overclaim": 0.0,
+     "best_gain": 5.264505914733976
+    },
+    "old": {
+     "accept": 0.41015625,
+     "guarantee": 3.4997340329840836,
+     "gain": 5.15327942127605,
+     "width": 3.422626872835375,
+     "failed": 0.0,
+     "missed": 0.07421875,
+     "overclaim": 0.0,
+     "best_gain": 5.264505914733976
+    }
+   },
+   {
+    "inactive": 0.625,
+    "inconclusive": 0.234375,
+    "dual_gap": 0.1974921830693067,
+    "radau": {
+     "accept": 0.140625,
+     "guarantee": 1.4247636269459323,
+     "gain": 1.7781746883847882,
+     "width": 2.9613589523257273,
+     "failed": 0.0,
+     "missed": 0.01953125,
+     "overclaim": 0.0,
+     "best_gain": 1.8262418177730328
+    },
+    "old": {
+     "accept": 0.08984375,
+     "guarantee": 0.6748175609162573,
+     "gain": 1.566202571699941,
+     "width": 4.693111562093046,
+     "failed": 0.0,
+     "missed": 0.0703125,
+     "overclaim": 0.0,
+     "best_gain": 1.8262418177730328
+    }
+   },
+   {
+    "inactive": 0.98828125,
+    "inconclusive": 0.01171875,
+    "dual_gap": 0.023878130318668037,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.381154364564603,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.0,
+     "best_gain": 0.00827083570020681
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 5.250737636906805,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.0,
+     "best_gain": 0.00827083570020681
+    }
+   }
+  ],
+  "tilted": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.494766898954783e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 1.0874563562955832,
+     "gain": 0.7213617743228022,
+     "width": 0.01656484853013321,
+     "failed": 0.078125,
+     "missed": 0.0,
+     "overclaim": 0.8515625,
+     "best_gain": 0.9399215443118858
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 1.0840720269013775,
+     "gain": 0.7213617743228022,
+     "width": 0.022973833668712557,
+     "failed": 0.078125,
+     "missed": 0.0,
+     "overclaim": 0.8515625,
+     "best_gain": 0.9399215443118858
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.01953125,
+    "dual_gap": 0.005790609415593118,
+    "radau": {
+     "accept": 0.98046875,
+     "guarantee": 3.3982820326066405,
+     "gain": 2.1401881119100215,
+     "width": 0.21574886957143216,
+     "failed": 0.16015625,
+     "missed": 0.015625,
+     "overclaim": 0.8203125,
+     "best_gain": 3.034349421343157
+    },
+    "old": {
+     "accept": 0.98046875,
+     "guarantee": 3.338453396676546,
+     "gain": 2.1401881119100215,
+     "width": 0.3032695592240657,
+     "failed": 0.16015625,
+     "missed": 0.015625,
+     "overclaim": 0.8203125,
+     "best_gain": 3.034349421343157
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.203125,
+    "dual_gap": 0.1594581237697498,
+    "radau": {
+     "accept": 0.79296875,
+     "guarantee": 5.111355053430437,
+     "gain": 3.140169276134201,
+     "width": 0.8823190895861293,
+     "failed": 0.2109375,
+     "missed": 0.05859375,
+     "overclaim": 0.59375,
+     "best_gain": 5.20025460390896
+    },
+    "old": {
+     "accept": 0.79296875,
+     "guarantee": 4.740208149227552,
+     "gain": 3.140169276134201,
+     "width": 1.2960340974916378,
+     "failed": 0.2109375,
+     "missed": 0.05859375,
+     "overclaim": 0.5546875,
+     "best_gain": 5.20025460390896
+    }
+   },
+   {
+    "inactive": 0.25390625,
+    "inconclusive": 0.2890625,
+    "dual_gap": 0.29008906118383443,
+    "radau": {
+     "accept": 0.45703125,
+     "guarantee": 3.7445628072107358,
+     "gain": 2.0710701916259304,
+     "width": 1.8057870517140027,
+     "failed": 0.15625,
+     "missed": 0.13671875,
+     "overclaim": 0.3046875,
+     "best_gain": 5.6347417507124495
+    },
+    "old": {
+     "accept": 0.41015625,
+     "guarantee": 2.86358708737993,
+     "gain": 2.054233473123005,
+     "width": 2.8004957021302603,
+     "failed": 0.12890625,
+     "missed": 0.16015625,
+     "overclaim": 0.25,
+     "best_gain": 5.6347417507124495
+    }
+   },
+   {
+    "inactive": 0.625,
+    "inconclusive": 0.234375,
+    "dual_gap": 0.1974921830693067,
+    "radau": {
+     "accept": 0.140625,
+     "guarantee": 1.1657842242406546,
+     "gain": 0.4622691146289396,
+     "width": 2.4230724898103926,
+     "failed": 0.0625,
+     "missed": 0.1796875,
+     "overclaim": 0.08984375,
+     "best_gain": 3.7637449653924033
+    },
+    "old": {
+     "accept": 0.08984375,
+     "guarantee": 0.5521559168681553,
+     "gain": 0.5633527450506017,
+     "width": 3.840044283989228,
+     "failed": 0.03125,
+     "missed": 0.2109375,
+     "overclaim": 0.046875,
+     "best_gain": 3.7637449653924033
+    }
+   },
+   {
+    "inactive": 0.98828125,
+    "inconclusive": 0.01171875,
+    "dual_gap": 0.023878130318668037,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.7665616551295007,
+     "failed": 0.0,
+     "missed": 0.05078125,
+     "overclaim": 0.0,
+     "best_gain": 0.9678973306196021
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 4.2963106209089785,
+     "failed": 0.0,
+     "missed": 0.05078125,
+     "overclaim": 0.0,
+     "best_gain": 0.9678973306196021
+    }
+   }
+  ],
+  "front": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.494766898954783e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 1.328089070804314,
+     "gain": 1.33450792326103,
+     "width": 0.020230323879240883,
+     "failed": 0.00390625,
+     "missed": 0.0,
+     "overclaim": 0.4609375,
+     "best_gain": 1.3434663388514774
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 1.3239558558440763,
+     "gain": 1.33450792326103,
+     "width": 0.028057491441615148,
+     "failed": 0.00390625,
+     "missed": 0.0,
+     "overclaim": 0.43359375,
+     "best_gain": 1.3434663388514774
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.01953125,
+    "dual_gap": 0.005790609415593118,
+    "radau": {
+     "accept": 0.98046875,
+     "guarantee": 4.150255043236698,
+     "gain": 4.231140629005653,
+     "width": 0.26348985323170176,
+     "failed": 0.0234375,
+     "missed": 0.01953125,
+     "overclaim": 0.3984375,
+     "best_gain": 4.274540887922807
+    },
+    "old": {
+     "accept": 0.98046875,
+     "guarantee": 4.077187506282331,
+     "gain": 4.231140629005653,
+     "width": 0.3703771510289889,
+     "failed": 0.0234375,
+     "missed": 0.01953125,
+     "overclaim": 0.3359375,
+     "best_gain": 4.274540887922807
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.203125,
+    "dual_gap": 0.1594581237697498,
+    "radau": {
+     "accept": 0.79296875,
+     "guarantee": 6.242397448101553,
+     "gain": 6.675227464333915,
+     "width": 1.077558959545814,
+     "failed": 0.01171875,
+     "missed": 0.05859375,
+     "overclaim": 0.2265625,
+     "best_gain": 6.769835529887027
+    },
+    "old": {
+     "accept": 0.79296875,
+     "guarantee": 5.789123029977939,
+     "gain": 6.675227464333915,
+     "width": 1.582820965920697,
+     "failed": 0.01171875,
+     "missed": 0.05859375,
+     "overclaim": 0.1171875,
+     "best_gain": 6.769835529887027
+    }
+   },
+   {
+    "inactive": 0.25390625,
+    "inconclusive": 0.2890625,
+    "dual_gap": 0.29008906118383443,
+    "radau": {
+     "accept": 0.45703125,
+     "guarantee": 4.5731609460979135,
+     "gain": 5.3629400262929705,
+     "width": 2.205372228225259,
+     "failed": 0.0078125,
+     "missed": 0.05859375,
+     "overclaim": 0.0859375,
+     "best_gain": 5.527998749505507
+    },
+    "old": {
+     "accept": 0.41015625,
+     "guarantee": 3.497242617626409,
+     "gain": 5.2572672781665215,
+     "width": 3.4201903490669383,
+     "failed": 0.0,
+     "missed": 0.09765625,
+     "overclaim": 0.0078125,
+     "best_gain": 5.527998749505507
+    }
+   },
+   {
+    "inactive": 0.625,
+    "inconclusive": 0.234375,
+    "dual_gap": 0.1974921830693067,
+    "radau": {
+     "accept": 0.140625,
+     "guarantee": 1.4237493561619887,
+     "gain": 1.7713298454648458,
+     "width": 2.95925079921927,
+     "failed": 0.00390625,
+     "missed": 0.03515625,
+     "overclaim": 0.0234375,
+     "best_gain": 1.9270331627243495
+    },
+    "old": {
+     "accept": 0.08984375,
+     "guarantee": 0.6743371670294506,
+     "gain": 1.590826387850127,
+     "width": 4.689770596719426,
+     "failed": 0.0,
+     "missed": 0.08203125,
+     "overclaim": 0.0,
+     "best_gain": 1.9270331627243495
+    }
+   },
+   {
+    "inactive": 0.98828125,
+    "inconclusive": 0.01171875,
+    "dual_gap": 0.023878130318668037,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.378747364537986,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.0,
+     "best_gain": 0.0075341070080686846
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 5.246999704748413,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.0,
+     "best_gain": 0.0075341070080686846
+    }
+   }
+  ]
+ },
+ "Thermal1Now/acoustic/0.02": {
+  "median": 0.2511098992156291,
+  "average": 0.17039228842025134,
+  "n": 256,
+  "members": 96,
+  "flat": [
+   {
+    "inactive": 0.03125,
+    "inconclusive": 0.1328125,
+    "dual_gap": 7.386368981732172e-10,
+    "radau": {
+     "accept": 0.8359375,
+     "guarantee": 0.15362426874351584,
+     "gain": 0.1561206324885581,
+     "width": 0.019446085866421117,
+     "failed": 0.0,
+     "missed": 0.0078125,
+     "overclaim": 0.0,
+     "best_gain": 0.15612615040540637
+    },
+    "old": {
+     "accept": 0.8359375,
+     "guarantee": 0.1534499089125581,
+     "gain": 0.1561206324885581,
+     "width": 0.019751478224266726,
+     "failed": 0.0,
+     "missed": 0.0078125,
+     "overclaim": 0.0,
+     "best_gain": 0.15612615040540637
+    }
+   },
+   {
+    "inactive": 0.54296875,
+    "inconclusive": 0.25390625,
+    "dual_gap": 6.388125625700347e-09,
+    "radau": {
+     "accept": 0.203125,
+     "guarantee": 0.12076800688189832,
+     "gain": 0.14200737692840643,
+     "width": 0.25292075961061017,
+     "failed": 0.0,
+     "missed": 0.02734375,
+     "overclaim": 0.0,
+     "best_gain": 0.1425128265261776
+    },
+    "old": {
+     "accept": 0.19921875,
+     "guarantee": 0.11833718256365196,
+     "gain": 0.14117184229718788,
+     "width": 0.2590582492557139,
+     "failed": 0.0,
+     "missed": 0.03125,
+     "overclaim": 0.0,
+     "best_gain": 0.1425128265261776
+    }
+   },
+   {
+    "inactive": 0.95703125,
+    "inconclusive": 0.03515625,
+    "dual_gap": 2.3219657530049176e-08,
+    "radau": {
+     "accept": 0.0078125,
+     "guarantee": 0.003807698383564073,
+     "gain": 0.01052660428237545,
+     "width": 1.0533700720024792,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.0,
+     "best_gain": 0.011698799080583622
+    },
+    "old": {
+     "accept": 0.0078125,
+     "guarantee": 0.0024421722244635613,
+     "gain": 0.01052660428237545,
+     "width": 1.1084908929629995,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.0,
+     "best_gain": 0.011698799080583622
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.200598302002035e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.264913983286094,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.4707115766030316,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.0428205366760395e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.143053869845998,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.4787995704325905,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.900369622249599e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.5811505309687983,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.905714110069573,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   }
+  ],
+  "tilted": [
+   {
+    "inactive": 0.03125,
+    "inconclusive": 0.1328125,
+    "dual_gap": 7.386368981732172e-10,
+    "radau": {
+     "accept": 0.8359375,
+     "guarantee": 0.12821039208329907,
+     "gain": 0.049885583871209026,
+     "width": 0.0162291434407533,
+     "failed": 0.2265625,
+     "missed": 0.06640625,
+     "overclaim": 0.6640625,
+     "best_gain": 0.08348390279771252
+    },
+    "old": {
+     "accept": 0.8359375,
+     "guarantee": 0.12806487638793723,
+     "gain": 0.049885583871209026,
+     "width": 0.016484015110827765,
+     "failed": 0.2265625,
+     "missed": 0.06640625,
+     "overclaim": 0.6640625,
+     "best_gain": 0.08348390279771252
+    }
+   },
+   {
+    "inactive": 0.54296875,
+    "inconclusive": 0.25390625,
+    "dual_gap": 6.388125625700347e-09,
+    "radau": {
+     "accept": 0.203125,
+     "guarantee": 0.10078950181561258,
+     "gain": -0.026195792850979553,
+     "width": 0.21108038476538454,
+     "failed": 0.1171875,
+     "missed": 0.0625,
+     "overclaim": 0.1796875,
+     "best_gain": 0.05832149300400304
+    },
+    "old": {
+     "accept": 0.19921875,
+     "guarantee": 0.0987608058193549,
+     "gain": -0.022827656867627836,
+     "width": 0.21620255693415624,
+     "failed": 0.11328125,
+     "missed": 0.0625,
+     "overclaim": 0.17578125,
+     "best_gain": 0.05832149300400304
+    }
+   },
+   {
+    "inactive": 0.95703125,
+    "inconclusive": 0.03515625,
+    "dual_gap": 2.3219657530049176e-08,
+    "radau": {
+     "accept": 0.0078125,
+     "guarantee": 0.003177795453052721,
+     "gain": -0.013530108264416866,
+     "width": 0.8791123371641836,
+     "failed": 0.0078125,
+     "missed": 0.0,
+     "overclaim": 0.0078125,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0078125,
+     "guarantee": 0.0020381666320975194,
+     "gain": -0.013530108264416866,
+     "width": 0.9251145874928767,
+     "failed": 0.0078125,
+     "missed": 0.0,
+     "overclaim": 0.0078125,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.200598302002035e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 1.890232007007118,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.0619847537883946,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.0428205366760395e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.6231022760125877,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.903305972111912,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.900369622249599e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.9887251372462833,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.2595965566698863,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   }
+  ],
+  "front": [
+   {
+    "inactive": 0.03125,
+    "inconclusive": 0.1328125,
+    "dual_gap": 7.386368981732172e-10,
+    "radau": {
+     "accept": 0.8359375,
+     "guarantee": 0.15361159623504775,
+     "gain": 0.16300573713310038,
+     "width": 0.019444481753413262,
+     "failed": 0.171875,
+     "missed": 0.1640625,
+     "overclaim": 0.390625,
+     "best_gain": 0.3058797418519879
+    },
+    "old": {
+     "accept": 0.8359375,
+     "guarantee": 0.15343725078708073,
+     "gain": 0.16300573713310038,
+     "width": 0.019749848919358708,
+     "failed": 0.171875,
+     "missed": 0.1640625,
+     "overclaim": 0.390625,
+     "best_gain": 0.3058797418519879
+    }
+   },
+   {
+    "inactive": 0.54296875,
+    "inconclusive": 0.25390625,
+    "dual_gap": 6.388125625700347e-09,
+    "radau": {
+     "accept": 0.203125,
+     "guarantee": 0.12075804469556926,
+     "gain": 0.15871398420722407,
+     "width": 0.25289989610711466,
+     "failed": 0.02734375,
+     "missed": 0.5,
+     "overclaim": 0.078125,
+     "best_gain": 0.3854390302721512
+    },
+    "old": {
+     "accept": 0.19921875,
+     "guarantee": 0.11832742089669403,
+     "gain": 0.15748976812266316,
+     "width": 0.25903687946899806,
+     "failed": 0.02734375,
+     "missed": 0.50390625,
+     "overclaim": 0.078125,
+     "best_gain": 0.3854390302721512
+    }
+   },
+   {
+    "inactive": 0.95703125,
+    "inconclusive": 0.03515625,
+    "dual_gap": 2.3219657530049176e-08,
+    "radau": {
+     "accept": 0.0078125,
+     "guarantee": 0.0038073842854700387,
+     "gain": 0.01623907826812689,
+     "width": 1.0532831792135555,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.0,
+     "best_gain": 0.027027693638353344
+    },
+    "old": {
+     "accept": 0.0078125,
+     "guarantee": 0.0024419707690005138,
+     "gain": 0.01623907826812689,
+     "width": 1.1083994532422914,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.0,
+     "best_gain": 0.027027693638353344
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.200598302002035e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.2647271499044446,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 2.470507766920923,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 4.0428205366760395e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.1427945984619448,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.478512603292726,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   },
+   {
+    "inactive": 1.0,
+    "inconclusive": 0.0,
+    "dual_gap": 2.900369622249599e-08,
+    "radau": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.5808551208698574,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 3.905391926631119,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 0.0
+    }
+   }
+  ]
+ },
+ "Thermal1Now/thermal/0.02": {
+  "median": 26.680723640959215,
+  "average": 21.59187437372293,
+  "n": 256,
+  "members": 96,
+  "flat": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.309909659190204e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 2.522325887900567,
+     "gain": 2.5303814380071223,
+     "width": 0.02258275542821347,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 2.5303814380071223
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 2.509690748239045,
+     "gain": 2.5303814380071223,
+     "width": 0.04565201869901633,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 2.5303814380071223
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.0133084197702672,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 8.778495483359897,
+     "gain": 8.9394847524881,
+     "width": 0.2814666114557408,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 8.9394847524881
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 8.540337475052768,
+     "gain": 8.9394847524881,
+     "width": 0.5863687821393427,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 8.9394847524881
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.0078125,
+    "dual_gap": 0.21216615122159554,
+    "radau": {
+     "accept": 0.98828125,
+     "guarantee": 16.91529856863386,
+     "gain": 17.932223588504733,
+     "width": 1.0890976044250287,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.0,
+     "best_gain": 17.956238824385377
+    },
+    "old": {
+     "accept": 0.98828125,
+     "guarantee": 15.285686248611785,
+     "gain": 17.932223588504733,
+     "width": 2.404798749437167,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.0,
+     "best_gain": 17.956238824385377
+    }
+   },
+   {
+    "inactive": 0.01171875,
+    "inconclusive": 0.0546875,
+    "dual_gap": 0.3753601089787859,
+    "radau": {
+     "accept": 0.93359375,
+     "guarantee": 20.35666865779299,
+     "gain": 23.03077252714812,
+     "width": 2.1203238065523218,
+     "failed": 0.0,
+     "missed": 0.01953125,
+     "overclaim": 0.0,
+     "best_gain": 23.395565034207984
+    },
+    "old": {
+     "accept": 0.92578125,
+     "guarantee": 15.272019119818673,
+     "gain": 22.993363074307673,
+     "width": 5.034214552212163,
+     "failed": 0.0,
+     "missed": 0.02734375,
+     "overclaim": 0.0,
+     "best_gain": 23.395565034207984
+    }
+   },
+   {
+    "inactive": 0.06640625,
+    "inconclusive": 0.26953125,
+    "dual_gap": 0.264610540934085,
+    "radau": {
+     "accept": 0.6640625,
+     "guarantee": 13.372244471769584,
+     "gain": 16.248686654232397,
+     "width": 2.7006340031660954,
+     "failed": 0.0,
+     "missed": 0.08203125,
+     "overclaim": 0.0,
+     "best_gain": 17.323263919399295
+    },
+    "old": {
+     "accept": 0.51953125,
+     "guarantee": 7.0333649046929185,
+     "gain": 15.18305257214372,
+     "width": 6.765344165322267,
+     "failed": 0.0,
+     "missed": 0.2265625,
+     "overclaim": 0.0,
+     "best_gain": 17.323263919399295
+    }
+   },
+   {
+    "inactive": 0.67578125,
+    "inconclusive": 0.26171875,
+    "dual_gap": 0.04521779862164488,
+    "radau": {
+     "accept": 0.0625,
+     "guarantee": 0.3851111657349103,
+     "gain": 0.5311537327255879,
+     "width": 3.0747649486010253,
+     "failed": 0.0,
+     "missed": 0.04296875,
+     "overclaim": 0.0,
+     "best_gain": 0.6739381730478712
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 7.528880768047045,
+     "failed": 0.0,
+     "missed": 0.10546875,
+     "overclaim": 0.0,
+     "best_gain": 0.6739381730478712
+    }
+   }
+  ],
+  "tilted": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.309909659190204e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 1.8157922454011612,
+     "gain": 1.1119216286019562,
+     "width": 0.016257055594220457,
+     "failed": 0.05859375,
+     "missed": 0.0,
+     "overclaim": 0.96484375,
+     "best_gain": 1.6448400357895219
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 1.8066963594464525,
+     "gain": 1.1119216286019562,
+     "width": 0.03286434236679033,
+     "failed": 0.05859375,
+     "missed": 0.0,
+     "overclaim": 0.96484375,
+     "best_gain": 1.6448400357895219
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.0133084197702672,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 6.31953392756931,
+     "gain": 3.680841751908141,
+     "width": 0.2026244478845167,
+     "failed": 0.10546875,
+     "missed": 0.0,
+     "overclaim": 0.953125,
+     "best_gain": 5.880409521958021
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 6.148086825218784,
+     "gain": 3.680841751908141,
+     "width": 0.4221198746210204,
+     "failed": 0.10546875,
+     "missed": 0.0,
+     "overclaim": 0.94140625,
+     "best_gain": 5.880409521958021
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.0078125,
+    "dual_gap": 0.21216615122159554,
+    "radau": {
+     "accept": 0.98828125,
+     "guarantee": 12.177121170942655,
+     "gain": 6.7691694779127,
+     "width": 0.7840283422876666,
+     "failed": 0.17578125,
+     "missed": 0.01171875,
+     "overclaim": 0.890625,
+     "best_gain": 12.334506175700538
+    },
+    "old": {
+     "accept": 0.98828125,
+     "guarantee": 11.0039827482271,
+     "gain": 6.7691694779127,
+     "width": 1.7311858637794524,
+     "failed": 0.17578125,
+     "missed": 0.01171875,
+     "overclaim": 0.80859375,
+     "best_gain": 12.334506175700538
+    }
+   },
+   {
+    "inactive": 0.01171875,
+    "inconclusive": 0.0546875,
+    "dual_gap": 0.3753601089787859,
+    "radau": {
+     "accept": 0.93359375,
+     "guarantee": 14.654522347145063,
+     "gain": 8.213308537313363,
+     "width": 1.5263957540719462,
+     "failed": 0.28125,
+     "missed": 0.06640625,
+     "overclaim": 0.703125,
+     "best_gain": 18.468993311489328
+    },
+    "old": {
+     "accept": 0.92578125,
+     "guarantee": 10.99414394563681,
+     "gain": 8.157557659621336,
+     "width": 3.6240708583461503,
+     "failed": 0.27734375,
+     "missed": 0.07421875,
+     "overclaim": 0.5625,
+     "best_gain": 18.468993311489328
+    }
+   },
+   {
+    "inactive": 0.06640625,
+    "inconclusive": 0.26953125,
+    "dual_gap": 0.264610540934085,
+    "radau": {
+     "accept": 0.6640625,
+     "guarantee": 9.626518893503482,
+     "gain": 5.204364874506193,
+     "width": 1.944154125420055,
+     "failed": 0.26171875,
+     "missed": 0.28515625,
+     "overclaim": 0.4609375,
+     "best_gain": 20.183136151916226
+    },
+    "old": {
+     "accept": 0.51953125,
+     "guarantee": 5.063235291791736,
+     "gain": 5.5769210746748605,
+     "width": 4.870290366439132,
+     "failed": 0.171875,
+     "missed": 0.41015625,
+     "overclaim": 0.25390625,
+     "best_gain": 20.183136151916226
+    }
+   },
+   {
+    "inactive": 0.67578125,
+    "inconclusive": 0.26171875,
+    "dual_gap": 0.04521779862164488,
+    "radau": {
+     "accept": 0.0625,
+     "guarantee": 0.27723692315622694,
+     "gain": 0.34010831612010584,
+     "width": 2.213486519280864,
+     "failed": 0.0234375,
+     "missed": 0.51171875,
+     "overclaim": 0.03125,
+     "best_gain": 15.291798229124838
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 5.419951236574186,
+     "failed": 0.0,
+     "missed": 0.55859375,
+     "overclaim": 0.0,
+     "best_gain": 15.291798229124838
+    }
+   }
+  ],
+  "front": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.309909659190204e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 2.52412373561231,
+     "gain": 2.5318693317518446,
+     "width": 0.02259885182375309,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.4375,
+     "best_gain": 2.532251947175107
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 2.5114795899547597,
+     "gain": 2.5318693317518446,
+     "width": 0.045684558260120696,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.36328125,
+     "best_gain": 2.532251947175107
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.0133084197702672,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 8.784752564608999,
+     "gain": 8.945942093365844,
+     "width": 0.2816672334712247,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.28515625,
+     "best_gain": 8.947574599197432
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 8.546424803522372,
+     "gain": 8.945942093365844,
+     "width": 0.5867867304220225,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.13671875,
+     "best_gain": 8.947574599197432
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.0078125,
+    "dual_gap": 0.21216615122159554,
+    "radau": {
+     "accept": 0.98828125,
+     "guarantee": 16.927355349627526,
+     "gain": 17.946147544615574,
+     "width": 1.0898738846215619,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.15234375,
+     "best_gain": 17.98612569140163
+    },
+    "old": {
+     "accept": 0.98828125,
+     "guarantee": 15.296581484701743,
+     "gain": 17.946147544615574,
+     "width": 2.4065128268883074,
+     "failed": 0.0,
+     "missed": 0.00390625,
+     "overclaim": 0.01171875,
+     "best_gain": 17.98612569140163
+    }
+   },
+   {
+    "inactive": 0.01171875,
+    "inconclusive": 0.0546875,
+    "dual_gap": 0.3753601089787859,
+    "radau": {
+     "accept": 0.93359375,
+     "guarantee": 20.37117835709104,
+     "gain": 23.07938172535678,
+     "width": 2.121835117728269,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.046875,
+     "best_gain": 23.501218245232163
+    },
+    "old": {
+     "accept": 0.92578125,
+     "guarantee": 15.282904614337825,
+     "gain": 23.05097831698685,
+     "width": 5.037802808256528,
+     "failed": 0.0,
+     "missed": 0.01953125,
+     "overclaim": 0.0,
+     "best_gain": 23.501218245232163
+    }
+   },
+   {
+    "inactive": 0.06640625,
+    "inconclusive": 0.26953125,
+    "dual_gap": 0.264610540934085,
+    "radau": {
+     "accept": 0.6640625,
+     "guarantee": 13.38177585676617,
+     "gain": 16.217407717291685,
+     "width": 2.7025589442239255,
+     "failed": 0.00390625,
+     "missed": 0.078125,
+     "overclaim": 0.05078125,
+     "best_gain": 17.408077849445718
+    },
+    "old": {
+     "accept": 0.51953125,
+     "guarantee": 7.038378102654535,
+     "gain": 15.086577411647285,
+     "width": 6.770166325133227,
+     "failed": 0.0,
+     "missed": 0.22265625,
+     "overclaim": 0.0,
+     "best_gain": 17.408077849445718
+    }
+   },
+   {
+    "inactive": 0.67578125,
+    "inconclusive": 0.26171875,
+    "dual_gap": 0.04521779862164488,
+    "radau": {
+     "accept": 0.0625,
+     "guarantee": 0.3853856628692435,
+     "gain": 0.5640065105302199,
+     "width": 3.0769565603802596,
+     "failed": 0.00390625,
+     "missed": 0.03125,
+     "overclaim": 0.015625,
+     "best_gain": 0.6715649404360735
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 7.534247156714643,
+     "failed": 0.0,
+     "missed": 0.08984375,
+     "overclaim": 0.0,
+     "best_gain": 0.6715649404360735
+    }
+   }
+  ]
+ },
+ "Thermal1Now/thermal/0.0125": {
+  "median": 26.187779998925098,
+  "average": 21.892155010441616,
+  "n": 256,
+  "members": 96,
+  "flat": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.25950946267395e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 2.531002945462841,
+     "gain": 2.5371648900301156,
+     "width": 0.019223738124021034,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 2.5371648900301156
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 2.518504479119515,
+     "gain": 2.5371648900301156,
+     "width": 0.04230174118430889,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 2.5371648900301156
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.016208382144254796,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 8.87733089337753,
+     "gain": 9.002830984593329,
+     "width": 0.2513416662691565,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 9.002830984593329
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 8.644235810954354,
+     "gain": 9.002830984593329,
+     "width": 0.5572737923238191,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 9.002830984593329
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.22823568289687318,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 17.372323037117493,
+     "gain": 18.252491513201047,
+     "width": 1.0319349712527168,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 18.261460610630074
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 15.763804935451411,
+     "gain": 18.252491513201047,
+     "width": 2.363317300278831,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0,
+     "best_gain": 18.261460610630074
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.04296875,
+    "dual_gap": 0.3784764601510345,
+    "radau": {
+     "accept": 0.953125,
+     "guarantee": 21.035235255685013,
+     "gain": 23.42200040383553,
+     "width": 2.0257798852853868,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.0,
+     "best_gain": 23.71462353597396
+    },
+    "old": {
+     "accept": 0.9453125,
+     "guarantee": 16.03125857769027,
+     "gain": 23.408920263410543,
+     "width": 5.009690395343874,
+     "failed": 0.0,
+     "missed": 0.01953125,
+     "overclaim": 0.0,
+     "best_gain": 23.71462353597396
+    }
+   },
+   {
+    "inactive": 0.046875,
+    "inconclusive": 0.2265625,
+    "dual_gap": 0.2620219929824664,
+    "radau": {
+     "accept": 0.7265625,
+     "guarantee": 13.707126292906564,
+     "gain": 16.062026653999194,
+     "width": 2.522822275293162,
+     "failed": 0.0,
+     "missed": 0.05078125,
+     "overclaim": 0.0,
+     "best_gain": 16.79527773915828
+    },
+    "old": {
+     "accept": 0.6328125,
+     "guarantee": 7.211904285971365,
+     "gain": 15.384797789280984,
+     "width": 6.717360371133162,
+     "failed": 0.0,
+     "missed": 0.14453125,
+     "overclaim": 0.0,
+     "best_gain": 16.79527773915828
+    }
+   },
+   {
+    "inactive": 0.71875,
+    "inconclusive": 0.2265625,
+    "dual_gap": 0.04614897649634486,
+    "radau": {
+     "accept": 0.0546875,
+     "guarantee": 0.26221891305753586,
+     "gain": 0.4430400460928844,
+     "width": 2.83597839971864,
+     "failed": 0.0,
+     "missed": 0.03515625,
+     "overclaim": 0.0,
+     "best_gain": 0.5675117506525724
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 7.402261790995103,
+     "failed": 0.0,
+     "missed": 0.08984375,
+     "overclaim": 0.0,
+     "best_gain": 0.5675117506525724
+    }
+   }
+  ],
+  "tilted": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.25950946267395e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 1.8724371331963428,
+     "gain": 1.200181096043081,
+     "width": 0.014221730230217803,
+     "failed": 0.07421875,
+     "missed": 0.0,
+     "overclaim": 0.9921875,
+     "best_gain": 1.8001033093210772
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 1.8631907620962218,
+     "gain": 1.200181096043081,
+     "width": 0.031294847417839125,
+     "failed": 0.07421875,
+     "missed": 0.0,
+     "overclaim": 0.984375,
+     "best_gain": 1.8001033093210772
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.016208382144254796,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 6.567453443003191,
+     "gain": 3.993903670279364,
+     "width": 0.1859426793182769,
+     "failed": 0.11328125,
+     "missed": 0.0,
+     "overclaim": 0.96875,
+     "best_gain": 6.480421364304731
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 6.395009594734653,
+     "gain": 3.993903670279364,
+     "width": 0.4122714056792415,
+     "failed": 0.11328125,
+     "missed": 0.0,
+     "overclaim": 0.9453125,
+     "best_gain": 6.480421364304731
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.22823568289687318,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 12.852052504677195,
+     "gain": 7.421398076732191,
+     "width": 0.7634259622973859,
+     "failed": 0.1796875,
+     "missed": 0.0,
+     "overclaim": 0.90625,
+     "best_gain": 13.848296971984293
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 11.66207007957682,
+     "gain": 7.421398076732191,
+     "width": 1.7483832164241877,
+     "failed": 0.1796875,
+     "missed": 0.0,
+     "overclaim": 0.80859375,
+     "best_gain": 13.848296971984293
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.04296875,
+    "dual_gap": 0.3784764601510345,
+    "radau": {
+     "accept": 0.953125,
+     "guarantee": 15.561876634269508,
+     "gain": 9.216301738014726,
+     "width": 1.4986728828942308,
+     "failed": 0.26953125,
+     "missed": 0.046875,
+     "overclaim": 0.71875,
+     "best_gain": 21.4335114452684
+    },
+    "old": {
+     "accept": 0.9453125,
+     "guarantee": 11.85993240606458,
+     "gain": 9.138117804906365,
+     "width": 3.7061712389052826,
+     "failed": 0.26953125,
+     "missed": 0.0546875,
+     "overclaim": 0.56640625,
+     "best_gain": 21.4335114452684
+    }
+   },
+   {
+    "inactive": 0.046875,
+    "inconclusive": 0.2265625,
+    "dual_gap": 0.2620219929824664,
+    "radau": {
+     "accept": 0.7265625,
+     "guarantee": 10.14053828197214,
+     "gain": 7.987046153734733,
+     "width": 1.8663850696744109,
+     "failed": 0.23046875,
+     "missed": 0.25390625,
+     "overclaim": 0.40625,
+     "best_gain": 23.971480634897148
+    },
+    "old": {
+     "accept": 0.6328125,
+     "guarantee": 5.335370079405899,
+     "gain": 8.635962072363748,
+     "width": 4.969506265695478,
+     "failed": 0.1640625,
+     "missed": 0.33984375,
+     "overclaim": 0.2421875,
+     "best_gain": 23.971480634897148
+    }
+   },
+   {
+    "inactive": 0.71875,
+    "inconclusive": 0.2265625,
+    "dual_gap": 0.04614897649634486,
+    "radau": {
+     "accept": 0.0546875,
+     "guarantee": 0.1939896714523685,
+     "gain": 1.006199216146789,
+     "width": 2.0980581133242637,
+     "failed": 0.01953125,
+     "missed": 0.57421875,
+     "overclaim": 0.0234375,
+     "best_gain": 17.456634296794764
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 5.476196648425903,
+     "failed": 0.0,
+     "missed": 0.609375,
+     "overclaim": 0.0,
+     "best_gain": 17.456634296794764
+    }
+   }
+  ],
+  "front": [
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 5.25950946267395e-08,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 2.5278537726262433,
+     "gain": 2.5380743718749867,
+     "width": 0.019199819197325767,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.43359375,
+     "best_gain": 2.5383689805273892
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 2.5153708573634797,
+     "gain": 2.5380743718749867,
+     "width": 0.04224910770376822,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.3359375,
+     "best_gain": 2.5383689805273892
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.016208382144254796,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 8.86628537114255,
+     "gain": 9.006111430249533,
+     "width": 0.2510289371395682,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.30078125,
+     "best_gain": 9.007757559785588
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 8.63348031473583,
+     "gain": 9.006111430249533,
+     "width": 0.5565804104798826,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.11328125,
+     "best_gain": 9.007757559785588
+    }
+   },
+   {
+    "inactive": 0.0,
+    "inconclusive": 0.0,
+    "dual_gap": 0.22823568289687318,
+    "radau": {
+     "accept": 1.0,
+     "guarantee": 17.350707713470733,
+     "gain": 18.26177449212463,
+     "width": 1.0306509974088975,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.12890625,
+     "best_gain": 18.279343373452154
+    },
+    "old": {
+     "accept": 1.0,
+     "guarantee": 15.744190992925926,
+     "gain": 18.26177449212463,
+     "width": 2.360376768479119,
+     "failed": 0.0,
+     "missed": 0.0,
+     "overclaim": 0.0078125,
+     "best_gain": 18.279343373452154
+    }
+   },
+   {
+    "inactive": 0.00390625,
+    "inconclusive": 0.04296875,
+    "dual_gap": 0.3784764601510345,
+    "radau": {
+     "accept": 0.953125,
+     "guarantee": 21.009062393422095,
+     "gain": 23.4560826912991,
+     "width": 2.0232593307364075,
+     "failed": 0.0,
+     "missed": 0.01171875,
+     "overclaim": 0.0546875,
+     "best_gain": 23.793390621590493
+    },
+    "old": {
+     "accept": 0.9453125,
+     "guarantee": 16.011311858884657,
+     "gain": 23.437875941344448,
+     "width": 5.003457142656018,
+     "failed": 0.0,
+     "missed": 0.01953125,
+     "overclaim": 0.00390625,
+     "best_gain": 23.793390621590493
+    }
+   },
+   {
+    "inactive": 0.046875,
+    "inconclusive": 0.2265625,
+    "dual_gap": 0.2620219929824664,
+    "radau": {
+     "accept": 0.7265625,
+     "guarantee": 13.690071350372099,
+     "gain": 16.190978651962688,
+     "width": 2.5196832811662855,
+     "failed": 0.0,
+     "missed": 0.04296875,
+     "overclaim": 0.0703125,
+     "best_gain": 17.02475414429261
+    },
+    "old": {
+     "accept": 0.6328125,
+     "guarantee": 7.202930952645842,
+     "gain": 15.458016046838452,
+     "width": 6.70900236868503,
+     "failed": 0.0,
+     "missed": 0.13671875,
+     "overclaim": 0.0,
+     "best_gain": 17.02475414429261
+    }
+   },
+   {
+    "inactive": 0.71875,
+    "inconclusive": 0.2265625,
+    "dual_gap": 0.04614897649634486,
+    "radau": {
+     "accept": 0.0546875,
+     "guarantee": 0.26189265003215173,
+     "gain": 0.4959252509812352,
+     "width": 2.832449764496156,
+     "failed": 0.00390625,
+     "missed": 0.05078125,
+     "overclaim": 0.0078125,
+     "best_gain": 0.7348189274858565
+    },
+    "old": {
+     "accept": 0.0,
+     "guarantee": 0.0,
+     "gain": 0.0,
+     "width": 7.393051607418125,
+     "failed": 0.0,
+     "missed": 0.10546875,
+     "overclaim": 0.0,
+     "best_gain": 0.7348189274858565
+    }
+   }
+  ]
+ }
+}
