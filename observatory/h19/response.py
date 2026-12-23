@@ -104,6 +104,9 @@ def build(name,arm,data):
     if label=="Caustic":
         from .caustic import Caustic
         return Caustic(name,kind,data)
+    if label=="Shelter":
+        from .shelter import Shelter
+        return Shelter(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)

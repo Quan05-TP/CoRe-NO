@@ -91,7 +91,10 @@ def material(join,dest,reps=10000):
     ranking=T.competition(risks,primary,T.metadata(join),reps)
     trace=assess.propagation(join,reps)
     for name in ("lag","depth","phase","scale"):csvfile(dest/(name+".csv"),trace.pop(name))
-    if trace["scenarios"]:csvfile(dest/"scenarios.csv",trace.pop("scenarios"))
+    if trace["scenarios"]:
+        details=trace.pop("scenarios")
+        keys=list(dict.fromkeys(k for t in details for k in t))
+        csvfile(dest/"scenarios.csv",[{k:t.get(k,"")for k in keys}for t in details])
     csvfile(dest/"conditions.csv",conditions(join,risks,primary))
     write(dest/"propagation.json",trace)
     write(dest/"tournament.json",ranking)

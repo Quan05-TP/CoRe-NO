@@ -44,8 +44,10 @@ STAGES=("main","strict","reference")
 REGIMES=tuple(ARMS)
 DEV=NOMINEES+("Dual.Transfer","Dual.Free","Flow.Free","Flow.Joint","Transfer.Joint","Gate.Frozen",
     "Gate.Separate","Gate.Single","Arrival.Flat","Arrival.Separate","Arrival.Mixed","Dispatch.NoLaw","Synthesis.Uniform")
-NEW=("Response.","Match.","Arrival.","Gate.","Ray.","Meridian.","Passage.","Symbol.","Scenarios.","Fiber.")
-SWITCHES={"Fiber.Joint":("blind","only","static","exact","negate","invert","equal","mean","roll"),
+NEW=("Response.","Match.","Arrival.","Gate.","Ray.","Meridian.","Passage.","Symbol.","Scenarios.","Fiber.","Caustic.","Shelter.")
+SWITCHES={"Caustic.Joint":("static","independent","reverse","flat","separate","sharp","swap","constant","counter"),
+          "Shelter.Joint":("reverse","flat","mean","median","shrink","invert","fixed","all","noscale"),
+          "Fiber.Joint":("blind","only","static","exact","negate","invert","equal","mean","roll"),
           "Passage.Fixed":("sharp","reset","rigid","counter","flat","reverse","separate"),
           "Passage.Rigid":("sharp","reset","even","flat","reverse","separate"),
           "Ray.Joint":("off","flip","wrong","uniform","linear","reverse","flat"),

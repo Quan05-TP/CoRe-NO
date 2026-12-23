@@ -158,7 +158,7 @@ def main(dest):
 def subset():
     from . import matrix as B
     fixed=("Flow.Free","Flow.Joint","Dual.Transfer","Dual.Free","Passage.Fixed","Symbol.Joint",
-           "Scenarios.Joint","Fiber.Joint","Ray.Joint","Caustic.Joint","FNO","SHRED")
+           "Scenarios.Joint","Shelter.Joint","Fiber.Joint","Ray.Joint","Caustic.Joint","FNO","SHRED")
     return tuple(dict.fromkeys(B.NOMINEES+tuple(k for k in fixed if k in B.MAIN)))
 
 

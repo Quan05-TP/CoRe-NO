@@ -688,3 +688,53 @@ after retraining work better than learned probabilities on Layer and
 ordinary pressure. The architecture can exploit a fixed dispersion
 pattern without identifying input-dependent wave speeds. Retain
 the equality control in the prospective comparisons.
+
+
+## Can plausible trajectories explain the mistakes?
+
+[Scenarios](scenarios.py) assigns one probability to each of four
+complete trajectories across the entire missing field. Joint shares
+initial velocity between propagators. Free learns a different initial
+condition per path. A multivariate energy score supplements the main
+objective, and the deployed decision uses five iterations of a
+smoothed geometric median on the central patch. Attract drops the
+repulsion, Point drops the whole energy score and Mean replaces the
+median by the mean. [48 fits](scenarios_pilot.json) at 24 seconds.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Scenarios.Joint|10.98|21.54|1.48|-2.68|16.23|3.23|
+|Scenarios.Free|8.51|19.92|1.03|-4.66|15.47|5.38|
+|Scenarios.Mean|11.24|21.88|1.95|-2.92|15.55|2.99|
+|Scenarios.Equal|10.78|20.84|1.27|-3.97|15.62|1.29|
+|Scenarios.Point|10.85|22.31|1.81|-2.98|12.99|0.88|
+|Scenarios.Attract|12.13|22.35|1.66|-2.64|13.71|1.05|
+|Scenarios.Flat|10.67|19.62|0.86|-2.29|13.17|3.25|
+|Scenarios.Separate|10.64|20.81|1.88|-2.95|15.12|3.09|
+|Passage.Fixed|10.92|21.58|1.92|-1.46|13.61|1.61|
+|Symbol.Joint|10.16|22.14|2.06|-3.09|13.00|1.12|
+|Arrival.Fixed|11.61|21.85|2.04|-2.04|13.55|4.82|
+|Dual.Transfer|10.76|22.74|1.56|-1.73|16.58|2.97|
+
+The following table diagnoses Scenarios.Joint. The first correlation
+is between predicted dispersion and error divided by input standard
+deviation (both quantities normalized). The second is between estimated
+signal-to-dispersion and the indicator of improvement over Hold. The
+last three columns retain the top half by the indicated score and
+charge Hold error on all other cases. These are percent improvements
+over Hold on the **full** evaluation group, averaging both seeds.
+
+|Panel|Spread vs error|Decision vs success|Signal / spread|Amplitude only|Low spread|
+|---|---:|---:|---:|---:|---:|
+|Layer|.557|.035|7.32|8.39|5.11|
+|Gauss|.462|−.035|14.56|12.71|12.07|
+|Pressure|.548|.108|1.43|1.27|1.04|
+|Maze|.082|−.104|−2.09|−2.07|−1.10|
+|Ocean|.830|.386|16.06|14.29|12.29|
+|Heating|.277|−.114|2.13|1.95|.90|
+
+On Ocean, dispersion helps prioritize responses. On Maze it is nearly
+uncorrelated with error. The most probable single trajectory from
+Joint produces −8.85% on Maze and −1.23% on Ocean. Selecting the most
+probable trajectory does not capture the full decision problem. Keep
+both tied and unconstrained initial conditions as controls.

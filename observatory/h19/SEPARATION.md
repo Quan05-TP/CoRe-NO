@@ -116,3 +116,35 @@ forecast and along-ray diagnostics require no conic solver.
 python -Bm observatory.h19.separation bounds.json
 python -Bm unittest observatory.h19.tests_separation
 ~~~
+
+
+## Learned finite candidate fields
+
+[Shelter](shelter.py) estimates four possible trajectories $q_j$
+and masses $w_j$ by the [path distribution model](scenarios.py).
+A predictor of $\alpha(x)\in[.10,.90]$ determines how much mass an
+adversary can place on one trajectory. Let $\mu=\sum_j w_j q_j$ on the
+16 central sites. Use the convex hull of the four vertices
+$(1-\alpha)\mu+\alpha q_j$. All hidden positions share the same
+trajectory weights and final scaling. This ties the choice of field
+direction to one decision across the patch.
+
+Use five Frank–Wolfe steps with exact line search on the 4 × 4 Gram
+matrix. Stop gradients through the five optimizing weights, allowing
+gradients through the four predicted fields, initial probabilities
+and contamination. Rescale the approximate solution to maximize
+worst improvement on its own ray. By the along-ray argument above
+this last step alone gives nonnegative worst gain on this estimated
+hull, including for a suboptimal optimizer. This computational
+property makes no assertion about membership of the actual response.
+
+Test that distinction on simulated and public data. Record the gain
+lower bound on the estimated hull and the realized gain on each
+signed response. A smaller realized value disproves membership of
+the response in this hull up to numerical tolerance. A larger value
+does not establish membership. The violation frequency is a lower
+bound on how often the set fails, conditional on exact computation.
+Use the same action and readings in this comparison. A separate
+control uses the posterior mean direction followed by the identical
+scale correction. Other controls keep the contamination fixed, use
+the entire hull, or use the mean directly.

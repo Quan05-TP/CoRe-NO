@@ -124,12 +124,15 @@ def field(root,key,trained,raw,arm):
     y=x.reshape(-1,5,10,10)[:,-1,3:7,3:7].reshape(-1,16)
     np.testing.assert_allclose(y,raw,rtol=.0005,atol=.00006)
     expected={"hidden"}
-    if arm=="Flow.Joint" or arm.startswith(("Scenarios.","Fiber.")):
-        J=4 if arm.startswith("Scenarios.") else 3
+    if arm=="Flow.Joint" or arm.startswith(("Scenarios.","Fiber.","Shelter.")):
+        J=4 if arm.startswith(("Scenarios.","Shelter.")) else 3
         if d["paths"].shape!=(n,J,16)or d["weights"].shape!=(n,J):raise ValueError("hypotheses")
         if d["weights"].min()<0:raise ValueError("negative posterior")
         np.testing.assert_allclose(d["weights"].sum(1),1.,atol=.00001)
         expected.update(["weights","paths"])
+    if arm.startswith("Shelter."):
+        if d["support"].shape!=(n,1):raise ValueError("bad hull support")
+        expected.add("support")
     if arm=="Ray.Joint":
         if d["fit"].shape!=(n,3):raise ValueError("residual")
         pre,post,flag=d["fit"].T

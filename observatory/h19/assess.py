@@ -175,7 +175,7 @@ def changes(a,ix,p,y):
     m=shell()
     areas={"deep":m>=4,"near":m==1,"all":m>=1}
     output={}
-    for label in sorted(set(a)-{"hidden","fit","weights","paths"}):
+    for label in sorted(set(a)-{"hidden","fit","weights","paths","support"}):
         if label not in a:continue
         alt=a[label][:,ix].reshape(p.shape)
         sample={}
@@ -219,12 +219,14 @@ def propagation(join,reps=10000):
             mid=p[:,:,-1,3:7,3:7].reshape(8,len(ix),16)
             if arm=="Flow.Joint":
                 parts[panel]=branches({k:v[:,ix]for k,v in a.items()},join["response"][ix],mid)
-            if arm.startswith(("Scenarios.","Fiber.")):
+            if arm.startswith(("Scenarios.","Fiber.","Shelter.")):
                 # Select only the observations the common policy purchased.
                 # Thresholds in this table are batch ranks within a panel.
                 for j,s in enumerate(B.SEEDS):
                     summary=diagnose.comparison(a["paths"][j,ix],a["weights"][j,ix],mid[j],
                                                 join["response"][ix],obs[j,ix])
+                    if arm.startswith("Shelter."):
+                        summary.update(diagnose.empirical(mid[j],join["response"][ix],a["support"][j,ix]))
                     forecasts.append(dict(panel=panel,model=arm,seed=s,**summary))
             for l in (1,2,3,4,5,0):
                 mask=shell_map==l if l else shell_map>=4

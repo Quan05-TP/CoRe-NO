@@ -63,4 +63,18 @@ def explore(model,x,y):
                         mean_correlation=correlation((a-q).cpu().numpy(),-err.cpu().numpy()))
         paths,w=model.observed(z)
         def cpu(t):return t.cpu().numpy().astype("f8")
-        return comparison(*map(cpu,(paths*s[:,None],w,p,y,x)))
+        result=comparison(*map(cpu,(paths*s[:,None],w,p,y,x)))
+        if hasattr(model,"support"):
+            result.update(empirical(cpu(p),cpu(y),cpu(model.support(z)*s.square())))
+        return result
+
+
+def empirical(a,y,margin):
+    gain=(a*(2.*y-a)).mean(-1)
+    bound=margin.reshape(gain.shape)
+    base=max(1.e-20,float((y*y).mean()))
+    return dict(hull_mean=float(bound.mean()/base),hull_actual=float(gain.mean()/base),
+                hull_miss=float((gain<bound-1.e-8*base).mean()),
+                hull_active=float((bound>1.e-8*base).mean()),
+                hull_negative=float((bound< -1.e-8*base).mean()),
+                hull_rank=correlation(gain,bound))
