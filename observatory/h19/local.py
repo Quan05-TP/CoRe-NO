@@ -1,0 +1,87 @@
+"""Local development only. No evaluation answers, no H17 or H18 test labels."""
+import time,json,sys
+from pathlib import Path
+import numpy as np
+import torch
+from ..h15 import fit
+from ..h18 import losses,optim,bench
+from . import archive,pilot,stock
+
+
+def mini(root,name,device="cuda",mode="both"):
+    out=dict(fit=[],dev=[],design=[],cal=[],aux={})
+    for i,src in enumerate(stock.sources(mode)):
+        if src in stock.ORIGINAL:
+            fs=[root/"bench"/src/f"{j}.npz"for j in range(0,20480,4096)]
+        else:
+            # A full view and every adjacent/sibling view remain together.
+            bank="rk_trial" if src=="plumes"else "cpu_trial"
+            batches=2 if src=="plumes"else 4
+            fs=[root/bank/src/f"s{j:02d}.{k:04d}.npz"for k in range(batches)for j in (0,2,4,7)]
+        parts=[]
+        for f in fs:
+            with np.load(f)as d:
+                n=len(d[name])
+                arrays=[d[name],d["y"]]
+                if src in stock.META:
+                    stock.check(d,src,int(f.name[1:3]),int(f.name[4:8]))
+                    arrays.append(d["hidden"].reshape(n,500))
+                parts.append(np.column_stack(arrays))
+        q=torch.as_tensor(np.vstack(parts),device=device)
+        if not torch.isfinite(q).all():raise ValueError(src)
+        total=len(q)
+        n=len(parts[0]) if src in stock.META else 1024
+        for key,t in zip(("fit","dev","cal","design"),q.split((total-3*n,n,n,n))):
+            out[key].append((t[:,:75].contiguous(),t[:,75:91].contiguous()))
+            if key=="fit" and src in stock.META:out["aux"][i]=t[:,91:].contiguous()
+    return out
+
+
+def model(name,arm,data):
+    if arm.startswith(("Spectral.","Response.","Match.","Arrival.","Gate.","Exchange.")):
+        from . import response
+        return response.build(name,arm,data)
+    return pilot.make(name,arm,data)
+
+def dense(arm):
+    return arm.startswith(("Spectral.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
+
+
+def train(d,name,arm,secs,seed,batch=360):
+    fit.seedall(seed)
+    torch.cuda.empty_cache()
+    start=time.monotonic()
+    label,_,method=arm.partition("+")
+    m=model(name,label,d).cuda()
+    has=dense(label)
+    paired=len(d["aux"])
+    n=paired*batch//len(d["fit"])if has else 0
+    rows=losses.dense_rows(d,paired) if n else d["fit"]
+    def objective(model,z,y):return losses.learn(model,z,y,n,n,method or "Consistency")
+    rec,_,early=optim.train(m,rows,d["dev"],seed,arm,cap=secs,base=fit.elapsed(start),limit=250000,
+                        batch=batch,formal=True,fixed_steps=512,anneal=True,warm_lr=.00135,
+                        npaired=paired,objective=objective if n else None)
+    return m,rec,early
+
+
+def run(root,secs,seeds,arms,plans=stock.PLANS,mode="both"):
+    torch.set_num_threads(1)
+    with torch.cuda.stream(torch.cuda.Stream()):
+        for name in plans:
+            d=mini(root,name,mode=mode)
+            dev=archive.load(root,name)
+            for seed in seeds:
+                for arm in arms:
+                    m,rec,early=train(d,name,arm,secs,seed)
+                    result={k:pilot.score(m,*v)for k,v in dev.items()}
+                    if early is None:raise ValueError("no common checkpoint")
+                    m.load_state_dict(early,strict=True)
+                    checkpoints={k:bench.alignment.quality(m,*v)for k,v in dev.items()}
+                    selected=min(rec["checks"],key=lambda row:row[2])
+                    print(json.dumps(dict(plan=name,mode=mode,seed=seed,model=arm,panels=result,
+                        dev=rec["dev"],chosen=rec["chosen"],steps=rec["steps"],early=checkpoints,
+                        new=selected[3][-6:],cost=rec["funding"])),flush=True)
+                    del m,early
+            del d
+if __name__=="__main__":
+    run(Path(sys.argv[1]),float(sys.argv[2]),tuple(map(int,sys.argv[3].split(","))),sys.argv[5:],mode=sys.argv[4])

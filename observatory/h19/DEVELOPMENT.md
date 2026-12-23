@@ -42,3 +42,33 @@ different wavelengths can be disabled separately. The positive real
 arm has no learned phase rotation or independent source. Flat and
 reverse arms change the forecast coordinate. Only a comparison with
 equally trained controls can establish whether these restrictions help.
+
+
+## Direct phasor restriction
+
+[Two seeds, 21 seconds per fit, 48 trials](cone_pilot.json) on the same
+reduced H18 sources and development layouts. Positive and Strict disallow
+a learned residual carrier. Only Positive locks the quadrature angle.
+The center columns use signed increments and report gain over persistence.
+
+| Arm | Ordinary | Maze | Oceananigans | Forced |
+|---|---:|---:|---:|---:|
+| Cone.Joint | 5.60 | −1.23 | 17.05 | 13.49 |
+| Cone.Free | 5.99 | −1.12 | 16.46 | 10.59 |
+| Cone.Strict | 5.38 | −0.67 | 13.44 | 12.52 |
+| Cone.Real | 6.11 | −1.26 | 17.20 | 12.72 |
+| Cone.Same | 6.01 | −1.03 | 16.32 | 15.59 |
+| Cone.Positive | −0.03 | −0.12 | 1.66 | 0.02 |
+| Cone.Flat | 3.26 | −1.18 | 17.84 | 7.32 |
+| Cone.Reverse | 4.87 | −1.44 | 17.91 | 12.29 |
+| Cone.Static | 4.92 | −1.42 | 18.08 | 12.92 |
+| Dual.Free | 7.07 | −1.91 | 15.28 | 15.81 |
+| Dual.Transfer | 7.28 | −0.78 | 18.97 | 13.73 |
+| Opening.Kinetic | 7.50 | −1.34 | 21.29 | 10.96 |
+
+Flat reduces ordinary and forced gain. Yet the constrained model loses
+to an older arm, and disabling wavelength exchange helps on forced flow.
+On Oceananigans a frozen clock improves mean gain in this screen. That
+is weak evidence for the claimed transport mechanism. These trials
+motivate measuring the *additional* recoverable response between origins
+and testing paired identification with a scalar budget.
