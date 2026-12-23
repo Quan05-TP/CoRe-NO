@@ -38,7 +38,7 @@ def check(d,src,slot,i,mix=True):
     dt=float(d["cadence"])
     if src=="rolls" and mix and plates.stationary(slot,i):
         from . import pulse
-        n=pulse.check(d,slot,i,True)
+        n=pulse.check(d,slot,i,True,mixed=True)
     elif src=="rolls":
         n,s,_,half,_,gap=plates.settings(slot,i)
         if (str(d["schema"]),int(d["half"]),dt)!=(plates.schema(slot,i),half,gap/s):

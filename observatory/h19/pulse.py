@@ -14,10 +14,15 @@ from . import pairs
 BASE=19423000
 
 
-def cadence(slot,i,jitter=True):
+def cadence(slot,i,jitter=True,mixed=False):
     # Partition-neutral clock. The first twelve intervals are uniform.
     # Subsequent perturbations are shared by the batch.
-    nx,nz,stride,filt=heated.schedule(slot+i//8)
+    # The stationary branch of the mixed prior is selected with
+    # (slot+i//8)%4<2. Reusing this index would skip two grids.
+    # Preserve the sessions used by swap.py under their original clock.
+    family=slot+i//8
+    if mixed:family+=2*((i//16+i//8)%2)
+    nx,nz,stride,filt=heated.schedule(family)
     seed=BASE+8*i+slot
     rng=np.random.default_rng(seed)
     j=(.0,.08,.12,.17,.05,.14,.25,.2)[(slot+3*i)%8]if jitter else 0.
@@ -36,8 +41,8 @@ def episode(box,grid,step):
     return pairs.pair(frames)
 
 
-def check(d,slot,i,regular=False):
-    nx,nz,stride,filt,grid=cadence(slot,i,not regular)
+def check(d,slot,i,regular=False,mixed=False):
+    nx,nz,stride,filt,grid=cadence(slot,i,not regular,mixed)
     if (str(d["schema"]),float(d["cadence"]),int(d["n"]),int(d["nx"]))!=(
         "pulse",1./stride,nz,nx) or not np.array_equal(d["schedule"],grid):
         raise ValueError("thermal pulse metadata")
@@ -59,10 +64,10 @@ def simulate(root,slot,count=48,bs=256,key="pulse",regular=False,selected=None):
             if selected is not None and not selected(slot,i):continue
             file=dest/f"s{slot:02d}.{i:04d}.npz"
             if file.exists():
-                with np.load(file)as d:check(d,slot,i,regular)
+                with np.load(file)as d:check(d,slot,i,regular,key=="rolls")
                 continue
             seed=BASE+8*i+slot
-            nx,nz,stride,filt,grid=cadence(slot,i,not regular)
+            nx,nz,stride,filt,grid=cadence(slot,i,not regular,key=="rolls")
             raw=heated.Domain(bs,nx,nz,seed,dt=.5/stride,filter_strength=filt)
             def advance():box.state.copy_(box.step(box.step(box.state)))
             if lock!=(nx,nz,stride,filt):

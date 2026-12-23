@@ -128,3 +128,8 @@ the 0.70 policy thresholds probability of success for the original
 coefficient. It is distinct from a claim of success on all possible
 outcomes. No auxiliary predictions or interval endpoints participate
 in the primary tournament.
+
+
+The [last reading experiment](LAST_READING.md) uses independent
+74-scalar histories. It asks whether an exterior measurement can
+resolve compatible trajectories when the propagation law is unknown.
