@@ -41,7 +41,8 @@ def sample(size,start,m,generator):
 def build(fit,mode,tag,h,k,depth):
     pairs=[(x,y[:,:16])for x,y in fit]
     from . import projected
-    from . import movement,schur
+    from . import movement,schur,beacon
+    if tag in beacon.RULES:return beacon.Model(mode,pairs,tag,h,k,depth)
     if tag in schur.OPTIONS:return schur.Resolve(mode,pairs,tag,h,k,depth)
     if tag in movement.OPTIONS:return movement.Movement(mode,pairs,tag,h,k,depth)
     if tag in projected.OPTIONS:return projected.Project(mode,pairs,tag,h,k,depth)
@@ -54,7 +55,8 @@ def build(fit,mode,tag,h,k,depth):
 
 def objective(m,z,y,weight):
     from . import projected
-    from . import movement,schur
+    from . import movement,schur,beacon
+    if isinstance(m,beacon.Model):return beacon.objective(m,z,y,len(z),weight)
     if isinstance(m,schur.Resolve):return schur.objective(m,z,y,len(z),weight)
     if isinstance(m,movement.Movement):return movement.objective(m,z,y,len(z),weight)
     if isinstance(m,projected.Project):return projected.objective(m,z,y,len(z),weight)

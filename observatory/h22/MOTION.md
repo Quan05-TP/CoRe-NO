@@ -79,3 +79,34 @@ python -Bm observatory.h22.screen BLOCKS SIM c.jsonl Thermal1Now 4 12,12,96,48 3
 python -Bm observatory.h22.widen BLOCKS SIM match.jsonl Thermal1Now 12,12,96,48 3072 Flow,Moving,Units,Hybrid,Direct,Affine,Fused,Arrival 702179 96 112 24 3
 python -Bm observatory.h22.widen BLOCKS SIM d.jsonl Thermal1Now 12,12,96,48 3584 Flow,Moving,Units,Hybrid,Direct,Affine,Fused,Arrival 702179 96 112 24 3
 ~~~
+
+### Historical development, one seed
+
+[Short](resolve22short.json) and [long](resolve22long.json) fits use
+the same eight sources and 3,072-update schedule as the table above.
+FalseBlocks changes the training partition in the normal equations.
+Marginal replaces the four maps by equal quarters of their sum.
+NoTargets suppresses the estimated central effects and their magnitudes
+while retaining the exterior contrasts. NoReturn suppresses feeding the
+exterior component estimates into the orientation features.
+
+|Layout|Method|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---|---:|---:|---:|---:|---:|---:|
+|Long|Resolve|11.87|19.65|−4.82|−5.81|−3.44|6.34|
+|Long|FalseBlocks|13.11|19.93|−4.23|−4.80|−2.69|4.92|
+|Long|NoTargets|13.79|19.32|−4.20|−4.83|−2.69|6.27|
+|Long|Hybrid|12.04|20.14|−1.41|−2.22|1.04|9.42|
+|Short|Resolve|7.78|15.63|−1.55|−4.12|−3.59|5.00|
+|Short|FalseBlocks|8.89|16.34|−1.57|−3.13|−1.20|10.63|
+|Short|NoTargets|8.84|15.49|−1.65|−3.40|−1.23|13.94|
+|Short|NoReturn|9.57|15.39|−2.13|−2.43|−0.82|7.91|
+
+The two shuffled fits have higher Layer and Gauss gains on both arrays.
+This test fails to support the hypothesis that access to this decomposition
+produces more accurate single-cell forecasts. It does not show that the
+decomposition fails to predict its own components.
+
+~~~sh
+python -Bm observatory.h22.widen BLOCKS SIM short.jsonl Thermal1Now 12,12,96,48 3072 Resolve,FalseBlocks,Marginal,NoTargets,NoReturn,ResolveRate,Chronos,Duo,Residual 702179 96 112 24 3
+python -Bm observatory.h22.widen BLOCKS SIM long.jsonl Twelve 12,12,96,48 3072 Flow,Direct,Resolve,FalseBlocks,NoTargets,NoReturn,Marginal,Hybrid 702179 96 112 24 3
+~~~
