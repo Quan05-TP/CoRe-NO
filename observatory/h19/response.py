@@ -89,6 +89,9 @@ def build(name,arm,data):
     if label=="Meridian":
         from .meridian import Meridian
         return Meridian(name,kind,data)
+    if label=="Ray":
+        from .ray import Ray
+        return Ray(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)

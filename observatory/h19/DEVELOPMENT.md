@@ -493,3 +493,37 @@ moving prior and also include some uniformly timed stationary forcing
 in the main source set at fixed window count. Check both the presence
 and absence of the entire source expansion. The mixed-source estimates
 alone cannot identify the effect of varying a single training condition.
+
+
+## Does the arrival strength depend on receiver location?
+
+[Partition](partition.py) supplies an orientation weight that varies
+across receivers and propagation depths. It enforces a partition of
+unity at each target point. Scores depend on the measured scales,
+the existing state, or both. The [44 runs](partition_pilot.json)
+use the same two-seed development protocol and original moving drive.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Partition.Fixed|12.55|21.69|1.75|-1.46|16.22|4.57|
+|Partition.Joint|12.26|21.31|1.67|-0.99|15.03|2.70|
+|Partition.NoRead|12.44|23.11|2.09|-1.47|16.86|4.78|
+|Partition.Read|12.58|23.02|2.24|-1.61|16.56|3.83|
+|Partition.Tied|11.88|22.42|2.19|-1.72|14.63|3.94|
+|Partition.Sym|12.31|22.81|2.14|-1.81|15.77|3.44|
+|Partition.Uniform|12.11|22.73|2.16|-1.32|17.03|2.32|
+|Section.Joint|11.12|22.88|2.25|-1.49|15.70|2.61|
+|Arrival.Fixed|11.78|21.53|2.15|-1.55|17.25|3.64|
+|Dual.Transfer|11.14|20.55|1.80|-1.44|15.89|1.86|
+|Flow.Free|10.06|17.75|1.48|-4.60|15.62|-0.12|
+
+In the fixed-rate full fit, setting the propagation distance to zero at
+evaluation turns +12.55/+21.69 into −15.52/−25.36 on the two wave panels.
+Reversing distance gives +11.14/+18.44. Flattening the orientation weights
+leaves +12.45/+21.67, and removing the basis rotation leaves +11.61/+18.39.
+In the adaptive fit the two short-plan panels score +15.03/+2.70, changing
+to +15.12/+2.82 under a uniform readout and −12.67/+0.47 under reversal.
+Interventions can make a fitted model inconsistent with its encoder.
+Retraining without varying orientation weights is competitive. The
+dependence on depth is strong within these fits. These probes offer
+little evidence for the new readout.
