@@ -34,7 +34,10 @@ def episode(box,seed,half,steps,warm,gap,step):
             for _ in range(gap):step()
     return pairs.pair(frames)
 
-def simulate(root,slot,count=NSTEPS,bs=BATCH):
+def stationary(slot,i):
+    return schema(slot,i)=="forced" and (slot//4+i)%2==0
+
+def simulate(root,slot,count=NSTEPS,bs=BATCH,mix=False):
     dest=root/"rolls"
     dest.mkdir(exist_ok=True,parents=True)
     torch.set_num_threads(1)
@@ -45,7 +48,7 @@ def simulate(root,slot,count=NSTEPS,bs=BATCH):
         init=None
         for i in range(count):
             f=dest/f"s{slot:02d}.{i:04d}.npz"
-            if f.exists():continue
+            if (mix and stationary(slot,i))or f.exists():continue
             seed=BASE+8*i+slot
             key=schema(slot,i)
             n,steps,aspect,half,warm,gap=settings(slot,i)
@@ -75,5 +78,8 @@ def simulate(root,slot,count=NSTEPS,bs=BATCH):
             cavity.save(out,f,n=n,seed=seed,wall=w,cadence=gap/steps,params=params,half=half,schema=key)
             if i%4==0 or i==count-1:
                 print(slot,i,seed,n,round(time.monotonic()-t,1),float(out["y"].std()),flush=True)
+    if mix:
+        from . import pulse
+        pulse.simulate(root,slot,count,bs,"rolls",True,stationary)
     print("ROLLS COMPLETE",slot,flush=True)
-if __name__=="__main__":simulate(Path(sys.argv[1]),*map(int,sys.argv[2:]))
+if __name__=="__main__":simulate(Path(sys.argv[1]),*map(int,sys.argv[2:]),mix=True)

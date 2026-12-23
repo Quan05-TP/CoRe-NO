@@ -30,7 +30,7 @@ def mini(root,name,device="cuda",mode="both",replacement=None):
                     if f.parent.name in ("pulse","pulse_regular"):
                         from . import pulse
                         pulse.check(d,sj,bk,f.parent.name=="pulse_regular")
-                    else:stock.check(d,src,sj,bk)
+                    else:stock.check(d,src,sj,bk,mix=False)
                     arrays.append(d["hidden"].reshape(n,500))
                 parts.append(np.column_stack(arrays))
         q=torch.as_tensor(np.vstack(parts),device=device)

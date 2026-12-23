@@ -33,10 +33,13 @@ def source_root(root,old,src):
     if src not in ALL:raise ValueError(src)
     return root
 
-def check(d,src,slot,i):
+def check(d,src,slot,i,mix=True):
     grid=int(d["n"])
     dt=float(d["cadence"])
-    if src=="rolls":
+    if src=="rolls" and mix and plates.stationary(slot,i):
+        from . import pulse
+        n=pulse.check(d,slot,i,True)
+    elif src=="rolls":
         n,s,_,half,_,gap=plates.settings(slot,i)
         if (str(d["schema"]),int(d["half"]),dt)!=(plates.schema(slot,i),half,gap/s):
             raise ValueError("thermal metadata")
@@ -73,7 +76,11 @@ def extra(root,src):
         for slot in range(8):
             f=root/src/f"s{slot:02d}.{i:04d}.npz"
             with np.load(f)as d:
-                if int(d["seed"])!=base+8*i+slot:raise ValueError("seed")
+                origin=base
+                if src=="rolls"and plates.stationary(slot,i):
+                    from . import pulse
+                    origin=pulse.BASE
+                if int(d["seed"])!=origin+8*i+slot:raise ValueError("seed")
                 grid=check(d,src,slot,i)
                 a=(i*8+slot)*bs
                 rows=slice(a,a+bs)
@@ -88,7 +95,8 @@ def extra(root,src):
                 hidden[rows]=h.reshape(bs,500)
                 y[rows,:16]=d["y"]
                 y[rows,16:]=[i%16,i,slot]
-                param.append(np.column_stack([d["params"],np.broadcast_to([grid,float(d["cadence"])],(bs,2))]))
+                cadence=float(d["cadence"])*float(d["schedule"][0])if "schedule"in d else float(d["cadence"])
+                param.append(np.column_stack([d["params"],np.broadcast_to([grid,cadence],(bs,2))]))
                 if not np.array_equal(d["params"][::2],d["params"][1::2]):raise ValueError("mismatched parameters")
                 if src=="plumes"and np.diff(d["params"].reshape(-1,2*plumes.VIEWS,3),axis=1).any():
                     raise ValueError("mixed volumes")

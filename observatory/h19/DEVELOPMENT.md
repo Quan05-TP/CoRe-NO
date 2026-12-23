@@ -449,3 +449,47 @@ not required for these two averages. The older Arrival.Fixed remains
 a strong pressure model. The largest heating gain is from Arrival.Joint.
 The numerical [counterexamples](INTERVALS.md) illustrate how a trace
 can be consistent with sharply different future changes.
+
+
+## Separating wall variation from sampling irregularity
+
+[60 fits](swap_pilot.json), 24 seconds each with a 512-step snapshot.
+The [experiment](swap.py) replaces both local groups of moving-drive
+simulations by two versions of a stationary drive [simulator](pulse.py)
+with exactly the same parameters per initial condition between versions,
+grid and filter. The second version perturbs the intervals after frame
+11. One of eight batches has zero jitter by construction. We verified
+equality of the sampled wall parameters for every pair across the two
+versions. The moving-drive comparison changes resolution, distribution
+and alignment of the initial time as well. Every reader sees just the
+75 measurements. All counts are held constant.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Arrival.Fixed/moving|11.79|23.68|2.07|-1.95|14.40|3.76|
+|Arrival.Fixed/pulse_regular|12.33|22.09|1.81|-1.75|13.99|4.53|
+|Arrival.Fixed/pulse|11.70|22.85|2.08|-1.76|17.46|3.27|
+|Arrival.Joint/moving|12.20|23.02|1.83|-1.59|14.44|3.54|
+|Arrival.Joint/pulse_regular|11.09|22.03|1.71|-1.49|12.89|5.06|
+|Arrival.Joint/pulse|11.94|21.76|1.67|-1.37|16.55|2.99|
+|Section.Joint/moving|12.32|23.31|2.09|-1.86|14.72|3.64|
+|Section.Joint/pulse_regular|11.93|22.61|1.96|-1.58|13.36|3.70|
+|Section.Joint/pulse|12.37|22.12|1.84|-1.73|13.41|4.59|
+|Dual.Transfer/moving|10.45|22.62|2.31|-1.57|16.26|2.36|
+|Dual.Transfer/pulse_regular|10.86|21.56|1.90|-1.61|14.49|4.80|
+|Dual.Transfer/pulse|11.50|21.43|1.98|-1.49|15.54|2.70|
+|Flow.Free/moving|10.27|19.97|1.31|-4.60|14.31|1.60|
+|Flow.Free/pulse_regular|8.93|20.92|1.19|-3.37|13.12|3.44|
+|Flow.Free/pulse|9.65|18.20|1.05|-3.67|11.70|3.02|
+
+Short-plan Heating mean gains are 2.98% for the original, 4.30% on
+replacement by regular intervals and 3.31% on replacement by irregular
+intervals. The corresponding Ocean figures are 14.83, 13.57 and 14.93%.
+The fixed-update Heating figures average −0.14%, −0.11% and −0.005%.
+The preliminary effect is marginal, conditional on the model, and
+sensitive to how much training each model can afford. Whole-bank
+changes to the timing law are poorly supported by this trial. Use the
+moving prior and also include some uniformly timed stationary forcing
+in the main source set at fixed window count. Check both the presence
+and absence of the entire source expansion. The mixed-source estimates
+alone cannot identify the effect of varying a single training condition.

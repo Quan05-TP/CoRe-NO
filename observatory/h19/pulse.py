@@ -85,6 +85,7 @@ def simulate(root,slot,count=48,bs=256,key="pulse",regular=False,selected=None):
             if w>=.0001 or not torch.isfinite(box.state).all()or box.frame(box.state).abs().max()>3:
                 raise ValueError(("unstable",seed,w))
             p=raw.truth.repeat_interleave(2,0).cpu().numpy()
+            if key=="rolls":p=p[:,[0,1,4]]
             cavity.save(d,file,n=nz,nx=nx,seed=seed,wall=w,params=p,half=0,
                          cadence=1./stride,schedule=grid,schema="pulse")
             if i%4==0 or count<=8:print(slot,i,seed,nz,round(time.monotonic()-start,2),flush=True)
