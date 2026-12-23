@@ -133,3 +133,58 @@ interpretation of the auxiliary loss as the cause of progress is
 unsupported. The next [timed screen](timed.py) uses [a dictionary
 shared across the batch](carrier.py) and a within-source permutation.
 It scores the depth and cross-scale products directly.
+
+
+## Time-matched exploratory reruns
+
+Use 64 seconds per fit on one laptop RTX 4060 including model
+creation, graph preparation, validation and data copies. Last
+reached step can be just over 64 s, but only checks completed
+inside the limit can be selected. Each batch has 288 rows.
+Two development seeds (704731 and 899443) run the 16 methods
+in opposite order. Keep all [individual results](timed.json).
+The first six scores average percentage improvements in mean
+per-case endpoint RMSE across both seeds and six layouts. A
+final pair of columns uses a different metric, percentage
+reductions in **squared** error of normalized phase products
+on the long layout, averaged over the two historical wave
+media. P is the product of the first factor only. Q uses
+all supervised factors. The last two columns measure low
+to high (LH) and high to low (HL) temporal products, from
+the last observed interval to the second future interval
+on the 40 historical forced heating cases. All references
+are zero. Clock units here are saved frames.
+
+|Arm|Steps|Chosen|Layer|Gauss|Pressure|Maze|Ocean|Heating|P 1→5|Q 1→5|LH|HL|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Full-pace-coherent|8144.00|5120.00|10.32|19.24|0.61|-1.08|18.69|5.54|7.09|17.61|3.39|1.63|
+|First-pace-direct|11224.00|5824.00|10.85|20.39|0.74|-1.26|18.57|5.16|8.39|8.39|-8.85|-43.79|
+|Full-pace-direct|8800.00|4736.00|11.00|20.09|0.77|-1.16|19.93|4.66|11.19|17.62|6.00|5.86|
+|First-pace-coherent|10528.00|8512.00|11.57|19.31|0.84|-1.45|19.94|5.63|9.33|9.33|-13.86|-32.01|
+|Point-pace-coherent|9608.00|7488.00|11.31|21.03|0.85|-1.46|18.70|6.30|10.06|10.06|9.73|-2.75|
+|Shuffle-pace-coherent|7984.00|6016.00|11.63|20.05|0.79|-1.18|18.82|6.04|10.77|5.37|4.03|-0.12|
+|Full-pace-fixed|7984.00|6464.00|12.30|21.52|0.96|-1.16|19.09|4.51|10.43|17.57|6.57|8.01|
+|Full-pace-noscale|7992.00|5440.00|10.75|19.87|0.72|-1.09|19.78|4.38|10.55|16.11|2.69|6.45|
+|Full-pace-reset|8016.00|5504.00|9.29|19.59|0.67|-1.02|19.35|3.39|6.19|13.24|5.51|5.26|
+|Full-pace-static|8008.00|5120.00|10.59|19.90|0.66|-1.24|19.40|3.82|3.69|2.20|-5.37|-8.55|
+|Full-pace-flat|8048.00|6080.00|10.10|18.62|0.41|-0.88|18.12|4.51|-11.70|-9.98|3.17|5.99|
+|Full-pace-sharp|8160.00|5568.00|10.84|19.85|0.72|-1.13|18.67|4.18|7.80|14.31|2.18|6.42|
+|Full-pace-separate|8168.00|5504.00|10.78|19.57|0.80|-1.01|18.79|3.98|8.95|17.10|3.25|3.46|
+|Full-equal-coherent|8168.00|5440.00|11.04|19.57|0.62|-1.00|18.47|5.30|5.86|14.38|4.14|7.03|
+|Full-pace-phase|2752.00|2496.00|10.54|20.42|0.56|-0.68|18.68|1.97|12.74|11.64|1.22|2.12|
+|First-pace-phase|5072.00|4416.00|11.39|20.97|0.63|-0.97|19.80|3.43|11.73|11.73|-6.02|-11.50|
+
+
+Shuffle now moves the products **only within a simulation source**.
+Full recovers the depth statistic more accurately than Shuffle but loses
+five of six mean endpoint comparisons. The signed first factor in Full
+does worse on the same depth measurement than the signed factor in
+Shuffle. The other two factors rescue estimates of the second moment.
+A direct decoder with these labels matches Full on the depth statistic.
+Removing longitudinal phase (flat, which also fixes the scale frame)
+damages the depth statistic. Freezing scale rotation alone (fixed)
+improves both wave endpoints. Every variant remains worse than a
+zero increment on Maze. Two seeds and 40 old forced cases cannot
+support a population claim. These fits use a mixture of arrays and a
+different optimizer from the [fixed-layout replication](../h21/PROTOCOL.md).
+No finding here changes its nomination rule.
