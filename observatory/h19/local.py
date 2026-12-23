@@ -57,10 +57,16 @@ def train(d,name,arm,secs,seed,batch=360):
     paired=len(d["aux"])
     n=paired*batch//len(d["fit"])if has else 0
     rows=losses.dense_rows(d,paired) if n else d["fit"]
-    def objective(model,z,y):return losses.learn(model,z,y,n,n,method or "Consistency")
+    weighted=method in ("Tangent","Strong","Scale")
+    if weighted:
+        from . import units
+        rows=units.attach(rows,units.precondition(m,d["fit"],method))
+        def objective(model,z,y):return units.objective(model,z,y,n,n)
+    else:
+        def objective(model,z,y):return losses.learn(model,z,y,n,n,method or "Consistency")
     rec,_,early=optim.train(m,rows,d["dev"],seed,arm,cap=secs,base=fit.elapsed(start),limit=250000,
                         batch=batch,formal=True,fixed_steps=512,anneal=True,warm_lr=.00135,
-                        npaired=paired,objective=objective if n else None)
+                        npaired=paired,objective=objective if n or weighted else None)
     return m,rec,early
 
 

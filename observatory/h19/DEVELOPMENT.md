@@ -105,3 +105,32 @@ the historical maze panel. A second test uses a soft posterior over
 multiple precision maps estimated on rate-stratified traces. A third
 asks whether coupling the temporal frequency to the signed phase
 delay with distance and allowing a return path helps.
+
+
+## Is the displacement loss neglecting slow changes?
+
+For a normalized target d and prediction p the trajectory contribution
+is RMS(p−d) / (0.25 + RMS(d)). At p = 0 its value depends on signal
+energy. Away from the floor, the derivative norm with respect to p
+is 1 / [4(0.25 + RMS(d))]. A small value does not imply negligible
+gradients. We therefore measured the norm at the model parameters in
+[a pretraining check](explain_loss.py). Each source contributes the
+same sample count, using a common initialization. One random 256-row
+subset per family, seed 29153, and endpoint term alone.
+
+|Reader|Long bumps|Long plumes|Short bumps|Short plumes|
+|---|---:|---:|---:|---:|
+|Flow.Joint|2.211|.043|.273|.014|
+|Flow.Free|2.510|.065|.365|.041|
+|Match.Joint|2.501|.060|.386|.029|
+|Arrival.Joint|1.218|.062|.351|.059|
+
+[All 96 measurements](magnitude.json). The nonsymmetric pressure
+initializations can create a common gradient across acoustic samples.
+These are norms of minibatch averages at initialization. They cannot
+establish causal suppression of another source. To test that mechanism
+we include a timed [preconditioner](units.py). Estimate inverse powers
+of gradient strength with a deterministic training subset per source,
+clip and normalize across sources. The cost precedes the optimizer
+inside the budget. An independent check verifies that unit weights
+recover the original objective, including the paired-window penalty.
