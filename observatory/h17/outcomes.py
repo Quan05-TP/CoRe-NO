@@ -21,8 +21,12 @@ def load(root,replay,pin):
     if (m["prior"],m["unique_pressure"],m["runs"],m["windows"])!=(1424,600,22,22):
         raise ValueError("independent units")
     dist={}
-    for part in ("pressure","thermal"):
-        d=cohort.doc(root/"distance"/(part+".json"))
+    marks={"pressure":"43e55febd4cffec75038ca87feee3d01806b0d152783f5df9e58452923df631a",
+           "thermal":"18e1318acf768c7a746dc0534cafbf9ee637fb2ae657db2949cdc21d51213cbf"}
+    for part,pin_doc in marks.items():
+        index=root/"distance"/(part+".json")
+        if pack.get_digest(index)!=pin_doc:raise ValueError("diagnostic digest "+part)
+        d=cohort.doc(index)
         if d["cohort"]!=inv["identity"]:raise ValueError("diagnostic identity")
         dist[part]=d["files"]
     xs=[];ys=[];hidden=[];units=[];block=[];time=[];condition=[];window=[]
