@@ -1,0 +1,49 @@
+{
+  "caps": [
+    16,
+    40,
+    75
+  ],
+  "design": "199ba1541906c55b9067abcd99804aa628d38f930679732422a022b5f3a9b509",
+  "files": {
+    "euler": "924c440afbf86044dbfea60ef3e2569e02addb17a0abe335068d55c20aa18f16",
+    "het-waves": "812a4b26efa53e1ec56c2137cb0b3d5dc952ea5f1ddd31af8a743186011f4bf6",
+    "nonlinear-kg": "e7eb9592d725308709ab920589ff563c0c13f17fb66105b6baaa64337f6bdc5c",
+    "passive-scalar": "6da4af262ff21fe6f17e6fe9053db11bdeb5acf1979ea73d1bab1bb5da7fe1df",
+    "sqg": "28688f0c7d2b5e5e0fe1f55bef525958fc9f17998ea8ca4e248d50044038fb3d"
+  },
+  "methods": [
+    "Conditional_Auto",
+    "Conditional_0.0",
+    "Conditional_1.0",
+    "Diagonal_Auto",
+    "Diagonal_0.0",
+    "Diagonal_1.0",
+    "Naive_Auto",
+    "Naive_0.0",
+    "Naive_1.0",
+    "Persistence_Auto",
+    "Persistence_0.0",
+    "Persistence_1.0",
+    "Conditional_Last",
+    "Conditional_Magnitude",
+    "Conditional_Joint",
+    "Conditional_Static",
+    "Conditional_Uniform",
+    "Conditional_Random",
+    "Conditional_Standard",
+    "Conditional_Zero",
+    "Conditional_Direct",
+    "Conditional_Persist"
+  ],
+  "primary": "Conditional_Auto",
+  "programs": {
+    "REPEATS.md": "ee82127c3ecea423dec47d5d4b5b1b4535b66f68d7e97692f00c54f97bea673f",
+    "budget.py": "db47dc3b5d4addc62df918e6d16f54ffcb1b03e6f846cab42c4bb33a856595c0",
+    "ensembles.py": "76efdeec64ec875a22c2d227ac2d0b80261df38aea551a6248ff2beb2178d0eb",
+    "grouped.py": "54fbad11975b8626f88b57b2dee733c314f5cd46e069da443fb77250025c75d2",
+    "repeat_freeze.py": "6dcd6cacb2757fcc3fe614c11afa1a55709bb65c090fe48422650295bedc2b70",
+    "repeat_score.py": "b25f0bddc74ababac295630900b8d1a90aca283d2f4a7eec7108d17f5446bbce",
+    "spectral_design.py": "a591ce9eb705bc41d14d0ce8b91bc0ab84f1205c811247230bd32ba57cee9a52"
+  }
+}
