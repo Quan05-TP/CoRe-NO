@@ -80,7 +80,7 @@ def pull(join,mode,arm,field=False):
             else:
                 docs.append(read(join["root"]/f"pred/{stage}/{key}.npz"))
                 rates.append(seal.doc(join["root"]/f"weights/{stage}/{key}.json")["cal_rate"])
-        tab={k:np.stack([v[k][join["inv"]]for v in docs]).astype(float)for k in docs[0]}
+        tab={k:np.stack([v[k][join["inv"]]for v in docs]).astype(float)for k in docs[0]if k!="equivalent"}
         if not field:tab["rate"]=np.broadcast_to(np.asarray(rates)[:,None],tab["raw"].shape)
         views[layout]=tab
     return views

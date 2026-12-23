@@ -83,6 +83,9 @@ def build(name,arm,data):
     if label=="Partition":
         from .partition import Partition
         return Partition(name,kind,data)
+    if label=="Passage":
+        from .passage import Passage
+        return Passage(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)

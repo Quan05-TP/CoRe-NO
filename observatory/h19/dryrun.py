@@ -19,6 +19,10 @@ def test(root,layout,arms,cap=12.,mode="both"):
             model=predict.rebuild(layout,arm,sample)
             out,cost,total=predict.measure(model,cal,x,early)
             model.load_state_dict(w)
+            from . import uncertainty as U
+            with torch.no_grad():
+                eq=U.captures(predict.neural_output(model,cal,U.live(layout,"cuda")))
+                assert torch.isfinite(eq).all() and eq.shape==(len(U.PANELS)*U.SIZE,len(U.COLUMNS))
             assert all(t.isfinite().all()for t in out.values())
             if B.dense(arm):
                 with torch.no_grad():

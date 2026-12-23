@@ -40,6 +40,18 @@ def check(folder):
     selection=nominate.confirm(dev,frozen["files"]["supply.json"])
     selection.update(dev=decision["dev"],supply=frozen["files"]["supply.json"],input=B.PIN)
     equal(selection,decision)
+    import csv,io
+    from . import uncertainty as U
+    samples=read(folder/"stress.npz")
+    repeated=U.record(samples["trace"],samples["methods"])
+    stored=list(csv.DictReader(io.StringIO((folder/"guarantee.csv").read_text())))
+    if len(stored)!=len(repeated):raise ValueError("guarantee inventory")
+    for rec,expected in zip(stored,repeated):
+        for name,value in expected.items():
+            if value is None or isinstance(value,str):
+                if (value or "")!=rec[name]:raise ValueError("guarantee record")
+            elif not np.isclose(value,float(rec[name]),rtol=1.e-6,atol=5.e-9):
+                raise ValueError(("guarantee",rec["model"],name,value,rec[name]))
     expected=T.restore(folder/"risk",primary,summary["draws"])
     equal(expected,seal.doc(folder/"tournament.json"))
     equal(expected["verdict"],summary["verdict"])

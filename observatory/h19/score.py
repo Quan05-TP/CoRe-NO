@@ -45,6 +45,10 @@ def flatten_reports(dest,ranking,quality):
         put(field,[dict(mode=k,panel=panel,method=arm,**flatten(result[field]))
               for k,v in quality.items()for panel,rows in v["methods"].items()
               for arm,result in rows.items()if result[field]is not None])
+    for name in ("bins","thresholds"):
+        put(name,[dict(mode=k,panel=panel,method=arm,**value)
+              for k,v in quality.items()for panel,rows in v["methods"].items()
+              for arm,result in rows.items()if result["value"]is not None for value in result["value"][name]])
     put("neighbors",[dict(mode=k,panel=panel,plan=name,**flatten(row))for k,v in quality.items()
               for panel,rows in v["details"].items()for name,row in rows["neighbors"].items()])
     put("acquisition",[dict(mode=k,panel=panel,**flatten(rows["action"]))for k,v in quality.items()
@@ -120,6 +124,12 @@ def main(root,replay,pin,dest):
     timing=computers(replay)
     for name,t in timing.items():csvfile(dest/(name+".csv"),t)
     stats=material(cohort,dest)
+    from . import uncertainty as U
+    from ..h15.ranges import npfile
+    samples=U.runs(replay)
+    npfile(dest/"stress.npz",trace=samples,methods=np.asarray(B.MAIN))
+    stress=U.record(samples,B.MAIN)
+    csvfile(dest/"guarantee.csv",stress)
     from observatory.h15.ranges import read
     cache={}
     for mode in B.REGIMES:

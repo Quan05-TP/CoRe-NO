@@ -38,3 +38,36 @@ class Adversarial(unittest.TestCase):
                 self.assertTrue((np.array(t["median_reduction"])>0).all())
                 self.assertTrue((np.array(t["sign_resolved"])>=0).all())
                 self.assertGreater(t["pilot"]["exterior_rms"][0],0.)
+
+
+
+class Decisions(unittest.TestCase):
+    def test_gain(self):
+        from . import uncertainty as U
+        rng=np.random.default_rng(16419)
+        a,m,r=rng.normal(size=(3,100))
+        r=abs(r)
+        vals=m[None]+r[None]*np.linspace(-1,1,37)[:,None]
+        q=U.audit(a,m,r)
+        gain=abs(vals)-abs(vals-a)
+        np.testing.assert_allclose(q["gain"],gain.min(0),atol=1.e-14)
+        np.testing.assert_allclose(q["robust"],abs(vals-a).max(0))
+        np.testing.assert_array_equal(q["uniform"],np.sign(a)*m-r>abs(a)/2)
+        best=np.sign(m)*np.maximum(abs(m)-r,0.)
+        np.testing.assert_allclose(U.audit(best,m,r)["gain"],q["optimal_gain"])
+
+    def test_witness(self):
+        from . import uncertainty as U
+        for name in I.HISTORY[1:]:
+            x=U.live(name,"cpu")
+            self.assertEqual(x.shape,(3*256,75))
+            data=U.answers(name)
+            self.assertEqual(len(data),3)
+            for m,r in data:
+                out=U.summarize(np.zeros((len(m),5)),m,r)
+                self.assertEqual(len(out),5)
+                for row in out:
+                    self.assertEqual(row["no_harm"],1.)
+                    self.assertEqual(row["certified_coverage"],0.)
+                    self.assertEqual(row["coverage"],0.)
+                    self.assertIsNone(row["certified_fraction"])

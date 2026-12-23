@@ -97,3 +97,34 @@ distribution is a different claim from a uniform certificate.
 python -Bm observatory.h19.interval new_intervals.json
 python -Bm unittest observatory.h19.tests_interval
 ~~~
+
+
+## Stress test of the frozen readers
+
+The [input archive](witness.npz) fixes the float64 exterior traces in
+both layouts. Its SHA-256 is
+`931f7c09486064d6e76c8b235630f6c3041df14bb1402623b1aae80d344198ef`.
+The [evaluation code](uncertainty.py) casts each trace to float32 once
+for the model and keeps the original float64 values for endpoint
+construction. A function of the rounded readings is still a function
+of the exact readings. The interval over all indistinguishable rounded
+traces may be wider. There are 256 traces per family and frame interval.
+For this check, run every neural method in the mixed bank separately in
+each layout and seed. Do not choose the layout or method using these
+histories. The deterministic intervals are conditional on the finite
+modal class. They do not constrain the other components of a real
+benchmark readout.
+
+Save all actions on the constant DCT mode and its estimated probability
+of beating zero, before joining the public outcomes. For a scalar action
+evaluate the two endpoints of its interval. Report average excess over
+the minimax risk, average guaranteed gain, the fraction of actions with
+guaranteed strict gain, and the fraction of all queries covered by these
+actions. Include zero decisions in every average risk. Negative
+guaranteed gain measures possible failure in the bounded family. It
+does not imply that the model is miscalibrated under a smaller law
+support or under a different probability distribution. In particular
+the 0.70 policy thresholds probability of success for the original
+coefficient. It is distinct from a claim of success on all possible
+outcomes. No auxiliary predictions or interval endpoints participate
+in the primary tournament.

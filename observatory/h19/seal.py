@@ -10,6 +10,8 @@ from .registered import open_training
 doc=prev.doc
 SELF=Path(__file__).resolve().parent
 def programs():
+    from .uncertainty import histories
+    histories()
     files={}
     for name in ("h15","h16","h17","h18","h19"):
         for p in sorted((SELF.parent/name).iterdir()):
@@ -72,6 +74,11 @@ def identity(root,stage,key,task,tr,source):
         if tr["cal_n"]!=min(49152//len(tr["source"]),min(tr["counts"]["cal"]))*len(tr["source"]):
             raise ValueError("calibration count")
         if (r["slot"],r["mode"],r["layout"],r["arm"],r["seed"])!=task:raise ValueError("identity")
+        if stage=="main":
+            from . import uncertainty as U
+            extra=d.pop("equivalent")
+            if extra.shape!=(len(U.PANELS)*U.SIZE,len(U.COLUMNS))or extra[:,1].min()<0 or extra[:,1].max()>1:
+                raise ValueError("witness output")
         if set(d)!={"raw","early","prob","credit","utility","soft","decision"}:
             raise ValueError("modal decision inventory")
         if any(v.shape!=(n,21 if k=="utility"else 16)for k,v in d.items()) or d["prob"].min()<0 or d["prob"].max()>1:

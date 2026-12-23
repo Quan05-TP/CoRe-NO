@@ -44,7 +44,7 @@ def utility(d,y):
     modal=M.classify(p,d["prob"],y,d["rate"])
     z=dict(brier=modal["brier"],source_constant=modal["source_constant"],
            brier_oracle=modal["oracle_constant"],auc=modal["auc"],ece=modal["ece"],
-           pred=modal["predicted"],real=modal["positive"],bins=modal["bins"],
+           pred=modal["predicted"],real=modal["positive"],bins=modal["bins"],thresholds=modal["thresholds"],
            coverage_70=modal["cautious"]["coverage"],precision_70=modal["cautious"]["observed"],
            cost_70=modal["cautious"]["risk"],credit_corr=correl(d["allocation"],shares),
            credit_auc=M.auc(d["allocation"],q>0.),credit_bias=float((d["allocation"]-shares).mean()),

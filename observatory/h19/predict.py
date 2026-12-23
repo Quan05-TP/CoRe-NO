@@ -120,6 +120,10 @@ def neural(root,slot,stage,device="cuda"):
             if arm=="Flow.Joint":values.update(branch(model,z,s))
             values.update(switches(model,arm,z,s))
             common.makefile(dump/(key+".npz"),values,dict(train=meta["sha"],key=key))
+        if stage=="main":
+            from . import uncertainty as U
+            model.load_state_dict(ck["weights"])
+            out["equivalent"]=U.captures(neural_output(model,cal,U.live(name,device)))
         common.makefile(f,out,dict(mode=mode,layout=name,arm=arm,slot=slot,seed=seed,
                   train=meta["sha"],seconds=cost,full=full))
         del ck,model,cal
