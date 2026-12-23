@@ -38,13 +38,13 @@ def mini(root,name,device="cuda",mode="both"):
 
 
 def model(name,arm,data):
-    if arm.startswith(("Spectral.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
+    if arm.startswith(("Spectral.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
         from . import response
         return response.build(name,arm,data)
     return pilot.make(name,arm,data)
 
 def dense(arm):
-    return arm.startswith(("Spectral.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
+    return arm.startswith(("Spectral.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
 
 
 def train(d,name,arm,secs,seed,batch=360):
@@ -84,8 +84,10 @@ def run(root,secs,seeds,arms,plans=stock.PLANS,mode="both"):
                     m,rec,early=train(d,name,arm,secs,seed)
                     result={k:pilot.score(m,*v)for k,v in dev.items()}
                     interventions={}
-                    if arm in ("Shelf.Joint","Shelf.Pure","Arrival.Fixed","Arrival.Joint"):
+                    if arm in ("Shelf.Joint","Shelf.Pure","Arrival.Fixed","Arrival.Joint","Section.Joint","Partition.Fixed","Partition.Joint"):
                         keys=["reverse","flat","separate"]
+                        if arm.startswith("Section."):keys+=["static","fixed","even","shared","noflux","invert"]
+                        if arm.startswith("Partition."):keys+=["uniform","swap","tied","sym","noread","read"]
                         if arm.startswith("Shelf."):keys+=["direct","pure","even","still"]
                         with torch.no_grad():
                             for action in keys:

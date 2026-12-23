@@ -294,7 +294,7 @@ In these short fits, preferring the easiest face failed against the signed rever
 
 ## Conditional corrections from a nested pilot
 
-Two seeds (24539 and the second seed in nested_pilot.json), 26 seconds per fit including initialization, 360 rows per step. Nested models run a pilot and full forecast at training and inference. Joint learns the usefulness of the full correction on disjoint bands and the central patch. Open applies the complete correction. All arms have exactly 75 distinct observations available. Table entries are selected checkpoint improvements over the unchanged-field reference (%).
+Two seeds (24539 and 28243), 26 seconds per fit including initialization, 360 rows per step. Nested models run a pilot and full forecast at training and inference. Joint learns the usefulness of the full correction on disjoint bands and the central patch. Open applies the complete correction. All arms have exactly 75 distinct observations available. Table entries are selected checkpoint improvements over the unchanged-field reference (%).
 
 |Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
 |---|---:|---:|---:|---:|---:|---:|
@@ -343,3 +343,73 @@ of the angular likelihood. Recovering latent direction from observations
 needs a stronger test than fitting a flexible candidate generator.
 NoPhase drops both the phase and magnitude of the linear predictions.
 This table does not isolate their effects.
+
+
+## Which dynamical units transfer?
+
+The [observational summaries](pace_audit.json) come from the [historical and
+training split only](contrast.py). Pace means the RMS of differences
+between consecutive available readings at each site divided by exterior
+standard deviation. Each increment spans one or more stored frames.
+Relative motion means the RMS of the 16 endpoint targets divided by the
+same deviation. Correlations are Pearson on their logs. Medians below
+use the short plan.
+
+|Source|Exterior spread|Pace|Relative motion|Log correlation|
+|---|---:|---:|---:|---:|
+|Rolls simulation|.0800|.6614|.3393|.951|
+|Plumes simulation|.2091|.0081|.0081|.921|
+|Historical forced heating|.0992|.9803|.5893|.135|
+|Historical ocean|.0699|.3602|.1925|.944|
+|Wave-Gauss training|.0827|.7990|.2030|−.287|
+|Wave-Layer training|.0630|.6350|.2663|−.044|
+
+Within the four local forced batches at slot 0, the median absolute
+motion at earlier cutoffs 21.2, 24.6, 28 and 31.4 is .0845, .0556,
+.0400 and .0289. Each statistic includes both paired origins. A change
+in conditions as well as clock time can affect these numbers. The
+historical heating median is .0596. The 40 development runs in the
+[Dedalus archive](https://huggingface.co/datasets/ajthor/rayleigh-benard-pi-dedalus)
+have an interdecile range of saved intervals [.928, 1.106] over the
+last 13 retrospective frames. Extremes reach .856 and 2.575.
+
+In these 40 runs only, comparing the Gaussian specified by the three bump
+parameters to the bottom coarse row gives a pooled spatial correlation
+of .9999 at time 2 and .1701 at the last observed frame. This comparison
+uses a finite cell average near the wall. It does not establish the exact
+Dirichlet boundary value. Neither the bump parameters nor physical times
+are inputs to the predictors. We report the change to distinguish
+a similar forcing profile from recoverable later dynamics.
+
+
+## Short and long path interventions
+
+[Forty-eight independent fits](shelf_pilot.json), two seeds and two
+layouts. Budget 24 seconds with a 512-step snapshot. Shelf combines an
+unrestricted prediction and two directions of attenuated scale pairs.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Shelf.Joint|9.73|19.79|1.07|-2.84|13.05|1.65|
+|Shelf.Pure|9.23|20.77|1.75|-3.80|14.68|3.20|
+|Shelf.Even|10.67|20.31|0.82|-3.13|12.75|3.57|
+|Shelf.Still|9.03|19.15|2.02|-2.90|14.07|2.35|
+|Shelf.Flat|7.32|18.88|0.89|-4.43|12.76|3.73|
+|Shelf.Separate|9.48|20.76|1.07|-3.36|11.85|5.13|
+|Shelf.Direct|8.80|19.94|1.10|-2.74|14.62|-0.13|
+|Shelf.OneWay|9.26|19.81|1.18|-3.30|12.74|0.96|
+|Flow.Free|8.15|19.26|1.22|-4.85|10.27|-0.42|
+|Arrival.Fixed|12.60|23.64|1.67|-1.44|14.39|0.39|
+|Arrival.Joint|11.41|21.66|1.47|-1.54|13.44|2.85|
+|Dual.Transfer|11.45|21.67|1.70|-2.21|16.18|4.24|
+
+With Arrival.Fixed and the same trained weights, reversing transport
+changes Layer from 12.60 to 10.65, Gauss from 23.64 to 19.73 and Ocean
+from 14.39 to 4.43. It improves Maze from −1.44 to −1.15, Heating from
+0.39 to 0.60. Dropping the cross-scale rotation on the same weights
+changes Layer to 10.83, Gauss to 19.21 and Ocean to 10.52. Because the
+other weights adapted to the original law, a matched retraining is still
+needed for attribution. In particular, the two Shelf branches do not
+give a reliable additive correction. Their joint fit loses to the
+structured Arrival.Fixed on both new wave panels. This describes sensitivity of a learned coordinate system. Inferring the
+direction of physical energy would need additional assumptions.

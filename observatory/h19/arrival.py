@@ -41,7 +41,7 @@ class Arrival(ascent.Flow):
         shape=(*h.shape[:2],self.k)
         a=self.wave(h).reshape(*shape,2,2)
         delay,rate,split,rot=self.speed(h).reshape(*shape,4).unbind(-1)
-        if self.rule=="Fixed" or self.action=="fixed":
+        if self.rule=="Fixed" or self.action=="fixed" or getattr(self,"constant_rate",False):
             delay,rate=0.*delay,0.*rate
         delay=1.+.40*delay.tanh()
         rate=1.+.67*rate.tanh()
@@ -108,7 +108,7 @@ class Arrival(ascent.Flow):
             aux=(f*signed[-count:]).mean(1)
         else:
             field=self.field_at(h,self.times[-1:],self.depths[3:7])
-            c=field.view(len(h),self.g,10,4)[:,:,3:7].flatten(2)
+            c=field.view(len(field),self.g,10,4)[:,:,3:7].flatten(2)
             aux=None
-        parts=c.gather(2,self.output.expand(len(h),-1,-1))*signed
+        parts=c.gather(2,self.output.expand(len(c),-1,-1))*signed
         return parts.mean(1),parts,aux

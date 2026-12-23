@@ -77,6 +77,12 @@ def build(name,arm,data):
     if label=="Shelf":
         from .shelf import Shelf
         return Shelf(name,kind,data)
+    if label=="Section":
+        from .section import Section
+        return Section(name,kind,data)
+    if label=="Partition":
+        from .partition import Partition
+        return Partition(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)
