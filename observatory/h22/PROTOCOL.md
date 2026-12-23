@@ -234,3 +234,16 @@ Report implementation and scoring changes with rationale. A claim of
 consistent superiority requires the stated comparisons, not a favorable
 selection of physics conditions or a single positive theoretical bound.
 No publication category follows from passing an experiment.
+
+
+### Independent perturbation check
+
+Before fitting any selection model, add a [reserved simulation
+test](INTERVENTION.md) of the signed response to changing the
+excitation, medium and their interaction. Include a reflected wave
+source test with the same weights. Use only the fixed layouts and
+the timed checkpoint. Count this additional inference separately.
+It does not influence the competition, checkpoint or nomination.
+The same hashes and publication barrier apply to all predictions.
+The zero-response replay uses contiguous float64 arrays on both
+sides of the equality check to avoid stride-dependent reductions.

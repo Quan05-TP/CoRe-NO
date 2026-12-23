@@ -76,12 +76,12 @@ def main(args):
     root,sim,pin,count=args.root,args.sim,args.pin,args.devices
     from . import select,run,shards,lock
     if args.job=="score":
-        from . import tournament,channel,recover,direction,decisions
+        from . import tournament,channel,recover,direction,decisions,sensitivity
         output=args.output
         if output.exists()and any(output.iterdir()):raise ValueError("output must be empty")
         tournament.score(root,pin,output,sim)
         tournament.replay(output)
-        for module in (direction,recover,decisions,channel):module.score(root,pin,output,sim)
+        for module in (direction,recover,decisions,channel,sensitivity):module.score(root,pin,output,sim)
         return
     if args.job=="prepare-selection":select.prepare(sim,root,pin,count)
     elif args.job=="prepare-forecasts":

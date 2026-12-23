@@ -8,7 +8,7 @@ from ..h21 import calibrate,policy
 @torch.no_grad()
 def forecast(m,u,arm,data):
     p=B.forecast(m,u).cpu().numpy()
-    result=dict(pred=p,early=p)
+    result=dict(pred=p,early=p,counter=B.forecast(m,u.flip(0)).cpu().numpy())
     U.aux(m,u,arm,result)
     x=torch.cat([a for a,y in data["cal"]])
     q=B.forecast(m,x).cpu().numpy()

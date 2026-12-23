@@ -2,7 +2,7 @@
 import json,sys
 from pathlib import Path
 import numpy as np
-from . import compare as B,select as D,run as U,panel,frozen,shards
+from . import compare as B,select as D,run as U,panel,frozen,shards,intervention as I
 from ..h21 import exterior as E,policy
 from ..h20 import stream as S
 
@@ -10,7 +10,7 @@ N=panel.COUNT
 programs=frozen.programs
 
 def outputs(arm):
-    sizes=dict(pred=(N,16),early=(N,16),cal=(N,6))
+    sizes=dict(pred=(N,16),early=(N,16),cal=(N,6),counter=I.SHAPE)
     if arm in U.FIELDS:
         many=(arm in B.H.ALIGNED and arm.split(".")[1]not in ("Ring","First","Signed","Odd")
               or arm in B.H.TARGETS and arm.split("-")[0] not in ("First","Point"))
@@ -41,6 +41,7 @@ def arrays(f,shapes):
             for i,j in [(4,6),(6,8),(8,9),(9,7),(7,5)]:
                 if np.any(a[...,i]>a[...,j]+.00001):raise ValueError("moment ordering")
         if "Hold"in shapes and np.any(v["Hold"]):raise ValueError("nonzero")
+        if I.PREFIX+"Hold"in shapes and np.any(v[I.PREFIX+"Hold"]):raise ValueError("probe Hold")
         if "receipt"in shapes:
             choice=v["choice"]
             if not np.array_equal(v["gain"]>0,choice):raise ValueError("routes")
@@ -82,7 +83,10 @@ def inventory(root,pin):
         for method in B.M.ANALYTIC:
             f=root/"analytic"/(mode+"_"+method+".json")
             keys=("SupportAKR","SupportRidge","SupportKRR")if method=="Support"else(method,)
-            row=check(f,{key:(N,16)for key in keys})
+            dims={key:(N,16)for key in keys}
+            dims.update({I.PREFIX+key:I.SHAPE for key in keys})
+            row=check(f,dims)
+            if row["intervention"]<0:raise ValueError("probe timing")
             if row["mode"]!=mode or row["arm"]!=method:raise ValueError("control")
             found.update(keys)
         if found!=set(B.M.CLOSED):raise ValueError(found)
@@ -90,6 +94,7 @@ def inventory(root,pin):
         p=root/"trial"/(D.name(seed,mode,arm)+".json")
         r=check(p,outputs(arm))
         D.check(r,seed,mode,arm)
+        if r["intervention"]<0:raise ValueError("probe timing")
         if r["device"]!=gpu or not shards.trial(r["slot"],slots,B.SEEDS.index(seed)):
             raise ValueError("trial assignment")
     actual={p.relative_to(root).as_posix()for p in root.rglob("*")if p.is_file()}

@@ -5,7 +5,7 @@ import torch
 import numpy as np
 from ..h21 import exterior as E,policy,calibrate
 from ..h20 import stream as S
-from . import compare as B,select as D,curvature,panel,supply,frozen,shards
+from . import compare as B,select as D,curvature,panel,supply,frozen,shards,intervention as I
 
 # Keep signed profiles and distributional diagnostics across the important controls.
 FIELDS=B.LOCAL+B.H21+("Flow.Free","Flow.Joint","Arrival.Fixed","Passage.Fixed",
@@ -145,6 +145,7 @@ def classic(root,x,out,pin):
     for mode in B.MODES:
         d=supply.data(out,root.parent/"pack",mode)
         u=B.H.inputs(x,mode)
+        probe=I.inputs(root.parent/"pack",mode)
         for j,key in enumerate(B.M.ANALYTIC):
             f=dest/(mode+"_"+key+".json")
             if completed(f,pin):continue
@@ -158,11 +159,19 @@ def classic(root,x,out,pin):
             for t0,v in z.items():
                 if v.shape!=(len(x),16):raise ValueError(t0)
                 if t0=="Hold"and v.any():raise ValueError("persistence")
+            # Refit deterministic controls with exactly the original seed.
+            # Never concatenate probes to measured public queries.
+            B.F.seedall(826879+37*j)
+            began=time.monotonic()
+            counter=B.H.methods(mode,d,probe,key)
+            if set(counter)!=set(z):raise ValueError("probe controls")
+            z.update({I.PREFIX+k:v.cpu().numpy() for k,v in counter.items()})
+            rec["intervention"]=B.F.elapsed(began)
             record(f,rec,z,pin)
             print("kernel",mode,key,round(rec["elapsed"],3),flush=True)
         del d,u
 
-def replica(arm,mode,d,u,seed,f,pin,slot=0):
+def replica(arm,mode,d,u,probe,seed,f,pin,slot=0):
     m,best,early,r=B.train(arm,mode,d,seed)
     D.check(r,seed,mode,arm)
     r.update(slot=slot,device=torch.cuda.get_device_name(0))
@@ -180,6 +189,9 @@ def replica(arm,mode,d,u,seed,f,pin,slot=0):
     if arm in EXTENDED:
         result["bound"]=curvature.fit(d,cal,u.cpu().numpy(),result["pred"])
     r["calibration"]=B.F.elapsed(t)
+    t=time.monotonic()
+    result["counter"]=B.forecast(m,probe).cpu().numpy()
+    r["intervention"]=B.F.elapsed(t)
     m.load_state_dict(early)
     result["early"]=B.forecast(m,u).cpu().numpy()
     del m,best,early
@@ -210,10 +222,11 @@ def run_part(out,root,pin,slot,count,limit=None):
             if old is not None:del d,u
             d=supply.data(out,root.parent/"pack",mode)
             u=B.H.inputs(x,mode)
+            probe=I.inputs(root.parent/"pack",mode)
             old=mode
         gc.collect()
         print("fit",i+1,seed,mode,arm,flush=True)
-        a,b,c=replica(arm,mode,d,u,seed,f,pin,slot)
+        a,b,c=replica(arm,mode,d,u,probe,seed,f,pin,slot)
         print("done",i+1,a,b,round(c,3),time.strftime("%H%M%S"),flush=True)
         added+=1
         if limit and added>=limit:return

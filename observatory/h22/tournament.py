@@ -46,8 +46,9 @@ def controls(root):
             path=root/"analytic"/(m+"_"+k+".npz")
             r=json.loads(path.with_suffix(".json").read_bytes())
             with np.load(path)as d:
-                for name in d.files:data[m,name]=d[name].astype(float)
-                timing.append(dict(layout=m,arm=k,readers=len(d.files),seconds=r["elapsed"],
+                readers=[name for name in d.files if name in B.M.CLOSED]
+                for name in readers:data[m,name]=d[name].astype(float)
+                timing.append(dict(layout=m,arm=k,readers=len(readers),seconds=r["elapsed"],
                                    above=int(r["elapsed"]>B.CAP)))
     return data,timing
 
@@ -70,6 +71,9 @@ def unit(root,analytic,arm,mode,seed):
     return p,q,row
 
 def gather(root,names,choice,y,groups):
+    # Use the same reduction ordering for the vectorized loss and the
+    # stand-alone zero predictor, even for column-indexed NumPy views.
+    y=np.ascontiguousarray(y,dtype=np.float64)
     classic,analytic=controls(root)
     shape=(len(CHECKS),len(ROUTES),len(names),len(B.SEEDS))
     loss=np.empty((*shape,len(y)))

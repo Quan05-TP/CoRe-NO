@@ -53,7 +53,7 @@ def fitrow(arm,mode,seed):
                 checks=[[B.FIXED,1.,.7,[.7]*16]],peak=0,device="synthetic",slot=0,
                 hist=[21.,14.,-.5,-1.,13.,9.],early=[13.,10.,.2,.1,9.,10.],
                 fixed_steps=B.FIXED,cap=B.CAP,batch=B.BATCH,lr=B.LR,
-                funding=1.,inference=.1,calibration=.1,auxiliary=.1)
+                funding=1.,inference=.1,calibration=.1,auxiliary=.1,intervention=.1)
 
 def forecasts(root,nom,x,y,rng):
     # Everything in this function is a fixture with known synthetic errors.
@@ -72,8 +72,10 @@ def forecasts(root,nom,x,y,rng):
             keys=("SupportAKR","SupportRidge","SupportKRR")if key=="Support"else(key,)
             pred={k:(np.zeros_like(y[:,P.CENTER])if k=="Hold"else
                             -.1*y[:,P.CENTER])for k in keys}
+            pred.update({U.I.PREFIX+k:(np.zeros(U.I.SHAPE)if k=="Hold"else
+                         rng.normal(size=U.I.SHAPE))for k in keys})
             U.record(root/"analytic"/(layout+"_"+key+".json"),
-                      dict(mode=layout,arm=key,elapsed=.1),pred,nom)
+                      dict(mode=layout,arm=key,elapsed=.1,intervention=.1),pred,nom)
     (root/"trial").mkdir()
     for seed,layout,arm in U.cases():
         s=.02 if arm==D.CANDIDATES[0]else .45
@@ -165,7 +167,11 @@ def simulation():
             assert int(v["pass_rule"])==expected,v
         for module in (direction,recover,decisions,channel):
             module.score(root,lockpin,out,top)
-        for name in ("acquire","main","risk","runtime","closed","prob","decision","bins",
+        from . import sensitivity
+        values=[rng.normal(size=(n,16))for n in U.I.ROWS]
+        sensitivity.evaluate(root,out,values,T.roster(arms[0]),32)
+        for name in ("intervention","sensitivity","probe_runtime",
+                "acquire","main","risk","runtime","closed","prob","decision","bins",
                 "rays","spectrum","direction","texture","actions","quadrature","force",
                 "reveals","polarity","signed","moments"):
             with (out/(name+".csv")).open()as f:

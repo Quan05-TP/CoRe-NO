@@ -66,3 +66,35 @@ a bank of separately trained prediction networks.
   Monitor the signs of the individual increments and the realized
   reduction in error in the depth-resolved audit before attributing
   gains to phase or cross-scale transport.
+
+
+### Historical assay with the long array
+
+[Complete run](accord22long.json). One seed (929419) on the reduced
+[16-population setup](SHARE.md), with the same time horizon and
+physical labels. Use the [Relay](RELAY.md) definitions of center
+RMSE reduction, deep signed and near-to-deep product squared-error
+reduction, in percent. The optimizer selected one validation snapshot
+per model, without using these historical scores.
+
+|Model|Steps|Layer|Gauss|Heating|Layer deep|Layer pair|Gauss deep|Gauss pair|Heating deep|Heating pair|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Accord|1920|13.54|24.37|11.42|16.80|9.58|19.77|18.61|15.46|10.10|
+|BlindAccord|2304|15.78|23.80|11.65|18.85|11.60|20.80|19.95|14.35|9.91|
+|SourceOnly|2304|13.02|23.15|12.70|16.68|10.08|20.03|21.22|16.91|10.85|
+|Disagree|2304|14.19|23.22|13.66|18.62|12.00|18.84|19.48|15.52|12.44|
+|SplitAccord|2304|13.41|22.45|11.31|17.91|9.85|17.96|18.57|15.61|10.80|
+|Discord|2304|12.84|22.92|12.36|16.98|10.43|18.69|19.76|17.21|12.04|
+|RawAccord|2304|13.15|22.81|11.90|17.03|10.03|18.81|19.13|15.96|9.80|
+|SharedAccord|1920|13.96|23.90|11.84|17.78|9.04|20.06|18.38|16.71|11.29|
+|SignedAccord|1920|13.86|24.26|12.23|17.32|9.93|20.37|18.81|14.83|9.26|
+
+Accord slightly improves the Gauss endpoint by 0.57 points over
+BlindAccord. It loses both Gauss phase comparisons. The rule reversing
+the agreement sign wins the Heating endpoint and pair tests. The
+scrambled correspondence wins Heating deep skill by 1.75 points
+over the intended mapping. These reversals are evidence against a
+general mechanism based on this agreement rule under long sampling.
+The endpoints of the original and muted rules correspond to different
+steps. This experiment is insufficient to establish either a robust
+harm or improvement.

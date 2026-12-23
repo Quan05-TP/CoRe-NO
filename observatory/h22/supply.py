@@ -9,7 +9,7 @@ import json,sys,hashlib
 from pathlib import Path
 import numpy as np
 import torch
-from . import panel,bank as B,blocks,screen
+from . import panel,bank as B,blocks,screen,intervention
 from ..h21 import matches as H,exterior,select as D
 from ..h15.source import norm
 
@@ -80,8 +80,10 @@ def stock(sim,folder,cross,root):
             meta[r["file"]]=r
             links.append(np.load(root/r["file"],allow_pickle=False,mmap_mode="r"))
         folds[key]=prior[:6]+links+prior[6:]
+    probe,receipt=intervention.prepare(cross,root)
+    folds["confirm"]=[probe,-probe[:intervention.ACOUSTIC]]
     pilot=audit_pilots(panel.release(folder),folds)
-    doc=dict(files=meta,pilot=pilot,old=exterior.SIM,order=SOURCES,blind=panel.PANEL)
+    doc=dict(files=meta,pilot=pilot,intervention=receipt,old=exterior.SIM,order=SOURCES,blind=panel.PANEL)
     D.dump(root/"data.json",doc)
     return pilot,exterior.digest(root/"data.json")
 
@@ -89,6 +91,7 @@ def check(sim,root,pin):
     exterior.check(sim)
     if exterior.digest(root/"data.json")!=pin:raise ValueError("stock pin")
     v=json.loads((root/"data.json").read_bytes())
+    intervention.read(root,v)
     if v["order"]!=SOURCES or v["blind"]!=panel.PANEL or v["old"]!=exterior.SIM:
         raise ValueError("provenance")
     for name in NEW:

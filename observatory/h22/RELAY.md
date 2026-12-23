@@ -130,3 +130,38 @@ both wave endpoints. Relay alone has failed the endpoint comparison.
 ~~~sh
 python -Bm observatory.h22.broad SIM BLOCKS long.jsonl Twelve Relay,MuteRelay,Crest,FalseRelay,OnlyPhase,OnlyScale,EnergyRelay,DetailRelay,NoMetric 2304 929419
 ~~~
+
+
+### Historical results, short layout
+
+[All nine runs](relay22short.json) use the identical seed and source
+sizes as the long-layout screen. Steps are validation-selected,
+up to 2,304. All columns and denominators match the preceding table.
+
+|Model|Steps|Layer|Gauss|Heating|Layer deep|Layer pair|Gauss deep|Gauss pair|Heating deep|Heating pair|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Relay|2304|13.27|20.23|11.59|15.52|10.09|16.84|14.19|21.09|11.85|
+|MuteRelay|1920|13.02|19.84|10.91|16.05|10.54|16.31|14.64|14.84|8.56|
+|Crest|2304|13.34|19.93|13.83|16.36|10.79|16.31|14.16|19.99|12.90|
+|FalseRelay|1920|12.99|18.80|11.20|14.42|8.49|18.97|16.91|13.49|8.85|
+|OnlyPhase|2304|14.17|19.67|12.14|15.86|10.22|14.02|11.84|13.43|8.90|
+|OnlyScale|2304|13.60|19.99|11.93|17.26|10.66|16.47|13.10|18.24|11.22|
+|EnergyRelay|2304|13.66|20.21|11.75|16.62|10.61|16.82|13.72|17.60|11.51|
+|DetailRelay|2304|13.14|19.27|12.60|15.33|10.14|14.68|12.15|19.71|12.97|
+|NoMetric|1920|13.07|17.81|9.27|15.48|9.29|16.25|12.39|13.38|8.97|
+
+On Heating, the full Relay improves signed deep skill by 6.25 points
+and depth-pair skill by 3.29 relative to its muted control. Scrambling
+the geometry removes most of this gain. The center sees only 0.68
+points of improvement. Crest gains 2.92 points at the endpoint.
+The short layout also changes which mechanism wins on Layer. OnlyPhase
+improves the endpoint without improving the deep signed score or the
+pair over MuteRelay. On Gauss, the scrambled control wins both
+quadrature diagnostics. Inference about recovered acoustic paths from
+these short-layout gains would be premature. Particularly for Heating,
+compare equal updates next, since MuteRelay stops at step 1,920 and
+the leading methods here use 2,304.
+
+~~~sh
+python -Bm observatory.h22.broad SIM BLOCKS short.jsonl Thermal1Now Relay,MuteRelay,Crest,FalseRelay,OnlyPhase,OnlyScale,EnergyRelay,DetailRelay,NoMetric 2304 929419
+~~~
