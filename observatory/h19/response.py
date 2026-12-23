@@ -71,6 +71,9 @@ class Response(blend.Dual):
 
 def build(name,arm,data):
     label,kind=arm.split(".")
+    if label=="Nested":
+        from .nested import Nested
+        return Nested(name,kind,data)
     if label=="Bridge":
         from .bridge import Bridge
         return Bridge(name,kind,data)

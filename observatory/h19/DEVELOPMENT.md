@@ -268,3 +268,25 @@ revisions over the current paired baseline. Independent of this test,
 at deployment. Reference predictions for every side exclude **every**
 reading on that side. Predictive evidence thus concerns an observable
 region. Its transfer to an entirely hidden region must still be tested.
+
+
+## External predictability challenge
+
+The bridge only sees exterior measurements and predicts a held-out face from the other faces. A station that is easy to reconstruct from the rim may be redundant for inferring the center. Reverse weights emphasize observable surprises, even though these can be uninformative noise. We fixed this opposite-direction control in advance of these 48 development fits.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Bridge.Joint|11.93|22.24|1.78|-1.43|15.04|3.62|
+|Bridge.Speed|11.95|22.05|1.65|-1.24|14.62|3.85|
+|Bridge.Pooled|12.66|22.60|1.90|-2.02|13.92|2.54|
+|Bridge.Blind|12.90|22.68|1.91|-1.73|14.94|3.39|
+|Bridge.Even|12.39|22.81|2.11|-1.73|14.65|3.67|
+|Bridge.NoCross|12.42|23.02|1.91|-1.66|16.29|3.41|
+|Bridge.Reverse|13.36|23.40|1.98|-1.71|14.98|4.57|
+|Gate.Joint|11.84|22.43|2.13|-1.48|12.87|3.18|
+|Arrival.Fixed|12.37|23.63|1.68|-2.22|14.74|5.55|
+|Dual.Transfer|12.42|21.80|1.68|-1.58|16.41|2.87|
+|Flow.Joint|11.48|20.27|1.70|-2.44|14.47|4.93|
+|Dual.Free|8.93|19.49|1.14|-3.17|15.70|1.70|
+
+In these short fits, preferring the easiest face failed against the signed reversal on both new wave development panels. The reversal failed against other comparators on Gauss and Ocean. This invalidates the general rationale for using a small exterior leave-one-face-out error as a proxy for high marginal center utility. Test utility should measure improvement on a distant target with the same background information. These are re-used development data, not evidence of transfer.
