@@ -5,12 +5,13 @@ from pathlib import Path
 from ..h15 import multi,pack
 from ..h15.ranges import read,sha,npfile,write
 from ..h17 import archive as prior
-from . import geometry,pdegym
+from . import geometry
 GROUPS={k:v for k,v in prior.GROUPS.items()if k in ('pressure','maze','ocean')}
-SIZES={**{k:prior.SIZES[k]for k in (*GROUPS,'heating')},**{k:128 for k in pdegym.PDE}}
+SIZES={**{k:prior.SIZES[k]for k in (*GROUPS,'heating')},**{k:128 for k in ('Wave-Layer','Wave-Gauss')}}
 PLANS=geometry.PLANS
 
 def make(source,dev,root):
+    from . import pdegym
     dest=root/'development'
     tags={}
     for name in PLANS:

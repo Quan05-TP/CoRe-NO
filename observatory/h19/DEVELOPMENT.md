@@ -134,3 +134,97 @@ of gradient strength with a deterministic training subset per source,
 clip and normalize across sources. The cost precedes the optimizer
 inside the budget. An independent check verifies that unit weights
 recover the original objective, including the paired-window penalty.
+
+
+## Conditional precision and signed candidates
+
+[48 local trials](match_pilot.json). Same layout convention as above,
+23 seconds each, two initializations. The conditional model fits eight
+joint second moments of visible contrasts and future changes. Quantile
+partitions use the observed variation rate and pilot-rate ratio.
+A learned map combines leave-coordinate residuals, signed regression
+predictions and relative angular likelihoods from this bank.
+
+|Method|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Match.Joint|11.30|21.77|1.76|−2.55|13.24|1.97|
+|Match.Free|11.18|19.34|0.96|−2.34|14.37|3.87|
+|Match.NoLaw|10.34|21.34|1.71|−2.74|14.42|2.92|
+|Match.Uniform|9.24|21.75|1.47|−3.04|13.60|1.32|
+|Match.Pooled|11.54|21.28|1.51|−3.04|16.77|1.97|
+|Match.NoPrecision|11.79|21.47|1.30|−2.44|11.28|3.88|
+|Match.Flat|10.23|23.09|1.73|−2.51|14.79|4.13|
+|Match.Blind|10.31|21.67|1.55|−3.35|14.30|4.48|
+|Flow.Joint|11.17|21.69|1.68|−3.09|13.81|3.97|
+|Dual.Transfer|12.05|22.17|2.05|−1.60|17.53|1.87|
+
+Little separates the full candidate bank from Flow on ordinary waves.
+Removing candidate evidence improves heating. Dual.Transfer remains a
+stronger challenger in most panels. Keep the candidate bank as a
+control. Quantile regimes are statistical and allow multiple underlying
+media to occupy the same cell.
+
+
+## A complex delay shared by inward and reflected packets
+
+Forty-eight local fits at 25 s, with two seeds, 512-step snapshots and the
+same six columns as above. The first two columns use official training
+trajectories. All outcomes are gains in percent against persistence.
+[Development observations](arrival_pilot.json) are available for every run.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Arrival.Joint|11.93|20.97|1.74|-1.17|14.98|4.66|
+|Arrival.Separate|11.75|22.08|1.82|-1.72|15.79|5.16|
+|Arrival.Fixed|12.45|23.64|2.02|-2.23|15.91|4.25|
+|Arrival.Mixed|11.45|22.29|1.72|-1.28|15.69|2.58|
+|Arrival.Reverse|10.81|23.57|1.89|-1.13|16.18|3.40|
+|Arrival.Flat|10.00|19.56|1.02|-2.28|15.86|-0.13|
+|Arrival.Frozen|11.13|20.26|2.00|-1.24|15.41|0.28|
+|Flow.Joint|11.07|22.26|1.35|-2.37|12.05|2.33|
+|Flow.Free|8.62|19.16|0.80|-3.17|15.47|1.12|
+|Cone.Joint|9.85|17.39|0.80|-2.68|14.51|3.70|
+|Dual.Kinetic|10.75|21.10|1.48|-2.26|13.89|2.51|
+|Dispatch.NoLaw|9.30|18.46|0.97|-3.50|11.08|-0.44|
+
+The per-example speed predictor can misidentify a wave. Its fixed-rate
+counterpart retains a learned population frequency and a conditional
+direction coefficient. Reversing the sign of the wave number while also
+negating the direction is a symmetry. Retraining with the sign reversed
+cannot alone diagnose which physical direction was learned. Test a
+reversal with all other parameters fixed.
+
+## A current and two rates of travel
+
+Sixty-four more fits at 24 s, on two new seeds. [Individual runs](gate_pilot.json)
+include losses from fitting, the number of updates, early predictions and
+quartiles ordered by true development motion. The current is inferred
+from exterior differences alone. Where the two spatial rows do not exist,
+its prior weight is zero. Gate.Frozen removes the temporal phase clock at
+decoding. Gate.Single removes the frequency dilation.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Gate.Joint|10.81|22.09|1.61|-2.41|14.40|2.85|
+|Gate.Separate|10.35|20.18|1.89|-2.37|16.43|2.66|
+|Gate.Frozen|12.24|21.60|1.91|-0.94|15.04|1.83|
+|Gate.Single|9.60|22.12|1.85|-2.95|16.80|2.85|
+|Gate.Flat|11.23|20.12|0.85|-1.80|16.95|0.28|
+|Gate.Blind|11.50|21.25|2.11|-2.43|15.51|3.87|
+|Gate.NoFlow|12.05|21.88|1.95|-1.93|15.58|2.51|
+|Gate.Even|10.60|19.47|1.75|-2.10|15.68|2.07|
+|Gate.Joint+Tangent|8.85|16.05|1.67|-1.44|14.57|2.56|
+|Gate.Joint+Scale|10.12|23.18|1.60|-2.45|15.34|2.91|
+|Flow.Joint|11.36|20.54|1.56|-2.17|13.55|2.11|
+|Flow.Joint+Tangent|8.01|15.79|1.41|-3.49|16.51|3.17|
+|Dual.Transfer|10.98|22.84|1.93|-1.16|16.13|3.81|
+|Dual.Transfer+Tangent|10.00|16.61|1.74|-0.97|16.76|2.64|
+|Dual.Transfer+Strong|6.29|14.89|1.65|-1.08|14.41|3.51|
+|Arrival.Fixed|11.83|22.73|1.64|-2.06|15.82|3.89|
+
+Freezing time helps on Layer. Removing the second scale helps on
+Oceananigans. Suppressing the measured current also gives gains. These
+comparisons do not establish a need for either mechanism. Reweighting
+gradients at initialization systematically hurts at least one wave system.
+No method reliably beats persistence in maze propagation. Compare full
+training, ablated retraining and frozen interventions independently.

@@ -75,6 +75,9 @@ def build(name,arm,data):
     if label=="Match":
         from .matched import Matched
         return Matched(name,kind,data)
+    if label=="Gate":
+        from .clocked import Clocked
+        return Clocked(name,kind,data)
     if label=="Arrival":
         from .arrival import Arrival
         return Arrival(name,kind,data)
