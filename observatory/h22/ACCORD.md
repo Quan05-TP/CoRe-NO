@@ -98,3 +98,35 @@ general mechanism based on this agreement rule under long sampling.
 The endpoints of the original and muted rules correspond to different
 steps. This experiment is insufficient to establish either a robust
 harm or improvement.
+
+
+### Historical assay with the short array
+
+[Same recipe](accord22short.json), with short sampling only.
+
+|Model|Steps|Layer|Gauss|Heating|Layer deep|Layer pair|Gauss deep|Gauss pair|Heating deep|Heating pair|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Accord|2304|13.73|19.84|15.41|15.23|10.13|18.47|15.78|14.26|9.19|
+|BlindAccord|1920|13.02|19.84|10.91|16.05|10.54|16.31|14.64|14.84|8.57|
+|SourceOnly|2304|14.29|19.80|12.93|16.11|10.51|18.23|16.78|15.37|9.07|
+|Disagree|2304|14.18|19.97|12.29|15.97|10.61|18.00|15.30|16.06|10.77|
+|SplitAccord|2304|13.72|20.18|13.77|17.75|11.41|17.68|15.07|16.90|9.06|
+|Discord|2304|14.51|19.54|13.74|17.29|11.24|18.09|15.74|16.96|10.17|
+|RawAccord|2304|13.52|19.24|15.23|15.65|10.80|18.01|17.33|16.99|11.58|
+|SharedAccord|2304|14.43|19.65|12.54|16.49|11.88|17.40|15.76|13.97|9.91|
+|SignedAccord|2304|14.08|19.97|14.33|16.63|9.47|16.24|14.89|17.09|12.01|
+
+On Heating the selected Accord endpoint is 4.50 points higher than
+BlindAccord and 1.67 higher than the scrambled map (rounded values).
+Its deep score is 0.58 lower than BlindAccord and 2.70 lower than
+Discord. On Gauss, the endpoint hardly changes while the deep score
+increases. SignedAccord has the strongest deep Heating score here,
+without beating Accord at the endpoint. The divergence between
+endpoint and propagated signal is evidence to retain both diagnostics.
+The fixed-step comparison is essential before attributing the 4.50
+point improvement to agreement.
+
+~~~sh
+python -Bm observatory.h22.broad SIM BLOCKS long.jsonl Twelve Accord,BlindAccord,SourceOnly,Disagree,SplitAccord,Discord,RawAccord,SharedAccord,SignedAccord 2304 929419
+python -Bm observatory.h22.broad SIM BLOCKS short.jsonl Thermal1Now Accord,BlindAccord,SourceOnly,Disagree,SplitAccord,Discord,RawAccord,SharedAccord,SignedAccord 2304 929419
+~~~

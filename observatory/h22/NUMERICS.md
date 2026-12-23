@@ -4,7 +4,7 @@
 random fields in a fresh temporary directory. No paths to any of the
 actual responses are accepted. It tests every permutation, the cut at
 six increments, all seven cluster shapes, both timing budgets,
-three information designs, the expanded comparison, all 19 tabulations,
+three information designs, the expanded comparison, the core 19 tabulations and seven further tables on perturbations and paired ambiguity,
 replay, and rejection of a wrong or tampered receipt. It uses 32
 resamples and two nominal seeds for speed. Synthetic outcomes are
 manufactured precisely to win the timed contest and fail the fixed-step
@@ -21,7 +21,7 @@ is column contiguous. Subtracting it from a stack of zero predictions
 normally makes row-contiguous arrays. The resulting float64 reduction
 may differ in the last bit. The synthetic test failed at 1,536 of 14,772
 entries, with maximum absolute difference 4.45e−16 or smaller.
-[RMSE](paired_risk.py) makes inputs row contiguous before the reduction.
+[The tournament](tournament.py) explicitly makes the target array row contiguous before the reduction.
 The bitwise Hold check stays in force.
 
 H21 shares that code pattern and was already in progress when this

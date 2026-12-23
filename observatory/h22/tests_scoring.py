@@ -167,10 +167,12 @@ def simulation():
             assert int(v["pass_rule"])==expected,v
         for module in (direction,recover,decisions,channel):
             module.score(root,lockpin,out,top)
-        from . import sensitivity
+        from . import sensitivity,pairbound
+        pairbound.score(root,lockpin,out,top)
         values=[rng.normal(size=(n,16))for n in U.I.ROWS]
         sensitivity.evaluate(root,out,values,T.roster(arms[0]),32)
-        for name in ("intervention","sensitivity","probe_runtime",
+        for name in ("neighbors","ambiguity","conflicts","witnesses",
+                "intervention","sensitivity","probe_runtime",
                 "acquire","main","risk","runtime","closed","prob","decision","bins",
                 "rays","spectrum","direction","texture","actions","quadrature","force",
                 "reveals","polarity","signed","moments"):

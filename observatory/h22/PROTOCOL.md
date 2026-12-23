@@ -247,3 +247,11 @@ It does not influence the competition, checkpoint or nomination.
 The same hashes and publication barrier apply to all predictions.
 The zero-response replay uses contiguous float64 arrays on both
 sides of the equality check to avoid stride-dependent reductions.
+
+
+The [finite-sample ambiguity audit](PAIR_BOUND.md) measures the
+worst-case risk forced by compatible observations at nine fixed
+uncertainty radii and clean confidence conflicts on the closest
+10%, 50% and all histories. Restrict pairs to distinct clusters
+on the same panel and fixed layout. This additional analysis
+cannot alter the nomination or primary score.
