@@ -648,3 +648,43 @@ diagnostic value of a sign change of the external error. It does not
 show substantial damage on half of all examples. In particular, a
 more accurate exterior fit cannot be counted as a recovered hidden
 state without the independent hidden-region measurement.
+
+
+## Matched dispersion and dissipation
+
+[Symbol](symbol.py) uses four propagation laws. Each combines wave
+motion, drift and diffusion with the same wave vector. A single
+geometric transformation and one vector of coefficients supply
+all four laws. Joint infers law probabilities per aperture direction.
+Shared averages the logits over directions, retaining a different
+distribution for each history. Equal imposes a uniform distribution.
+Wave disables drift and diffusion, Drift removes wave motion, Dry
+removes diffusion and Untied permits extra unconstrained phase rates.
+
+[52 fits, two seeds and 24 s per reader](symbol_pilot.json).
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Symbol.Joint|10.30|21.68|1.78|-3.14|15.47|2.07|
+|Symbol.Wave|10.85|19.82|2.36|-3.28|14.49|2.29|
+|Symbol.Drift|10.66|20.11|1.73|-2.06|14.60|0.78|
+|Symbol.Equal|12.51|21.44|1.90|-1.97|16.02|1.23|
+|Symbol.Shared|10.52|21.19|1.40|-2.75|14.51|2.53|
+|Symbol.Dry|10.59|21.94|1.72|-3.04|14.60|0.71|
+|Symbol.Untied|10.64|21.29|1.63|-2.33|17.13|1.41|
+|Symbol.Flat|9.74|19.79|0.85|-2.13|15.48|-0.31|
+|Symbol.Separate|11.85|20.15|1.97|-2.02|15.40|2.02|
+|Arrival.Fixed|11.66|22.46|2.01|-1.83|14.98|4.52|
+|Arrival.Joint|11.89|19.98|1.91|-1.46|14.97|1.28|
+|Dual.Transfer|11.11|20.36|1.98|-2.09|14.99|2.22|
+|Flow.Free|9.08|19.39|0.97|-4.08|12.11|4.22|
+
+The fitted Joint reader is sensitive to phase. Reversing the normal
+wave number at fixed temporal frequency reduces Layer and Gauss from
++10.30/+21.68 to −12.46/−14.00. Permuting the carrier frequencies leaves
+−10.15/−17.82. At Thermal1Now reversal reduces the two thermal gains
+from +15.47/+2.07 to −26.46/−6.95. In contrast, equal probabilities
+after retraining work better than learned probabilities on Layer and
+ordinary pressure. The architecture can exploit a fixed dispersion
+pattern without identifying input-dependent wave speeds. Retain
+the equality control in the prospective comparisons.
