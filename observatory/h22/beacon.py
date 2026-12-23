@@ -113,7 +113,7 @@ class Phases(nn.Module):
 
     def amplitudes(self,h,reference):
         m=self.action or self.rule
-        coeff=self.mix(h).view(len(h),self.g,self.k,2,2)
+        coeff=self.mix(h).view(len(h),h.shape[1],self.k,2,2)
         drive,other=coeff.unbind(-2)
         branch=multiply(drive,reference)
         if m=="MatchedGate":
