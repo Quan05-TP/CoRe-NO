@@ -39,3 +39,30 @@ class Recovery(unittest.TestCase):
         rec,b=U.at_radius(y,np.zeros_like(h),np.ones_like(c),r)
         self.assertEqual(rec["fraction"],0.)
         self.assertEqual(rec["success"],"")
+
+
+class Direction(unittest.TestCase):
+    def test_axis(self):
+        from . import direction as D
+        a=np.array([[1.,-1.],[1.,-1.],[1.,-1.],[1.,-1.]])
+        b=np.array([[1.,-1.],[-1.,1.],[1.,1.],[0.,0.]])
+        d=D.diagnose(a,b)
+        self.assertAlmostEqual(d["opportunity"],25.)
+        self.assertAlmostEqual(d["signed_axis"],50.)
+        self.assertAlmostEqual(d["mse"],d["direction_mse"]+d["magnitude_mse"])
+        self.assertAlmostEqual(d["wrong_way"],.50)
+        self.assertAlmostEqual(d["abstain"],.25)
+        self.assertAlmostEqual(d["slope"],0.)
+        z=D.diagnose(2*a,.25*a)
+        self.assertAlmostEqual(z["slope"],8.)
+        self.assertAlmostEqual(z["scaled"],100.)
+
+    def test_rescale(self):
+        from . import direction as D
+        g=np.random.default_rng(21)
+        y=g.normal(size=(50,16))
+        z=D.diagnose(y,y+.45*g.normal(size=y.shape))
+        self.assertGreater(z["scaled"],z["actual"])
+        self.assertGreater(z["opportunity"],z["scaled"])
+        self.assertGreater(z["slope"],0.)
+        self.assertLess(z["slope"],1.)
