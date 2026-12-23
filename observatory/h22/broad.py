@@ -44,7 +44,7 @@ def evaluate(model,data):
         result.append(100.*(1.-float(err)))
     return result
 
-def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3):
+def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3,cross=None):
     C.N=b*10//16
     C.LINKS=b*6//16
     C.CROSSED=b//4
@@ -92,6 +92,9 @@ def experiment(d,hist,mode,tag,seed,steps,b=128,h=112,k=24,depth=3):
             comparisons[option]=evaluate(model,list(hist.values()))
         model.variant=tag
         print(tag,"same fit",[(k,np.round(q,2))for k,q in comparisons.items()],flush=True)
+    if isinstance(model,C.reveals.Reveal) and tag not in ("NoReveal","FinalReveal","DirectReveal"):
+        from .revealtest import verify
+        comparisons=verify(model,hist,cross,mode)
     return dict(method=tag,mode=mode,response=comparisons,curve=curve,choice=chosen,seed=seed,dev=best,
         score=dict(zip(hist,v)),trainable=sum(p.numel()for p in model.parameters()),
         duration=time.perf_counter()-t)
@@ -103,7 +106,7 @@ def run(sim,cross,out,mode,tags,steps,seeds):
     with out.open("x",encoding="utf8")as f:
         for j,seed in enumerate(seeds):
             for tag in tags[::(-1)**j]:
-                r=experiment(d,hist,mode,tag,seed,steps)
+                r=experiment(d,hist,mode,tag,seed,steps,cross=cross)
                 f.write(json.dumps(r,allow_nan=False)+"\n")
                 f.flush()
 

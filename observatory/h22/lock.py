@@ -15,6 +15,7 @@ def outputs(arm):
         many=(arm in B.H.ALIGNED and arm.split(".")[1]not in ("Ring","First","Signed","Odd")
               or arm in B.H.TARGETS and arm.split("-")[0] not in ("First","Point"))
         sizes.update(fields=(N,3 if many else 1,500),amp=(N,1))
+    if arm in U.ORDERED:sizes.update(old=(N,2,500),decision=(N,2,12),moment=(N,2,10))
     if arm in U.RADIAL:sizes.update(h=(N,13,16),c=(N,13),r=(N,13))
     if arm in U.BALANCED:sizes["force"]=(N,24)
     if arm in U.EXTENDED:sizes["bound"]=(N,len(U.curvature.OPTIONS),len(U.curvature.COLS))

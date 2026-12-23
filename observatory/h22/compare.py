@@ -11,7 +11,7 @@ from ..h19 import matrix as M
 from ..h20 import joint as J
 from ..h21 import matches as H,radii as R
 from ..h21.aligned import signed
-from . import optimizer,supply,sector,beacon,movement,schur,balance
+from . import optimizer,supply,sector,beacon,movement,schur,balance,reveals
 
 MODES=H.MODES
 BATCH=320
@@ -42,6 +42,7 @@ def build(arm,mode,data,h=192,k=32,depth=4):
         return schur.Resolve(mode,fit,arm,h,k,depth,crossed=fit[supply.CROSS])
     if arm in movement.OPTIONS:return movement.Movement(mode,fit,arm,h,k,depth)
     if arm in balance.RULES:return balance.Receiver(mode,fit,arm,h,k,depth)
+    if arm in reveals.RULES:return reveals.Reveal(mode,fit,arm,h,k,depth)
     if arm in sector.RULES:return sector.Model(mode,fit,arm,h,k,depth)
     if arm in beacon.RULES:return beacon.Model(mode,fit,arm,h,k,depth)
     raise ValueError(arm)
@@ -90,6 +91,7 @@ def tasks(arm,d):
         if arm in H.ALIGNED:return aligned(m,z,y,N)
         if H.native(arm):return m.loss(z,y,N)
         if isinstance(m,balance.Receiver):return balance.objective(m,z,y,N)
+        if isinstance(m,reveals.Reveal):return reveals.objective(m,z,y,N)
         if isinstance(m,sector.Model):return sector.objective(m,z,y,N)
         if isinstance(m,beacon.Model):return beacon.objective(m,z,y,N)
         if isinstance(m,schur.Resolve):return schur.objective(m,z,y,N)

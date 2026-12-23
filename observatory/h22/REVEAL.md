@@ -1,0 +1,84 @@
+# Is the next observation useful deeper inside?
+
+[Reader](reveals.py) · [Tests](tests_reveals.py) ·
+[Historical and simulated diagnostics](revealtest.py)
+
+Condition on one of the two complete experimental layouts. Reveal the
+exterior readings in five batches at their physical times. The estimand
+stays fixed at the same future interval when comparing cuts. Compare
+predictions after two and four batches to the prediction after five.
+These are offline nested comparisons within a layout. The layout
+selection itself uses the 16 pilot readings including the present.
+Therefore an early decision claim requires the fixed-layout results.
+A pilot-routed early prediction could receive information from later
+readings through the choice. Score those early forecasts **only on fixed
+layouts**. Neither intermediate forecast enters the main competition.
+
+## Information and projections
+
+Let $H_j$ be the orthogonal projector onto contrasts supported on the
+first j batches. Let $C$ be the positive definite equal-population
+second moment of standardized training readings plus $.006 I$. Write
+$P$ for the full contrast projection. For row inputs the map
+
+$$
+M_j=H_j(H_j C H_j+I-H_j)^{-1}H_j C P
+$$
+
+is the least-squares prediction of the full contrast $XP$ from $XH_j$
+for a centered random row with second moment C. Indeed, $M_j H_j=H_j$
+and $H_j C(P-M_j)=0$. Because the supported contrast spaces are
+nested, $J_j=M_j-M_{j-1}$ have pairwise zero cross second moments
+$J_i^\top C J_j$ for $i\ne j$. Set $M_0=0$. The sum is P. The additive
+gauge is unobserved within each partial history. This statement holds
+for the reference metric, not necessarily for the shifted traces.
+The nonlinear encoder can represent non-additive responses.
+
+Form conditional extrapolations of the exterior contrasts and their
+successive innovations. Predict signed fields from fixed masked
+geometry, scale, and signed innovations through the orientation and
+channel mixing of [Balance](CONVEX.md). Normalize each partial trace
+with its **own** observed mean and SD. Infer missing speeds from the
+conditional estimate. A zero-filled missing pair would falsely imply
+exactly zero observed speed. The earlier predictions read only the
+appropriate prefix. Tests change later input values by a factor of
+thousands and require all earlier predictions and values to agree
+exactly. Simulation labels can use the later response during fitting.
+
+## What value is learned?
+
+At a chosen spatial scale let a and b be early and late forecasts.
+For target y and spatial RMS distance d, supervise
+
+$$
+G=\frac{d(a,y)-d(b,y)}{d(a,y)+d(b,y)},\qquad
+R=\frac{d(a,b)}{d(a,y)+d(b,y)}.
+$$
+
+Use zero for the zero-over-zero case, with small numerical floors in
+implementation. The triangle inequalities give $|G|\le R\le 1$.
+Measure at the endpoint, each disjoint outer-to-inner ring, and five
+orthonormal signed time coordinates including the in-phase and
+quadrature components of the last four increments. In the harmonic
+diagnostic weight the spatial mean separately from the detail.
+Do not confuse a predicted large revision with likely error reduction.
+Separate targets estimate these conditional expectations using squared
+loss with a detached teaching target. A negative realized value is
+possible. Among truly Bayes-optimal forecasters the *conditional
+expected unnormalized* risk cannot increase in a nested experiment.
+That assertion follows by retaining the older action if preferable.
+It does not imply monotonic normalized G, individual improvements,
+or Bayes optimality of this model.
+
+A quarter of the training rows, one per quartet, receive an additional
+earlier forecast, alternating between cuts. Final response loss is
+applied on all rows. Include losses for the alignment of the revision
+with the old residual and the signed time coordinates. All inputs and
+times in the final experiment are unchanged. RandomReveal permutes
+batch membership with the same size sequence. BackwardReveal reverses
+time order. NoReveal disables both the additional features and losses.
+FinalReveal retains the ordered features with full-data supervision
+only. Additional removals distinguish the effects of alignment,
+innovations and temporal coordinates. With a fixed number of optimizer
+steps the extra forward passes cost compute. A second equal-time
+comparison is essential.

@@ -119,3 +119,51 @@ prediction intervals for individual trajectories. Evaluate them using
 decision loss, calibration error, frequency of improvements, and risk
 including every withheld update. Never grant a win by removing
 difficult cases.
+
+
+## Matched historical intervention
+
+Use the same reduced 16-source training setup as [the sector study](SHARE.md).
+Each row here is **one** selected Balance fit. Recompute the raw, restricted
+and unrestricted actions from exactly the same weights and observations at
+test time. Every number is a percentage reduction in mean central RMSE
+from predicting zero. The separate training runs in
+[long](scale22long.json) and [short](scale22short.json) also include a
+NoForce rule whose simulation checkpoint choice can be different.
+
+|Layout|Action|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---|---:|---:|---:|---:|---:|---:|
+|Long|Carrier|15.77|23.80|.82|−1.35|17.83|11.65|
+|Long|Ray|15.38|23.62|.72|−1.53|18.66|11.70|
+|Long|Coordinate minima|15.59|24.01|.71|−1.56|18.70|11.72|
+|Long|Plane|15.59|24.02|.71|−1.56|18.70|11.73|
+|Short|Carrier|14.16|20.81|.34|−.53|15.15|13.37|
+|Short|Ray|13.90|20.39|.31|−.69|14.69|13.03|
+|Short|Coordinate minima|14.06|20.63|.31|−.66|14.84|13.10|
+|Short|Plane|14.07|20.62|.31|−.66|14.84|13.09|
+
+The plane loses to its own carrier on all six short tasks. It improves
+three long tasks. Coupled and coordinate actions give nearly identical
+average gains here. Replacing the learned parity mixture by the default
+layout symmetry drops the long Ocean gain from 18.70 to 10.40. Tying
+the sharing weights drops Layer and Gauss to 12.69 and 22.42. These
+single-seed training interventions suggest that the underlying
+representation matters. The monotone solver alone has weak evidence.
+
+[Sign diagnostic](offset.py) on [historical data](offset.json) uses
+the old strata and bumps simulators to learn a single positive
+multiplier of the trace SD. No time order, orientation or spatial
+variation is needed. With the corresponding simulator chosen by
+the experimenter, long Gauss reaches 15.37 and Layer 4.70.
+86.7% and 72.7% of their central means are positive respectively.
+A hindsight oracle that can emit any nonnegative constant per field
+achieves 26.70 and 14.13. This is an upper bound on this diagnostic
+class. It has label access and does not compete. Include the signed
+level, detail and joint error decomposition of each fitted field
+when interpreting improvement.
+
+~~~sh
+python -Bm observatory.h22.offset SIM offset.json
+python -Bm observatory.h22.broad SIM BLOCKS long.jsonl Twelve Balance,NoForce,NoParity,NoAffinity,BalanceRaw,DirectForce,NoBalance 2304 929419
+python -Bm observatory.h22.broad SIM BLOCKS short.jsonl Thermal1Now Balance,NoForce,NoParity,NoAffinity,BalanceRaw,DirectForce,NoBalance 2304 929419
+~~~

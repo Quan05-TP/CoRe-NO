@@ -15,6 +15,8 @@ EXTENDED=tuple(dict.fromkeys((*D.SCREEN,"NoForce","CommonForce","DirectForce","F
                             "Aligned.Radius","Flow.Joint","Balance")))
 BALANCED=tuple(k for k in B.LOCAL if k in B.balance.RULES)
 
+ORDERED=tuple(k for k in B.LOCAL if k in B.reveals.RULES and k not in
+              ("NoReveal","FinalReveal","DirectReveal"))
 def verified(root,pin):
     f=root/"nomination.json"
     if E.digest(f)!=pin:raise ValueError("nomination hash")
@@ -110,6 +112,9 @@ def aux(m,u,arm,data):
         c=f[:,0,400:].reshape(-1,10,10)[:,3:7,3:7].reshape(-1,16)
         np.testing.assert_allclose(c,data["pred"],atol=2.e-5,rtol=5.e-4)
         data.update(fields=f,amp=amp)
+    if arm in ORDERED:
+        old,decision,moment=map(torch.cat,zip(*(m.early(x)for x in u.split(96))))
+        data.update(old=old.cpu().numpy(),decision=decision.cpu().numpy(),moment=moment.cpu().numpy())
     if arm in RADIAL:
         h,c,r=pack(radius)
         data.update(h=h,c=c,r=r)
