@@ -1,0 +1,31 @@
+{
+  "draws": 10000,
+  "files": {
+    "ablation.csv": "721d190cf055266571177d5bcba03f43286e0b97f65b1645e68e2389dabc38d9",
+    "ablation.json": "2091c341e00d3954cfefefb78f5d61544a6f04d0886e00a6df73df648255d8a8",
+    "acquisition.csv": "7599af118fe85f31391bb1229b943e3a6c65775203c55dece4a6d859ecce0e24",
+    "analytic.csv": "2471bc6ef860b25580f2f1f91e85d68f30da5bcd6fc7cf23e83221b23b414584",
+    "comparisons.csv": "b5194c3f912f86f4fc85137ea53633df4af756d475e71d7bd6d4adeab96773ec",
+    "diagnostics.json": "24bb4683555536dd35a8e55f39a9da2869700bcd4b2c69539dda2ce9fc313045",
+    "macro.csv": "d0d287b0f80f19a7d57c9df90bc475700b45863ad15f5b23d828560189301e82",
+    "neighbors.csv": "28d730eb7496db40541711323a510ea7c914486a3bf800870ae9152694477297",
+    "pilot.csv": "a77d146190920c846ade9cfdfb48b6c5acd07e3a1e1d1ee7afca9e314ce63a73",
+    "rankings.csv": "b843cf9b9375a0f9b3c8a547742c579b4624ae70cf6c0afb1761d0c116413d86",
+    "risk/both.npz": "fe08dae359e23a7f8c1eb456e648afc904e6bff47704c04f81765bfb9c96cc37",
+    "risk/flow.npz": "f0d3b61acf32c9f3c26a759646a3e5302bbab11a55bba6b12006b51988b6fae0",
+    "risk/original.npz": "c63c2b93b85cab61e9ea9c860f78271e6381b946e9d34cd1e26898f3bdf3f400",
+    "risk/wave.npz": "eb4ace0191bf7251cf0f629ead64c54ebacfb7c2f380c9aab7dbc2b7f5c65e06",
+    "sensitivity.csv": "2450ba3d041deb4188bacaa13dfb79d96cfb6d18b10c2db24e9a8acb04d17225",
+    "signal.csv": "94c8ff9aaafdd5679367f6eb43c9663323ecd0bd8837ad8a4c01f1af39637086",
+    "tournament.json": "0938a43cc7df3c2ff18a3d4429fdcf07da70e8ed12feba8d2401e6018eada05d",
+    "training.csv": "0b01bc3cba2c32c0c097d5003ddd8d9edef986edcb04a7a562df4754c5a65286",
+    "value.csv": "a5a878d5a8f52676d109575495835e54e359bf8d913a264ac64001fd8eb52b89"
+  },
+  "pin": "cafd74ae4ecace4cc50df727ef7c5c03b5a3c97bc1a3eb9aef3f75fcf149d988",
+  "primary": "Evolution.Joint",
+  "verdict": {
+    "both": false,
+    "exclusion": false,
+    "original": false
+  }
+}

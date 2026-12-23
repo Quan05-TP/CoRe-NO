@@ -1,0 +1,1051 @@
+{
+  "dev": {
+    "both_FourHybrid_958_Clock.Full": "8e2cdf159c71adc5fcb1e4f2096739b09402057528421ba9a63b0a404c3dbf1a",
+    "both_FourHybrid_958_Clock.NoPhase": "8b8fa49e55629e2a279500885ba01820b52284b2be58a33234e04976c9726748",
+    "both_FourHybrid_958_Clock.Only": "afe5dd7a7e87ca23f1eaae58a8bb9f6c63aa6d39ef853535fae6d93032462a56",
+    "both_FourHybrid_958_Clock.Single": "8dc3a9c4fccfebc09d243df4b23d79abf35ba69289725bbcd1023386f93a8ce8",
+    "both_FourHybrid_958_Clock.Static": "940099e74dbc8551bae22170d2166c127d044ffc710057ad8b7e235afbe0f53f",
+    "both_FourHybrid_958_Dispatch.Soft": "7907b545900fb3c51bdc92b04693d723ed3222dfda7c398b2373e9a89cc75814",
+    "both_FourHybrid_958_Evolution.Joint": "14f514239399c8e2f625ff74a9a0a3d1afcc8234c4290948460be3fc260f2a62",
+    "both_FourHybrid_958_Evolution.NoTransport": "914a80c3b96a0bb498c9f9bf6dbb72b2f5bb3fbe31eca2f10fb1841b338c45fb",
+    "both_FourHybrid_958_Evolution.OneScale": "f51caffc70a86f8d75ed020d4a58ef98160e2e6ea78859224efaadff8fc61940",
+    "both_FourHybrid_958_Orbit": "8b6f9f1aeabd9df210c8989595cc7c3ad25463c82e9e60dc7da35c29831a4157",
+    "both_FourHybrid_958_Packet.Flat": "3d3a27c3260042324dd414c05e9d6de640b83a5afcfbc56e3d868d491ad0ba1f",
+    "both_FourHybrid_958_Packet.Full": "d84f87c54ca68ba39b4af444c65b8a8b9c60491ecd9b157130bc38240e8164c5",
+    "both_FourHybrid_958_Packet.NoSplit": "f03586a1f3abec197414ed7e81f0ee3dc1f88d781388284df9b3c7dcf483678e",
+    "both_FourHybrid_958_Packet.NoStation": "1dde3e0dddc27ccc1f27217e63d1cf98737508c153ab34e62ac8d7ac398b75cd",
+    "both_FourHybrid_958_Retarded.NoOdd": "609bda6316dee54b2cd721c1649df1a14ed4f617f8ce81ddb9c182228e65400f",
+    "both_FourHybrid_958_Synthesis.Joint": "d97640a8e7177a0e45b09362ce838368823745c2f77449153c0aadd28984696a",
+    "both_FourHybrid_958_Synthesis.Uniform": "96e067754b66a494f427415d31b8cfb133f5c02b2926016c3bb5b9efa45605b0",
+    "both_FourHybrid_959_Clock.Full": "50d0bfe3524a6860281a9566c5908ff4657598ce8e4c7589a5a7eb2d58110b0a",
+    "both_FourHybrid_959_Clock.NoPhase": "78ad614e9fefd729f9cff94c1293b09df6afde59b8596a7b9c8c62523ce731eb",
+    "both_FourHybrid_959_Clock.Only": "3bc71f775590cbcc6446d6fc4f6d21daca4b7d5e5d1b0755c4f9de98dcf5e0c8",
+    "both_FourHybrid_959_Clock.Single": "8df5926cb108159920e406ba6449569d79e7d9e4da46ed24eccdb606fcdd2dc3",
+    "both_FourHybrid_959_Clock.Static": "5d0937391ae55eea3198463a7dc4f31fde21bc064a1a7ceeeb3eca3cefadc30b",
+    "both_FourHybrid_959_Dispatch.Soft": "011e65ce926f93d6f5d8f5d9728bb0ec370465ca5b89a60c5cf6eb2e576bd986",
+    "both_FourHybrid_959_Evolution.Joint": "b95953a0af2b540c9915550ec8092c17024f44d4ab881bb68e9b5bd6c59d0382",
+    "both_FourHybrid_959_Evolution.NoTransport": "fe54365cc01751228466ebea4d57aef7b59051f6d4075a39bb7636f55f35804e",
+    "both_FourHybrid_959_Evolution.OneScale": "58cda19ff318e768d22f7ccfa6b806ed96f4827847a52e0dcadc8a51148010a7",
+    "both_FourHybrid_959_Orbit": "8f176f2689d97f3bdb66f7ae5706c80d6e2f1f6b82dcf7fd6e6508d319811e9d",
+    "both_FourHybrid_959_Packet.Flat": "dd2acca3fc7bd9188d3029786f74bec2bb869298398522f9ab166752e0e0fddd",
+    "both_FourHybrid_959_Packet.Full": "8050e7b2c375047616825360beb92f092640d6b91cae06384046350e8e5fc677",
+    "both_FourHybrid_959_Packet.NoSplit": "4863088fa33c24a8183f4a2bfa39dfefc92978193d6016de760f834c223c42e3",
+    "both_FourHybrid_959_Packet.NoStation": "4d86befb430de77f9e1166f13fa79f175996f1b4f9f78fd8923e915698a5eaa2",
+    "both_FourHybrid_959_Retarded.NoOdd": "fe0f0cfba3e76069e036a07d716ba5864cfc6aebdfef3e4f236460cb871e9ff5",
+    "both_FourHybrid_959_Synthesis.Joint": "494873283f3efa6aad8a91762a76ebf4fe4ce986a1737c2f529cf6082bae49f3",
+    "both_FourHybrid_959_Synthesis.Uniform": "b526550b65e73e6865afa06dc2e9518ab5d1a2f57f0952a9e11a2f78ce539d4b",
+    "both_FourHybrid_960_Clock.Full": "8b432ccc0976461b585c992b9bc6a9d72e4ca880262fbcacc095fc73b8aa83d5",
+    "both_FourHybrid_960_Clock.NoPhase": "02fa276e7ad7870563176dafaf2c56bdf328c224f0be513c536cbd502fba8de9",
+    "both_FourHybrid_960_Clock.Only": "2998f31687472d8fe5245558bd9770b9502d78bb292a98c8478fd994b7124c88",
+    "both_FourHybrid_960_Clock.Single": "11b3c002735e9cbef69a8b316419022089fe5e078d7639974d27e8ccfe2eb5d8",
+    "both_FourHybrid_960_Clock.Static": "7080dd1763f8cda5efe262b1f31d26a46367157b4c69f89f47924f925fc1f109",
+    "both_FourHybrid_960_Dispatch.Soft": "1075c25c1899dec6399c6e7017ff1a5602e53193fe78e5892e2e2026e0e134e7",
+    "both_FourHybrid_960_Evolution.Joint": "19b9483b455457607b65aa6deed1c9a4cb2743f985a1f08d84edf8da290f1f2f",
+    "both_FourHybrid_960_Evolution.NoTransport": "ff81c0e08c6b11f25d2837e621916dc381b9b5631345e89b8d8a2906148a8e82",
+    "both_FourHybrid_960_Evolution.OneScale": "c539224f52932e8934fc8715a96e08cc152f83a100d11c0b9277111813503168",
+    "both_FourHybrid_960_Orbit": "e0c9c2a91534c438809de73931e213a7518cae50f1589e9bebcd9327b747727c",
+    "both_FourHybrid_960_Packet.Flat": "1dbdb828b7a432ed8997af7005054eae5950d81034e1cb716bd5d4d864e29418",
+    "both_FourHybrid_960_Packet.Full": "84f364601571e12a9e9976a24f80bf0a84b9a8b5eb3ea8c845b50ee4aac2078d",
+    "both_FourHybrid_960_Packet.NoSplit": "31aca8ae132d6cbbb7af0daac4157e23007c02cbfcf53da3f0f7f152b1646b9e",
+    "both_FourHybrid_960_Packet.NoStation": "0faf184bf3cce1fa4baa6b9c8a8ec6a685c05bcd417f5e3c1c66e3f600e0fec3",
+    "both_FourHybrid_960_Retarded.NoOdd": "778e9c2ae78a42ecbb539dc357b43b80dd0f7128650520e59c0b8284797ddd88",
+    "both_FourHybrid_960_Synthesis.Joint": "b44433094653063e058aae89355abbf1db2d7ce6fee9356b6ed29d14f5a156af",
+    "both_FourHybrid_960_Synthesis.Uniform": "4082d11bcf54d1b5d625864ff5ccca3341f9fa817462dc93ff52e40f819a2697",
+    "both_FourHybrid_961_Clock.Full": "37d369ad571e7cf7eef4b0f9f693a763338e36226f9b95b4b0fa6f5850abf1f2",
+    "both_FourHybrid_961_Clock.NoPhase": "562318ab27c58051840edc9a659ac8a499162467aa9d5f47a84d02a110d65107",
+    "both_FourHybrid_961_Clock.Only": "ff7454cc383e4df2a468f5f9a15de6f5a4ef59f11ca8bf0a37ff656ac2936681",
+    "both_FourHybrid_961_Clock.Single": "e353d0e0f67df46bca1f3ea3e5b31458fd752d386e55b54f3cc66b3bad3d33a7",
+    "both_FourHybrid_961_Clock.Static": "98fba606a392179ff5b605a7793fa577df232c35a9e4a064641b9c886454a706",
+    "both_FourHybrid_961_Dispatch.Soft": "d15058a9c1767b9b7ab66c4651fa74ea25dfa222a4c9a6ed1b8a8af32ae3d7af",
+    "both_FourHybrid_961_Evolution.Joint": "289fd9569d8daa3ed2fac7bbf5f92c8eed4695088e5fadabf0ee642b123d53f5",
+    "both_FourHybrid_961_Evolution.NoTransport": "7b1a2691d6a442a4db441a31377795095c6e86b53aa18138ac08fd66f03c9d76",
+    "both_FourHybrid_961_Evolution.OneScale": "a57dc4acea8a4890e05dcdd4e2e57dcecb81eb330f035fbf7224936edc6748cf",
+    "both_FourHybrid_961_Orbit": "332699f64a89ee3c99e18ba9e1bbba46ff5267ad5c79a0b6e843cc02f16d2c5c",
+    "both_FourHybrid_961_Packet.Flat": "f13d9e4a6b25f469c837debf5e53c92f165f1ac76c05a090c7d0038626e57aa8",
+    "both_FourHybrid_961_Packet.Full": "f484a05b80e69503f74707b3e7718ffd6c1fb206421e201c516adfdfc4995ac9",
+    "both_FourHybrid_961_Packet.NoSplit": "c53ff9aff89c45d2558be556631534fb16e7ef74b5addbf16099927b3fc21f68",
+    "both_FourHybrid_961_Packet.NoStation": "b295fba13e8e20c92fe04673a5afa38277b802c46406e628962d165ec3aedb34",
+    "both_FourHybrid_961_Retarded.NoOdd": "c0801f46cc6fa7380be348cf8fe035f41a6200c85541404faac69d8c257ca0bc",
+    "both_FourHybrid_961_Synthesis.Joint": "d0a9a1f0a4cc0511e33ea10b6cf7fde0bf61f189b714b635c3a1d7f795931f35",
+    "both_FourHybrid_961_Synthesis.Uniform": "d4379fc2d3f2ff89cae835c1abe92d43e69e4d2f3c8e780116ec3db6d3cbc866",
+    "both_Thermal1Now_958_Clock.Full": "d9f8725ab30171c80acb1ce4db2c334ee23d6bdc1f16ca929e39189b5a5244f1",
+    "both_Thermal1Now_958_Clock.NoPhase": "9447b9536b576bfb1f4d3e20e5e11de3892b288799f82b9357a3da1cf970e176",
+    "both_Thermal1Now_958_Clock.Only": "21cb041e0bb5a4172eeb82be8341dd8c76378a621c113551a6a969938df43fb4",
+    "both_Thermal1Now_958_Clock.Single": "d388eca3247d992b973185da34270eff1b0597137c5ac6d2e491ec39427b78bb",
+    "both_Thermal1Now_958_Clock.Static": "4900f25e09d13f06116bc6023a58cf8744d29af32781eb54be729c42fd2eca18",
+    "both_Thermal1Now_958_Dispatch.Soft": "f60468d3017ad5bf94919ccb95439852bc8c73aeb5e406b61f26bfec722be12c",
+    "both_Thermal1Now_958_Evolution.Joint": "38facc618d542bda1dd837c5eef8c702509bd176268f6a6a5599abc8e48c89c6",
+    "both_Thermal1Now_958_Evolution.NoTransport": "6287839b8d177b377b634b94f99954b9edd4d03becd46cddc79287f526985f94",
+    "both_Thermal1Now_958_Evolution.OneScale": "55602d0a3996bff8ef76ce3c9ae54e695402fa130cb56b483d6704521dbeb904",
+    "both_Thermal1Now_958_Orbit": "1fcb8c41c8640e9f69c8f7f393885632ad10faff41aa066179b73f4332883fae",
+    "both_Thermal1Now_958_Packet.Flat": "4ca894aa98742347fc6b80fdf025c75f057fa5e20c99d870903c62303e0eb3c4",
+    "both_Thermal1Now_958_Packet.Full": "ac6303cb01dc3fb1c4f2cf06db89bf9a38304559bd5673eb0848b3562d5dedc3",
+    "both_Thermal1Now_958_Packet.NoSplit": "8e0e688b3abcb388d3fa7bd4a922d27b41891ddfa391ff5c400a89a870a894ba",
+    "both_Thermal1Now_958_Packet.NoStation": "98741919dc14f0271044299f81fcd64a05d299a45120c3ded735c794b9b423ca",
+    "both_Thermal1Now_958_Retarded.NoOdd": "d6019bdf30ac77601c875c2d716ac571105c46a973dea83dece01976829f595f",
+    "both_Thermal1Now_958_Synthesis.Joint": "3dce69878907ccc6f1bca9f3f6e0c2413959c864732d42bfafb3794a742a5428",
+    "both_Thermal1Now_958_Synthesis.Uniform": "96a117f76e87382954aaa7631bfd938c1e0d345c758e5f03a3b59eb60cf70390",
+    "both_Thermal1Now_959_Clock.Full": "8ff29e1341cbc60833c5fbec53bd2a56cb5c91df298008f561c3d15192e07949",
+    "both_Thermal1Now_959_Clock.NoPhase": "32ceff1ac076ad0f65aa1167957a3a086c8d12dd7f5aea148748222098c3a774",
+    "both_Thermal1Now_959_Clock.Only": "5beadc5d1a66beaf43a226d1e18e75a7ced9962a7d2b21f1bb212112f44d002d",
+    "both_Thermal1Now_959_Clock.Single": "ba9120ae7f055449036311eda8d53229b224acd5a34951e632384c406c79b457",
+    "both_Thermal1Now_959_Clock.Static": "0e50f80a662c26f417b282092ba2de88d501a3de9ff37f622277904ffe8e1a15",
+    "both_Thermal1Now_959_Dispatch.Soft": "e30d6fa4e4876c8878bcd2a8a4b05dc980d56d50a558b72d7f93061f6e0124b7",
+    "both_Thermal1Now_959_Evolution.Joint": "280d6a24702e8b9b3d7a536ae96ce6d46cbc7326a8ef9b0101d271d33845be61",
+    "both_Thermal1Now_959_Evolution.NoTransport": "1b1c4527145cecc4fd2b2b17cf68de6ab807d5874c1669f1bb920a4ca8b8cb06",
+    "both_Thermal1Now_959_Evolution.OneScale": "bf4457f36132fa244dfeaebe234f9843cd4b67251c9284b5ddc6072fb7e6fadb",
+    "both_Thermal1Now_959_Orbit": "80d5112a2019cb35b7499112dc06c49ce1aa6756df3fca87c410ecf5c8670985",
+    "both_Thermal1Now_959_Packet.Flat": "d35c84c2d899d24ce4673350b7c634f8fdec595b44d89b403420354687ce2211",
+    "both_Thermal1Now_959_Packet.Full": "268cf543d2bb0516eb6f4cca906e65fad7b3e815e054e81955415de6ca58ebcc",
+    "both_Thermal1Now_959_Packet.NoSplit": "6ad27ce3596ad4efe17fd3f7c1b8aa0414b8c65580a01b1ea79813b7eea46f23",
+    "both_Thermal1Now_959_Packet.NoStation": "e802e427fddc8ea3c6534afa461d60ab33ee32128598f997a36d9d13c31cf586",
+    "both_Thermal1Now_959_Retarded.NoOdd": "2285dff9065fb15b1cb793c02f119a0d22389f0c960d65e447c0e2e1a3068087",
+    "both_Thermal1Now_959_Synthesis.Joint": "1dd6f83a7593b7a091a6029d3af94242179935d059a4b062d5d5ee9390935882",
+    "both_Thermal1Now_959_Synthesis.Uniform": "bb051160ce396a71fd0eb47449c72741d443740060fd3ff52eb99ead20bfc37a",
+    "both_Thermal1Now_960_Clock.Full": "8b0c7d8843b2949183a46131467487ec71636105b3121712eb84b910856629ea",
+    "both_Thermal1Now_960_Clock.NoPhase": "d62d99a565da7d9efa4275f300b62550df963d7210498bc0df71449775100791",
+    "both_Thermal1Now_960_Clock.Only": "fda80b21904bad4d1f0e938801e9e62b562418e529f3128a4a873fdabe9dcc75",
+    "both_Thermal1Now_960_Clock.Single": "0f43d1b301d80ae4fae1eb57b9d75fc27f0e8926cccc687fb0bb8a8084169c68",
+    "both_Thermal1Now_960_Clock.Static": "4ca51dfbbddf6186c9ff5ac88e6f78937933da176ca90495e506fbb9d4174a29",
+    "both_Thermal1Now_960_Dispatch.Soft": "13c96cf4a39f60d3b1d5d82bd1bb3a146e1776c83ba1c8fad8fc172538dd7315",
+    "both_Thermal1Now_960_Evolution.Joint": "ad526728c1aa0ea1bf827ef9d4480f2bf0cca97eaabce68835977d225cced278",
+    "both_Thermal1Now_960_Evolution.NoTransport": "1be38afd55aa27cf3594317791bc24d8aa49aefbe86d0029d38d7104653363c9",
+    "both_Thermal1Now_960_Evolution.OneScale": "3d1f0b9036c377b8d371144fa6fb9fc6301e36fba874be2c21566bbd899ccc68",
+    "both_Thermal1Now_960_Orbit": "b9ed30e6ef1a424822bd7e2c3d16102b6f798f57f75d36d19ab37609bee9035e",
+    "both_Thermal1Now_960_Packet.Flat": "2c0db216b565876c296d274e9eb0050c1dd02d4640cc998e07b97920cc89e59c",
+    "both_Thermal1Now_960_Packet.Full": "7396595438f1e6998516c8643e7666fbc58b994003d62aa754aab1fc19f28eb4",
+    "both_Thermal1Now_960_Packet.NoSplit": "7f7cef722aca3ce605c01c64b31c47b072e4b979a3656a949bbc4cf808e22695",
+    "both_Thermal1Now_960_Packet.NoStation": "7773eb2de7239766936468089dc5af59ecdbccc654faeb0b0e6bc44d96563a65",
+    "both_Thermal1Now_960_Retarded.NoOdd": "39d13a1aa9f7441510253efaf5e21031ed52923999a8a1a8ff0235f93bb8b385",
+    "both_Thermal1Now_960_Synthesis.Joint": "75efb4653ff67231a9acdca9a909e48a7b64628ccab545ebd1345f2729b2015c",
+    "both_Thermal1Now_960_Synthesis.Uniform": "037d917b274adf92ffbb3ba86c936c819169eb01837eb3dbf0928f215db97535",
+    "both_Thermal1Now_961_Clock.Full": "59a81bc5ad3d39df4f901861ca57720f58a00d436dba850a21f650cd838f767b",
+    "both_Thermal1Now_961_Clock.NoPhase": "0e1973b4744092586d17caf68749a15032f6de73c64fc562a9ec53bbcae2180e",
+    "both_Thermal1Now_961_Clock.Only": "713ce435d88ac25b773f7b1a296bade9e043c37762e6bf62f4dbaff7207bc849",
+    "both_Thermal1Now_961_Clock.Single": "effe8d461ec9064f9878ce92f1ec46d63183df9c6b9b0ab383bdc37125a2fa77",
+    "both_Thermal1Now_961_Clock.Static": "ed0cf6d26488b51f57debb5e4363977921c213e23b33de14401f6d43a1c8c3fc",
+    "both_Thermal1Now_961_Dispatch.Soft": "2a4f1257400cc5745018983c29fc44cb53d80e63a917884d2315054e2bd38a12",
+    "both_Thermal1Now_961_Evolution.Joint": "b5b6fe6222ddaf4318ef69e92b69f6c212c45d4dac07443ef976310be206b7ee",
+    "both_Thermal1Now_961_Evolution.NoTransport": "bc560e94c2cd4dabe7433ebf06a2a5f97a647fe493f2986f7bb0757efec85c14",
+    "both_Thermal1Now_961_Evolution.OneScale": "e03428fedc43e9f2e875685921ddf98b789f5aad7772d048faa4ecf96171b8a1",
+    "both_Thermal1Now_961_Orbit": "59de80fe7e79a4b6abb3ca0f2b22b89ef37d2306d7b068877f718adb6b0edace",
+    "both_Thermal1Now_961_Packet.Flat": "a412e82a8c5c4bd411399a5fa887acd97129819824925cbc47c9c383a88b6875",
+    "both_Thermal1Now_961_Packet.Full": "77eab8797718b6be71dbf1519f97536c2465b93cddfbdc85d0891815ef54812b",
+    "both_Thermal1Now_961_Packet.NoSplit": "a05e358b12053fa08b39ac399c5dab5cc270df70139bfcec31894ca51195d45c",
+    "both_Thermal1Now_961_Packet.NoStation": "b3f280e3e550da62e75575c48c6cdc3353bd54ea0d9a2dbe7b42034bef19629b",
+    "both_Thermal1Now_961_Retarded.NoOdd": "5d6c0e4a7616d374f0a7d890c104a7feab3ff5c8de5d65704d2f2fefb8da28b3",
+    "both_Thermal1Now_961_Synthesis.Joint": "93f7323ca9ce63b201c0b29c1a34d7bfb62be354a84b37b039bafda42cc40b87",
+    "both_Thermal1Now_961_Synthesis.Uniform": "670239ccf90e8dc3713414b3a1fc3ec7140e074f2e43eb872cce29a44d373b82"
+  },
+  "eligible": [
+    "Clock.Full",
+    "Evolution.Joint",
+    "Packet.Full"
+  ],
+  "input": "a1d887663e6ba3bf9bef683b678010ece77d448bee5630e099f4f4afa7b0ed86",
+  "primary": "Evolution.Joint",
+  "records": {
+    "Clock.Full": {
+      "by_seed": [
+        {
+          "criterion": 11.401626372081633,
+          "heating": 19.183245657954906,
+          "oldDev": 26.435816244658948,
+          "oldRB": 1.8570373043039212,
+          "pressure": 5.393744576648696,
+          "seed": 958,
+          "thermal": 15.825366402305926,
+          "validation": 0.862221609801054
+        },
+        {
+          "criterion": 10.868903201793803,
+          "heating": 18.669378865909326,
+          "oldDev": 22.419445640611112,
+          "oldRB": 1.534240632451267,
+          "pressure": 5.7107835646091125,
+          "seed": 959,
+          "thermal": 14.207688379657236,
+          "validation": 0.8640209510922432
+        },
+        {
+          "criterion": 11.267826822980307,
+          "heating": 18.832087700519928,
+          "oldDev": 25.68711942200791,
+          "oldRB": 2.6197812239271756,
+          "pressure": 5.092396858690506,
+          "seed": 960,
+          "thermal": 15.712996115485005,
+          "validation": 0.8613678216934204
+        },
+        {
+          "criterion": 11.025628234043559,
+          "heating": 21.256067664751587,
+          "oldDev": 24.139807616356013,
+          "oldRB": 1.6740087149944904,
+          "pressure": 4.603559731412544,
+          "seed": 961,
+          "thermal": 15.68996133203403,
+          "validation": 0.8633776865899563
+        }
+      ],
+      "mean": {
+        "criterion": 11.140996157724826,
+        "heating": 19.48519497228394,
+        "oldDev": 24.670547230908493,
+        "oldRB": 1.9212669689192134,
+        "pressure": 5.200121182840215,
+        "thermal": 15.35900305737055,
+        "validation": 0.8627470172941685
+      }
+    },
+    "Clock.NoPhase": {
+      "by_seed": [
+        {
+          "criterion": 10.977734493574303,
+          "heating": 18.836507252966996,
+          "oldDev": 25.097174295033085,
+          "oldRB": 1.6124279507613304,
+          "pressure": 5.064785784371728,
+          "seed": 958,
+          "thermal": 15.182036499587136,
+          "validation": 0.8645929545164108
+        },
+        {
+          "criterion": 11.711399408069767,
+          "heating": 20.983127431406146,
+          "oldDev": 26.98577858592046,
+          "oldRB": 1.916814088850738,
+          "pressure": 5.531889820392699,
+          "seed": 959,
+          "thermal": 16.62857336872578,
+          "validation": 0.8639509715139866
+        },
+        {
+          "criterion": 11.10820273623267,
+          "heating": 21.842328433359192,
+          "oldDev": 23.41960891337349,
+          "oldRB": 1.6376654779506783,
+          "pressure": 4.992260615360921,
+          "seed": 960,
+          "thermal": 15.633200941561121,
+          "validation": 0.8650538139045238
+        },
+        {
+          "criterion": 11.045118152079311,
+          "heating": 19.5139355380478,
+          "oldDev": 26.86589261096287,
+          "oldRB": 2.982125536876312,
+          "pressure": 4.011615458995532,
+          "seed": 961,
+          "thermal": 16.45398456196233,
+          "validation": 0.8651792742311954
+        }
+      ],
+      "mean": {
+        "criterion": 11.210613697489013,
+        "heating": 20.293974663945033,
+        "oldDev": 25.592113601322477,
+        "oldRB": 2.0372582636097647,
+        "pressure": 4.900137919780221,
+        "thermal": 15.974448842959092,
+        "validation": 0.8646942535415292
+      }
+    },
+    "Clock.Only": {
+      "by_seed": [
+        {
+          "criterion": 9.641153678805306,
+          "heating": 14.531030580618342,
+          "oldDev": 23.28405455019943,
+          "oldRB": 1.5593447295770613,
+          "pressure": 4.460434167055205,
+          "seed": 958,
+          "thermal": 13.124809953464945,
+          "validation": 0.8781325146555901
+        },
+        {
+          "criterion": 10.365148342105513,
+          "heating": 20.155899101310094,
+          "oldDev": 23.98421241827008,
+          "oldRB": 1.3951948258019709,
+          "pressure": 4.257561826263312,
+          "seed": 959,
+          "thermal": 15.178435448460712,
+          "validation": 0.8769340254366398
+        },
+        {
+          "criterion": 9.744414281384561,
+          "heating": 20.747829699865118,
+          "oldDev": 21.602991376159753,
+          "oldRB": 0.9008247460359997,
+          "pressure": 3.6468692864174757,
+          "seed": 960,
+          "thermal": 14.417215274020291,
+          "validation": 0.8811846971511841
+        },
+        {
+          "criterion": 9.623178187110813,
+          "heating": 20.587513015625735,
+          "oldDev": 21.1195393998448,
+          "oldRB": 2.3719503150171684,
+          "pressure": 2.946108083708887,
+          "seed": 961,
+          "thermal": 14.693000910162567,
+          "validation": 0.8796595074236393
+        }
+      ],
+      "mean": {
+        "criterion": 9.84347362235155,
+        "heating": 19.00556809935482,
+        "oldDev": 22.497699436118513,
+        "oldRB": 1.55682865410805,
+        "pressure": 3.82774334086122,
+        "thermal": 14.35336539652713,
+        "validation": 0.8789776861667633
+      }
+    },
+    "Clock.Single": {
+      "by_seed": [
+        {
+          "criterion": 11.180646310475511,
+          "heating": 21.858548966734727,
+          "oldDev": 25.078405258188006,
+          "oldRB": 1.7458978535759173,
+          "pressure": 4.484931787780622,
+          "seed": 958,
+          "thermal": 16.22761735949955,
+          "validation": 0.8634623847901821
+        },
+        {
+          "criterion": 11.072876520336543,
+          "heating": 19.9903324291537,
+          "oldDev": 23.092975737749434,
+          "oldRB": 0.8035743667387907,
+          "pressure": 5.752480450284059,
+          "seed": 959,
+          "thermal": 14.628960844547308,
+          "validation": 0.8628065586090088
+        },
+        {
+          "criterion": 12.09595064762704,
+          "heating": 21.283856442519898,
+          "oldDev": 27.20838033353994,
+          "oldRB": 2.535369663368525,
+          "pressure": 6.149703040269006,
+          "seed": 960,
+          "thermal": 17.00920214647612,
+          "validation": 0.8635455518960953
+        },
+        {
+          "criterion": 11.263781153431257,
+          "heating": 19.477713091649317,
+          "oldDev": 25.987379031451574,
+          "oldRB": 2.79793220629605,
+          "pressure": 4.837841910426121,
+          "seed": 961,
+          "thermal": 16.087674776465647,
+          "validation": 0.8633315041661263
+        }
+      ],
+      "mean": {
+        "criterion": 11.403313657967587,
+        "heating": 20.65261273251441,
+        "oldDev": 25.341785090232236,
+        "oldRB": 1.9706935224948208,
+        "pressure": 5.306239297189952,
+        "thermal": 15.988363781747157,
+        "validation": 0.8632864998653531
+      }
+    },
+    "Clock.Static": {
+      "by_seed": [
+        {
+          "criterion": 11.335888761334513,
+          "heating": 19.25554483798704,
+          "oldDev": 26.382704989545104,
+          "oldRB": 2.1428437001362988,
+          "pressure": 5.095131597462432,
+          "seed": 958,
+          "thermal": 15.927031175889482,
+          "validation": 0.8618968911468983
+        },
+        {
+          "criterion": 11.152583452115138,
+          "heating": 21.49131610447852,
+          "oldDev": 26.140956514804504,
+          "oldRB": 0.8912347487057048,
+          "pressure": 4.468578558821523,
+          "seed": 959,
+          "thermal": 16.174502455996244,
+          "validation": 0.863542877137661
+        },
+        {
+          "criterion": 10.378026129366967,
+          "heating": 20.578190237414752,
+          "oldDev": 21.619499910796247,
+          "oldRB": 2.1384644544197418,
+          "pressure": 3.824769871046907,
+          "seed": 960,
+          "thermal": 14.778718200876915,
+          "validation": 0.8639312759041786
+        },
+        {
+          "criterion": 10.046875475512707,
+          "heating": 16.870139553124798,
+          "oldDev": 23.58277992394404,
+          "oldRB": 1.3791060601536786,
+          "pressure": 3.9100330902484437,
+          "seed": 961,
+          "thermal": 13.944008512407507,
+          "validation": 0.865935605019331
+        }
+      ],
+      "mean": {
+        "criterion": 10.728343454582332,
+        "heating": 19.548797683251276,
+        "oldDev": 24.431485334772475,
+        "oldRB": 1.637912240853856,
+        "pressure": 4.324628279394826,
+        "thermal": 15.206065086292538,
+        "validation": 0.8638266623020172
+      }
+    },
+    "Dispatch.Soft": {
+      "by_seed": [
+        {
+          "criterion": 11.017195603183316,
+          "heating": 17.885547913993584,
+          "oldDev": 25.01375831001248,
+          "oldRB": 2.4680096771328874,
+          "pressure": 4.805914403542111,
+          "seed": 958,
+          "thermal": 15.122438633712983,
+          "validation": 0.8582374714314938
+        },
+        {
+          "criterion": 11.719073506451327,
+          "heating": 19.894415149845045,
+          "oldDev": 21.53903628338253,
+          "oldRB": 2.333444968406062,
+          "pressure": 7.003768448453352,
+          "seed": 959,
+          "thermal": 14.588965467211212,
+          "validation": 0.8551280684769154
+        },
+        {
+          "criterion": 11.266332295505176,
+          "heating": 22.397828570117074,
+          "oldDev": 24.47982417920793,
+          "oldRB": 2.430540569059214,
+          "pressure": 4.047963295845991,
+          "seed": 960,
+          "thermal": 16.436064439461408,
+          "validation": 0.856607124209404
+        },
+        {
+          "criterion": 11.235864029106578,
+          "heating": 22.589422860859965,
+          "oldDev": 24.706441496582844,
+          "oldRB": 1.7743569300433304,
+          "pressure": 4.277538317355667,
+          "seed": 961,
+          "thermal": 16.356740429162045,
+          "validation": 0.8600796200335026
+        }
+      ],
+      "mean": {
+        "criterion": 11.309616358561598,
+        "heating": 20.69180362370392,
+        "oldDev": 23.934765067296446,
+        "oldRB": 2.2515880361603737,
+        "pressure": 5.03379611629928,
+        "thermal": 15.626052242386912,
+        "validation": 0.8575130710378289
+      }
+    },
+    "Evolution.Joint": {
+      "by_seed": [
+        {
+          "criterion": 10.681760980263089,
+          "heating": 19.490246244835664,
+          "oldDev": 24.84398083859054,
+          "oldRB": 1.9476306702877921,
+          "pressure": 3.8874137479986803,
+          "seed": 958,
+          "thermal": 15.427285917904664,
+          "validation": 0.8624500557780266
+        },
+        {
+          "criterion": 11.494080241709252,
+          "heating": 20.770545643506487,
+          "oldDev": 26.705010923272678,
+          "oldRB": 1.789461804281589,
+          "pressure": 4.97517448736533,
+          "seed": 959,
+          "thermal": 16.421672790353586,
+          "validation": 0.8611894994974136
+        },
+        {
+          "criterion": 11.09649431414055,
+          "heating": 18.42309270620348,
+          "oldDev": 25.731726653830258,
+          "oldRB": 1.0899917364447398,
+          "pressure": 5.265385398547783,
+          "seed": 960,
+          "thermal": 15.081603698826159,
+          "validation": 0.8613450638949871
+        },
+        {
+          "criterion": 11.549839739607147,
+          "heating": 18.218276753244933,
+          "oldDev": 29.388152262437917,
+          "oldRB": 2.4067195554799525,
+          "pressure": 4.745134754890068,
+          "seed": 961,
+          "thermal": 16.671049523720935,
+          "validation": 0.8592491745948792
+        }
+      ],
+      "mean": {
+        "criterion": 11.20554381893001,
+        "heating": 19.225540336947642,
+        "oldDev": 26.66721766953285,
+        "oldRB": 1.8084509416235184,
+        "pressure": 4.718277097200466,
+        "thermal": 15.900402982701337,
+        "validation": 0.8610584484413266
+      }
+    },
+    "Evolution.NoTransport": {
+      "by_seed": [
+        {
+          "criterion": 11.408543198162377,
+          "heating": 19.1729305997541,
+          "oldDev": 28.80235257544784,
+          "oldRB": 1.2683433825808499,
+          "pressure": 4.910140752076098,
+          "seed": 958,
+          "thermal": 16.414542185927598,
+          "validation": 0.8635285161435604
+        },
+        {
+          "criterion": 11.313659547281611,
+          "heating": 20.867529251678263,
+          "oldDev": 25.77741751962488,
+          "oldRB": 1.0428712118256023,
+          "pressure": 4.922664303183777,
+          "seed": 959,
+          "thermal": 15.895939327709582,
+          "validation": 0.8597326725721359
+        },
+        {
+          "criterion": 10.6746069658194,
+          "heating": 19.05288043210748,
+          "oldDev": 23.559400620381112,
+          "oldRB": 1.919099378644118,
+          "pressure": 4.3486211394065055,
+          "seed": 960,
+          "thermal": 14.843793477044237,
+          "validation": 0.8609019406139851
+        },
+        {
+          "criterion": 11.242497842895258,
+          "heating": 18.049316399634908,
+          "oldDev": 26.61564624831908,
+          "oldRB": 0.6434722507570267,
+          "pressure": 5.768786740316745,
+          "seed": 961,
+          "thermal": 15.102811632903672,
+          "validation": 0.8633740618824959
+        }
+      ],
+      "mean": {
+        "criterion": 11.159826888539662,
+        "heating": 19.285664170793687,
+        "oldDev": 26.188704240943228,
+        "oldRB": 1.2184465559518993,
+        "pressure": 4.987553233745782,
+        "thermal": 15.564271655896272,
+        "validation": 0.8618842978030443
+      }
+    },
+    "Evolution.OneScale": {
+      "by_seed": [
+        {
+          "criterion": 10.606484884276144,
+          "heating": 19.10820230606355,
+          "oldDev": 23.193240535153357,
+          "oldRB": 1.4196318460043544,
+          "pressure": 4.619294443810851,
+          "seed": 958,
+          "thermal": 14.573691562407086,
+          "validation": 0.8636353947222233
+        },
+        {
+          "criterion": 10.820827458943489,
+          "heating": 19.470842331833214,
+          "oldDev": 26.922178096562575,
+          "oldRB": 1.6409888052506427,
+          "pressure": 3.5495276920105567,
+          "seed": 959,
+          "thermal": 16.011336411215478,
+          "validation": 0.8605798631906509
+        },
+        {
+          "criterion": 10.415996548935738,
+          "heating": 16.85760703830066,
+          "oldDev": 25.274843396572912,
+          "oldRB": 1.6728408379169557,
+          "pressure": 4.0480309829607375,
+          "seed": 960,
+          "thermal": 14.601763757596842,
+          "validation": 0.8631070591509342
+        },
+        {
+          "criterion": 10.737025044462726,
+          "heating": 18.38899112847372,
+          "oldDev": 26.57809022589732,
+          "oldRB": 1.744435248976095,
+          "pressure": 3.991374188759822,
+          "seed": 961,
+          "thermal": 15.570505534449046,
+          "validation": 0.863947194069624
+        }
+      ],
+      "mean": {
+        "criterion": 10.645083484154524,
+        "heating": 18.456410701167787,
+        "oldDev": 25.49208806354654,
+        "oldRB": 1.619474184537012,
+        "pressure": 4.052056826885492,
+        "thermal": 15.189324316417114,
+        "validation": 0.8628173777833581
+      }
+    },
+    "Orbit": {
+      "by_seed": [
+        {
+          "criterion": 10.830853007400387,
+          "heating": 19.95760613461901,
+          "oldDev": 25.214053730662457,
+          "oldRB": 2.6587803343639305,
+          "pressure": 4.2488166461529975,
+          "seed": 958,
+          "thermal": 15.943480066548466,
+          "validation": 0.8696503303945065
+        },
+        {
+          "criterion": 9.89220771095506,
+          "heating": 15.987755329420617,
+          "oldDev": 21.53072355759419,
+          "oldRB": 2.2865566872255605,
+          "pressure": 4.193934582705383,
+          "seed": 959,
+          "thermal": 13.268345191413454,
+          "validation": 0.8662458881735802
+        },
+        {
+          "criterion": 10.864164001371824,
+          "heating": 20.49092512018734,
+          "oldDev": 21.413886747122156,
+          "oldRB": 1.603228724958461,
+          "pressure": 5.51033296446537,
+          "seed": 960,
+          "thermal": 14.502680197422654,
+          "validation": 0.8656286373734474
+        },
+        {
+          "criterion": 10.79303658573664,
+          "heating": 19.701026888386597,
+          "oldDev": 24.204883882927085,
+          "oldRB": 1.9152459372434483,
+          "pressure": 4.81369779088372,
+          "seed": 961,
+          "thermal": 15.273718902852375,
+          "validation": 0.8695897869765759
+        }
+      ],
+      "mean": {
+        "criterion": 10.59506532636598,
+        "heating": 19.034328368153393,
+        "oldDev": 23.090886979576467,
+        "oldRB": 2.11595292094785,
+        "pressure": 4.691695496051867,
+        "thermal": 14.747056089559237,
+        "validation": 0.8677786607295275
+      }
+    },
+    "Packet.Flat": {
+      "by_seed": [
+        {
+          "criterion": 12.072772733037063,
+          "heating": 24.1679428164851,
+          "oldDev": 27.630518886149204,
+          "oldRB": 1.3831033849442398,
+          "pressure": 5.267401232246971,
+          "seed": 958,
+          "thermal": 17.72718836252618,
+          "validation": 0.8620079346001148
+        },
+        {
+          "criterion": 11.40353246230771,
+          "heating": 21.802095362738072,
+          "oldDev": 24.93137667749028,
+          "oldRB": 1.5665803239203302,
+          "pressure": 4.950617888382148,
+          "seed": 959,
+          "thermal": 16.100017454716227,
+          "validation": 0.8596182316541672
+        },
+        {
+          "criterion": 10.764314166454415,
+          "heating": 21.70904418641102,
+          "oldDev": 23.59734351316387,
+          "oldRB": 1.2138144960931907,
+          "pressure": 4.095270689315155,
+          "seed": 960,
+          "thermal": 15.506734065222695,
+          "validation": 0.8634575046598911
+        },
+        {
+          "criterion": 11.252203891012792,
+          "heating": 17.86423995001023,
+          "oldDev": 27.361925733968917,
+          "oldRB": 1.7907656734941768,
+          "pressure": 4.991030011633901,
+          "seed": 961,
+          "thermal": 15.672310452491109,
+          "validation": 0.8598619513213634
+        }
+      ],
+      "mean": {
+        "criterion": 11.373205813202995,
+        "heating": 21.385830578911104,
+        "oldDev": 25.880291202693066,
+        "oldRB": 1.4885659696129845,
+        "pressure": 4.826079955394544,
+        "thermal": 16.25156258373905,
+        "validation": 0.8612364055588841
+      }
+    },
+    "Packet.Full": {
+      "by_seed": [
+        {
+          "criterion": 11.148351806719667,
+          "heating": 17.00065129028623,
+          "oldDev": 24.640962358726593,
+          "oldRB": 2.5832058555165682,
+          "pressure": 5.765864522340025,
+          "seed": 958,
+          "thermal": 14.741606501509798,
+          "validation": 0.8616779930889606
+        },
+        {
+          "criterion": 10.212636212943652,
+          "heating": 14.55498681448092,
+          "oldDev": 24.116905071909265,
+          "oldRB": 1.2051631630351167,
+          "pressure": 4.7302012817804435,
+          "seed": 959,
+          "thermal": 13.292351683141767,
+          "validation": 0.8618328459560871
+        },
+        {
+          "criterion": 11.512453302565923,
+          "heating": 18.865400363888707,
+          "oldDev": 25.848097770256253,
+          "oldRB": 0.7100903201877728,
+          "pressure": 6.056041687390179,
+          "seed": 960,
+          "thermal": 15.141196151444243,
+          "validation": 0.8574604354798794
+        },
+        {
+          "criterion": 11.444054094522258,
+          "heating": 23.082393502392673,
+          "oldDev": 25.458109585147394,
+          "oldRB": 2.308382159037692,
+          "pressure": 4.235921224650275,
+          "seed": 961,
+          "thermal": 16.94962841552592,
+          "validation": 0.8600210808217525
+        }
+      ],
+      "mean": {
+        "criterion": 11.079373854187875,
+        "heating": 18.375857992762132,
+        "oldDev": 25.016018696509878,
+        "oldRB": 1.7017103744442874,
+        "pressure": 5.197007179040231,
+        "thermal": 15.03119568790543,
+        "validation": 0.8602480888366699
+      }
+    },
+    "Packet.NoSplit": {
+      "by_seed": [
+        {
+          "criterion": 11.918969678162483,
+          "heating": 21.035897417774386,
+          "oldDev": 30.24262308501976,
+          "oldRB": 1.3520687888931016,
+          "pressure": 4.90569130678844,
+          "seed": 958,
+          "thermal": 17.543529763895748,
+          "validation": 0.8599795289337635
+        },
+        {
+          "criterion": 11.313578983135212,
+          "heating": 21.1114171574066,
+          "oldDev": 23.365576628581174,
+          "oldRB": 2.0740759335855175,
+          "pressure": 5.417051463298361,
+          "seed": 959,
+          "thermal": 15.517023239857764,
+          "validation": 0.8614679612219334
+        },
+        {
+          "criterion": 10.726293572182218,
+          "heating": 18.251208316931965,
+          "oldDev": 24.69462934231792,
+          "oldRB": 1.4843233449550963,
+          "pressure": 4.26172753248567,
+          "seed": 960,
+          "thermal": 14.810053668068328,
+          "validation": 0.8570249751210213
+        },
+        {
+          "criterion": 11.862874116865909,
+          "heating": 22.173715611235124,
+          "oldDev": 25.86971606189641,
+          "oldRB": 1.4568627316363436,
+          "pressure": 5.619674528109364,
+          "seed": 961,
+          "thermal": 16.500098134922627,
+          "validation": 0.8572816252708435
+        }
+      ],
+      "mean": {
+        "criterion": 11.455429087586456,
+        "heating": 20.64305962583702,
+        "oldDev": 26.043136279453815,
+        "oldRB": 1.5918326997675147,
+        "pressure": 5.0510362076704585,
+        "thermal": 16.092676201686118,
+        "validation": 0.8589385226368904
+      }
+    },
+    "Packet.NoStation": {
+      "by_seed": [
+        {
+          "criterion": 11.388308434673418,
+          "heating": 20.296811477566845,
+          "oldDev": 24.775091263868898,
+          "oldRB": 2.508972427874101,
+          "pressure": 5.133298807949915,
+          "seed": 958,
+          "thermal": 15.860291723103282,
+          "validation": 0.8593715205788612
+        },
+        {
+          "criterion": 11.189836336926696,
+          "heating": 20.685783094482012,
+          "oldDev": 26.65508757024225,
+          "oldRB": 1.4786178722460575,
+          "pressure": 4.482820493774986,
+          "seed": 959,
+          "thermal": 16.273162845656774,
+          "validation": 0.8637462966144085
+        },
+        {
+          "criterion": 11.400782224919071,
+          "heating": 19.345989451076218,
+          "oldDev": 27.25804082292431,
+          "oldRB": 1.1986428256511084,
+          "pressure": 5.086299840235265,
+          "seed": 960,
+          "thermal": 15.934224366550547,
+          "validation": 0.8592765741050243
+        },
+        {
+          "criterion": 11.48901005106902,
+          "heating": 18.85520105902997,
+          "oldDev": 25.91925104260432,
+          "oldRB": 2.47821366544414,
+          "pressure": 5.416032589943553,
+          "seed": 961,
+          "thermal": 15.750888589026141,
+          "validation": 0.8579434156417847
+        }
+      ],
+      "mean": {
+        "criterion": 11.366984261897052,
+        "heating": 19.79594627053876,
+        "oldDev": 26.151867674909944,
+        "oldRB": 1.9161116978038517,
+        "pressure": 5.02961293297593,
+        "thermal": 15.954641881084186,
+        "validation": 0.8600844517350197
+      }
+    },
+    "Retarded.NoOdd": {
+      "by_seed": [
+        {
+          "criterion": 10.615842024205843,
+          "heating": 15.280968915468229,
+          "oldDev": 23.64687159474086,
+          "oldRB": 2.090834450222423,
+          "pressure": 5.2580180754438715,
+          "seed": 958,
+          "thermal": 13.672891653477171,
+          "validation": 0.8593299649655819
+        },
+        {
+          "criterion": 11.080067719436748,
+          "heating": 20.524457411499284,
+          "oldDev": 22.69951983082882,
+          "oldRB": 1.536544992216804,
+          "pressure": 5.268388551218894,
+          "seed": 959,
+          "thermal": 14.920174078181637,
+          "validation": 0.859625730663538
+        },
+        {
+          "criterion": 10.245345289675342,
+          "heating": 16.328765065924998,
+          "oldDev": 25.498427576684758,
+          "oldRB": 1.203186971754211,
+          "pressure": 3.8072930078416167,
+          "seed": 960,
+          "thermal": 14.343459871454655,
+          "validation": 0.8624474816024303
+        },
+        {
+          "criterion": 10.964242287593787,
+          "heating": 15.156659758166402,
+          "oldDev": 21.936194595293877,
+          "oldRB": 2.42805661283626,
+          "pressure": 6.746595934709609,
+          "seed": 961,
+          "thermal": 13.173636988765514,
+          "validation": 0.8602338023483753
+        }
+      ],
+      "mean": {
+        "criterion": 10.72637433022793,
+        "heating": 16.82271278776473,
+        "oldDev": 23.445253399387077,
+        "oldRB": 1.8146557567574244,
+        "pressure": 5.270073892303498,
+        "thermal": 14.027540647969746,
+        "validation": 0.8604092448949814
+      }
+    },
+    "Synthesis.Joint": {
+      "by_seed": [
+        {
+          "criterion": 11.04138574152352,
+          "heating": 18.658452699628334,
+          "oldDev": 25.582848248303492,
+          "oldRB": 0.7239639761614569,
+          "pressure": 5.192348531288815,
+          "seed": 958,
+          "thermal": 14.988421641364427,
+          "validation": 0.8610561229288578
+        },
+        {
+          "criterion": 11.833355000683998,
+          "heating": 24.243789717942676,
+          "oldDev": 28.11058450421855,
+          "oldRB": 0.6901779217895809,
+          "pressure": 4.577548332351822,
+          "seed": 959,
+          "thermal": 17.681517381316937,
+          "validation": 0.8605517856776714
+        },
+        {
+          "criterion": 10.482280216239765,
+          "heating": 19.77963658797125,
+          "oldDev": 22.49444848536678,
+          "oldRB": 0.20371983285781825,
+          "pressure": 4.551324283400026,
+          "seed": 960,
+          "thermal": 14.159268302065284,
+          "validation": 0.8613676801323891
+        },
+        {
+          "criterion": 12.11339455062122,
+          "heating": 21.329180020762305,
+          "oldDev": 27.688143775101913,
+          "oldRB": 1.4502190912805246,
+          "pressure": 6.297188042502999,
+          "seed": 961,
+          "thermal": 16.822514295714914,
+          "validation": 0.86225975304842
+        }
+      ],
+      "mean": {
+        "criterion": 11.367603877267126,
+        "heating": 21.00276475657614,
+        "oldDev": 25.969006253247684,
+        "oldRB": 0.7670202055223452,
+        "pressure": 5.154602297385916,
+        "thermal": 15.91293040511539,
+        "validation": 0.8613088354468346
+      }
+    },
+    "Synthesis.Uniform": {
+      "by_seed": [
+        {
+          "criterion": 10.773435301514619,
+          "heating": 17.787944743105967,
+          "oldDev": 26.576013712161885,
+          "oldRB": 1.8668374929083575,
+          "pressure": 4.019402403629025,
+          "seed": 958,
+          "thermal": 15.410265316058736,
+          "validation": 0.8605076037347317
+        },
+        {
+          "criterion": 9.71503954253074,
+          "heating": 14.313830379723802,
+          "oldDev": 22.65731382156668,
+          "oldRB": 0.7660925192384815,
+          "pressure": 4.111540081604104,
+          "seed": 959,
+          "thermal": 12.579078906842987,
+          "validation": 0.8617577031254768
+        },
+        {
+          "criterion": 10.726856991340933,
+          "heating": 21.17704973217012,
+          "oldDev": 20.91318430927306,
+          "oldRB": 1.6585663352997715,
+          "pressure": 4.745815700236911,
+          "seed": 960,
+          "thermal": 14.582933458914317,
+          "validation": 0.8608569577336311
+        },
+        {
+          "criterion": 11.100263329178688,
+          "heating": 16.902128618821067,
+          "oldDev": 24.332431660153176,
+          "oldRB": 2.9486849932083725,
+          "pressure": 5.659671122465393,
+          "seed": 961,
+          "thermal": 14.727748424060872,
+          "validation": 0.8618007600307465
+        }
+      ],
+      "mean": {
+        "criterion": 10.578898791141244,
+        "heating": 17.545238368455237,
+        "oldDev": 23.619735875788702,
+        "oldRB": 1.8100453351637458,
+        "pressure": 4.634107326983858,
+        "thermal": 14.325006526469227,
+        "validation": 0.8612307561561465
+      }
+    }
+  },
+  "supply": "44216ee5a30331ed50d9f90c3055a506908d6a9fe8e33621a794b8146f9643ca"
+}

@@ -1,0 +1,122 @@
+{
+  "heated": {
+    "arch": "heated",
+    "counts": {
+      "cal": 6144,
+      "design": 6144,
+      "dev": 6144,
+      "fit": 79872
+    },
+    "digests": {
+      "FourHybrid": "b125b0f7074dcb588bffb39dee236f473c6f08adcd0e41583d5507fc1d615a16",
+      "Thermal1Now": "ff5b0a70b5f3fd3f0c6cd0f75f4ca50c99fd282608423843840cefcb4e35a293",
+      "meta": "28c2d61837949859d80bb83eb47d35b175f500e53cc453f6aa1ea79560b9e68d"
+    },
+    "n": 98304
+  },
+  "noslip": {
+    "arch": "noslip",
+    "counts": {
+      "cal": 9216,
+      "design": 9216,
+      "dev": 9216,
+      "fit": 119808
+    },
+    "digests": {
+      "FourHybrid": "4e9c239caff59945101ab08d02c5c49ac7c3b31a995849631331eb9aca22a339",
+      "Thermal1Now": "6605f4dd175a18a11e5e47c5ae38829b205df139756b72c85218f47bd64f1da4",
+      "meta": "84c49a97f20b73e78f3615f39faecfcbca15b13625eb5110bbb539495cde4a8f"
+    },
+    "n": 147456
+  },
+  "reflect": {
+    "arch": "reflect",
+    "counts": {
+      "cal": 49152,
+      "design": 49152,
+      "dev": 49152,
+      "fit": 638976
+    },
+    "digests": {
+      "FourHybrid": "4fec2a2a4263a26d5b5446e178e8a52b715f7ba296b1a63777d827c2693edd22",
+      "Thermal1Now": "c9bec87e1840312e759c211ccded997695aed045636435abe3d5dfc5bafbf4aa",
+      "meta": "0c3d2b8224bf9d79feaeb0cbbc83fec84672e099815d112c279c2a44cb41cbec"
+    },
+    "n": 786432
+  },
+  "scatter": {
+    "arch": "scatter",
+    "counts": {
+      "cal": 6144,
+      "design": 6144,
+      "dev": 6144,
+      "fit": 79872
+    },
+    "digests": {
+      "FourHybrid": "05006ad71e1a0380715a0b16c980986f3fac3d0b59ca3e85c754050a357e5e7d",
+      "Thermal1Now": "3a7a1760bfd6ddbcaa462e42fab4766aeeea39ae29435ba86de0544a125bbb1e",
+      "meta": "e9f99be5e85063d161d95bc490642c56f78afaf4d0491408eb2fb194db2ac603"
+    },
+    "n": 98304
+  },
+  "thermalV": {
+    "arch": "thermalV",
+    "counts": {
+      "cal": 12288,
+      "design": 12288,
+      "dev": 12288,
+      "fit": 159744
+    },
+    "digests": {
+      "FourHybrid": "39ba1f4a800bf98f63a02bd6dc65185d2f3a318a9e7f75e9ea947e938775912a",
+      "Thermal1Now": "42ef67b3caffee0a19657034a69e3e784e762f6673d98c98400b6fa56d0a7df3",
+      "meta": "3f55148c232bfbe11fab3b347fb40b3f45c5b63a50732082148a8c4fad5ba217"
+    },
+    "n": 196608
+  },
+  "transport": {
+    "arch": "transport",
+    "counts": {
+      "cal": 32768,
+      "design": 32768,
+      "dev": 32768,
+      "fit": 425984
+    },
+    "digests": {
+      "FourHybrid": "2c394059d2ae15b1cea7c04cc7a66373f063bc8400c43f6c928456da8141884b",
+      "Thermal1Now": "f5585a09482882b9017adc514c1cc7a5cd35b38c9f5f4805630c9f2d63018ea8",
+      "meta": "777ecee7610ed870bfe69d690a0a49835c765f36505352788ef8801305badbee"
+    },
+    "n": 524288
+  },
+  "wideflow": {
+    "arch": "wideflow",
+    "counts": {
+      "cal": 15360,
+      "design": 15360,
+      "dev": 15360,
+      "fit": 199680
+    },
+    "digests": {
+      "FourHybrid": "50771e4c032452a1401c561733b459b1d44bcef03ffbbae7d12350a4a15f0f70",
+      "Thermal1Now": "a0a99de5155c7a4a11b15a8837570a27b3ddf1debf2d2f13002788f2ce295309",
+      "meta": "04e073d67cd1f671e716009b72c1004ab42763eabbb53e91e4d2da068a260943"
+    },
+    "n": 245760
+  },
+  "widewave": {
+    "arch": "widewave",
+    "counts": {
+      "cal": 32768,
+      "design": 32768,
+      "dev": 32768,
+      "fit": 425984
+    },
+    "digests": {
+      "FourHybrid": "6704f8f7943858a9d131cb7d56351e0c205485d9de64d665b1df19da32b94c42",
+      "Thermal1Now": "5d1cbca9418c94d9032f0636c5432dac32b2084e6fba8a06c06ce11678212f0d",
+      "meta": "8777e1e2b99cbce704acf4cc22d4d89058ce95528a395642817299ba31fbab01"
+    },
+    "n": 524288
+  }
+}

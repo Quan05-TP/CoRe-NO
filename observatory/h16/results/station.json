@@ -1,0 +1,119 @@
+{
+  "evidence": {
+    "seal": "cafd74ae4ecace4cc50df727ef7c5c03b5a3c97bc1a3eb9aef3f75fcf149d988",
+    "tags": {
+      "FourHybrid": {
+        "filters": "9d2cf6b031d4e9111cd6d4b7868fa8d185f5f89872da80beeda331f803833eae",
+        "receipt": "weights/main/both_FourHybrid_12763_Packet.Full.json",
+        "weights": "3ba829ed0fcb2eada3a5ae9dcd5b84aff37ac0142f23eb56f9668004ea522807"
+      },
+      "Thermal1Now": {
+        "filters": "4172785ae9dd3038adf2531b7650ee52c2d6f9dd772df404ca4ea9856c42a6ba",
+        "receipt": "weights/main/both_Thermal1Now_12763_Packet.Full.json",
+        "weights": "3a9dd9c76e23a270cc59223e8b8afe587e1296d5df8e3e05874a8df43dcbe2f4"
+      }
+    }
+  },
+  "metrics": {
+    "FourHybrid": {
+      "Discontinuous": {
+        "deep_oracle_vs_uniform": 6.957775867977512,
+        "deep_selected_vs_hold": 0.42542958540302545,
+        "deep_selected_vs_uniform": 1.4030553064424356,
+        "deep_uniform_vs_hold": -0.9915375411255534,
+        "edge_fixed_vs_mean": 28.10878747623785,
+        "edge_min_vs_mean": 36.399663812193026,
+        "exact_chart": 0.085,
+        "fraction_of_available": 0.20165284611996034,
+        "mean_rank_correlation": 0.18429411764705883,
+        "n": 400
+      },
+      "Inclusions": {
+        "deep_oracle_vs_uniform": 6.874425585853794,
+        "deep_selected_vs_hold": -0.41891475098190245,
+        "deep_selected_vs_uniform": 1.1651013898370532,
+        "deep_uniform_vs_hold": -1.6026890937246963,
+        "edge_fixed_vs_mean": 25.56745572215162,
+        "edge_min_vs_mean": 33.004646576929574,
+        "exact_chart": 0.065,
+        "fraction_of_available": 0.16948345360441172,
+        "mean_rank_correlation": 0.13603676470588236,
+        "n": 400
+      },
+      "Pressure": {
+        "deep_oracle_vs_uniform": 6.91890033119903,
+        "deep_selected_vs_hold": 0.03288514208823479,
+        "deep_selected_vs_uniform": 1.2920708442321183,
+        "deep_uniform_vs_hold": -1.2756682395360652,
+        "edge_fixed_vs_mean": 26.90735483470267,
+        "edge_min_vs_mean": 34.79464529445659,
+        "exact_chart": 0.075,
+        "fraction_of_available": 0.18674511589736928,
+        "mean_rank_correlation": 0.16016544117647058,
+        "n": 800
+      },
+      "Thermal": {
+        "deep_oracle_vs_uniform": 7.034743073228855,
+        "deep_selected_vs_hold": 1.9634178722306328,
+        "deep_selected_vs_uniform": 2.466943010856182,
+        "deep_uniform_vs_hold": -0.5162610033658588,
+        "edge_fixed_vs_mean": 54.44822409662633,
+        "edge_min_vs_mean": 70.70462709431015,
+        "exact_chart": 0.265,
+        "fraction_of_available": 0.35067990190634074,
+        "mean_rank_correlation": 0.1851323529411765,
+        "n": 200
+      }
+    },
+    "Thermal1Now": {
+      "Discontinuous": {
+        "deep_oracle_vs_uniform": 6.952228454480958,
+        "deep_selected_vs_hold": 0.2055333034651552,
+        "deep_selected_vs_uniform": 1.8958195949525969,
+        "deep_uniform_vs_hold": -1.7229503212897512,
+        "edge_fixed_vs_mean": 41.80727931604879,
+        "edge_min_vs_mean": 51.122603704231196,
+        "exact_chart": 0.0575,
+        "fraction_of_available": 0.2726923615018247,
+        "mean_rank_correlation": 0.19202941176470592,
+        "n": 400
+      },
+      "Inclusions": {
+        "deep_oracle_vs_uniform": 6.954304160055735,
+        "deep_selected_vs_hold": -0.5481843336630821,
+        "deep_selected_vs_uniform": 1.4291563437021537,
+        "deep_uniform_vs_hold": -2.0060096921356685,
+        "edge_fixed_vs_mean": 35.858474565019385,
+        "edge_min_vs_mean": 44.49516586525729,
+        "exact_chart": 0.05,
+        "fraction_of_available": 0.20550673522607227,
+        "mean_rank_correlation": 0.17398529411764707,
+        "n": 400
+      },
+      "Pressure": {
+        "deep_oracle_vs_uniform": 6.9531949065634535,
+        "deep_selected_vs_hold": -0.14487784697829742,
+        "deep_selected_vs_uniform": 1.6785403832594303,
+        "deep_uniform_vs_hold": -1.854547559958375,
+        "edge_fixed_vs_mean": 39.00330036154599,
+        "edge_min_vs_mean": 47.99874992174779,
+        "exact_chart": 0.05375,
+        "fraction_of_available": 0.2414056280336651,
+        "mean_rank_correlation": 0.1830073529411765,
+        "n": 800
+      },
+      "Thermal": {
+        "deep_oracle_vs_uniform": 8.594146028233062,
+        "deep_selected_vs_hold": 3.579422580689162,
+        "deep_selected_vs_uniform": 3.855839996270427,
+        "deep_uniform_vs_hold": -0.2875030741030349,
+        "edge_fixed_vs_mean": 33.34294954968078,
+        "edge_min_vs_mean": 62.58329198898498,
+        "exact_chart": 0.265,
+        "fraction_of_available": 0.4486588875268588,
+        "mean_rank_correlation": 0.1376029411764706,
+        "n": 200
+      }
+    }
+  }
+}
