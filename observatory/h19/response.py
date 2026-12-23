@@ -101,6 +101,9 @@ def build(name,arm,data):
     if label=="Fiber":
         from .fiber import Fiber
         return Fiber(name,kind,data)
+    if label=="Caustic":
+        from .caustic import Caustic
+        return Caustic(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)

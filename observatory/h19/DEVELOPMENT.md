@@ -595,3 +595,56 @@ factorization. The net performance of the full method does not establish
 a general benefit over Arrival or Dual. On the short heating plan
 suppressing the factor costs 0.33 points and on the short ocean plan it
 helps by 0.19. This is a test of scale handling within each fit.
+
+
+## Drive down the measured discrepancy and check the hidden target
+
+[Ray](ray.py) shares one bank of carrier amplitudes between measured
+time differences and every hidden endpoint. It takes three relaxed
+steps on the observation residual. With a fixed trace and the preconditioner
+on that trace, each residual is multiplied by I − α R W Rᵀ, up to the
+averaging convention over orientations. W is positive and bounded by
+identity. The step size is at most 1.88 divided by an upper bound on
+the largest eigenvalue. It follows that the Euclidean residual norm
+cannot increase. It does not follow that these directions improve the
+deep target. The Linear arm starts the iteration from zero but retains
+a trace-adaptive preconditioner. Wrong changes the observations used
+for the update after forming the initial state.
+
+[48 development fits at 24 seconds per fit](ray_pilot.json).
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Ray.Joint|9.94|19.59|0.82|-4.48|12.23|-1.61|
+|Ray.NoTrace|10.52|19.74|0.99|-3.01|14.29|0.26|
+|Ray.Off|10.87|19.19|1.19|-4.23|13.57|3.42|
+|Ray.Frozen|10.22|20.71|1.58|-3.45|13.75|0.74|
+|Ray.Flat|8.39|18.10|0.38|-3.72|13.56|-0.29|
+|Ray.Separate|8.50|20.66|1.24|-4.43|12.39|2.23|
+|Ray.Linear|5.13|12.24|0.56|-0.43|3.63|0.05|
+|Ray.Uniform|9.78|18.08|0.89|-3.47|12.58|3.51|
+|Ray.Wrong|8.66|18.08|1.44|-5.08|13.56|-0.44|
+|Arrival.Fixed|11.11|22.66|1.96|-1.94|15.52|1.52|
+|Dual.Transfer|11.26|20.55|1.21|-1.77|17.43|3.07|
+|Flow.Free|9.32|19.78|1.01|-3.42|14.74|3.54|
+
+The observed fit for Ray.Joint is reported in units per frame. The last
+column is the fraction of all predictions with smaller exterior residual
+and *higher* hidden RMSE than the same frozen weights without correction.
+Fractions average both development seeds equally. The checks for an
+increased measured residual have zero violations.
+
+|Panel|Before|After|External improvement with internal loss|
+|---|---:|---:|---:|
+|Layer|.001305|.001175|45.70%|
+|Gauss|.001803|.001625|51.95%|
+|Pressure|.002895|.002610|48.25%|
+|Maze|.001278|.001158|52.08%|
+|Ocean|.014288|.013386|48.35%|
+|Heating|.067604|.066405|46.25%|
+
+Most of the changes in hidden RMSE are tiny. This documents the limited
+diagnostic value of a sign change of the external error. It does not
+show substantial damage on half of all examples. In particular, a
+more accurate exterior fit cannot be counted as a recovered hidden
+state without the independent hidden-region measurement.
