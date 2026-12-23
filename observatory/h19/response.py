@@ -92,6 +92,9 @@ def build(name,arm,data):
     if label=="Ray":
         from .ray import Ray
         return Ray(name,kind,data)
+    if label=="Symbol":
+        from .symbol import Symbol
+        return Symbol(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)

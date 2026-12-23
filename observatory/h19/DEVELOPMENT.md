@@ -527,3 +527,39 @@ Interventions can make a fitted model inconsistent with its encoder.
 Retraining without varying orientation weights is competitive. The
 dependence on depth is strong within these fits. These probes offer
 little evidence for the new readout.
+
+
+## A coherent propagation path versus repeated reinitialization
+
+[Passage](passage.py) treats the normal phase slope as a Gaussian variable
+sampled once per trajectory, conditional on the actual aperture. A carrier
+at distance d acquires the factor exp(−σ²d²/2). A model with independent
+reinitialization at every unit step has exp(−σ²|d|/2). They agree in one
+step for any variance. The two scale channels can simultaneously rotate
+during transit. Rigid fixes their frame along depth. Joint also adapts
+the mean phase rates to the individual input.
+[All 48 development runs](passage_pilot.json), two seeds and 24 s per fit.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Passage.Fixed|12.24|23.15|1.79|-1.54|17.81|3.93|
+|Passage.Joint|11.89|23.04|1.38|-1.24|15.42|2.38|
+|Passage.Rigid|12.77|23.75|2.09|-1.53|16.63|2.28|
+|Passage.Separate|10.62|23.43|1.77|-1.79|16.43|2.49|
+|Passage.Even|11.38|22.90|1.52|-1.53|14.80|2.96|
+|Passage.Sharp|11.82|22.84|2.13|-1.66|13.99|4.16|
+|Passage.Reset|12.17|22.16|2.07|-1.29|16.53|4.41|
+|Passage.Static|11.53|22.31|2.05|-1.62|16.12|3.64|
+|Passage.Frozen|11.58|21.00|2.00|-1.18|16.28|0.73|
+|Arrival.Fixed|11.22|22.73|1.89|-1.93|16.19|1.70|
+|Dual.Transfer|9.66|21.60|1.49|-2.53|18.63|3.07|
+|Flow.Free|9.41|19.24|1.25|-4.82|14.67|4.66|
+
+With fixed fitted weights of Passage.Fixed, swapping to independent steps
+reduces Layer and Gauss from +12.24/+23.15 to +5.84/+15.14. Setting the
+phase uncertainty to zero leaves +1.33/+8.10. Forcing a depth-independent
+frame leaves +12.11/+21.59. On the short thermal histories these three
+interventions yield +11.87/+3.74, +7.81/+3.18 and +9.58/+2.62 from
++17.81/+3.93. Retraining substantially narrows these differences, so
+sensitivity within one fitted representation does not establish its
+irreplaceability. Maze still loses to persistence.
