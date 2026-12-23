@@ -29,7 +29,8 @@ therefore requires access to those files for exact reproduction.
 * Generate the [new simulation bank](CROSSED.md) in BLOCKS, apply the
   [timing correction](RESOLVABLE.md) into HOME/resolved, then verify
   and pack it into HOME/pack. The last line gives STOCK, the SHA-256
-  digest of data.json. Preserve it in the external record.
+  digest of data.json. Compare it to the [published hash](STOCK_SHA256.txt).
+  The full content of that manifest is mirrored as [stock.json](stock.json).
 * Set RUN to HOME/trial22, initially absent. Keep all logs outside RUN.
   Its parent contains pack and blind. Stage only SIM, pack and blind
   on workers. For scoring restore sealed and the 18 reserved archives and changes.json in HOME/resolved after the publication gates. The additional [intervention checks](INTERVENTION.md) use the recorded archive hashes.

@@ -1,6 +1,6 @@
 # Prospective evaluation of signed dynamics under a finite observation budget
 
-Development protocol, to be frozen before model selection. There are
+Prospective protocol. Data locked before model selection. There are
 separate [launch instructions](RUN.md). This trial will not modify
 the decisions or results of [H18](../h18/PROTOCOL.md), [H19](../h19/PROTOCOL.md)
 or [H21](../h21/PROTOCOL.md).
@@ -85,6 +85,13 @@ cannot support a replicated performance claim.
   the [registered pilot-only clock adjustment](RESOLVABLE.md) to 34
   of 416 slab starts. Keep all groups intact. The full run uses
   corrected windows throughout, including the confirmation partition.
+  The [final inventory](stock.json), SHA-256
+  `d15218607ef4fb1e57614f7b186d1b568876d516e5d341918da5a3a0ba336b28`,
+  covers all files, the 2,432 confirmation histories, the check on
+  all 4,480 probes, the repair receipt and the blind table. There are
+  no repeated nonzero pilot vectors within or between folds. The prior
+  data have eight all-zero pilots in fitting and one in design. These
+  remain unchanged. There is no deployment match.
   Retain the original histories for replay of earlier diagnostics only.
 * A shared minibatch contains 20 rows per source. Sample the first
   six sources individually, then five complete quartets per new

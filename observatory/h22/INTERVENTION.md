@@ -18,8 +18,12 @@ training runs are required. This is not a seventh public test system.
   the eight views of one slab start stay together.
 * Only 124 exterior coordinates are packed. The manifest includes
   hashes of the full 18 simulation files and ordered exterior matrix.
-  SHA-256 of the little-endian row-major float32 inputs is
-  `bb026d3e8f687f6264d0253604f1545825a898df8a965668065cdeae77598a8c`.
+  After the [registered timing correction](RESOLVABLE.md) the SHA-256
+  of the 2,432 by 124 little-endian row-major float32 inputs is
+  `dc6d881340e0a763c5be4082948c0257fd857f5acf9789652e10f507bcb19a6d`.
+  This supersedes `bb026d3e8f687f6264d0253604f1545825a898df8a965668065cdeae77598a8c`
+  from the original pilot audit. The [final receipt](stock.json)
+  also fixes the hash of the .npy file and all 18 source hashes.
   Negative copies of the first 2,048 wave rows are generated in memory.
   Each arm receives the 75 values in one fixed layout independently.
   Both layouts are examined. The external pilot, masks, policy and

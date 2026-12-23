@@ -1,0 +1,189 @@
+{
+ "blind": "096c7190a1ddac3716b2d1e6316f1877ce95bb47b4e14c59735de03e6b0735f1",
+ "files": {
+  "cal.bumpforce.npy": {
+   "file": "cal.bumpforce.npy",
+   "hash": "01589764fc397901b915906cc1be18b8cfa4edcbe6d95ea241ebf2354f85e4ac",
+   "rows": 128,
+   "source": "38617b42fefcb408f72094c6d02eb5d4163927e417d70c393487ccac5875d80d"
+  },
+  "cal.bumps.npy": {
+   "file": "cal.bumps.npy",
+   "hash": "a5c5c97355c7a6da6194d5b1be3444a2f957ae1ba40adc321cbe10e28f1cc394",
+   "rows": 1024,
+   "source": "a5b7ad19dfb4b9b953a96cd92af26565529564cedd05bba2e1ce09dd0567bb1a"
+  },
+  "cal.slab.npy": {
+   "file": "cal.slab.npy",
+   "hash": "63bc65ea3e537305f6e04f8ea8b82aac4054dcb28763164f9eb4ff6b851310e7",
+   "rows": 256,
+   "source": "9dbd1aa07f3261e011a9d7bc2b670bbe9da70928f0971d7508c88c5a3bd5406e"
+  },
+  "cal.strata.npy": {
+   "file": "cal.strata.npy",
+   "hash": "a933c4f9f897a48bcc211ffeab5c75fbc19e3a4f09f10e98fa8987a107a8acda",
+   "rows": 1024,
+   "source": "9337b37e097301a14d870ce0a661c372ff96a074c0db5bdfbbc8cbc87fed1419"
+  },
+  "design.bumpforce.npy": {
+   "file": "design.bumpforce.npy",
+   "hash": "543f7b84afeb1b5b99a8d0b33da671f9d21fa09c23ac5b0b5eb4930810fe0481",
+   "rows": 128,
+   "source": "55ea6a0d8519fee7b14dc847a7e372315f31c836fd9aa235501c24db78c54218"
+  },
+  "design.bumps.npy": {
+   "file": "design.bumps.npy",
+   "hash": "b32e059bace9ac825b3f277fe17e116dab8d3b95a78aac0e1fe0edd11143e693",
+   "rows": 1024,
+   "source": "cc758dbc141eed7fc380393740f19c71420ea88ab9fac69cf29a580f46d4734f"
+  },
+  "design.slab.npy": {
+   "file": "design.slab.npy",
+   "hash": "29c60c8887e25d203c11fd52d1788105ed8ac341f331a7241eef3fa52d68c82d",
+   "rows": 256,
+   "source": "d4d331adb82379ad0cd9a7c4457b999f29d9589582a5fefc6c71f84a57b95fca"
+  },
+  "design.strata.npy": {
+   "file": "design.strata.npy",
+   "hash": "be1ee1b84a8928deb1a145f3ab3690cda8d38fac84641c67199493dbabe0770d",
+   "rows": 1024,
+   "source": "5861bfe1a3a2af55b3ea9c0a2e8a09a4a5de0831acc3ecf7f7a6fa34769367bc"
+  },
+  "dev.bumpforce.npy": {
+   "file": "dev.bumpforce.npy",
+   "hash": "1217b10dc4fb5aa03ae5ba454e06a8e03b5979ec0015ed3ba843e264ab809ca5",
+   "rows": 128,
+   "source": "b215c81116ca054f5c011f1a002c5ddea870a2678cf821e6ab8460167d60df5b"
+  },
+  "dev.bumps.npy": {
+   "file": "dev.bumps.npy",
+   "hash": "7eb002077c0629af00f1d9603ef9598f29e7fe3e8bbfb014602dd930968cf92e",
+   "rows": 1024,
+   "source": "fcfc365dd40d7e4abefe6bf306e00d4dda07346606ab779574dfbbd334fcb061"
+  },
+  "dev.slab.npy": {
+   "file": "dev.slab.npy",
+   "hash": "6b0ba7cd4519e367f865de7a04f8f7042dd5319d75e5996b3e9e1bc6db825c12",
+   "rows": 256,
+   "source": "7e959998bd6816ef6b53d22a00910435b41453e00125f4db28bf69f1378f90f6"
+  },
+  "dev.strata.npy": {
+   "file": "dev.strata.npy",
+   "hash": "cc1eebb1fa9ad62dfbea95143c762b67f843ddbe8dd5072bddb5eda63f0a731c",
+   "rows": 1024,
+   "source": "5baa036412111ebb488fd2a890d652e0b0e24c009f00e4f41d13c691db762960"
+  },
+  "fit.bumpforce.npy": {
+   "file": "fit.bumpforce.npy",
+   "hash": "6c78873d81fc1d56199ad7b7b89dfde16e835735eb3ef6e796f0c347b27af577",
+   "rows": 16384,
+   "source": "be65f78142c0331b7171324ac30afaa05ccc24afcc4066cd14aa5436c0ac230e"
+  },
+  "fit.bumps.npy": {
+   "file": "fit.bumps.npy",
+   "hash": "7dcfc4fbf4162a10c08b821478600adc46f4459f793d39e87a4e567bd20d1bce",
+   "rows": 65536,
+   "source": "4a7d3c46ea294fdf76941074cc1d78469380cdd0869952e4c52202c3d9475842"
+  },
+  "fit.slab.npy": {
+   "file": "fit.slab.npy",
+   "hash": "204471772d23369f9ecfbbf00c4407d6c88e4e49914e61c9d580f48dafa6b2ac",
+   "rows": 12288,
+   "source": "e80a08b1b91b060147ad3f80945a06d22c3b1669c0a7552a0c10df0577a11c64"
+  },
+  "fit.strata.npy": {
+   "file": "fit.strata.npy",
+   "hash": "5cb8c71908b8b749fb0f5246255c4ae57601dc16c887394b2db399786454a25d",
+   "rows": 65536,
+   "source": "41b0e13ba9118b01f7689d346e7376de5142e364ff76a0300a74f04e0f2edbdf"
+  }
+ },
+ "intervention": {
+  "archives": {
+   "bumpforce/0003.npz": "ba9d8bcf52fcf52e373bd3c4b071035cf6025fa9d0479bd7bedcc881b376e7b8",
+   "bumpforce/0007.npz": "a40d3daf2fe0209e7ac248ff90801e77679a93abf4ee1792e4dc0967f6b23f93",
+   "bumpforce/0011.npz": "0cd41178ccd28e01fcd8546579588dce4fbd00433a6609d6d6d68b3ac6a8fa48",
+   "bumpforce/0015.npz": "83ef5237a2f00af7fde38e3842aa2b8a8a2a7e2153311845f493b9bca88ce55c",
+   "bumpforce/0019.npz": "7b53c0bb25ad9ba735c9a9cf382fcecfdfd158375b473b56418722c9fa28138c",
+   "bumpforce/0023.npz": "68314ea329d114b0ddcf57e6d86e056476c9efe06d43608ecbd4ee3e5ef26c52",
+   "bumpforce/0027.npz": "3179e2d8bb921cac177695461c4461282cf5a7753c68cd41d1c4c97e9281eb02",
+   "bumpforce/0031.npz": "b58203f7ee9f3ed6f5dbcbe940da932d5974dda38acca056a9c2bccdcdf1b477",
+   "bumps/0003.npz": "0c2535c409c10c3cb5dfb1a1d48dfe59ab3bd757ffd55acd32f29bd39e87ae47",
+   "slab/0003.npz": "d4cd573487eb8851e5337bd36935a341de363f246b5d6599802c271752fe7a53",
+   "slab/0007.npz": "fc9adf39e13d6024b9956f2ec1cb45da005934fcfe0daa55351cef3343ec3c6f",
+   "slab/0010.npz": "2e9c181d047b673498432564bf3895c5896229a8bbc8c2e487762b1d418ca192",
+   "slab/0014.npz": "fd3851bb9c34988cd52da20b8b01cf4ca6a3cd339db41e94785c6bc5985fd9b3",
+   "slab/0017.npz": "2e1058ec7d99c66495e01a54f0aa19351508f222f579793e4cff82b3d13f514b",
+   "slab/0021.npz": "921b25510db5c87f55437a45ab272765c8cf81b7a0cec96a72367ab2fb70fb0d",
+   "slab/0024.npz": "2add8229c518eb9071d46438bec0a3d455ae72cd4537bd1d41a3d6efbf83f76e",
+   "slab/0028.npz": "27f9ad939c954268da00a0da712dc6e04381b3e3ffd5fd20d250a19d241f02de",
+   "strata/0003.npz": "6e953ccf284213a93e836c7bed0bc95955280589de51286830319926a8cfa956"
+  },
+  "inputs": "7a58fc9a68ef0d30d08e1822f284858c68757653bd48a5ec7ba498c7fdc5774b",
+  "order": "dc6d881340e0a763c5be4082948c0257fd857f5acf9789652e10f507bcb19a6d",
+  "rows": [
+   1024,
+   1024,
+   128,
+   256
+  ]
+ },
+ "old": {
+  "cal.npz": "3f98a7de12750ca58800929611013f951c71736ab5be4d6392ac07e081bbae0f",
+  "design.npz": "7775ad9b72705a0e292907dc3bd2d5323c91542d5bc5b13b3fd2b189408761fa",
+  "dev.npz": "8a2e71ff910ebff5cec360ba70a6fbc578d6c411b8f58570745cb95d74c0a459",
+  "fit.npz": "97a2ed8477324e6b432af13d73088faf3c73b3c7f476e8fd5545e46e0a3cfd5d",
+  "motion.npy": "2e3ba749e668dca7f5ad14b902841014147ad88881cdf8d33c375c53b0e210f9"
+ },
+ "order": [
+  "widewave",
+  "wideflow",
+  "transport",
+  "thermalV",
+  "reflect",
+  "noslip",
+  "counterfactual.strata",
+  "counterfactual.bumps",
+  "counterfactual.bumpforce",
+  "counterfactual.slab",
+  "strata",
+  "rolls",
+  "bumps",
+  "plumes",
+  "labyrinth",
+  "closed"
+ ],
+ "pilot": {
+  "cal": {
+   "overlap": 0,
+   "rows": 10880,
+   "within": 0,
+   "zeros": 0
+  },
+  "confirm": {
+   "overlap": 0,
+   "rows": 4480,
+   "within": 0,
+   "zeros": 0
+  },
+  "design": {
+   "overlap": 0,
+   "rows": 10880,
+   "within": 0,
+   "zeros": 1
+  },
+  "dev": {
+   "overlap": 0,
+   "rows": 10880,
+   "within": 0,
+   "zeros": 0
+  },
+  "fit": {
+   "overlap": 0,
+   "rows": 292608,
+   "within": 0,
+   "zeros": 8
+  }
+ },
+ "resolution": "a234bb5af67669190fa411eed997e3a9001d44f5832686c52fee29b999a13caf"
+}
