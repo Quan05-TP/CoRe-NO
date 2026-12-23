@@ -290,3 +290,56 @@ The bridge only sees exterior measurements and predicts a held-out face from the
 |Dual.Free|8.93|19.49|1.14|-3.17|15.70|1.70|
 
 In these short fits, preferring the easiest face failed against the signed reversal on both new wave development panels. The reversal failed against other comparators on Gauss and Ocean. This invalidates the general rationale for using a small exterior leave-one-face-out error as a proxy for high marginal center utility. Test utility should measure improvement on a distant target with the same background information. These are re-used development data, not evidence of transfer.
+
+
+## Conditional corrections from a nested pilot
+
+Two seeds (24539 and the second seed in nested_pilot.json), 26 seconds per fit including initialization, 360 rows per step. Nested models run a pilot and full forecast at training and inference. Joint learns the usefulness of the full correction on disjoint bands and the central patch. Open applies the complete correction. All arms have exactly 75 distinct observations available. Table entries are selected checkpoint improvements over the unchanged-field reference (%).
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Nested.Joint|11.48|20.61|1.08|-0.90|16.49|1.68|
+|Nested.Open|11.86|21.57|1.33|-0.84|18.00|2.84|
+|Nested.Core|11.46|21.80|1.36|-0.90|16.54|2.09|
+|Nested.Anchor|11.58|20.61|0.82|-0.90|15.41|1.99|
+|Nested.Variable|10.52|20.89|1.00|-0.87|18.04|0.86|
+|Nested.Reverse|10.90|21.54|1.52|-0.98|17.72|2.51|
+|Nested.Blind|11.69|21.33|1.23|-0.99|16.30|2.74|
+|Arrival.Fixed|11.61|22.13|2.10|-1.73|14.29|1.77|
+|Dual.Transfer|9.84|21.40|1.47|-1.84|15.72|3.78|
+|Flow.Joint|10.47|21.00|1.50|-3.57|13.37|3.23|
+
+Joint failed against Open in all six columns. The additional prediction and gain heads also consume a large part of a fixed budget. This comparison rules out relying on this particular normalized gain estimate as the main decoder. Improvements over Flow.Joint in a subset of columns cannot be attributed to this gate.
+
+
+## Learning a mixture of possible laws from trace directions
+
+[36 fits](law_pilot.json) with seeds 26513 and 36177. Each fit receives
+23 seconds. [Law](law.py) learns eight components of an angular central
+Gaussian mixture with tempered assignments on centered, normalized
+exterior readings and no material labels. The fit uses up to 4096
+examples per simulation source. Using the final responsibilities,
+estimate one signed linear center predictor per component. Two neural
+explanations can depart from the trace likelihood. A free 500-value
+readout permits deviations from both explanations.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Law.Joint|11.29|21.38|1.44|-1.63|15.16|5.20|
+|Law.Blind|10.47|19.31|1.01|-3.44|14.26|3.51|
+|Law.NoPhase|9.32|18.78|1.46|-3.77|13.87|4.83|
+|Law.Bayes|11.05|19.78|1.24|-2.75|13.49|3.10|
+|Law.Free|11.77|19.79|1.27|-3.28|14.02|3.52|
+|Law.Reverse|11.58|20.83|1.26|-1.89|15.00|2.75|
+|Flow.Free|10.11|20.59|1.08|-3.11|12.17|6.11|
+|Dual.Transfer|11.46|22.47|1.37|-1.85|14.77|2.91|
+|Arrival.Fixed|11.16|22.42|2.10|-1.76|15.77|2.71|
+
+The trace evidence and signed candidate projections improve on Blind
+in all six comparisons of averages. Reverse also performs well on the
+new media. Joint is still below Dual.Transfer on Layer and Gauss and
+below Flow.Free on Heating. The unit tests include scale invariance
+of the angular likelihood. Recovering latent direction from observations
+needs a stronger test than fitting a flexible candidate generator.
+NoPhase drops both the phase and magnitude of the linear predictions.
+This table does not isolate their effects.

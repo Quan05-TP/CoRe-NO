@@ -38,13 +38,13 @@ def mini(root,name,device="cuda",mode="both"):
 
 
 def model(name,arm,data):
-    if arm.startswith(("Spectral.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
+    if arm.startswith(("Spectral.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
         from . import response
         return response.build(name,arm,data)
     return pilot.make(name,arm,data)
 
 def dense(arm):
-    return arm.startswith(("Spectral.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
+    return arm.startswith(("Spectral.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
 
 
 def train(d,name,arm,secs,seed,batch=360):
@@ -83,12 +83,21 @@ def run(root,secs,seeds,arms,plans=stock.PLANS,mode="both"):
                 for arm in arms:
                     m,rec,early=train(d,name,arm,secs,seed)
                     result={k:pilot.score(m,*v)for k,v in dev.items()}
+                    interventions={}
+                    if arm in ("Shelf.Joint","Shelf.Pure","Arrival.Fixed","Arrival.Joint"):
+                        keys=["reverse","flat","separate"]
+                        if arm.startswith("Shelf."):keys+=["direct","pure","even","still"]
+                        with torch.no_grad():
+                            for action in keys:
+                                m.action=action
+                                interventions[action]={k:bench.alignment.quality(m,*v)for k,v in dev.items()}
+                            m.action=None
                     if early is None:raise ValueError("no common checkpoint")
                     m.load_state_dict(early,strict=True)
                     checkpoints={k:bench.alignment.quality(m,*v)for k,v in dev.items()}
                     selected=min(rec["checks"],key=lambda row:row[2])
                     print(json.dumps(dict(plan=name,mode=mode,seed=seed,model=arm,panels=result,
-                        dev=rec["dev"],chosen=rec["chosen"],steps=rec["steps"],early=checkpoints,
+                        dev=rec["dev"],chosen=rec["chosen"],steps=rec["steps"],early=checkpoints,interventions=interventions,
                         new=selected[3][-6:],cost=rec["funding"])),flush=True)
                     del m,early
             del d

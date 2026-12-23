@@ -127,8 +127,10 @@ def main(root,replay,pin,dest):
         cache[mode]={k:r for k,r in zip(data["methods"],data["rmse"])}
     change=transfer(cache,T.metadata(cohort),stats["draws"])
     write(dest/"ablation.json",change)
-    csvfile(dest/"ablation.csv",[dict(test=k,comparison=v,**flatten(u))
-                  for k,m in change.items()for v,u in m.items()])
+    rows=[dict(test=k,comparison=v,**flatten(u))
+          for k,m in change.items()for v,u in m.items()]
+    keys=list(dict.fromkeys(key for row in rows for key in row))
+    csvfile(dest/"ablation.csv",[{k:row.get(k,"")for k in keys}for row in rows])
     entries={f.relative_to(dest).as_posix():sha(f.read_bytes())for f in sorted(dest.rglob("*"))
                 if f.is_file()and f.name!="summary.json"}
     write(dest/"summary.json",dict(primary=stats["primary"],pin=pin,files=entries,

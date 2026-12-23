@@ -71,6 +71,12 @@ class Response(blend.Dual):
 
 def build(name,arm,data):
     label,kind=arm.split(".")
+    if label=="Law":
+        from .law import Law
+        return Law(name,kind,data)
+    if label=="Shelf":
+        from .shelf import Shelf
+        return Shelf(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)
