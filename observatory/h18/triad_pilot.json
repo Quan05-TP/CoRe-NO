@@ -1,0 +1,354 @@
+[
+  {
+    "chosen": 512,
+    "dev": 0.988067,
+    "model": "Triad.Lock",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 6.249,
+      "legacy": -2.0462,
+      "maze": -5.575,
+      "ocean": 6.2547,
+      "older": -3.2244,
+      "pressure": 0.663
+    },
+    "seed": 172903,
+    "steps": 2960
+  },
+  {
+    "chosen": 512,
+    "dev": 0.993048,
+    "model": "Triad.Independent",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.8347,
+      "legacy": -2.6482,
+      "maze": -6.0322,
+      "ocean": 5.5433,
+      "older": -2.7908,
+      "pressure": 0.6344
+    },
+    "seed": 172903,
+    "steps": 3696
+  },
+  {
+    "chosen": 512,
+    "dev": 0.986097,
+    "model": "Triad.NoMix",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.7025,
+      "legacy": -1.8442,
+      "maze": -5.6166,
+      "ocean": 5.6282,
+      "older": -2.6637,
+      "pressure": 1.2132
+    },
+    "seed": 172903,
+    "steps": 3648
+  },
+  {
+    "chosen": 512,
+    "dev": 0.981353,
+    "model": "Triad.NoProbe",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.9368,
+      "legacy": 0.3195,
+      "maze": -3.8689,
+      "ocean": 6.6868,
+      "older": -1.1642,
+      "pressure": 2.6913
+    },
+    "seed": 172903,
+    "steps": 3600
+  },
+  {
+    "chosen": 512,
+    "dev": 0.988847,
+    "model": "Triad.Unmatched",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 6.392,
+      "legacy": -2.2164,
+      "maze": -5.537,
+      "ocean": 6.3453,
+      "older": -3.4565,
+      "pressure": 0.4936
+    },
+    "seed": 172903,
+    "steps": 3584
+  },
+  {
+    "chosen": 256,
+    "dev": 0.979049,
+    "model": "Triad.Free",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.3307,
+      "legacy": -0.1046,
+      "maze": -3.227,
+      "ocean": 5.2545,
+      "older": -1.493,
+      "pressure": 1.8292
+    },
+    "seed": 172903,
+    "steps": 3696
+  },
+  {
+    "chosen": 256,
+    "dev": 0.981102,
+    "model": "Triad.FreeNoProbe",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.1991,
+      "legacy": 0.2186,
+      "maze": -2.7104,
+      "ocean": 2.3901,
+      "older": -1.6054,
+      "pressure": 2.142
+    },
+    "seed": 172903,
+    "steps": 3728
+  },
+  {
+    "chosen": 512,
+    "dev": 0.981295,
+    "model": "Triad.Lock+Direction",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.2073,
+      "legacy": 0.2656,
+      "maze": -2.9092,
+      "ocean": 5.2093,
+      "older": -0.5041,
+      "pressure": 1.743
+    },
+    "seed": 172903,
+    "steps": 3632
+  },
+  {
+    "chosen": 256,
+    "dev": 0.975995,
+    "model": "Dispatch.Soft",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.4376,
+      "legacy": 0.0757,
+      "maze": -3.2562,
+      "ocean": 5.328,
+      "older": -1.2411,
+      "pressure": 2.0645
+    },
+    "seed": 172903,
+    "steps": 4160
+  },
+  {
+    "chosen": 256,
+    "dev": 0.977713,
+    "model": "Flow.Free",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 5.4979,
+      "legacy": 1.1138,
+      "maze": -3.4308,
+      "ocean": 6.5899,
+      "older": -2.2004,
+      "pressure": 2.0159
+    },
+    "seed": 172903,
+    "steps": 4304
+  },
+  {
+    "chosen": 256,
+    "dev": 0.975508,
+    "model": "Synthesis.Uniform",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.9001,
+      "legacy": 0.4924,
+      "maze": -3.3211,
+      "ocean": 5.7483,
+      "older": -1.42,
+      "pressure": 1.7837
+    },
+    "seed": 172903,
+    "steps": 4736
+  },
+  {
+    "chosen": 512,
+    "dev": 0.98049,
+    "model": "Triad.Lock",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 6.3555,
+      "legacy": -0.7618,
+      "maze": -3.2199,
+      "ocean": 11.3483,
+      "older": 0.1054,
+      "pressure": -1.1688
+    },
+    "seed": 172903,
+    "steps": 5024
+  },
+  {
+    "chosen": 512,
+    "dev": 0.978607,
+    "model": "Triad.Independent",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 8.4961,
+      "legacy": 0.0415,
+      "maze": -2.2317,
+      "ocean": 12.8628,
+      "older": -0.3878,
+      "pressure": -0.354
+    },
+    "seed": 172903,
+    "steps": 5408
+  },
+  {
+    "chosen": 512,
+    "dev": 0.980868,
+    "model": "Triad.NoMix",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.9712,
+      "legacy": -0.9647,
+      "maze": -2.9141,
+      "ocean": 7.6386,
+      "older": 0.0478,
+      "pressure": -0.6971
+    },
+    "seed": 172903,
+    "steps": 4928
+  },
+  {
+    "chosen": 512,
+    "dev": 0.979177,
+    "model": "Triad.NoProbe",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 5.1525,
+      "legacy": -0.0172,
+      "maze": -1.5969,
+      "ocean": 11.2523,
+      "older": 1.0392,
+      "pressure": -0.1937
+    },
+    "seed": 172903,
+    "steps": 5152
+  },
+  {
+    "chosen": 512,
+    "dev": 0.980387,
+    "model": "Triad.Unmatched",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.222,
+      "legacy": -0.5464,
+      "maze": -3.1099,
+      "ocean": 11.1588,
+      "older": 0.0256,
+      "pressure": -1.1732
+    },
+    "seed": 172903,
+    "steps": 5088
+  },
+  {
+    "chosen": 256,
+    "dev": 0.976305,
+    "model": "Triad.Free",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 9.0288,
+      "legacy": -0.0879,
+      "maze": -1.6649,
+      "ocean": 14.6113,
+      "older": 0.3786,
+      "pressure": -0.2486
+    },
+    "seed": 172903,
+    "steps": 5488
+  },
+  {
+    "chosen": 256,
+    "dev": 0.97628,
+    "model": "Triad.FreeNoProbe",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 4.4675,
+      "legacy": -0.1881,
+      "maze": -0.9983,
+      "ocean": 12.8859,
+      "older": 0.3441,
+      "pressure": 0.046
+    },
+    "seed": 172903,
+    "steps": 5600
+  },
+  {
+    "chosen": 512,
+    "dev": 0.97541,
+    "model": "Triad.Lock+Direction",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 8.6461,
+      "legacy": -0.194,
+      "maze": -0.5987,
+      "ocean": 12.8248,
+      "older": 1.103,
+      "pressure": 0.0669
+    },
+    "seed": 172903,
+    "steps": 5376
+  },
+  {
+    "chosen": 512,
+    "dev": 0.975741,
+    "model": "Dispatch.Soft",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.7665,
+      "legacy": -0.3681,
+      "maze": -2.5969,
+      "ocean": 9.956,
+      "older": 0.3426,
+      "pressure": -0.3802
+    },
+    "seed": 172903,
+    "steps": 6080
+  },
+  {
+    "chosen": 256,
+    "dev": 0.973176,
+    "model": "Flow.Free",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.8826,
+      "legacy": -0.2197,
+      "maze": -1.479,
+      "ocean": 14.7473,
+      "older": 0.1966,
+      "pressure": -0.0982
+    },
+    "seed": 172903,
+    "steps": 6816
+  },
+  {
+    "chosen": 256,
+    "dev": 0.976537,
+    "model": "Synthesis.Uniform",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 5.4126,
+      "legacy": -0.5358,
+      "maze": -0.9788,
+      "ocean": 14.0213,
+      "older": 0.1614,
+      "pressure": -0.3617
+    },
+    "seed": 172903,
+    "steps": 7104
+  }
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "chosen": 256,
+    "dev": 0.975372,
+    "model": "Surface.Risk",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.1207,
+      "legacy": -0.089,
+      "maze": -6.6572,
+      "ocean": 1.1696,
+      "older": -2.5428,
+      "pressure": 3.0017
+    },
+    "seed": 56231,
+    "steps": 3264
+  },
+  {
+    "chosen": 256,
+    "dev": 0.97706,
+    "model": "Surface.Mean",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.7355,
+      "legacy": -1.6434,
+      "maze": -7.0369,
+      "ocean": 2.8205,
+      "older": -2.1101,
+      "pressure": 1.8039
+    },
+    "seed": 56231,
+    "steps": 4240
+  },
+  {
+    "chosen": 256,
+    "dev": 0.973927,
+    "model": "Surface.Direct",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.286,
+      "legacy": 0.5327,
+      "maze": -3.273,
+      "ocean": 3.4592,
+      "older": -0.3041,
+      "pressure": 2.4542
+    },
+    "seed": 56231,
+    "steps": 4048
+  },
+  {
+    "chosen": 256,
+    "dev": 0.989786,
+    "model": "Surface.Moments",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 2.5498,
+      "legacy": -0.5481,
+      "maze": -4.7604,
+      "ocean": -2.7564,
+      "older": -1.8942,
+      "pressure": 1.4945
+    },
+    "seed": 56231,
+    "steps": 4272
+  },
+  {
+    "chosen": 256,
+    "dev": 0.972553,
+    "model": "Surface.NoBank",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.3047,
+      "legacy": -0.6201,
+      "maze": -4.5919,
+      "ocean": 2.5103,
+      "older": -1.1881,
+      "pressure": 2.5062
+    },
+    "seed": 56231,
+    "steps": 4096
+  },
+  {
+    "chosen": 256,
+    "dev": 0.979399,
+    "model": "Packet.NoSplit",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 2.9058,
+      "legacy": 0.3981,
+      "maze": -3.5224,
+      "ocean": 1.44,
+      "older": -0.8382,
+      "pressure": 1.9622
+    },
+    "seed": 56231,
+    "steps": 3424
+  },
+  {
+    "chosen": 256,
+    "dev": 0.972839,
+    "model": "Synthesis.Uniform",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 2.5289,
+      "legacy": -0.6843,
+      "maze": -3.5575,
+      "ocean": 5.18,
+      "older": -1.3494,
+      "pressure": 2.4438
+    },
+    "seed": 56231,
+    "steps": 4624
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9756,
+    "model": "Flow.Free",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.0877,
+      "legacy": -1.8803,
+      "maze": -3.4768,
+      "ocean": 6.2275,
+      "older": -1.5856,
+      "pressure": 2.2561
+    },
+    "seed": 56231,
+    "steps": 4400
+  },
+  {
+    "chosen": 256,
+    "dev": 0.975127,
+    "model": "Dispatch.Soft",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.1614,
+      "legacy": -0.5134,
+      "maze": -3.2242,
+      "ocean": 5.9696,
+      "older": -0.3787,
+      "pressure": 1.6649
+    },
+    "seed": 56231,
+    "steps": 4128
+  },
+  {
+    "chosen": 256,
+    "dev": 0.97699,
+    "model": "Surface.Risk",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 5.6032,
+      "legacy": -0.662,
+      "maze": -3.3511,
+      "ocean": 12.1423,
+      "older": -1.4329,
+      "pressure": -0.153
+    },
+    "seed": 56231,
+    "steps": 5312
+  },
+  {
+    "chosen": 256,
+    "dev": 0.977197,
+    "model": "Surface.Mean",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.0525,
+      "legacy": -0.963,
+      "maze": -2.4015,
+      "ocean": 12.1396,
+      "older": -1.3247,
+      "pressure": -0.1918
+    },
+    "seed": 56231,
+    "steps": 5968
+  },
+  {
+    "chosen": 512,
+    "dev": 0.975407,
+    "model": "Surface.Direct",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 5.4384,
+      "legacy": -0.6195,
+      "maze": -1.3824,
+      "ocean": 9.7764,
+      "older": -1.5424,
+      "pressure": -0.074
+    },
+    "seed": 56231,
+    "steps": 5712
+  },
+  {
+    "chosen": 256,
+    "dev": 0.981543,
+    "model": "Surface.Moments",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 3.3581,
+      "legacy": -0.787,
+      "maze": -2.4385,
+      "ocean": 11.8724,
+      "older": 0.191,
+      "pressure": -0.1249
+    },
+    "seed": 56231,
+    "steps": 5440
+  },
+  {
+    "chosen": 256,
+    "dev": 0.976654,
+    "model": "Surface.NoBank",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.1625,
+      "legacy": -0.7174,
+      "maze": -2.3054,
+      "ocean": 13.129,
+      "older": -1.1558,
+      "pressure": -0.3318
+    },
+    "seed": 56231,
+    "steps": 5552
+  },
+  {
+    "chosen": 256,
+    "dev": 0.972318,
+    "model": "Packet.NoSplit",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.2131,
+      "legacy": 0.0491,
+      "maze": -1.3503,
+      "ocean": 12.8747,
+      "older": 0.1644,
+      "pressure": 0.1783
+    },
+    "seed": 56231,
+    "steps": 5152
+  },
+  {
+    "chosen": 256,
+    "dev": 0.976177,
+    "model": "Synthesis.Uniform",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 6.626,
+      "legacy": -0.6152,
+      "maze": -2.0157,
+      "ocean": 15.3512,
+      "older": -0.5043,
+      "pressure": -0.4986
+    },
+    "seed": 56231,
+    "steps": 6656
+  },
+  {
+    "chosen": 256,
+    "dev": 0.975379,
+    "model": "Flow.Free",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 4.9688,
+      "legacy": -0.5441,
+      "maze": -1.7289,
+      "ocean": 14.4691,
+      "older": -1.2511,
+      "pressure": -0.1383
+    },
+    "seed": 56231,
+    "steps": 6752
+  },
+  {
+    "chosen": 256,
+    "dev": 0.973177,
+    "model": "Dispatch.Soft",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 5.6012,
+      "legacy": 0.1474,
+      "maze": -1.5046,
+      "ocean": 15.4067,
+      "older": -0.665,
+      "pressure": -0.0595
+    },
+    "seed": 56231,
+    "steps": 6432
+  }
+]

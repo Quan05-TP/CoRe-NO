@@ -1,0 +1,482 @@
+[
+  {
+    "chosen": 256,
+    "dev": 0.98212,
+    "model": "Dispatch.Soft+Physical",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.0542,
+      "legacy": -2.3874,
+      "maze": -5.7065,
+      "ocean": 7.2055,
+      "older": -3.1635,
+      "pressure": 1.2892
+    },
+    "seed": 71832,
+    "steps": 2336
+  },
+  {
+    "chosen": 256,
+    "dev": 0.9835,
+    "model": "Dispatch.Soft+Uniform",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.0167,
+      "legacy": -1.4815,
+      "maze": -5.0064,
+      "ocean": 3.7521,
+      "older": -3.0136,
+      "pressure": 2.0578
+    },
+    "seed": 71832,
+    "steps": 3200
+  },
+  {
+    "chosen": 256,
+    "dev": 0.975789,
+    "model": "Dispatch.Soft+Balance",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.4572,
+      "legacy": -0.6108,
+      "maze": -3.7033,
+      "ocean": 6.2921,
+      "older": -1.2753,
+      "pressure": 2.1613
+    },
+    "seed": 71832,
+    "steps": 3248
+  },
+  {
+    "chosen": 256,
+    "dev": 0.975007,
+    "model": "Dispatch.Soft+Original",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 2.8914,
+      "legacy": -0.2707,
+      "maze": -3.4347,
+      "ocean": 6.5453,
+      "older": -1.7788,
+      "pressure": 2.3677
+    },
+    "seed": 71832,
+    "steps": 3136
+  },
+  {
+    "chosen": 512,
+    "dev": 0.967646,
+    "model": "Dispatch.Soft+Direction",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 2.8222,
+      "legacy": -0.4488,
+      "maze": -3.6588,
+      "ocean": 8.6277,
+      "older": -0.3311,
+      "pressure": 3.3078
+    },
+    "seed": 71832,
+    "steps": 3184
+  },
+  {
+    "chosen": 256,
+    "dev": 0.978665,
+    "model": "Flow.Free+Physical",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.0393,
+      "legacy": -2.0248,
+      "maze": -5.6552,
+      "ocean": 8.1801,
+      "older": -3.5933,
+      "pressure": 1.0089
+    },
+    "seed": 71832,
+    "steps": 3280
+  },
+  {
+    "chosen": 256,
+    "dev": 0.985017,
+    "model": "Flow.Free+Uniform",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.9782,
+      "legacy": -1.6912,
+      "maze": -6.032,
+      "ocean": 6.1314,
+      "older": -1.5264,
+      "pressure": 1.1329
+    },
+    "seed": 71832,
+    "steps": 3360
+  },
+  {
+    "chosen": 256,
+    "dev": 0.977011,
+    "model": "Flow.Free+Balance",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.9899,
+      "legacy": -2.4236,
+      "maze": -5.7774,
+      "ocean": 7.3176,
+      "older": -1.6332,
+      "pressure": 1.937
+    },
+    "seed": 71832,
+    "steps": 3360
+  },
+  {
+    "chosen": 256,
+    "dev": 0.976789,
+    "model": "Flow.Free+Original",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.1757,
+      "legacy": -1.0503,
+      "maze": -3.4507,
+      "ocean": 6.1288,
+      "older": -1.094,
+      "pressure": 2.474
+    },
+    "seed": 71832,
+    "steps": 3312
+  },
+  {
+    "chosen": 512,
+    "dev": 0.969754,
+    "model": "Flow.Free+Direction",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.3387,
+      "legacy": -0.6181,
+      "maze": -3.4797,
+      "ocean": 9.5593,
+      "older": -1.9089,
+      "pressure": 3.071
+    },
+    "seed": 71832,
+    "steps": 3296
+  },
+  {
+    "chosen": 256,
+    "dev": 0.980297,
+    "model": "Synthesis.Uniform+Physical",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.5915,
+      "legacy": -1.1234,
+      "maze": -5.7383,
+      "ocean": 7.0093,
+      "older": -4.1985,
+      "pressure": 2.037
+    },
+    "seed": 71832,
+    "steps": 3472
+  },
+  {
+    "chosen": 256,
+    "dev": 0.982037,
+    "model": "Synthesis.Uniform+Uniform",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 0.6358,
+      "legacy": -0.7002,
+      "maze": -5.5337,
+      "ocean": 3.8472,
+      "older": -3.8647,
+      "pressure": 1.8653
+    },
+    "seed": 71832,
+    "steps": 3520
+  },
+  {
+    "chosen": 256,
+    "dev": 0.977432,
+    "model": "Synthesis.Uniform+Balance",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.7472,
+      "legacy": -0.6048,
+      "maze": -4.1241,
+      "ocean": 6.1209,
+      "older": -1.2364,
+      "pressure": 1.8786
+    },
+    "seed": 71832,
+    "steps": 3520
+  },
+  {
+    "chosen": 256,
+    "dev": 0.974708,
+    "model": "Synthesis.Uniform+Original",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 3.9429,
+      "legacy": -0.4639,
+      "maze": -3.0257,
+      "ocean": 5.7664,
+      "older": -0.3462,
+      "pressure": 2.127
+    },
+    "seed": 71832,
+    "steps": 3392
+  },
+  {
+    "chosen": 512,
+    "dev": 0.97038,
+    "model": "Synthesis.Uniform+Direction",
+    "plan": "FourHybrid",
+    "results": {
+      "heating": 4.1925,
+      "legacy": -0.6695,
+      "maze": -4.0032,
+      "ocean": 9.9434,
+      "older": -1.1744,
+      "pressure": 2.0978
+    },
+    "seed": 71832,
+    "steps": 3520
+  },
+  {
+    "chosen": 256,
+    "dev": 0.980709,
+    "model": "Dispatch.Soft+Physical",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 3.563,
+      "legacy": -0.5863,
+      "maze": -2.6139,
+      "ocean": 9.9517,
+      "older": -0.4231,
+      "pressure": -0.4375
+    },
+    "seed": 71832,
+    "steps": 4224
+  },
+  {
+    "chosen": 256,
+    "dev": 0.980275,
+    "model": "Dispatch.Soft+Uniform",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.099,
+      "legacy": -0.6554,
+      "maze": -1.5361,
+      "ocean": 7.2325,
+      "older": -0.7169,
+      "pressure": -0.0337
+    },
+    "seed": 71832,
+    "steps": 4736
+  },
+  {
+    "chosen": 256,
+    "dev": 0.976864,
+    "model": "Dispatch.Soft+Balance",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 4.6704,
+      "legacy": -0.5269,
+      "maze": -1.6722,
+      "ocean": 13.4279,
+      "older": -1.4749,
+      "pressure": 0.0297
+    },
+    "seed": 71832,
+    "steps": 4560
+  },
+  {
+    "chosen": 512,
+    "dev": 0.973229,
+    "model": "Dispatch.Soft+Original",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.1597,
+      "legacy": -1.1765,
+      "maze": -1.8685,
+      "ocean": 8.5092,
+      "older": -1.3057,
+      "pressure": 0.1598
+    },
+    "seed": 71832,
+    "steps": 4320
+  },
+  {
+    "chosen": 512,
+    "dev": 0.970504,
+    "model": "Dispatch.Soft+Direction",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 6.6596,
+      "legacy": -0.2259,
+      "maze": -1.0105,
+      "ocean": 10.9943,
+      "older": -0.5236,
+      "pressure": 0.2862
+    },
+    "seed": 71832,
+    "steps": 4336
+  },
+  {
+    "chosen": 256,
+    "dev": 0.98063,
+    "model": "Flow.Free+Physical",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 6.2471,
+      "legacy": -0.8742,
+      "maze": -2.477,
+      "ocean": 11.3643,
+      "older": -0.0698,
+      "pressure": -0.752
+    },
+    "seed": 71832,
+    "steps": 5040
+  },
+  {
+    "chosen": 256,
+    "dev": 0.981453,
+    "model": "Flow.Free+Uniform",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 3.7074,
+      "legacy": -1.2603,
+      "maze": -2.2243,
+      "ocean": 10.7246,
+      "older": -0.1788,
+      "pressure": -0.544
+    },
+    "seed": 71832,
+    "steps": 5056
+  },
+  {
+    "chosen": 256,
+    "dev": 0.973814,
+    "model": "Flow.Free+Balance",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 5.4123,
+      "legacy": -1.1488,
+      "maze": -2.3009,
+      "ocean": 13.0036,
+      "older": -0.2139,
+      "pressure": -0.2382
+    },
+    "seed": 71832,
+    "steps": 5008
+  },
+  {
+    "chosen": 256,
+    "dev": 0.974648,
+    "model": "Flow.Free+Original",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.5287,
+      "legacy": -1.1412,
+      "maze": -1.4957,
+      "ocean": 11.3557,
+      "older": 0.2964,
+      "pressure": -0.0615
+    },
+    "seed": 71832,
+    "steps": 5072
+  },
+  {
+    "chosen": 512,
+    "dev": 0.969927,
+    "model": "Flow.Free+Direction",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 8.4828,
+      "legacy": -0.4743,
+      "maze": -1.2421,
+      "ocean": 12.3677,
+      "older": 0.035,
+      "pressure": -0.1953
+    },
+    "seed": 71832,
+    "steps": 4944
+  },
+  {
+    "chosen": 256,
+    "dev": 0.979095,
+    "model": "Synthesis.Uniform+Physical",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 7.944,
+      "legacy": -0.6213,
+      "maze": -2.613,
+      "ocean": 12.0289,
+      "older": 0.6804,
+      "pressure": -0.6573
+    },
+    "seed": 71832,
+    "steps": 5072
+  },
+  {
+    "chosen": 256,
+    "dev": 0.979439,
+    "model": "Synthesis.Uniform+Uniform",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 4.0551,
+      "legacy": -0.8989,
+      "maze": -2.3696,
+      "ocean": 11.6937,
+      "older": -0.6007,
+      "pressure": -0.3565
+    },
+    "seed": 71832,
+    "steps": 4880
+  },
+  {
+    "chosen": 256,
+    "dev": 0.97574,
+    "model": "Synthesis.Uniform+Balance",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 5.3147,
+      "legacy": -0.0239,
+      "maze": -2.0927,
+      "ocean": 14.2174,
+      "older": -0.4451,
+      "pressure": -0.1174
+    },
+    "seed": 71832,
+    "steps": 5024
+  },
+  {
+    "chosen": 256,
+    "dev": 0.975807,
+    "model": "Synthesis.Uniform+Original",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 12.4465,
+      "legacy": -0.4787,
+      "maze": -1.6615,
+      "ocean": 12.7494,
+      "older": 0.006,
+      "pressure": -0.1783
+    },
+    "seed": 71832,
+    "steps": 5168
+  },
+  {
+    "chosen": 512,
+    "dev": 0.972462,
+    "model": "Synthesis.Uniform+Direction",
+    "plan": "Thermal1Now",
+    "results": {
+      "heating": 5.9709,
+      "legacy": -0.6536,
+      "maze": -0.9239,
+      "ocean": 13.8706,
+      "older": 0.4537,
+      "pressure": -0.0325
+    },
+    "seed": 71832,
+    "steps": 5328
+  }
+]
