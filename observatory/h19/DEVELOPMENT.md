@@ -72,3 +72,36 @@ On Oceananigans a frozen clock improves mean gain in this screen. That
 is weak evidence for the claimed transport mechanism. These trials
 motivate measuring the *additional* recoverable response between origins
 and testing paired identification with a scalar budget.
+
+
+## Predictable subspace and innovations
+
+[64 local runs](fold_pilot.json), two seeds per arm and layout, 22 s
+each including feature fitting and validation, same 360-window batch.
+Uses all six previous and six paired source families in small local
+partitions, including the updated three-stage integrator for plumes.
+Gains are in percent against predicting zero change. Long layout for
+waves and short layout for thermal cases are descriptive views.
+
+|Method|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Response.Joint|11.07|19.99|1.00|−1.33|15.45|0.59|
+|Response.NoEarly|10.69|20.56|1.08|−2.03|17.00|2.47|
+|Response.NoNew|10.38|20.51|0.88|−1.34|16.23|3.28|
+|Response.Single|10.27|20.03|0.65|−1.40|15.49|3.27|
+|Response.Blind|10.27|21.65|1.00|−1.79|15.20|0.53|
+|Response.Variance|9.87|21.28|0.69|−1.64|12.57|3.10|
+|Cone.Joint|10.21|18.12|0.83|−2.46|15.37|3.99|
+|Opening.Kinetic|11.63|20.02|1.32|−1.91|16.62|−1.06|
+|Dual.Transfer|10.23|21.19|2.09|−1.85|15.95|0.85|
+|Flow.Joint|12.35|21.51|1.61|−2.52|13.73|3.66|
+|Pencil.Response|10.05|22.50|1.06|−3.19|14.19|3.48|
+
+The jointly predictable basis has an isolated advantage over the
+variance basis in ocean convection. Its two conditional corrections
+do not consistently beat their removal. Even the blind version can
+exploit raw measurements via the original encoder. None improves
+the historical maze panel. A second test uses a soft posterior over
+multiple precision maps estimated on rate-stratified traces. A third
+asks whether coupling the temporal frequency to the signed phase
+delay with distance and allowing a return path helps.
