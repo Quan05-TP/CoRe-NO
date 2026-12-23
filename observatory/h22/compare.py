@@ -11,7 +11,7 @@ from ..h19 import matrix as M
 from ..h20 import joint as J
 from ..h21 import matches as H,radii as R
 from ..h21.aligned import signed
-from . import optimizer,supply,sector,beacon,movement,schur,balance,reveals,relay
+from . import optimizer,supply,sector,beacon,movement,schur,balance,reveals,relay,accord
 
 MODES=H.MODES
 BATCH=320
@@ -41,6 +41,7 @@ def build(arm,mode,data,h=192,k=32,depth=4):
     if arm in schur.OPTIONS:
         return schur.Resolve(mode,fit,arm,h,k,depth,crossed=fit[supply.CROSS])
     if arm in movement.OPTIONS:return movement.Movement(mode,fit,arm,h,k,depth)
+    if arm in accord.RULES:return accord.Accord(mode,data,arm,h,k,depth)
     if arm in relay.RULES:return relay.Relay(mode,data,arm,h,k,depth)
     if arm in balance.RULES:return balance.Receiver(mode,fit,arm,h,k,depth)
     if arm in reveals.RULES:return reveals.Reveal(mode,fit,arm,h,k,depth)
@@ -91,6 +92,7 @@ def tasks(arm,d):
     def estimate(m,z,y):
         if arm in H.ALIGNED:return aligned(m,z,y,N)
         if H.native(arm):return m.loss(z,y,N)
+        if isinstance(m,accord.Accord):return accord.objective(m,z,y,N)
         if isinstance(m,relay.Relay):return relay.objective(m,z,y,N)
         if isinstance(m,balance.Receiver):return balance.objective(m,z,y,N)
         if isinstance(m,reveals.Reveal):return reveals.objective(m,z,y,N)
