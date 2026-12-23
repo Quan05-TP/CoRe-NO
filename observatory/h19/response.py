@@ -95,6 +95,12 @@ def build(name,arm,data):
     if label=="Symbol":
         from .symbol import Symbol
         return Symbol(name,kind,data)
+    if label=="Scenarios":
+        from .scenarios import Scenarios
+        return Scenarios(name,kind,data)
+    if label=="Fiber":
+        from .fiber import Fiber
+        return Fiber(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)

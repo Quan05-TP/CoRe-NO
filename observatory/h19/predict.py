@@ -117,7 +117,12 @@ def neural(root,slot,stage,device="cuda"):
             dump=root/"pred"/"field"
             dump.mkdir(exist_ok=True)
             values=dict(hidden=y)
-            if arm=="Flow.Joint":values.update(branch(model,z,s))
+            if arm=="Flow.Joint" or arm.startswith(("Scenarios.","Fiber.")):values.update(branch(model,z,s))
+            if arm=="Ray.Joint":
+                raw=[model.decode(*model.encode(u),len(u),True) for u in z.split(128)]
+                before,after=[torch.cat([item[i]for item in raw]) for i in (1,2)]
+                from ..h15.source import rms
+                values["fit"]=torch.cat([rms(before)*s,rms(after)*s,torch.ones_like(s)],1)
             values.update(switches(model,arm,z,s))
             common.makefile(dump/(key+".npz"),values,dict(train=meta["sha"],key=key))
         if stage=="main":

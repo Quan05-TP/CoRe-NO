@@ -202,7 +202,9 @@ def propagation(join,reps=10000):
     primary=join["proof"]["primary"]
     policy=O.policy(join,mode)
     shell_map=shell()
-    rows=[];lag=[];parts={};intervals={};interventions={};scale=[];phase=[]
+    rows=[];lag=[];parts={};intervals={};interventions={};scale=[];phase=[];forecasts=[]
+    from . import diagnose
+    obs=np.where(policy["action"][...,None]==0,join["inputs"][B.PLANS[0]][None],join["inputs"][B.PLANS[1]][None])
     for arm in B.MAIN:
         if not B.dense(arm):continue
         a=O.choose(O.pull(join,mode,arm,field=True),policy["action"])
@@ -217,6 +219,13 @@ def propagation(join,reps=10000):
             mid=p[:,:,-1,3:7,3:7].reshape(8,len(ix),16)
             if arm=="Flow.Joint":
                 parts[panel]=branches({k:v[:,ix]for k,v in a.items()},join["response"][ix],mid)
+            if arm.startswith(("Scenarios.","Fiber.")):
+                # Select only the observations the common policy purchased.
+                # Thresholds in this table are batch ranks within a panel.
+                for j,s in enumerate(B.SEEDS):
+                    summary=diagnose.comparison(a["paths"][j,ix],a["weights"][j,ix],mid[j],
+                                                join["response"][ix],obs[j,ix])
+                    forecasts.append(dict(panel=panel,model=arm,seed=s,**summary))
             for l in (1,2,3,4,5,0):
                 mask=shell_map==l if l else shell_map>=4
                 pred=p[...,mask]
@@ -234,7 +243,7 @@ def propagation(join,reps=10000):
                     rows.append(dict(**index,midpoint=t,rmse=r,hold=h,gain=float(R.ratio(r,h)),
                                      align=M.coherent(q,z),energy=float((q*q).sum()/max(1.e-24,(z*z).sum())),
                                      sign=float(((q*v)>0).mean())))
-    return dict(depth=rows,lag=lag,phase=phase,scale=scale,parts=parts,uncertainty=intervals,interventions=interventions)
+    return dict(depth=rows,lag=lag,phase=phase,scale=scale,scenarios=forecasts,parts=parts,uncertainty=intervals,interventions=interventions)
 
 
 def lag_bounds(p,y,panel,join,reps=10000):

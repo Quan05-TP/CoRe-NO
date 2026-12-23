@@ -563,3 +563,35 @@ interventions yield +11.87/+3.74, +7.81/+3.18 and +9.58/+2.62 from
 +17.81/+3.93. Retraining substantially narrows these differences, so
 sensitivity within one fitted representation does not establish its
 irreplaceability. Maze still loses to persistence.
+
+
+## How much does conditional direction alone determine?
+
+[Meridian](meridian.py) targets the derivative of smoothed geometric
+risk at zero with a squared loss on the unit future response. This branch
+sees the exterior of the same 10 by 10 hole. A second estimate concerns
+the size of the physical change, and a third statistic adjusts the amount
+to predict. Gradients of the main loss can act on all three branches.
+[44 trials with two seeds, 24 seconds per fit](meridian_pilot.json).
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Meridian.Fixed|11.04|20.89|1.01|-3.54|12.60|1.33|
+|Meridian.Joint|11.93|21.35|0.86|-1.95|13.86|3.02|
+|Meridian.NoAngle|8.17|20.70|1.41|-3.86|12.60|-0.44|
+|Meridian.NoEnergy|9.40|21.66|0.85|-3.77|11.26|3.22|
+|Meridian.Static|10.71|21.00|0.83|-3.93|13.48|-0.24|
+|Meridian.Magnitude|10.45|20.76|0.86|-4.72|11.65|0.09|
+|Meridian.Free|9.44|21.14|1.58|-2.34|12.39|5.55|
+|Arrival.Fixed|11.08|23.14|2.12|-1.48|15.07|3.13|
+|Arrival.Joint|12.20|22.46|1.81|-1.16|14.26|2.66|
+|Dual.Transfer|10.64|21.08|2.09|-1.83|16.82|3.46|
+|Flow.Free|9.31|19.79|1.13|-3.15|13.91|1.43|
+
+Replacing the learned size by a constant after fitting Meridian.Joint
+cuts Layer and Gauss to −10.96/−43.79. Suppressing the extra confidence
+factor gives +12.00/+21.25. Thus a learned scale is important for this
+factorization. The net performance of the full method does not establish
+a general benefit over Arrival or Dual. On the short heating plan
+suppressing the factor costs 0.33 points and on the short ocean plan it
+helps by 0.19. This is a test of scale handling within each fit.

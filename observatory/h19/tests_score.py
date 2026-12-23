@@ -33,6 +33,8 @@ def simulated(job):
             if field:
                 h=g.normal(size=(8,n,500)).astype("f4")
                 out=dict(hidden=h)
+                if arm.startswith("Scenarios."):
+                    out.update(paths=g.normal(size=(8,n,4,16)),weights=np.full((8,n,4),.25))
                 if arm=="Rim.Joint":out.update(Off=h,fit=g.random((8,n,3)))
                 for k in B.SWITCHES.get(arm,()):out[k]=h
                 return out
@@ -44,7 +46,7 @@ def simulated(job):
     def classic(join,mode):
         for k in ("Hold","Trace"):
             yield k,{name:dict(raw=np.zeros((8,n,16)))for name in B.PLANS}
-    names=(B.NOMINEES[0],B.NOMINEES[0]+"Bare","Rim.Joint","Flow.Free")
+    names=(B.NOMINEES[0],B.NOMINEES[0]+"Bare","Scenarios.Free","Rim.Joint","Flow.Free")
     with contextlib.ExitStack()as env:
         for k,v in {"NOMINEES":names[:1],"ARMS":dict.fromkeys(B.REGIMES,names),
                     "MAIN":names,"REF":names[:1],"CLOSED":("Hold","Trace")}.items():
@@ -74,7 +76,7 @@ class Scoring(TestCase):
                 repl=T.restore(out/"risk",B.NOMINEES[0],25)
                 self.assertEqual(repl,result)
                 for tab in ("thresholds","bins","value","signal","acquisition","rankings",
-                            "conditions","phase","scale","lag","macro"):
+                            "conditions","phase","scale","lag","macro","scenarios"):
                     self.assertGreater((out/(tab+".csv")).stat().st_size,40)
                 self.assertIn("both/Forced",result["tests"])
         simulated(job)

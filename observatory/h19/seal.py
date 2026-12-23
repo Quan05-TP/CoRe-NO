@@ -116,11 +116,18 @@ def field(root,key,trained,raw,arm):
     y=x.reshape(-1,5,10,10)[:,-1,3:7,3:7].reshape(-1,16)
     np.testing.assert_allclose(y,raw,rtol=.0005,atol=.00006)
     expected={"hidden"}
-    if arm=="Flow.Joint":
-        if d["paths"].shape!=(n,3,16)or d["weights"].shape!=(n,3):raise ValueError("hypotheses")
+    if arm=="Flow.Joint" or arm.startswith(("Scenarios.","Fiber.")):
+        J=4 if arm.startswith("Scenarios.") else 3
+        if d["paths"].shape!=(n,J,16)or d["weights"].shape!=(n,J):raise ValueError("hypotheses")
         if d["weights"].min()<0:raise ValueError("negative posterior")
         np.testing.assert_allclose(d["weights"].sum(1),1.,atol=.00001)
         expected.update(["weights","paths"])
+    if arm=="Ray.Joint":
+        if d["fit"].shape!=(n,3):raise ValueError("residual")
+        pre,post,flag=d["fit"].T
+        if (pre<0).any() or (post<0).any() or (flag!=1).any() or (post>pre*1.0002+1.e-6).any():
+            raise ValueError("contraction")
+        expected.add("fit")
     if arm in ("Rim.Joint","Dual.Rim"):
         if d["fit"].shape!=(n,3)or d["Off"].shape!=x.shape:raise ValueError("rim")
         pre,post,g=d["fit"].T

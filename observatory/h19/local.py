@@ -44,13 +44,13 @@ def mini(root,name,device="cuda",mode="both",replacement=None):
 
 
 def model(name,arm,data):
-    if arm.startswith(("Spectral.","Symbol.","Ray.","Meridian.","Passage.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
+    if arm.startswith(("Spectral.","Fiber.","Scenarios.","Symbol.","Ray.","Meridian.","Passage.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
         from . import response
         return response.build(name,arm,data)
     return pilot.make(name,arm,data)
 
 def dense(arm):
-    return arm.startswith(("Spectral.","Symbol.","Ray.","Meridian.","Passage.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
+    return arm.startswith(("Spectral.","Fiber.","Scenarios.","Symbol.","Ray.","Meridian.","Passage.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
 
 
 def train(d,name,arm,secs,seed,batch=360):
@@ -89,10 +89,15 @@ def run(root,secs,seeds,arms,plans=stock.PLANS,mode="both"):
                 for arm in arms:
                     m,rec,early=train(d,name,arm,secs,seed)
                     result={k:pilot.score(m,*v)for k,v in dev.items()}
+                    if arm.startswith(("Scenarios.","Ray.","Fiber.")):
+                        from . import diagnose
+                        for k,v in dev.items():result[k]["evidence"]=diagnose.explore(m,*v)
                     interventions={}
-                    if arm in ("Shelf.Joint","Shelf.Pure","Arrival.Fixed","Arrival.Joint","Section.Joint","Partition.Fixed","Partition.Joint","Passage.Fixed","Passage.Joint","Ray.Joint","Meridian.Fixed","Meridian.Joint","Symbol.Joint","Symbol.Shared"):
+                    if arm in ("Shelf.Joint","Shelf.Pure","Arrival.Fixed","Arrival.Joint","Section.Joint","Partition.Fixed","Partition.Joint","Passage.Fixed","Passage.Joint","Ray.Joint","Meridian.Fixed","Meridian.Joint","Symbol.Joint","Symbol.Shared","Scenarios.Joint","Scenarios.Free","Fiber.Joint"):
                         keys=["reverse","flat","separate"]
                         if arm.startswith("Section."):keys+=["static","fixed","even","shared","noflux","invert"]
+                        if arm.startswith("Fiber."):keys=["blind","only","static","exact","negate","invert","equal","mean","roll"]
+                        if arm.startswith("Scenarios."):keys+=["mean","switch","hard","equal","tied"]
                         if arm.startswith("Symbol."):keys+=["wave","drift","dry","misalign","frozen","shared","equal","switch"]
                         if arm.startswith("Ray."):keys+=["off","flip","wrong","uniform","frozen","linear"]
                         if arm.startswith("Meridian."):keys+=["static","magnitude"]
