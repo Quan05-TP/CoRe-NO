@@ -11,6 +11,12 @@ def make(name,arm,data):
     if fam=="Adapted":
         from . import references
         return references.build(name,kind)
+    if fam=="Dual":
+        from . import blend
+        return blend.build(name,kind,data)
+    if fam=="Rim":
+        from . import boundary
+        return boundary.build(name,kind,data)
     if fam=="Relay":
         from . import revision
         return revision.build(name,kind,data)

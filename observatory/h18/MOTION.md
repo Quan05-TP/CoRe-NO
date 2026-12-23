@@ -143,3 +143,43 @@ amount by which the disagreement exceeds the absolute gap between
 the two errors, detaching the latter. Neither loss needs a neighbor
 in deployment. The two inputs with a common response are alternative
 views. They cannot establish causality of the unobserved dynamics.
+
+
+## Test the propagation state at the observed rim
+
+[Rim](boundary.py) extends both transverse profiles to a 12 by 12 square
+using two trainable end values. At the latest observed increment take the
+same complex amplitudes, real and imaginary parts stacked in a, that
+forecast the next two steps. For each orientation g the signed map to the
+observed rim is B_g. Include only stations for which both measurements
+are present. FourHybrid has 16, Thermal1Now has 12. Let e be the observed
+increment in the model's units minus the mean of B_g a_g and let
+G = mean_g B_g B_gᵀ. Change each a_g by
+
+    Δa_g = ρ B_gᵀ P_m e ,
+    P_0 = I / trace(G + λ I) ,
+    P_{j+1} = P_j [ 2 I − (G + λ I) P_j ] .
+
+Learn λ > 0 globally and ρ in [0,1] from the common exterior trace. The
+initial matrix commutes with G. In an eigenvector of eigenvalue σ ≥ 0
+of G, the eigenvalue of G P_m is
+
+    [σ / (σ + λ)] [ 1 − (1 − (σ+λ)/trace(G+λI))^(2^m) ] .
+
+This is in [0,1]. The residual e changes into (I−ρ G P_m)e. Thus the
+projection cannot increase the rim error in exact arithmetic. Reversing
+the sign cannot reduce it. The code uses m=5, retaining a differentiable
+GPU graph. At ρ=1 the update is still regularized and approximate. The
+same increment updates the state that generates every interior value.
+With ρ=0 the readout reduces to the uncorrected kinetic decoder.
+
+To see why an exterior test alone is insufficient, let D take the
+initial state to the final field and let r be the unknown initial interior
+error. Improvement in squared error requires
+2〈r,D Δa〉 > ‖D Δa‖². The projection gives no information on this sign
+without a joint assumption on interior dynamics and measurement error.
+Hold out observations **inside** the square at all times, compare the
+change in exterior agreement to the change in interior error, and test
+the pre-registered policies on the complete population. This correction
+is a conditional estimate even though all its inputs were available
+to the initial encoder. It is not an independent observation.

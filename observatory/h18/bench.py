@@ -61,7 +61,7 @@ def data(root,name,device="cuda",mode="both"):
 
 def dense(label):
     return label.startswith(("Opening.","Pencil.","Advance.","Path.","Flow.","Refract.",
-                             "Adapted.","Direct.","Triad.","Relay.","Transfer.","Dual."))
+                             "Adapted.","Direct.","Triad.","Relay.","Transfer.","Dual.","Rim."))
 
 def train(d,name,arm,secs,seed,batch=360):
     fit.seedall(seed)
