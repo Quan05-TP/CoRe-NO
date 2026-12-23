@@ -10,7 +10,8 @@ from . import losses,scout,optim
 def expand(root,data,name,device="cuda"):
     data["aux"]={}
     for src in ("chambers","slices"):
-        disk=root/"devgen"/src
+        disk=root/src if root.name=="thickgen"else root/"devgen"/src
+        if src=="slices"and not disk.exists()and root.name=="thickgen":disk=root.parent/"devgen"/src
         chunks=[]
         for j in range(2):
             for i in range(4):

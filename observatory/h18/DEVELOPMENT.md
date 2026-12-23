@@ -85,3 +85,33 @@ These analyses motivate separate controls for the transport law,
 dictionary criterion, adjacent-origin penalty, and the loss of late
 measurements. [Theory](MOTION.md), [identical-history pairs](WITNESS.md),
 [prospective data](DATA.md).
+
+
+## Repeating the linked screen with thicker walls
+
+[Repetition with wider barriers](wall_pilot.json) has 54 fits on the
+same three development seeds and 15 s per fit. The thermal source is
+unchanged. The pressure source mixes an ensemble of heterogeneous
+impedances with narrow pulses in thick-walled passages. The geometry
+uses randomized Kruskal connectivity. The simulation is distinct from
+the [held maze generator](https://huggingface.co/datasets/polymathic-ai/acoustic_scattering_maze/blob/main/generation/acoustics_2d_interface_maze.py).
+Wall coverage and pulse widths are deliberate design choices, informed
+by prior failures and the public geometry.
+
+|Architecture and objective|Sound|Maze|Ocean|Forcing|
+|---|---:|---:|---:|---:|
+|Kinetic consistency|3.12|−1.73|12.84|4.84|
+|Kinetic changes and consistency|2.69|−2.99|13.37|8.17|
+|Kinetic without links|2.28|−2.75|12.98|4.94|
+|Implicit consistency|3.11|−1.78|13.68|5.71|
+|Response consistency|3.19|−1.91|13.73|7.98|
+|Free consistency|2.31|−2.48|16.02|4.86|
+|Free changes and consistency|2.05|−2.94|13.61|6.18|
+|Synthesis.Uniform|1.69|−1.84|14.07|5.25|
+|Dispatch.Soft|2.06|−3.66|14.23|2.57|
+
+A small global signed correlation on maze persists. The utility of a
+large learned adjustment on this panel is questionable. Even halving
+the amplitude fails to restore a positive gain at the group level.
+The larger data and training budget of the confirmation experiment can
+change these rankings. The screens are not confirmatory comparisons.

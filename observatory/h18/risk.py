@@ -39,8 +39,8 @@ def normalized(a,y):
     return slope.clamp(-1.,1.),bands.clamp(-1.,1.)
 
 
-def integrate(slope):
-    x=slope.new_tensor(KNOTS).diff()
+def integrate(slope,steps=None):
+    x=slope.new_tensor(KNOTS).diff() if steps is None else steps
     lead=slope[...,:1]*(-x[0])
     return torch.cat([lead,lead*0.,(slope[...,1:]*x[1:]).cumsum(-1)],-1)
 
@@ -58,6 +58,8 @@ class Claim(nn.Module):
         self.local=nn.Linear(h,2)
         self.globalnet=nn.Sequential(nn.Linear(4*h,128),nn.SiLU(),nn.Linear(128,16+5*8))
         self.register_buffer("bands",allocation()[1],persistent=False)
+        self.register_buffer("widths",torch.tensor(KNOTS).diff(),persistent=False)
+        self.register_buffer("pick",torch.tensor([5,2,3,4,6,0]),persistent=False)
     def forward(self,f):
         q=self.feat(f)
         p,c=self.local(q).unbind(-1)
@@ -70,12 +72,12 @@ class Claim(nn.Module):
 
     def complete(self,a,f):
         p,c,m,path=self(f)
-        y=integrate(path)
+        y=integrate(path,self.widths)
         factor=rms(a)/unit(a)
         scale=y[:,0]*factor
         # Both ends are fixed by the same anchored utility. Fit separate
         # interactions for the 14 partial choices.
-        values=torch.cat([m[:,:15],scale[:,[5,2,3,4,6,0]]],1)
+        values=torch.cat([m[:,:15],scale.index_select(1,self.pick)],1)
         return p,c,values,path,y
 
 

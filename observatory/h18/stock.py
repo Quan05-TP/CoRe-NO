@@ -1,6 +1,6 @@
 """H18 numerical supply. Materialize pairs once and reuse H16 and H17 read-only."""
 from pathlib import Path
-import sys,json,time
+import sys,json,time,uuid
 import numpy as np
 import torch
 from observatory.h15 import pack
@@ -30,8 +30,9 @@ def source_root(root,old,src):
 def store(dest,key,value):
     f=dest/(key+".npy")
     if not f.exists():
-        with f.with_suffix(".pending").open("wb")as g:np.save(g,value)
-        f.with_suffix(".pending").replace(f)
+        tmp=f.with_suffix("."+uuid.uuid4().hex+".pending")
+        with tmp.open("xb")as g:np.save(g,value)
+        tmp.replace(f)
     if not np.array_equal(np.load(f,mmap_mode="r"),value):raise ValueError("changed "+str(f))
     return pack.get_digest(f)
 
@@ -56,6 +57,7 @@ def extra(root,src):
                         raise ValueError("thermal grid or boundary")
                 elif (grid,int(d["cut"]),float(d["cadence"]))!=chambers.config(slot,i):
                     raise ValueError("pressure resolution")
+                if src=="chambers"and bool(d["thick"])!=((slot+5*i)%8<6):raise ValueError("wall type")
                 a=(i*8+slot)*bs
                 rows=slice(a,a+bs)
                 for k in PLANS:x[k][rows]=d[k]
