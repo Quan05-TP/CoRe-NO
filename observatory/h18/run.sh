@@ -36,7 +36,8 @@ if [[ $start == all || $start == mechanism ]]; then
 fi
 if [[ $start != inference ]]; then
     module registered "$root" "$old" "$slot" policy
-    barrier nominate nomination.json mechanism '*.json' 112
+    dev_total=$(python -B -c 'from observatory.h18.nominate import selection;print(len(selection()))')
+    barrier nominate nomination.json mechanism '*.json' "$dev_total"
     module registered "$root" "$old" "$slot" main
     module predict "$root" "$old" "$slot" policy main
     module registered "$root" "$old" "$slot" strict

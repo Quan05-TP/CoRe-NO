@@ -13,7 +13,7 @@ SEEDS=(109809,224911,331719,471035,522803,685227,781953,840661)
 PILOT_OFF=716129
 BATCH=360
 CAL=20.
-CAP=98.
+CAP=93.
 FIXED=2048
 DEV_CAP=54.
 PILOT_CAP=45.
@@ -23,22 +23,24 @@ ANALYTIC=prev.ANALYTIC
 CLOSED=prev.CLOSED
 ADAPTED=("Adapted.Recurrent","Adapted.Voronoi","Adapted.Grounded")
 STD=prev.STD+ADAPTED
-NOMINEES=("Opening.Kinetic","Rim.Joint","Transfer.Joint")
+NOMINEES=("Opening.Kinetic","Rim.Joint","Transfer.Joint","Dual.Transfer")
 COMPARISONS=("Synthesis.Uniform","Dispatch.Soft","Dispatch.NoLaw","Evolution.Joint","Packet.NoSplit",
-             "Path.Coupled","Path.Isolated","Path.Free","Flow.Free","Flow.Joint","Refract.Full")
+             "Path.Coupled","Path.Isolated","Path.Free","Flow.Free","Flow.Joint","Refract.Full",
+             "Flow.NoMix","Flow.Equal","Flow.Ballistic","Dispatch.Uniform","Retarded.NoOdd")
 DELETIONS=("Opening.Free","Opening.Shallow","Opening.Separate","Opening.Constant","Opening.Scramble",
            "Opening.NoPilot","Opening.NoLag","Opening.KineticUnpaired","Opening.KineticMislinked",
-           "Rim.Off","Rim.Exact","Rim.Shuffle","Transfer.Untied","Transfer.Single","Transfer.Separate","Transfer.Uniform")
+           "Rim.Off","Rim.Exact","Rim.Shuffle","Rim.Flat","Transfer.Untied","Transfer.Single","Transfer.Separate","Transfer.Uniform")
 BARE=tuple(k+"Bare"for k in NOMINEES)
-EXTRA=("Advance.Kinetic","Pencil.Response","Pencil.Energy")
+EXTRA=("Advance.Kinetic","Pencil.Response","Pencil.Energy","Dual.Kinetic","Dual.NoSite",
+       "Dual.NoLocal","Dual.Fixed","Dual.Rim","Dual.Flow","Dual.Free")
 MAIN=NOMINEES+COMPARISONS+DELETIONS+BARE+EXTRA+STD
-STRICT=NOMINEES+("Opening.Free","Path.Free","Flow.Joint","Flow.Free","Dispatch.NoLaw","Synthesis.Uniform",
+STRICT=NOMINEES+("Dual.Free","Dual.Kinetic","Path.Isolated","Opening.Free","Path.Free","Flow.Joint","Flow.Free","Dispatch.NoLaw","Synthesis.Uniform",
          "FNO","SHRED","UNet","DeepONet","Direct.FNO","Direct.SHRED","Direct.UNet")+ADAPTED
-REF=NOMINEES+("Opening.Free","Flow.Free","Flow.Joint","Path.Free","Dispatch.NoLaw","Synthesis.Uniform")
+REF=NOMINEES+("Dual.Free","Opening.Free","Flow.Free","Flow.Joint","Path.Free","Dispatch.NoLaw","Synthesis.Uniform")
 ARMS=dict(both=MAIN,flow=STRICT,wave=STRICT,original=REF)
 STAGES=("main","strict","reference")
 REGIMES=tuple(ARMS)
-DEV=NOMINEES+("Flow.Free","Flow.Joint","Opening.Free","Opening.Shallow","Opening.Separate",
+DEV=NOMINEES+("Dual.Free","Dual.Kinetic","Dual.NoSite","Dual.NoLocal","Flow.Free","Flow.Joint","Opening.Free","Opening.Shallow","Opening.Separate",
               "Opening.KineticUnpaired","Opening.KineticMislinked","Rim.Off","Transfer.Untied",
               "Dispatch.NoLaw","Synthesis.Uniform")
 

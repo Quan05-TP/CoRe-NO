@@ -27,6 +27,12 @@ def simulate(seed=67109):
             p=f(8,n,16)
             if field:
                 a=dict(hidden=rng.normal(size=(8,n,500)))
+                if arm in ("Rim.Joint","Dual.Rim"):
+                    r=rng.uniform(size=(8,n,3))
+                    r[:,:,1]*=r[:,:,0]
+                    a.update(Off=.73*a["hidden"],fit=r)
+                if arm in ("Transfer.Joint","Dual.Transfer"):
+                    a.update(Single=.64*a["hidden"],Uniform=.87*a["hidden"],Separate=1.13*a["hidden"])
                 if arm=="Flow.Joint":
                     a.update(paths=f(8,n,3,16),weights=np.full((8,n,3),1./3.))
                 return a

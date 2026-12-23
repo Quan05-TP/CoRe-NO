@@ -221,3 +221,49 @@ a consistently better *mean* than training without links in these four
 panels, across only two development seeds. The most favorable thermal
 profile changes between tests. This motivated crossing the station
 encoder and local trace encoder with both decoders.
+
+
+## Measured rim and crossed encoders
+
+[84 runs](crossover_pilot.json) on the same historical panels. Two seeds
+203111 and 376102. Use 24 seconds per fit, all 21 alternatives on both
+layouts. Values below report long-plan pressure and short-plan heat as
+percent reduction from the mean trajectory error of a zero increment.
+
+|Choice|Sound|Maze|Ocean|Forcing|
+|---|---:|---:|---:|---:|
+|Rim.Joint|7.98|-0.78|19.68|12.04|
+|Rim.Exact|7.71|-1.63|20.69|12.29|
+|Rim.Off|7.41|-1.06|19.71|12.29|
+|Rim.Shuffle|6.99|-1.33|19.37|12.64|
+|Rim.Reverse|7.01|-1.17|18.79|12.50|
+|Rim.Flat|3.93|-0.75|16.55|0.84|
+|Dual.Kinetic|7.37|-1.39|17.84|14.79|
+|Dual.Flow|7.52|-0.89|16.62|14.32|
+|Dual.Transfer|7.62|-0.86|18.12|15.42|
+|Dual.Free|6.68|-1.72|13.15|14.27|
+|Dual.Rim|7.37|-0.95|17.80|13.29|
+|Dual.NoSite|7.53|-1.29|18.44|14.03|
+|Dual.NoLocal|7.25|-1.80|15.72|15.16|
+|Dual.Fixed|7.65|-1.38|18.02|13.27|
+|Opening.Kinetic|7.04|-1.25|18.64|13.03|
+|Opening.Free|6.71|-2.20|17.56|13.83|
+|Opening.Kinetic+Mislinked|4.74|-2.42|15.66|12.07|
+|Opening.Scramble|7.29|-1.57|18.57|12.71|
+|Flow.Joint|7.64|-1.61|15.95|15.43|
+|Flow.Free|6.77|-2.69|12.59|13.47|
+|Transfer.Uniform|7.13|-1.00|19.13|12.71|
+
+A constant distance hurts the most on forced heating. The joint rim
+correction is close to the disabled and shuffled versions there.
+The temporal link reduces risk in both media relative to deliberately
+misaligned links. A randomly permuted distance axis is competitive with
+the intended assignment in sound. All choices trail zero in the maze.
+See [numerical sensitivity](NUMERICS.md). No proof of physical fidelity
+follows from improving over a free decoder. Dual.Transfer is included
+in nomination for its combination of low ordinary sound and forced
+heating risk. We retain a trainable free alternative, station-only and
+local-only deletions. Dual.NoSite, Dual.NoLocal and Dual.Fixed evaluate
+ablations of Dual.Kinetic, which uses the same encoder with a different
+decoder from Dual.Transfer. No held test was used to choose the four
+nominated hypotheses.
