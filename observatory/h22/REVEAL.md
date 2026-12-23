@@ -82,3 +82,48 @@ only. Additional removals distinguish the effects of alignment,
 innovations and temporal coordinates. With a fixed number of optimizer
 steps the extra forward passes cost compute. A second equal-time
 comparison is essential.
+
+## Results on development sets only
+
+[Long](order22long.json) and [short](order22short.json) use identical
+[screen conditions](SHARE.md). These are single-seed pilot results,
+with dev-selected checkpoints. Percent reductions of mean central RMSE
+versus Hold after the **full** 75 readings.
+
+|Layout|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---|---:|---:|---:|---:|---:|---:|
+|Long|Ordered|13.05|22.42|.68|−1.83|17.65|11.57|
+|Long|Random order|14.45|23.16|.32|−1.58|16.08|9.66|
+|Long|No prefixes|15.80|23.79|.82|−1.35|17.84|11.71|
+|Long|Final only|13.58|23.42|.44|−1.69|15.12|10.27|
+|Short|Ordered|13.94|20.16|.31|−.60|14.58|12.46|
+|Short|Random order|13.62|20.31|.22|−.57|16.15|11.76|
+|Short|No prefixes|14.25|20.64|.33|−.54|15.35|12.97|
+|Short|Final only|13.31|18.60|.28|−.45|15.76|12.24|
+
+Keeping a prefix objective did not improve the overall point forecast
+on these historical cases. Scoring a different decision reveals a
+strong contrast. On the **short simulation design fold**, using four
+batches to forecast the added value of the fifth at the deepest ring
+gives the following numbers for the ordered model. G here refers to
+the signed value on the 2 by 2 ring at the common endpoint.
+
+|Simulator|Mean realized G|Pearson r, predicted vs realized G|
+|---|---:|---:|
+|Strata|.017|.055|
+|Smooth|.049|.013|
+|Heated|.046|.125|
+|Slab|.712|.697|
+
+Only Slab has a large association. These simulation cases are grouped
+by block. The correlations pool rows and do not provide independent
+replication. Also, high average value need not imply accurate targeting.
+On historical short Layer and Gauss, the correlations for the **4 by 4
+center** at the same cut are .117 and .094. Both are weak. Use the
+predefined fixed-layout comparisons to test transfer. No value score
+was used for a new acquisition at deployment.
+
+~~~sh
+python -Bm observatory.h22.broad SIM BLOCKS long.jsonl Twelve Revelation,RandomReveal,NoReveal,BackwardReveal,DirectReveal,NoSigned,NoChords,NoTiming,FinalReveal 2304 929419
+python -Bm observatory.h22.broad SIM BLOCKS short.jsonl Thermal1Now Revelation,RandomReveal,NoReveal,BackwardReveal,DirectReveal,NoSigned,NoChords,NoTiming,FinalReveal 2304 929419
+~~~

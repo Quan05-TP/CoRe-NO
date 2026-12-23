@@ -167,3 +167,50 @@ python -Bm observatory.h22.offset SIM offset.json
 python -Bm observatory.h22.broad SIM BLOCKS long.jsonl Twelve Balance,NoForce,NoParity,NoAffinity,BalanceRaw,DirectForce,NoBalance 2304 929419
 python -Bm observatory.h22.broad SIM BLOCKS short.jsonl Thermal1Now Balance,NoForce,NoParity,NoAffinity,BalanceRaw,DirectForce,NoBalance 2304 929419
 ~~~
+
+## Which action helped historically?
+
+[Raw records for long](scale22long.json) and [short](scale22short.json).
+Same [16-population screen](SHARE.md), seed 929419. Each row
+below changes the decision **while holding the fitted representation
+and its checkpoint fixed**. Compare the response fields inside the
+Balance record. Retraining NoForce also affects checkpoint selection.
+Columns give reductions of mean central vector RMSE vs zero in percent.
+
+|Layout|Final decision|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---|---:|---:|---:|---:|---:|---:|
+|Long|Carrier|15.77|23.80|.82|−1.35|17.83|11.65|
+|Long|Common force|15.38|23.62|.72|−1.54|18.66|11.70|
+|Long|Separate force|15.59|24.02|.71|−1.56|18.70|11.72|
+|Long|Joint force|15.59|24.02|.71|−1.56|18.70|11.73|
+|Short|Carrier|14.16|20.81|.34|−.53|15.15|13.37|
+|Short|Common force|13.90|20.39|.31|−.69|14.69|13.03|
+|Short|Separate force|14.06|20.63|.31|−.66|14.83|13.10|
+|Short|Joint force|14.07|20.62|.31|−.66|14.84|13.09|
+
+The gains on long Gauss and Ocean coexist with a loss on every short
+task. In particular joint decisions hardly differ from two coordinate
+updates. The theoretical guarantee on the **estimated** potential
+does not establish any gain on these real data. On long histories
+retraining without channel affinity drops Layer from 15.59 to 12.69.
+Fixing the symmetry by layout drops Ocean from 18.70 to 10.40.
+One seed is insufficient for a stable ranking.
+
+### Shortcut check
+
+On the older Gauss sample, 111 of 128 true center means are positive.
+Taking 0.07231 times the standard deviation of the 75 readings at
+**every** center pixel, with the multiplier fit solely on the bumps
+simulator, gives 15.37% gain. A positive constant with no measurements
+gives 11.27%. Using the actual positive part of each hidden mean gives
+26.70%, a diagnostic requiring the answers. The latter is the best
+possible nonnegative constant field per sample under this loss.
+The first calculation depends on the layout but needs no phase or time
+order. Even large RMSE reductions compared with zero do not settle
+recovery of signed dynamics. [Code](offset.py) · [Raw results](offset.json).
+
+~~~sh
+python -Bm observatory.h22.offset SIM offset.json
+python -Bm observatory.h22.broad SIM BLOCKS long.jsonl Twelve Balance,NoForce,NoParity,NoAffinity,BalanceRaw,DirectForce,NoBalance 2304 929419
+python -Bm observatory.h22.broad SIM BLOCKS short.jsonl Thermal1Now Balance,NoForce,NoParity,NoAffinity,BalanceRaw,DirectForce,NoBalance 2304 929419
+~~~

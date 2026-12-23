@@ -1,7 +1,7 @@
 # Crossed-block diagnostics on the historical panels
 
 These are **development** results. The four [additional archives](CROSSED.md)
-and the [two new external sources](OUTGROUP.md) remain sealed. No result
+and the [three additional external sources](OUTGROUP.md) remain sealed. No result
 here selects a winner in the earlier H18, H19 or H21 trials.
 
 Using only the crossed acoustic simulations, train on files 4–27 of each
