@@ -5,7 +5,7 @@ import torch
 import numpy as np
 from ..h21 import exterior as E,policy,calibrate
 from ..h20 import stream as S
-from . import compare as B,select as D,curvature,panel,supply,frozen
+from . import compare as B,select as D,curvature,panel,supply,frozen,shards
 
 # Keep signed profiles and distributional diagnostics across the important controls.
 FIELDS=B.LOCAL+B.H21+("Flow.Free","Flow.Joint","Arrival.Fixed","Passage.Fixed",
@@ -22,6 +22,7 @@ def verified(root,pin):
     if E.digest(f)!=pin:raise ValueError("nomination hash")
     doc=json.loads(f.read_bytes())
     frozen.verify(root,doc)
+    shards.allocation(root/"allocation.json",doc["slots"])
     nomination=D.nominate(doc["records"])
     for k,v in nomination.items():
         if doc[k]!=v:raise ValueError("selection mismatch")
@@ -154,9 +155,10 @@ def classic(root,x,out,pin):
             print("kernel",mode,key,round(rec["elapsed"],3),flush=True)
         del d,u
 
-def replica(arm,mode,d,u,seed,f,pin):
+def replica(arm,mode,d,u,seed,f,pin,slot=0):
     m,best,early,r=B.train(arm,mode,d,seed)
     D.check(r,seed,mode,arm)
+    r.update(slot=slot,device=torch.cuda.get_device_name(0))
     t=time.monotonic()
     pred=B.forecast(m,u)
     r["inference"]=B.F.elapsed(t)
@@ -175,28 +177,43 @@ def replica(arm,mode,d,u,seed,f,pin):
     record(f,r,result,pin)
     return r["steps"],r["chosen"],r["funding"]
 
-def execute(out,root,pin,limit=None):
-    nominee,x=prepare(out,root,pin)
-    print("nominee",nominee,flush=True)
-    classic(root,x,out,pin)
+def run_part(out,root,pin,slot,count,limit=None):
+    shards.validate(slot,count)
+    if (root/"seal.json").exists():raise ValueError("sealed")
+    doc=json.loads((root/"nomination.json").read_bytes())
+    if doc["slots"]!=count or doc["runtime"]["device"]!=torch.cuda.get_device_name(0):
+        raise ValueError("different hardware")
+    if not completed(root/"policy.json",pin):raise ValueError("policy")
+    supply.check(out,root.parent/"pack",doc['stock'])
+    nominee=verified(root,pin)
+    x=panel.release(root.parent/"blind")
+    print("nominee",nominee,slot,count,flush=True)
+    if slot==0:classic(root,x,out,pin)
     dest=root/"trial"
     dest.mkdir(exist_ok=True)
     old=None
     added=0
     for i,(seed,mode,arm)in enumerate(cases()):
+        if not shards.trial(slot,count,B.SEEDS.index(seed)):continue
         f=dest/(D.name(seed,mode,arm)+".json")
         if completed(f,pin):continue
         if mode!=old:
+            if old is not None:del d,u
             d=supply.data(out,root.parent/"pack",mode)
             u=B.H.inputs(x,mode)
             old=mode
         gc.collect()
         print("fit",i+1,seed,mode,arm,flush=True)
-        a,b,c=replica(arm,mode,d,u,seed,f,pin)
+        a,b,c=replica(arm,mode,d,u,seed,f,pin,slot)
         print("done",i+1,a,b,round(c,3),time.strftime("%H%M%S"),flush=True)
         added+=1
         if limit and added>=limit:return
     print("finished",flush=True)
+
+def execute(out,root,pin,limit=None):
+    with shards.exclusive(root,0):
+        prepare(out,root,pin)
+        run_part(out,root,pin,0,1,limit)
 
 if __name__=="__main__":
     torch.set_num_threads(1)

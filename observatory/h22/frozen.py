@@ -8,11 +8,15 @@ def digest(path):return sha256(path.read_bytes().replace(b"\r\n",b"\n")).hexdige
 def programs():
     base=Path(__file__).resolve().parent
     pin={}
-    for n in range(1,23):
-        for f in sorted((base.parent/("h"+str(n))).glob("*.py")):
-            pin[f.relative_to(base.parent).as_posix()]=digest(f)
-    for f in [base/"PROTOCOL.md",base/"geometry.json"]:
-        pin["h22/"+f.name]=digest(f)
+    repo=base.parents[1]
+    groups=("atlas","candidate","chronos","evolve","fieldcv","ident","latent","nextop",
+            "observatory","pathway","phase","resolve","response","subspace","transit",
+            "unified","zero423")
+    for folder in groups:
+        for f in sorted((repo/folder).rglob("*.py")):
+            pin[f.relative_to(repo).as_posix()]=digest(f)
+    for f in [base/"PROTOCOL.md",base/"geometry.json",base/"four.sh"]:
+        pin[f.relative_to(repo).as_posix()]=digest(f)
     return pin
 
 def inspect(root,stock):

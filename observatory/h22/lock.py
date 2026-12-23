@@ -2,7 +2,7 @@
 import json,sys
 from pathlib import Path
 import numpy as np
-from . import compare as B,select as D,run as U,panel,frozen
+from . import compare as B,select as D,run as U,panel,frozen,shards
 from ..h21 import exterior as E,policy
 from ..h20 import stream as S
 
@@ -60,8 +60,15 @@ def inventory(root,pin):
         return json.loads(file.read_bytes())
     doc=json.loads((root/"nomination.json").read_bytes())
     commit(root/"inventory.json")
+    commit(root/"allocation.json")
+    gpu=doc["runtime"]["device"]
+    slots=doc["slots"]
+    shards.validate(0,slots)
     for name,row in doc["records"].items():
         if row.get("inventory")!=doc["inventory"]:raise ValueError("fit supplied by other run")
+        if row["device"]!=gpu or not shards.development(row["slot"],slots,B.XSEEDS.index(row["seed"]),
+                                         B.MODES.index(row["mode"]),D.SCREEN.index(row["arm"])):
+            raise ValueError("device assignment")
         p=root/"dev"/(name+".json")
         if row!=json.loads(p.read_bytes()):raise ValueError(name)
         commit(p)
@@ -80,10 +87,12 @@ def inventory(root,pin):
         p=root/"trial"/(D.name(seed,mode,arm)+".json")
         r=check(p,outputs(arm))
         D.check(r,seed,mode,arm)
+        if r["device"]!=gpu or not shards.trial(r["slot"],slots,B.SEEDS.index(seed)):
+            raise ValueError("trial assignment")
     actual={p.relative_to(root).as_posix()for p in root.rglob("*")if p.is_file()}
     if actual-{"seal.json"}!=set(consumed):raise ValueError("extra or missing artifacts")
     return dict(nomination=pin,primary=nominee,files=consumed,programs=programs(),sim=E.SIM,
-                seeds=list(B.SEEDS),panel=panel.PANEL,stock=doc['stock'],budget=B.CAP,steps=B.FIXED,n=N)
+                device=gpu,slots=slots,seeds=list(B.SEEDS),panel=panel.PANEL,stock=doc['stock'],budget=B.CAP,steps=B.FIXED,n=N)
 
 def seal(root,pin):
     f=root/"seal.json"
