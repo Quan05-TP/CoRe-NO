@@ -1,0 +1,869 @@
+{
+  "dev": {
+    "both_FourHybrid_17520_Dispatch.Soft": "70e4cb3976315e8d576486fcc6b23884d0c3580c5d361fd5dd541093e318f426",
+    "both_FourHybrid_17520_Evolution.Joint": "92cfc19de46c88f586d189655abcb427b12f6a1c2f6059e441eac49b5f63bdce",
+    "both_FourHybrid_17520_Flow.Equal": "635705ffd4886fa53c384244bbe249557ccf0392ae80e49d5fdf0ba6e2eae99c",
+    "both_FourHybrid_17520_Flow.Free": "3c3243315fac40c1fbca190227660cd0253e8925039740acd62ce79c5e6ba81f",
+    "both_FourHybrid_17520_Flow.Joint": "0deac4dc93e9acdcbafbf92a1276c13df78e641fa87be247c8849182a7efe5c5",
+    "both_FourHybrid_17520_Flow.NoDistance": "1ff3553baa12efd453ba5c8fbb26ac4bb8430103020aa2b130324ba3a67ae670",
+    "both_FourHybrid_17520_Packet.NoSplit": "da75a62386f200d04da093a6998af736e4befcd69a53d5699427cc86fef3906e",
+    "both_FourHybrid_17520_Path.Coupled": "2906a70f2e4871ca3bcacf0b747aaa6ff5d45a9df8f0eec25ff829fdaef63b3d",
+    "both_FourHybrid_17520_Path.Free": "3dfaeb4e2ce2030b4d110a7f3076f74f7279fc9d04d3aa7dc39e681641218077",
+    "both_FourHybrid_17520_Path.Isolated": "fc45647598dbd4502a485688dfc412d7b6b9e40e2f7aeef1e66470020954e20c",
+    "both_FourHybrid_17520_Refract.Full": "b338c519da431db4a7f3f00434a44bbb6872891f9a6eb32c64d5b1e2a21813e4",
+    "both_FourHybrid_17520_Refract.NoDistance": "4729d3c61461738a37192e0e7f11f40b6fd5c7c8665206c6f0ca343ac76d6395",
+    "both_FourHybrid_17520_Retarded.NoOdd": "b4ddd7e0eb96f5e5c6bdf3fabf3ab0c8dd9776186966bf2899b96cae96c634a8",
+    "both_FourHybrid_17520_Synthesis.Uniform": "bff019727b68e12bfe8af87bb5a5987f6f4b633f5150df22661b261d33aa05a9",
+    "both_FourHybrid_17521_Dispatch.Soft": "cce3172e8fe47030c91718754af1dfe442210f42bd2f59d62685796c4428fe03",
+    "both_FourHybrid_17521_Evolution.Joint": "82c677d42698c10a5ede3bbce682b1ce7524f5e9427d5b8e0792c37838781d79",
+    "both_FourHybrid_17521_Flow.Equal": "992a086c16a99c54fa232cd9d42208314427303b4eba261cab1435e11f105e70",
+    "both_FourHybrid_17521_Flow.Free": "4cd794dbcb537ccd88f19330489421fd53a8a3145199d29b1f42833c0aa2f58f",
+    "both_FourHybrid_17521_Flow.Joint": "bab7e91ad7e129f28a987b3777409c0f25fe0ec7ff9100a87d91e4300a8c190d",
+    "both_FourHybrid_17521_Flow.NoDistance": "60fc75d8aad560e0ed0888e805a85c61fb055d0291cc0d91282a486912208259",
+    "both_FourHybrid_17521_Packet.NoSplit": "dd320cc76632dc6bb2ecee240041e9690130bb01ec57c7a71fc1fe81c7044854",
+    "both_FourHybrid_17521_Path.Coupled": "1932c4f950ce62a0528471c0df2867bbb9733076c1622253dfcb5318d2aab6e0",
+    "both_FourHybrid_17521_Path.Free": "c1593a570b43bf6de52b82ff099077a670e06614603f95be83521c9184b03cc4",
+    "both_FourHybrid_17521_Path.Isolated": "e7e7740e74afc1fe07b09be2f7ad54950ed301e59c61dc3070987a57c61557f1",
+    "both_FourHybrid_17521_Refract.Full": "e6f23c640915f7c2e4396ee98827d0e8d14e794b39ba3dbb534d2ed2f2224fc2",
+    "both_FourHybrid_17521_Refract.NoDistance": "5cfd2c4a95e6738ed15318111e3ad216cbdb2bbd2ec8065499532ad0b5ff6ad5",
+    "both_FourHybrid_17521_Retarded.NoOdd": "1d96a53a21c65aaabea775e69cf640a96221435a280303825c46a823dcf072a1",
+    "both_FourHybrid_17521_Synthesis.Uniform": "0da7e2b116756479ae8d49a86c25b6f52f537a05dc1cec945a6795a88346c119",
+    "both_FourHybrid_17522_Dispatch.Soft": "afbdf67db6b4cd4448f7e08715752e883879d1115e29f2753225a6f4598b3154",
+    "both_FourHybrid_17522_Evolution.Joint": "272e418df7ed1bc50c811c2bee2011df46aaa34ac1b798616e0c7d7b8c24e89b",
+    "both_FourHybrid_17522_Flow.Equal": "737103a4949cc7d7ff7a6c23e664bd62c0900501afa323147fd23fb4491dff78",
+    "both_FourHybrid_17522_Flow.Free": "34745295d950a1c4ddd7a27795aa3877b943098b694d342870e69f0e6e8bb46c",
+    "both_FourHybrid_17522_Flow.Joint": "bc840824c379fb5766cebcde3efaeb242e98bd3a84a12a98f5985eec28db66db",
+    "both_FourHybrid_17522_Flow.NoDistance": "678c261af419018ba4c51f317dfedb700637f8306f352a4402b41653a7bd0faf",
+    "both_FourHybrid_17522_Packet.NoSplit": "65550b8eb1e7a8b15b46c028186c1b2adc9b1a3bbbce47f2c0193d604b587a0e",
+    "both_FourHybrid_17522_Path.Coupled": "23168f551590fdc781ce12acfbb005eb67913679db9a5350d567e22fee983042",
+    "both_FourHybrid_17522_Path.Free": "b2daf810735bc00f47246d228001274998e97ce2d3dac765512ec97176613126",
+    "both_FourHybrid_17522_Path.Isolated": "46ab6b7bd5bb5831bc21b695cf72f7f18e5522cdec5439ea9dc24cf95c3de599",
+    "both_FourHybrid_17522_Refract.Full": "58d45d9bf55e2f1731e430fd226e819f770b1e25874b4b387b9523164bebeb08",
+    "both_FourHybrid_17522_Refract.NoDistance": "86695032ef915c829e7fd85eb561f5b00831a13de3edddeb9c36caf4d24d4245",
+    "both_FourHybrid_17522_Retarded.NoOdd": "ad169e94bf130328797d8d9e2b386d5778164791e2bc522dd67e39d03635cf44",
+    "both_FourHybrid_17522_Synthesis.Uniform": "42e7bd0f8cfcd86db37b8a06331a0c067e99ed44fab61b4745b8ae4a01827553",
+    "both_FourHybrid_17523_Dispatch.Soft": "a6ebf704293b0ce319b0419676c258a1b04b10dd8ded481098599f6e3769085d",
+    "both_FourHybrid_17523_Evolution.Joint": "31bacebcb9e14ca04eaa3729148a155ec418cefa8982f340c1e9fa643068732b",
+    "both_FourHybrid_17523_Flow.Equal": "421e071c1e9e4aa1cd35c575c5b0c146a5b0d4bb122d70f441776a80e7e80e2b",
+    "both_FourHybrid_17523_Flow.Free": "5249b4cb88fa0ac2ce82c64a2ceaa2a8700ac4758ff9898c50716efcdbc1b762",
+    "both_FourHybrid_17523_Flow.Joint": "4c3b43a989b6607b09b81ba8e8288bf327eadbd7545557ee65d932398758f8f0",
+    "both_FourHybrid_17523_Flow.NoDistance": "092ea85adaeebc61f32213fe428ff28ab792d7dc51c8d3c5251e909d39f59ccc",
+    "both_FourHybrid_17523_Packet.NoSplit": "9e1a816978fd25ea30b9e22e8dbb5696f16d09415e2f4be1e947b7d9d2b65e20",
+    "both_FourHybrid_17523_Path.Coupled": "1b8ade7dcc4ce7b08f5af2e158a70d30cd3fb8603a1b7c9db77c8d481a700347",
+    "both_FourHybrid_17523_Path.Free": "605d0e3b69ae2445222f3f69962929cbe6ddb671ae9d131e9560558c59fcbe4c",
+    "both_FourHybrid_17523_Path.Isolated": "56964afe89cdfa3bdf6f4b7b2578b1d09da4cd89a2e48ea4553733fef50bd6a0",
+    "both_FourHybrid_17523_Refract.Full": "9a391b7ff060c5f6363b5679e77b7e967b53eb1f4c94669a78541ab12c7a6427",
+    "both_FourHybrid_17523_Refract.NoDistance": "a1d4e7547637a61775998be3b48253f5d1302490cd1be53caaa009322516afad",
+    "both_FourHybrid_17523_Retarded.NoOdd": "407f6dd04b230b93611ca4053dd8860ceaf9fef9dd12b6c46f7633690983f82d",
+    "both_FourHybrid_17523_Synthesis.Uniform": "e4df78eadbc97f38d7ee40c9fa8af40b61b85ab5540cb29d6158d0731e58ef89",
+    "both_Thermal1Now_17520_Dispatch.Soft": "235c2c382cdcf9660e70d110ae0c25bfd0295528165d8e801899edfe5f425c4c",
+    "both_Thermal1Now_17520_Evolution.Joint": "47fff659b4c268f905096df65c53b3044e26993e6a1b27a5978877e43fafed1d",
+    "both_Thermal1Now_17520_Flow.Equal": "1fc0bacd818948c0392b99b77ceba0e7c73fca33de02d49b41d12a059a975462",
+    "both_Thermal1Now_17520_Flow.Free": "b1f6e7fcd04ed72561705a114f0363077b24c2cb4f2801ff76904b2213dbc3e5",
+    "both_Thermal1Now_17520_Flow.Joint": "f02785d0e146000b81c4e6023a96858d3e965a0aef378b717328ab104be0cbd1",
+    "both_Thermal1Now_17520_Flow.NoDistance": "e32348b7a883dcf894042b2034c84c82a63af50174a477643fb2bf8b171a63ea",
+    "both_Thermal1Now_17520_Packet.NoSplit": "495ec11c3676bf252d78cde0f6d90775dcc7c4e11c41a217baee5449958fc983",
+    "both_Thermal1Now_17520_Path.Coupled": "f74185a311cf5d77b9d6e341c62a07c074501094130ea6807574d6fa99e42acc",
+    "both_Thermal1Now_17520_Path.Free": "6cda657d01d6234f72d9127b7b9a98783e7e37dda7300e657cf0849a6fee3b48",
+    "both_Thermal1Now_17520_Path.Isolated": "187f9435dcb3294e3fe642f4345e5fae164c2890345a9c7ac7258d61f83f36d1",
+    "both_Thermal1Now_17520_Refract.Full": "8e99e0c063c412057cb7b5a16ea21c036d05664911bf8117f22fae65d09add14",
+    "both_Thermal1Now_17520_Refract.NoDistance": "f5092b22497eae20b68e5941e917b3007c4662c91c8f1c186e5a51e4724cb58a",
+    "both_Thermal1Now_17520_Retarded.NoOdd": "ac15c81a32df0c6e59e8a8ec940bab174c4dcb235dadee961918cd784f7bbcdf",
+    "both_Thermal1Now_17520_Synthesis.Uniform": "a1b03629489c78f8ec75c826a18c47010ddeab6b5e21ac4282a49d7e29a4703e",
+    "both_Thermal1Now_17521_Dispatch.Soft": "20c23135569720f1a3b0b8158c43b1409f2e9e76d2632781081ea3ffbd457d85",
+    "both_Thermal1Now_17521_Evolution.Joint": "ef944740b05b07d665c3543272f92cc3bd2c346494e1c55d099a2c07d757d1ad",
+    "both_Thermal1Now_17521_Flow.Equal": "ef4673d82331eea8d1a6faa71a9a2a8cf83a5760fa71005d19780a1c20d5c492",
+    "both_Thermal1Now_17521_Flow.Free": "cfe6b636898d3f3664873cf8d82d18f1488da410ae687bd0d01330656763f15c",
+    "both_Thermal1Now_17521_Flow.Joint": "1577562669cc9595de213e4a3eb2a6290da983a3f5f8215b8830ec0d1024eee0",
+    "both_Thermal1Now_17521_Flow.NoDistance": "e74ce52ff37a29ea7f286d660a1ed5175ba507c2fa51eacce4434804bf25d319",
+    "both_Thermal1Now_17521_Packet.NoSplit": "6ce3c6dd43de33619eab889cfa53ab240fd04611214712aacfd4e18f38eff919",
+    "both_Thermal1Now_17521_Path.Coupled": "4efd087a51965f4c4d6c85fb066d0983de50dcd96c9010d141b465aa3f4ed6ae",
+    "both_Thermal1Now_17521_Path.Free": "f7eb5c03c945b21e23585d501a09a53be0eaaf3f6895578482e432c7502edc53",
+    "both_Thermal1Now_17521_Path.Isolated": "903cbe6e8d6d82c024e0a3d321c7a7961c786700dbe41417a07b2229773cfc93",
+    "both_Thermal1Now_17521_Refract.Full": "7718e7fbe260e462ebe307860f4302303b0524c2e99f5c2224163edf68d5f388",
+    "both_Thermal1Now_17521_Refract.NoDistance": "fcdd97ef1e1dc34310e42f8930281c9c1d3391c8aa736284f154a6bb3ebbeb9b",
+    "both_Thermal1Now_17521_Retarded.NoOdd": "a4c9291deb99393735ea6e39a64618a56932abe044741d5bdf9056d4561713b5",
+    "both_Thermal1Now_17521_Synthesis.Uniform": "06c2a830bbf4db929bd74ceaa93985e5bc1e2b90f24986e5a407a3558a0abf46",
+    "both_Thermal1Now_17522_Dispatch.Soft": "83f294bd613b4527dd2f77cd01cf1fb040780cc6c32e4e389e9ba1af56ce61e2",
+    "both_Thermal1Now_17522_Evolution.Joint": "01de6e44236b1d61413f5e6c4f27908a9c5c5fe7359e12f770c32e3c92788e04",
+    "both_Thermal1Now_17522_Flow.Equal": "d3f7dc3afeb22d0184973562798ee5f2ea079e4901d6b1509b22c5f1e41aa587",
+    "both_Thermal1Now_17522_Flow.Free": "47fbb0e02ad8faab91c94ca2cf42106467c043e41acec15e2ac4cb38b217ca3f",
+    "both_Thermal1Now_17522_Flow.Joint": "4be1f4eb6777a768eca26cc7ba273e13a720e28b0f7c4a53ad98f00ebe323f89",
+    "both_Thermal1Now_17522_Flow.NoDistance": "c0a08fc9a9ef5f0b83c3570855d52dacd4528be0b9112a086b6043afec745c40",
+    "both_Thermal1Now_17522_Packet.NoSplit": "a93d80aa575e4ddb9674907b189f8414eb424d4a8c4c9ec2f45e89b19a70937f",
+    "both_Thermal1Now_17522_Path.Coupled": "a9f12dfdf08ae8448d4a69a17749f55c9624d160b52db54d9744a168f67bb727",
+    "both_Thermal1Now_17522_Path.Free": "148c3321497efa16573e3ee39de062d03df94dc5f99b98df27ecfebd6dc0ef8d",
+    "both_Thermal1Now_17522_Path.Isolated": "8b433520bd29ada37c72863e06fb42030917fe2a4ccca13d2d541d6556d7a507",
+    "both_Thermal1Now_17522_Refract.Full": "f0f73790972fb5b6d57954a973e048a7358035e5d20e5b7139f387dd030c07bd",
+    "both_Thermal1Now_17522_Refract.NoDistance": "1fb2b04e373f8a857f49b9039e4f62d4a9670882fb932981798e3e16a8c08d4e",
+    "both_Thermal1Now_17522_Retarded.NoOdd": "1be443a4b797a701e41413dfe13dbf7eda3e8cb2f139af71c689e9ba50c76a63",
+    "both_Thermal1Now_17522_Synthesis.Uniform": "ae8fccc84f4bdaed276463d3712fab112b41cf92797187039e4376345cb14364",
+    "both_Thermal1Now_17523_Dispatch.Soft": "867f31b58770517136569a913863a5c65b25bdb57a9d6c21b8207747547d4630",
+    "both_Thermal1Now_17523_Evolution.Joint": "9b1bf2509d37f338353a40f6a1781984c86a4cd332aae176c2ddb96d194b11a9",
+    "both_Thermal1Now_17523_Flow.Equal": "9afbf99deabf6aea6a0a6fc26aeb10c12c1de01ebe42bd8d17736f8801279a8c",
+    "both_Thermal1Now_17523_Flow.Free": "9794767acd03e406d13e34d76809f6065080ec99e1ce5d631f4e822ff57a7fb1",
+    "both_Thermal1Now_17523_Flow.Joint": "e075cf3b3de20c9cf1a1eab71c6b0aef08ff9435721bc41aaa7d69403381791d",
+    "both_Thermal1Now_17523_Flow.NoDistance": "e32fdf9624642941b1dc6cf9e8fc6375f4d7d479d8b2e4d0e3466c9c26bad4ee",
+    "both_Thermal1Now_17523_Packet.NoSplit": "bc91faabe2dbb23a84e3607312dfc67a88f3d314a56f1ab857f9610f219e1631",
+    "both_Thermal1Now_17523_Path.Coupled": "126966107698308f6bca8257c375b3662d3723e6a50e9e2bab8f69496e7d8c2d",
+    "both_Thermal1Now_17523_Path.Free": "497b0e77db2903fb13e0f3730d5f37f5a0d605cbed41eb2256f3d0365cc74119",
+    "both_Thermal1Now_17523_Path.Isolated": "ff7bf388b82a64f121ad886a0fcbcde2e4605aaa0fc2ec57f2c43ab4e6644c17",
+    "both_Thermal1Now_17523_Refract.Full": "c08f322300545bbd0e6951fbfcd12ed8df88f2871eb72f0ac71e63d7db87f134",
+    "both_Thermal1Now_17523_Refract.NoDistance": "9d39cfa624df32b47c6f386b33844b870c8b6ee69c9fc11601cc3468a947d4e4",
+    "both_Thermal1Now_17523_Retarded.NoOdd": "3c708d849f2fe9cba72308e954cd5b1fcb92f78f9384962b2009b22d211cfd65",
+    "both_Thermal1Now_17523_Synthesis.Uniform": "78711ef4362966ed8d1bc76838a526070eeecb9e6adc97ce84a0d9bac0a3cce2"
+  },
+  "eligible": [
+    "Path.Coupled",
+    "Refract.Full",
+    "Flow.Joint"
+  ],
+  "input": "6b7ce544f954bfbe862f46ef04aae64c7fb04d73715fb84bc3884ec8cf285706",
+  "primary": "Flow.Joint",
+  "records": {
+    "Dispatch.Soft": {
+      "by_seed": [
+        {
+          "cavity": -1.4440298080444336,
+          "corridor": 8.39487910270691,
+          "criterion": 7.587701392289233,
+          "flow": 9.395454712943428,
+          "pressure": 5.5989166737080325,
+          "seed": 0,
+          "thermal": 16.621777726935335,
+          "wave": 6.7173016453075824
+        },
+        {
+          "cavity": -1.4240622520446777,
+          "corridor": 8.682841062545776,
+          "criterion": 7.568029092144139,
+          "flow": 8.211312578958927,
+          "pressure": 6.308605968136117,
+          "seed": 1,
+          "thermal": 14.634895799627998,
+          "wave": 7.258300005899981
+        },
+        {
+          "cavity": -1.487565040588379,
+          "corridor": 8.790630102157593,
+          "criterion": 7.950082596631006,
+          "flow": 9.032411109152067,
+          "pressure": 6.521182366849465,
+          "seed": 2,
+          "thermal": 16.045728542312364,
+          "wave": 7.428961460972716
+        },
+        {
+          "cavity": -1.4933466911315918,
+          "corridor": 8.700370788574219,
+          "criterion": 7.59149527433167,
+          "flow": 8.222311947531324,
+          "pressure": 6.346034020910992,
+          "seed": 3,
+          "thermal": 14.699417706639935,
+          "wave": 7.287768727976282
+        }
+      ],
+      "mean": {
+        "cavity": -1.4622509479522705,
+        "corridor": 8.642180263996124,
+        "criterion": 7.674327088849012,
+        "flow": 8.715372587146437,
+        "pressure": 6.193684757401152,
+        "thermal": 15.500454943878907,
+        "wave": 7.173082960039141
+      }
+    },
+    "Evolution.Joint": {
+      "by_seed": [
+        {
+          "cavity": -1.6976356506347656,
+          "corridor": 8.056050539016724,
+          "criterion": 7.265950718749563,
+          "flow": 8.606351940286055,
+          "pressure": 5.663586895363159,
+          "seed": 0,
+          "thermal": 15.475677000899937,
+          "wave": 6.620572352824585
+        },
+        {
+          "cavity": -1.359868049621582,
+          "corridor": 8.44719409942627,
+          "criterion": 7.465180008561541,
+          "flow": 8.28774702755828,
+          "pressure": 6.150419303111128,
+          "seed": 1,
+          "thermal": 14.719490412344856,
+          "wave": 7.069129221637184
+        },
+        {
+          "cavity": -1.2895703315734863,
+          "corridor": 8.580869436264038,
+          "criterion": 7.957476739976366,
+          "flow": 9.328428598616684,
+          "pressure": 6.441735055888035,
+          "seed": 2,
+          "thermal": 16.4070945520768,
+          "wave": 7.297388808038436
+        },
+        {
+          "cavity": -1.7097115516662598,
+          "corridor": 8.505892753601074,
+          "criterion": 7.588176716506586,
+          "flow": 8.689428601151116,
+          "pressure": 6.092645376938726,
+          "seed": 3,
+          "thermal": 15.622188703029368,
+          "wave": 7.057944327603665
+        }
+      ],
+      "mean": {
+        "cavity": -1.5141963958740234,
+        "corridor": 8.397501707077026,
+        "criterion": 7.569196045948514,
+        "flow": 8.727989041903033,
+        "pressure": 6.087096657825262,
+        "thermal": 15.556112667087739,
+        "wave": 7.0112586775259675
+      }
+    },
+    "Flow.Equal": {
+      "by_seed": [
+        {
+          "cavity": -1.1317729949951172,
+          "corridor": 8.133715391159058,
+          "criterion": 7.262918201215186,
+          "flow": 8.470555134193395,
+          "pressure": 5.7132953752824385,
+          "seed": 0,
+          "thermal": 14.872107220319071,
+          "wave": 6.681463381633086
+        },
+        {
+          "cavity": -0.984036922454834,
+          "corridor": 8.457344770431519,
+          "criterion": 7.455650714233141,
+          "flow": 8.231755592366067,
+          "pressure": 6.1650544659201465,
+          "seed": 1,
+          "thermal": 14.375617268913336,
+          "wave": 7.081970587724696
+        },
+        {
+          "cavity": -1.3895750045776367,
+          "corridor": 8.40349793434143,
+          "criterion": 7.134253181236184,
+          "flow": 7.734134352168326,
+          "pressure": 5.806703887677263,
+          "seed": 2,
+          "thermal": 13.816607256665634,
+          "wave": 6.84542150634293
+        },
+        {
+          "cavity": -0.9996891021728516,
+          "corridor": 8.312493562698364,
+          "criterion": 7.388151128945285,
+          "flow": 8.410294805943414,
+          "pressure": 5.951684086629922,
+          "seed": 3,
+          "thermal": 14.683617411354257,
+          "wave": 6.896007877057299
+        }
+      ],
+      "mean": {
+        "cavity": -1.1262685060501099,
+        "corridor": 8.326762914657593,
+        "criterion": 7.310243306407449,
+        "flow": 8.2116849711678,
+        "pressure": 5.909184453877442,
+        "thermal": 14.436987289313075,
+        "wave": 6.876215838189502
+      }
+    },
+    "Flow.Free": {
+      "by_seed": [
+        {
+          "cavity": -2.1472692489624023,
+          "corridor": 9.308391809463501,
+          "criterion": 7.816277273508624,
+          "flow": 8.255483415286767,
+          "pressure": 6.469084876506866,
+          "seed": 0,
+          "thermal": 15.190651858119546,
+          "wave": 7.604807649689519
+        },
+        {
+          "cavity": -2.6328682899475098,
+          "corridor": 9.733128547668457,
+          "criterion": 7.9298490042222305,
+          "flow": 7.8843526156714425,
+          "pressure": 6.885150140754397,
+          "seed": 1,
+          "thermal": 14.895833219417412,
+          "wave": 8.02434150352002
+        },
+        {
+          "cavity": -2.7680158615112305,
+          "corridor": 9.449291229248047,
+          "criterion": 7.8282799207752,
+          "flow": 8.053099003251361,
+          "pressure": 6.567195340300088,
+          "seed": 2,
+          "thermal": 15.267175579759757,
+          "wave": 7.7200336958792715
+        },
+        {
+          "cavity": -2.0580053329467773,
+          "corridor": 9.648394584655762,
+          "criterion": 8.168788745904134,
+          "flow": 8.188391402005092,
+          "pressure": 7.16665432690228,
+          "seed": 3,
+          "thermal": 15.01932255863967,
+          "wave": 8.159350430003673
+        }
+      ],
+      "mean": {
+        "cavity": -2.40153968334198,
+        "corridor": 9.534801542758942,
+        "criterion": 7.935798736102547,
+        "flow": 8.095331609053666,
+        "pressure": 6.772021171115908,
+        "thermal": 15.093245803984097,
+        "wave": 7.8771333197731215
+      }
+    },
+    "Flow.Joint": {
+      "by_seed": [
+        {
+          "cavity": -1.1180758476257324,
+          "corridor": 9.136784076690674,
+          "criterion": 8.035239517966025,
+          "flow": 8.914711282000596,
+          "pressure": 6.595127532368764,
+          "seed": 0,
+          "thermal": 15.603236035084814,
+          "wave": 7.611790150097528
+        },
+        {
+          "cavity": -1.2848138809204102,
+          "corridor": 8.733338117599487,
+          "criterion": 7.725516876637289,
+          "flow": 8.71678485054652,
+          "pressure": 6.258174094957551,
+          "seed": 1,
+          "thermal": 15.384517338191143,
+          "wave": 7.248239704014325
+        },
+        {
+          "cavity": -1.1157035827636719,
+          "corridor": 8.864623308181763,
+          "criterion": 7.480433331180663,
+          "flow": 8.13286567577382,
+          "pressure": 6.034083193444681,
+          "seed": 2,
+          "thermal": 14.298578514798814,
+          "wave": 7.166299239339513
+        },
+        {
+          "cavity": -1.2692928314208984,
+          "corridor": 8.819186687469482,
+          "criterion": 7.66825960925914,
+          "flow": 8.267568379980357,
+          "pressure": 6.42004809913275,
+          "seed": 3,
+          "thermal": 14.625475854247862,
+          "wave": 7.379703534467443
+        }
+      ],
+      "mean": {
+        "cavity": -1.1969715356826782,
+        "corridor": 8.888483047485352,
+        "criterion": 7.727362333760778,
+        "flow": 8.507982547075322,
+        "pressure": 6.326858229975936,
+        "thermal": 14.977951935580657,
+        "wave": 7.351508156979702
+      }
+    },
+    "Flow.NoDistance": {
+      "by_seed": [
+        {
+          "cavity": -0.9392261505126953,
+          "corridor": 5.779993534088135,
+          "criterion": 5.806403262727558,
+          "flow": 7.465619280013082,
+          "pressure": 4.492540104986446,
+          "seed": 0,
+          "thermal": 13.068849567030268,
+          "wave": 5.007521476627121
+        },
+        {
+          "cavity": -0.7424592971801758,
+          "corridor": 6.0461461544036865,
+          "criterion": 5.930224278078688,
+          "flow": 7.676810241661561,
+          "pressure": 4.451361698394285,
+          "seed": 1,
+          "thermal": 13.289656600889385,
+          "wave": 5.089275480798046
+        },
+        {
+          "cavity": -0.8278489112854004,
+          "corridor": 5.938923358917236,
+          "criterion": 6.038894925045817,
+          "flow": 7.9159951298403595,
+          "pressure": 4.599227656642087,
+          "seed": 2,
+          "thermal": 13.745224490590866,
+          "wave": 5.135105937552147
+        },
+        {
+          "cavity": -0.889742374420166,
+          "corridor": 5.955225229263306,
+          "criterion": 5.886059293815073,
+          "flow": 7.640976605854269,
+          "pressure": 4.431681691386032,
+          "seed": 3,
+          "thermal": 13.328122592703894,
+          "wave": 5.041099106536942
+        }
+      ],
+      "mean": {
+        "cavity": -0.8498191833496094,
+        "corridor": 5.930072069168091,
+        "criterion": 5.915395439916784,
+        "flow": 7.674850314342319,
+        "pressure": 4.493702787852213,
+        "thermal": 13.357963312803603,
+        "wave": 5.068250500378564
+      }
+    },
+    "Packet.NoSplit": {
+      "by_seed": [
+        {
+          "cavity": -1.0396718978881836,
+          "corridor": 8.642280101776123,
+          "criterion": 7.386847598361239,
+          "flow": 7.862392146440762,
+          "pressure": 6.168282773551702,
+          "seed": 0,
+          "thermal": 13.797101509326724,
+          "wave": 7.15788170484147
+        },
+        {
+          "cavity": -1.2183666229248047,
+          "corridor": 9.007018804550171,
+          "criterion": 7.615108094944194,
+          "flow": 8.281141035620243,
+          "pressure": 6.152696743553257,
+          "seed": 1,
+          "thermal": 14.614146141316942,
+          "wave": 7.294425567952022
+        },
+        {
+          "cavity": -1.1086702346801758,
+          "corridor": 8.750349283218384,
+          "criterion": 7.694923216624128,
+          "flow": 8.95104095892525,
+          "pressure": 5.983310119764095,
+          "seed": 2,
+          "thermal": 15.657515087995533,
+          "wave": 7.09012578514581
+        },
+        {
+          "cavity": -1.1608004570007324,
+          "corridor": 8.751296997070312,
+          "criterion": 7.44467675532997,
+          "flow": 7.8783324777525365,
+          "pressure": 6.225601261361509,
+          "seed": 3,
+          "thermal": 13.904421100921383,
+          "wave": 7.23587955564503
+        }
+      ],
+      "mean": {
+        "cavity": -1.1318773031234741,
+        "corridor": 8.787736296653748,
+        "criterion": 7.535388916314883,
+        "flow": 8.243226654684698,
+        "pressure": 6.1324727245576405,
+        "thermal": 14.493295959890146,
+        "wave": 7.194578153396083
+      }
+    },
+    "Path.Coupled": {
+      "by_seed": [
+        {
+          "cavity": -0.973045825958252,
+          "corridor": 8.72458815574646,
+          "criterion": 7.706910856414849,
+          "flow": 8.97422895400296,
+          "pressure": 6.011475664968747,
+          "seed": 0,
+          "thermal": 15.605745473977104,
+          "wave": 7.096720661279832
+        },
+        {
+          "cavity": -0.804591178894043,
+          "corridor": 8.267492055892944,
+          "criterion": 7.565296263718436,
+          "flow": 9.089518995004559,
+          "pressure": 5.8740240376564445,
+          "seed": 1,
+          "thermal": 15.685592444270293,
+          "wave": 6.8314112449510445
+        },
+        {
+          "cavity": -0.7872343063354492,
+          "corridor": 8.780789375305176,
+          "criterion": 7.722366523238585,
+          "flow": 8.619607976830112,
+          "pressure": 6.296742714657781,
+          "seed": 2,
+          "thermal": 14.890836165607155,
+          "wave": 7.290361378916739
+        },
+        {
+          "cavity": -0.8861899375915527,
+          "corridor": 8.695733547210693,
+          "criterion": 7.852074905190978,
+          "flow": 9.0386871941628,
+          "pressure": 6.337416072447361,
+          "seed": 3,
+          "thermal": 15.655271948665705,
+          "wave": 7.280743062352694
+        }
+      ],
+      "mean": {
+        "cavity": -0.8627653121948242,
+        "corridor": 8.617150783538818,
+        "criterion": 7.711662137140712,
+        "flow": 8.930510780000109,
+        "pressure": 6.129914622432583,
+        "thermal": 15.459361508130064,
+        "wave": 7.124809086875078
+      }
+    },
+    "Path.Free": {
+      "by_seed": [
+        {
+          "cavity": -1.3023138046264648,
+          "corridor": 9.302717447280884,
+          "criterion": 8.051587542663178,
+          "flow": 8.959411697242142,
+          "pressure": 6.489000074799119,
+          "seed": 0,
+          "thermal": 15.800562031821215,
+          "wave": 7.614487023791824
+        },
+        {
+          "cavity": -1.5694260597229004,
+          "corridor": 9.479659795761108,
+          "criterion": 8.034634777073691,
+          "flow": 8.682738132186762,
+          "pressure": 6.551201825327147,
+          "seed": 1,
+          "thermal": 15.517514260126537,
+          "wave": 7.722585013500732
+        },
+        {
+          "cavity": -1.688241958618164,
+          "corridor": 9.50670838356018,
+          "criterion": 8.070926654171004,
+          "flow": 8.662168078019988,
+          "pressure": 6.639285840131504,
+          "seed": 2,
+          "thermal": 15.562441435778757,
+          "wave": 7.786254857502975
+        },
+        {
+          "cavity": -1.3639569282531738,
+          "corridor": 8.758586645126343,
+          "criterion": 7.558683819632658,
+          "flow": 8.156707800904982,
+          "pressure": 6.278852815196115,
+          "seed": 3,
+          "thermal": 14.503817620343755,
+          "wave": 7.270746347168206
+        }
+      ],
+      "mean": {
+        "cavity": -1.4809846878051758,
+        "corridor": 9.261918067932129,
+        "criterion": 7.928958198385133,
+        "flow": 8.615256427088468,
+        "pressure": 6.489585138863471,
+        "thermal": 15.346083837017567,
+        "wave": 7.598518310490935
+      }
+    },
+    "Path.Isolated": {
+      "by_seed": [
+        {
+          "cavity": -1.3731598854064941,
+          "corridor": 8.90592336654663,
+          "criterion": 7.924804768406216,
+          "flow": 9.220942029083982,
+          "pressure": 6.230615555521806,
+          "seed": 0,
+          "thermal": 16.2836766387443,
+          "wave": 7.300738679931736
+        },
+        {
+          "cavity": -1.0425567626953125,
+          "corridor": 9.244346618652344,
+          "criterion": 8.145310345146996,
+          "flow": 9.449043304634165,
+          "pressure": 6.366414034826565,
+          "seed": 1,
+          "thermal": 16.443443349520482,
+          "wave": 7.517587068356876
+        },
+        {
+          "cavity": -0.9709000587463379,
+          "corridor": 8.871030807495117,
+          "criterion": 7.675149569852156,
+          "flow": 8.789855111266766,
+          "pressure": 5.98337861893031,
+          "seed": 2,
+          "thermal": 15.297025224608836,
+          "wave": 7.138439494356232
+        },
+        {
+          "cavity": -1.1146903038024902,
+          "corridor": 9.364044666290283,
+          "criterion": 7.98537326499463,
+          "flow": 8.39942113496765,
+          "pressure": 6.733998361066092,
+          "seed": 3,
+          "thermal": 14.742162094147744,
+          "wave": 7.786016883155768
+        }
+      ],
+      "mean": {
+        "cavity": -1.1253267526626587,
+        "corridor": 9.096336364746094,
+        "criterion": 7.932659487099999,
+        "flow": 8.96481539498814,
+        "pressure": 6.328601642586193,
+        "thermal": 15.691576826755341,
+        "wave": 7.435695531450152
+      }
+    },
+    "Refract.Full": {
+      "by_seed": [
+        {
+          "cavity": -0.7898688316345215,
+          "corridor": 7.892727851867676,
+          "criterion": 7.030647410845644,
+          "flow": 8.368937945074276,
+          "pressure": 5.38199026837588,
+          "seed": 0,
+          "thermal": 14.474809129546808,
+          "wave": 6.386285301772598
+        },
+        {
+          "cavity": -0.8656144142150879,
+          "corridor": 8.030533790588379,
+          "criterion": 7.165385236745817,
+          "flow": 8.693169757082236,
+          "pressure": 5.362619610457354,
+          "seed": 1,
+          "thermal": 15.06569253794712,
+          "wave": 6.429785282509764
+        },
+        {
+          "cavity": -0.7728695869445801,
+          "corridor": 7.950687408447266,
+          "criterion": 7.343419919165077,
+          "flow": 9.155710383655892,
+          "pressure": 5.484267763447285,
+          "seed": 2,
+          "thermal": 15.77476369738954,
+          "wave": 6.470835621447277
+        },
+        {
+          "cavity": -0.8629202842712402,
+          "corridor": 7.954448461532593,
+          "criterion": 7.285947036506881,
+          "flow": 8.495871969920145,
+          "pressure": 5.8693520041210725,
+          "seed": 3,
+          "thermal": 14.735066806047735,
+          "wave": 6.70339058708568
+        }
+      ],
+      "mean": {
+        "cavity": -0.8228182792663574,
+        "corridor": 7.957099378108978,
+        "criterion": 7.206349900815855,
+        "flow": 8.678422513933137,
+        "pressure": 5.524557411600398,
+        "thermal": 15.0125830427328,
+        "wave": 6.497574198203829
+      }
+    },
+    "Refract.NoDistance": {
+      "by_seed": [
+        {
+          "cavity": -0.8778929710388184,
+          "corridor": 5.866187810897827,
+          "criterion": 5.660325488081333,
+          "flow": 7.3087883651575165,
+          "pressure": 4.200243359167225,
+          "seed": 0,
+          "thermal": 12.76657592262174,
+          "wave": 4.8666211398594665
+        },
+        {
+          "cavity": -0.5412936210632324,
+          "corridor": 5.71521520614624,
+          "criterion": 5.822014663497798,
+          "flow": 7.82109983765479,
+          "pressure": 4.289010149630879,
+          "seed": 1,
+          "thermal": 13.396028810133473,
+          "wave": 4.859492172237023
+        },
+        {
+          "cavity": -0.8483648300170898,
+          "corridor": 5.980044603347778,
+          "criterion": 6.1594151603308,
+          "flow": 8.569273341915569,
+          "pressure": 4.345158719269977,
+          "seed": 2,
+          "thermal": 14.847698789870675,
+          "wave": 4.999113072901098
+        },
+        {
+          "cavity": -0.8639216423034668,
+          "corridor": 5.452769994735718,
+          "criterion": 5.489750045309241,
+          "flow": 7.264336035796779,
+          "pressure": 4.090352926164552,
+          "seed": 3,
+          "thermal": 12.68317448786361,
+          "wave": 4.635319753593018
+        }
+      ],
+      "mean": {
+        "cavity": -0.7828682661056519,
+        "corridor": 5.753554403781891,
+        "criterion": 5.782876339304793,
+        "flow": 7.740874395131163,
+        "pressure": 4.231191288558159,
+        "thermal": 13.423369502622375,
+        "wave": 4.840136534647652
+      }
+    },
+    "Retarded.NoOdd": {
+      "by_seed": [
+        {
+          "cavity": -1.901865005493164,
+          "corridor": 8.830857276916504,
+          "criterion": 7.776705600546427,
+          "flow": 8.561186571851406,
+          "pressure": 6.44441604920312,
+          "seed": 0,
+          "thermal": 15.53655429008112,
+          "wave": 7.398992540288473
+        },
+        {
+          "cavity": -1.7474651336669922,
+          "corridor": 8.968645334243774,
+          "criterion": 7.7100927683541975,
+          "flow": 8.490838902193431,
+          "pressure": 6.2445330491247235,
+          "seed": 1,
+          "thermal": 15.31637492610038,
+          "wave": 7.334177963172344
+        },
+        {
+          "cavity": -2.1341562271118164,
+          "corridor": 8.66314172744751,
+          "criterion": 7.142924185217295,
+          "flow": 7.206099906594192,
+          "pressure": 6.0787492571934685,
+          "seed": 2,
+          "thermal": 13.432937329064865,
+          "wave": 7.112506245295085
+        },
+        {
+          "cavity": -1.8172502517700195,
+          "corridor": 8.623695373535156,
+          "criterion": 7.200453798935927,
+          "flow": 7.945473569128151,
+          "pressure": 5.6537707113945315,
+          "seed": 3,
+          "thermal": 14.453956116393599,
+          "wave": 6.841740576250782
+        }
+      ],
+      "mean": {
+        "cavity": -1.900184154510498,
+        "corridor": 8.771584928035736,
+        "criterion": 7.457544088263461,
+        "flow": 8.050899737441796,
+        "pressure": 6.105367266728961,
+        "thermal": 14.68495566540999,
+        "wave": 7.171854331251671
+      }
+    },
+    "Synthesis.Uniform": {
+      "by_seed": [
+        {
+          "cavity": -1.952660083770752,
+          "corridor": 8.963721990585327,
+          "criterion": 7.541312287633518,
+          "flow": 8.159661312121205,
+          "pressure": 6.096833145027376,
+          "seed": 0,
+          "thermal": 14.90120890938251,
+          "wave": 7.2435886832505565
+        },
+        {
+          "cavity": -1.657271385192871,
+          "corridor": 8.98786187171936,
+          "criterion": 7.681601876154257,
+          "flow": 8.004243207842713,
+          "pressure": 6.551852168496663,
+          "seed": 1,
+          "thermal": 14.445252936533103,
+          "wave": 7.526256049785742
+        },
+        {
+          "cavity": -2.0059823989868164,
+          "corridor": 8.926880359649658,
+          "criterion": 7.615196077135037,
+          "flow": 8.476732213319787,
+          "pressure": 6.049383730125181,
+          "seed": 2,
+          "thermal": 15.465208621524189,
+          "wave": 7.200382381934972
+        },
+        {
+          "cavity": -1.9022345542907715,
+          "corridor": 8.846759796142578,
+          "criterion": 7.610927380671673,
+          "flow": 8.45194334250988,
+          "pressure": 6.112149751598683,
+          "seed": 3,
+          "thermal": 15.354728607043647,
+          "wave": 7.205993769416241
+        }
+      ],
+      "mean": {
+        "cavity": -1.8795371055603027,
+        "corridor": 8.931306004524231,
+        "criterion": 7.612259405398621,
+        "flow": 8.273145018948396,
+        "pressure": 6.2025546988119755,
+        "thermal": 15.041599768620863,
+        "wave": 7.294055221096878
+      }
+    }
+  },
+  "supply": "f181d648915d4360b69314b23f253c0f5fb552765eb4de675f0d8517e64780e3",
+  "validation": "62f7edec1b858dd99059be8ea09143f3c89d63557fdc8d14d6977e0f87acf806"
+}

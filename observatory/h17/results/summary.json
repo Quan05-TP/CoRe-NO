@@ -1,0 +1,36 @@
+{
+  "draws": 10000,
+  "files": {
+    "ablation.csv": "f81bcda271d96f8b21d6164ed88bea98600ac434e2964fbad0b227ddeb198894",
+    "ablation.json": "06f54a811a9ad05047077d489bcbcdba7cb4f82b77fb57561c66f2a1e005b245",
+    "acquisition.csv": "b828abc29a783b35484dc43512a850ef36c0705e09f7f127ff32b6f5348f0038",
+    "analytic.csv": "344d01b7f7fe71310e3fd862aec27d8a27d23d52fca3c15d2467db35ce3902e4",
+    "comparisons.csv": "647a74ebeb123e67e35724ba24abbe4ff956b33b7c2b4773265ba4ac2f919186",
+    "conditions.csv": "737315d39044db63f3f5ec92807186f53318b2891a9d0731b6cb1cabbf829894",
+    "depth.csv": "2d897aae85c3adb8703d65388b3ba920782f62b697c031e80cfccbf855b7f23b",
+    "diagnostics.json": "fffcb36880a624840918d46feb6cfb1d8cd02da54752d3c4a14c30093c49f3fe",
+    "lag.csv": "6aad7630ff24e0ad29115c771f84381fb43e602d751d0a0b0eaa8efec9a9834d",
+    "macro.csv": "76d769a707ce7e9d44553fdf45b5946acecf193a4a159af01f8a0961228ddba8",
+    "neighbors.csv": "847570f54e2bcc486db17a334cc99cb1420f8c1dadaf277ad9251efff172bd0d",
+    "pilot.csv": "e4168ee94e26688832ae0946d0919d4a66346ad73cdd61eaf1f041588d504601",
+    "propagation.json": "ebf52ff10509e58712a4d177d9614dd40c7461af06259fcff0cc0843d2490c36",
+    "rankings.csv": "6b2c4b101eab7762ab6312432535fd652a92153388828008f35fa73b316d93d9",
+    "risk/both.npz": "b8caf8844b7fe37b9036bc7608f82d90ee304b52a2e9f81c3e2bd3f4ba3e0b97",
+    "risk/flow.npz": "371cbfed1fbc52cd7d71f691e69ecf9bbebcc7594256f497434d264f5042957b",
+    "risk/original.npz": "0188c80b1d98f24a8acca788bdd6a367a035376ff27e5048943037a73ec964ee",
+    "risk/unforced.npz": "6fbd65a7e8457d356b1e55282aae7b8c16859d5d727de073c5e215bc7fab7010",
+    "risk/wave.npz": "15f9971b29a89afcf774dd845af094809d6fcc52550da9581cadf57a5461fb22",
+    "signal.csv": "226c94ff5369785f8a3d66697a0a7b98f8a2986b6a86d9e2eab41b0f2829848e",
+    "tournament.json": "65bb6b6f0a6a10b0d10b434d3e464b533d94b0ef9ec74b0545b39ba372d6315a",
+    "training.csv": "97743df4dd0c0c0b5f4e5005a9ea07b449dc24ed00a94fd8d3ce1a81e324f7b4",
+    "value.csv": "582805a05bc18dac8d0efa2ea52e2e7974d641e45eff83fb8217442129a7a706"
+  },
+  "pin": "982098041270926b5c2a90f1e1215a86030bed37d70a591f4478f014067c05f9",
+  "primary": "Flow.Joint",
+  "verdict": {
+    "both": false,
+    "exclusion": false,
+    "original": false,
+    "unforced": false
+  }
+}
