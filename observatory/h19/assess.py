@@ -3,7 +3,8 @@ import numpy as np
 from ..h18 import causal,risk as credit
 from . import matrix as B,outcomes as O,tournament as T
 from ..h15 import mechanism as M,laws,resample as R,recovery
-from ..h16.assess import action_loss,correl
+from ..h16.assess import action_loss as previous_action_loss,correl
+from ..h16.cases import PLANS as H16_PLANS
 
 # Match the mathematical DCT in float64. A float32 cast before applying
 # the identity would leave a nonzero residual for near-zero gains.
@@ -93,6 +94,13 @@ def branches(data,y,p):
                 disagreement=float(np.sqrt(q.var(2).mean(-1)).mean()),
                 spread_vs_error=correl(np.sqrt(q.var(2).mean(-1)),err),
                 max_probability=float(w.max(2).mean()))
+
+def action_loss(y,tests,policy):
+    # The two-action score from H16 takes a name-indexed dictionary.
+    # Map its legacy long key onto the real 12-frame measurements.
+    if set(tests)!=set(B.PLANS):raise ValueError("layout mismatch")
+    return previous_action_loss(y,{old:tests[new]for old,new in zip(H16_PLANS,B.PLANS)},policy)
+
 
 def action(y,tests,policy):
     legacy=policy["legacy"].argmax(2)

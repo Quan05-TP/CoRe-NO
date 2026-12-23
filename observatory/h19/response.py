@@ -86,6 +86,9 @@ def build(name,arm,data):
     if label=="Passage":
         from .passage import Passage
         return Passage(name,kind,data)
+    if label=="Meridian":
+        from .meridian import Meridian
+        return Meridian(name,kind,data)
     if label=="Nested":
         from .nested import Nested
         return Nested(name,kind,data)

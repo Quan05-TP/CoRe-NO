@@ -44,13 +44,13 @@ def mini(root,name,device="cuda",mode="both",replacement=None):
 
 
 def model(name,arm,data):
-    if arm.startswith(("Spectral.","Passage.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
+    if arm.startswith(("Spectral.","Meridian.","Passage.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange.")):
         from . import response
         return response.build(name,arm,data)
     return pilot.make(name,arm,data)
 
 def dense(arm):
-    return arm.startswith(("Spectral.","Passage.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
+    return arm.startswith(("Spectral.","Meridian.","Passage.","Partition.","Section.","Shelf.","Law.","Nested.","Bridge.","Response.","Match.","Arrival.","Gate.","Exchange."))or pilot.dense(arm)
 
 
 def train(d,name,arm,secs,seed,batch=360):
