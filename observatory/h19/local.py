@@ -8,7 +8,7 @@ from ..h18 import losses,optim,bench
 from . import archive,pilot,stock
 
 
-def mini(root,name,device="cuda",mode="both"):
+def mini(root,name,device="cuda",mode="both",replacement=None):
     out=dict(fit=[],dev=[],design=[],cal=[],aux={})
     for i,src in enumerate(stock.sources(mode)):
         if src in stock.ORIGINAL:
@@ -18,13 +18,19 @@ def mini(root,name,device="cuda",mode="both"):
             bank="rk_trial" if src=="plumes"else "cpu_trial"
             batches=2 if src=="plumes"else 4
             fs=[root/bank/src/f"s{j:02d}.{k:04d}.npz"for k in range(batches)for j in (0,2,4,7)]
+        if src=="rolls"and replacement:
+            fs=[root/replacement/f.name if f.name[1:3] in ("00","04") else f for f in fs]
         parts=[]
         for f in fs:
             with np.load(f)as d:
                 n=len(d[name])
                 arrays=[d[name],d["y"]]
                 if src in stock.META:
-                    stock.check(d,src,int(f.name[1:3]),int(f.name[4:8]))
+                    sj,bk=int(f.name[1:3]),int(f.name[4:8])
+                    if f.parent.name in ("pulse","pulse_regular"):
+                        from . import pulse
+                        pulse.check(d,sj,bk,f.parent.name=="pulse_regular")
+                    else:stock.check(d,src,sj,bk)
                     arrays.append(d["hidden"].reshape(n,500))
                 parts.append(np.column_stack(arrays))
         q=torch.as_tensor(np.vstack(parts),device=device)

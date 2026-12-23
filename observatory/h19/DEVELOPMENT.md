@@ -413,3 +413,39 @@ needed for attribution. In particular, the two Shelf branches do not
 give a reliable additive correction. Their joint fit loses to the
 structured Arrival.Fixed on both new wave panels. This describes sensitivity of a learned coordinate system. Inferring the
 direction of physical energy would need additional assumptions.
+
+
+## Time scales inferred from exterior sections
+
+[Forty-eight fits](section_pilot.json), two seeds and two layouts.
+[Section](section.py) forms transverse contrasts on observed sites,
+measures temporal continuity, dilation and a signed product between
+normal and temporal differences, and estimates a banded time rate
+and slowness. Only the short layout has simultaneous paired exterior
+rows. All retrainings use 24 seconds with a common 512-step snapshot.
+
+|Model|Layer|Gauss|Pressure|Maze|Ocean|Heating|
+|---|---:|---:|---:|---:|---:|---:|
+|Section.Joint|11.34|22.13|2.03|-1.58|16.70|2.89|
+|Section.Fixed|11.42|22.00|1.84|-1.42|15.24|3.00|
+|Section.Static|12.26|22.71|2.00|-1.49|14.47|2.04|
+|Section.Shared|11.77|22.29|1.89|-1.59|15.53|3.65|
+|Section.Even|11.30|22.45|1.78|-1.70|15.00|2.16|
+|Section.Separate|11.36|22.59|2.28|-1.70|14.64|1.77|
+|Section.NoFlux|11.25|22.20|2.15|-1.52|15.58|2.99|
+|Section.Invert|11.44|22.26|2.10|-1.62|14.28|1.57|
+|Arrival.Fixed|11.96|23.03|1.86|-1.83|15.43|3.40|
+|Arrival.Joint|11.45|22.32|1.79|-1.55|13.25|4.97|
+|Dual.Transfer|11.70|21.63|1.48|-1.65|16.38|1.58|
+|Flow.Free|10.25|18.37|0.99|-4.01|13.08|2.98|
+
+Holding Section.Joint weights fixed, reversing the spatial phase changes
+long-plan Layer/Gauss from 11.34/22.13 to 10.18/19.00. Removing rotation
+changes them to 9.90/18.52, although retraining without it reaches
+11.36/22.59. The short-plan Ocean/Heating change from 16.70/2.89 to
+2.56/0.13 on reversal, to 16.75/2.98 without measured current.
+The short-plan clock can use an estimated local direction, but it is
+not required for these two averages. The older Arrival.Fixed remains
+a strong pressure model. The largest heating gain is from Arrival.Joint.
+The numerical [counterexamples](INTERVALS.md) illustrate how a trace
+can be consistent with sharply different future changes.
