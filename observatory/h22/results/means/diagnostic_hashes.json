@@ -1,0 +1,32 @@
+{
+  "decision": {
+    "mean": "51f7f42b809d2823af3252b6fedbc716c01f5612dcbf94f7273ee3468e645787",
+    "rows": 2940,
+    "source": "d59283fd3f029af07dd3ff94962ebbac2b78433c21e3079d61eaf7cb69962eda"
+  },
+  "direction": {
+    "mean": "5490de3f5c7b142cb45ff9c223b9e0e86bde07e1f99f6ffd59bd81718902549c",
+    "rows": 581,
+    "source": "4f686509ec9cbbe1ef26b32c5b596b00131e0d7e051a9c3de0de17e1ab8e557b"
+  },
+  "factors": {
+    "mean": "0b9d2ea95a78e2de779a1cc3bb5895ef3bfa56dacbac66da9810b1ab6c67cfa6",
+    "rows": 7238,
+    "source": "732bb5cb76673015bf2b8fc54534bcd0ca924e228078bdadd76f5fd28446a8bd"
+  },
+  "moments": {
+    "mean": "3adebc79f5269707c4d9844e7cdaaaa54f6dc0789c6b9911287ae14dc00aa619",
+    "rows": 24346,
+    "source": "f62590a621fb31039a913e6b1bec4e7bc6bc507ce3530616a6d4d03a7a0cf39a"
+  },
+  "prob": {
+    "mean": "6cfc54cf59df65d5d8740446d337e1cd9b58aa51dfbf6d77017b66700aa42f0c",
+    "rows": 490,
+    "source": "123b06392598697b4ea9478e0c171a6c5394a95099786e7b7f88cb37a73b5c74"
+  },
+  "signed": {
+    "mean": "1a7d65020cf5f1abbfa4cc900bd3ce72c85f057716847a27d87e63fafe256090",
+    "rows": 3290,
+    "source": "16e23a6d9b44a4766047e3ea8ff98c20875606a17c7b4f513110bccefc0b0600"
+  }
+}
