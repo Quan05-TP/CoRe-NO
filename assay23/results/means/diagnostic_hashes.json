@@ -1,0 +1,37 @@
+{
+  "action": {
+    "mean": "2f7779e8bf42fac57e375486748355b71834d0d334a06ad83d82af405ec6b236",
+    "rows": 120,
+    "source": "61bb39dc3aa8fc9029174c1b1becbe17f0e51012bbb1c788c0fda560dad39b33"
+  },
+  "event": {
+    "mean": "93ca8a648534b602670667a304bfb3a4a015088e701df9d6a1f964c3364a2196",
+    "rows": 1968,
+    "source": "867e1124bbb49d21d509568bfb2fb5d6323e422ce4b4c288860a64741c839ea2"
+  },
+  "factors": {
+    "mean": "6beb663719a1ce0f6cd8fff81648b77cfa0da091df75a1d02999f95fec3b4842",
+    "rows": 2288,
+    "source": "49507204ca89459074d190e35f18c5ac76d97faa32b881f8910bc0d26143709d"
+  },
+  "offset": {
+    "mean": "747ebd15383067f9c3b0df487b2df7bd653bfb92cadb83ddf8d6a854a8544861",
+    "rows": 480,
+    "source": "7e816cb4061f1a9dd5c7ec7e335307b0fdecb15aa64217e7547b57609c56bf40"
+  },
+  "phase": {
+    "mean": "e5e968f1f92593e3950c000ff04ce5c04d3a33e489c1fb06b2197022a7e26abd",
+    "rows": 9360,
+    "source": "e36a894873ed0508dd98005751f2d569ea80ced1b2e751162d8994f815e513d8"
+  },
+  "release": {
+    "mean": "97487f7a106017c573b055be61adf3d3d2e7234e64e36e7f71b4f2a39f777af7",
+    "rows": 5904,
+    "source": "7bbece5a73cdda19613e3f3836383f0aeec73a2801f212ebb84f86cddd641dfb"
+  },
+  "scale": {
+    "mean": "86108c97999ec7c43e01c0ced9820dddc26d963022af473d516d1b3b367709e4",
+    "rows": 10608,
+    "source": "0c340799b01ffad4ff532b4a636c0855e360f48452fcfa33e58a7e9e9f8217fa"
+  }
+}
