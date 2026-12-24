@@ -37,9 +37,9 @@ def physical(x,index):
 def prepare(x,index,flip,kind):
     z,d,b,v=physical(x,index)
     side=1.-2.*b*flip
-    if kind=="NoRate":
+    if kind in ("NoRate","PairNoRate"):
         d=d*0.
-    if kind=="NoShape":
+    if kind in ("NoShape","PairNoShape"):
         z=z*0.
     return torch.cat([z,d],2)*side,side,b,v
 
@@ -61,7 +61,7 @@ def statistics(data,mode,kind):
             a=raw.flatten(0,1).double()
             obs,f,_,r=prepare(a[:,:75],index,flip,kind)
             y=40.*a[:,75:].reshape(-1,4,40)
-            if kind=="Lead":
+            if kind in ("PairLead","Lead"):
                 y0=y[:,3]
             elif kind=="Center":
                 y0=J.tangent(y.flatten(1))
@@ -80,7 +80,7 @@ def statistics(data,mode,kind):
         # Metric on common, polarity, scale and interaction directions.
         mu=g[:,width:,width:].diagonal(dim1=-1,dim2=-2).mean(-1).clamp_min(.0002)
         var=(mu[0]/mu).clamp(.25,100.)
-        if kind=="PairRate":
+        if kind in ("PairRate","PairLead","PairNoShape","PairNoRate"):
             total=(g*var[:,None,None]).sum(0)
         u=total[:width,:width]
         ridge=.04*torch.trace(u).clamp_min(1.e-9)/width

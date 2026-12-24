@@ -56,3 +56,77 @@ def prepare(archive,dest):
 
 if __name__=="__main__":
     prepare(Path(sys.argv[1]),Path(sys.argv[2]))
+
+
+XX="e8e25e7a5e09a8230347d791fecd44b3bcb90d14c7822f5c06d79283d67b2789"
+YY="783bf9dbb539111c47c41b2ba687803a269c1479b857ee29a7f3dbbe180afbfd"
+
+
+def onetime(path):
+    with np.load(path,allow_pickle=False)as z:
+        x,y=z["x"],z["y"]
+        assert I.tag(x)==XX and I.tag(y)==YY
+    return x,y
+
+
+def evaluate(mode,clock,path):
+    import torch
+    from . import stress as S
+    from continuum25 import pathwise as D
+    B=S.B
+    source=S.evaluate(mode,clock)
+    x,y=onetime(path)
+    b=torch.as_tensor(x[:,H.MODES.index(mode)].copy(),device="cuda")
+    t=torch.as_tensor(y.copy(),device="cuda")*40.
+    @torch.no_grad()
+    def previous(net,past,dev):
+        results=source(net,past,dev)
+        net.eval()
+        p=[]
+        u=[]
+        chance=[]
+        head=[]
+        extra=hasattr(net,"recoverable")
+        for r in b.split(384):
+            z,w=net(r)
+            p.append(z)
+            head.append(w[:,0].sigmoid())
+            if extra:
+                chance.append(net.recoverable(r,z,w))
+                u.append(w[:,9:169])
+        f=torch.cat(p)
+        o=t[:,net.core]
+        z=f[:,net.core]
+        beats=(B.P.rmse(z,o)<B.P.rmse(0.,o)).float()
+        logits=torch.cat(head)
+        if extra:
+            raw=torch.cat(u)
+            q=torch.cat(chance)
+            assert torch.isfinite(q).all()
+        moments=D.moments(D.rays(y),D.rays(f.cpu().numpy()/40.))
+        for key,sl in SLICES.items():
+            a=D.stats(moments[sl,3:].mean((0,1)))
+            results[key]=float(B.P.reduce(z[sl],o[sl]))
+            for k in ("phase","alignment","last_skill","q_skill"):
+                results[key+"_"+k]=float(a[k])
+            results[key+"_brier"]=float((logits[sl]-beats[sl]).square().mean())
+            if extra:
+                results[key+"_native"]=float(B.P.reduce(raw[sl][:,net.core],o[sl]))
+                for j,label in enumerate(("law","real","band","diagonal")):
+                    error=q[sl,j*5]-beats[sl]
+                    results[key+"_"+label]=float(error.square().mean())
+        assert np.isfinite(list(results.values())).all()
+        net.train()
+        return results
+    return previous
+
+
+def screen(stress,archive,history,previous,path,arms,builder,layouts=H.MODES,**opts):
+    from . import stress as S
+    clock=S.data(stress)
+    for mode in layouts:
+        S.B.inspect=evaluate(mode,clock,previous)
+        try:
+            S.B.screen(archive,history,path,arms,layouts=(mode,),builder=builder,**opts)
+        finally:
+            S.B.inspect=S.original

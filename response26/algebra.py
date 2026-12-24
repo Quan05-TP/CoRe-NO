@@ -6,7 +6,7 @@ zero action and reporting-interval limit. No GPU required.
 """
 import numpy as np
 import torch
-from . import oriented as A
+from . import oriented as A, observer as B, evidence as E
 
 
 def matrix(net,coef,label):
@@ -37,7 +37,7 @@ def check(mode,kind):
     torch.set_num_threads(1)
     rng=np.random.default_rng(829)
     torch.manual_seed(1354)
-    net,_=A.build(mode,kind,None)
+    net,_=B.build(mode,kind,None)
     net=net.double().eval()
     # Prevent the state-less constructor from creating a vacuous test.
     net.synchronous.weights.normal_()
@@ -56,9 +56,22 @@ def check(mode,kind):
         np.testing.assert_allclose(net.recoverable(x[h:h+1],v,r).numpy()[0],prob[h],
                                    rtol=1.e-9,atol=1.e-12)
     basis=net.chart.numpy()
+    np.testing.assert_allclose(E.frame(np.eye(160)).reshape(160,160),basis.T,atol=3.e-8)
+    law=net.structure(x,q).numpy()
+    replay=E.reproduce(law,p.numpy()/40.)
+    np.testing.assert_allclose(replay,prob,atol=2.e-7)
+    z=E.frame(rng.standard_normal((len(x),160)))
+    total,_,_=E.paths(z,law[:,:384])
+    for i in range(3):
+        for j,k in enumerate(("Full","NoPhase","NoBand","Diagonal")):
+            a=matrix(net,law[i,:384],k)
+            np.testing.assert_allclose(total[j][i].ravel(),a@z[i].ravel(),atol=1.e-7,rtol=3.e-7)
+    print("independent NumPy probability and four forward maps",np.max(np.abs(replay-prob)))
     masks=net.measure.numpy()
     s,m,v,w,l,g=q.split((9,160,640,384,160,1),1)
     assert np.all(net.idx.numpy().reshape(5,4,2,4)[:,2]==net.idx.numpy().reshape(5,4,2,4)[:,3])
+    a=net.scales.view(5,4,2,4)
+    assert torch.equal(a[:,2],a[:,3])
     directions=rng.standard_normal(size=(5,160))
     sample=torch.as_tensor(directions[None,:,:])
     err=0.

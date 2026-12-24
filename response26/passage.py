@@ -35,6 +35,10 @@ def routes(name):
         lag2=loc[[4,3,2,1]]
     if name=="Reversed":
         lag1=lag1[:,:,::-1]
+    if name=="Alternate":
+        # Swap both origins. At d=2 preserve two different faces.
+        lag1=lag1[:,:,::-1]
+        lag2=lag2[:,:,::-1]
     if name=="Right":
         lag2=loc[1:,:,::-1]
     # Real scalar paths for mean / alternating. Shared complex action on

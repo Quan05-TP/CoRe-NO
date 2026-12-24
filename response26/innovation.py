@@ -34,7 +34,9 @@ def schedule(name):
 
 
 def local_key(k):
-    if k in ("Lead","Local","Center","NoShape","NoRate"):
+    if k in ("Lead","NoShape","NoRate"):
+        return "Pair"+k
+    if k in ("Local","Center"):
         return k
     return "PairRate"
 
@@ -57,10 +59,10 @@ class Model(A.Mirror):
             self.read=nn.Sequential(nn.Linear(424,width),*(C.Unit(width)for _ in range(blocks)),
                                     nn.LayerNorm(width),nn.Linear(width,384))
         self.probe=nn.Sequential(nn.Linear(384+96,224),nn.SiLU(),nn.Linear(224,9))
-        self.edges=F.Transport("Reversed" if name=="Wrong" else name)
+        self.edges=F.Transport("Alternate" if name=="Wrong" else name)
         self.variance=nn.Linear(384,160)
         # Width and residual variance are in fixed physical coordinates.
-        self.register_buffer("profile",torch.tensor([1.35,.84,.67,.65]).view(1,1,4,1,1))
+        self.register_buffer("profile",torch.tensor([1.35,.84,.66,.66]).view(1,1,4,1,1))
         self.register_buffer("frequency",torch.tensor([1.18,1.,.8,.58]).view(1,1,1,1,4))
         self.register_buffer("idx",torch.as_tensor(np.arange(160,dtype=np.int64).reshape(5,4,2,4)[:,(0,1,2,2)].copy().ravel()))
         self.register_buffer("spatial",self.chart.square().clone())

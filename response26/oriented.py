@@ -1,7 +1,7 @@
 """Innovation law, finite-clock continuation and observable decision.
 
-No per-condition fit. Only the depth-ordered error transport sees strip
-siblings in its loss. Its probabilistic predictions use the transposed
+No per-condition fit. Training losses can use simulated siblings.
+The probabilistic predictions use the transposed
 system solve on the adjoint of the chosen action. There are no hidden
 parent values substituted into a forecast.
 """
@@ -172,6 +172,8 @@ def objective(p,y,q,net):
     if name=="Dense":
         a=lambda v:O.contrast(v).square().mean((1,3))
         innovation=.72*innovation+.28*(a(h)/a(z.detach()).clamp_min(.0002))[:,1:].mean()
+    if hasattr(net,"coeff") and name!="NoTransport":
+        coeff=net.coeff
     return out+coeff*innovation
 
 
