@@ -38,7 +38,7 @@ sample locations at fixed cost.
   transported segment was 0.979, 0.942 and 0.982. Even a per-case
   hindsight choice on this same segment could recover only 0.14,
   0.19 and 0.83 points of Hold-normalized error respectively. For
-  Forced the actual gap to Sector is about 2.8 Hold points. An
+  Forced the actual gap to Sector is about 2.64 Hold points. An
   improved gate alone on the frozen segment cannot close it.
 * **The observation choice transferred poorly.** The pilot score had
   correlations 0.093, −0.052 and −0.101 with the empirical contrast.

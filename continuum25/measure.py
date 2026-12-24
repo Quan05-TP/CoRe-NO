@@ -10,6 +10,9 @@ EAGER="edfcf45fb48f9883498e67d61ae437e0f49596723176ed21ecf83407bedba20c"
 ARMS=("Coherent","Dense","Independent","NoMix","NoPhase","Scramble","Reverse","Ordinary")
 NEXT=("Cascade","Readout","CascadeFlat","Smooth","CascadeStill","Direct",
       "CascadeMono","CascadeFree","CascadeSplit","CascadeExact","CascadeLocal","Refine")
+TRANSIT="ee027cf485ec46c5d63d24ca9e0cacbb06f1ce21d186570ddb1286ebdc442fd6"
+PAIRS=("Transit","Free","Weak","NoSign","NoDelay","NoScale","NoStep","Affine",
+      "Broad","Short","Flat","NoAnchor","Spectral","Direct","Static","Mismatch")
 PANELS=("Layer","Gauss","Plate","Pulse")
 KEYS=(*PANELS,"PulseSign","strata","bumps","plume",
       *(k+str(j)for k in I.FAMILIES for j in (1,2,3)),
@@ -33,18 +36,20 @@ def audit(bundle,complete=True):
         if archive.testzip()is not None or len(set(paths))!=len(paths):
             raise ValueError("corrupt")
         graph=any(p.startswith("graph/")for p in paths)
-        solver=ARMS if graph else NEXT
-        seeds=tuple(282993+952647*j for j in range(3))if graph else (844031,)
-        steps=(512,2048,4096,8192,12288,16384)if graph else (1024,4096,8192,16384,24576,32768,40960)
+        stage=any(p.startswith("stage/")for p in paths)
+        assert not(graph and stage)
+        solver=ARMS if graph else PAIRS if stage else NEXT
+        seeds=tuple(282993+952647*j for j in range(3))if graph else (911203,)if stage else (844031,)
+        steps=(512,2048,4096,8192,12288,16384)if graph else (1024,4096,8192,12288,16384,24576,32768)if stage else (1024,4096,8192,16384,24576,32768,40960)
         rows=[]
         checks=[]
         meta=[]
         keys=set()
         for p in sorted(paths):
-            if not p.startswith("graph/"if graph else "large/"):
+            if not p.startswith("graph/"if graph else "stage/"if stage else "large/"):
                 continue
             d=json.loads(archive.read(p))
-            assert d["code"]==(SCREEN if graph else EVO)and d["graph"]and "A800"in d["device"]
+            assert d["code"]==(SCREEN if graph else TRANSIT if stage else EVO)and d["graph"]and "A800"in d["device"]
             if not graph:
                 assert d["source"]==SCREEN and len(d["weights"])==64
             item={k:d[k]for k in ("mode","arm","seed","parameters")}
