@@ -21,7 +21,7 @@ def windows():
     # real trend separately. Columns are in wall-first order inside
     # each depth. Transform back to signed physical coordinates.
     basis = R.T.basis().reshape(160,5,4,2,4)
-    return torch.tensor(basis.reshape(160,160).T.copy(), dtype=torch.float32)
+    return torch.tensor(basis.transpose(0,1,4,3,2).reshape(160,160).T.copy(), dtype=torch.float32)
 
 
 def pair(c,s,r,i):

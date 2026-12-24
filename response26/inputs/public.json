@@ -1,0 +1,19 @@
+{
+ "arrays": {
+  "Thermal1Now": {
+   "array": "5ccd7d8146a757807145a1a20a40c20c02bd680398deb0120efd4ace15bbccff",
+   "file": "ed036b9e26128ce23544665443c4a64746991021e3139e421a16f3c72a262f2f"
+  },
+  "Twelve": {
+   "array": "96be89dd6be233f299affec9acabb3ab389d75e768d9913aadf696201eee12f2",
+   "file": "1fb31075266d111712a586d85c22be4f6d180b52ac8eadfc84ac4183f6de71b6"
+  }
+ },
+ "count": 944,
+ "pilot": "67926575c610afb95ec4c55008774317a3beb3d485b94d8fa7a2c8e116a342da",
+ "positions": {
+  "Thermal1Now": "84ba24d105e56a51794c2d68d21dada915d2aa26b8de7f02098ce4bb35598b08",
+  "Twelve": "b2dcd08745a4691b93a2cee8346844f207b7e15388a91e0477dd86a849540459"
+ },
+ "source": "082c1ad686784af691aba388fa8115596e22433990b3cc9fcd8dcf71e321f2cb"
+}
