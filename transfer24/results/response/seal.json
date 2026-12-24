@@ -1,0 +1,49 @@
+{
+ "forecasts": [
+  [
+   "Twelve_step.npz",
+   "00a696698292543c061d8418b0b0e7026e5628324928d21b57ebe4b1368ce268"
+  ],
+  [
+   "Twelve_timed.npz",
+   "7d20745bbe25faacf174cbc66972c56d7b0a6966c28cd10a2bb2a84c167a7364"
+  ],
+  [
+   "Thermal1Now_step.npz",
+   "0b211931b1d1b8832523929e6666e0170cb544a76555a10b31df5e466213f29a"
+  ],
+  [
+   "Thermal1Now_timed.npz",
+   "53529a5a0c670aabc8ad008780ff260f1e40c2a22fe72100af66122238aec3e4"
+  ]
+ ],
+ "models": [
+  "Hold",
+  "Direct",
+  "Anchor",
+  "Contrast",
+  "Motion",
+  "Equal",
+  "Flat",
+  "Transfer",
+  "Reach",
+  "Balanced",
+  "Untied",
+  "Flip",
+  "NoPhases",
+  "NoBands",
+  "Front"
+ ],
+ "reserve": "19732614916405b5b0a51e032775c4fad5034cc1ab093dfdb7424e72f9d6aa45",
+ "seeds": [
+  898621,
+  952968,
+  1007315,
+  1061662,
+  1116009,
+  1170356,
+  1224703,
+  1279050
+ ],
+ "weights": "edc7806b1ecf914c6b83ff6fa51db9dbcaff464aa477dcf3e153aabec32fbe58"
+}
