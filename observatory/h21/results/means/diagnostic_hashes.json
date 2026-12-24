@@ -1,0 +1,32 @@
+{
+  "decision": {
+    "mean": "77f315b9a4e85027974fe83c3afb4b9619f7fc516c65c46e3d26daa69433f4fe",
+    "rows": 2940,
+    "source": "ec4143e87e78149da65daebc8238057a927821f6e6adddd102c4abf8b724598e"
+  },
+  "direction": {
+    "mean": "32b246be60517f8f296c2825e7bf24fa713c6c5cad033c18991eae4ceec07f3a",
+    "rows": 581,
+    "source": "625a3d057ba0a167d49e504c632ce9db48cce0def40094e5b2abc8505cbf6897"
+  },
+  "factors": {
+    "mean": "0eb697619a3494bb201f96d5eb8164b35c79bf1b163760fb0705f69ec51693ee",
+    "rows": 6314,
+    "source": "3dac308ad11db088d289808f953a4ed494632b610e64a231d180693e26619821"
+  },
+  "moments": {
+    "mean": "510c4a1c5dbb9c986d3afe2cf2558c503f4ad086a896ffbf72a5d5f4826818d1",
+    "rows": 21238,
+    "source": "64790d39703e866c18a41b6332d76d2bfb30877e15a22f94225438549da9155c"
+  },
+  "prob": {
+    "mean": "10c5e56d9f896c0919db19a0929a5ed2edea2b8224e80d2e75d4399683e94956",
+    "rows": 490,
+    "source": "a222f6531374dbb72873391a266189909da8c094e1ce1304a9962c076da1f3f2"
+  },
+  "signed": {
+    "mean": "ef6dfc607bcf31c75ecadd1c88b6659bd24554eaf579c4dd52f8c1193d5ecf62",
+    "rows": 2870,
+    "source": "c21a9968d14dc29d3c216f25d5f5d571ced66434019db669a38e1040d9ae3ea3"
+  }
+}
