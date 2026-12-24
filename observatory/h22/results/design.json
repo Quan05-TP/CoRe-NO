@@ -1,0 +1,146 @@
+{
+ "axes": [
+  "budget",
+  "design",
+  "reader",
+  "seed",
+  "cluster"
+ ],
+ "budgets": [
+  "timed",
+  "early"
+ ],
+ "designs": [
+  "pilot",
+  "Twelve",
+  "Thermal1Now"
+ ],
+ "hash": "f6b00257ee1daf45404150ceec344fbc06c79d0ed37e416ddf6a23dfa706801a",
+ "nominee": "Sharing",
+ "panels": {
+  "Convection": [
+   1,
+   13
+  ],
+  "Elastic": [
+   20,
+   8
+  ],
+  "Forced": [
+   48,
+   5
+  ],
+  "Turbulent": [
+   10,
+   13
+  ],
+  "Volume": [
+   26,
+   8
+  ],
+  "Wave-Gauss": [
+   240,
+   1
+  ],
+  "Wave-Layer": [
+   240,
+   1
+  ]
+ },
+ "readers": [
+  "Sharing",
+  "Hold",
+  "Trace",
+  "TraceJ0",
+  "GP",
+  "Ridge",
+  "Nystrom",
+  "Neighbors",
+  "Adaptive",
+  "FullAKR",
+  "SupportRidge",
+  "SupportKRR",
+  "SupportAKR",
+  "BoundedAKR",
+  "MLP",
+  "DeepONet",
+  "SHRED",
+  "AdaptiveLinear",
+  "FNO",
+  "UNet",
+  "Attention",
+  "Set",
+  "Direct.FNO",
+  "Direct.UNet",
+  "Direct.DeepONet",
+  "Direct.SHRED",
+  "Direct.MLP",
+  "Adapted.Recurrent",
+  "Adapted.Voronoi",
+  "Adapted.Grounded",
+  "Flow.Free",
+  "Flow.Joint",
+  "Dispatch.NoLaw",
+  "Opening.Free",
+  "Opening.Kinetic",
+  "Dual.Free",
+  "Dual.Transfer",
+  "Arrival.Fixed",
+  "Arrival.Joint",
+  "Passage.Fixed",
+  "Passage.Rigid",
+  "Caustic.Joint",
+  "Shelter.Joint",
+  "Rim.Joint",
+  "Transfer.Joint",
+  "Full-pace-coherent",
+  "Full-pace-direct",
+  "First-pace-direct",
+  "First-pace-coherent",
+  "Full-pace-fixed",
+  "Aligned.Radius",
+  "Aligned.Joint",
+  "Aligned.Move",
+  "Aligned.First",
+  "Aligned.Direct",
+  "Aligned.Signed",
+  "Shell.Move-pace-coherent",
+  "Hybrid",
+  "Direct",
+  "Registered",
+  "Sector",
+  "FastRate",
+  "NoForce",
+  "Balance",
+  "NoParity",
+  "NoAffinity",
+  "Revelation",
+  "RandomReveal",
+  "FinalReveal",
+  "Relay",
+  "Crest",
+  "OnlyPhase",
+  "OnlyScale",
+  "MuteRelay",
+  "FalseRelay",
+  "Accord",
+  "BlindAccord",
+  "SourceOnly",
+  "Discord",
+  "Confuse",
+  "Polarity",
+  "Symmetric",
+  "LatentSign"
+ ],
+ "seeds": [
+  173628,
+  237917,
+  336553,
+  467173,
+  539121,
+  628525,
+  755493,
+  848239
+ ],
+ "sha": "ab68f3ffb91b4d33025aaab8c6e5117da0dc8ff404904eade203aac56ffe8be8"
+}
