@@ -24,8 +24,10 @@ def errors(y,h):
 
 
 def labels(y,h):
-    a,b = errors(y,h)
-    return (a<b).astype(float)
+    # Two independent reductions can round equal norms differently on
+    # strided inputs. Use the exact directional test, always zero on ties.
+    a,b = parts(y),parts(h)
+    return (((2.*a-b)*b).sum(-1)>0.).astype(float)
 
 
 def stats(p,h,arm):
