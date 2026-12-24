@@ -6,7 +6,7 @@ from . import groups as G
 from .varying import extraction
 
 B = G.B
-KEYS = ("stripes","lens","plate")
+KEYS = ("stripes","lens","plate","radiant")
 NAMES = [*KEYS,"strata","bumps","slab","bumpforce"]
 SLICES = {"fit":slice(0,112),"cal":slice(112,118),"dev":slice(118,124),"check":slice(124,128)}
 TIMES = np.array([14,17,23,30,36,42,48,54,61,67,73,79,86,92,97])
@@ -18,7 +18,7 @@ def index(fold,key):
         # At both resolutions keep whole simulations on the same fold.
         x = (2*x[:,None]+[0,1]).reshape(-1)
         return np.column_stack([x,x+256]).reshape(-1)
-    if key in ("stripes","lens"):
+    if key in ("stripes","lens","radiant"):
         return x
     raise ValueError(key)
 

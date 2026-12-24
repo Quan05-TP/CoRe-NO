@@ -26,9 +26,12 @@ def history(work):
     return x,np.stack(delta)
 
 
-def diagnostic(work,indices):
+def diagnostic(work,indices,cache=None):
     import h5py
-    with h5py.File(work/"h21"/"raw"/"damped.h5","r") as h:
+    from observatory.h21.cache import check
+    f = (work/"h21"/"raw" if cache is None else cache)/"damped.h5"
+    check(f,"damped")
+    with h5py.File(f,"r") as h:
         g = h["test"]
         for j in indices:
             u = g["states"][j,0].transpose(2,0,1).astype(float)
@@ -39,6 +42,7 @@ def diagnostic(work,indices):
 
 
 if __name__ == "__main__":
-    a = np.array(list(diagnostic(Path(sys.argv[1]),range(0,1200,10))))
+    cache = Path(sys.argv[2]) if len(sys.argv)>2 else None
+    a = np.array(list(diagnostic(Path(sys.argv[1]),range(0,1200,10),cache)))
     for level in (0,25,50,75,95,100):
         print(level, np.percentile(a[:,2:],level,axis=0))
