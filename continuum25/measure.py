@@ -13,6 +13,9 @@ NEXT=("Cascade","Readout","CascadeFlat","Smooth","CascadeStill","Direct",
 TRANSIT="ee027cf485ec46c5d63d24ca9e0cacbb06f1ce21d186570ddb1286ebdc442fd6"
 PAIRS=("Transit","Free","Weak","NoSign","NoDelay","NoScale","NoStep","Affine",
       "Broad","Short","Flat","NoAnchor","Spectral","Direct","Static","Mismatch")
+ORBIT="f645e68d42cdf539c3fc00e09782e346434b9550a562e881311931416cbd9f6c"
+ROTATIONS=("Orbit","Scalar","NoPhase","NoBand","Cartesian","NoDiff","NoOrbit","Even",
+      "Free","Constant","Pure","NoGain","Center","Raw","Global","Dense")
 PANELS=("Layer","Gauss","Plate","Pulse")
 KEYS=(*PANELS,"PulseSign","strata","bumps","plume",
       *(k+str(j)for k in I.FAMILIES for j in (1,2,3)),
@@ -37,19 +40,21 @@ def audit(bundle,complete=True):
             raise ValueError("corrupt")
         graph=any(p.startswith("graph/")for p in paths)
         stage=any(p.startswith("stage/")for p in paths)
-        assert not(graph and stage)
-        solver=ARMS if graph else PAIRS if stage else NEXT
-        seeds=tuple(282993+952647*j for j in range(3))if graph else (911203,)if stage else (844031,)
-        steps=(512,2048,4096,8192,12288,16384)if graph else (1024,4096,8192,12288,16384,24576,32768)if stage else (1024,4096,8192,16384,24576,32768,40960)
+        orbit=any(p.startswith("orbit/")for p in paths)
+        assert int(orbit)+int(stage)+int(graph)<=1
+        modes=I.MODES[:2] if orbit else I.MODES
+        solver=ARMS if graph else ROTATIONS if orbit else PAIRS if stage else NEXT
+        seeds=tuple(282993+952647*j for j in range(3))if graph else (552051,1376367)if orbit else (911203,)if stage else (844031,)
+        steps=(512,2048,4096,8192,12288,16384)if graph else (1024,4096,8192,12288,16384,24576,32768)if stage or orbit else (1024,4096,8192,16384,24576,32768,40960)
         rows=[]
         checks=[]
         meta=[]
         keys=set()
         for p in sorted(paths):
-            if not p.startswith("graph/"if graph else "stage/"if stage else "large/"):
+            if not p.startswith("graph/"if graph else "orbit/"if orbit else "stage/"if stage else "large/"):
                 continue
             d=json.loads(archive.read(p))
-            assert d["code"]==(SCREEN if graph else TRANSIT if stage else EVO)and d["graph"]and "A800"in d["device"]
+            assert d["code"]==(SCREEN if graph else ORBIT if orbit else TRANSIT if stage else EVO)and d["graph"]and "A800"in d["device"]
             if not graph:
                 assert d["source"]==SCREEN and len(d["weights"])==64
             item={k:d[k]for k in ("mode","arm","seed","parameters")}
@@ -86,7 +91,7 @@ def audit(bundle,complete=True):
                 checks.append(dict(**item,max_abs=e,speed=b["history"][-1]["elapsed"]/d["history"][-1]["elapsed"],
                                    original=d["oldFile"]))
         if complete:
-            assert keys=={(m,a,s)for m in I.MODES for a in solver for s in seeds}
+            assert keys=={(m,a,s)for m in modes for a in solver for s in seeds}
             if graph:
                 assert len(checks)==sum(p.startswith("eager/")for p in paths)
                 assert sum(r["arm"]=="Coherent"and r["max_abs"]==0. for r in checks)>=8
@@ -101,7 +106,7 @@ def aggregate(bundle,out,sha):
     out.mkdir(exist_ok=True,parents=True)
     avg=[]
     for a in solver:
-        for m in ("AllLayouts",*I.MODES):
+        for m in ("AllLayouts",*(I.MODES[:2]if solver==ROTATIONS else I.MODES)):
             z=[r for r in rows if r["arm"]==a and r["step"]==steps[-1]and
                (m=="AllLayouts"or m==r["mode"])]
             mean={k:float(np.mean([u[k]for u in z]))for k in ("elapsed",*KEYS)}
