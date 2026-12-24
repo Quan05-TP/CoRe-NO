@@ -2,7 +2,9 @@
 import sys,numpy as np,zipfile,json
 from pathlib import Path
 from . import measure as A, tune as U, meter as M
-PIN="a98c4a6152100458a9b0d8e0fede5e0e3e1416104dc65115405816da2dfbfd9f"
+from .isolation_check import diagnostic
+OLD="a98c4a6152100458a9b0d8e0fede5e0e3e1416104dc65115405816da2dfbfd9f"
+PIN="df5cbc4f50cb2955694d23729b47727b6d45de2f254e2017514894355be9e00a"
 
 
 def clock(t,limit=None):
@@ -28,6 +30,8 @@ def verify(path,out,sha):
     meta=[]
     records=[]
     short=[]
+    probe=[]
+    legacy=[]
     with zipfile.ZipFile(path)as archive:
         assert len(set(archive.namelist()))==len(archive.namelist())
         assert archive.testzip()is None
@@ -51,6 +55,13 @@ def verify(path,out,sha):
             item=dict(arm=a,mode=u,seed=s,parameters=d["parameters"],step=n)
             meta.append(dict(**item,sha=A.ident(raw),model=d["weights"],data=k,
                              draw=c["draw"],slot=j,version=d["version"]))
+            assert "original"not in d or d["original"]==OLD
+            assert set(d["fp32"])==set(h["score"])==set(A.KEYS)
+            a0=np.array([[d["fp32"][k],h["score"][k]] for k in A.KEYS])
+            assert np.isfinite(a0).all()
+            probe.append(dict(**item,**diagnostic(d["checks"]),reused=int("original"in d),
+                             delta=float(np.abs(a0[:,0]-a0[:,1]).max())))
+            legacy.append(dict(**item,**h["score"]))
             row=dict(**item,elapsed=h["elapsed"],setup=c["setup"],
                      us_per_step=1.e6*(h["elapsed"]-c["history"][0][1])/(n-c["quantum"]))
             if n==2048:
@@ -58,7 +69,7 @@ def verify(path,out,sha):
             else:
                 assert set(h["score"])==set(A.KEYS)
                 assert np.isfinite(list(h["score"].values())).all()
-                records.append(dict(**row,**h["score"],telemetry=h["util"]))
+                records.append(dict(**row,**d["fp32"],telemetry=h["util"]))
     assert len(records)==128 and len(short)==32
     out.mkdir(exist_ok=True,parents=True)
     avg=[]
@@ -69,7 +80,7 @@ def verify(path,out,sha):
             assert len(v)==(4 if mode=="AllLayouts"else 2)
             avg.append(dict(arm=arm,mode=mode,n=len(v),
                             **{k:float(np.mean([r[k]for r in v]))for k in ("elapsed",*A.KEYS)}))
-    for file,rows in (("means",avg),("curves",records),("identity",meta),("timing",short)):
+    for file,rows in (("means",avg),("curves",records),("identity",meta),("timing",short),("audit",probe),("legacy",legacy)):
         A.table(out/(file+".csv"),rows)
     (out/"archive.sha256").write_text(sha+"  "+path.name+"\n",encoding="utf8")
     print("steps",list(draws),"trials",len(records),len(short))
