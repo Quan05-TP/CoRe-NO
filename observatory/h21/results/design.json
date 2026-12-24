@@ -1,0 +1,146 @@
+{
+ "axes": [
+  "budget",
+  "design",
+  "reader",
+  "seed",
+  "cluster"
+ ],
+ "budgets": [
+  "timed",
+  "early"
+ ],
+ "designs": [
+  "pilot",
+  "Twelve",
+  "Thermal1Now"
+ ],
+ "hash": "68a5f4663c6db37626a94808873773fa8d5c7b73deb76bcc70e11a1f78aa6fce",
+ "nominee": "Full-pace-coherent",
+ "panels": {
+  "Damped": [
+   120,
+   10
+  ],
+  "Forced": [
+   24,
+   5
+  ],
+  "Volume": [
+   24,
+   8
+  ],
+  "Wave-Gauss": [
+   60,
+   1
+  ],
+  "Wave-Layer": [
+   60,
+   1
+  ],
+  "rb12": [
+   1,
+   33
+  ],
+  "rb20": [
+   1,
+   33
+  ]
+ },
+ "readers": [
+  "Full-pace-coherent",
+  "Hold",
+  "Trace",
+  "TraceJ0",
+  "GP",
+  "Ridge",
+  "Nystrom",
+  "Neighbors",
+  "Adaptive",
+  "FullAKR",
+  "SupportRidge",
+  "SupportKRR",
+  "SupportAKR",
+  "BoundedAKR",
+  "Aligned.Move",
+  "Aligned.Even",
+  "Aligned.Free",
+  "Aligned.First",
+  "Aligned.Ring",
+  "Aligned.Fixed",
+  "Aligned.Joint",
+  "Aligned.Phase",
+  "Aligned.Scale",
+  "Aligned.Shuffle",
+  "Aligned.Signed",
+  "Aligned.Odd",
+  "Aligned.Plain",
+  "Aligned.Radius",
+  "Aligned.Separate",
+  "Aligned.Direct",
+  "Aligned.Rigid",
+  "Aligned.Reset",
+  "Aligned.Flat",
+  "Aligned.Still",
+  "First-pace-coherent",
+  "Full-pace-direct",
+  "First-pace-direct",
+  "Shuffle-pace-coherent",
+  "Point-pace-coherent",
+  "Full-pace-fixed",
+  "Full-pace-flat",
+  "Full-pace-noscale",
+  "Full-equal-coherent",
+  "Signed-pace-coherent",
+  "Weak-pace-coherent",
+  "Joint-pace-coherent",
+  "Signed-pace-direct",
+  "Score-pace-direct",
+  "Shuffle-pace-direct",
+  "Shell.Move-pace-coherent",
+  "Shell.Free-pace-coherent",
+  "Shell.NoLevel-pace-coherent",
+  "Flow.Free",
+  "Flow.Joint",
+  "Dispatch.NoLaw",
+  "Opening.Free",
+  "Opening.Kinetic",
+  "Dual.Free",
+  "Dual.Transfer",
+  "Arrival.Fixed",
+  "Arrival.Joint",
+  "Passage.Fixed",
+  "Passage.Rigid",
+  "Caustic.Joint",
+  "Shelter.Joint",
+  "Rim.Joint",
+  "Transfer.Joint",
+  "MLP",
+  "DeepONet",
+  "SHRED",
+  "AdaptiveLinear",
+  "FNO",
+  "UNet",
+  "Attention",
+  "Set",
+  "Direct.FNO",
+  "Direct.UNet",
+  "Direct.DeepONet",
+  "Direct.SHRED",
+  "Direct.MLP",
+  "Adapted.Recurrent",
+  "Adapted.Voronoi",
+  "Adapted.Grounded"
+ ],
+ "seeds": [
+  994471,
+  995731,
+  502529,
+  343771,
+  912466,
+  170463,
+  761017,
+  851293
+ ],
+ "sha": "f83f3bf7c63ab046fd2b1548912e0da6b38354c719de98549c99e8aa50d2ed6b"
+}
