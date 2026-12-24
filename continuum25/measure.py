@@ -16,6 +16,10 @@ PAIRS=("Transit","Free","Weak","NoSign","NoDelay","NoScale","NoStep","Affine",
 ORBIT="f645e68d42cdf539c3fc00e09782e346434b9550a562e881311931416cbd9f6c"
 ROTATIONS=("Orbit","Scalar","NoPhase","NoBand","Cartesian","NoDiff","NoOrbit","Even",
       "Free","Constant","Pure","NoGain","Center","Raw","Global","Dense")
+SECANT="c11edba0d3fb8429dfdbcb02915b2f2ff0e9442f785a1355c4d1d2744a81cf13"
+TANGENTS=("Secant","Denoise","NoMap","Weak","NoPair","Direct","NoTeacher","NoCenter",
+      "Coupled","Motion","Amplify","Static","Scale","Demean","Ratio","Strong",
+      "Pencil","Gated","NoGauge","Residual","OnlyMap","Unscaled","Raw","NoAux")
 PANELS=("Layer","Gauss","Plate","Pulse")
 KEYS=(*PANELS,"PulseSign","strata","bumps","plume",
       *(k+str(j)for k in I.FAMILIES for j in (1,2,3)),
@@ -41,20 +45,21 @@ def audit(bundle,complete=True):
         graph=any(p.startswith("graph/")for p in paths)
         stage=any(p.startswith("stage/")for p in paths)
         orbit=any(p.startswith("orbit/")for p in paths)
-        assert int(orbit)+int(stage)+int(graph)<=1
-        modes=I.MODES[:2] if orbit else I.MODES
-        solver=ARMS if graph else ROTATIONS if orbit else PAIRS if stage else NEXT
-        seeds=tuple(282993+952647*j for j in range(3))if graph else (552051,1376367)if orbit else (911203,)if stage else (844031,)
-        steps=(512,2048,4096,8192,12288,16384)if graph else (1024,4096,8192,12288,16384,24576,32768)if stage or orbit else (1024,4096,8192,16384,24576,32768,40960)
+        secant=any(p.startswith("secant/")for p in paths)
+        assert int(secant)+int(orbit)+int(stage)+int(graph)<=1
+        modes=I.MODES[:2] if orbit or secant else I.MODES
+        solver=TANGENTS if secant else ARMS if graph else ROTATIONS if orbit else PAIRS if stage else NEXT
+        seeds=(613837,705219)if secant else tuple(282993+952647*j for j in range(3))if graph else (552051,1376367)if orbit else (911203,)if stage else (844031,)
+        steps=(512,2048,4096,8192,12288,16384)if graph else (1024,4096,8192,12288,16384,24576,32768)if stage or orbit or secant else (1024,4096,8192,16384,24576,32768,40960)
         rows=[]
         checks=[]
         meta=[]
         keys=set()
         for p in sorted(paths):
-            if not p.startswith("graph/"if graph else "orbit/"if orbit else "stage/"if stage else "large/"):
+            if not p.startswith("secant/"if secant else "graph/"if graph else "orbit/"if orbit else "stage/"if stage else "large/"):
                 continue
             d=json.loads(archive.read(p))
-            assert d["code"]==(SCREEN if graph else ORBIT if orbit else TRANSIT if stage else EVO)and d["graph"]and "A800"in d["device"]
+            assert d["code"]==(SECANT if secant else SCREEN if graph else ORBIT if orbit else TRANSIT if stage else EVO)and d["graph"]and "A800"in d["device"]
             if not graph:
                 assert d["source"]==SCREEN and len(d["weights"])==64
             item={k:d[k]for k in ("mode","arm","seed","parameters")}
@@ -106,7 +111,7 @@ def aggregate(bundle,out,sha):
     out.mkdir(exist_ok=True,parents=True)
     avg=[]
     for a in solver:
-        for m in ("AllLayouts",*(I.MODES[:2]if solver==ROTATIONS else I.MODES)):
+        for m in ("AllLayouts",*(I.MODES[:2]if solver in (ROTATIONS,TANGENTS)else I.MODES)):
             z=[r for r in rows if r["arm"]==a and r["step"]==steps[-1]and
                (m=="AllLayouts"or m==r["mode"])]
             mean={k:float(np.mean([u[k]for u in z]))for k in ("elapsed",*KEYS)}
