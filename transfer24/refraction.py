@@ -147,7 +147,8 @@ def report(root,mode,n,methods):
         a,m = basis(t,k)
         b,p = basis(v,k)
         for reg in (.0001,.001,.01):
-            r = D.optimize(a,m,y,reg)
+            from . import pathlaw as L
+            r = L.weighted(a,m,y,reg,relative=.5)
             score(k+str(reg),b+p@r)
 
 
