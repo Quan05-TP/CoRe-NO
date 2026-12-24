@@ -1,0 +1,43 @@
+{
+  "draws": 10000,
+  "files": {
+    "ablation.csv": "226571496bbca94297accf015e2b769509c702e3956d7d4f643e5477d38972a4",
+    "ablation.json": "6cd34744070d80a02ff4a11819a52b96ec028d5775c3327284988eb4c100028d",
+    "acquisition.csv": "cf2583ce64c7861dbb771fc2af1738d0b21d7a14515cd43a59667781d33d5b94",
+    "analytic.csv": "df23595e9038484e264b23624184b10567b452723b07abd530ad584e862e6c89",
+    "bins.csv": "30d85819054efb94d9162516633c7d9d4afab5b53751d5cf1ab181f91713d45e",
+    "comparisons.csv": "9994f989573cf9bada338765529a85a7316b9cb86deeb8ed93e3389c53cae630",
+    "conditions.csv": "99d4d9695ecc218a8c967b11c87dab87f63afe47a2595a83c3ea9314364a2081",
+    "depth.csv": "0f197060257e99f132081788963c6c50fef2e57f1c8ce46dff1fe11eeeafc739",
+    "diagnostics.json": "2b18b5092c792efd39cb298487eab9477d74cfc396b79210f9e94e9d4b919a5a",
+    "guarantee.csv": "071d3d8c6f55d9d8b54be9adc817f2f4fa0b385415bff69cd98d5bbfe3080dec",
+    "lag.csv": "ea19a0dd9cd179d70930d9058e3c6eb3b9776876c6a15df3df6e5de864c857b4",
+    "macro.csv": "4f95e04bb519173badf36c5eecffaec95df85add68e446ed58758443cfa81c54",
+    "neighbors.csv": "815d66c1f935dfb96db9fa25a5449bdbcb62cba025f12e98cf5547974d986f3b",
+    "patch.csv": "79a674cea04f1df22d01d9edd97134205e85486026ae55cc618bd497c4308d4a",
+    "patch.npz": "c414e89c77660a578dd907c781cc0765aed32bdc4e97e22d29d5d4457eee3fcd",
+    "phase.csv": "5142dae847ab81ca5b7ff618dd36d710cc5f0cd3c1909be516a10c275b49bbfd",
+    "pilot.csv": "e42dce4782806efa9d352434740a3d04beea7c55543df00966d112dd9f187564",
+    "propagation.json": "4168d4485153e8554d709cf752b29ce2dc1e2299da7a7ff2e36773195805fce5",
+    "rankings.csv": "0b81872329bc15ba013da75cb2ab661362747795af7427e0c1ab356c5b15a982",
+    "risk/both.npz": "ddcb681c2fb7fbaf7f7c7b077501c5d140a7e12583dc065afc86e03127650c17",
+    "risk/flow.npz": "3f6911556fb6f7677e9c95f7186fcfaebf59b100e63613849ab943308748a049",
+    "risk/original.npz": "24a21c5228fe59a39a2b4d13671c5ed49bbd643ca1b5888070f8f35b5998c987",
+    "risk/wave.npz": "d49be7034f0c08a4e88f7627681d2796b44973686f81d8fdfc1e217d630f9047",
+    "scale.csv": "26d5119592b448aa5e826b4b99340d0af8dd568aac7c96cf3262bc7ae717cbbb",
+    "scenarios.csv": "340f6d8d8ce0d9dce8082f4c85e09ccf068f7409aca5d310bcfdb74067449dc5",
+    "signal.csv": "5e582f1bb39c92a2d5661bb6f050f73b513363b60fecbb62ccc0eeebe8affe62",
+    "stress.npz": "253bee47a9838d39d66ecbeca4e261c939ad0b70043408409661b4e3df06bc27",
+    "thresholds.csv": "fe0e4a75df1acf30c226828d071fe6b906ffc7998a5d99f99e9bf58f7cda9793",
+    "tournament.json": "01293873307b6e56d7b24caa58384c4809e7c24b2ca09d6869b4fabd29ebe6be",
+    "training.csv": "286f8f9f794c73e91bc8067986a52958d45ded5d74573215df8c0ee787b043e1",
+    "value.csv": "803c7ff2539083bd8e0a346a8f32ff36a1f40e6b9cf9d8a038ad3bd0b7a8a5f8"
+  },
+  "pin": "086e31c142c1e3fdc2b6315ebabb46a4f070fb948354791bf521fb9d535d0892",
+  "primary": "Caustic.Joint",
+  "verdict": {
+    "both": false,
+    "exclusion": false,
+    "original": false
+  }
+}
