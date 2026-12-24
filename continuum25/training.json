@@ -1,0 +1,32 @@
+{
+ "file": "Tide25e802fb3ad6.zip",
+ "pin": "e802fb3ad68c5a4eeb32b394dd687acf4ac5d77785ddda014f369e51a0f6d894",
+ "sha": "19018b1106ab083cee4eda1be830ac149006721024f1058a31ebc583dd9a3994",
+ "size": 67957,
+ "source": [
+  "__init__.py",
+  "arrays.json",
+  "intake.py",
+  "lattice.py",
+  "packed.py",
+  "practice.py",
+  "channels.py",
+  "stream.py",
+  "transit.py",
+  "evolution.py",
+  "orbit.py",
+  "secant.py",
+  "meter.py",
+  "reader.py",
+  "rates.py",
+  "lift.py",
+  "reference.py",
+  "tune.py",
+  "strong.py",
+  "response.py",
+  "trial.py",
+  "TRAIN.md"
+ ],
+ "steps": 32768,
+ "seconds": 300
+}
