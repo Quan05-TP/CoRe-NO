@@ -13,3 +13,8 @@ only. No historical field or local credential is included in the packet.
 Build with `python -m response26.packet OUTPUT.zip` from this checkout.
 Use the training, prediction and loss stages separately. The shared H25
 weights are read-only inputs. Publication of commitments precedes scoring.
+
+The deployed arrays.json had CRLF line endings, while the corresponding
+Git blob has LF. The archive builder tries both only when needed and
+accepts only an exact per-file hash match. The execution and scoring
+sources remain unchanged.

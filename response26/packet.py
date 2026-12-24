@@ -9,12 +9,17 @@ PACKET="7434cbf972f62d674b5f9d95c86b0fd2facb9436fc31d8d62375d0bf1a51b9b5"
 
 def main(path):
     pins=(ROOT/"pins.sha256").read_bytes()
+    pins=pins.replace(b"\r\n",b"\n")
     assert hashlib.sha256(pins).hexdigest()==CODE
     members={}
     for line in pins.decode("ascii").splitlines():
         h,p=line.split("  ")
         data=(ROOT.parent/p).read_bytes()
-        assert hashlib.sha256(data).hexdigest()==h,p
+        # Git may normalize text. Restore the committed deployment bytes.
+        lf=data.replace(b"\r\n",b"\n")
+        candidates=(data,lf,lf.replace(b"\n",b"\r\n"))
+        data=next((v for v in candidates if hashlib.sha256(v).hexdigest()==h),None)
+        assert data is not None,p
         members[p]=data
     members["pins.sha256"]=pins
     if not path.exists():
