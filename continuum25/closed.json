@@ -1,0 +1,24 @@
+{
+ "arrays": {
+  "Thermal1Now": {
+   "array": "73139214b7969310786baa39fed3324a7d1e199ae9d166589e56215d914540e2",
+   "file": "1b9eabc48b2772f37e474f9a4d2b900a4332c4104516d39cd67de3c7437a06c5"
+  },
+  "Twelve": {
+   "array": "e496a18afaaf9a97636b3c306a8c28330c3454f14c2596f90bcf92178d60f476",
+   "file": "c785a8699b1c5ef02c9131ad2f4fbdbcaedf4476c61cfb56748156c72dccc7ec"
+  }
+ },
+ "block": 576,
+ "names": [
+  "strata",
+  "bumps",
+  "plume"
+ ],
+ "reference": {
+  "array": "90097d36e284ccb52444884f4e73fe7ba7cf0e3cfc09ff0f014cc5a3cef8020f",
+  "file": "be577b0c1c12b61a129042d92853ccaa7d6e16a1c4bdd99157c890bb5eb323a1"
+ },
+ "size": 27648,
+ "source": "39c226cdc87a785dcc1dc73b26131b9c940209834e4f3d50a73c8cedd1e918fc"
+}
