@@ -68,7 +68,14 @@ def read_test(home,doc,pin,archive,expected):
         a=E.inputs(home/"external25",home/"deployment25",mode,R.CLOSED)
         assert I.tag(a)==doc["observations"][mode]
         x.append(a[g.ORDER])
-    return np.stack(x),y,np.concatenate((R.core(y),R.core(private))),hashlib.sha256(raw).hexdigest()
+    # Advanced indexing of the core can yield a column-major matrix.
+    # The zero prediction uses row-major order. Keep the exact hold
+    # check without depending on the order of floating point reduction.
+    v=np.concatenate((R.core(y),R.core(private)))
+    compact=np.ascontiguousarray(v)
+    assert np.array_equal(v,compact) and compact.dtype==v.dtype
+    np.testing.assert_allclose(g.rms(v),g.rms(compact),rtol=4.e-15,atol=0.)
+    return np.stack(x),y,compact,hashlib.sha256(raw).hexdigest()
 
 
 class Scorer:
