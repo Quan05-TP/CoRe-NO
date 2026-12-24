@@ -11,7 +11,8 @@ NAME=A.PRIMARY+".raw"
 DIRECT=tuple("Transfer."+c for c in ("Mirror","Unpaired","Strong","WideDirect","Direct"))
 PRIOR=DIRECT+("Transfer.Diffuse",)
 CONVENTIONS=("native","offset","scaled")
-MACROS={"systems":(.125,.125,.125,.125,.25,.25),"six":(1./6,)*6}
+MACROS={"systems":(.125,.125,.125,.125,.25,.25),"six":(1./6,)*6,
+        "withoutDEIM":(.125,.125,.125,.125,0.,.5)}
 COMPONENTS=("constant","low","middle","high","spatial","joint")
 PIV=tuple("PIV"+e for e in A.EXPERIMENTS)
 PANELS=tuple(A.GROUPS)+tuple(MACROS)
@@ -97,7 +98,8 @@ def field(rows,clock,encoding,err,draws):
                 v={t:scores[t][:,idx] for t in A.PANELS}
                 z=aggregate({t:r.min(1) for t,r in v.items()},MACROS[k])
                 assert np.all(z<=best+1.e-10)
-                which=" | ".join(A.ARMS[idx[r[0].argmin()]] for r in v.values())
+                which=" | ".join(A.ARMS[idx[r[0].argmin()]] if w>0 else "excluded"
+                                 for r,w in zip(v.values(),MACROS[k]))
                 d=dict(**meta,group=key,rule="perPanel",rival=which,**B.difference(left,z))
                 rows["envelopes"].append(d)
             if k in A.PANELS+tuple(MACROS) and key in ("matched","prior","current","all"):
@@ -348,7 +350,7 @@ def evaluate(pairs,folder,code,pin,digest,y,draws=B.DRAWS):
     sweep={}
     for pool in ("matched","prior","current","all"):
         q=[r["stable"] for r in rows["decision"] if r["group"]==pool and
-           r["encoding"]=="native" and r["panel"]!="six"]
+           r["encoding"]=="native" and r["panel"] not in ("six","withoutDEIM")]
         assert len(q)==14
         sweep[pool]=int(all(q))
     record=dict(code=code,pin=pin,packet=digest,draws=draws,

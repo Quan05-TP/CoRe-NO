@@ -37,11 +37,11 @@ def verify(folder,doc):
     seed=index(folder,"seeds","clock encoding panel rival")
     env=index(folder,"envelopes","clock encoding panel group rule")
     decisions=index(folder,"decision","clock encoding panel group rule")
-    assert len(stats)==14520 and len(cm)==len(seed)==17160 and len(env)==720
-    assert len(decisions)==192 and set(seed)==set(cm)
+    assert len(stats)==14520 and len(cm)==len(seed)==18480 and len(env)==816
+    assert len(decisions)==216 and set(seed)==set(cm)
     assert all(env[k]==v for k,v in decisions.items())
-    assert doc["counts"]==dict(risk=14520,comparisons=17160,seeds=17160,
-        envelopes=720,decision=192,units=9680,paths=22,modes=3432,regions=550,
+    assert doc["counts"]==dict(risk=14520,comparisons=18480,seeds=18480,
+        envelopes=816,decision=216,units=9680,paths=22,modes=3432,regions=550,
         calibration=110,retained=660,mechanism=132,alternative=88,raw_confidence=2354,
         adjusted_confidence=2354,alignment=572,strip=4664)
     pools=S.groups()
@@ -83,7 +83,7 @@ def verify(folder,doc):
                                        rtol=2.e-12,atol=1.e-14)
     for category in ("matched","prior","current","all"):
         rows=[int(d["stable"])for d in decisions.values()if d["encoding"]=="native"
-              and d["group"]==category and d["panel"]!="six"]
+              and d["group"]==category and d["panel"] not in ("six","withoutDEIM")]
         assert len(rows)==14 and int(all(rows))==doc["sweep"][category]
     raw=index(folder,"raw_confidence","clock panel arm")
     scores=index(folder,"calibration","clock panel estimator")
