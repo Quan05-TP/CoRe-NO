@@ -61,6 +61,12 @@ def audit(root,load=False):
             with np.load(p,allow_pickle=False)as z:
                 assert set(z.files)=={"delta"}
                 y=z["delta"]
+            # The PDEGym exporter stores one unbatched window per file.
+            # Preserve every value, order and dtype. Require the audited
+            # exact shape for these two sources only.
+            if f in ("Wave-Layer","Wave-Gauss"):
+                assert n==1 and y.shape==(6,10,10)
+                y=y[None]
             assert y.shape==(n,6,10,10)and y.dtype==np.float32 and np.isfinite(y).all()
             u=y[:,-4:,3:7,:].reshape(n,160)
             assert np.array_equal(R.core(u),y[:,-1,3:7,3:7].reshape(n,16))
