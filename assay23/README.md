@@ -1,4 +1,13 @@
-# Can a map estimated *before* a wave arrives use the measured innovation?
+# Evaluation of propagation into a permanently unmeasured region
+
+* [Question, three-step operator and risk guarantee](PATH.md)
+* [Independent data and unit counts](RESERVE.md)
+* [Prospective contest and locked estimator](LOCK.md)
+* [Replay and secondary decisions](SCORE.md)
+* [Development results and failure cases](DEVELOPMENT.md)
+* [Latest-packet ablation](PACKET.md) and [dual metric](DUAL.md)
+
+## Can a map estimated *before* a wave arrives use the measured innovation?
 
 [Implementation](transport.py) · [Tests](test_transport.py) ·
 [Development driver](historical.py)
