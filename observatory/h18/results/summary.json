@@ -1,0 +1,36 @@
+{
+  "draws": 10000,
+  "files": {
+    "ablation.csv": "ced1583dbd93a5512ebd2da76e808d37ca8ae0121024bafaa31afe8ccdc10a00",
+    "ablation.json": "99c3a238889c370c5f4befef2c461a1df25c317caac0e4f1f0106b2b3f1087b8",
+    "acquisition.csv": "87930bd623e06860040c0fe213f60a383844e7bb66068e8b44143ea5cd939425",
+    "analytic.csv": "cb3c5c913f18cd38cc038174bace867c754e95419cdfb4866ca2283d07da3fed",
+    "comparisons.csv": "37af1b725d1eda0722e29ae8313a36beb3e7b6961e22a74590cb99a1d87a7ec3",
+    "conditions.csv": "fe01c1bd3fd8374ed219ec219f18094e3df46e912305ad45e012faa09cb42039",
+    "depth.csv": "781ba52cdf5ee87420932af3b5eb35f8721866ac78e797a0f5b2947dcfb8459a",
+    "diagnostics.json": "d6c790c46bc22ae4eeb0372e97340f57d25ad0b400dd2063c1a2f1972507f3bc",
+    "lag.csv": "21251f6faafbe2d19bdd50593c510dc52ce62948a9587cb0dcff08e3166445f1",
+    "macro.csv": "abc4a424377eefaadc237a1c12985a9c8ebffeb4290bc53a0cc7441fb56f0317",
+    "neighbors.csv": "2c797b9f0745369b6c277795321284149ef434aef7c7f95a4b30f6250dccc11b",
+    "phase.csv": "490376b4529a9fb245f7a17cc57c8103fc0bbe49d1108c60e25a36b494067e87",
+    "pilot.csv": "1b379fc085e50af49847174336933aab02797ac7e9819dc9033236d6d01753f7",
+    "propagation.json": "6ff37b6bb2c8dcba28a7ddd7a92a2c5f39804d93e34405e395df4e2a5e9d4b67",
+    "rankings.csv": "7c32e91d1cb64d5d19cd49cb1b22bfe7a9ec593974d3dd718d39ef5abddc37fe",
+    "risk/both.npz": "23611de96d8b5cd88c85b646f0a9970d68b9057ab979ab30ed2177ebeb174812",
+    "risk/flow.npz": "aec87667fc94a927128830b9ca23d6a4ca45a2ea8fc5879ff44fd284b5e48200",
+    "risk/original.npz": "87a3f6b81dfb3dd1cb60fd72a4189b889ae5366ca26ba00ab95bdcc7f2cc6b6e",
+    "risk/wave.npz": "7e0c0ae486421fddd2a7eda2c8e5dbfecef326fd31c5edee9059412c50f3a7a1",
+    "scale.csv": "cd28edcbcf4ec43cc5fda3f1d01051b242f5f111f6d38a5a046580c0e78f7ca5",
+    "signal.csv": "af9d05840db53b9ac64e32ba5950bf6c4e821f27fdcd76ab03cf7645e562e0d5",
+    "tournament.json": "16c4fc73f82021010b98f0ee49b7c3e16e2b3212afaf7caa2f1e4c6591c2a8dc",
+    "training.csv": "be2e686409e161b3440212b9b90557a4a5d732e350e96a04ea5bf7ca3468e648",
+    "value.csv": "039501f93b34266603cb63e02371dcf0e0a0ae39a7d8494595776dadc364cfcd"
+  },
+  "pin": "bdfbb177a9458a41730b19cdc10f2eeb6ba788d397b84c83b5ba8df653e4bcc3",
+  "primary": "Opening.Kinetic",
+  "verdict": {
+    "both": false,
+    "exclusion": false,
+    "original": false
+  }
+}

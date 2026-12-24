@@ -1,0 +1,1175 @@
+{
+  "dev": {
+    "both_FourHybrid_18931_Dispatch.NoLaw": "41ca2cf2a23dfc64fa4eaf613eda730a2f9dd3fd497054c22fe9fbcc90918afb",
+    "both_FourHybrid_18931_Dual.Free": "004894922a40e5094c46bb3639320b1fe0c61987767204fbbffd32e3ece7de2b",
+    "both_FourHybrid_18931_Dual.Kinetic": "a2d12aec4f9cd4214b7facfd2fd4737c505857477f4c1b4c1b0a970bb82b0bdd",
+    "both_FourHybrid_18931_Dual.NoLocal": "8c614c5bc1fcc60edff624b2ff9e2ae75b7a9de995ecb5677b637291a8f2d23d",
+    "both_FourHybrid_18931_Dual.NoSite": "9ae10da01294f3ed1ae83761d5e53e9bd79fb8cdce2b19205666b7230f93012d",
+    "both_FourHybrid_18931_Dual.Transfer": "bbbd880d5225a06ff929ac6e55f3bf5804e545e55f01ece9fe8658bce415554c",
+    "both_FourHybrid_18931_Flow.Free": "9a5b77f9317e621d26dc67fa9b81eaead1737189512faa4f894b7c041a77fd11",
+    "both_FourHybrid_18931_Flow.Joint": "c69498a96c71703edabe30f2eff0eafbd4144cc6ff5d35faeb2acd12909894ac",
+    "both_FourHybrid_18931_Opening.Free": "17d83e368998eb257b156482b9236712296bd7169ab0a983a112860f39146956",
+    "both_FourHybrid_18931_Opening.Kinetic": "0216d18fd77a1af2f32bd67340f4c6d327d2f7c6b683100cf5296e1baef69142",
+    "both_FourHybrid_18931_Opening.KineticMislinked": "e2de28151da9d596513dad81001a3a2bff740dac253f016097a296e73eff2448",
+    "both_FourHybrid_18931_Opening.KineticUnpaired": "773ab5aa27635ea454107b5ce05effb85e5d792dceb3a76b939a07315afcff13",
+    "both_FourHybrid_18931_Opening.Separate": "3aa79c6dfe20cba791570839b714c8791e4624754d339833037a99852806008f",
+    "both_FourHybrid_18931_Opening.Shallow": "bfd0dce0703f8ed7e345214ce0f89952ad92b6961019507eb304a2c57da67242",
+    "both_FourHybrid_18931_Rim.Joint": "efe561131a081aa5fea18a1e244d5352ec2f3ab264faea9e29d6a1faadd406d9",
+    "both_FourHybrid_18931_Rim.Off": "41303f55fcc3578c29df0eacefead9263a2ba1f086ea3b15de27ec9803a07271",
+    "both_FourHybrid_18931_Synthesis.Uniform": "d316618782a63c657156baf291d599868fd519e95f33ee0a2b4c04997a5aa3b4",
+    "both_FourHybrid_18931_Transfer.Joint": "d224584efeed75e7dd4d4f37e7968022c5cc242d58a827fcab3a55eb0e503b13",
+    "both_FourHybrid_18931_Transfer.Untied": "e9cd52ce267ef5ec4ec64ef3afee30074f3cbf6e7211d9ace4bf05964f0bdafb",
+    "both_FourHybrid_18932_Dispatch.NoLaw": "73ae0b58331de3bf186eecff195cc4e4dca4ac535d6889fbedafca89995288f5",
+    "both_FourHybrid_18932_Dual.Free": "b767bca3f4f31c0f0c044739a2375ecb74953468aece6bb951e845b20221ceeb",
+    "both_FourHybrid_18932_Dual.Kinetic": "fa0b33776fe0864d148e74ca4bed3c32239570bf8994c431297ade04ce83c794",
+    "both_FourHybrid_18932_Dual.NoLocal": "641d9424bc2ccd9e5e05dcbcd4097b76a95c98f4be951d111da17ba95e031eaa",
+    "both_FourHybrid_18932_Dual.NoSite": "fa50574156a91e5bff945c50e3cae452d70691e4834d61ed708ddf84dc661369",
+    "both_FourHybrid_18932_Dual.Transfer": "fd32db96fa2e012c5673606c95a18ca856df81da642450d5a0414294cf0088c2",
+    "both_FourHybrid_18932_Flow.Free": "b78f0921ae8338850da9699ba07c1fa04d774896090ad8ae5ed8c57f25e772d2",
+    "both_FourHybrid_18932_Flow.Joint": "38bef8022bdccd70726845da701c771eafe5f01b668c16c50075856a11122f1b",
+    "both_FourHybrid_18932_Opening.Free": "04783f41c0b8f1fd3435afe8374c003ab2f00bce25d0a4d2ebdba8edb2191f6e",
+    "both_FourHybrid_18932_Opening.Kinetic": "624f7604f2059c7b8940e77118c365b26c6b9d19e1adb16331fc8f809ddf7fef",
+    "both_FourHybrid_18932_Opening.KineticMislinked": "60a3a18dfd0c03151bef2b578fe5153b1ae9f9d755205e24ab5e5493035813dd",
+    "both_FourHybrid_18932_Opening.KineticUnpaired": "696e8ad05681ecc525ba11b3e921dd410ba2a34bdad43b2cd45eeb4917ea58e6",
+    "both_FourHybrid_18932_Opening.Separate": "1d404cdd84d032a52bca8590ce24a4bfbc5a95f6a885c09dc0cf245e5643f470",
+    "both_FourHybrid_18932_Opening.Shallow": "02fe5c1e2e45b1ce5597367b0bad3cd95ede71f8b4e6e5f32779b7c208b8cd1b",
+    "both_FourHybrid_18932_Rim.Joint": "c28ba52bc4b3733d11b284de027a5d34ec2595fd118e311f3436e10eaa94a38b",
+    "both_FourHybrid_18932_Rim.Off": "1e7d8df82c7a2440dd0630843990341385b85ee42dfdbb9a4f504af24edbd20a",
+    "both_FourHybrid_18932_Synthesis.Uniform": "b27202a14118e729ad08346653faea489f6be5ba595fd8035bec24bfa98b01a7",
+    "both_FourHybrid_18932_Transfer.Joint": "733b9bfd9867d8dfd8c5052f2a68b3d5a55efb23712255ea7cc04fbac3f5aa06",
+    "both_FourHybrid_18932_Transfer.Untied": "21b7dd98be18f763a82545cae135b36de639db57963b225c5476bbdc976d351f",
+    "both_FourHybrid_18933_Dispatch.NoLaw": "33068a2b0d2a2a79d4f1721b3ebae755f7c3c8bd96091db1c5e202a92263e73c",
+    "both_FourHybrid_18933_Dual.Free": "ed8cc91acfc42d62f8131fba50696e0f026d1f7dd5bc1714ba5a0911fa85b1f9",
+    "both_FourHybrid_18933_Dual.Kinetic": "9eadec1b5df551d971163bb9c2a001bd7f3fb9ba3018cb9e8e722ea279779c0d",
+    "both_FourHybrid_18933_Dual.NoLocal": "069ffba22753e475a0c84c61cfd4b3a43c9a1db9b2c4e1ae1cab28dc40a047a0",
+    "both_FourHybrid_18933_Dual.NoSite": "117c3ec15e1fb90c7621fe14501cdc7330d50674c114b5ed92ef43b127a664e1",
+    "both_FourHybrid_18933_Dual.Transfer": "4b25ac71cd1ff3d05bc729c1ad4f3d8af0f84160db81690274b9899d4af3deef",
+    "both_FourHybrid_18933_Flow.Free": "c6561844eefadeec41fce144ee8a1a65d547278532e04e8a6bf6aa57421d21ff",
+    "both_FourHybrid_18933_Flow.Joint": "60fd876b1fd40cbb9bbd5a4822206ffb14fd4ad86f5e7bf57c6b0ec821129b67",
+    "both_FourHybrid_18933_Opening.Free": "9638ef54ac41c4f77cf8b344ce71d9bed1e7de5979c7540e82a8ad712cad93d3",
+    "both_FourHybrid_18933_Opening.Kinetic": "8c28a141d856c59fa879d7eae9d33abd276928d7931bc023b019ecc53e21da48",
+    "both_FourHybrid_18933_Opening.KineticMislinked": "03991ea7a4bd0a2693dc5e71e1f69c56d4f1c1f2485beec51f26121c4a4c2315",
+    "both_FourHybrid_18933_Opening.KineticUnpaired": "0cacb49c5d966cfb2bb52a2b89894b122cef3cce9385365304c8eeb8ad5f5c22",
+    "both_FourHybrid_18933_Opening.Separate": "ba5add18aea4724cc681627fdc00b3dcbd5f8f46950160a8eaffa6b3433192a5",
+    "both_FourHybrid_18933_Opening.Shallow": "cd79be194495f772cc7139e50fc1fc9dedfbcfdc8c854ed670baa05c4fcef474",
+    "both_FourHybrid_18933_Rim.Joint": "1e7e99658dcb568315236d8ac6dbb65b8356fa89bd366b35b590161280121fba",
+    "both_FourHybrid_18933_Rim.Off": "90f9e92c8ece98ce10a32400463443683977cd612a50f3a799bc046a89113700",
+    "both_FourHybrid_18933_Synthesis.Uniform": "dc2f56f61b7eeb1551c2e4e0fe5ec7b57844fc0c078268b4fa90c12dba3fa520",
+    "both_FourHybrid_18933_Transfer.Joint": "c44a1e95e12ad3ea28530118990d7838c0cd6ea3bba3a0df98122f5fa90c7968",
+    "both_FourHybrid_18933_Transfer.Untied": "b40ca5ad99522fd9d479bdb274feb9aa8e23db8ac57dc0dc5ecdadc052bbb860",
+    "both_FourHybrid_18934_Dispatch.NoLaw": "7a11197be501258840a51c77b8daeca9d168dc1923773dabc29263fc43576928",
+    "both_FourHybrid_18934_Dual.Free": "2706bf47c83d10b03ec013846c6e4cdead1a3c7841b670e8304902a8df922fd3",
+    "both_FourHybrid_18934_Dual.Kinetic": "3e8ccea01848e3eff26ca7d6801eae48268b55d3ca53c2482bb7702dda6eca4d",
+    "both_FourHybrid_18934_Dual.NoLocal": "d67baad217071545e96b29ec06116f53b731fdee1b14057a9e1ac6557e0f257d",
+    "both_FourHybrid_18934_Dual.NoSite": "a5373121ccba6d66458a65cafa2010a75f93600712425a082dbcef130d6a3f24",
+    "both_FourHybrid_18934_Dual.Transfer": "847aaa9fc6816a64b133e69c74af4871ff97d261cd4f576e4bb9f0d7ad8e3fbd",
+    "both_FourHybrid_18934_Flow.Free": "8b67a0984de85460c1a4b5ba0bc4fa3e1fad25fb4842e15cca3b18cefeaf0e40",
+    "both_FourHybrid_18934_Flow.Joint": "89a99ae690364ecb5cf619e7518db6075f1c430252ea7af56804eb08c598cbd1",
+    "both_FourHybrid_18934_Opening.Free": "2361016407806221dc186b487880ab6be6cc9c9d0c687f6495ac6699aa6bc512",
+    "both_FourHybrid_18934_Opening.Kinetic": "3d40b9661ccd3eb8095d4de9c6c61d875411406f4f34dbb0c07bfab94fd2f816",
+    "both_FourHybrid_18934_Opening.KineticMislinked": "74c829e8dd0a91d4e522d81cdf64a92f65fdf6ebfb61c71954081aa94d78e1c9",
+    "both_FourHybrid_18934_Opening.KineticUnpaired": "6840f26b1e4f1c462cd943dc7d95000050d671504ef16cc1f68012a30ecf55cc",
+    "both_FourHybrid_18934_Opening.Separate": "983215437011d009043b5d690c76b750b0710357d3340c8dbcc63adc73cb33ff",
+    "both_FourHybrid_18934_Opening.Shallow": "8c42b4ca7081f85fa2f1b6470de7b8c29baf195acaddeccb2b4fd676821ec8dd",
+    "both_FourHybrid_18934_Rim.Joint": "599e8876d53911e301bd8a389cf002a09ef5a008c2e1965f6c344af4a227447c",
+    "both_FourHybrid_18934_Rim.Off": "2b98a25a22583db655e83c98ae5a509a322fe23423b728cf65fc4328dd2534da",
+    "both_FourHybrid_18934_Synthesis.Uniform": "99d61d72ca46bf2141e6286ac52f73561b892b10508c199ce55d41fdaf5a42ce",
+    "both_FourHybrid_18934_Transfer.Joint": "7de74e67a3a32639f70615cde6fb22b3e9425af4628bdad2f5110ecac6693d3b",
+    "both_FourHybrid_18934_Transfer.Untied": "7eb8dce89c9fa63fd00b76e6d96c785d7ccb464608fbbda3bf9af2d5b1a5176d",
+    "both_Thermal1Now_18931_Dispatch.NoLaw": "77d9262be739eee5b4da76ca1bcfa6e3411b1c14ccec002b7e125582915b072f",
+    "both_Thermal1Now_18931_Dual.Free": "a3c3ce84e0a08675ddb1274b1dc6376be8b4df1103e0678b7cf1ee900da822ea",
+    "both_Thermal1Now_18931_Dual.Kinetic": "44534fc0e930346b9cd08aa5ada3f2fae6d96b4c5211bd45b99d8b25c096a44f",
+    "both_Thermal1Now_18931_Dual.NoLocal": "38da08e3499124a950db87adc7d365183c8b36634d577bea12708e0b149349b8",
+    "both_Thermal1Now_18931_Dual.NoSite": "a02ffba8e99790d382d2eeed167722cc64c3ff60935d42b90b72bb5984cdce24",
+    "both_Thermal1Now_18931_Dual.Transfer": "ab90eb062b1ce86e0386a2f7b355d006e6c2f342cb7a316f8d26d1b20b004d75",
+    "both_Thermal1Now_18931_Flow.Free": "1e4b9c2626e96af211a7bc8e4fbe39431a8a6594e8fa066d99b70f042fbb4644",
+    "both_Thermal1Now_18931_Flow.Joint": "b772c3bf3c306c0c1a739b4347f4c588c5ff8ed2cb9239661f23ea23f92f3805",
+    "both_Thermal1Now_18931_Opening.Free": "285675a509859df35c3874ca638ca6dceb13d6f5676ce53b21baad1d3e7b45f8",
+    "both_Thermal1Now_18931_Opening.Kinetic": "22b1d66828f5d62b7937f886b3dc1fbe3e1aecfd5195d5e44d7f4da7d62d916f",
+    "both_Thermal1Now_18931_Opening.KineticMislinked": "1bbeaa1ba8866817b387b822f15119afc9a107c3bec1cb5e97dfff74ab4b09c2",
+    "both_Thermal1Now_18931_Opening.KineticUnpaired": "152b2a847376272b856b1f1f62ef74790b118b5751b3ed50b4c4df2521bbdf50",
+    "both_Thermal1Now_18931_Opening.Separate": "8cbbdaf666c5602efe085db3abf792bc54b7366cedca71f67bb101dd340637d7",
+    "both_Thermal1Now_18931_Opening.Shallow": "5f3399a54445534d5543c36f933fa22857915b8c724052c6852e929904000750",
+    "both_Thermal1Now_18931_Rim.Joint": "f410d1fd12220cfbf6dbd20d71bdb020a7c8f55276113277bf1c035dea9aac99",
+    "both_Thermal1Now_18931_Rim.Off": "e57dc98cad4504778952df0a9408688e94bd3df13908631cdb57c6144d58120b",
+    "both_Thermal1Now_18931_Synthesis.Uniform": "b7a22acd34d683bd68d319708e46579dd432f5101203bfefb1ce6ddf7bff2aa2",
+    "both_Thermal1Now_18931_Transfer.Joint": "22f315a478347247c8dd884a936ad023cc13188a5564bbafff776301bed75a73",
+    "both_Thermal1Now_18931_Transfer.Untied": "fada1705c9b45b65eaf54ff9ba51f74937c81e871c57cf6dcb71f7ef71d624b9",
+    "both_Thermal1Now_18932_Dispatch.NoLaw": "460732e7e2c163d96f721fc298f8115d582b613a9193c16a4673ec13ee1a2d75",
+    "both_Thermal1Now_18932_Dual.Free": "ad584f54c07142800d9221dd58ded63aa48e8eadd41395af903f1c57aae3a381",
+    "both_Thermal1Now_18932_Dual.Kinetic": "4da5450db9ef9d14716294696a844e2edeb7cf2b6e2c02788395e5ac0989a426",
+    "both_Thermal1Now_18932_Dual.NoLocal": "d52cd89cc8b42f9c8c245345a53972f07bd728ac7a04419d28ed5eedc5e100fa",
+    "both_Thermal1Now_18932_Dual.NoSite": "24121b08c6fa26a01ba42d214009c2c2e95ed0995aa1b3f6b5eb927ce486e1ea",
+    "both_Thermal1Now_18932_Dual.Transfer": "0504be68b081c90411128e07c29eb2e745b3e56c35158820c3bc76ae1f10b87e",
+    "both_Thermal1Now_18932_Flow.Free": "9d4736b1def9949480f4b9414d15a5c0d9c22c7d14a69c96f8822b230b63809a",
+    "both_Thermal1Now_18932_Flow.Joint": "5b2b1815b5c86a0a4fa9ff54cb9411cad1a665fc479e7cd64b8f5ac753c54b55",
+    "both_Thermal1Now_18932_Opening.Free": "bd34792b23dfe45d246ab5c8a4c44409af9ffd2e671d550e65865d505ebc50ea",
+    "both_Thermal1Now_18932_Opening.Kinetic": "92cb79f8c031d99df0cfd6fe014dbbe5b487d898c505b437a7fb9a4e1afb7b9a",
+    "both_Thermal1Now_18932_Opening.KineticMislinked": "8b03c6e9285e4356f62bc118ada36eab08430ecfbb0406213718a00404623b0c",
+    "both_Thermal1Now_18932_Opening.KineticUnpaired": "3228531d03481615e996c9b1dc9706654fbde571dda337c5307427af895babff",
+    "both_Thermal1Now_18932_Opening.Separate": "2d9301cd6b7dc628f4b631277c41d22b02bbf5beced536b02450add962e7717b",
+    "both_Thermal1Now_18932_Opening.Shallow": "e70495bbb5b3994caf4a777001459c3224f70e6e96e418525e55e635b3e0dbd5",
+    "both_Thermal1Now_18932_Rim.Joint": "dfbd685767b1efcc31bd1528461967ae2bcda5ce9c36d1c558dcfcc60c0b0e3b",
+    "both_Thermal1Now_18932_Rim.Off": "0b973c64f203c12fa58fb25005d97339da9c882ca8a95bc39db78620cd43cb2f",
+    "both_Thermal1Now_18932_Synthesis.Uniform": "f68fdfc36ab95700dcf83be9d9993558c02aebedc7eeed07de219cfd472573e6",
+    "both_Thermal1Now_18932_Transfer.Joint": "bf21e29b7fbaedc629b662804aa98058cef8569838b0dc7ede5a564fc882b513",
+    "both_Thermal1Now_18932_Transfer.Untied": "4104727082440cdfac865d386291807ad3d43065a24f7b7fbc8c98f24a111af6",
+    "both_Thermal1Now_18933_Dispatch.NoLaw": "71913dcbcdec4706518aef0526f5f22eefbe074e0ee62b7d137f9ad7bc934bd2",
+    "both_Thermal1Now_18933_Dual.Free": "f99d6f0324c4f5456736b96534e2293fc75f6898a876c08855c51428b6ea063d",
+    "both_Thermal1Now_18933_Dual.Kinetic": "3767fe306bd8fc85f5a6912828c3096998f207bc9dfea78270c13d69b5bcd4be",
+    "both_Thermal1Now_18933_Dual.NoLocal": "cc2d7a9c525feb9e90eae62ca9e403ef0a9b0d9454f2e35210ac6b05e27404f2",
+    "both_Thermal1Now_18933_Dual.NoSite": "546b730d6ff058c085a1b7093c5c1d951d454e67bc9774da380e8631461dbb3e",
+    "both_Thermal1Now_18933_Dual.Transfer": "ec7d8ea7a6df4f672fd7d68e0c9bc42afe214cb8e92da27e3e58fe10b62bab10",
+    "both_Thermal1Now_18933_Flow.Free": "c492ba566a27615e165aabb26f0dbdb123694182b8eea3ee8e1d876de0b339f5",
+    "both_Thermal1Now_18933_Flow.Joint": "a214d499f76094b6bf80bca1fa74f731a47f1fd989de843149c43e870ea9fe2b",
+    "both_Thermal1Now_18933_Opening.Free": "a816dbf7bfb3a3624df9c465959868c300c141833db5e3304da99377bd9245af",
+    "both_Thermal1Now_18933_Opening.Kinetic": "0a081eaa718d857d44155cf03663beb4fc5463f085eebd8f0c338872a5815cce",
+    "both_Thermal1Now_18933_Opening.KineticMislinked": "1de420260bb6a48384b43c32e69a7350947ac5c2886103b1ffead1e0b8d7c581",
+    "both_Thermal1Now_18933_Opening.KineticUnpaired": "3d5f8a0bf2da1d09b7920d5f83b3c75a1b5171ca1c95810fdb217bcc0ff15155",
+    "both_Thermal1Now_18933_Opening.Separate": "4a429905311e4374e8a7e327be66c560e850322620db50a2c98d6a42ce3b7278",
+    "both_Thermal1Now_18933_Opening.Shallow": "4d46634b0f67154f81537c15717993274f934f569b730a49a86f8f121ae26579",
+    "both_Thermal1Now_18933_Rim.Joint": "9457879fb0dcd2df3ba8c17301b0086ea62e0a39a4f6b820cc738f1df8847aa3",
+    "both_Thermal1Now_18933_Rim.Off": "504ed81c471ce233ded2e91c35cee9b02635f6f4b62daae6842cf290f5114db4",
+    "both_Thermal1Now_18933_Synthesis.Uniform": "08ca08474614fda6dc96ac659c50d61c30234fbb0d151b531182af2b45dd3b93",
+    "both_Thermal1Now_18933_Transfer.Joint": "24c6d785292c378cf5230eeddc3620d9196711e3a74288d234d2a255a318d276",
+    "both_Thermal1Now_18933_Transfer.Untied": "b1745ff59a0a43d8aadfaf07fbf5011542094f60f1d9775ad4b965ca606f558e",
+    "both_Thermal1Now_18934_Dispatch.NoLaw": "5ea6dc5d694f23004c44d90d4fd2bf4af1dccccbf21e8777a20b74be20a685b6",
+    "both_Thermal1Now_18934_Dual.Free": "a01c6908c35be9ee407e291d7793abdc0dd3c7d8946e4201cfc592b6d8d1984e",
+    "both_Thermal1Now_18934_Dual.Kinetic": "7ea740bd39d684af68e4033402e5735f623ca6c233c0c57a90c464ca33d9d390",
+    "both_Thermal1Now_18934_Dual.NoLocal": "4e7163669820e0a17b8f35cd1a8ccf0a5f27f700e8fe8121cff3610168e9ff8c",
+    "both_Thermal1Now_18934_Dual.NoSite": "0d7ffdc118789387d4e0ee9e8f9a4e249229c7c1b141817c3755b857dfb88298",
+    "both_Thermal1Now_18934_Dual.Transfer": "8f5b4554f09526286d7227a889d9fc2184df6e67f78ad9b41951c3b4235b16e7",
+    "both_Thermal1Now_18934_Flow.Free": "36fec1a0eee3eb15cae6b8a9901a4b5734f17601035792ab7beabfdd3dcb19f9",
+    "both_Thermal1Now_18934_Flow.Joint": "b62cffb9c1447c3af48baca13730b1b7eac486b72038ee4fd2ed0325e0f6f8b4",
+    "both_Thermal1Now_18934_Opening.Free": "a51ec4f74eecd6d2e952ff4dc3293ef6a8ed727ce0ba86f5997d7a5d831b47ea",
+    "both_Thermal1Now_18934_Opening.Kinetic": "e8373789241dc3454e5080e2ac08a842a76fed5165dec3d57e6d6635a92390bf",
+    "both_Thermal1Now_18934_Opening.KineticMislinked": "b7e44dc664b320cbeb0838778e0a8a9de2dcd9d458efff3ad93c519f24e1bfe6",
+    "both_Thermal1Now_18934_Opening.KineticUnpaired": "2e234d9b7071dac14546750d375abb50de37f48f73eca54b413317a3c2eb839a",
+    "both_Thermal1Now_18934_Opening.Separate": "2689fdeffc37b7a80e9a079bd6b0e5f4952bac7a219128f49b8fd311580a4697",
+    "both_Thermal1Now_18934_Opening.Shallow": "f744718fd1a6694eddef564ce0f04e3717a540bb1bfd8305f56c9f70b75a2132",
+    "both_Thermal1Now_18934_Rim.Joint": "9ec7e7bdd7ad85aff1637153225658ba68c41b1c8782eefb3cd704bc4056268e",
+    "both_Thermal1Now_18934_Rim.Off": "46baecda7cc4b442c64103fd9a347f30ee81012cc56d01d857abbf4963c9f86a",
+    "both_Thermal1Now_18934_Synthesis.Uniform": "f8b9acc2f32a5b039f5526b29c9d083cd69211aa71a2c12b605e76673c8925b4",
+    "both_Thermal1Now_18934_Transfer.Joint": "fe82f282f17e3f7c695f1ab667121d73214f727acbab206976481064de03cef9",
+    "both_Thermal1Now_18934_Transfer.Untied": "0bbee1e7ef79cddb98454e35d64dc1ad225feca9bc0cda8a3fc313e1df49e178"
+  },
+  "eligible": [
+    "Opening.Kinetic",
+    "Rim.Joint",
+    "Transfer.Joint",
+    "Dual.Transfer"
+  ],
+  "input": "3fa87c5dc115bf7b40a0a3051116ae4f978109555b55c59d9301a1d4b151f3d8",
+  "primary": "Opening.Kinetic",
+  "records": {
+    "Dispatch.NoLaw": {
+      "by_seed": [
+        {
+          "chambers": 5.814749002456665,
+          "criterion": 9.79527710356744,
+          "flow": 17.222770970485804,
+          "pressure": 6.488627919743835,
+          "seed": 0,
+          "slices": 17.552465200424194,
+          "thermal": 17.002974817193547,
+          "wave": 6.219076352828967
+        },
+        {
+          "chambers": 5.398738384246826,
+          "criterion": 9.147604383626103,
+          "flow": 16.194331126631674,
+          "pressure": 5.992067663516458,
+          "seed": 1,
+          "slices": 16.932010650634766,
+          "thermal": 15.70254477729628,
+          "wave": 5.754735951808605
+        },
+        {
+          "chambers": 5.675458908081055,
+          "criterion": 9.69903687413674,
+          "flow": 17.263593043939306,
+          "pressure": 6.311099332529827,
+          "seed": 2,
+          "slices": 17.406725883483887,
+          "thermal": 17.168171150909586,
+          "wave": 6.056843162750318
+        },
+        {
+          "chambers": 5.350238084793091,
+          "criterion": 9.33201831254554,
+          "flow": 16.177987056694775,
+          "pressure": 6.492859842532354,
+          "seed": 3,
+          "slices": 16.929244995117188,
+          "thermal": 15.677148431079836,
+          "wave": 6.035811139436649
+        }
+      ],
+      "mean": {
+        "chambers": 5.559796094894409,
+        "criterion": 9.493484168468957,
+        "flow": 16.71467054943789,
+        "pressure": 6.321163689580619,
+        "slices": 17.20511168241501,
+        "thermal": 16.387709794119814,
+        "wave": 6.016616651706135
+      }
+    },
+    "Dual.Free": {
+      "by_seed": [
+        {
+          "chambers": 5.696690082550049,
+          "criterion": 9.473528289626266,
+          "flow": 16.792689978389397,
+          "pressure": 6.118019072496787,
+          "seed": 0,
+          "slices": 17.9027259349823,
+          "thermal": 16.052666007327463,
+          "wave": 5.949487476518091
+        },
+        {
+          "chambers": 5.754208564758301,
+          "criterion": 9.417896334967153,
+          "flow": 16.182095308841976,
+          "pressure": 6.4322939434784425,
+          "seed": 1,
+          "slices": 17.584633827209473,
+          "thermal": 15.247069629930314,
+          "wave": 6.161059791990386
+        },
+        {
+          "chambers": 6.001424789428711,
+          "criterion": 9.770427886771982,
+          "flow": 16.29171994738681,
+          "pressure": 7.049961014137081,
+          "seed": 2,
+          "slices": 17.856669425964355,
+          "thermal": 15.24842029500178,
+          "wave": 6.630546524253733
+        },
+        {
+          "chambers": 5.708611011505127,
+          "criterion": 9.77965094369139,
+          "flow": 17.288472973200946,
+          "pressure": 6.468079640233822,
+          "seed": 3,
+          "slices": 17.7984356880188,
+          "thermal": 16.94849782998904,
+          "wave": 6.164292188742344
+        }
+      ],
+      "mean": {
+        "chambers": 5.790233612060547,
+        "criterion": 9.610375863764197,
+        "flow": 16.63874455195478,
+        "pressure": 6.517088417586533,
+        "slices": 17.78561621904373,
+        "thermal": 15.87416344056215,
+        "wave": 6.226346495376138
+      }
+    },
+    "Dual.Kinetic": {
+      "by_seed": [
+        {
+          "chambers": 5.015212297439575,
+          "criterion": 8.871163101950287,
+          "flow": 15.773119504964923,
+          "pressure": 5.903189981550621,
+          "seed": 0,
+          "slices": 16.935932636260986,
+          "thermal": 14.997910750767547,
+          "wave": 5.547998907906202
+        },
+        {
+          "chambers": 5.157124996185303,
+          "criterion": 9.295976899876102,
+          "flow": 16.859358197736846,
+          "pressure": 5.985831448497765,
+          "seed": 1,
+          "slices": 17.32008457183838,
+          "thermal": 16.55220728166916,
+          "wave": 5.65434886757278
+        },
+        {
+          "chambers": 5.096876621246338,
+          "criterion": 9.0945986685885,
+          "flow": 16.228036091203943,
+          "pressure": 6.035383336322731,
+          "seed": 2,
+          "slices": 17.11859703063965,
+          "thermal": 15.634328798246807,
+          "wave": 5.659980650292173
+        },
+        {
+          "chambers": 5.216014385223389,
+          "criterion": 9.504322519968976,
+          "flow": 16.844462034415994,
+          "pressure": 6.472959196971513,
+          "seed": 3,
+          "slices": 17.089682817459106,
+          "thermal": 16.680981512387252,
+          "wave": 5.970181272272264
+        }
+      ],
+      "mean": {
+        "chambers": 5.121307075023651,
+        "criterion": 9.191515297595966,
+        "flow": 16.426243957080427,
+        "pressure": 6.099340990835658,
+        "slices": 17.11607426404953,
+        "thermal": 15.96635708576769,
+        "wave": 5.708127424510855
+      }
+    },
+    "Dual.NoLocal": {
+      "by_seed": [
+        {
+          "chambers": 5.142629146575928,
+          "criterion": 9.06684256967353,
+          "flow": 16.57834047005189,
+          "pressure": 5.655239623039914,
+          "seed": 0,
+          "slices": 16.941934823989868,
+          "thermal": 16.335944234093244,
+          "wave": 5.450195432454319
+        },
+        {
+          "chambers": 5.157738924026489,
+          "criterion": 9.155518846514607,
+          "flow": 16.672932598642916,
+          "pressure": 5.788212944366685,
+          "seed": 1,
+          "slices": 16.966795921325684,
+          "thermal": 16.477023716854404,
+          "wave": 5.536023336230606
+        },
+        {
+          "chambers": 5.12319803237915,
+          "criterion": 9.013783841506344,
+          "flow": 16.056311609481817,
+          "pressure": 5.956096542425637,
+          "seed": 2,
+          "slices": 16.562795639038086,
+          "thermal": 15.71865558977764,
+          "wave": 5.622937138407043
+        },
+        {
+          "chambers": 5.066508054733276,
+          "criterion": 9.109008969093338,
+          "flow": 16.525673941660266,
+          "pressure": 5.85236484759449,
+          "seed": 3,
+          "slices": 16.935211420059204,
+          "thermal": 16.252648956060977,
+          "wave": 5.538022130450004
+        }
+      ],
+      "mean": {
+        "chambers": 5.122518539428711,
+        "criterion": 9.086288556696955,
+        "flow": 16.458314654959224,
+        "pressure": 5.812978489356682,
+        "slices": 16.85168445110321,
+        "thermal": 16.196068124196568,
+        "wave": 5.5367945093854924
+      }
+    },
+    "Dual.NoSite": {
+      "by_seed": [
+        {
+          "chambers": 5.3682684898376465,
+          "criterion": 9.264733433846907,
+          "flow": 16.180923901334445,
+          "pressure": 6.312347342363078,
+          "seed": 0,
+          "slices": 17.18018651008606,
+          "thermal": 15.51474882883337,
+          "wave": 5.9347158013529056
+        },
+        {
+          "chambers": 5.354183912277222,
+          "criterion": 9.519818088318386,
+          "flow": 17.27092795236347,
+          "pressure": 6.076881104902246,
+          "seed": 1,
+          "slices": 17.372244596481323,
+          "thermal": 17.203383522951565,
+          "wave": 5.787802227852236
+        },
+        {
+          "chambers": 5.157214403152466,
+          "criterion": 9.222458697510453,
+          "flow": 16.569684230826475,
+          "pressure": 6.036699836149832,
+          "seed": 2,
+          "slices": 17.019373178482056,
+          "thermal": 16.269891599056084,
+          "wave": 5.684905662950885
+        },
+        {
+          "chambers": 5.126345157623291,
+          "criterion": 9.394293337335846,
+          "flow": 16.82934517246433,
+          "pressure": 6.273192503028764,
+          "seed": 3,
+          "slices": 16.63494110107422,
+          "thermal": 16.9589478867244,
+          "wave": 5.814453564866575
+        }
+      ],
+      "mean": {
+        "chambers": 5.251502990722656,
+        "criterion": 9.350325889252899,
+        "flow": 16.71272031424718,
+        "pressure": 6.17478019661098,
+        "slices": 17.051686346530914,
+        "thermal": 16.486742959391357,
+        "wave": 5.80546931425565
+      }
+    },
+    "Dual.Transfer": {
+      "by_seed": [
+        {
+          "chambers": 5.204188823699951,
+          "criterion": 9.122507959064935,
+          "flow": 16.19006071416238,
+          "pressure": 6.063227764353518,
+          "seed": 0,
+          "slices": 16.67267084121704,
+          "thermal": 15.868320629459276,
+          "wave": 5.719612188092091
+        },
+        {
+          "chambers": 5.2719056606292725,
+          "criterion": 9.114282672775763,
+          "flow": 16.5883732842358,
+          "pressure": 5.678140313652406,
+          "seed": 1,
+          "slices": 16.48458242416382,
+          "thermal": 16.657567190950456,
+          "wave": 5.5156464524431525
+        },
+        {
+          "chambers": 5.091887712478638,
+          "criterion": 9.024147758658698,
+          "flow": 16.211530969887555,
+          "pressure": 5.8780012619160695,
+          "seed": 2,
+          "slices": 16.899019479751587,
+          "thermal": 15.753205296644872,
+          "wave": 5.563555842141097
+        },
+        {
+          "chambers": 4.870903491973877,
+          "criterion": 8.999611294793825,
+          "flow": 16.759997244040246,
+          "pressure": 5.524612957155058,
+          "seed": 3,
+          "slices": 16.572147607803345,
+          "thermal": 16.885230334864847,
+          "wave": 5.263129171082586
+        }
+      ],
+      "mean": {
+        "chambers": 5.109721422195435,
+        "criterion": 9.065137421323305,
+        "flow": 16.437490553081496,
+        "pressure": 5.785995574269262,
+        "slices": 16.657105088233948,
+        "thermal": 16.291080862979864,
+        "wave": 5.515485913439732
+      }
+    },
+    "Flow.Free": {
+      "by_seed": [
+        {
+          "chambers": 6.027168035507202,
+          "criterion": 9.77794771429219,
+          "flow": 16.289575378434918,
+          "pressure": 7.05308727583678,
+          "seed": 0,
+          "slices": 17.112213373184204,
+          "thermal": 15.741150048602064,
+          "wave": 6.6427195797049485
+        },
+        {
+          "chambers": 6.0185253620147705,
+          "criterion": 9.94566246436301,
+          "flow": 17.372548076126762,
+          "pressure": 6.603907387352656,
+          "seed": 1,
+          "slices": 17.360001802444458,
+          "thermal": 17.38091225858163,
+          "wave": 6.369754577217502
+        },
+        {
+          "chambers": 5.75181245803833,
+          "criterion": 9.753760900477157,
+          "flow": 16.997438178041925,
+          "pressure": 6.608899083810326,
+          "seed": 2,
+          "slices": 17.071938514709473,
+          "thermal": 16.94777128693023,
+          "wave": 6.266064433501527
+        },
+        {
+          "chambers": 5.784094333648682,
+          "criterion": 9.688284622805373,
+          "flow": 16.734558958205497,
+          "pressure": 6.63666047235418,
+          "seed": 3,
+          "slices": 17.383038997650146,
+          "thermal": 16.302238931909063,
+          "wave": 6.295634016871981
+        }
+      ],
+      "mean": {
+        "chambers": 5.895400047302246,
+        "criterion": 9.791413925484433,
+        "flow": 16.848530147702277,
+        "pressure": 6.725638554838485,
+        "slices": 17.23179817199707,
+        "thermal": 16.593018131505747,
+        "wave": 6.393543151823989
+      }
+    },
+    "Flow.Joint": {
+      "by_seed": [
+        {
+          "chambers": 5.575793981552124,
+          "criterion": 9.048138474069479,
+          "flow": 15.615908030449956,
+          "pressure": 6.092602442355973,
+          "seed": 0,
+          "slices": 16.718721389770508,
+          "thermal": 14.880699124236257,
+          "wave": 5.885879058034433
+        },
+        {
+          "chambers": 5.754101276397705,
+          "criterion": 9.281098544803966,
+          "flow": 15.996933858570392,
+          "pressure": 6.243179496644957,
+          "seed": 1,
+          "slices": 16.319680213928223,
+          "thermal": 15.781769621665171,
+          "wave": 6.047548208546056
+        },
+        {
+          "chambers": 5.88449239730835,
+          "criterion": 9.472549055138753,
+          "flow": 15.851975482883358,
+          "pressure": 6.745294014638041,
+          "seed": 2,
+          "slices": 16.41450524330139,
+          "thermal": 15.47695564260467,
+          "wave": 6.400973367706165
+        },
+        {
+          "chambers": 5.4541707038879395,
+          "criterion": 9.23134470938683,
+          "flow": 16.177765971512557,
+          "pressure": 6.175172045914831,
+          "seed": 3,
+          "slices": 16.39763116836548,
+          "thermal": 16.03118917361061,
+          "wave": 5.886771509104074
+        }
+      ],
+      "mean": {
+        "chambers": 5.6671395897865295,
+        "criterion": 9.258282695849756,
+        "flow": 15.910645835854066,
+        "pressure": 6.314061999888451,
+        "slices": 16.4626345038414,
+        "thermal": 15.542653390529178,
+        "wave": 6.055293035847681
+      }
+    },
+    "Opening.Free": {
+      "by_seed": [
+        {
+          "chambers": 5.725008249282837,
+          "criterion": 9.763197228202309,
+          "flow": 16.806816911522645,
+          "pressure": 6.8030358139532945,
+          "seed": 0,
+          "slices": 17.740070819854736,
+          "thermal": 16.18464763930125,
+          "wave": 6.371824788085111
+        },
+        {
+          "chambers": 5.494660139083862,
+          "criterion": 9.592624388878221,
+          "flow": 17.063005939733145,
+          "pressure": 6.3298499281785325,
+          "seed": 1,
+          "slices": 17.766690254211426,
+          "thermal": 16.593883063414292,
+          "wave": 5.995774012540664
+        },
+        {
+          "chambers": 5.4522693157196045,
+          "criterion": 9.739472644847787,
+          "flow": 17.469085137003134,
+          "pressure": 6.394832740932036,
+          "seed": 2,
+          "slices": 17.30840802192688,
+          "thermal": 17.57620321372064,
+          "wave": 6.017807370847063
+        },
+        {
+          "chambers": 5.583935976028442,
+          "criterion": 9.724267473619786,
+          "flow": 17.433616376578154,
+          "pressure": 6.297973920257298,
+          "seed": 3,
+          "slices": 17.84990429878235,
+          "thermal": 17.156091095108692,
+          "wave": 6.012358742565755
+        }
+      ],
+      "mean": {
+        "chambers": 5.5639684200286865,
+        "criterion": 9.704890433887027,
+        "flow": 17.19313109120927,
+        "pressure": 6.45642310083029,
+        "slices": 17.666268348693848,
+        "thermal": 16.87770625288622,
+        "wave": 6.099441228509648
+      }
+    },
+    "Opening.Kinetic": {
+      "by_seed": [
+        {
+          "chambers": 4.933559894561768,
+          "criterion": 8.909588172117479,
+          "flow": 16.544687493704878,
+          "pressure": 5.433342136127695,
+          "seed": 0,
+          "slices": 16.64302945137024,
+          "thermal": 16.479126188594638,
+          "wave": 5.233429239501324
+        },
+        {
+          "chambers": 4.985666275024414,
+          "criterion": 9.173858943362703,
+          "flow": 16.640352094199272,
+          "pressure": 5.974357082694684,
+          "seed": 1,
+          "slices": 17.22148060798645,
+          "thermal": 16.252933085007825,
+          "wave": 5.578880759626577
+        },
+        {
+          "chambers": 4.948484897613525,
+          "criterion": 9.114519745951355,
+          "flow": 16.34034837667258,
+          "pressure": 6.093371854758311,
+          "seed": 2,
+          "slices": 16.723567247390747,
+          "thermal": 16.084869129527135,
+          "wave": 5.635417071900396
+        },
+        {
+          "chambers": 5.014276504516602,
+          "criterion": 9.157987454722825,
+          "flow": 16.561291468906944,
+          "pressure": 5.97953844718169,
+          "seed": 3,
+          "slices": 16.706931591033936,
+          "thermal": 16.46419805415562,
+          "wave": 5.593433670115655
+        }
+      ],
+      "mean": {
+        "chambers": 4.970496892929077,
+        "criterion": 9.088988579038592,
+        "flow": 16.52166985837092,
+        "pressure": 5.870152380190595,
+        "slices": 16.823752224445343,
+        "thermal": 16.320281614321303,
+        "wave": 5.510290185285988
+      }
+    },
+    "Opening.KineticMislinked": {
+      "by_seed": [
+        {
+          "chambers": 5.103546380996704,
+          "criterion": 8.521858891329877,
+          "flow": 15.847744497453895,
+          "pressure": 4.921936806884571,
+          "seed": 0,
+          "slices": 16.017484664916992,
+          "thermal": 15.73458438581183,
+          "wave": 4.994580636529424
+        },
+        {
+          "chambers": 5.017352104187012,
+          "criterion": 8.316907870624286,
+          "flow": 15.017126177580641,
+          "pressure": 5.139893320444655,
+          "seed": 1,
+          "slices": 16.077572107315063,
+          "thermal": 14.31016222442436,
+          "wave": 5.090876833941597
+        },
+        {
+          "chambers": 4.791039228439331,
+          "criterion": 8.495439311757728,
+          "flow": 15.520613308068867,
+          "pressure": 5.327554061621549,
+          "seed": 2,
+          "slices": 15.946263074874878,
+          "thermal": 15.236846796864862,
+          "wave": 5.112948128348662
+        },
+        {
+          "chambers": 5.040490627288818,
+          "criterion": 8.391321052890124,
+          "flow": 15.36882882225764,
+          "pressure": 5.025973373551628,
+          "seed": 3,
+          "slices": 16.06161594390869,
+          "thermal": 14.90697074115694,
+          "wave": 5.031780275046504
+        }
+      ],
+      "mean": {
+        "chambers": 4.988107085227966,
+        "criterion": 8.431381781650504,
+        "flow": 15.438578201340261,
+        "pressure": 5.103839390625601,
+        "slices": 16.025733947753906,
+        "thermal": 15.047141037064497,
+        "wave": 5.057546468466547
+      }
+    },
+    "Opening.KineticUnpaired": {
+      "by_seed": [
+        {
+          "chambers": 4.40288782119751,
+          "criterion": 8.341731394434037,
+          "flow": 15.898261978936574,
+          "pressure": 4.903744542114378,
+          "seed": 0,
+          "slices": 16.564083099365234,
+          "thermal": 15.454381231984135,
+          "wave": 4.70340185374763
+        },
+        {
+          "chambers": 4.721307754516602,
+          "criterion": 8.610966548732236,
+          "flow": 15.775799744142777,
+          "pressure": 5.454514909052718,
+          "seed": 1,
+          "slices": 16.085034608840942,
+          "thermal": 15.569643167677334,
+          "wave": 5.161232047238272
+        },
+        {
+          "chambers": 4.59180474281311,
+          "criterion": 8.560526609257808,
+          "flow": 16.316603209680885,
+          "pressure": 4.9823291001283465,
+          "seed": 2,
+          "slices": 16.3515567779541,
+          "thermal": 16.29330083083207,
+          "wave": 4.826119357202252
+        },
+        {
+          "chambers": 4.697483777999878,
+          "criterion": 8.506326431773193,
+          "flow": 15.695122981904014,
+          "pressure": 5.2767675125788145,
+          "seed": 3,
+          "slices": 15.878725051879883,
+          "thermal": 15.572721601920103,
+          "wave": 5.04505401874724
+        }
+      ],
+      "mean": {
+        "chambers": 4.603371024131775,
+        "criterion": 8.504887746049317,
+        "flow": 15.921446978666063,
+        "pressure": 5.1543390159685645,
+        "slices": 16.21984988451004,
+        "thermal": 15.72251170810341,
+        "wave": 4.933951819233848
+      }
+    },
+    "Opening.Separate": {
+      "by_seed": [
+        {
+          "chambers": 5.163824558258057,
+          "criterion": 9.236200216612538,
+          "flow": 16.82993390103451,
+          "pressure": 5.857380414929992,
+          "seed": 0,
+          "slices": 16.98893904685974,
+          "thermal": 16.72393047048436,
+          "wave": 5.579958072261217
+        },
+        {
+          "chambers": 5.101531744003296,
+          "criterion": 9.18151960165469,
+          "flow": 16.52536494118619,
+          "pressure": 6.008302283674787,
+          "seed": 1,
+          "slices": 16.79973602294922,
+          "thermal": 16.3424508866775,
+          "wave": 5.64559406780619
+        },
+        {
+          "chambers": 4.951679706573486,
+          "criterion": 8.990453664466893,
+          "flow": 15.924895498935465,
+          "pressure": 6.11829409021735,
+          "seed": 2,
+          "slices": 16.980713605880737,
+          "thermal": 15.22101676097195,
+          "wave": 5.651648336759804
+        },
+        {
+          "chambers": 5.04193902015686,
+          "criterion": 9.249265117905995,
+          "flow": 16.772171436253625,
+          "pressure": 6.017249051064732,
+          "seed": 3,
+          "slices": 16.791921854019165,
+          "thermal": 16.7590044910766,
+          "wave": 5.627125038701583
+        }
+      ],
+      "mean": {
+        "chambers": 5.064743757247925,
+        "criterion": 9.16435965016003,
+        "flow": 16.513091444352447,
+        "pressure": 6.000306459971715,
+        "slices": 16.890327632427216,
+        "thermal": 16.2616006523026,
+        "wave": 5.626081378882199
+      }
+    },
+    "Opening.Shallow": {
+      "by_seed": [
+        {
+          "chambers": 2.889961004257202,
+          "criterion": 6.1046646689963815,
+          "flow": 12.512436351076365,
+          "pressure": 3.1057614413509107,
+          "seed": 0,
+          "slices": 11.776798963546753,
+          "thermal": 13.002861276096107,
+          "wave": 3.019441266513427
+        },
+        {
+          "chambers": 2.9199302196502686,
+          "criterion": 5.751557020235446,
+          "flow": 11.506209744353253,
+          "pressure": 3.0213770222594234,
+          "seed": 1,
+          "slices": 11.306518316268921,
+          "thermal": 11.639337363076143,
+          "wave": 2.9807983012157613
+        },
+        {
+          "chambers": 2.9328227043151855,
+          "criterion": 5.983429869405951,
+          "flow": 12.040048330897438,
+          "pressure": 3.1569185967881084,
+          "seed": 2,
+          "slices": 11.30625605583191,
+          "thermal": 12.529243180941123,
+          "wave": 3.067280239798939
+        },
+        {
+          "chambers": 2.978682518005371,
+          "criterion": 5.298769240138366,
+          "flow": 9.738937743195152,
+          "pressure": 3.28239554009504,
+          "seed": 3,
+          "slices": 9.045255184173584,
+          "thermal": 10.201392782542863,
+          "wave": 3.1609103312591724
+        }
+      ],
+      "mean": {
+        "chambers": 2.930349111557007,
+        "criterion": 5.7846051996940355,
+        "flow": 11.44940804238055,
+        "pressure": 3.1416131501233706,
+        "slices": 10.858707129955292,
+        "thermal": 11.843208650664058,
+        "wave": 3.0571075346968253
+      }
+    },
+    "Rim.Joint": {
+      "by_seed": [
+        {
+          "chambers": 4.892838001251221,
+          "criterion": 8.536169509429227,
+          "flow": 15.747748082661746,
+          "pressure": 5.177987956114396,
+          "seed": 0,
+          "slices": 16.288262605667114,
+          "thermal": 15.387405067324835,
+          "wave": 5.063927974169125
+        },
+        {
+          "chambers": 4.770547151565552,
+          "criterion": 8.791098405466235,
+          "flow": 16.389975268325596,
+          "pressure": 5.373601758858559,
+          "seed": 1,
+          "slices": 16.413915157318115,
+          "thermal": 16.374015342330583,
+          "wave": 5.132379915941356
+        },
+        {
+          "chambers": 4.926401376724243,
+          "criterion": 8.807470893205284,
+          "flow": 16.101420606565025,
+          "pressure": 5.541681047792853,
+          "seed": 2,
+          "slices": 16.457456350326538,
+          "thermal": 15.864063444057349,
+          "wave": 5.295569179365408
+        },
+        {
+          "chambers": 4.86796498298645,
+          "criterion": 9.015980053044006,
+          "flow": 16.61948418290646,
+          "pressure": 5.679746044921145,
+          "seed": 3,
+          "slices": 16.585129499435425,
+          "thermal": 16.642387305220485,
+          "wave": 5.3550336201472675
+        }
+      ],
+      "mean": {
+        "chambers": 4.8644378781318665,
+        "criterion": 8.787679715286188,
+        "flow": 16.21465703511471,
+        "pressure": 5.4432542019217385,
+        "slices": 16.436190903186798,
+        "thermal": 16.06696778973331,
+        "wave": 5.2117276724057895
+      }
+    },
+    "Rim.Off": {
+      "by_seed": [
+        {
+          "chambers": 5.032700300216675,
+          "criterion": 8.804941765147802,
+          "flow": 15.996278661951864,
+          "pressure": 5.548943503592459,
+          "seed": 0,
+          "slices": 16.493505239486694,
+          "thermal": 15.664794276928644,
+          "wave": 5.342446222242145
+        },
+        {
+          "chambers": 5.049103498458862,
+          "criterion": 8.825169010285045,
+          "flow": 15.687146097995614,
+          "pressure": 5.836021194697721,
+          "seed": 1,
+          "slices": 16.430914402008057,
+          "thermal": 15.191300561987319,
+          "wave": 5.5212541162021775
+        },
+        {
+          "chambers": 4.872500896453857,
+          "criterion": 9.048737131253526,
+          "flow": 16.778166722412074,
+          "pressure": 5.630265936856941,
+          "seed": 2,
+          "slices": 16.628867387771606,
+          "thermal": 16.877699612172382,
+          "wave": 5.327159920695708
+        },
+        {
+          "chambers": 4.831427335739136,
+          "criterion": 8.913411009903713,
+          "flow": 16.154246668562315,
+          "pressure": 5.824186325855297,
+          "seed": 3,
+          "slices": 16.31942391395569,
+          "thermal": 16.044128504966732,
+          "wave": 5.427082729808832
+        }
+      ],
+      "mean": {
+        "chambers": 4.946433007717133,
+        "criterion": 8.89806472914752,
+        "flow": 16.153959537730465,
+        "pressure": 5.709854240250604,
+        "slices": 16.46817773580551,
+        "thermal": 15.94448073901377,
+        "wave": 5.404485747237215
+      }
+    },
+    "Synthesis.Uniform": {
+      "by_seed": [
+        {
+          "chambers": 5.610907077789307,
+          "criterion": 9.492338883035154,
+          "flow": 16.86176168334905,
+          "pressure": 6.1662257406014795,
+          "seed": 0,
+          "slices": 17.330163717269897,
+          "thermal": 16.549493660735152,
+          "wave": 5.944098275476611
+        },
+        {
+          "chambers": 5.530309677124023,
+          "criterion": 9.299122052843837,
+          "flow": 16.20087102569047,
+          "pressure": 6.273223102891227,
+          "seed": 1,
+          "slices": 17.27340817451477,
+          "thermal": 15.485846259807607,
+          "wave": 5.976057732584345
+        },
+        {
+          "chambers": 5.438375473022461,
+          "criterion": 9.396986674254379,
+          "flow": 16.55093402189666,
+          "pressure": 6.295238862770122,
+          "seed": 2,
+          "slices": 17.040330171585083,
+          "thermal": 16.22466992210438,
+          "wave": 5.952493506871058
+        },
+        {
+          "chambers": 5.7150185108184814,
+          "criterion": 9.549906620981234,
+          "flow": 16.66110326178937,
+          "pressure": 6.399982871552342,
+          "seed": 3,
+          "slices": 16.672778129577637,
+          "thermal": 16.653320016597192,
+          "wave": 6.125997127258797
+        }
+      ],
+      "mean": {
+        "chambers": 5.573652684688568,
+        "criterion": 9.434588557778651,
+        "flow": 16.568667498181387,
+        "pressure": 6.283667644453793,
+        "slices": 17.079170048236847,
+        "thermal": 16.228332464811082,
+        "wave": 5.999661660547703
+      }
+    },
+    "Transfer.Joint": {
+      "by_seed": [
+        {
+          "chambers": 4.786968231201172,
+          "criterion": 8.529611952294683,
+          "flow": 16.111612401807115,
+          "pressure": 4.940386417982849,
+          "seed": 0,
+          "slices": 16.171634197235107,
+          "thermal": 16.071597871521785,
+          "wave": 4.879019143270178
+        },
+        {
+          "chambers": 4.885751008987427,
+          "criterion": 8.823655295168958,
+          "flow": 15.691338577227091,
+          "pressure": 5.937820950971724,
+          "seed": 1,
+          "slices": 15.75060486793518,
+          "thermal": 15.651827716755031,
+          "wave": 5.516992974178005
+        },
+        {
+          "chambers": 4.83628511428833,
+          "criterion": 9.056920661740653,
+          "flow": 16.543935899166943,
+          "pressure": 5.862579046058143,
+          "seed": 2,
+          "slices": 16.550981998443604,
+          "thermal": 16.53923849964917,
+          "wave": 5.452061473350218
+        },
+        {
+          "chambers": 5.000549554824829,
+          "criterion": 9.215948014165308,
+          "flow": 16.818082616668676,
+          "pressure": 5.925735269000701,
+          "seed": 3,
+          "slices": 16.517484188079834,
+          "thermal": 17.01848156906124,
+          "wave": 5.555660983330352
+        }
+      ],
+      "mean": {
+        "chambers": 4.8773884773254395,
+        "criterion": 8.9065339808424,
+        "flow": 16.291242373717456,
+        "pressure": 5.6666304210033545,
+        "slices": 16.24767631292343,
+        "thermal": 16.320286414246805,
+        "wave": 5.350933643532189
+      }
+    },
+    "Transfer.Untied": {
+      "by_seed": [
+        {
+          "chambers": 4.756611585617065,
+          "criterion": 8.663818193270739,
+          "flow": 16.109441482261346,
+          "pressure": 5.2937397121461585,
+          "seed": 0,
+          "slices": 16.103219985961914,
+          "thermal": 16.113589146460964,
+          "wave": 5.078888461534522
+        },
+        {
+          "chambers": 4.858410358428955,
+          "criterion": 8.544675933805749,
+          "flow": 15.439326716978945,
+          "pressure": 5.469441861757467,
+          "seed": 1,
+          "slices": 15.848547220230103,
+          "thermal": 15.166513048144841,
+          "wave": 5.225029260426062
+        },
+        {
+          "chambers": 5.024844408035278,
+          "criterion": 8.995982689755584,
+          "flow": 16.33948070056539,
+          "pressure": 5.750477708400759,
+          "seed": 2,
+          "slices": 16.526776552200317,
+          "thermal": 16.214616799475436,
+          "wave": 5.4602243882545665
+        },
+        {
+          "chambers": 5.011498928070068,
+          "criterion": 8.98827927162618,
+          "flow": 16.155635996541285,
+          "pressure": 5.887883610299615,
+          "seed": 3,
+          "slices": 15.923035144805908,
+          "thermal": 16.310703231031535,
+          "wave": 5.537329737407797
+        }
+      ],
+      "mean": {
+        "chambers": 4.912841320037842,
+        "criterion": 8.798189022114563,
+        "flow": 16.01097122408674,
+        "pressure": 5.600385723151,
+        "slices": 16.10039472579956,
+        "thermal": 15.951355556278195,
+        "wave": 5.325367961905737
+      }
+    }
+  },
+  "supply": "dfd7f212b86fbadc6ace9f5caa91c62a149d0c8df7d088bcc2efeadb6e58cbbb",
+  "validation": "62f7edec1b858dd99059be8ea09143f3c89d63557fdc8d14d6977e0f87acf806"
+}
