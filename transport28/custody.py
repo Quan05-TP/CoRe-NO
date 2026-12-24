@@ -28,7 +28,7 @@ def pressure(root,kind):
         path=root.parent/"sealed"/k
         for offset in range(1236,1620):
             r=json.loads((path/"proof"/f"{offset}.json").read_bytes())
-            assert r["global_id"]==7008+offset and r["frame"]==18
+            assert r["global_id"]==7008+offset and r["frame"]=={"Wave-Layer":18,"Wave-Gauss":13}[k]
             if kind=="observed":
                 f=path/"cache"/f"{offset}.npz"
                 assert H.checksum(f)==r["input"]
