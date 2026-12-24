@@ -35,16 +35,21 @@ def wrong(work,output,mode):
         np.savez(output/("stress_"+mode+str(edge)+".npz"),**y)
 
 
-def solve(work,output,mode):
+def solve(work,output,mode,resolution=40):
     h = G.history(work/"h20",mode)
     x = np.concatenate([h[k]for k in B.HISTORY[:2]])[:,:75].astype(float)
     bank = {k:B.select(S.new(output/"training",k),mode)for k in ("stripes","lens")}
     pr = H.prior(x,bank)
     out = []
     for i in range(0,len(x),32):
-        out.append(H.candidates(x[i:i+32],mode,pr[i:i+32],budget=6))
+        out.append(H.candidates(x[i:i+32],mode,pr[i:i+32],budget=6,n=resolution))
     rec = {k:np.concatenate([o[k]for o in out])for k in out[0]}
-    np.savez(output/("hypothesis_"+mode+".npz"),**rec)
+    prefix = "hypothesis_" if resolution==40 else "coarse_"
+    np.savez(output/(prefix+mode+".npz"),**rec)
+    if resolution==20:
+        for limit in (1,3,6):
+            f = H.retrieve(rec,cap=limit)[0]
+            print(mode,limit,[B.status(h[k][:,75:],u)["gain"]for k,u in zip(B.HISTORY,np.split(f,2))])
 
 
 def export(work,output):
@@ -108,4 +113,4 @@ if __name__=="__main__":
             a.writeheader()
             a.writerows(rows)
     else:
-        {"inverse":solve,"joint":run_excitation,"stress":wrong}[job](*paths,sys.argv[4])
+        {"inverse":solve,"coarse":lambda *args:solve(*args,resolution=20),"joint":run_excitation,"stress":wrong}[job](*paths,sys.argv[4])

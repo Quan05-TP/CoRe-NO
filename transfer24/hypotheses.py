@@ -41,7 +41,7 @@ def prior(x,bank,eps=.03):
     return np.stack(ans,1)
 
 
-def candidates(x,mode,pr,steps=46,budget=6,eps=.12,n=40,reg=.0015,moving=True):
+def candidates(x,mode,pr,steps=46,budget=6,eps=.12,n=40,reg=.0015,moving=True,keep_paths=False):
     if x.shape!=(len(x),75) or pr.shape!=(len(x),2):
         raise ValueError("masked observations")
     first = mode=="Twelve"
@@ -59,8 +59,10 @@ def candidates(x,mode,pr,steps=46,budget=6,eps=.12,n=40,reg=.0015,moving=True):
     score += np.log(M.responsibility(pr/2.5).clip(.02))[:,:,None]
     flat = score.reshape(len(x),-1)
     order = np.argsort(-flat,axis=1)[:,:budget]
+    latent = []
     picks = []
     for a,row in enumerate(order):
+        answers = []
         ans = []
         for idx in row:
             label,j = divmod(int(idx),ll.shape[-1])
@@ -68,9 +70,13 @@ def candidates(x,mode,pr,steps=46,budget=6,eps=.12,n=40,reg=.0015,moving=True):
             start = p[a,j,:k[a,j]]
             v,e,c,t,nf = I.tune(x[a],start,s[j],label==0,mode,n=n,steps=steps,
                                  moving=moving,strength=reg)
+            if keep_paths:
+                answers.append(t)
             ans.append(np.r_[label,j,s[j],e,c,nf,k[a,j],flat[a,idx],v[75:]])
         picks.append(np.stack(ans))
-    return dict(fit=np.stack(picks),prior=pr,likelihood=ll,order=order,
+        latent.append(answers)
+    extra = {"latent":latent} if keep_paths else {}
+    return dict(**extra,fit=np.stack(picks),prior=pr,likelihood=ll,order=order,
                 linear=np.stack([d[4]for d in data],1),trust=np.stack([d[5]for d in data],1))
 
 
