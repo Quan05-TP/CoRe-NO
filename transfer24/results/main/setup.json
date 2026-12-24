@@ -1,0 +1,417 @@
+{
+ "action": "Center",
+ "groups": [
+  "All",
+  "Mean",
+  "Depth",
+  "Across",
+  "Interaction"
+ ],
+ "inputs": "4db4923576ad15ff9dc5eeed1c4301e370f947a7f05dd5ff385530bd2b3690d4",
+ "methods": [
+  "Simple",
+  "Single",
+  "Search",
+  "Inverse",
+  "Recovery",
+  "Mixed",
+  "Regrid",
+  "Strong",
+  "Weighted",
+  "Winner",
+  "Control8",
+  "Control20",
+  "Control80",
+  "Anchor",
+  "Stack",
+  "All",
+  "Spatial",
+  "Response",
+  "Transport",
+  "Merged",
+  "Center",
+  "Wrong",
+  "Total",
+  "NoPhase",
+  "NoDelay",
+  "Terminal",
+  "End",
+  "Travel",
+  "Reversed",
+  "Middle",
+  "Local",
+  "Change",
+  "Direct",
+  "Separate",
+  "Common",
+  "Opposite",
+  "Trust",
+  "AKRmix",
+  "Regime",
+  "ScaleMap",
+  "NoScale",
+  "Stacked",
+  "PureAlign",
+  "FixedIndependent",
+  "FixedStanding",
+  "FixedIncoming",
+  "FixedOutgoing",
+  "FixedSymmetric",
+  "FixedScrambled",
+  "FixedBackward",
+  "ClockLinear",
+  "ClockFirst",
+  "ClockPrior",
+  "ClockRepair",
+  "ClockPursuit",
+  "ClockRefit",
+  "ClockRaw",
+  "ClockLearned",
+  "ClockUniform",
+  "ClockRound",
+  "ClockProduct",
+  "ClockMirror",
+  "ClockAverage",
+  "ClockScale",
+  "Hold",
+  "Trace",
+  "TraceJ0",
+  "Ridge",
+  "Nystrom",
+  "FullAKR",
+  "Bounded"
+ ],
+ "modes": [
+  "Twelve",
+  "Thermal1Now"
+ ],
+ "nomination": "End",
+ "pairs": [
+  [
+   "Simple",
+   "Linear",
+   "Direct"
+  ],
+  [
+   "Single",
+   "First",
+   "Profile"
+  ],
+  [
+   "Search",
+   "MinError",
+   "Orbit"
+  ],
+  [
+   "Inverse",
+   "Inverse",
+   "PathMean"
+  ],
+  [
+   "Recovery",
+   "Pair",
+   "Drop"
+  ],
+  [
+   "Mixed",
+   "Half",
+   "Couple"
+  ],
+  [
+   "Regrid",
+   "Replay",
+   "Fixed"
+  ],
+  [
+   "Strong",
+   "Refit",
+   "Uniform"
+  ],
+  [
+   "Weighted",
+   "Weighted",
+   "Equal"
+  ],
+  [
+   "Winner",
+   "Best",
+   "Anchor"
+  ],
+  [
+   "Control8",
+   "Kernel8",
+   "Independent"
+  ],
+  [
+   "Control20",
+   "Kernel20",
+   "Standing"
+  ],
+  [
+   "Control80",
+   "Kernel80",
+   "Incoming"
+  ],
+  [
+   "Anchor",
+   "Anchor",
+   "Outgoing"
+  ],
+  [
+   "Stack",
+   "Stack",
+   "Symmetric"
+  ],
+  [
+   "All",
+   "All",
+   "Scrambled"
+  ],
+  [
+   "Spatial",
+   "Spatial",
+   "Backward"
+  ],
+  [
+   "Response",
+   "Response",
+   "Modes"
+  ],
+  [
+   "Transport",
+   "Transport",
+   "Features"
+  ],
+  [
+   "Merged",
+   "Merged",
+   "Kinetic"
+  ],
+  [
+   "Center",
+   "Resolved",
+   "Pool"
+  ],
+  [
+   "Wrong",
+   "Wrong",
+   "Permuted"
+  ],
+  [
+   "Total",
+   "Total",
+   "Directed"
+  ],
+  [
+   "NoPhase",
+   "NoPhase",
+   "Reflected"
+  ],
+  [
+   "NoDelay",
+   "NoDelay",
+   "Steps"
+  ],
+  [
+   "Terminal",
+   "Terminal",
+   "PilotOnly"
+  ]
+ ],
+ "policy": [
+  "Level",
+  "Neutral",
+  "Long",
+  "Short"
+ ],
+ "prices": {
+  "Thermal1Now": {
+   "chronology": 17.640625,
+   "inverse": [
+    3.953125,
+    1599.015625,
+    176.578125,
+    749.109375
+   ],
+   "relay": [
+    319.671875,
+    353.90625,
+    344.015625,
+    389.15625,
+    383.15625,
+    373.78125,
+    387.671875,
+    381.84375
+   ],
+   "simulationFits": {
+    "paths": 2332.359375,
+    "refit": 3931.3125
+   }
+  },
+  "Twelve": {
+   "chronology": 19.359375,
+   "inverse": [
+    3.875,
+    1097.78125,
+    279.359375,
+    732.875
+   ],
+   "relay": [
+    310.875,
+    336.234375,
+    327.796875,
+    370.5625,
+    370.703125,
+    358.265625,
+    370.6875,
+    351.453125
+   ],
+   "simulationFits": {
+    "paths": 2293.046875,
+    "refit": 3923.96875
+   }
+  }
+ },
+ "prior": "4369a8755b5f5609db0a563ecdb37893f492e98a7217aa7968d82567782c5124",
+ "probability": "JointProjection",
+ "profiles": [
+  "Ensemble",
+  "Single",
+  "PathMean",
+  "Final",
+  "Profile",
+  "Mean",
+  "Leave",
+  "Independent",
+  "Standing",
+  "Incoming",
+  "Outgoing",
+  "Symmetric",
+  "Scrambled",
+  "Backward",
+  "FixedIndependent",
+  "FixedStanding",
+  "FixedIncoming",
+  "FixedOutgoing",
+  "FixedSymmetric",
+  "FixedScrambled",
+  "FixedBackward"
+ ],
+ "registry": "874b8ac1b66bfbc1fa276c44fe807723518a863036a3a16a784c933fd108dd4c",
+ "repeats": 8,
+ "rows": 4990,
+ "source": {
+  "__init__.py": "f6397b9d389a5e1917c77ea0c7664ade7854ea62fe124670e1791fad537b75e6",
+  "advance.py": "7e64a46201c15e46627992b9a939e73af820dccd21ce574e42bd51bc93e9bbf4",
+  "advection.py": "59649e4ff221cec5dddb735aa5291e9990ecffa29d5bc3c889cf1ee560d57eff",
+  "allocation.py": "1fbbba0dee4e5ba95d4960ccce7d262d028dea252b9f98a80af2b3767aa2f0da",
+  "archive.py": "5916a958e107f1db0b8d9ce048f47b2833ce8eb294b4494b8f8ed772946c6d04",
+  "arrival.py": "484d7695c5d31d854cdcf77ecde61dfbb5fbec383706a287c8caaa12f1c85995",
+  "beam.py": "537f464ff68b26053cbeeaaf3ea1a7d3bb7d77adbb2e4444bc292370e389cec4",
+  "believe.py": "424813fd77508a47c9c6cc6d8231d87b5db22fd20c6bc48ffc055fb0149511c8",
+  "characteristics.py": "ea6cb3bf99d205c484dc8d57960bcb0acaa3caccbabb8d00d3bf898ae714b5d4",
+  "chart.py": "b22d66bf887df596f85be3f9a22167a3f4c33c5c36407d0b1b30a0a5e399eee0",
+  "chronology.py": "23cda4692369a7b3cb4d19dd74f4d4306fc7abbd8728d696872518d6c269d684",
+  "clocks.py": "5c939d879eb6bc2f2b95127c63014a66f399c51d3a135fc2ea3ddec2d5e9c635",
+  "cohort.py": "b4b579c97ffc8e8a364421ab25ce61f7f058e9b9bd86d66c90e39bb3af569141",
+  "contrasts.py": "eea260b436e90377b45cdab8507ec8ae5ed88e636e50de003c0e16db2d1d2111",
+  "crossing.py": "ac9446d01b10a44aa2d1c3f5a4924ce3ce0ba682496f1ddcc4cc5d14270e5505",
+  "defect.py": "d67986e475660061300fbf31e1c21bb4211640e3b8ecde4a1699d3d95b91d629",
+  "deploy.py": "ac16f2ecdecd87d8de41584cb5b31d5536d517dc2c5bb19bc43e9c2ca01b0133",
+  "diagnose.py": "42110084c31d5f201b564b6949c69addc94eaed4301c50164b5aefe311f13f4a",
+  "directions.py": "d9071dbf1a68ad0a10ce5b0e233ce3adba6f8ffaa644482956c54b9feaad2c08",
+  "disk.py": "f3050f9b5421fcd4cae3b3e41b4a4227e55a4cf6f6bbdf3d1198d1d839637b20",
+  "dispersion.py": "f56128c0eef527ba9ae54e2262c4e05b5d360d66f2bdb1f64d039cb7221eb4c5",
+  "download.py": "8c40c3bde5c30ff8df4920fb465c44df83b400ceef4f5a2aa693477e6827cbff",
+  "evidence.py": "a281a5ee99cbc03890960dce12a9e537b387255d87d2f6909dddbf13462cf10a",
+  "excitation.py": "3ac852d99fd1b56f1d1b5de7c18cb745dcd99a8ea2c752cb65e31e3fd5258df8",
+  "flux.py": "12e5c9b756bb4cffe6910420ce0d7ea29f576623f624cd729dda7d142e086148",
+  "frames.py": "078bfe648f8275e858bea93d59c655aa3380c92f7f69078be813f34d04c3a500",
+  "front.py": "14a1a1a5a15cf1d04040e78265b3d2cec911b7a7cae37a2bc78241ed7df3df1a",
+  "groups.py": "be1833ea3036d592bd57481be63dc6c381a75a65d60e862239316dba6c3a2585",
+  "harmonic.py": "e0a7ace6d780f240bd4443da7b1d8b3595fe747a43141ec00c36b44093500e5d",
+  "historical.py": "593e1223470055e4a23bb372dcd9e1144f5cfbd1290836e57a76b34c42e36e64",
+  "hypotheses.py": "7dd2f8c6954e4ca35db034c961ac5ff169505d97d25a77d7a81ed4218d03adac",
+  "impulse.py": "7e9d733ce60b99ecb170970775298a702707979499df0c8338cc3ba1c96cb2fc",
+  "instruments.py": "d1fa2d2cefa56e005119533328ca028201a131f20b0a053142028d297d4006ad",
+  "intervals.py": "058ce6fda68b573bddcbff83dc67e1f010aa6f5881f6a344bffe4a2e53a415d6",
+  "intervene.py": "a8e3c4120266388d18155e06dadddb88dbee94a2da756d1007fd8522f1c063ef",
+  "inverse.py": "a6770d869fb57e030995e4884b5724eecafb9998428e5e99a73b0b450806057a",
+  "judgment.py": "4594a1f02efc9657b8b04d301c3aeec7e21cf633dbd002fb0da82019e75643ed",
+  "kon.py": "282a6a5ab2a9eb65b86ce01f0d83816f75b83dd5114e1a81c60a816f17c6ea5b",
+  "legacy.py": "62414c09314aa769c508c7347b8d97c6c0a79491b67937d024719aafa2090874",
+  "mesh.py": "96024c8fab82efc754b0ffc0bf3c76d25cfbe8c83dd53067e2ed5a6c3e219871",
+  "mixture.py": "2eda189d5b85ee9a5955dc06418730add46e6fca15a1237585c03f6677504110",
+  "paired.py": "13d5d20e30a85056cb950da8367af196d14aa7c20f6a071bda8b7a550fe412e8",
+  "paired_field.py": "6139f3b245c3d6ff2c40b758dad4dbb7c9492f3bdb7fee8df8af45e9311ed620",
+  "pairedpaths.py": "613714661fad41e4a7180c035550eecbc9c9ced9ca00a4af33bae2a6f8f09e9b",
+  "particles.py": "2b50e87ba6bfcbd6f20b59676a0da30b8a7ce722cc5e4977326789e241bf4528",
+  "path_state.py": "f6da57312b24cb1d76200bddbfcd236a9eaf03a3c86b92cfa1756cb2600a47d9",
+  "pathlaw.py": "a1722af7c65982f274404f902d4db16a908b9e99489c73e1b2fac37b0aba3e14",
+  "paths.py": "cab592be5ad5b865c32a5fdcc717890697b6e6382d6282094014009402c5c529",
+  "plates.py": "80b198f393a54be31aafda38044924d4ff9982552b4fd55b0038d549a12ac00f",
+  "pulse.py": "5506f011dc486b4815655caaa137e744892091b4ee19f7e5ebb2d03b671d14a6",
+  "quadrant.py": "41a700229506b9473b18a4032168194d554de3af5fd6452d4cb6572aa5752986",
+  "quartets.py": "b260a169b5c772e1b7e28f65bd9fef13b8fd9c802d70ac49e4e84d91cd2ce552",
+  "readers.py": "20324117e313477c171f65a2bd3e2457e64d9168bd164c692a71a9dea633beec",
+  "receipts.py": "566b466ad685d7f4f07352751c1101f33e4330e7c833908d7560dcbd48b0229b",
+  "reference.py": "60e7c8c83feb513b0994c990fdf02f4fc05fa091c143b7bf33babeee6f63af25",
+  "refit.py": "9390261e802d388be7b3988e4f63cd63bde0adc82afe089aecf73525661831e3",
+  "refraction.py": "590cf47deae356fb2ca67a64938b3a3a7a30032197875f451f21edd024329f22",
+  "relay.py": "3b65ce1396c1cb8d548a5d27c965a323149f07c4924c492f61ec976e55bd559a",
+  "repair.py": "359bf6121768b4d350555a9214e77ae311a9edcaa94fd5f8c7966a964293af12",
+  "resolution.py": "1c8cd496e6998dc8dd4ccfa41d11cc8569fe6944bbd0f1f2aab859cd267dd795",
+  "resolution_time.py": "a4ba9af6811f39a35f30bc150389d8a38a3bc052c585e106e62a3f66c992801a",
+  "resolvable.py": "ac299b9bb0c2acca07aad9486a43b093a083f3ee56b0a65bf6fe88a17b26d03a",
+  "resonance.py": "ff300d38c9dae5b5062020d977cbbd1196199e0a5633ffa831af808215d026eb",
+  "resonant.py": "530b3a7a6bc7213e9871872f9c03c05219f643be91309e88851292b0ceca7f5f",
+  "response.py": "ea466a7a4e49c0c2f67d0cd7c7e117733e8e3a6650c635a9ff0e40798c6257bd",
+  "response_trial.py": "6a06ab5b37f30f213cb33f7e10cc0f0628711aa3b8ab222cd6489522099b76d2",
+  "seal_response.py": "cfe16e794b5223dd36d4c6f38080e496d9129220910b05d485599a48e07c14b9",
+  "secants.py": "9f2a2d986c2eadf6690eed657420cab84716d9cc93ea5af1d2437314355de666",
+  "sensitivity.py": "b809e48956f211f83d09f76d98edfce6568b0b3ebf6ad02ae89c79120f3b3ad3",
+  "sets.py": "a1ecca032aaba0ab99e7acae1da85e01248ae623c2caf4e3a90f5c480b2169a9",
+  "shifts.py": "11a91009433535965395c7f94b54e29b5b3762d41683d488a127c867a101a27c",
+  "signal.py": "5e3b483a440664fcfca91bd7164b3f0933ab77bd3b1f488e89624342985e961e",
+  "snapshots.py": "d1cdc098f02092189620b25ae5019dad730363c1eaaeec778e8d8ce1c4513ef9",
+  "split.py": "0dafa5e0f08e258691c43d91c43bc3ea87d4330e6dc18ba0f7ebab1a3cef557b",
+  "supplement.py": "fbb2f9258091b6bb994c5d167075282c449a15bb382118e67dc44b3acb073785",
+  "tangents.py": "117218450b6d5877ab9a48be82719c7f552c59893b37d67fc9dcb67db627bdda",
+  "thermal.py": "bb597b516de94b22533c3bfef0fa9605f30b35a24664c77eaaf1b5e9ee426824",
+  "thermobank.py": "989fa1aa9ff1a24997e99fa96601e1b09472b92511f720dfe3ea96ebea079d56",
+  "timestamps.py": "0f7f8fdc4d5815366899a81f5948a5e9d9b74930d1844c97738041325957516c",
+  "two_sided.py": "86d3b8bba5a32c005f36ee723c335731af575299676acb8ab9867dc351b958ea",
+  "validation.py": "9ecf6c2b1cdf6742f4e8b74622fb7db4c6604940a8dc8eed2eb67d27956c1838",
+  "varying.py": "be040c5d18b5d8618620fef72d6b64735e990ab4c971ebbd050b9d32febe43c0",
+  "volume.py": "31bbd0601d42071bee1f11fcd9373bcf9f46b9e83306945e4bc757bb0fabf7d4"
+ },
+ "tests": [
+  "Rate",
+  "Energy",
+  "Defect",
+  "Disagree",
+  "Static",
+  "Evolve",
+  "Relation",
+  "SelfAgreement",
+  "JointAgreement",
+  "OtherAgreement",
+  "SelfProjection",
+  "JointProjection",
+  "OtherProjection",
+  "SelfDynamic",
+  "JointDynamic",
+  "OtherDynamic",
+  "SelfBreak",
+  "JointBreak",
+  "OtherBreak",
+  "SelfShortcut",
+  "JointShortcut",
+  "OtherShortcut",
+  "Analog"
+ ],
+ "time": [
+  "6732cf08e4dbdebd72d3c6e1ec2bae1d295b0a4390feb1b74642bd1ff069234f",
+  "274e3bb9f4613f6f0ceafbb7fdc7293d3f124881d1335fd970465bea13e4e3c4"
+ ]
+}
