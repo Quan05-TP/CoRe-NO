@@ -1,0 +1,20 @@
+{
+ "archive": "ee1d945e07fd4907c51ab11cea468a70a25aa3070d39622fae4944fff1bad3b4",
+ "artifact": "bea4e2d1547d1f3b03a5f42c77a9a9bbcd144b3467d4619809ce7d2ef5d7f844",
+ "files": {
+  "ambiguity.csv": "c971edb122c89b389a658ab7312fecc9b3761fc9df47a20292f5c1699ebe5592",
+  "analytical.csv": "313a4dc1b4dffbc4e5ce97a4b50e7612f29eaefcfd2ca7714f87e5cc3955271f",
+  "decision.npy": "e7c5295ff70b7d99c8c8234991f166846ddb90ea7159687134a5af59f335b61d",
+  "external.npy": "6599be57141c17fe5c5219ff25337a08955f46dc449d809700d01d1419c598aa",
+  "rank.csv": "1afe00b2c7aa173c15006f8634483a59078aaa7d0d1a7a3bac8babe75a365d8a",
+  "replay.csv": "f64ddeebd666385866c67bf8210903fd2471e5658b58c7a3b7c48dc7532c2cdc",
+  "replay.npy": "3997bbd0b5ae831aac05f8878eef9992fe2864c00d35a9c00de1f7d166b8f8f1",
+  "signed.npy": "5d517cff9d1473b16ce374bdf78456574966bca81ca5742d0144f68072de8dc5",
+  "stratified.npy": "fe33dc6019ba8af56301b2af920f0cc48fbec5d1dbd373435b92215929eddf89"
+ },
+ "inputs": 22,
+ "part": "aux",
+ "public": "29a695f4702afe0abbdf27295a7cce794c42840347ee8f5c2da27650512f3e06",
+ "selection": "19fead87bd2d3f23d6862012f53bde249d8f863338f9d50415ad57bebce835a0",
+ "version": "h25-summary1"
+}

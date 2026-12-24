@@ -136,7 +136,9 @@ class Study:
             stamps.append(record["archive"])
             for name in ("index.json","package.json",*(f for f in record["files"]if f.endswith(".csv"))):
                 src=folder/name
-                out=report/k/name
+                # AUX is a reserved DOS device. Keep archive part names
+                # intact and give the public report a portable path.
+                out=report/("analytical" if k=="aux" else k)/name
                 out.parent.mkdir(parents=True,exist_ok=True)
                 if not out.exists():
                     shutil.copyfile(src,out)

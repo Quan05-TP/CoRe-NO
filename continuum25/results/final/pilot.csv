@@ -1,0 +1,11 @@
+panel,total,Twelve,Thermal1Now,mixedQuartets
+Wave-Layer,480,480,0,
+Wave-Gauss,480,480,0,
+Porous,92,0,92,
+FilterDNS,536,0,536,
+Collision,69,0,69,
+Discontinuous,100,88,12,
+Inclusions,100,97,3,
+strata,9216,9216,0,0
+bumps,9216,9216,0,0
+plume,9216,0,9216,0

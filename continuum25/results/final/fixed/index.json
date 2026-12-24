@@ -1,0 +1,24 @@
+{
+ "archive": "ee1d945e07fd4907c51ab11cea468a70a25aa3070d39622fae4944fff1bad3b4",
+ "artifact": "bea4e2d1547d1f3b03a5f42c77a9a9bbcd144b3467d4619809ce7d2ef5d7f844",
+ "files": {
+  "actions.npy": "4677662e6f11d53b78c1da14930f67fc11cbbb9889ed5a3dfa70179d3575fd60",
+  "bins.csv": "45211137c0fdcbc90f3d0604cba2af11658da228aabb241f9d0d8992f99b4ee3",
+  "brier.npy": "913d611caefdb4653af4ceff7ac6285876a0cb9e1cbeed7a2e6ac7b8e74c65e7",
+  "brier_sign.npy": "6b7eb5e75b905de5a83af5ce44f08e02a8946009daf109b61e77cfe7c5a1023c",
+  "external.npy": "d9fa2c640ab182c0ed0333a911c1b8925b66250749f9bca63802e95e3e51bb69",
+  "paths.csv": "15b4154da532cd85c1a850ae1f6b94702a7bb4bb9120b3008f4137c5e8cb9600",
+  "recovery.csv": "851c50d9afdd544c7bde75ebab8f67b9313d742133d664090bf107b952314dc9",
+  "retained.csv": "9e7e4e02014b09bd26db85c08f93496fedd42947b0013e83870627fc99378513",
+  "signed.npy": "3792961443801abd1727edd244960b743f01a30b8b2f39e11eaba8b41d128c5d",
+  "spectra.npy": "5e0cedff558092920eeaf84c9bd8946f72699a1bcc7300210c8ddec348744fe2",
+  "stratified.npy": "69fe5c1990c719f088412ec5854cc9bf545c665c1d203a0e656b6ef2e05c3384",
+  "support.csv": "a679893728f811712d57e4aa0bf1bb920f755545466b97c9f3c0d6cea012bfc5",
+  "transfer.csv": "3de5bddc9dd85859b9d4a6ace07ac92d998c628d0f72c5eecbad2995703be02d"
+ },
+ "inputs": 720,
+ "part": "fixed",
+ "public": "29a695f4702afe0abbdf27295a7cce794c42840347ee8f5c2da27650512f3e06",
+ "selection": "19fead87bd2d3f23d6862012f53bde249d8f863338f9d50415ad57bebce835a0",
+ "version": "h25-summary1"
+}
