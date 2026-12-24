@@ -17,7 +17,8 @@ N,S = I.N,I.S
 WIDTH = 176
 SIZE = 160+40*5
 ARMS = ("Free","Fixed","Drift","TwoWay","Wrong","Reverse","Exchange","Balanced",
-        "OneWay","NoFlow","Instant","Identity","Bands","Sparse")
+        "OneWay","NoFlow","Instant","Identity","Bands","Sparse",
+        "Independent","Standing","Incoming","Outgoing","Symmetric","Scrambled","Backward")
 
 
 @lru_cache(None)
@@ -30,11 +31,11 @@ def delay(arm):
     x = np.arange(10)
     j = np.where(x<5,1,-1)
     p = np.eye(10,dtype="f4")
-    if arm=="Wrong":
+    if arm in ("Wrong","Scrambled"):
         x = np.array([6,9,5,1,3,7,0,4,8,2])
-    if arm=="Identity":
+    if arm in ("Standing","Identity"):
         j = j*0
-    r = -1 if arm=="Reverse" else 1
+    r = -1 if arm in ("Reverse","Outgoing") else 1
     offsets = np.stack([x,x-r*j,x-2*r*j,x+r*j,x+2*r*j])
     return p[offsets.clip(0,9)]
 
@@ -42,17 +43,17 @@ def delay(arm):
 @lru_cache(None)
 def filters(arm):
     m = np.eye(4,dtype="f4")
-    if arm in ("Bands","Balanced","Exchange"):
+    if arm in ("Bands","Balanced","Exchange","Incoming","Outgoing","Symmetric",
+               "Standing","Scrambled","Backward"):
         m = H.basis().T.astype("f4")
     return m
 
 
 def schema(arm):
-    free = arm=="Free"
     enabled = np.ones(5,"f4")
     if arm in ("Fixed","NoFlow","Identity"):
         enabled[1:] = 0.
-    if arm in ("OneWay","Reverse"):
+    if arm in ("OneWay","Reverse","Incoming","Outgoing"):
         enabled[3:] = 0.
     scale = np.array([.31,.43,.32,.43,.32],"f4")
     offset = np.array([.41,.09,.04,.09,.04],"f4")
@@ -64,19 +65,25 @@ def schema(arm):
         scale *= 1.5
     if arm=="NoFlow":
         offset[1:] = 0.
+    if arm=="Standing":
+        # A depth-local recurrence with all channels live.
+        offset[:] = np.array([.67,0.,0.,0.,0.],"f4")
+        scale *= .72
+    if arm in ("Incoming","Outgoing"):
+        offset[:] = np.array([.41,.18,.08,0.,0.],"f4")
     return enabled*scale,offset
 
 
 def link(v,arm):
     n = len(v)
-    if arm=="Free":
+    if arm in ("Free","Independent"):
         def rev(g):
             p = np.zeros_like(v)
             p[:,:160] = g
             return p
         return v[:,:160],rev
     basis = filters(arm)
-    reverse = arm=="Exchange"
+    reverse = arm in ("Exchange","Backward")
     origin = v[:,:160].reshape(n,4,4,10)
     if reverse:
         origin = origin[:,::-1]
@@ -88,7 +95,8 @@ def link(v,arm):
     # are shared over three time steps but vary by sample and depth.
     step = np.einsum("nxdp,pds->nxds",coeff,delay(arm),optimize=True)
     alpha = .37 if arm=="Instant" else 1.
-    beta = .38 if arm=="Balanced" else .72
+    beta = .38 if arm in ("Balanced","Standing","Incoming","Outgoing","Symmetric",
+                            "Scrambled","Backward") else .72
     if arm=="Sparse":
         beta = .44
     y = [source[:,0]]
