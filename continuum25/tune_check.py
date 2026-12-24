@@ -12,7 +12,10 @@ def clock(t,limit=None):
     step=t["quantum"]
     assert [r[0]for r in v]==list(range(step,step*(1+len(v)),step))
     assert np.min(np.diff([0.]+[r[1]for r in v]))>0.
-    assert t["used"]==M.choose_cap(v,t["fixed"],t["limit"])
+    # JSON converts the timed (step, elapsed) tuple to a two-item list.
+    # Compare the same exact values and keys after wire normalization.
+    selected=M.choose_cap(v,t["fixed"],t["limit"])
+    assert t["used"]=={k:list(pair)for k,pair in selected.items()}
     if limit is not None:
         assert t["limit"]==limit
     assert t["lr"]==M.LR and t["batch"]==M.BATCH
