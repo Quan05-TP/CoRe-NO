@@ -24,8 +24,21 @@ RESTORE = np.concatenate([np.argsort(ORDER)+N*i for i in range(len(UNITS))])
 COUNT = len(RESTORE)
 RECORD = "all_predictions28.json"
 TRACES = ("Trace","TraceJ0")
-ADDED = ()
-METHODS = ADDED + P.ALL
+FITTED = ("Anchor","Shift","Nominal","Same","Contrast","Uniform","Tangent","Free",
+          "General","Flat","Gradual","Exposure","Guided","Polar","Real","Axial",
+          "Strong","Direct","Unpaired","Mirror","Sharper","Weak","Lean","Dominant",
+          "WideDirect","Wide")
+OPTIONS = FITTED + ("NoSupport","NoWave","Dephase","NoBand","NoDrift","NoCorrection",
+                    "Control","Global","Shrink","Max","Small","Average","Alternative",
+                    "Large","Diagonal","Levels","Edges","Independent","Blunt","Original","Diffuse")
+ADDED = tuple("Transfer."+k for k in FITTED)
+COMPARATORS = tuple("Transfer."+k for k in OPTIONS)
+PRIMARY = ADDED[0]
+ALIASES = {k:PRIMARY for k in COMPARATORS if k not in ADDED}
+STRIP = COMPARATORS+("Strong.Symmetric","Strong.Intensive","Response.Inward","Observer.Flow",
+                     "Strong.SymWide","Strong.Unweighted")
+FIT_COUNT = len(ADDED)*len(P.SEEDS)
+METHODS = COMPARATORS + P.ALL
 ARMS = tuple(a+"."+v for a in METHODS for v in R.VERSIONS)+R.REF
 SIZE = len(METHODS)*len(P.SEEDS)*len(P.CLOCKS)
 assert P.MODES == ("Twelve", MODE) and N == 1844 and COUNT == 5532
@@ -46,7 +59,16 @@ def jobs(slot):
     for i,item in enumerate(training(slot)):
         for b in P.CLOCKS:
             yield slot,i,item,b
+    for arm, source in ALIASES.items():
+        i = next(i for i,t in enumerate(training(slot)) if t[1] == source)
+        for b in P.CLOCKS:
+            yield slot,i,(MODE,arm,P.SEEDS[slot]),b
     yield from Y.jobs(slot)
+
+
+def parent(item):
+    mode,arm,seed = item
+    return mode,ALIASES.get(arm,arm),seed
 
 
 def inventory():
@@ -55,6 +77,12 @@ def inventory():
 
 def check():
     Y.check()
+    assert set(ADDED) <= set(COMPARATORS)
+    for j in range(8):
+        fits = training(j)
+        for slot,i,item,b in jobs(j):
+            if item[1] in COMPARATORS:
+                assert slot==j and fits[i]==parent(item)
     pairs = inventory()
     assert all(len(list(jobs(j))) == SIZE//8 for j in range(8))
     assert all(m == MODE for slot, source, _, (m,a,s), b in pairs)
@@ -98,3 +126,23 @@ def names():
     numeric = {MODE+"_"+a+".npz" for a in R.NUMERIC}
     assert len(records) == SIZE
     return {k+".npz" for k in records} | numeric, {k+".json" for k in records}, numeric
+
+def pin(home,code):
+    here=Path(__file__).resolve().parents[1]
+    assert here==home/("src"+code[:10]) and H.checksum(here/"pins.sha256")==code
+    for line in (here/"pins.sha256").read_text().splitlines():
+        h,k=line.split("  ")
+        assert H.checksum(here/k)==h
+
+
+def upstream(code,arm):
+    if arm in COMPARATORS:
+        return code
+    if arm in P.ADDED:
+        return WEIGHTS
+    assert arm in R.NAMES
+    return H.TRAIN
+
+
+def record(home,code,item):
+    return P.record(home,upstream(code,item[1]),parent(item))
