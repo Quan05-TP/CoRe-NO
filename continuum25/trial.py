@@ -102,17 +102,8 @@ def model_fit(mode,arm,seed,data,device="cuda",**kw):
 
 @torch.no_grad()
 def sanity(model,data):
-    model.eval()
-    for z in data:
-        x=z[:17,0,:75]
-        a,b=model(x)
-        if a.shape!=(len(x),160)or b.shape[1]<6 or not torch.isfinite(a).all()or not torch.isfinite(b).all():
-            raise ValueError("invalid prediction")
-        u,v=model(x.flip(0))
-        if (not torch.allclose(a,u.flip(0),rtol=.003,atol=.003)or
-            not torch.allclose(b[:,:6],v.flip(0)[:,:6],rtol=.003,atol=.003)):
-            raise ArithmeticError("permutation check failed")
-    return True
+    from .invariance import audit
+    return audit(model,[z[:17,0,:75]for z in data])
 
 
 def train(home,code,slot,index,item,data,metrics):
@@ -130,15 +121,15 @@ def train(home,code,slot,index,item,data,metrics):
     m,clock,states=model_fit(mode,arm,seed,data,fixed=FIXED,maximum=MAXIMUM,
                              batch=BATCH,limit=LIMIT,quantum=512)
     end=time.time()
-    weights={}
+    weights={k:M.save(statefile(file,k),states[k])for k in BUDGETS}
+    checks={}
     for k in BUDGETS:
         m.load_state_dict(states[k],strict=True)
-        sanity(m,data)
-        weights[k]=M.save(statefile(file,k),states[k])
+        checks[k]=sanity(m,data)
     q=dict(code=code,mode=mode,arm=arm,seed=seed,source=metrics,slot=slot,index=index,
            node=socket.gethostname(),device=torch.cuda.get_device_name(),
            start=start,end=end,version=str(torch.__version__),cuda=str(torch.version.cuda),
-           peak=torch.cuda.max_memory_allocated(),clock=clock,weights=weights)
+           peak=torch.cuda.max_memory_allocated(),clock=clock,weights=weights,checks=checks)
     P.publish(file,q)
     print("saved",index,*item,clock["used"]["time"][0],
           round(clock["used"]["fixed"][1],2),int(q["peak"]/1.e6),flush=True)
