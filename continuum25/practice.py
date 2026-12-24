@@ -101,7 +101,11 @@ def network(arm):
 
 
 def train(data,dev,internal,arm,seed,steps=DEV_STEPS,batch=DRAWS,device="cuda",
-          graph=True,scan=SCAN,on_check=None,lr=.00047):
+          graph=True,scan=SCAN,on_check=None,lr=.00047,stream=None):
+    if graph and stream is None and device!="cpu":
+        from .stream import fit
+        return fit(data,dev,internal,arm,seed,steps,batch,device,graph=graph,
+                   scan=scan,on_check=on_check,lr=lr)
     if steps<16 or (device=="cpu"and graph):
         raise ValueError("training configuration")
     torch.manual_seed(seed)
@@ -132,7 +136,7 @@ def train(data,dev,internal,arm,seed,steps=DEV_STEPS,batch=DRAWS,device="cuda",
         fixed.copy_(ids[i])
         if i==12 and graph:
             graph_handle=torch.cuda.CUDAGraph()
-            with torch.cuda.graph(graph_handle):
+            with torch.cuda.graph(graph_handle,stream=stream):
                 val=update()
         if i<12 or not graph:
             val=update()
