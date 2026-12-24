@@ -1,0 +1,26 @@
+{
+  "file": "Rim25a98c4a6152.zip",
+  "pin": "a98c4a6152100458a9b0d8e0fede5e0e3e1416104dc65115405816da2dfbfd9f",
+  "sha": "ce520a907fd96d12767a6ad2ce751e02f35c5fe8e068d4a325c6188068ba90e8",
+  "size": 53340,
+  "files": [
+    "__init__.py",
+    "arrays.json",
+    "intake.py",
+    "lattice.py",
+    "packed.py",
+    "practice.py",
+    "channels.py",
+    "stream.py",
+    "transit.py",
+    "evolution.py",
+    "orbit.py",
+    "secant.py",
+    "meter.py",
+    "reader.py",
+    "rates.py",
+    "lift.py",
+    "reference.py",
+    "tune.py"
+  ]
+}

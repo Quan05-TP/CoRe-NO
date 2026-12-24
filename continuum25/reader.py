@@ -3,7 +3,7 @@ import numpy as np
 import torch
 from torch import nn
 from . import (practice as P, channels as C, reference as B, evolution as E,
-               transit as T, orbit as O, secant as S)
+               transit as T, orbit as O, secant as S, rates as R, lift as H)
 
 
 class Input(nn.Module):
@@ -56,6 +56,12 @@ def create(mode,arm,data=None):
     if name=="Secant"and kind in S.ARMS:
         w=before(S.metric,75,2)
         return S.Chart(kind,mode,w),S.loss
+    if name=="Rate"and kind in R.NAMES:
+        w=before(lambda v:R.learn(v,mode,kind),75,3)
+        return R.Transport(kind,mode,w),R.loss
+    if name=="Lift"and kind in H.NAMES:
+        w=before(H.calibrate,84,2,True)
+        return H.Lift(kind,mode,w),H.loss
     raise ValueError(arm)
 
 
@@ -87,4 +93,5 @@ if __name__=="__main__":
     torch.set_num_threads(1)
     for mode in P.I.MODES[:2]:
         check(mode,["Reference."+k for k in B.NAMES]+["Evolution.Readout","Evolution.Cascade",
-              "Evolution.Direct","Transit.Transit","Transit.Direct","Orbit.Orbit","Secant.Secant"])
+              "Evolution.Direct","Transit.Transit","Transit.Direct","Orbit.Orbit","Secant.Secant",
+              "Rate.Rate","Rate.Packet","Lift.Lift","Lift.Free","Lift.Offset"])
