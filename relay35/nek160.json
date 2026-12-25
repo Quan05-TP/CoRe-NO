@@ -1,0 +1,96 @@
+{
+  "addresses": "b6d642676d3ba5f939456034325ec22f49137530e1314f794dcb32b5373a675c",
+  "cases": 160,
+  "meta": {
+    "Nek0": {
+      "cases": 32,
+      "ids": "3459eb4d85aae9f9e286268c4d86c945ad01916a2f02032d7380ae7ceb343fbb",
+      "input": "2ffa7bc9d42845a803af843216e55b9e16990737914b0a00c4952885c68083af",
+      "rayleigh": 100000,
+      "run": "Nek0",
+      "sha": "70a7a2aae46cd192bfbde906ee1c071490a7d078cd02999213f50dda38b48336",
+      "target": "efbf4caf6cb5fa41de27f3989aa16289db5a075190eb25d7eec4101e38511c7e",
+      "time": [
+        3550,
+        3600,
+        3650,
+        3700,
+        3750,
+        3800,
+        3850
+      ]
+    },
+    "Nek1": {
+      "cases": 32,
+      "ids": "f50975a8af1a36edf80287c69df6a5d773bb225358fed856329f8a1319824db5",
+      "input": "38537137b6fc6be4802c93839c384d5c6f8b5e076d90daf39c94b77e1d09befc",
+      "rayleigh": 1000000,
+      "run": "Nek1",
+      "sha": "8b473567f8b72a65f1492dc8285347a00389a7af54f34260fa1ed5bea95f0c48",
+      "target": "65057ab77f9417c8dd4be97438782f47a9b0308be9e72d91c4b82063915f6dbb",
+      "time": [
+        3550,
+        3600,
+        3650,
+        3700,
+        3750,
+        3800,
+        3850
+      ]
+    },
+    "Nek2": {
+      "cases": 32,
+      "ids": "5533050481b19f7e6f7837380c7b3d16ca415a983f9e5720c622062a85572162",
+      "input": "1e3ced9823cc2db0590d3c8988b8aec83b2ee464bd7db7b27cba8722247816c4",
+      "rayleigh": 10000000,
+      "run": "Nek2",
+      "sha": "1ba55e2cf8e7b0da8ed20e59bdfaa5411365271adacc4bebbc146df08131a343",
+      "target": "e4443fa84b8d6ba7e010c6ed1637a406336f7029eb534be1ce388a9b606dab99",
+      "time": [
+        3150,
+        3200,
+        3250,
+        3300,
+        3350,
+        3400,
+        3450
+      ]
+    },
+    "Nek3": {
+      "cases": 32,
+      "ids": "b61ef2f1fca08554a819d4a8c40caf9fdd1df327dd90ba76ea2df5fcd0fe3f5c",
+      "input": "39d75f2ba7411198bbe88b0c0a35f06febaa01327cc80c6f17b35ed36e651a04",
+      "rayleigh": 100000000,
+      "run": "Nek3",
+      "sha": "b1c1e96ce194be6b7bf3f118b9c193c1ed94422396a6c2626d0346b76a3d4d12",
+      "target": "41f4aa97ef9c8b279ac20d77166b62b4e74bd7209ac40f8c8d62734d32adaacc",
+      "time": [
+        3050,
+        3100,
+        3150,
+        3200,
+        3250,
+        3300,
+        3350
+      ]
+    },
+    "Nek4": {
+      "cases": 32,
+      "ids": "0b5f4a4254d4f71bae1b072a981a6a323525223220d95cb2ebfdecf1d837011c",
+      "input": "b5d5833c0be9eff213d8964b25d25346c40207c1919de623a7dc5dc39371fa57",
+      "rayleigh": 1000000000,
+      "run": "Nek4",
+      "sha": "2dc8275b43c5efd9936056a4b6beaba6d03ecf0ae9ebc0a0fec4f38b5bb0f650",
+      "target": "76133bfc028f84c7292754d3b42702f922a8f73b7e4f282b3bfa275fb5d33674",
+      "time": [
+        4020,
+        4040,
+        4060,
+        4080,
+        4100,
+        4120,
+        4140
+      ]
+    }
+  }
+}

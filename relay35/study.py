@@ -7,7 +7,7 @@ from reach33 import innovation
 from relay34 import study as S
 from escape30 import budget
 from resolve31 import learn
-from . import source,path,losses,chain
+from . import source,path,losses,chain,martingale
 
 
 SEEDS=(3509681,3509749,3509791)
@@ -21,6 +21,7 @@ CAP=40.
 
 
 def create(k,data):
+    if k in martingale.TYPES:return martingale.Reader(k,data),martingale.loss
     if k in chain.TYPES:return chain.Reader(k,data),losses.fit_loss
     if k in path.TYPES:
         return path.Reader(k,data),losses.fit_loss
