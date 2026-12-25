@@ -45,6 +45,10 @@ def tests(folder,root,older):
 
 def fit(k,bank,seed,steps=8192,batch=32,cap=36.,quantum=256,lr=.00041):
     args=dict(steps=steps,batch=batch,cap=cap,quantum=quantum,lr=lr)
+    from . import subspace as Z
+    if k in Z.NAMES:
+        return budget.fit(lambda:Z.Reader(k,bank),Z.loss,bank,seed,limit=cap,
+               fixed=steps,batch=batch,quantum=quantum,maximum=steps*8,lr=lr)
     if k not in C.TYPES:
         return S.fit(k.removesuffix("33"),bank,seed,**args)
     return budget.fit(lambda:C.Reader(k,bank),C.loss,bank,seed,limit=cap,
@@ -52,6 +56,8 @@ def fit(k,bank,seed,steps=8192,batch=32,cap=36.,quantum=256,lr=.00041):
 
 
 def restore(k):
+    from . import subspace as Z
+    if k in Z.NAMES:return Z.Reader(k)
     if k in C.TYPES:return C.Reader(k)
     return contrast.reader(k.removesuffix("33"))
 
