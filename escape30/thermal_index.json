@@ -1,0 +1,74 @@
+{
+  "afid": {
+    "repo": "xinzhiqian/PINN-for-2D-Rayleigh-Benard-convection",
+    "sha": "acee4f2874d60de2e83e9f5f966fdaa66bde26fe",
+    "tree": [
+      {
+        "path": "RB_Data.mat",
+        "sha": "ee0fd346b1b40ed74afa0ef636bb02d374dbfdc6",
+        "size": 20964031
+      }
+    ]
+  },
+  "cube": {
+    "repo": "DLR-AS-BOA/RBC-PINN",
+    "sha": "315ed6643ee97d3717dd4ad4a273e118d943e310",
+    "tree": [
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00000.npz",
+        "sha": "ee522202faa9c3ebae510953a7572268c848fff1",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00001.npz",
+        "sha": "833cdb5cfd8daccf6c5af6ef3be0d5da3fd4f11f",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00002.npz",
+        "sha": "4f0bac44197b23c7a8e8a4f1e79affeac10777c0",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00003.npz",
+        "sha": "092cf857e247b3c3b9710069effd10e1b64c6357",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00004.npz",
+        "sha": "9a9fdf44733691a7cbb3b9beb2f2e6caca9f83bd",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00005.npz",
+        "sha": "53de4ed38aa1aa6662bd0849fae6491ba01aff78",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00006.npz",
+        "sha": "a27409017a40f1ff63c021f4464e000b483bf6b0",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00007.npz",
+        "sha": "96cdc9184d4d01ee18d08ba495f643e33a766ed3",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00008.npz",
+        "sha": "c470bd423417de5a5755ac22f64182be19d0d2d8",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00009.npz",
+        "sha": "2e3617bba18bbf88ef1957a08fc8f02aa700d7ec",
+        "size": 18874630
+      },
+      {
+        "path": "data/RBC_PTV_1E6_07/input/raw_data/Points_1E6_07_00010.npz",
+        "sha": "0b9c02ab89d4b71ffa10a661fbec4392af21d929",
+        "size": 18874630
+      }
+    ]
+  }
+}
