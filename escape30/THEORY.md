@@ -80,3 +80,53 @@ G(c)−2ρ under a Wasserstein-1 shift of radius ρ. The radius is likewise
 unknown. The two types of shift are different. Use these predictions
 for falsifiable diagnostics of direction, scale and selective risk.
 Do not infer identification of physical causes from a good forecast.
+
+### How to compare two response spaces without knowing the interior
+
+Fix history x and an orthonormal frame F with k columns in R^d,
+chosen using x and training data only. Write R=Y−b, q=FᵀR and
+r=‖R−Fq‖. For any decision c=b+Fh, Pythagoras gives the identity
+
+    ‖Y−c‖ = ‖(q,r)−(h,0)‖.
+
+**Consequence.** The joint conditional law of the k signed projections
+and the one nonnegative radius suffices for every full-field decision
+in this affine space. No assumption of Gaussianity, independence,
+or zero mean of missing components is needed. Atoms at b are exactly
+(q,r)=(0,0). Among deterministic encodings preserving all these
+distances, the representation loses no recoverable distance information.
+Distance at h=0 gives ‖R‖. Differences of squared distances at h=0
+and each unit axis give every qᵢ. These in turn fix r. Varying the
+orientation of the unresolved vector changes none of the distances.
+If an axis is unavailable at deployment, fold its squared coefficient
+into r². The result remains exact on the reduced space for a fixed law.
+
+The slope for attainable actions is ‖Fᵀg‖−p. Even when the slope is
+positive, the oracle lower bound on RMSE is E[r]/√d. This separates
+two distinct failures. An adequate space with uncertain signs can have
+almost zero radius and zero slope. Conversely, nearly fixed signs of a
+small component can coexist with a large unresolved remainder. Mean
+squared projection energy alone cannot distinguish these cases.
+
+For a larger frame containing this one, the best achievable population
+excess risk, with any fixed protective mass at b, cannot increase.
+The corresponding statement for a fitted predictor need not hold.
+A further observation has nonnegative *expected* decision value for
+the original population, since the old decision can ignore it. To
+rank observations one needs the joint law of Y and the observation,
+with the expected posterior optimum evaluated before buying the
+observation. Ranking by the largest reduction in r, variance, or
+predicted entropy alone is not in general equivalent. For example, if
+Y is equally likely to be ±1 and ±10 in one dimension, measuring |Y|
+can leave zero optimal expected gain while measuring sign strictly
+reduces risk. A perfect observation of |Y| would still leave both
+conditional signs equally likely.
+
+[Tests](test_coordinates.py) check the distance, robustness thresholds,
+missing axes, weighted unresolved-risk bound and descent against
+direct ambient optimization. [Code](coordinates.py) uses row frames
+and zero padding. The representation identity is exact for the true
+conditional distribution. Neighbor transport, magnitude caps, the
+pulse bank and pooled unresolved energies in our forecasts are
+estimators. They need not preserve that distribution across systems.
+Neither a proof of transfer nor a guarantee on a held-out field follows.
