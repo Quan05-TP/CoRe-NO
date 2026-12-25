@@ -8,7 +8,7 @@ from aperture32 import gaussian as G
 from . import stream,risk,forward as F,risk_pilot
 
 PILOT=("Free","Chart","ChartDirect","March","Transport","Aperture","Branch","SymWide",
-       "ChartPure","ChartFast","ChartLoose","TravelTrim","ChartLinear","ChartMix")
+       "ChartPure","Flight","ChartLoose","TravelTrim","FlightReverse","FlightLoose")
 
 
 def grade(y,p,prob):
@@ -31,7 +31,7 @@ def model_folder(k):
 
 
 @torch.no_grad()
-def run(args,earlier,dest,models=PILOT,seed=3509681,size=64,device="cpu",tiny=True,clock="fixed"):
+def run(args,earlier,dest,models=PILOT,seed=3509681,size=64,device="cpu",tiny=True,clock="fixed",extra=False):
     # Keep the cost of this public pilot bounded. When tiny=True,
     # use a smaller spatial atlas and shorter wave and motion catalogs.
     torch.set_num_threads(1)
@@ -44,7 +44,7 @@ def run(args,earlier,dest,models=PILOT,seed=3509681,size=64,device="cpu",tiny=Tr
         inputs=np.concatenate([a for k,a,b in data])
         outputs=np.concatenate([b for k,a,b in data])[:,source.D.I.CORE].astype(float)
         ptr=np.cumsum([0]+[len(a)for k,a,b in data])
-        law,cal,val,labels,names=stream.calibration(args,device,size)
+        law,cal,val,labels,names=stream.calibration(args,device,size,extra)
         n=len(cal[0])
         if tiny:
             # Populate the prior from a different split from Cal.
@@ -76,7 +76,9 @@ def run(args,earlier,dest,models=PILOT,seed=3509681,size=64,device="cpu",tiny=Tr
             ev=diag["Evidence"].cpu().numpy()
             raw=diag["Posterior"][:,0].cpu().numpy()
             for style,p in preds.items():
-                score={"Full":ev[:,0],"Verify":ev[:,7],"Robust":ev[:,11]}.get(style)
+                scale=diag["Scale"].cpu().numpy()
+                score={"Full":ev[:,0],"Verify":ev[:,7],"Robust":ev[:,11],
+                       "Margin":scale[:,4],"Hard":scale[:,13]}.get(style)
                 f=p.double().cpu().numpy()
                 assert np.isfinite(f).all()
                 for i,(name,a,b)in enumerate(data):

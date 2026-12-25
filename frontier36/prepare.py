@@ -13,7 +13,7 @@ from relay35 import acoustic,cells,regimes,source
 from relay34 import material,packets
 from reach33 import widths
 from aperture32 import sources,shot,sound
-from . import pressure,shear,parallel
+from . import pressure,shear,parallel,exchange
 
 
 def filehash(path):
@@ -78,6 +78,7 @@ def tasks(root,tiny=False):
     for suffix in ("Study","Cal"):
         x["packet"+suffix]=slot(c,"path eddy periodic",suffix,packets.make,c,suffix,n=64 if tiny else None)
         x["room"+suffix]=slot(d,"Room",suffix,acoustic.make,d,suffix,batches=6 if tiny else None)
+        x["interface"+suffix]=slot(d,"Layered",suffix,exchange.generate,d,suffix,batches=6 if tiny else None)
         x["shear"+suffix]=slot(d,"Shear",suffix,shear.generate,d,suffix,batches=6 if tiny else None)
         x["extra"+suffix]=slot(d,"Pulse Plume",suffix,regimes.generate,d,suffix,batches=6 if tiny else None)
     for j,k in enumerate(("Layer","Gauss")):
@@ -131,7 +132,7 @@ def prepare(root,slot,code,tiny=False):
     torch.set_num_threads(1)
     start=time.monotonic()
     jobs=tasks(root,tiny)
-    assert len(jobs)==(23 if tiny else 59)
+    assert len(jobs)==(25 if tiny else 61)
     while True:
         pending=0
         for k,entry in jobs.items():
@@ -157,8 +158,9 @@ def validation(root,n=384):
     folders=paths(root)
     rows=list(source.synthetic(*folders,"Cal"))+list(regimes.tests(folders[0],"Cal"))
     rows.extend(shear.tests(folders[0],"Cal"))
+    rows.extend(exchange.tests(folders[0],"Cal"))
     j,idx,x,y,g=source.select(rows,n)
-    assert len(set(j))==len(j)==50
-    assert x.shape==(50*n,75) and y.shape==(50*n,160)
+    assert len(set(j))==len(j)==56
+    assert x.shape==(56*n,75) and y.shape==(56*n,160)
     assert np.isfinite(x).all()and np.isfinite(y).all()
     return j,idx,x,y,g

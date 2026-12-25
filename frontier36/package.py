@@ -19,7 +19,7 @@ SAME={
 "relay34":"continuation geometry packets",
 "relay35":"chain jets dispersion gauge losses shell robust path martingale cells acoustic regimes",
 "resolve31":"clock_test sensor_pairs",
-"frontier36":"__init__ pressure prepare shear bridge branch arrival aperture risk chart flight catalog stream deploy decision trust forward parallel protocol receipt",
+"frontier36":"__init__ pressure prepare shear bridge branch arrival aperture risk chart flight exchange margin catalog stream deploy decision trust forward parallel protocol receipt",
 }
 
 

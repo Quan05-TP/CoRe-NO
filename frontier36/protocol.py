@@ -6,15 +6,15 @@ CLOCKS=("fixed","time")
 BUDGET=dict(steps=32768,batch=128,limit=300.,quantum=512,lr=.00041)
 RECORDS=10620
 PROFILES=("native","contrast")
-FAMILIES=(118784,135168,190464)
+FAMILIES=(118784,135168,215040)
 COMMON=("March","Transport","Regress","SymWide","LiftNative","PastWideDirect",
         "Conv","Fourier","DeepONet","Attention")
 RECENT=("TravelTrim","TravelBig","JetTime","NoVector","FlowJet","Cues",
         "DispDirect","RelayNative","ShellDirect","FloorAux")
 SELECT=("Branch","BranchFree","BranchDirect","BranchFlat",
         "Aperture","ApertureFree","ApertureDirect","AperturePast")
-ACTIVE=("Chart","ChartPure","ChartFast","ChartMix","ChartLoose","ChartDirect",
-        "ChartLinear","ChartZero","ChartNoFit","ChartBackward","ChartNoFlow","ChartNoLag")
+ACTIVE=("Chart","ChartPure","Flight","FlightReverse","ChartLoose","ChartDirect",
+        "FlightLoose","ChartZero","FlightStatic","ChartBackward","ChartNoFlow","ChartNoLag")
 MORE=("ControlWide","Anchor","DynamicCouple","NoStatic","Intense","Recurrent","Cross","SymMetric")
 MODELS=ACTIVE+COMMON+SELECT+RECENT+MORE
 assert len(MODELS)==len(set(MODELS))==48
@@ -25,7 +25,7 @@ def roster(slot):
     return MODELS[(slot*7)%len(MODELS):]+MODELS[:(slot*7)%len(MODELS)]
 
 
-ADJUST=("Full","Verify","Robust","Model","Identified")
+ADJUST=("Full","Verify","Robust","Model","Identified","Margin","Hard")
 NATURAL=("Native","Contrast","Replace","Offset","Affine")
 DETAIL=("NoArrival","NoWave","NoFlow","NoCatalog","NoBands","NetOnly",
         "Reverse","NoAgreement","NoClock","NoMeta","Wide","Short","Conservative","Square")
@@ -34,7 +34,8 @@ AUDIT=("Early","Impute","Reflect")
 TWOSTAGE=tuple(k for k in SELECT+ACTIVE if k!="ApertureDirect")
 ORDER=("Ridge","Nystrom","FullAKR")
 STANDALONE=("Envelope","Pulse","Edge","Atlas","Catalog","Motion","Arrival","ArrivalReverse")
-STAT=("Posterior","Evidence")
+STAT=("Posterior","Evidence","Scale")
+PHASE=("Flip","Delay","Advance")
 
 
 def columns(name):
@@ -43,7 +44,7 @@ def columns(name):
     if name in ORDER:return NATURAL+ADJUST
     assert name in MODELS,name
     return NATURAL+ADJUST+(DETAIL if name in EXPERIMENT else ())+(
-        AUDIT if name in TWOSTAGE else ())
+        AUDIT if name in TWOSTAGE else ())+(PHASE if name.startswith('Flight')else ())
 
 
 def plans(slot):
@@ -67,18 +68,18 @@ COMPOUNDS={
     "across":dict(Room=1./3,Smoke=1./3,Tracer=1./6,Buoyancy=1./6)}
 LOCAL=("Hold","Trace","TraceJ0","GappyPOD","LSE","Localized",
        "Circular","Spherical","Directed","Drift")
-NOMINEE="Chart.Verify"
+NOMINEE="Chart.Margin"
 NATIVE="Chart.Native"
 SHARED=COMMON+RECENT+MORE
 OPTIONS=("Native","Contrast")+ADJUST
-SECONDARY=("Chart.Full","Chart.Robust",NATIVE,"Chart.Impute","ChartZero.Native",
+SECONDARY=("Chart.Verify","Chart.Hard","Free.Margin","Flight.Margin","Flight.Native","Chart.Full","Chart.Robust",NATIVE,"Chart.Impute","ChartZero.Native",
            "Free.Verify","Free.Robust","Free.Full","Free.Model","Free.Identified")
-INTEREST=("Chart","ChartPure","ChartZero","ChartDirect","ApertureDirect","Aperture",
+INTEREST=("Chart","Flight","FlightReverse","FlightLoose","FlightStatic","ChartPure","ChartZero","ChartDirect","ApertureDirect","Aperture",
           "Branch","March","SymWide","ControlWide","NoStatic","DynamicCouple",
           "TravelTrim","Transport","Regress","Free","FullAKR")
 DRAWS=10000
 PAIRED=36120371
-NAMESPACE="H36_1"
+NAMESPACE="H36_2"
 assert sum(COUNTS)==RECORDS
 
 
@@ -89,12 +90,12 @@ def names(k,choices=None):
 TRAINED=tuple(h for k in MODELS for h in names(k))
 STATIC=tuple(h for k in ("Free",)+ORDER for h in names(k))+LOCAL
 METHODS=TRAINED+STATIC
-assert len(TRAINED)==579 and len(STATIC)==67 and len(set(METHODS))==646
+assert len(TRAINED)==687 and len(STATIC)==75 and len(set(METHODS))==762
 assert NOMINEE in METHODS
 assert set(SECONDARY)<=set(METHODS)
 assert all(len(plans(i))==96+(i==0)+(i<3)for i in range(8))
 PRIOR=tuple(h for k in SHARED for h in names(k,OPTIONS))
-MATCHED=tuple(k+".Verify"for k in SHARED)
+MATCHED=tuple(k+".Margin"for k in SHARED)
 BARE=tuple(k+".Native"for k in SHARED)
 PRACTICAL=PRIOR+LOCAL+names("Free",STANDALONE+ADJUST)+tuple(
              h for k in ORDER for h in names(k,OPTIONS))
@@ -103,8 +104,8 @@ CURRENT=tuple(k for k in METHODS if k!=NOMINEE and
 POOLS=dict(practical=PRACTICAL,matched=MATCHED,bare=BARE,current=CURRENT,
            static=tuple(k for k in STATIC if k in PRACTICAL),
            trace=("Trace",),stack=("FullAKR.Native",),hold=("Hold",),
-           prior=("Free.Identified",),neural=("Free.Verify",))
-assert len(SHARED)==28 and len(PRIOR)==196 and len(PRACTICAL)==240
+           prior=("Free.Identified",),neural=("Free.Margin",),all=tuple(k for k in METHODS if k!=NOMINEE))
+assert len(SHARED)==28 and len(PRIOR)==252 and len(PRACTICAL)==304
 assert all(set(v)<=set(METHODS)and NOMINEE not in v for v in POOLS.values())
 
 

@@ -5,10 +5,10 @@ import numpy as np
 import torch
 from relay35 import study,guard
 from reach33 import innovation
-from . import deploy as D,stream,decision as Q,risk,trust,prepare as P
+from . import deploy as D,stream,decision as Q,risk,trust,margin,prepare as P
 
 from .protocol import (ADJUST,NATURAL,DETAIL,EXPERIMENT,AUDIT,TWOSTAGE,
-                       ORDER,STANDALONE,STAT,columns,plans,target)
+                       ORDER,STANDALONE,STAT,PHASE,columns,plans,target)
 
 
 def restore(stem,meta):
@@ -30,7 +30,7 @@ def save(stem,meta,preds,params,seconds,gpu,ref=None):
         payload['Strip']=strip.float().cpu().numpy()
         assert np.array_equal(payload['Native'],payload['Strip'][:,guard.D.I.CORE])
     for k,v in payload.items():
-        assert v.shape==(rows,dict(Posterior=19,Evidence=14,Strip=160).get(k,16)),(k,v.shape)
+        assert v.shape==(rows,dict(Posterior=19,Evidence=14,Scale=18,Strip=160).get(k,16)),(k,v.shape)
         assert np.isfinite(v).all(),k
     tmp=stem.with_suffix(".tmp"+str(os.getpid()))
     with tmp.open("wb")as f:np.savez(f,**payload)
@@ -99,6 +99,17 @@ def compute(fn,x,x2,scale,last,rows,net=None):
         for name,q in zip(AUDIT,values[:3]):
             preds[name]=torch.cat(q).index_select(1,net.core)/40.
         r["counterfactual"]=Q.stamp()-begin
+        if net.kind.startswith("Flight"):
+            begin=Q.stamp()
+            try:
+                for tag,flip,delay in zip(PHASE,(True,False,False),(0.,.5,-.5)):
+                    net.frozen_flip=flip
+                    net.frozen_delay=delay
+                    preds[tag]=fn(x[-rows:])
+            finally:
+                net.frozen_flip=False
+                net.frozen_delay=0.
+            r["phase"]=Q.stamp()-begin
     return v,preds,r
 
 
@@ -116,7 +127,11 @@ def apply(cc,truth,xx,check,p1,p2,geom,name,preds,times):
     a,b,e=trust.verify(xx,forecast,stats,y)
     times["assess"]=Q.stamp()-begin
     preds.update(Full=forecast[n:],Verify=a,Robust=b)
-    params=dict(Posterior=stats[n:],Evidence=e)
+    begin=Q.stamp()
+    fields,factors=margin.predict(xx,forecast,stats,y,("Margin","Hard"))
+    preds.update(Margin=fields[0],Hard=fields[1])
+    times["margin"]=Q.stamp()-begin
+    params=dict(Posterior=stats[n:],Evidence=e,Scale=torch.cat(factors.unbind(0),1))
     def suffix(ctx):
         return tuple(tuple(v[n:]for v in z)for z in ctx)
     test=suffix(xx)
@@ -180,7 +195,7 @@ def run(home,root,slot,code,bank,digest,readings):
     assert P.filehash(path)==readings
     x=np.load(path,allow_pickle=False)
     assert x.shape==(D.RECORDS,75) and x.dtype==np.float32 and np.isfinite(x).all()
-    law,cal,val,labels,names=stream.calibration(P.paths(root/"sources"))
+    law,cal,val,labels,names=stream.calibration(P.paths(root/"sources"),extra=True)
     g=risk.geometry(device)
     inputs,norm,scale,past=data(x,cal,val,device)
     n=len(cal[0])

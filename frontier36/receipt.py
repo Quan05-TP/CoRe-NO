@@ -85,12 +85,23 @@ def read_forecast(path,info):
         assert len(z.files)==len(info["maxima"]) and set(z.files)==set(info["maxima"])
         d={j:z[j]for j in z.files}
     for j,v in d.items():
-        size=dict(Posterior=19,Evidence=14,Strip=160).get(j,16)
+        size=dict(Posterior=19,Evidence=14,Scale=18,Strip=160).get(j,16)
         assert v.shape==(A.RECORDS,size)and np.isfinite(v).all(),(k,j)
         assert v.dtype==(np.float32 if j=="Strip"else np.float64)
         assert np.abs(v).max()==info["maxima"][j]
     if k in A.MODELS:
         assert np.array_equal(d["Native"],d["Strip"][:,CORE])
+    v=d["Full"].reshape(-1,4,4)
+    m=v.mean((1,2),keepdims=True)
+    x=v.mean(2,keepdims=True)
+    y=v.mean(1,keepdims=True)
+    for j,t in ((0,"Margin"),(9,"Hard")):
+        a=d["Scale"][:,j:j+9]
+        assert a[:,:4].min()>=-.45 and a[:,:4].max()<=1.6
+        assert a[:,4].min()>=0. and a[:,4].max()<=1.+1.e-9
+        assert a[:,7:].min()>=0. and a[:,8].max()<=.49
+        z=sum(b[:,None,None]*h for b,h in zip(a[:,:4].T,(m,x-m,y-m,v-x-y+m)))
+        np.testing.assert_allclose(z.reshape(-1,16),d[t],rtol=5.e-10,atol=2.e-14)
     prob=d["Evidence"][:,[0,7,11]]
     assert np.all((prob>=-1.e-9)&(prob<=1.+1.e-9))
     for j,t in ((6,"Verify"),(10,"Robust")):
@@ -110,7 +121,7 @@ def verify(doc):
     assert doc["protocol"]==A.manifest()
     assert common["records"]==A.RECORDS
     for k in ("code","source","readings"):digest(common[k])
-    assert len(doc["sources"])==59 and all(digest(h)for h in doc["sources"].values())
+    assert len(doc["sources"])==61 and all(digest(h)for h in doc["sources"].values())
     assert len(doc["nodes"])==len(doc["done"])==8
     assert len(doc["fits"])==8*len(A.MODELS)
     assert len(doc["out"])==len(list(A.files()))==772
@@ -126,7 +137,7 @@ def verify(doc):
         identity(e,common)
         assert e["plans"]==[list(pair)for pair in A.plans(slot)]
         assert e["slot"]==slot and e["gpu"][0]==card
-        assert e["n"]==e["m"]==9600 and len(set(e["names"]))==50
+        assert e["n"]==e["m"]==10752 and len(set(e["names"]))==56
         assert e["names"]==doc["done"][0]["names"]
         draws=set()
         for k in A.MODELS:
