@@ -1,0 +1,510 @@
+{
+ "Cooling": {
+  "cooling": {
+   "items": 18,
+   "multiplicities": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "unique": 9
+  },
+  "first": {
+   "items": 18,
+   "multiplicities": [
+    18
+   ],
+   "unique": 1
+  },
+  "second": {
+   "items": 18,
+   "multiplicities": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "unique": 18
+  }
+ },
+ "Devitomodel": {
+  "current": {
+   "items": 164,
+   "multiplicities": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "unique": 41
+  },
+  "earlier": {
+   "items": 164,
+   "multiplicities": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "unique": 41
+  },
+  "overlap": 41
+ },
+ "Devitooid": {
+  "current": {
+   "items": 164,
+   "multiplicities": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "unique": 164
+  },
+  "earlier": {
+   "items": 164,
+   "multiplicities": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "unique": 164
+  },
+  "overlap": 0
+ },
+ "Devitoslice": {
+  "current": {
+   "items": 164,
+   "multiplicities": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "unique": 82
+  },
+  "earlier": {
+   "items": 164,
+   "multiplicities": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "unique": 82
+  },
+  "overlap": 0
+ },
+ "Mantle1": {
+  "clocks": {
+   "current": {
+    "items": 97,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 97
+   },
+   "earlier": {
+    "items": 12,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 12
+   },
+   "overlap": 0
+  },
+  "exterior": {
+   "current": {
+    "items": 873,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 873
+   },
+   "earlier": {
+    "items": 108,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 108
+   },
+   "overlap": 0
+  },
+  "temperature": {
+   "current": {
+    "items": 97,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 97
+   },
+   "earlier": {
+    "items": 12,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 12
+   },
+   "overlap": 0
+  }
+ },
+ "Mantle2": {
+  "clocks": {
+   "current": {
+    "items": 103,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 103
+   },
+   "earlier": {
+    "items": 25,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 25
+   },
+   "overlap": 0
+  },
+  "exterior": {
+   "current": {
+    "items": 927,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 927
+   },
+   "earlier": {
+    "items": 225,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 225
+   },
+   "overlap": 0
+  },
+  "temperature": {
+   "current": {
+    "items": 103,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 103
+   },
+   "earlier": {
+    "items": 25,
+    "multiplicities": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "unique": 25
+   },
+   "overlap": 0
+  }
+ },
+ "Silicon": {
+  "geometry": {
+   "items": 96,
+   "multiplicities": [
+    10,
+    8,
+    7,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "unique": 71
+  },
+  "groups": [
+   5,
+   17,
+   41,
+   66,
+   38,
+   44,
+   20,
+   13,
+   44,
+   20,
+   62,
+   44,
+   37,
+   43,
+   40,
+   65,
+   18,
+   14,
+   58,
+   12,
+   20,
+   16,
+   28,
+   44,
+   63,
+   68,
+   44,
+   59,
+   19,
+   55,
+   53,
+   67,
+   30,
+   20,
+   23,
+   20,
+   70,
+   6,
+   70,
+   27,
+   25,
+   22,
+   20,
+   1,
+   54,
+   20,
+   26,
+   33,
+   47,
+   21,
+   70,
+   3,
+   60,
+   20,
+   64,
+   44,
+   4,
+   44,
+   29,
+   56,
+   9,
+   5,
+   69,
+   20,
+   11,
+   36,
+   45,
+   70,
+   32,
+   24,
+   5,
+   31,
+   49,
+   34,
+   20,
+   0,
+   61,
+   8,
+   57,
+   46,
+   42,
+   52,
+   57,
+   2,
+   48,
+   70,
+   70,
+   7,
+   39,
+   50,
+   70,
+   70,
+   15,
+   10,
+   35,
+   51
+  ],
+  "mode": {
+   "calibration": 9,
+   "canonical": 22,
+   "random": 65
+  }
+ },
+ "exteriorFull": {
+  "items": 4060,
+  "multiplicities": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   8,
+   8
+  ],
+  "unique": 3910
+ },
+ "media": {
+  "Marmousi": [
+   {
+    "cfl_fraction": 0.8419990363149212,
+    "max": 4.670000076293945,
+    "min": 1.027999997138977,
+    "section": 0
+   }
+  ],
+  "Overthrust": [
+   {
+    "cfl_fraction": 0.9916477570817503,
+    "max": 5.500000476837158,
+    "min": 2.3416032791137695,
+    "section": 100
+   },
+   {
+    "cfl_fraction": 0.9916477570817503,
+    "max": 5.500000476837158,
+    "min": 2.2733161449432373,
+    "section": 300
+   },
+   {
+    "cfl_fraction": 0.9916477570817503,
+    "max": 5.500000476837158,
+    "min": 2.3862109184265137,
+    "section": 500
+   },
+   {
+    "cfl_fraction": 0.9916477570817503,
+    "max": 5.500000476837158,
+    "min": 2.3216724395751953,
+    "section": 700
+   }
+  ],
+  "Viking": [
+   {
+    "cfl_fraction": 0.714417702301279,
+    "max": 3.962392568588257,
+    "min": 1.4855999946594238,
+    "section": 0
+   }
+  ]
+ },
+ "mix": {
+  "items": 5,
+  "multiplicities": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "unique": 5
+ }
+}

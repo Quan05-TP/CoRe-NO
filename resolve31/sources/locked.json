@@ -1,0 +1,12 @@
+{
+ "arrays": {
+  "Thermal1Now": {
+   "array": "87b78c6b312e1d77730ddb904f1c9ccaa3eba37fcb107e82b9cb98bbf5388aed",
+   "file": "1fd9e7c038f160814aade4a81123d4138cc4e0e8b85912135b78dd758d603176"
+  }
+ },
+ "count": 4572,
+ "order": "c404ef21febbacb294fefeddd4407ee0837c691ba85c97fab6f0557e9c793f11",
+ "positions": "84ba24d105e56a51794c2d68d21dada915d2aa26b8de7f02098ce4bb35598b08",
+ "source": "c0fd9d54a2bbafe3ca2bd2f4f41ce86e5457d59e1cf2bc976861dfdfdb8edee2"
+}
