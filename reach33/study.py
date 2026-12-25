@@ -47,6 +47,10 @@ def tests(root,older):
 
 
 def fit(style,data,seed,steps=8192,batch=32,cap=32.,quantum=256,lr=.00041):
+    from . import pencil
+    if style in pencil.NAMES:
+        return budget.fit(lambda:pencil.Reader(style,data),pencil.loss,data,seed,limit=cap,
+                fixed=steps,batch=batch,quantum=quantum,maximum=steps*8,lr=lr)
     if style in COMMON:
         return R.fit(style,data,seed,D.FIXED,steps,batch,cap,quantum,lr)
     return budget.fit(lambda:I.Net(style,data),I.loss,data,seed,limit=cap,
