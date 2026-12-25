@@ -153,7 +153,7 @@ def verify(folder,doc):
         adjusted_confidence=98*351,alignment=98*90,strip=98*297*4,routes=98,oracle=98*12,
         diagnostic=98*23,groups=2210,frontier=98*44,unitsensitivity=6*326,ablate=12*47*4,
         view=2*16*26,contamination=24*9,subgroups=24*10,gaps=24*9,influence=24*40,
-        balanced=18)
+        balanced=18,depth=2*12*len(S.DEPTH)*5)
     pools=S.groups()
     assert [len(pools[k]) for k in ("current","matched","prior","all")]==[708,92,62,843]
     balanced=index(folder,"balanced","clock encoding panel group")
@@ -209,6 +209,20 @@ def verify(folder,doc):
     modes=index(folder,"modes","clock panel arm band")
     units=index(folder,"units","clock encoding panel rival")
     strip=index(folder,"strip","clock panel arm step")
+    depth=index(folder,"depth","clock panel arm depth")
+    for b in A.P.CLOCKS:
+        for k in A.PANELS:
+            for j in range(1,6):
+                for arm in S.DEPTH:
+                    x=depth[b,k,arm,str(j)]
+                    for t in ("absolute","relative","quadrature","coherence"):
+                        assert np.isfinite(float(x[t])) and abs(float(x[t]))<=1.+1.e-9
+                    a,h,z=map(float,(x["predictedPower"],x["truePower"],x["cross"]))
+                    equal(x["complexError"],max(0.,a+h-2.*z))
+                    equal(x["skill"],G.points(float(x["rmse"]),float(x["hold"])))
+                    if j==1:equal(x["trueTurning"],0.)
+                    if j<4 and arm.endswith(".network"):
+                        assert x["rmse"]==depth[b,k,arm[:-8],str(j)]["rmse"]
     for b in A.P.CLOCKS:
         for k in A.GROUPS:
             q=paths[b,k]

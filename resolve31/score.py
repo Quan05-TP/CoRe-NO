@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import numpy as np
-from . import plan as A, audit
+from . import plan as A, audit,propagation
 from continuum25 import geometry as G, reliability as C, resampling as B
 I,H,R,P=A.I,A.H,A.R,A.P
 S=len(P.SEEDS)
@@ -27,7 +27,7 @@ TABLES=("risk","comparisons","seeds","envelopes","decision","units","paths",
         "modes","regions","calibration","retained","mechanism","alternative",
         "raw_confidence","adjusted_confidence","alignment","strip","routes",
         "oracle","diagnostic","groups","frontier","unitsensitivity","ablate","view",
-        "contamination","subgroups","gaps","influence","balanced")
+        "contamination","subgroups","gaps","influence","balanced","depth")
 FILES=tuple(k+".csv" for k in TABLES)
 # Shared RNG seeds by source. Singletons below receive case weight one.
 STREAMS=("Wave-Layer","Wave-Gauss","strata","bumps","Collision","plume",
@@ -154,10 +154,7 @@ def paired_views(rows,budget,panels):
         for suf in STRATA[k]:
             assert np.array_equal(np.unique(units(k+suf)[1]),np.unique(u))
         for rival in (*PAIRWISE,"matched","current"):
-            def contrast(v):
-                best=v[:,pools[rival]].min(1) if rival in pools else v[:,A.ARMS.index(rival)]
-                return (best-v[:,0])*100.
-            v=np.stack([contrast(col)for col in columns])
+            v=np.stack([col[rival]for col in columns])
             for name,weights in contrasts:
                 a=np.asarray(weights)@v
                 lo,hi=B.interval(a)
@@ -191,18 +188,14 @@ def field(rows,clock,encoding,err,draws):
         j=idx[useful[0,idx].argmin()]
         rows["balanced"].append(dict(clock=clock,encoding=encoding,panel="Silicon",group=key,
             rival=A.ARMS[j],**B.difference(useful[:,0],useful[:,idx].min(1))))
-    for k in A.GROUPS:
-        v=boot(err,k,draws)
-        assert np.min(v[:,HOLD])>0.
-        for j,arm in enumerate(A.ARMS):
-            rows["risk"].append(dict(clock=clock,encoding=encoding,panel=k,rival=arm,
-                rmse=v[0,j],hold=v[0,HOLD],pooledSkill=G.points(v[0,j],v[0,HOLD])))
-        v/=v[:,HOLD:HOLD+1].copy()
-        scores[k]=v
-    for k,w in MACROS.items():
-        scores[k]=aggregate(scores,w)
-        scores[k][:,HOLD]=1.
-    for k,x in scores.items():
+    del useful,means,case
+    # Retain full matrices for the twelve panels only. All other slices
+    # contribute one row per arm and small, paired contrast vectors.
+    views={}
+    strata={k+s for k in STRATA for s in STRATA[k]}
+    minima={key:{} for key in pools}
+    leaders={key:{} for key in pools}
+    def emit(k,x):
         meta=dict(clock=clock,encoding=encoding,panel=k)
         left=x[:,0]
         for j,arm in enumerate(A.ARMS):
@@ -213,21 +206,44 @@ def field(rows,clock,encoding,err,draws):
             v=x[:,idx]
             opponent=A.ARMS[idx[v[0].argmin()]]
             best=v.min(1)
+            del v
+            if k in A.PANELS:
+                minima[key][k]=best
+                leaders[key][k]=opponent
+            if k in views and key in ("matched","current"):
+                views[k][key]=(best-left)*100.
             d=dict(**meta,group=key,rule="single",rival=opponent,**B.difference(left,best))
             rows["envelopes"].append(d)
             if k in MACROS:
-                v={t:scores[t][:,idx] for t in A.PANELS}
-                z=aggregate({t:r.min(1) for t,r in v.items()},MACROS[k])
+                z=aggregate(minima[key],MACROS[k])
                 assert np.all(z<=best+1.e-10)
-                which=" | ".join(A.ARMS[idx[r[0].argmin()]] if w>0 else "excluded"
-                                 for r,w in zip(v.values(),MACROS[k]))
+                which=" | ".join(leaders[key][t] if w>0 else "excluded"
+                                 for t,w in zip(A.PANELS,MACROS[k]))
                 d=dict(**meta,group=key,rule="perPanel",rival=which,**B.difference(left,z))
                 rows["envelopes"].append(d)
             if k in A.PANELS+tuple(MACROS) and key in ("matched","prior","current","all"):
                 rows["decision"].append(d.copy())
+    for k in A.GROUPS:
+        v=boot(err,k,draws)
+        assert np.min(v[:,HOLD])>0.
+        for j,arm in enumerate(A.ARMS):
+            rows["risk"].append(dict(clock=clock,encoding=encoding,panel=k,rival=arm,
+                rmse=v[0,j],hold=v[0,HOLD],pooledSkill=G.points(v[0,j],v[0,HOLD])))
+        v/=v[:,HOLD:HOLD+1].copy()
+        if k in A.PANELS:
+            scores[k]=v
+        if k in strata and encoding=="native":
+            views[k]={rival:(v[:,A.ARMS.index(rival)]-v[:,0])*100. for rival in PAIRWISE}
+        emit(k,v)
+        del v
+    for k,w in MACROS.items():
+        x=aggregate(scores,w)
+        x[:,HOLD]=1.
+        emit(k,x)
+        del x
     if encoding=="native":
-        paired_views(rows,clock,scores)
-    return {k:scores[k] for k in A.PANELS}
+        paired_views(rows,clock,views)
+    return scores
 
 
 def region_loss(predicted,y):
@@ -399,6 +415,7 @@ DIAGNOSTICS=("nearest","concentration","penalty","advantage","charge","tolerance
 CANDIDATES=("hold","network","proposal","periodic","dictionary","initial","refined","column",
             "bridge","profile","primary","best_of_list")
 FOCUS=A.FITTED[1:]
+DEPTH=A.COMPARATORS+tuple(k+".network"for k in A.ADDED)
 
 
 def partition(x,n=4):
@@ -622,6 +639,14 @@ def models(rows,clock,y,refs,stream):
     obs=fill(S,A.N,4)
     unit=fill(S,len(A.UNITS)-1,A.N,len(A.ARMS))
     strip=fill(S,A.N,len(A.STRIP),4)
+    target=propagation.feature(y)
+    # Only additive statistics are accumulated across seeds.
+    depth=np.zeros((len(DEPTH),len(A.CUT),5,12),float)
+    def store_depth(name,s):
+        # Only per-panel means enter this descriptive diagnostic.
+        t=propagation.measured(target,s)
+        out=depth[DEPTH.index(name)]
+        for idx,sl in enumerate(A.CUT.values()):out[idx]+=t[sl].mean(0)/S
     hold=G.rms(y.reshape(A.N,4,40))
     for j,k in enumerate(R.REF):
         v=normalize_output(refs[k])
@@ -660,6 +685,19 @@ def models(rows,clock,y,refs,stream):
         if arm in A.STRIP:
             s=d["strip"][ix].astype(float)
             strip[i,:,A.STRIP.index(arm)]=G.rms((s-y).reshape(A.N,4,40))
+            if arm in A.COMPARATORS:
+                store_depth(arm,s)
+                if arm in A.ADDED:
+                    s[:,I.CORE]=net[0]
+                    store_depth(arm+".network",s)
+    assert np.isfinite(depth).all()
+    for index,k in enumerate(A.CUT):
+        values=depth[:,index]
+        for arm,steps in zip(DEPTH,values):
+            for idx,step in enumerate(steps,1):
+                rows["depth"].append(dict(clock=clock,panel=k,arm=arm,depth=idx,
+                                          **propagation.report(step)))
+    del depth
     for a in (err,unit,chosen,probs,info,pred,losses,strip,ev,obs,audit_info):
         assert np.isfinite(a).all()
     for k,sl in A.GROUPS.items():

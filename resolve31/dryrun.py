@@ -7,13 +7,13 @@ from continuum25 import trial as T,calibrate as C
 from inverse29.stage import subset,joined
 
 
-def models(archive,device="cpu",steps=0):
+def models(archive,device="cpu",steps=0,subset=None):
     A.check()
     torch.set_num_threads(1)
     with np.load(archive)as f:
         data=[torch.as_tensor(f["study_"+k+"_"+A.MODE][:1024],device=device)for k in A.I.FAMILIES]
     x=torch.cat([d[:3]for d in data],0).flatten(0,1)
-    for tag in A.ADDED:
+    for tag in (A.ADDED if subset is None else subset):
         k=tag.split(".")[-1]
         if not steps:
             net,fn=learn.model(k,data)
@@ -55,7 +55,7 @@ def pipeline(folder,styles=("",),test_size=96):
         aux=dict(source=(src,C.diagnose(a,A.MODE),torch.cat((y,b)),n),
                  context=joined([h,r]),times={},probes=subset(block,j))
         test=(query,C.diagnose(query,A.MODE),None)
-        net=pilot.restore(folder/"full",pilot.SEEDS[0],A.PRIMARY.split(".")[-1])
+        net=pilot.restore(folder/"plates",pilot.SEEDS[0],A.PRIMARY.split(".")[-1])
         sig=S.atlas.prepare(*E.X.read(folder,"memory"))
         bank=laws.make(A.MODE,"cuda",samples=(65536,32768),cheap=True)
         from . import explore

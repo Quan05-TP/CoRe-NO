@@ -3,9 +3,9 @@ from .layout import (np,Path,Z,Y,P,H,I,R,Q,WEIGHTS,OLD,MODE,PANELS,LENGTHS,N,CUT
                      GROUPS,ORDER,UNITS,RESTORE,COUNT,RECORD,TRACES,geometry,
                      transform,matrix,transfer)
 
-NEW=("LiftNative","Lift","LiftNoAngle","LiftOnly","LiftFree","LiftHeavy",
-     "LiftNoPair","LiftNoSpan","LiftNoLag","LiftSmall","LiftWide","LiftMean",
-     "LiftTilt","LiftCoupled","Shape","NoDirection","Radial","NoTravel")
+NEW=("March","MarchFrozen","MarchInstant","MarchLossless","MarchStanding",
+     "MarchFree","MarchNoTail","MarchOnly","MarchThin","MarchNoLift","MarchNoMode",
+     "Lift","LiftNative","LiftNoAngle","LiftMean","LiftNoSpan","Shape","NoTravel")
 BASELINES=("DynamicCouple","MildCouple","DynamicRateDirect","DynamicRateRef",
            "DynamicSections","DynamicInvariant","DynamicSmall","DynamicPaired",
            "PastDirect","PastWideDirect","PastStable","PastPair","PastWave",

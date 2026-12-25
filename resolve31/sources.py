@@ -62,7 +62,7 @@ def source(mode,cal,device):
         draws.append((crossflow.generate(mode,sum(mid),device,3151063),mid))
         # Randomize whole states before selecting one of four views.
         # Consecutive batches were simulated with distinct ages and cadences.
-        g=torch.Generator(device=device).manual_seed(3151067)
+        g=torch.Generator(device=device).manual_seed(3151073)
         def permute(z):
             return z[torch.randperm(len(z),generator=g,device=device)]
         pool=permute(convection.generate(mode,sum(tiny),device,3151065,h=16))

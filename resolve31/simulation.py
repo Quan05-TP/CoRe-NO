@@ -66,6 +66,7 @@ def stream(y,t,x,clock):
 
 def quick():
     A.check()
+    assert D.propagation.check()
     y,t,x,refs=setup()
     assert np.array_equal(D.normalize_output(refs["Hold"]),np.zeros((3,len(t),16)))
     v=next(stream(y,t,x,"time"))[2]["deep"]
