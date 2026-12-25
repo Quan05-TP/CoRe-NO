@@ -1,0 +1,32 @@
+{
+ "code": "2400d0c9895e084ce67fd719ef5179e87ab91f1247d10d1bff89778d3580e7eb",
+ "counts": {
+  "calibration": 108,
+  "comparisons": 2016,
+  "decision": 24,
+  "envelopes": 234,
+  "paths": 490,
+  "probability": 630,
+  "retained": 648,
+  "risk": 1764,
+  "seeds": 2016
+ },
+ "draws": 10000,
+ "files": {
+  "calibration.csv": "eb22852cf5583f90ab5a159a29fe3c7db90397d9aad9d1f563fddc55fa298ac6",
+  "comparisons.csv": "998616fa9b0f268eeb4e6a191a1991b17fdb4fcbc9516b25b482ed8a3afc33cc",
+  "decision.csv": "63d7414305b87ed63309ab582001eedc00b999e3ebb38523596880e57e94d438",
+  "envelopes.csv": "c5e2f3c66f9494fb32e0c8effba9dd4384e19745e5d77ddaaa04f4be6c909288",
+  "paths.csv": "9c771b3037a72ac7f11bc99365a89945c179b872325adafe2bf695e7e0fdf973",
+  "probability.csv": "bd6af154d8de313e571f51fc58ff1a70cbd5c3e063344a2aed305256f5d19b3a",
+  "retained.csv": "529b2c1b305704ebf84e4037b0248f6dc6f8ceb77677b0282952d5d4a0194730",
+  "risk.csv": "8af3f521e9903f180bb1403fb9fde80151e6bd0e58452497c5edd58a4e942a50",
+  "seeds.csv": "dce22ff2acd893fcd8950f54dee43febc2aaeb6ade841b8941ae487c93264ff9"
+ },
+ "packet": "ef66b34c6588ec303a464f781fc35847aac466d7123830b7116a0868676d5a66",
+ "pin": "83529120d2d9bb2383d2aa7889a6362c188e1baa86b6ad50a4a0e3d0cef5bfe3",
+ "sweep": {
+  "current": 0,
+  "matched": 0
+ }
+}
