@@ -1,0 +1,13 @@
+clock,panel,rows,near,far,nearRate
+time,Wave-Layer,384,0,384,0.0
+time,Wave-Gauss,384,0,384,0.0
+time,Square,176,176,0,1.0
+time,strata,7168,0,7168,0.0
+time,bumps,7168,0,7168,0.0
+time,plume,7168,7168,0,1.0
+fixed,Wave-Layer,384,0,384,0.0
+fixed,Wave-Gauss,384,0,384,0.0
+fixed,Square,176,176,0,1.0
+fixed,strata,7168,0,7168,0.0
+fixed,bumps,7168,0,7168,0.0
+fixed,plume,7168,7168,0,1.0
