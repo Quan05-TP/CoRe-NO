@@ -101,7 +101,7 @@ def mix(frame,coeff):
     return (coeff[:,None]@frame)[:,0]
 
 
-def evidence(phi,bank,opt="Model",nn=96,temp=.62):
+def evidence(phi,bank,opt="Model",nn=96,temp=.62,indices=False):
     dist,flat=bank
     if opt=="Fine":temp*=.65
     if opt=="Broad":temp*=1.65
@@ -109,4 +109,5 @@ def evidence(phi,bank,opt="Model",nn=96,temp=.62):
     if opt=="Long":nn=224
     w,ix,d=nearest(phi,dist,nn,temp)
     s=w.square().sum(1,keepdim=True)
-    return flat[ix],w,d,s
+    out=flat[ix],w,d,s
+    return out+(ix,) if indices else out

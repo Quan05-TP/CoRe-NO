@@ -1,7 +1,7 @@
 """Curriculum and equal-footing optimizer entry point."""
 import torch
 from escape30 import interface,budget,curriculum,rollout,scenes
-from . import directions,scatter,stokes,boundary
+from . import directions,scatter,stokes,boundary,carrier,crossflow,convection
 MODE="Thermal1Now"
 
 SHAPES=("Shape","Static","Weak","Invariance","Uniform","Exact","Radial",
@@ -44,11 +44,28 @@ def populate(rows,sc,ad,st,transport):
     return rows
 
 
-def integrated(rows,far=24576,slow=24576,hot=32768):
+def diversify(rows,optical,rotating,box):
+    # Interleave a directional and a non-directional field. For the
+    # thermal bank preserve both age views and introduce independently
+    # sampled transverse motion and three-dimensional dynamics.
+    a,b,c=rows
+    fill=curriculum.fill
+    fill(a,optical,16,12)
+    fill(b,optical,16,9)
+    fill(c,rotating,16,3)
+    fill(c,box,16,10)
+    return rows
+
+
+def integrated(rows,far=24576,slow=24576,hot=32768,light=32768,cells=4608):
     dev=rows[0].device
     with curriculum.exact():
         sc=scatter.generate(MODE,far,dev,3146075)
         ad=rollout.generate(MODE,slow,dev,3146077)
         st=stokes.generate(MODE,hot,dev,3146079)
         transport=scenes.bank(MODE,65536,dev,3146081)
-        return populate([x.clone()for x in rows],sc,ad,st,transport)
+        wave=carrier.generate(MODE,light,dev,3146083)
+        mixing=crossflow.generate(MODE,light,dev,3146085)
+        cell=convection.generate(MODE,cells,dev,3146087,h=16)
+        return diversify(populate([x.clone()for x in rows],sc,ad,st,transport),
+                         wave,mixing,cell)
