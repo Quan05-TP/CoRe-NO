@@ -7,7 +7,7 @@ from reach33 import innovation
 from relay34 import study as S
 from escape30 import budget
 from resolve31 import learn
-from . import source,path,losses
+from . import source,path,losses,chain
 
 
 SEEDS=(3509681,3509749,3509791)
@@ -21,6 +21,7 @@ CAP=40.
 
 
 def create(k,data):
+    if k in chain.TYPES:return chain.Reader(k,data),losses.fit_loss
     if k in path.TYPES:
         return path.Reader(k,data),losses.fit_loss
     if k=="Regress":return N.Reader(k,data,D.FIXED),N.loss
