@@ -34,7 +34,13 @@ def limits(z,w,b):
 
 def frontier(z,w,b,a):
     """Exact expected advantage and sharp contamination threshold for a."""
-    gain=risk(z,w,b)-risk(z,w,a)
+    # Rationalize the difference of norms before summing. Small moves
+    # would otherwise lose precision against a large common risk.
+    d=z-b[...,None,:]
+    e=z-a[...,None,:]
+    scale=norm(d)+norm(e)
+    benefit=((d+e)*(a-b)[...,None,:]).sum(-1)
+    gain=(w*benefit/torch.where(scale>0.,scale,torch.ones_like(scale))).sum(-1)
     delta=norm(a-b)
     pos=gain.clamp_min(0.)
     return gain,delta,pos/torch.where(delta>0.,pos+delta,torch.ones_like(delta))
