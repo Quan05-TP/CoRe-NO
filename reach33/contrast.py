@@ -87,6 +87,20 @@ def diagnostics(crop,dest):
         G.save(dest,rows)
 
 
+def reader(style):
+    from . import study
+    if style.startswith("H31"):
+        net=study.R.learn.model(style[3:])[0]
+    elif style=="Regress":
+        from aperture32 import nonlinear
+        net=nonlinear.Reader(style,None,D.FIXED)
+    elif style in study.I.STYLES:net=study.I.Net(style)
+    else:
+        from . import pencil
+        net=pencil.Reader(style)
+    return net
+
+
 def predictions(crop,folder,dest):
     from . import study
     import torch
@@ -98,15 +112,7 @@ def predictions(crop,folder,dest):
     rows=[]
     for path in sorted(folder.glob("*.pt")):
         style,seed=path.stem.split("_")
-        if style.startswith("H31"):
-            net=study.R.learn.model(style[3:])[0]
-        elif style=="Regress":
-            from aperture32 import nonlinear
-            net=nonlinear.Reader(style,None,D.FIXED)
-        elif style in study.I.STYLES:net=study.I.Net(style)
-        else:
-            from . import pencil
-            net=pencil.Reader(style)
+        net=reader(style)
         net.cuda()
         state=torch.load(path,map_location="cpu",weights_only=True)
         for budget,s in state["states"].items():
