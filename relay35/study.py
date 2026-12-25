@@ -7,7 +7,7 @@ from reach33 import innovation
 from relay34 import study as S
 from escape30 import budget
 from resolve31 import learn
-from frontier36 import bridge,branch
+from frontier36 import bridge,branch,aperture
 from . import source,path,losses,chain,martingale,gauge,jets,shell,robust,dispersion
 
 
@@ -22,6 +22,7 @@ CAP=40.
 
 
 def create(k,data):
+    if k in aperture.TYPES:return aperture.Reader(k,data),aperture.loss
     if k in branch.TYPES:return branch.Reader(k,data),branch.loss
     if k in bridge.TYPES:return bridge.Reader(k,data),bridge.loss
     if k in dispersion.TYPES:return dispersion.Reader(k,data),dispersion.loss
