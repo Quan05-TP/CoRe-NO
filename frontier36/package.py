@@ -19,7 +19,7 @@ SAME={
 "relay34":"continuation geometry packets",
 "relay35":"chain jets dispersion gauge losses shell robust path martingale cells acoustic regimes",
 "resolve31":"clock_test sensor_pairs",
-"frontier36":"__init__ pressure prepare shear bridge branch arrival aperture risk",
+"frontier36":"__init__ pressure prepare shear bridge branch arrival aperture risk chart catalog stream deploy decision trust forward",
 }
 
 
@@ -63,7 +63,7 @@ def additions():
     yield "relay35/study.py",(
         "import torch,numpy as np\nfrom aperture32 import data as D,nonlinear as N\n"
         "from reach33 import innovation\nfrom resolve31 import learn\nfrom escape30 import budget\n"
-        "from frontier36 import bridge,branch,aperture\nfrom . import source,path,chain,jets,shell,robust,gauge,losses,martingale,dispersion\n"
+        "from frontier36 import bridge,branch,aperture,chart\nfrom . import source,path,chain,jets,shell,robust,gauge,losses,martingale,dispersion\n"
         +"STEPS=8192\nCAP=40.\nOLD="+repr(older())+"\n"+take("relay35/study","create","fit","training"))
 
 
