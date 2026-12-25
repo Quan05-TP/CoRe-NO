@@ -15,7 +15,7 @@ from aperture32.sources import read_frames
 
 
 @torch.no_grad()
-def integrate(folder,split,device="cuda",batches=None,batch=32,side=32,h=20,copies=8):
+def integrate(folder,split,device="cuda",batches=None,batch=32,side=32,h=20,copies=8,skip=0):
     assert copies%4==0
     torch.set_num_threads(1)
     seed=3513119+8017*("Study","Cal","Check").index(split)
@@ -32,11 +32,12 @@ def integrate(folder,split,device="cuda",batches=None,batch=32,side=32,h=20,copi
     with curriculum.exact():
         a=Sample(batch,device,seed,side,h)
         a.maps(widths)
-        for j in range(batches):
+        for j in range(skip+batches):
             a.reset()
             pick=lambda n:torch.randint(n,(batch,copies),generator=a.g,device=device)
             start=h//4
             center=torch.stack([pick(side),pick(side),pick(h-2*start-1)+start],-1)
+            if j<skip:continue
             age=ages[j%4]
             # Change both time and length on a common start, without
             # injecting an independent realization of the unresolved flow.
@@ -59,4 +60,4 @@ def integrate(folder,split,device="cuda",batches=None,batch=32,side=32,h=20,copi
             values.append(v.reshape(-1,4,235).cpu().numpy())
             print("cells",split,j+1,batches,age,*np.round(err,8),flush=True)
     save(path,np.concatenate(values),gaps=gaps,widths=widths,seed=seed,batch=batch,
-        side=side,h=h,copies=copies,error=err,ages=np.resize(ages,batches))
+        side=side,h=h,copies=copies,error=err,ages=np.resize(ages,skip+batches)[skip:])

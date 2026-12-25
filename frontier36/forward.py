@@ -7,36 +7,8 @@ from relay35 import study,guard
 from reach33 import innovation
 from . import deploy as D,stream,decision as Q,risk,trust,prepare as P
 
-ADJUST=("Full","Verify","Robust","Model","Identified")
-NATURAL=("Native","Contrast","Replace")
-DETAIL=("NoArrival","NoWave","NoFlow","NoCatalog","NoBands","NetOnly",
-        "Reverse","NoAgreement","NoClock","NoMeta","Wide","Short","Conservative","Square")
-EXPERIMENT=("Chart","ChartDirect","March")
-AUDIT=("Early","Impute","Reflect")
-TWOSTAGE=tuple(k for k in D.SELECT+D.ACTIVE if k!="ApertureDirect")
-ORDER=("Ridge","Nystrom","FullAKR")
-STANDALONE=("Envelope","Pulse","Edge","Atlas","Catalog","Motion","Arrival","ArrivalReverse")
-STAT=("Posterior","Evidence")
-
-
-def columns(name):
-    if name=="Free":
-        return STANDALONE+ADJUST+DETAIL
-    if name in ORDER:return NATURAL+ADJUST
-    assert name in D.MODELS,name
-    return NATURAL+ADJUST+(DETAIL if name in EXPERIMENT else ())+(
-        AUDIT if name in TWOSTAGE else ())
-
-
-def plans(slot):
-    keys=[]
-    if slot==0:keys.append(("Free","static"))
-    if slot<len(ORDER):keys.append((ORDER[slot],"static"))
-    return keys+[(m,c)for m in D.roster(slot)for c in D.CLOCKS]
-
-
-def target(root,slot,name,clock):
-    return root/"out"/str(slot)/(name+"_"+clock)
+from .protocol import (ADJUST,NATURAL,DETAIL,EXPERIMENT,AUDIT,TWOSTAGE,
+                       ORDER,STANDALONE,STAT,columns,plans,target)
 
 
 def restore(stem,meta):
@@ -52,8 +24,13 @@ def save(stem,meta,preds,params,seconds,gpu,ref=None):
     payload={k:preds[k].double().cpu().numpy()for k in names}
     payload.update({k:params[k].double().cpu().numpy()for k in STAT})
     rows=meta["records"]
+    if meta['model'] in D.MODELS:
+        assert ref is not None and isinstance(ref,tuple)
+        ref,strip=ref
+        payload['Strip']=strip.float().cpu().numpy()
+        assert np.array_equal(payload['Native'],payload['Strip'][:,guard.D.I.CORE])
     for k,v in payload.items():
-        assert v.shape==(rows,dict(Posterior=19,Evidence=14).get(k,16)),(k,v.shape)
+        assert v.shape==(rows,dict(Posterior=19,Evidence=14,Strip=160).get(k,16)),(k,v.shape)
         assert np.isfinite(v).all(),k
     tmp=stem.with_suffix(".tmp"+str(os.getpid()))
     with tmp.open("wb")as f:np.savez(f,**payload)
@@ -109,8 +86,12 @@ def compute(fn,x,x2,scale,last,rows,net=None):
     begin=Q.stamp()
     repl=fn(x[-rows:].index_select(1,last))
     r["replace"]=Q.stamp()-begin
+    begin=Q.stamp()
+    offset=fn(x[-rows:]+.5)
+    affine=fn(.1*x[-rows:]+.21)*10.
+    r["units"]=Q.stamp()-begin
     assert v.shape==(len(x),16)and alt.shape==repl.shape==(rows,16)
-    preds=dict(Native=v[-rows:],Contrast=alt,Replace=repl)
+    preds=dict(Native=v[-rows:],Contrast=alt,Replace=repl,Offset=offset,Affine=affine)
     if net is not None:
         begin=Q.stamp()
         values=list(zip(*(batch(net,t)for t in x[-rows:].split(384))))
@@ -176,10 +157,10 @@ def data(x,cal,val,device):
     return torch.cat((cal[0],val[0],query)),x2,scale,past
 
 
-def common(bank,cal,val,labels,device,tiny=False):
+def common(bank,law,cal,val,labels,device,tiny=False):
     begin=Q.stamp()
     prior=Q.priors(bank,device,tiny)
-    memo=Q.likelihood(cal,labels)
+    memo=Q.likelihood(law,labels)
     t1=Q.stamp()
     cc=Q.context(cal[0],prior,memo)
     t2=Q.stamp()
@@ -199,12 +180,12 @@ def run(home,root,slot,code,bank,digest,readings):
     assert P.filehash(path)==readings
     x=np.load(path,allow_pickle=False)
     assert x.shape==(D.RECORDS,75) and x.dtype==np.float32 and np.isfinite(x).all()
-    cal,val,labels,names=stream.calibration(P.paths(root/"sources"))
+    law,cal,val,labels,names=stream.calibration(P.paths(root/"sources"))
     g=risk.geometry(device)
     inputs,norm,scale,past=data(x,cal,val,device)
     n=len(cal[0])
     print("predict",slot,inputs.shape,time.time(),flush=True)
-    cc,xx,cost=common(bank,cal,val=inputs[n:],labels=labels,device=device)
+    cc,xx,cost=common(bank,law,cal,val=inputs[n:],labels=labels,device=device)
     print("shared",slot,cost,time.time(),flush=True)
     ref=dict(code=code,source=digest,slot=slot,readings=readings,records=len(x))
     folder=root/"out"/str(slot)
@@ -231,7 +212,13 @@ def run(home,root,slot,code,bank,digest,readings):
                 states=torch.load(src.with_suffix(".pt"),map_location=device,weights_only=True)
                 net.load_state_dict(states[clock],strict=True)
                 del states
-                fn=lambda z:network(net,z,g[3])
+                strips=[]
+                def fn(z):
+                    if z is inputs:
+                        strip=torch.cat([net(t)[0]/40. for t in z.split(384)])
+                        strips.append(strip[-len(x):])
+                        return strip.index_select(1,g[3])
+                    return network(net,z,g[3])
             fit=Q.stamp()-begin
             if key=="Free":
                 preds={k:z[-len(x):]for k,z in Q.standalone(xx).items()}
@@ -242,7 +229,11 @@ def run(home,root,slot,code,bank,digest,readings):
                                       net if key in TWOSTAGE else None)
             times["load_or_fit"]=fit
             params=apply(cc,cal[1],xx,val[1],v[:n],v[n:],g,key,preds,times)
-            save(stem,meta,preds,params,times,D.residency(slot%4),cost)
+            refdata=cost
+            if not static:
+                assert len(strips)==1
+                refdata=(cost,strips.pop())
+            save(stem,meta,preds,params,times,D.residency(slot%4),refdata)
             print("output",slot,i+1,key,clock,len(preds),round(time.time()-t0,1),flush=True)
             del net,v,preds,params
         except Exception:

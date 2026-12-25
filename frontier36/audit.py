@@ -22,6 +22,7 @@ def grade(y,p,prob):
 
 
 def model_folder(k):
+    if k.startswith("Flight"):return "flight"
     if k.startswith("Chart"):return "chart"
     if k.startswith("Branch"):return "branch"
     if k.startswith("Aperture"):return "aperture"
@@ -43,7 +44,7 @@ def run(args,earlier,dest,models=PILOT,seed=3509681,size=64,device="cpu",tiny=Tr
         inputs=np.concatenate([a for k,a,b in data])
         outputs=np.concatenate([b for k,a,b in data])[:,source.D.I.CORE].astype(float)
         ptr=np.cumsum([0]+[len(a)for k,a,b in data])
-        cal,val,labels,names=stream.calibration(args,device,size)
+        law,cal,val,labels,names=stream.calibration(args,device,size)
         n=len(cal[0])
         if tiny:
             # Populate the prior from a different split from Cal.
@@ -58,7 +59,7 @@ def run(args,earlier,dest,models=PILOT,seed=3509681,size=64,device="cpu",tiny=Tr
         g=risk.geometry(device)
         full,norm,scale,past=F.data(inputs,cal,val,device)
         assert np.array_equal(g[3].cpu().numpy(),source.D.I.CORE)
-        cc,xx,cost=F.common(pool,cal,full[n:],labels,device,tiny)
+        cc,xx,cost=F.common(pool,law,cal,full[n:],labels,device,tiny)
         print("common",cost,flush=True)
         rows=[]
         for k in models:

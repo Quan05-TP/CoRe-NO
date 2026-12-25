@@ -25,7 +25,7 @@ def replacements(net,x):
     def real(v):
         order=v.gather(2,idx[None].expand(len(x),-1,-1))
         order=(order*sign).sum(1)/sign.square().sum(1).clamp_min(.5)
-        return order.index_select(1,torch.searchsorted(torch.sort(use).values,use))*t
+        return order.index_select(1,torch.searchsorted(torch.sort(use).values,use.contiguous()))*t
     past=x.index_select(1,ref)
     delta=real(obs)
     observed=x.index_select(1,use)
@@ -54,7 +54,7 @@ def run(args,c30,dest,models,seed=3509681):
         ptr=np.cumsum([0]+[len(a)for k,a,b in groups])
         rows=[]
         for model in models:
-            folder="branch" if model.startswith("Branch")else "chart" if model.startswith("Chart")else "aperture"
+            folder="branch" if model.startswith("Branch")else "chart" if model.startswith("Chart")else "flight" if model.startswith("Flight")else "aperture"
             for clock,net in R.load(args[0]/folder,model,seed):
                 scores,mag=[np.concatenate(z)for z in zip(*(replacements(net,t)for t in x.split(256)))]
                 assert np.isfinite(scores).all()

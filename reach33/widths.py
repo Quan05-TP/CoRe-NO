@@ -39,7 +39,7 @@ class Sample(S.Flow):
 
 @torch.no_grad()
 def make(dest,seed,batches=24,batch=16,copies=16,side=48,h=24,
-         widths=(48,36,24,20),gaps=(40,10,23),device="cuda",varied=True):
+         widths=(48,36,24,20),gaps=(40,10,23),device="cuda",varied=True,skip=0):
     assert copies%4==0
     torch.set_num_threads(1)
     with curriculum.exact():
@@ -49,12 +49,13 @@ def make(dest,seed,batches=24,batch=16,copies=16,side=48,h=24,
         buf=[]
         info=[]
         maxerr=np.zeros(2)
-        for b in range(batches):
+        for b in range(skip+batches):
             warm=(510,870,1310,1750)[b%4]
             model.reset()
             sample=lambda n:torch.randint(n,(batch,copies),generator=model.g,device=device)
             z=int(round(.25*h))
             pos=torch.stack([sample(side),sample(side),sample(h-2*z-1)+z],-1)
+            if b<skip:continue
             relevant={warm+j*g for g in gaps for j in range(-4,3)}
             frames={}
             for t in range(max(relevant)+1):

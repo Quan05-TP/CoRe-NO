@@ -18,37 +18,41 @@ def train(folders,device="cuda"):
     return [a,b,c]
 
 
-def split(folders,n=192,trust=False):
-    # Reserve the left/right halves of each source condition for
-    # distinct entire simulations. All width, age, orientation and
-    # clock views of a simulation stay together. Sibling conditions
-    # inherit their common start order. Never split by shuffled row.
-    a=list(source.synthetic(*folders,"Cal"))+list(regimes.tests(folders[0],"Cal"))
-    a.extend(shear.tests(folders[0],"Cal"))
-    rows=[]
-    for label,(x,y),g in a:
+def partition(folders,n=192,parts=3):
+    # A source is fitted on data disjoint from the decision table,
+    # which is in turn disjoint from the factual outcome audit.
+    # Every view, orientation and sampling cadence of a trajectory
+    # inherits its owner's group. Split across runs, before selection.
+    rows=list(source.synthetic(*folders,"Cal"))+list(regimes.tests(folders[0],"Cal"))
+    rows.extend(shear.tests(folders[0],"Cal"))
+    split=[[]for _ in range(parts)]
+    for label,(x,y),g in rows:
         key=np.unique(g)
-        keep=np.isin(g,key[len(key)//2:]if trust else key[:len(key)//2])
-        idx=np.flatnonzero(keep)
-        assert len(idx)>=n
-        rows.append((label,(x[idx],y[idx]),g[idx]))
-    names,ix,x,y,groups=source.select(rows,n)
-    assert len(set(names))==len(names)==50 and x.shape==(50*n,75)
-    return names,ix,x,y,groups
+        # Cycle through ages in all three splits. A contiguous split
+        # would confound age with role on the four CrossCal batches.
+        for i in range(parts):
+            ix=np.flatnonzero(np.isin(g,key[i::parts]))
+            assert len(ix)>=n,(label,i,len(ix),n)
+            split[i].append((label,(x[ix],y[ix]),g[ix]))
+    return [source.select(batch,n)for batch in split]
 
 
 def calibration(folders,device="cuda",n=192):
-    a,b=split(folders,n),split(folders,n,True)
-    names,idx,x,y,groups=a
-    assert b[0]==names and np.array_equal(idx,b[1])
-    # Shared conditioning families are listed as separate strata.
-    for i in range(len(names)):
-        mask=idx==i
-        assert not np.intersect1d(groups[mask],b[-1][mask]).size
-    train=(torch.tensor(x,device=device),torch.tensor(y,device=device))
-    trust=(torch.tensor(b[2],device=device),torch.tensor(b[3],device=device))
+    from itertools import combinations
+    chunks=partition(folders,n)
+    names,idx=chunks[0][:2]
+    assert len(set(names))==len(names)==50
+    packed=[]
+    for keys,labels,x,y,groups in chunks:
+        assert keys==names and np.array_equal(idx,labels)
+        assert x.shape==(len(names)*n,75)and y.shape==(len(x),160)
+        packed.append((torch.tensor(x,device=device),torch.tensor(y,device=device)))
+    for a,b in combinations(chunks,2):
+        for i in range(len(names)):
+            pick=idx==i
+            assert not np.intersect1d(a[-1][pick],b[-1][pick]).size
     label=torch.tensor(idx,device=device,dtype=torch.long)
-    return train,trust,label,names
+    return (*packed,label,names)
 
 
 def memory(bank,device="cuda",m=8192):

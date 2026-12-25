@@ -7,7 +7,7 @@ from reach33 import innovation
 from relay34 import study as S
 from escape30 import budget
 from resolve31 import learn
-from frontier36 import bridge,branch,aperture,chart
+from frontier36 import bridge,branch,aperture,chart,flight
 from . import source,path,losses,chain,martingale,gauge,jets,shell,robust,dispersion
 
 
@@ -16,12 +16,14 @@ PILOT=("Mirror","Flux","NoTurn","OneFace","Swap","Spin","NoTravel","NoTime","Lin
        "Untied","Diagonal","Static","Motion","FluxFree","FluxSmall","Wider","FluxWide",
        "SymWide","LiftNative","Regress","Transport","March","DeepONet","Fourier")
 OLD=("Regress","Transport","SymWide","LiftNative","March","DeepONet",
-     "Fourier","PastWideDirect","Conv","Attention")
+     "Fourier","PastWideDirect","Conv","Attention",
+     "ControlWide","Anchor","DynamicCouple","Intense","Recurrent","Cross","SymMetric")
 STEPS=8192
 CAP=40.
 
 
 def create(k,data):
+    if k in flight.TYPES:return flight.Reader(k,data),flight.loss
     if k in chart.TYPES:return chart.Reader(k,data),chart.loss
     if k in aperture.TYPES:return aperture.Reader(k,data),aperture.loss
     if k in branch.TYPES:return branch.Reader(k,data),branch.loss
@@ -37,6 +39,9 @@ def create(k,data):
         return path.Reader(k,data),losses.fit_loss
     if k=="Regress":return N.Reader(k,data,D.FIXED),N.loss
     if k=="Transport":return innovation.Net(k,data),innovation.loss
+    if k=="NoStatic":
+        from continuum25 import trial
+        return trial.create("Thermal1Now","Response.NoStatic",data)
     if k in OLD:return learn.model(k,data)
     raise ValueError(k)
 

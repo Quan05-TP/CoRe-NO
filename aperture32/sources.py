@@ -52,19 +52,20 @@ class Flow(C.Reference):
 
 @torch.no_grad()
 def convection(dest,seed,batches,side=24,h=16,batch=32,copies=16,
-               varied=True,device="cuda",gaps=(40,20,32)):
+               varied=True,device="cuda",gaps=(40,20,32),skip=0):
     torch.set_num_threads(1)
     with curriculum.exact():
         sim=Flow(batch,device,seed,side,h)
         if not varied:sim.draw=C.Reference.draw.__get__(sim)
         bank=[]
         metadata=[]
-        for b in range(batches):
+        for b in range(skip+batches):
             sim.reset()
             warm=(530,920,1400,1750)[b%4]
             sample=lambda n:torch.randint(n,(batch,copies),generator=sim.g,device=device)
             z=int(round(.23*h))
             pos=torch.stack([sample(side),sample(side),sample(h-2*z-1)+z],-1)
+            if b<skip:continue
             ages=[warm+j*g for g in gaps for j in range(-4,3)]
             states={}
             relevant=set(ages)

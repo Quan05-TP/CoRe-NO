@@ -1,0 +1,211 @@
+"""Check and commit predictions with the observation file only.
+
+Both validation and the second read by the scorer run with NumPy
+alone, on the storage host. No SSH or platform credentials in receipts.
+"""
+import hashlib,json,zipfile,time,io
+from pathlib import Path
+import numpy as np
+from . import protocol as A
+
+META=("code","source","readings","records")
+CORE=np.array([i for i in range(120,160)if 3<=i%10<=6])
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def checksum(path):
+    h=hashlib.sha256()
+    with path.open("rb")as f:
+        for b in iter(lambda:f.read(2**20),b""):h.update(b)
+    return h.hexdigest()
+
+
+def encode(obj):
+    return json.dumps(obj,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+
+
+def pin(obj):
+    return sha(encode(obj))
+
+
+def read(f):return json.loads(f.read_bytes())
+
+
+def digest(h):
+    assert type(h)==str and len(h)==64 and all(x in "0123456789abcdef" for x in h)
+    return h
+
+
+def identity(a,common):
+    for key in META:
+        if key in common:assert a[key]==common[key],key
+    assert isinstance(a["slot"],int)and 0<=a["slot"]<8
+    if "gpu"in a:
+        g=a["gpu"]
+        assert len(g[0])==16 and "A800"in g[1] and g[2]>=0 and 0<=g[3]<=100
+
+
+def verify_fit(a,common):
+    seq=a["clock"]
+    assert a["model"]in A.MODELS and a["parameters"]==A.BUDGET
+    identity(a,{k:common[k]for k in ("code","source")})
+    assert seq["seed"]==A.SEEDS[a["slot"]]
+    digest(a["weights"])
+    digest(seq["draw"])
+    assert seq["batch"]==128 and seq["limit"]==300. and seq["fixed"]==32768
+    assert seq["average"] and seq["quantum"]==512 and seq["lr"]==.00041
+    assert seq["parameters"]>0 and a["peak"]>0
+    assert len(a["checks"])==2 and all(j[2]<.0005 for j in a["checks"])
+    v=seq["history"]
+    assert v[-1][0]>=32768 and v[-1][1]>300.
+    assert seq["used"]["time"]==[q for q in v if q[1]<=300.][-1]
+    assert seq["used"]["fixed"]==[q for q in v if q[0]==32768][0]
+    assert all(k==512*(i+1)and t>0. and (not i or t>v[i-1][1])for i,(k,t)in enumerate(v))
+    assert a["total"]>=a["seconds"]-.01 and a["seconds"]>=v[-1][1]-.05
+
+
+def verify_out(a,common):
+    identity(a,common)
+    k=a["model"]
+    assert list(A.columns(k))==a["columns"]
+    digest(a["digest"])
+    assert all(np.isfinite(v)and v>=0. for v in a["seconds"].values())
+    assert all(np.isfinite(v)and v>0. for v in a["ref"].values())
+    assert set(a["maxima"])==set(A.columns(k)+A.STAT+(("Strip",)if k in A.MODELS else ()))
+    assert all(np.isfinite(v)and v>=0. for v in a["maxima"].values())
+
+
+def read_forecast(path,info):
+    k=info["model"]
+    assert checksum(path)==info["digest"]
+    with np.load(path,allow_pickle=False)as z:
+        assert len(z.files)==len(info["maxima"]) and set(z.files)==set(info["maxima"])
+        d={j:z[j]for j in z.files}
+    for j,v in d.items():
+        size=dict(Posterior=19,Evidence=14,Strip=160).get(j,16)
+        assert v.shape==(A.RECORDS,size)and np.isfinite(v).all(),(k,j)
+        assert v.dtype==(np.float32 if j=="Strip"else np.float64)
+        assert np.abs(v).max()==info["maxima"][j]
+    if k in A.MODELS:
+        assert np.array_equal(d["Native"],d["Strip"][:,CORE])
+    prob=d["Evidence"][:,[0,7,11]]
+    assert np.all((prob>=-1.e-9)&(prob<=1.+1.e-9))
+    for j,t in ((6,"Verify"),(10,"Robust")):
+        v=d["Evidence"][:,j:j+1]
+        np.testing.assert_allclose(d["Full"]*v,d[t],rtol=2.e-12,atol=1.e-24)
+        assert v.min()>=0. and v.max()<=1.75
+    return d
+
+
+def keys():
+    for i,k,b in A.files():
+        yield (i,k,b),f"out/{i}/{k}_{b}"
+
+
+def verify(doc):
+    common=doc["common"]
+    assert doc["protocol"]==A.manifest()
+    assert common["records"]==A.RECORDS
+    for k in ("code","source","readings"):digest(common[k])
+    assert len(doc["sources"])==59 and all(digest(h)for h in doc["sources"].values())
+    assert len(doc["nodes"])==len(doc["done"])==8
+    assert len(doc["fits"])==8*len(A.MODELS)
+    assert len(doc["out"])==len(list(A.files()))==772
+    seedplans=set()
+    cards=set()
+    for slot,v in enumerate(doc["nodes"]):
+        identity(v,{"code":common["code"]})
+        assert v["slot"]==slot and v["digest"]==common["source"]
+        assert v["counts"]==list(A.FAMILIES)
+        card=v["gpu"][0]
+        cards.add(card)
+        e=doc["done"][slot]
+        identity(e,common)
+        assert e["plans"]==[list(pair)for pair in A.plans(slot)]
+        assert e["slot"]==slot and e["gpu"][0]==card
+        assert e["n"]==e["m"]==9600 and len(set(e["names"]))==50
+        assert e["names"]==doc["done"][0]["names"]
+        draws=set()
+        for k in A.MODELS:
+            a=doc["fits"][f"{k}_{slot}"]
+            assert (a["slot"],a["model"])==(slot,k)and a["gpu"][0]==card
+            verify_fit(a,common)
+            draws.add(a["clock"]["draw"])
+        assert len(draws)==1
+        seedplans.update(draws)
+    assert len(seedplans)==len(cards)==8
+    for (i,k,b),s in keys():
+        v=doc["out"][s]
+        verify_out(v,common)
+        assert v["slot"]==i and v["model"]==k and v["clock"]==b
+        assert v["gpu"][0]==doc["nodes"][i]["gpu"][0]
+        assert v["ref"]==doc["done"][i]["cost"]
+        expected=None if b=="static"else doc["fits"][f"{k}_{i}"]["weights"]
+        assert v["weights"]==expected
+    return pin(doc)
+
+
+def collect(home,code,readings):
+    # Re-read completed state on storage, not a planned or cached list.
+    assert checksum(home/("src"+code[:10])/"pins.sha256")==code
+    assert checksum(home/"external36"/"readings.npy")==readings
+    root=home/("job"+code[:10])
+    nodes=[read(root/f"gpu{i}.json")for i in range(8)]
+    done=[read(root/"out"/str(i)/"complete.json")for i in range(8)]
+    common=dict(code=code,source=nodes[0]["digest"],records=A.RECORDS,readings=readings)
+    sources={}
+    individual={}
+    for f in sorted((root/"sources").glob("*.json")):
+        v=read(f)
+        assert v["code"]==code
+        sources[f.stem]=checksum(f)
+        assert set(v["files"]).isdisjoint(individual)
+        for path,h in v["files"].items():
+            assert ".."not in path and not path.startswith("/")
+            assert checksum(root/"sources"/path)==h
+            individual[path]=h
+    assert sha(json.dumps(individual,sort_keys=True).encode())==common["source"]
+    fits={}
+    for f in sorted((root/"models").glob("*.json")):
+        v=read(f)
+        assert checksum(f.with_suffix(".pt"))==v["weights"]
+        fits[f.stem]=v
+    out={}
+    assert len(list((root/"out").glob("*/*.npz")))==772
+    for j,((i,k,b),s)in enumerate(keys()):
+        v=read(root/(s+".json"))
+        verify_out(v,common)
+        read_forecast(root/(s+".npz"),v)
+        out[s]=v
+        if j%80==0:print("checked",j,i,k,b,flush=True)
+    doc=dict(protocol=A.manifest(),nodes=nodes,done=done,common=common,
+             sources=sources,fits=fits,out=out)
+    return doc,verify(doc)
+
+
+def write(home,code,readings,dest):
+    doc,h=collect(home,code,readings)
+    save(dest,{"gpu.json":encode(doc)})
+    print(h,checksum(dest),flush=True)
+    return h,checksum(dest)
+
+
+def save(dest,items):
+    with io.BytesIO()as buf:
+        with zipfile.ZipFile(buf,"w",zipfile.ZIP_DEFLATED)as z:
+            for k,v in sorted(items.items()):
+                assert ".."not in k and not k.startswith("/")
+                z.writestr(zipfile.ZipInfo(k),v,compress_type=zipfile.ZIP_DEFLATED)
+        val=buf.getvalue()
+        if dest.is_file():assert dest.read_bytes()==val
+        else:dest.write_bytes(val)
+
+
+def unpack(dest,expected,keys):
+    assert checksum(dest)==expected
+    with zipfile.ZipFile(dest)as z:
+        assert sorted(keys)==sorted(z.namelist())and z.testzip()is None
+        return {k:z.read(k)for k in keys}

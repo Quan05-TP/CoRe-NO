@@ -13,7 +13,7 @@ from relay35 import acoustic,cells,regimes,source
 from relay34 import material,packets
 from reach33 import widths
 from aperture32 import sources,shot,sound
-from . import pressure,shear
+from . import pressure,shear,parallel
 
 
 def filehash(path):
@@ -33,7 +33,7 @@ def paths(root):
     return tuple(root/("b"+str(i))for i in (35,34,33,32))
 
 
-def pressure_bank(folder,number,split="Study",batch=128,limit=None):
+def pressure_bank(folder,number,split="Study",batch=128,limit=None,skip=0):
     # Same seeds and cloud in the two resolutions tested locally.
     import time
     assert split in ("Study","Cal")
@@ -46,8 +46,8 @@ def pressure_bank(folder,number,split="Study",batch=128,limit=None):
     start=time.monotonic()
     x=[]
     with material.curriculum.exact():
-        for j in range(batches):
-            u=material.iid(number==0,sizes[j%8],seed+j,batch,"cuda",j==0,(j//8+j)%8)
+        for j in range(skip,skip+batches):
+            u=material.iid(number==0,sizes[j%8],seed+j,batch,"cuda",j==skip,(j//8+j)%8)
             assert torch.isfinite(u).all() and u.abs().max()<15.
             x.append(u.cpu().numpy())
             if j%64==63 or j in (0,7):
@@ -87,7 +87,7 @@ def tasks(root,tiny=False):
     x["calshot"]=archive(a,"ShotCal",shot.simulate,3229325,lower(16))
     x["calcross"]=slot(d,"Cross","Cal",cells.integrate,d,"Cal",batches=lower(4))
     assert len({f for a,_ in x.values()for f in a})==sum(len(a)for a,_ in x.values())
-    return x
+    return x if tiny else parallel.schedule(root,x)
 
 
 def marks(root,items):
@@ -131,11 +131,14 @@ def prepare(root,slot,code,tiny=False):
     torch.set_num_threads(1)
     start=time.monotonic()
     jobs=tasks(root,tiny)
-    assert len(jobs)==23
+    assert len(jobs)==(23 if tiny else 59)
     while True:
         pending=0
         for k,entry in jobs.items():
             if (root/(k+".json")).is_file():continue
+            if not tiny and parallel.depends(root,k):
+                pending+=1
+                continue
             with (root/(k+".lock")).open("a") as lock:
                 try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
                 except BlockingIOError:

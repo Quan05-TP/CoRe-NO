@@ -8,27 +8,8 @@ from relay35 import study,source
 from . import stream,prepare as P
 
 
-SEEDS=(3610811,3610817,3610823,3610831,3610843,3610849,3610853,3610859)
-CLOCKS=("fixed","time")
-BUDGET=dict(steps=32768,batch=128,limit=300.,quantum=512,lr=.00041)
-RECORDS=10620
-PROFILES=("native","contrast")
-FAMILIES=(118784,135168,190464)
-COMMON=("March","Transport","Regress","SymWide","LiftNative","PastWideDirect",
-        "Conv","Fourier","DeepONet","Attention")
-RECENT=("TravelTrim","TravelBig","JetTime","NoVector","FlowJet","Cues",
-        "DispDirect","RelayNative","ShellDirect","FloorAux")
-SELECT=("Branch","BranchFree","BranchDirect","BranchFlat",
-        "Aperture","ApertureFree","ApertureDirect","AperturePast")
-ACTIVE=("Chart","ChartPure","ChartFast","ChartMix","ChartLoose","ChartDirect",
-        "ChartLinear","ChartZero","ChartNoFit","ChartBackward","ChartNoFlow","ChartNoLag")
-MODELS=ACTIVE+COMMON+SELECT+RECENT
-assert len(MODELS)==len(set(MODELS))==40
-assert len(set(SEEDS))==8
-
-
-def roster(slot):
-    return MODELS[(slot*7)%len(MODELS):]+MODELS[:(slot*7)%len(MODELS)]
+from .protocol import (SEEDS,CLOCKS,BUDGET,RECORDS,PROFILES,FAMILIES,COMMON,
+                       RECENT,SELECT,ACTIVE,MORE,MODELS,roster)
 
 
 def pinned(code):
@@ -172,24 +153,33 @@ def run(home,code,slot,readings):
         assert torch.cuda.device_count()==1 and "A800" in torch.cuda.get_device_name()
         start=time.time()
         print("entered",slot,start,flush=True)
-        digest,bank=shared(root,slot,code)
-        draws=set()
-        faults=[]
-        for j,name in enumerate(roster(slot)):
-            try:
-                info=train(root,slot,name,code,bank,digest)
-                draws.add(info["clock"]["draw"])
-                assert len(draws)==1
-            except Exception:
-                traceback.print_exc()
-                faults.append(name)
-            gc.collect()
-            torch.cuda.empty_cache()
-            print("trained",slot,j+1,len(MODELS),name,len(faults),round(time.time()-start,1),flush=True)
-        if faults:raise RuntimeError(faults)
-        from . import forward
-        forward.run(home,root,slot,code,bank,digest,readings)
-        print("finished",slot,time.time()-start,flush=True)
+        from continuum25 import trial as T
+        import threading
+        stop=threading.Event()
+        monitor=threading.Thread(target=T.telemetry,args=(root/f"meter{slot}.csv",slot,stop),daemon=True)
+        monitor.start()
+        try:
+            digest,bank=shared(root,slot,code)
+            draws=set()
+            faults=[]
+            for j,name in enumerate(roster(slot)):
+                try:
+                    info=train(root,slot,name,code,bank,digest)
+                    draws.add(info["clock"]["draw"])
+                    assert len(draws)==1
+                except Exception:
+                    traceback.print_exc()
+                    faults.append(name)
+                gc.collect()
+                torch.cuda.empty_cache()
+                print("trained",slot,j+1,len(MODELS),name,len(faults),round(time.time()-start,1),flush=True)
+            if faults:raise RuntimeError(faults)
+            from . import forward
+            forward.run(home,root,slot,code,bank,digest,readings)
+            print("finished",slot,time.time()-start,flush=True)
+        finally:
+            stop.set()
+            monitor.join(timeout=21.)
 
 
 if __name__=="__main__":
