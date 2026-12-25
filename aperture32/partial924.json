@@ -1,0 +1,37 @@
+{
+  "addresses": "b6d642676d3ba5f939456034325ec22f49137530e1314f794dcb32b5373a675c",
+  "cases": 924,
+  "groups": 625,
+  "order": "6edf241814d5beafd4535bcc50ecaa6fbeb95daf7b24d0489180a1aaee0b327a",
+  "panels": {
+    "Smoke": {
+      "cases": 200,
+      "groups": 8,
+      "metadata": "03c46660df7464934d1d2fea8820d9083fa3813f220beeb7048a8bfc7dd2bd54",
+      "order": "1a0de17a6281f99be2d09b1fddcaeb1f449c426422f9bd906e61f7b15cbd263d",
+      "records": 8
+    },
+    "Star": {
+      "cases": 108,
+      "groups": 1,
+      "metadata": "0bbb3ff7d5a9adc96a19ffb06083df01aabf654b492fc2655756f61959e2e5a9",
+      "order": "e60389e14b8b03a702c238cbd768986206cd78ae1427d817094f35037ffd4bac",
+      "records": 27
+    },
+    "Wave-Gauss": {
+      "cases": 308,
+      "groups": 308,
+      "metadata": "a77e2e7266294fb91369ea54d55897e337ec1790d0c59383454e95958a2ec812",
+      "order": "76dbe86dd127369ffdd7130a08f3a360baf7799690c962f15424e622adf3add0",
+      "records": 308
+    },
+    "Wave-Layer": {
+      "cases": 308,
+      "groups": 308,
+      "metadata": "5100ced0142cd41d942c1905edb0a36fb4703c3e29a85feced66824bf6d1a4d2",
+      "order": "04c9639d5ffb91219efbb3db0bd31e8ff887fb9da946d7f84d6c616c4001e8a2",
+      "records": 308
+    }
+  },
+  "starts": 816
+}
