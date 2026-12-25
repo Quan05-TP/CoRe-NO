@@ -82,7 +82,8 @@ def run(folder,root,older,dest,arms=PILOT,seeds=SEEDS[:1],profile="Extended",**o
             path=dest/(name+".csv")
             if path.exists():continue
             print("train",name,opts,flush=True)
-            net,meta,states=fit(k,bank,seed,**opts)
+            from .progress import train
+            net,meta,states=train(fit,k,bank,seed,**opts)
             rows=[]
             answers={}
             for b,state in states.items():

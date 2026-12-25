@@ -1,0 +1,51 @@
+{
+  "addresses": "b6d642676d3ba5f939456034325ec22f49137530e1314f794dcb32b5373a675c",
+  "cases": 1500,
+  "groups": 634,
+  "order": "d973c45bb3b1e1ff9196a3b311d01617b256367a079cef72415553e1e0f51410",
+  "panels": {
+    "Buoyancy": {
+      "cases": 288,
+      "groups": 8,
+      "metadata": "94024f440c37d779f936947a035ad77b961f1c9ed370911fbb092f2f9db83ae4",
+      "order": "8fe3ba14f9c34b22aa324da5b13fa310aa098b8144ea4c53336497a86bf7e740",
+      "records": 8
+    },
+    "Smoke": {
+      "cases": 200,
+      "groups": 8,
+      "metadata": "03c46660df7464934d1d2fea8820d9083fa3813f220beeb7048a8bfc7dd2bd54",
+      "order": "1a0de17a6281f99be2d09b1fddcaeb1f449c426422f9bd906e61f7b15cbd263d",
+      "records": 8
+    },
+    "Star": {
+      "cases": 108,
+      "groups": 1,
+      "metadata": "0bbb3ff7d5a9adc96a19ffb06083df01aabf654b492fc2655756f61959e2e5a9",
+      "order": "e60389e14b8b03a702c238cbd768986206cd78ae1427d817094f35037ffd4bac",
+      "records": 27
+    },
+    "Tracer": {
+      "cases": 288,
+      "groups": 8,
+      "metadata": "a01eb96453a3169786433430b06a600a3e57d3e0748a41c9fa4031d2b6678985",
+      "order": "f51351b4b1b1a85d7bcc5226ff3783e4213bb2eb379340246d7379ee71ab85b3",
+      "records": 8
+    },
+    "Wave-Gauss": {
+      "cases": 308,
+      "groups": 308,
+      "metadata": "a77e2e7266294fb91369ea54d55897e337ec1790d0c59383454e95958a2ec812",
+      "order": "76dbe86dd127369ffdd7130a08f3a360baf7799690c962f15424e622adf3add0",
+      "records": 308
+    },
+    "Wave-Layer": {
+      "cases": 308,
+      "groups": 308,
+      "metadata": "5100ced0142cd41d942c1905edb0a36fb4703c3e29a85feced66824bf6d1a4d2",
+      "order": "04c9639d5ffb91219efbb3db0bd31e8ff887fb9da946d7f84d6c616c4001e8a2",
+      "records": 308
+    }
+  },
+  "starts": 816
+}
