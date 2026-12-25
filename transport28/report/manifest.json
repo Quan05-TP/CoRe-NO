@@ -1,0 +1,50 @@
+{
+ "code": "c7e0fc82868e4f1407ded7676c555f893ce46672feb936b8580b738509798915",
+ "counts": {
+  "adjusted_confidence": 2354,
+  "alignment": 572,
+  "alternative": 88,
+  "calibration": 110,
+  "comparisons": 18480,
+  "decision": 216,
+  "envelopes": 816,
+  "mechanism": 132,
+  "modes": 3432,
+  "paths": 22,
+  "raw_confidence": 2354,
+  "regions": 550,
+  "retained": 660,
+  "risk": 14520,
+  "seeds": 18480,
+  "strip": 4664,
+  "units": 9680
+ },
+ "draws": 10000,
+ "files": {
+  "adjusted_confidence.csv": "07fb9250c06cccc94f3f0981ebc85691d9a87700992b58b34b4b7c582ecf1966",
+  "alignment.csv": "b27434ba96c0f495f0cbfd3135c64bfd49d7d84b9934da593ab33d9a17c2aaf9",
+  "alternative.csv": "04918e94d42e1dab40be3577aec426c4e753c19ef569544732a274ef8c252e4c",
+  "calibration.csv": "bec6b918d2c21c40648c49d8d1a801999823d220d1ae9334d417bbc761094aac",
+  "comparisons.csv": "2bf34a707499fc3cd54e6225adc4b09f260f8e447270972c65c99f918cca9d59",
+  "decision.csv": "e46cca4e46c2aa1a24857f3a1d65aa25998468814cfa6e3b99878de6d545afd8",
+  "envelopes.csv": "2d6c8a1ddd5baaa8e41c10d50e6d909e1079b2d317258017a4abe17ba50268ad",
+  "mechanism.csv": "efd45d417b3161ce4226f32df9b32d6759ccb987fbe45ca3328a7ca7a1e73b14",
+  "modes.csv": "972a657973efe1c349c632c4f4d1c2e2f48b9212d00bcf492d5efd73abbc069c",
+  "paths.csv": "33a31410f58ec9822f4f2cad206a10fbbbf86a21c7e28f5b9db2368f1d6ecca2",
+  "raw_confidence.csv": "9ab429465f3cff19b0aaca5720a355703624519422436f93242f454639ab7f20",
+  "regions.csv": "816c1cd66f2f2b5955befef8a35c56423362242d94241080388353c8da54119e",
+  "retained.csv": "5800d6525b2fb8e0a2ab5575e8c0f15358cf7a61d8886db60ff4a1044b85ae9d",
+  "risk.csv": "8eabb4bd4c4e751a85e2f7072c690172c9eed6be7e9abf832e3ee8ef6550d1a9",
+  "seeds.csv": "93e58e74adfbe6925a85fb871845c8fc0ca931cbe53520cc15aec952485fc8b3",
+  "strip.csv": "8cb356ff08fd7da98744eeef1d18812bdb40bee95684955b1c9658ecbe28c7ba",
+  "units.csv": "797cda4245b1633aca0b560bb26d86c0bf973d27c1ad8fca02f55d3d7f5f53fb"
+ },
+ "packet": "90876d542cce4e07c2dd4a38b093ff589a0b24544c7801037f0fd8ba12b9896a",
+ "pin": "94a4668bc87f69f94403cb8ad67bc0e28fcfe51872e78319b72d8b2eb497c25e",
+ "sweep": {
+  "all": 0,
+  "current": 0,
+  "matched": 0,
+  "prior": 0
+ }
+}
