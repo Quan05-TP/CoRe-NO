@@ -7,7 +7,7 @@ from reach33 import innovation
 from relay34 import study as S
 from escape30 import budget
 from resolve31 import learn
-from . import source,path,losses,chain,martingale,gauge
+from . import source,path,losses,chain,martingale,gauge,jets
 
 
 SEEDS=(3509681,3509749,3509791)
@@ -21,6 +21,7 @@ CAP=40.
 
 
 def create(k,data):
+    if k in jets.TYPES:return jets.Reader(k,data),jets.loss
     if k in gauge.TYPES:return gauge.Reader(k,data),gauge.loss
     if k in martingale.TYPES:return martingale.Reader(k,data),martingale.loss
     if k in chain.TYPES:return chain.Reader(k,data),losses.fit_loss
@@ -89,14 +90,20 @@ def training():
     torch.backends.cudnn.allow_tf32=True
 
 
-def run(args,dest,models=PILOT,seeds=SEEDS[:1],**kw):
+def run(args,dest,models=PILOT,seeds=SEEDS[:1],expanded=False,**kw):
     training()
     dest.mkdir(exist_ok=True,parents=True)
     mark=time.monotonic()
-    bank=source.make(*args)
+    if expanded:
+        from . import regimes
+        bank=regimes.make(*args)
+    else:bank=source.make(*args)
     budget.sync("cuda")
     elapsed=time.monotonic()-mark
     ex=checks(args)
+    if expanded:
+        w=regimes.tests(args[0],'Check')
+        ex.extend(('Simulator',k,(x[:768],y[:768]),g[:768])for k,(x,y),g in w)
     print("bank",[len(v)for v in bank],"prepare",round(elapsed,2),"panels",len(ex),flush=True)
     for seed in seeds:
         pin=set()

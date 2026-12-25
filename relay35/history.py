@@ -7,7 +7,7 @@ from aperture32 import gaussian as G
 from . import source,guard,study
 
 
-def compile_models(args,folder,dest,models,seed=study.SEEDS[0]):
+def compile_models(args,folder,dest,models,seed=study.SEEDS[0],expanded=False):
     dest.mkdir(exist_ok=True,parents=True)
     rows=[]
     phase=[]
@@ -22,14 +22,15 @@ def compile_models(args,folder,dest,models,seed=study.SEEDS[0]):
             passed.add(meta["draw"])
             with stem.with_suffix(".csv").open()as f:
                 tab=list(csv.DictReader(f))
-            assert len(tab)==78
+            count=51 if expanded else 39
+            assert len(tab)==2*count
             rows.extend(tab)
             with np.load(stem.with_suffix(".npz"))as responses:
                 for clock,(n,dur)in meta["used"].items():
                     assert n%meta["quantum"]==0
                     assert clock!="time" or dur<=meta["limit"]
                     records=[r for r in tab if r["budget"]==clock]
-                    assert len(records)==39 and len(set(r["panel"]for r in records))==39
+                    assert len(records)==count and len(set(r["panel"]for r in records))==count
                     info=dict(model=k,seed=seed,budget=clock)
                     cost={j:meta[j] for j in ("init","setup","gpu","peak","batch","lr","limit","parameters","draw")}
                     clocks.append(dict(**info,**cost,seconds=dur,steps=n,
