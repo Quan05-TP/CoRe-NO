@@ -58,7 +58,11 @@ def pipeline(folder,styles=("",),test_size=96):
         net=pilot.restore(folder/"full",pilot.SEEDS[0],A.PRIMARY.split(".")[-1])
         sig=S.atlas.prepare(*E.X.read(folder,"memory"))
         bank=laws.make(A.MODE,"cuda",samples=(65536,32768),cheap=True)
-        aux["bank"]=(bank,sig,S.carrier.init(A.MODE,"cuda"))
+        from . import explore
+        spectral=explore.dictionary(folder)
+        aux["context"]=tuple(aux["context"][:-1])+(torch.cat(
+                  [aux["context"][-1],S.coupling.read(src,spectral)],1),)
+        aux["bank"]=(bank,sig,S.carrier.init(A.MODE,"cuda"),spectral)
         aux["probes"]=S.context(query,aux["bank"])
         for opt in styles:
             tag=A.PRIMARY if not opt else "Resolve."+opt

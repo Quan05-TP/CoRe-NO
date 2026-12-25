@@ -8,7 +8,7 @@ import torch
 from continuum25 import intake as I
 from inverse29 import generators
 from escape30 import scenes,rollout,curriculum
-from . import stokes,scatter,carrier,convection,crossflow,atlas
+from . import stokes,scatter,carrier,convection,crossflow,atlas,plates
 
 # Per earlier calibration bank split, the three older sources contain
 # 8 x 24 x 32 complete groups, no optimizer states. The first 4 files
@@ -60,7 +60,16 @@ def source(mode,cal,device):
         draws.append((rollout.generate(mode,sum(mid),device,3151059),mid))
         draws.append((carrier.generate(mode,sum(mid),device,3151061),mid))
         draws.append((crossflow.generate(mode,sum(mid),device,3151063),mid))
-        draws.append((convection.generate(mode,sum(tiny),device,3151065,h=16),tiny))
+        # Randomize whole states before selecting one of four views.
+        # Consecutive batches were simulated with distinct ages and cadences.
+        g=torch.Generator(device=device).manual_seed(3151067)
+        def permute(z):
+            return z[torch.randperm(len(z),generator=g,device=device)]
+        pool=permute(convection.generate(mode,sum(tiny),device,3151065,h=16))
+        extra=permute(plates.generate(mode,768,device,3151069,h=16,batch=64))
+        pool[192+288:864]=extra[:384]
+        pool[864+288:]=extra[384:]
+        draws.append((pool,tiny))
         oscillator=atlas.oscillator(2048,device,3151067)
         memory,allrows,n=split(old,draws,oscillator)
     assert len(memory)==(3*1024+4*256+2*1024+3*512+192)*4

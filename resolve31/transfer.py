@@ -12,7 +12,7 @@ from inverse29.stage import subset,joined
 
 SIZE=10
 TOP=128
-MODE="Adaptive"
+MODE="Identified"
 cat=F.cat
 
 
@@ -26,7 +26,7 @@ def derive(fields,parts,style):
     slope=g[:,2:3]
     grad=g[:,3:4]
     hot=g[:,10:11]
-    x=carrier[:,16:]
+    x=carrier[:,16:21]
     guide=bound(carrier[:,:16]/rate,g.new_tensor(4.))
     fit,omega,res,peak,score=x.split(1,1)
     sig=torch.sigmoid
@@ -55,8 +55,23 @@ def derive(fields,parts,style):
     if style=="NoFlow":prior=prior*0.
     memo=avg if style!="LinearAtlas" else ridge
     angular=guided*guide
-    frame=torch.stack([net,memo,pulse*wave,pulse*incident,prior*flow*local,
-             prior*flow*long,angular,cross,depth,pulse*high],1)
+    current=prior*flow*local
+    distant=prior*flow*long
+    supplementary=carrier[:,21:]
+    if supplementary.size(1)>0:
+        from . import identification
+        if style not in ("Adaptive","Uncoupled","OldFrame"):
+            current,distant,gate,ident=identification.combine(
+                supplementary,net,edge,lin,rate,flag,slope,current,distant,style)
+            metric=cat(metric,ident)
+            net=net*gate
+            memo=memo*gate
+            cross=cross*gate
+            depth=depth*gate
+    elif style=="Identified":
+        raise ValueError("missing independent simulation memory")
+    frame=torch.stack([net,memo,pulse*wave,pulse*incident,current,
+             distant,angular,cross,depth,pulse*high],1)
     if style=="Single":
         frame=frame.clone()
         frame[:,1:]=0.

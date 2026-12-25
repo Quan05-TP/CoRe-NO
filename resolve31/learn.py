@@ -1,7 +1,7 @@
 """Curriculum and equal-footing optimizer entry point."""
 import torch
 from escape30 import interface,budget,curriculum,rollout,scenes
-from . import directions,scatter,stokes,boundary,carrier,crossflow,convection
+from . import directions,scatter,stokes,boundary,carrier,crossflow,plates
 MODE="Thermal1Now"
 
 SHAPES=("Shape","Static","Weak","Invariance","Uniform","Exact","Radial",
@@ -10,6 +10,9 @@ SHAPES=("Shape","Static","Weak","Invariance","Uniform","Exact","Radial",
 
 
 def model(key,data=None):
+    from . import march
+    if key in march.KEYS:
+        return march.build(MODE,key,data)
     if key in boundary.NAMES:
         return boundary.build(MODE,key,data)
     if key in SHAPES:
@@ -66,6 +69,6 @@ def integrated(rows,far=24576,slow=24576,hot=32768,light=32768,cells=4608):
         transport=scenes.bank(MODE,65536,dev,3146081)
         wave=carrier.generate(MODE,light,dev,3146083)
         mixing=crossflow.generate(MODE,light,dev,3146085)
-        cell=convection.generate(MODE,cells,dev,3146087,h=16)
+        cell=plates.generate(MODE,cells,dev,3146087,h=16,batch=96)
         return diversify(populate([x.clone()for x in rows],sc,ad,st,transport),
                          wave,mixing,cell)

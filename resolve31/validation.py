@@ -1,7 +1,7 @@
 """Fast mechanism and identifiability checks on development cases only."""
 import torch
 import numpy as np
-from . import extended as E,transfer as U,check as K,pilot as P,staging as S
+from . import extended as E,pilot_transfer as U,check as K,pilot as P,staging as S
 from escape30 import stage,curriculum
 from inverse29.stage import subset
 from continuum25 import calibrate as C
@@ -48,11 +48,11 @@ def study(folder,models,seeds,styles=("Adaptive",),extra=(),check=False):
                 del net
 
 
-def diagnostic(net,cal,lib,p,g,raw,scores,v,q,t):
+def diagnostic(net,cal,lib,p,g,raw,scores,v,q,t,style=U.MODE):
     a,b,r=cal
-    u,logit,d,_=S.resolve(net,a,r,lib,U.MODE)
+    u,logit,d,_=S.resolve(net,a,r,lib,style)
     model=S.calibrate(a,C.core(u),logit,b,d,r[0])
-    _,_,detail,_=S.transform(net,raw,scores,g,q,lib,U.MODE)
+    _,_,detail,_=S.transform(net,raw,scores,g,q,lib,style)
     ph,ps,_,freq=S.chance(model,v,p,scores,detail,q[0])
     event=C.skill_event(p,t.double())
     def bs(val):return ((val-event)**2).mean(0).cpu().numpy().round(5).tolist()

@@ -1,19 +1,21 @@
 """Score, calibrate and check row isolation of one checkpoint."""
 from continuum25 import calibrate as C
 from escape30 import stage as S,laws as L
-from . import transfer as U,atlas,carrier
+from . import transfer as U,atlas,carrier,coupling
 from inverse29.stage import joined,subset
 import numpy as np
 import torch
 
 
 def resources(mode,support,device):
-    return L.make(mode,device),atlas.prepare(*support),carrier.init(mode,device)
+    return (L.make(mode,device),atlas.prepare(*support),carrier.init(mode,device),
+            coupling.prepare(support))
 
 
 def context(x,bank):
-    raw,memory,guide=bank
-    return (*L.context(x,raw),atlas.collect(x,memory),carrier.collect(x,guide))
+    raw,memory,guide,spectral=bank
+    return (*L.context(x,raw),atlas.collect(x,memory),
+            torch.cat([carrier.collect(x,guide),coupling.read(x,spectral)],1))
 
 
 def transform(net,raw,q,fields,h,lib,style,witness=False):

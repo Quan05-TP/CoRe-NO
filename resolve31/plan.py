@@ -3,7 +3,7 @@ from .layout import (np,Path,Z,Y,P,H,I,R,Q,WEIGHTS,OLD,MODE,PANELS,LENGTHS,N,CUT
                      GROUPS,ORDER,UNITS,RESTORE,COUNT,RECORD,TRACES,geometry,
                      transform,matrix,transfer)
 
-NEW=("Lift","LiftNative","LiftNoAngle","LiftOnly","LiftFree","LiftHeavy",
+NEW=("LiftNative","Lift","LiftNoAngle","LiftOnly","LiftFree","LiftHeavy",
      "LiftNoPair","LiftNoSpan","LiftNoLag","LiftSmall","LiftWide","LiftMean",
      "LiftTilt","LiftCoupled","Shape","NoDirection","Radial","NoTravel")
 BASELINES=("DynamicCouple","MildCouple","DynamicRateDirect","DynamicRateRef",
@@ -15,10 +15,10 @@ BASELINES=("DynamicCouple","MildCouple","DynamicRateDirect","DynamicRateRef",
 FITTED=NEW+BASELINES
 ALTERNATE=("NoNet","NoPhase","NoFlow","NoHeat","NoEdge","NoAtlas","OnlyNet","Single",
            "StaticEvidence","NoBands","NoConsensus","NoDynamics","PlainUnits","Global",
-           "NoCarrier","NoAperture","LinearAtlas","NoLink","Wide","OldFrame","ProfileMetric",
+           "NoCarrier","NoAperture","LinearAtlas","NoLink","Adaptive","NoScale","NoGate",
            "NoAngle","Reverse","NoRefine","NoMotionMetric","Fine","Broad","Short","Long",
            "HeavyAnchor","WeakAnchor","Square","Atlas","Kernel","Ray","Direct","Carrier",
-           "Blend","Period","CapOnly","Boundary","Certified")
+           "NoTest","Period","NoFamily","Boundary","Certified")
 OPTIONS=FITTED+ALTERNATE
 ADDED=tuple("Resolve."+k for k in FITTED)
 COMPARATORS=tuple("Resolve."+k for k in OPTIONS)
