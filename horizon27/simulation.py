@@ -29,6 +29,10 @@ def case():
 def quick():
     from . import tests
     tests.check()
+    # Column gathering can return F order. Zero predictions use C order.
+    a = np.random.default_rng(10).normal(size=(A.N,160))
+    t = np.ascontiguousarray(a[:,S.I.CORE])
+    assert np.array_equal(G.rms(np.zeros(t.shape)-t),np.sqrt(G.region_power(t))[:,0])
     a = np.zeros((8,A.N,2))
     a[:,528:537,0] = 18
     a[:,537:540,0] = 2

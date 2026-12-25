@@ -75,7 +75,8 @@ def probabilities(d):
 
 def models(home,doc,y,refs,budget):
     root = A.outputs(home,doc["code"])
-    label = y[:,I.CORE]
+    # Use the same contiguous reduction order for zero-minus-label and label.
+    label = np.ascontiguousarray(y[:,I.CORE])
     err = np.full((SEEDS,A.N,len(A.ARMS)),np.nan)
     probability = np.full((SEEDS,A.N,5,len(READERS)),np.nan)
     loss = np.full((SEEDS,A.N,5),np.nan)
