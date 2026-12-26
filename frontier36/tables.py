@@ -1,8 +1,9 @@
-"""Render H36, H38 or H41 score cards from verified result tables only.
+"""Render H36, H38, H41 or H42 score cards from verified result tables only.
 
 python -m frontier36.tables frontier36
 python -m frontier36.tables pulse38
 python -m frontier36.tables span41
+python -m frontier36.tables trial42
 
 The code cannot read the held-out values, train, change an estimator or
 choose a replacement. The CSVs and predeclared code determine every row.
@@ -103,12 +104,15 @@ def card(root, n, *, toy=False):
         from pulse38 import protocol as A, comparison as D
     elif n == 41:
         from span41 import protocol as A, comparison as D
+    elif n == 42:
+        from trial42 import experiment as A, comparison as D, evaluate as Q
     else:
         raise ValueError(n)
     receipt, t = inputs(root, toy)
     if not toy:
-        assert receipt["header"]["code"] == D.Q.CODE
-        assert receipt["header"]["mask"] == D.Q.MASK
+        if n != 42: Q = D.Q
+        assert receipt["header"]["code"] == Q.CODE
+        assert receipt["header"]["mask"] == Q.MASK
         ref = json.loads((root / "commitment" / "archive.json").read_bytes())
         assert receipt["header"]["commitment"] == ref["pin"]
     method = A.NOMINEE
@@ -173,7 +177,7 @@ def card(root, n, *, toy=False):
                         ("includingAll", D.POOLS)):
         passed = all(stable(k, g) for k in D.CORE for g in groups)
         assert passed == receipt["flags"][key]["transfer"]
-        if n == 41:
+        if n in (41, 42):
             continue
         broad = D.BROAD if n == 36 else D.CORE
         coverage = all(stable(k, g) for k in broad for g in groups) and all(
@@ -223,6 +227,11 @@ def card(root, n, *, toy=False):
         write("Transfer gives Room half the weight. Each thermal condition has weight one sixth. "
               "All three Rayleigh numbers belong to one system. Resample the 36 rooms and "
               "the 24 thermal starts, linking the latter across control values.")
+    elif n == 42:
+        write("Transfer gives flame intensity, both cylinders together, FSI and foil equal weight. "
+              "Velocity omits flame intensity and renormalizes. These are five apparatus settings. "
+              "The FSI triplicates share four clusters. The 384 trained models are reused from H41. "
+              "Only prediction time is additional here. No flame temperature or pressure is measured.")
     else:
         write("Transfer gives Room half the weight and each of the three related temperature "
               "conditions a sixth. Air, Piv, Mantle and the measured summary are descriptive. "
@@ -264,7 +273,7 @@ def card(root, n, *, toy=False):
             (k, *(signed(p[b, k, a], "skill") for a in (A.NATIVE, base + ".Full", free, method)),
              band(env(b, k, "bare", native=True)), band(p[b, k, base + ".Full"]))
             for k in order))
-        if n == 41:
+        if n in (41, 42):
             write("### Instrument, direct estimate and policy")
             write("Each column shows skill against Hold. ExactFront uses the fitted response "
                   "and falls back to zero. Sharp uses the narrow response, Pedestal the fixed "
@@ -297,7 +306,7 @@ def card(root, n, *, toy=False):
     b = "time"
     comparison = ("Chart.Early", "Chart.Impute", "Chart.Reflect") if n == 36 else (
         "Cone.Flip", "Cone.Delay", "Cone.Advance", "Cone.NoCone", "Cone.NoPhase", "Cone.NoSkip")
-    if n == 41:
+    if n in (41, 42):
         comparison = tuple("OrderDense." + x for x in (
             "Rewind", "ReverseDepth", "NoCoarse", "OrderNoCycle", "OrderNoPhase", "OrderStatic"))
     write(f"Each cell gives the gain of {A.NATIVE} over a frozen variant. "
@@ -329,7 +338,7 @@ def card(root, n, *, toy=False):
          signed(scales[b, k, method, scale], "skill"),
          fmt(100 * val(scales[b, k, method, scale], "active"), 1))
         for k in A.PANELS for scale in ("mean", "row", "column", "interaction")))
-    if n == 41:
+    if n in (41, 42):
         write("### Retrained controls and nominal conditions")
         variants = ("OrderNoCycle.Native", "OrderNoPhase.Native", "OrderNoLift.Native",
                     "OrderHybrid.Native", "AxisMulti.Native", "Cone.Native")
@@ -408,13 +417,16 @@ def card(root, n, *, toy=False):
                         max(int(r["steps"]) for r in g), range_text([val(r, "seconds") for r in h]),
                         fmt(max(val(r, "peakBytes") for r in g) / 2**30, 3))
         table("Model|Parameters|Min steps at 300 s|Max steps at 300 s|Seconds at fixed steps|Peak GiB", resource())
-    return "\n\n".join(parts) + "\n"
+    result = "\n\n".join(parts) + "\n"
+    if n == 42:
+        return result.replace("[Scoring](SCORING.md)", "[Scoring](REPRODUCE.md)")
+    return result
 
 
 if __name__ == "__main__":
     assert len(sys.argv) == 2
     root = Path(sys.argv[1])
-    tag = {"frontier36": 36, "pulse38": 38, "span41": 41}[root.name]
+    tag = {"frontier36": 36, "pulse38": 38, "span41": 41, "trial42": 42}[root.name]
     content = card(root, tag).encode("utf8")
     dest = root / "TABLES.md"
     if dest.exists():
