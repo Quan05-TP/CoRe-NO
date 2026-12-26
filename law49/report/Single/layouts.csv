@@ -1,0 +1,13 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Single,fixed,0,Single0,Cross,Cross.Vector,0.98211836299,0.98488312902,0.28072021407,5,,,0
+Single,fixed,0,Single1,Cross,Cross.Plain,0.96831432847,0.97268629042,0.44947296857,6,,,0
+Single,fixed,1,Single0,Cross,Cross.Vector,0.99606808888,0.99587300588,-0.019589143582,2,,,0
+Single,fixed,1,Single1,Cross,Cross.Vector,0.97604268196,0.97655211192,0.052166182289,5,,,0
+Single,fixed,2,Single0,Cross,Cross.Vector,0.99663615884,0.99703118257,0.039619996893,3,,,0
+Single,fixed,2,Single1,Cross,Cross.Vector,0.97951171868,0.9780378929,-0.15069209377,0,,,0
+Single,time,0,Single0,Cross,Cross.Vector,0.98076360508,0.98362886453,0.29129477204,6,,,0
+Single,time,0,Single1,Cross,Cross.Vector,0.97019553031,0.97335873718,0.32497852608,7,,,0
+Single,time,1,Single0,Cross,Cross.Vector,0.99572596459,0.99362045959,-0.21190233982,1,,,0
+Single,time,1,Single1,Cross,Cross.Vector,0.97801557786,0.97711755616,-0.091905185239,1,,,0
+Single,time,2,Single0,Cross,Cross.NoSign,0.99798379618,0.99879716819,0.081435153834,4,,,0
+Single,time,2,Single1,Cross,Cross.NoSign,0.97939868785,0.9780253572,-0.14041871635,2,,,0

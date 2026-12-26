@@ -1,0 +1,7 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Room,fixed,0,RawRoom,Cross,Cross.Concord,1.0047776861,0.99910293132,-0.5679849968,0,,,0
+Room,fixed,1,RawRoom,Cross,Cross.Witness,0.99968629119,0.99981887992,0.013261274203,4,,,0
+Room,fixed,2,RawRoom,Cross,Cross.Conservative,0.99993911392,0.99946191508,-0.047745575597,0,,,0
+Room,time,0,RawRoom,Cross,Cross.Hold,1.0063279281,1,-0.6327928119,0,,,0
+Room,time,1,RawRoom,Cross,Cross.Witness,1.0005865024,0.99984479813,-0.07418194126,1,,,0
+Room,time,2,RawRoom,Cross,Cross.Conservative,1.0001776892,0.99946191508,-0.071615946345,1,,,0

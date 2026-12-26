@@ -1,0 +1,13 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Diffuse,fixed,0,Diffuse0,Cross,Cross.GroupDeep,0.99744747765,0.99709726871,-0.035122846786,0,,,0
+Diffuse,fixed,0,Diffuse1,Cross,Cross.NoSign,0.99787276854,0.9976150693,-0.025831531034,2,,,0
+Diffuse,fixed,1,Diffuse0,Cross,Cross.Plain,0.99887549308,0.99857028025,-0.030564982742,0,,,0
+Diffuse,fixed,1,Diffuse1,Cross,Cross.Attention,0.99934360366,0.99895293046,-0.039108269081,0,,,0
+Diffuse,fixed,2,Diffuse0,Cross,Cross.TraceJ0,0.99963903758,0.99900088106,-0.063879474827,0,,,0
+Diffuse,fixed,2,Diffuse1,Cross,Cross.Marginal,0.99960682849,0.99875091476,-0.085698417621,0,,,0
+Diffuse,time,0,Diffuse0,Cross,Cross.Vector,0.99780883804,0.99762243616,-0.018684612547,0,,,0
+Diffuse,time,0,Diffuse1,Cross,Cross.DirectMix,0.99816426597,0.9986373688,0.047374836761,4,,,0
+Diffuse,time,1,Diffuse0,Cross,Cross.Witness,0.9989440523,0.99939065427,0.044687427601,4,,,0
+Diffuse,time,1,Diffuse1,Cross,Cross.DirectMix,0.9996861999,0.99975061528,0.0064431454481,2,,,0
+Diffuse,time,2,Diffuse0,Cross,Cross.TraceJ0,0.99954559053,0.99900088106,-0.054525423934,1,,,0
+Diffuse,time,2,Diffuse1,Cross,Cross.Marginal,0.99964590369,0.99875091476,-0.089610824772,0,,,0
