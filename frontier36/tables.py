@@ -1,7 +1,8 @@
-"""Render H36 or H38 score cards from verified result tables only.
+"""Render H36, H38 or H41 score cards from verified result tables only.
 
 python -m frontier36.tables frontier36
 python -m frontier36.tables pulse38
+python -m frontier36.tables span41
 
 The code cannot read the held-out values, train, change an estimator or
 choose a replacement. The CSVs and predeclared code determine every row.
@@ -100,6 +101,8 @@ def card(root, n, *, toy=False):
         from frontier36 import protocol as A, comparison as D
     elif n == 38:
         from pulse38 import protocol as A, comparison as D
+    elif n == 41:
+        from span41 import protocol as A, comparison as D
     else:
         raise ValueError(n)
     receipt, t = inputs(root, toy)
@@ -170,6 +173,8 @@ def card(root, n, *, toy=False):
                         ("includingAll", D.POOLS)):
         passed = all(stable(k, g) for k in D.CORE for g in groups)
         assert passed == receipt["flags"][key]["transfer"]
+        if n == 41:
+            continue
         broad = D.BROAD if n == 36 else D.CORE
         coverage = all(stable(k, g) for k in broad for g in groups) and all(
             val(env(b, k, g), "gain") > 0. for b in clocks for k in D.EXTRA for g in groups)
@@ -214,6 +219,10 @@ def card(root, n, *, toy=False):
         write("Transfer gives Smoke half the weight and each TIDE configuration one quarter. "
               "The paired TIDE starts represent related trials. Pressure and across are "
               "diagnostics. Star, CBL, Mesh and Nek do not support population intervals.")
+    elif n == 41:
+        write("Transfer gives Room half the weight. Each thermal condition has weight one sixth. "
+              "All three Rayleigh numbers belong to one system. Resample the 36 rooms and "
+              "the 24 thermal starts, linking the latter across control values.")
     else:
         write("Transfer gives Room half the weight and each of the three related temperature "
               "conditions a sixth. Air, Piv, Mantle and the measured summary are descriptive. "
@@ -255,6 +264,17 @@ def card(root, n, *, toy=False):
             (k, *(signed(p[b, k, a], "skill") for a in (A.NATIVE, base + ".Full", free, method)),
              band(env(b, k, "bare", native=True)), band(p[b, k, base + ".Full"]))
             for k in order))
+        if n == 41:
+            write("### Instrument, direct estimate and policy")
+            write("Each column shows skill against Hold. ExactFront uses the fitted response "
+                  "and falls back to zero. Sharp uses the narrow response, Pedestal the fixed "
+                  "broad component and Combined the freely fitted broad component. These three "
+                  "fall back to the proposed native field. Caution and Select are separate "
+                  "decisions applied to the combined estimate.")
+            columns = ("Free.ExactFront", "OrderDense.Sharp", "OrderDense.Pedestal",
+                       method, "OrderDense.Caution", "OrderDense.Select", "Cone.Combined")
+            table("Panel|" + "|".join(columns), (
+                (k, *(signed(p[b, k, a], "skill") for a in columns)) for k in order))
         write("### Recovery decisions")
         write("Win is a strict improvement on Hold. Act is the fraction of nonzero forecasts. "
               "Prob is the predicted chance of a win. Skill uses the ratio of pooled means. "
@@ -277,6 +297,9 @@ def card(root, n, *, toy=False):
     b = "time"
     comparison = ("Chart.Early", "Chart.Impute", "Chart.Reflect") if n == 36 else (
         "Cone.Flip", "Cone.Delay", "Cone.Advance", "Cone.NoCone", "Cone.NoPhase", "Cone.NoSkip")
+    if n == 41:
+        comparison = tuple("OrderDense." + x for x in (
+            "Rewind", "ReverseDepth", "NoCoarse", "OrderNoCycle", "OrderNoPhase", "OrderStatic"))
     write(f"Each cell gives the gain of {A.NATIVE} over a frozen variant. "
           "A response to a perturbation alone cannot identify a physical mechanism.")
     table("Panel|" + "|".join(comparison), (
@@ -306,6 +329,20 @@ def card(root, n, *, toy=False):
          signed(scales[b, k, method, scale], "skill"),
          fmt(100 * val(scales[b, k, method, scale], "active"), 1))
         for k in A.PANELS for scale in ("mean", "row", "column", "interaction")))
+    if n == 41:
+        write("### Retrained controls and nominal conditions")
+        variants = ("OrderNoCycle.Native", "OrderNoPhase.Native", "OrderNoLift.Native",
+                    "OrderHybrid.Native", "AxisMulti.Native", "Cone.Native")
+        table("Panel|" + "|".join(variants), (
+            (k, *(band(detail[b, k, A.NATIVE, other]) for other in variants)) for k in order))
+        write("These are gains of the native estimator over retrained alternatives. "
+              "Training a different width or loss changes the interpretation of an ablation. "
+              "The following subgroups are descriptive. Positive seeds are counted against "
+              "the lowest risk practical control by seed.")
+        table("Panel|Condition|Windows|Primary skill|Practical leader|Leader skill|Gain|Positive seeds", (
+            (r["panel"], r["scope"], r["n"], signed(r, "skill"), r["winner"],
+             signed(r, "rivalSkill"), signed(r), r["positive"]) for r in t["strata_pool"]
+            if r["clock"] == b and r["pool"] == "practical"))
     if n == 38:
         write("### Source support and observed wins")
         write("Groups of nonzero forecasts use thresholds .005, .025 and .075 on the source "
@@ -377,7 +414,7 @@ def card(root, n, *, toy=False):
 if __name__ == "__main__":
     assert len(sys.argv) == 2
     root = Path(sys.argv[1])
-    tag = {"frontier36": 36, "pulse38": 38}[root.name]
+    tag = {"frontier36": 36, "pulse38": 38, "span41": 41}[root.name]
     content = card(root, tag).encode("utf8")
     dest = root / "TABLES.md"
     if dest.exists():
