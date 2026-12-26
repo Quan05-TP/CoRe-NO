@@ -33,7 +33,9 @@ def factory(name,bank):
     if name.startswith("Dual"):
         from . import dual
         return dual.Reader(bank,name)
-    return S.create(name,bank)
+    if name in S.DIRECT or name in ("NoLong","DensePolicy"):return S.create(name,bank)
+    from . import evidence as E
+    return E.Reader(bank,name)
 
 
 def metrics(data,p):
