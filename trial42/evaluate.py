@@ -11,7 +11,7 @@ from . import layout as L,experiment as A,receipt as R
 from span41 import measure as M
 
 CODE="a2e9726c62928a7838958392b70ad757e7cc3fafd7e786d29e27a09706434580"
-MASK=None  # filled with the release digest after decision lock
+MASK="0de4a9814ec65b7cb64773ea16b7ea9d1b9c2fc281878ff693004acedcdc331b"
 INPUT=("commit.json","truth.npy","labels.npy","order.npy")+tuple(k+".npy"for k in A.LOCAL)
 OUTPUT=("trained","static","cal","basis","freq","perturb","rule","source")
 PROJECTIONS=("OrderDense.Native","OrderDense.Combined","OrderDense.Pedestal",
