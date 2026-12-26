@@ -1,0 +1,13 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Single,fixed,0,Single0,Cross,Cross.Concord,0.9854331881,0.98945983866,0.40695442109,8,,,0
+Single,fixed,0,Single1,Cross,Cross.Conv,0.97244474825,0.97186552466,-0.059599149414,3,,,0
+Single,fixed,1,Single0,Cross,Cross.Concord,0.99702287096,0.99839386211,0.13731966921,6,,,0
+Single,fixed,1,Single1,Cross,Cross.Concord,0.97692107307,0.97895363759,0.20762622929,8,,,0
+Single,fixed,2,Single0,Cross,Cross.Concord,0.99818930333,0.9987616149,0.057302119134,5,,,0
+Single,fixed,2,Single1,Cross,Cross.Concord,0.97962754859,0.9803225173,0.070891844178,7,,,0
+Single,time,0,Single0,Cross,Cross.DeepONet,0.9835143867,0.99436637986,1.0913475534,8,,,0
+Single,time,0,Single1,Cross,Cross.DirectMix,0.97234576584,0.9753224937,0.30520447116,6,,,0
+Single,time,1,Single0,Cross,Cross.Hold,0.99829516126,1,0.17048387408,6,,,0
+Single,time,1,Single1,Cross,Cross.DirectMix,0.97786276163,0.98388772607,0.61236300421,8,,,0
+Single,time,2,Single0,Cross,Cross.Hold,1.000113473,1,-0.011347295219,5,,,0
+Single,time,2,Single1,Cross,Cross.DirectMix,0.97931093707,0.98135304771,0.20809133327,7,,,0

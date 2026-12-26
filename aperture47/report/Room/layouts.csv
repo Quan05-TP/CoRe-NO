@@ -1,0 +1,13 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Room,fixed,0,RawRoom,Cross,Cross.Witness,0.99903968664,0.99998271364,0.094304329862,8,,,0
+Room,fixed,0,RawRoom,Even,Even.Hold,1.0001096486,1,-0.010964859268,2,,,0
+Room,fixed,1,RawRoom,Cross,Cross.Witness,1.0000935338,0.99978487179,-0.030872839521,0,,,0
+Room,fixed,1,RawRoom,Even,Even.Witness,1.0002141086,0.99980791013,-0.040627656158,2,,,0
+Room,fixed,2,RawRoom,Cross,Cross.Conservative,0.99989104386,0.99946191508,-0.042935981725,0,,,0
+Room,fixed,2,RawRoom,Even,Even.Witness,1.0000868023,0.99999275836,-0.0094044586504,0,,,0
+Room,time,0,RawRoom,Cross,Cross.Hold,1.0062328627,1,-0.62328627106,0,,,0
+Room,time,0,RawRoom,Even,Even.Hold,1.015128557,1,-1.5128556997,0,,,0
+Room,time,1,RawRoom,Cross,Cross.Witness,1.0045465357,0.99986315774,-0.46840189565,0,,,0
+Room,time,1,RawRoom,Even,Even.Witness,1.0118810892,0.9997873491,-1.2096312395,0,,,0
+Room,time,2,RawRoom,Cross,Cross.Conservative,1.0063869712,0.99946191508,-0.69287844421,0,,,0
+Room,time,2,RawRoom,Even,Even.Witness,1.0074320769,0.99995707702,-0.74753207554,0,,,0

@@ -1,0 +1,13 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Plate,fixed,0,Plate,Cross,Cross.Attention,0.79147639116,0.78370984404,-0.99099777525,2,,,0
+Plate,fixed,0,Plate,Even,Even.Conv,0.74294553859,0.76041342468,2.2971564576,8,,,0
+Plate,fixed,1,Plate,Cross,Cross.Attention,0.8098795427,0.7992248891,-1.3331233479,1,,,0
+Plate,fixed,1,Plate,Even,Even.Conv,0.83672548969,0.78779974411,-6.2104292304,0,,,0
+Plate,fixed,2,Plate,Cross,Cross.Conv,0.89698724249,0.84875888088,-5.6822217348,0,,,0
+Plate,fixed,2,Plate,Even,Even.Conv,0.87132410531,0.83397084612,-4.4789646266,0,,,0
+Plate,time,0,Plate,Cross,Cross.Attention,0.78536826588,0.79349111924,1.0236854782,7,,,0
+Plate,time,0,Plate,Even,Even.DirectMix,0.76760656147,0.76222546775,-0.70597138877,3,,,0
+Plate,time,1,Plate,Cross,Cross.Attention,0.80656031969,0.80485386303,-0.21202068305,3,,,0
+Plate,time,1,Plate,Even,Even.Attention,0.82580966166,0.82887280213,0.36955494979,4,,,0
+Plate,time,2,Plate,Cross,Cross.Attention,0.89123564927,0.86445916702,-3.0974837532,0,,,0
+Plate,time,2,Plate,Even,Even.DirectMix,0.87141091181,0.82914025757,-5.0981307274,0,,,0

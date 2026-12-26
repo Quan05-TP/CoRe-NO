@@ -1,0 +1,7 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Plate,fixed,0,Plate,Cross,Cross.Attention,0.72780188232,0.78370984404,7.1337577483,8,,,0
+Plate,fixed,1,Plate,Cross,Cross.Attention,0.73841207217,0.7992248891,7.6089743655,8,,,0
+Plate,fixed,2,Plate,Cross,Cross.Conv,0.77647793822,0.84875888088,8.5160749756,8,,,0
+Plate,time,0,Plate,Cross,Cross.Concord,0.73217428255,0.78536826588,6.7731261424,8,,,0
+Plate,time,1,Plate,Cross,Cross.Attention,0.7530394425,0.80485386303,6.4377426647,8,,,0
+Plate,time,2,Plate,Cross,Cross.Attention,0.81005275882,0.86445916702,6.2936932446,8,,,0

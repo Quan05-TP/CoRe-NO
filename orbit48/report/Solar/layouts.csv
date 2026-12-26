@@ -1,0 +1,13 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Solar,fixed,0,Energy,Cross,Cross.Witness,0.56523343131,0.54665033885,-3.3994477168,0,,,0
+Solar,fixed,0,Vertical,Cross,Cross.DeepONet,0.53695601361,0.5330218177,-0.73809284741,0,,,0
+Solar,fixed,1,Energy,Cross,Cross.DirectMix,0.91417794373,0.88205204831,-3.6421768401,0,,,0
+Solar,fixed,1,Vertical,Cross,Cross.Marginal,0.90591920053,0.8808480373,-2.8462529472,0,,,0
+Solar,fixed,2,Energy,Cross,Cross.Hold,1.0043638117,1,-0.43638116692,0,,,0
+Solar,fixed,2,Vertical,Cross,Cross.Conservative,1.0034614135,0.99868793907,-0.47797457427,0,,,0
+Solar,time,0,Energy,Cross,Cross.Witness,0.5650368626,0.55489646703,-1.8274392023,0,,,0
+Solar,time,0,Vertical,Cross,Cross.DirectMix,0.53913677476,0.5343320838,-0.89919566947,2,,,0
+Solar,time,1,Energy,Cross,Cross.Witness,0.92761652941,0.88643916366,-4.6452556959,0,,,0
+Solar,time,1,Vertical,Cross,Cross.Marginal,0.92919982569,0.8808480373,-5.4892315521,0,,,0
+Solar,time,2,Energy,Cross,Cross.DirectMix,1.0107801095,0.99995821066,-1.0822351146,0,,,0
+Solar,time,2,Vertical,Cross,Cross.Conservative,1.0126561537,0.99868793907,-1.3986565837,0,,,0
