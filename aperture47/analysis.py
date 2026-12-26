@@ -109,7 +109,7 @@ class Study:
             else:
                 best=[leader(t,idx)for t in local]
                 name="|".join(k for k,_ in best)
-                values=(2*best[0][1]+best[1][1]+best[2][1])/4.
+                values=(2*best[0][1]+best[1][1]+best[2][1])/4. if len(local)==3 else (best[0][1]+best[1][1])/2.
                 rule="panel"
             info=dict(**meta,rule=rule,pool=label,winner=name)
             self.emit("leaders",dict(**info,**gain(main,values)))
@@ -180,6 +180,13 @@ class Study:
             meta=dict(**base,panel="Combined")
             self.metrics(meta,z)
             self.metrics(meta,z,panels)
+        if self.key=="Stages":
+            labels=self.index["groups"]
+            assert [x[1:]for x in labels[:10]]==[x[1:]for x in labels[10:]]
+            z=(panels[0]+panels[1])/2.
+            meta=dict(**base,panel="Movies")
+            self.metrics(meta,z)
+            self.metrics(meta,z,panels)
         for j,(tag,col,value,count)in enumerate(self.index["strata"],len(self.index["groups"])):
             a=v[:,:,j].mean(0)
             main=a[I]
@@ -201,7 +208,7 @@ class Study:
             cols={k:a[k]for k in ("delay","panel","rule","pool")}
             score.setdefault(tuple(cols.values()),dict(cols))[a["clock"]]=a["passClock"]
         for row in score.values():
-            self.emit("decision",dict(**row,replicated=int(self.key=="Archive"),
+            self.emit("decision",dict(**row,replicated=int(self.key in ("Archive","Stages")),
                                       positive=row["fixed"]*row["time"]))
         for name,rows in self.rows.items():write(dest,name,rows)
         return self.rows
@@ -245,4 +252,7 @@ def run(file,digest,root):
 
 if __name__=="__main__":
     import sys
+    if Path(sys.argv[1]).name=="Summary47Stages.zip":
+        from . import stage
+        stage.register("5b062a40d5687c53dadac7d6f5c9e55b6cf091a07f578ad473c891a11d6dd5d4")
     run(Path(sys.argv[1]),sys.argv[2],Path(sys.argv[3]))
