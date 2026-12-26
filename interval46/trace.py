@@ -5,7 +5,7 @@ shrinkage. Only the measurement layout and target times change.
 """
 from functools import lru_cache
 import numpy as np
-from latent import bank
+from . import trace_bank as bank
 from .geometry import points
 
 _CENTER = np.arange(100).reshape(10, 10)[3:7, 3:7].ravel()
