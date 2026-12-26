@@ -1,0 +1,13 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Solar,fixed,0,Energy,Cross,Cross.Witness,0.55954701089,0.55051499827,-1.6406478746,0,,,0
+Solar,fixed,0,Vertical,Cross,Cross.SignedTrunk,0.53493379032,0.52984929855,-0.9596109296,0,,,0
+Solar,fixed,1,Energy,Cross,Cross.Marginal,0.9152251676,0.89032524066,-2.7967225693,0,,,0
+Solar,fixed,1,Vertical,Cross,Cross.Marginal,0.90944178858,0.8808480373,-3.2461616609,0,,,0
+Solar,fixed,2,Energy,Cross,Cross.Hold,1.0041572295,1,-0.41572295323,0,,,0
+Solar,fixed,2,Vertical,Cross,Cross.Conservative,1.0029727432,0.99868793907,-0.42904333876,0,,,0
+Solar,time,0,Energy,Cross,Cross.Folded,0.55798130929,0.54776520322,-1.8650520337,0,,,0
+Solar,time,0,Vertical,Cross,Cross.Folded,0.53146296851,0.52777506454,-0.69876434364,0,,,0
+Solar,time,1,Energy,Cross,Cross.Marginal,0.89989036665,0.89032524066,-1.0743406519,0,,,0
+Solar,time,1,Vertical,Cross,Cross.Marginal,0.89977568094,0.8808480373,-2.1487978444,0,,,0
+Solar,time,2,Energy,Cross,Cross.Hold,1.0028395882,1,-0.28395881777,0,,,0
+Solar,time,2,Vertical,Cross,Cross.Conservative,1.0022370593,0.99868793907,-0.35537829934,0,,,0

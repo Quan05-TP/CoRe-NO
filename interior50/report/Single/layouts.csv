@@ -1,0 +1,13 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Single,fixed,0,Single0,Cross,Cross.OrbitFlow,0.97584517636,0.98196649624,0.62337359783,8,,,0
+Single,fixed,0,Single1,Cross,Cross.OrbitFlow,0.96712399543,0.96812730502,0.10363405561,7,,,0
+Single,fixed,1,Single0,Cross,Cross.OrbitFlow,0.99299458497,0.99551690355,0.25336772994,8,,,0
+Single,fixed,1,Single1,Cross,Cross.OrbitFlow,0.97647923653,0.97529274531,-0.12165488023,2,,,0
+Single,fixed,2,Single0,Cross,Cross.Vector,0.99868887632,0.99646412503,-0.22326456528,0,,,0
+Single,fixed,2,Single1,Cross,Cross.Vector,0.97866273966,0.97868525351,0.0023004178401,3,,,0
+Single,time,0,Single0,Cross,Cross.Vector,0.97081248201,0.97578959,0.51005954971,8,,,0
+Single,time,0,Single1,Cross,Cross.Vector,0.96130909233,0.96761528965,0.6517256799,8,,,0
+Single,time,1,Single0,Cross,Cross.Vector,0.99013790826,0.99220949198,0.2087849127,7,,,0
+Single,time,1,Single1,Cross,Cross.OrbitFlow,0.97377411381,0.97572622042,0.20006704455,5,,,0
+Single,time,2,Single0,Cross,Cross.OrbitFlow,0.99934337235,0.99745128983,-0.18969172135,0,,,0
+Single,time,2,Single1,Cross,Cross.Vector,0.97858869871,0.97722424863,-0.13962507332,0,,,0

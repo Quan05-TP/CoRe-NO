@@ -203,7 +203,7 @@ class Study:
                 self.emit("strata",dict(**base,panel=tag,column=col,value=value,n=count,
                     pool=label,risk=div(main,hold),ref=div(risk[0],hold),leader=name,
                     gain=100.*(1.-div(main,risk[0])),openPath=div(a[F.ALL.index("OpenPath")],hold),
-                    noStencil=div(a[F.ALL.index("NoStencil")],hold),trace=div(a[F.ALL.index("Trace")],hold)))
+                    noPotential=div(a[F.ALL.index("NoPotential")],hold),trace=div(a[F.ALL.index("Trace")],hold)))
 
     def report(self,dest):
         with threadpool_limits(1):
