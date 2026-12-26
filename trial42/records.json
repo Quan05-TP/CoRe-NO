@@ -1,0 +1,5306 @@
+[
+ {
+  "bounds": [
+   {
+    "digest": "a7c4e23ccd72b7239b5b87fd6569e103412404c8d9dfd93ab1822eb2ebfce1d3",
+    "start": 112527344,
+    "stop": 114165744
+   },
+   {
+    "digest": "a92cb465cb33b8310bdd41e77220fc59ed91fa36ba38941695a0cc2db8ea4095",
+    "start": 114296816,
+    "stop": 115935216
+   },
+   {
+    "digest": "eedf6425d76904a741e9bac2b28927e401b319b037552bded99e5f7553806da2",
+    "start": 116131824,
+    "stop": 117770224
+   },
+   {
+    "digest": "83de1e39a3c5be4887f11ee33cab043dbda364fc045c2aefd94959fc0c86a348",
+    "start": 125896688,
+    "stop": 127535088
+   }
+  ],
+  "column": "observed",
+  "digest": "25f5c533c7c51ab2a6716742ed3a919cc259e0012ebc787ca01d5282ea4eb2e1",
+  "group": "test",
+  "id": "0NH3_0.85.h5",
+  "key": "Real0_000",
+  "location": {
+   "byte": 2032,
+   "length": 524552688,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "e4eacc988d40cca2a2f371bcbd9142af4be2361d163edf3bfa89bb47c395c387",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "f880bb6a9d94db492f44b8cf4d313e37ff91c2391f9dd7d06827f16f20a75f5f",
+   "shard": "combustion/hf_dataset/real/data-00000-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "3e6a498c5adce6d11f7ff0ea2206de3334d86d09dbda33f10f34f13dc54205c6",
+  "sealed": "0b51a362cd572ce5720ecd0fe1ef427f8484fa741d2ddcd31546fbbd63be4e26",
+  "starts": [
+   1717,
+   1744,
+   1772,
+   1921
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "d314084caf42f9b04a0a903562e63bc91b3bdebb010808a8e582ad225c5d21df",
+    "start": 151062512,
+    "stop": 152700912
+   },
+   {
+    "digest": "9f0f68a84f3a3e6f3f2320bb8b1d245136cc4fb521cddb7e815a15631ef2e950",
+    "start": 188155888,
+    "stop": 189794288
+   },
+   {
+    "digest": "f8baec9d36a2d3e6ca5e7eb7baee147196442422514df246278f31d77e462d08",
+    "start": 219285488,
+    "stop": 220923888
+   },
+   {
+    "digest": "99dfdeb9fc6723b899b3a966b88d495c51275661e33cda10d7cb554900caa3e0",
+    "start": 243533808,
+    "stop": 245172208
+   }
+  ],
+  "column": "observed",
+  "digest": "92048914274f5014e476ecf3aa1158fb22b25b0c84c0ca99eaaeaf5c54e8aa01",
+  "group": "test",
+  "id": "0NH3_0.9.h5",
+  "key": "Real0_001",
+  "location": {
+   "byte": 131139568,
+   "length": 524552688,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "e4eacc988d40cca2a2f371bcbd9142af4be2361d163edf3bfa89bb47c395c387",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "f880bb6a9d94db492f44b8cf4d313e37ff91c2391f9dd7d06827f16f20a75f5f",
+   "shard": "combustion/hf_dataset/real/data-00000-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "1fc50f6735e5137362a41db866705a2fcbf278917238de965c91dd1819e54e01",
+  "sealed": "762023eb5983172abab1881354154b1200f3f6c233bca88bd4165cafde1943f1",
+  "starts": [
+   304,
+   870,
+   1345,
+   1715
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "caa9e283b1ae12e0e58788d122f60e3d440d415f1df00cd4cd4c88c0f3a43adf",
+    "start": 295372784,
+    "stop": 297011184
+   },
+   {
+    "digest": "3926fce7bcceed58fb8385323e4c407ee0967c326b0b0bdcfd629208d980f2b0",
+    "start": 300156912,
+    "stop": 301795312
+   },
+   {
+    "digest": "f0924647706b6914785dbace5907dd359c487d869e63a6ac728e2694275b55e1",
+    "start": 350488560,
+    "stop": 352126960
+   },
+   {
+    "digest": "4ed151bbd8cc8d3bc80eec06152216d1346da1341e899dd1c00d1e68e6491edb",
+    "start": 354551792,
+    "stop": 356190192
+   }
+  ],
+  "column": "observed",
+  "digest": "04864f1baa62d972c17d3627923b54aaf98d36fc61a9e1c648b2e6d4d57ab253",
+  "group": "test",
+  "id": "0NH3_1.05.h5",
+  "key": "Real0_002",
+  "location": {
+   "byte": 262277104,
+   "length": 524552688,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "e4eacc988d40cca2a2f371bcbd9142af4be2361d163edf3bfa89bb47c395c387",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "f880bb6a9d94db492f44b8cf4d313e37ff91c2391f9dd7d06827f16f20a75f5f",
+   "shard": "combustion/hf_dataset/real/data-00000-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "d66e4785fb5b24c940cad38e14c08fbf37c07ae9b33232b037cea592cad9088a",
+  "sealed": "ee38b620129fb46e2676325a25ff563dadd95dfeb1a31cace2e280a58d5c4539",
+  "starts": [
+   505,
+   578,
+   1346,
+   1408
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "efd12269f8a3283c840d46a4c413e5d3aad1c176fc058cced6005c3f8fc202af",
+    "start": 453183472,
+    "stop": 454821872
+   },
+   {
+    "digest": "fe814599ce4ab0c9ef6bd01b1b05c580605a170d67c7949186539d1ed18a76ac",
+    "start": 462424048,
+    "stop": 464062448
+   },
+   {
+    "digest": "6cd3187856fd337f08acb3fc9b7e71fd3aa9ba0639ffe4adf513b83885e62b5e",
+    "start": 490473456,
+    "stop": 492111856
+   },
+   {
+    "digest": "df94fe23a0bf730915af8aab72a8d47e56d8c489c64b24fdda7c4f12c251cc24",
+    "start": 499255280,
+    "stop": 500893680
+   }
+  ],
+  "column": "observed",
+  "digest": "516efa5dbfcb8aecedd5b4cfd4e2558809ec07a95b6b290f0ceeb8a6216b2363",
+  "group": "test",
+  "id": "0NH3_1.1.h5",
+  "key": "Real0_003",
+  "location": {
+   "byte": 393414640,
+   "length": 524552688,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "e4eacc988d40cca2a2f371bcbd9142af4be2361d163edf3bfa89bb47c395c387",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "f880bb6a9d94db492f44b8cf4d313e37ff91c2391f9dd7d06827f16f20a75f5f",
+   "shard": "combustion/hf_dataset/real/data-00000-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "c69c2adc0dee17495e25c4872f0947fab69791a9eb118a081e32f011842a71b3",
+  "sealed": "ebc13df16e80caceebf5cdd25a437709d4310697b4bf15d3273b51b29023134e",
+  "starts": [
+   912,
+   1053,
+   1481,
+   1615
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "b396823676432dff60931aeffa244369cae67afa43a459b6749de3a5a05981d6",
+    "start": 59574256,
+    "stop": 61212656
+   },
+   {
+    "digest": "e45fa2bbe6eea0e5d37c5a0e97cd7b19ddcb3b96d8b129b6604b65284d9e26a7",
+    "start": 63899632,
+    "stop": 65538032
+   },
+   {
+    "digest": "ef7096e3b7094125816041a7fce70272dc5cea8050b1a55f8ae201527c1f12cf",
+    "start": 121636848,
+    "stop": 123275248
+   },
+   {
+    "digest": "742855d87024235cf3278ee2f134ff4fcbb158145f50326627db36c7a78a3c9d",
+    "start": 125700080,
+    "stop": 127338480
+   }
+  ],
+  "column": "observed",
+  "digest": "b01063f61a276382e85c686454824a3b7fca5d27c9c4f8f6f3a9ffdf05e66df1",
+  "group": "test",
+  "id": "0NH3_1.15.h5",
+  "key": "Real0_004",
+  "location": {
+   "byte": 2032,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "508bd6dcce9889aa59585e4376b749f2f52d82d2c0464cf5df6b1fa91a8b4ec8",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00001-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "0c62af5b66d99ede323c596cb231da69fd110c1818b43a2e048980f9a4d63420",
+  "sealed": "8880d4b8464b6c3eaa4ab3f85e9697a2dc21c1a5839c95cba20999bced4c3d09",
+  "starts": [
+   909,
+   975,
+   1856,
+   1918
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "98d0b27af57946f03ae272b30f88898abb901c8259ee3c80b9689b828dd540f0",
+    "start": 150996976,
+    "stop": 152635376
+   },
+   {
+    "digest": "f13aa3508563a267eb0faaa2eabb8f4a41a5b03136932f599430e0b6d32849c1",
+    "start": 161417200,
+    "stop": 163055600
+   },
+   {
+    "digest": "b3d6f365029e978837acd00bfc673034173f86eb30ab4195a3b08cb0300a1736",
+    "start": 172558320,
+    "stop": 174196720
+   },
+   {
+    "digest": "2bb98623171ab485ab78f55278cff89c893fcebe747264f118a577b2b19a4333",
+    "start": 256968688,
+    "stop": 258607088
+   }
+  ],
+  "column": "observed",
+  "digest": "eb5ae1b673e6f878a074358fd1457f4c3d631af201db9d8dcfd62bff20d3ce16",
+  "group": "test",
+  "id": "0NH3_1.2.h5",
+  "key": "Real0_005",
+  "location": {
+   "byte": 131139568,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "508bd6dcce9889aa59585e4376b749f2f52d82d2c0464cf5df6b1fa91a8b4ec8",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00001-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "684450993a218c66c2751c339fde8a7fa55ba29a97bd442f2fe0d8a3c7830e1d",
+  "sealed": "6fd45030ad94ab52eda33a49f6ebd6f2a8ecf466bc5b9e6fe6de8c23135a4f78",
+  "starts": [
+   303,
+   462,
+   632,
+   1920
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "4b022e48bc951bdfe9ca57a63fddeb55e7e5f3bca4a7f6e9590b74aa64bde58a",
+    "start": 288819184,
+    "stop": 290457584
+   },
+   {
+    "digest": "9c82ee3d050aca23209f5218bc9737830b0c2f5e311fcbe87664b5cc0bddbf34",
+    "start": 304285680,
+    "stop": 305924080
+   },
+   {
+    "digest": "ed3e9bf0c55e366c1687c2a64cade1d9ef2b5d8d1d50834ac90cfd771b1f12a5",
+    "start": 326043632,
+    "stop": 327682032
+   },
+   {
+    "digest": "5228a0b6dcd4a141190e91459959d67f1acee7eee47829af2863ca477cf2c3c2",
+    "start": 381356016,
+    "stop": 382994416
+   }
+  ],
+  "column": "observed",
+  "digest": "ea96199fc46fc52eedd56f81a04935df50cf46d29d8bb34eab3ddf291dc656b3",
+  "group": "test",
+  "id": "0NH3_1.25.h5",
+  "key": "Real0_006",
+  "location": {
+   "byte": 262277104,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "508bd6dcce9889aa59585e4376b749f2f52d82d2c0464cf5df6b1fa91a8b4ec8",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00001-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "bd1276caa65e82419f7adb5e20dea36dcac0804d58886e9d78a6e37423834fc1",
+  "sealed": "0decce15e54f9063d355d44ab84d00fe27508cd6b959078fe1be70208147f5fb",
+  "starts": [
+   405,
+   641,
+   973,
+   1817
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "ed9df9df5a0b57589fe49a375cdccde40d44fbbfbb47caefeead4d803e2fd486",
+    "start": 413337584,
+    "stop": 414975984
+   },
+   {
+    "digest": "28c12cda2066f749cae5040e80f8c2c4ee9655dd3e6543783e43b2d69fdf82fa",
+    "start": 454690800,
+    "stop": 456329200
+   },
+   {
+    "digest": "2e1a42d5448c0febf8c1628894e24f92e9c19379a55251ca5fd53b7e613e42e3",
+    "start": 463013872,
+    "stop": 464652272
+   },
+   {
+    "digest": "5abbb7e83761c584265abc211b9a187082a52b0bfa7950c203aa6e007fae292f",
+    "start": 472385520,
+    "stop": 474023920
+   }
+  ],
+  "column": "observed",
+  "digest": "9a216cd007cf8e43467578c6aaa2a6975820768cd9bdddbf8c071d53742ddbd2",
+  "group": "test",
+  "id": "0NH3_1.3.h5",
+  "key": "Real0_007",
+  "location": {
+   "byte": 393414640,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "508bd6dcce9889aa59585e4376b749f2f52d82d2c0464cf5df6b1fa91a8b4ec8",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00001-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "ab26f2ec7de32018375e4487a064e0e08d76a24101045b47f4a658d560b087bf",
+  "sealed": "52583eae4e28e5bb4ee5c56d8c8f45924ef17de7e12e07b1c25e59d5ff1cfef0",
+  "starts": [
+   304,
+   935,
+   1062,
+   1205
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "eb5b2600ba1fc66a1d636f0b3dc6381f6085211f17f4afb46bf5daf3b7afc922",
+    "start": 2032,
+    "stop": 1640432
+   },
+   {
+    "digest": "218590192115701560e0c43466ac049db850f9d77947b80dd95e4ae6e2b64396",
+    "start": 6293488,
+    "stop": 7931888
+   },
+   {
+    "digest": "507d0a8c05593627103ed10cff936d6490ffd33f6809f294a60e8c5c5435f076",
+    "start": 65472496,
+    "stop": 67110896
+   },
+   {
+    "digest": "37c4ef4799e56b3938b2d131999a62ca0d8fe33bac474ab86299a78fff19824a",
+    "start": 119080944,
+    "stop": 120719344
+   }
+  ],
+  "column": "observed",
+  "digest": "339da3497616e262715c6034c4564c7d449ae4cbacc302c6cb8a5c12cb0472aa",
+  "group": "test",
+  "id": "0NH3_1.h5",
+  "key": "Real0_008",
+  "location": {
+   "byte": 2032,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "e35cfba2d9c45f1bf9889d3f32cf0f610d0c04a156d6af7f68bdccc5f5dbfae2",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00002-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "57c710db9e4b741992fbebd6d9cc62688c5d5de0cdda1c0366197be0ebd21e9e",
+  "sealed": "2034a13d3abdfb801f49b5ebb405cc20337540944853a3090aa86e07584b8dd8",
+  "starts": [
+   0,
+   96,
+   999,
+   1817
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "601181c25b6bb28ffd561c988abf9f2c6e9ad4225c6eb23fcdd80353929328ef",
+    "start": 137889776,
+    "stop": 139528176
+   },
+   {
+    "digest": "9f57a1637733ee058f72baa5ce75461f914f301ee49d94f6453215f7a2483bb3",
+    "start": 174917616,
+    "stop": 176556016
+   },
+   {
+    "digest": "63b662c175d4348273e40f0b02666d8f75b3bd8b745734cc35aa829bb5a38439",
+    "start": 219416560,
+    "stop": 221054960
+   },
+   {
+    "digest": "7e7171bc70b8b9db591d4e5c92dc7fcb149c09dcafa60e506392d97dcd731363",
+    "start": 256968688,
+    "stop": 258607088
+   }
+  ],
+  "column": "observed",
+  "digest": "8a70d7ae39a125edf5bd2616c9d2ae7482e3da7e5970278ec52df2c557648ab2",
+  "group": "test",
+  "id": "20NH3_0.75.h5",
+  "key": "Real0_009",
+  "location": {
+   "byte": 131139568,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "e35cfba2d9c45f1bf9889d3f32cf0f610d0c04a156d6af7f68bdccc5f5dbfae2",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00002-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "051ff0a99822b802291e63bad741ba1012c7ed994cd6f9058a1e5117dd55fe28",
+  "sealed": "f64bba3301814b94f5100ca6e7df47fba4e5a2565350c3031b77cc2537e93491",
+  "starts": [
+   103,
+   668,
+   1347,
+   1920
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "6df96076c237cab4ca33b3c65e4a4ef1b01e83305e0ecf1c60912af72c2d4b77",
+    "start": 262277104,
+    "stop": 263915504
+   },
+   {
+    "digest": "b5338286d7877844721731832ce97c6eecffc64ff34477e861064cd8b81cf758",
+    "start": 298977264,
+    "stop": 300615664
+   },
+   {
+    "digest": "c79f883d07b0973183435c745779b9a8433688a1324655d8ce3ffac2ee4c3a79",
+    "start": 358090736,
+    "stop": 359729136
+   },
+   {
+    "digest": "46a8688ae88560be972dc805f842d515dff9bdffbd79f28f93600df648feb025",
+    "start": 381224944,
+    "stop": 382863344
+   }
+  ],
+  "column": "observed",
+  "digest": "8d8c04c431f837dd8e7024c7050b2b93f03f6f514029a3761a7146345cbc2398",
+  "group": "test",
+  "id": "20NH3_0.85.h5",
+  "key": "Real0_010",
+  "location": {
+   "byte": 262277104,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "e35cfba2d9c45f1bf9889d3f32cf0f610d0c04a156d6af7f68bdccc5f5dbfae2",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00002-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "4607b1f95865cb1e54bd82b5acf030bcbb4b343cb5129217fc4730910cc008b5",
+  "sealed": "d3e97d9a1c659ce5ac488e518f918efd0136747c4a14170313e198fb8bf608c2",
+  "starts": [
+   0,
+   560,
+   1462,
+   1815
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "b6eca131cad2a6fcf13956130627f1ef43e2e4e3a52904a6c873dd366b688871",
+    "start": 453117936,
+    "stop": 454756336
+   },
+   {
+    "digest": "cd615d859fdee2a5e751c960d835d8498dfa1611e62f8d6eecfbc7aca0079a9d",
+    "start": 462424048,
+    "stop": 464062448
+   },
+   {
+    "digest": "90040a4d70d407a6dd63ee6a2709dd13236d7a3a6af0cb006f649fd5eb7c8317",
+    "start": 491128816,
+    "stop": 492767216
+   },
+   {
+    "digest": "ec7a5f8edcb07a6edf2cb957555eeaa4dae840120c67a685a6671636d12d9c34",
+    "start": 519047152,
+    "stop": 520685552
+   }
+  ],
+  "column": "observed",
+  "digest": "f3b35eebd595e9becc8d8ac1888dafb6077d2645b62056325752a2f83a063396",
+  "group": "test",
+  "id": "20NH3_0.9.h5",
+  "key": "Real0_011",
+  "location": {
+   "byte": 393414640,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "e35cfba2d9c45f1bf9889d3f32cf0f610d0c04a156d6af7f68bdccc5f5dbfae2",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00002-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "6533f91cbc7d8989be1e0c8b448b6a4eb048b8d1002c59c1bc016a53ce24c572",
+  "sealed": "b04e33d293daaf952e8c598d863f9130091e8465c2a4956d5b0f40e7b626e96a",
+  "starts": [
+   911,
+   1053,
+   1491,
+   1917
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "95a6a5a1d5a7e1600addd80476b2bcb6e43e25e032dbece97c52903126c1db67",
+    "start": 26609640,
+    "stop": 28248040
+   },
+   {
+    "digest": "80c8f257970fe9ce6746985908455a4995c392adff441067bf6184865000c56a",
+    "start": 59901928,
+    "stop": 61540328
+   },
+   {
+    "digest": "d6bc2a8cdfdb7cae8f082415389c9d0af613a98fad119549d02bac9d52c00edf",
+    "start": 106301416,
+    "stop": 107939816
+   },
+   {
+    "digest": "db1dc0238f174c6be3a0b2a2da0dfa24315323f2b79f706a05a79a0f128cd928",
+    "start": 118949864,
+    "stop": 120588264
+   }
+  ],
+  "column": "observed",
+  "digest": "04e4ded05bb580a05620908036eb5c93cccf1542a203b045dacc0a874faf75ba",
+  "group": "test",
+  "id": "20NH3_1.05.h5",
+  "key": "Real0_012",
+  "location": {
+   "byte": 2024,
+   "length": 524552392,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "fa0fc959c7f369d60c5bb936db8e11e1cc3cacab6c4e821cb9086cd89f2b766d",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00003-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "18adc21a33f5c7ac9a3a9cd3756d122532e33db0569abcf23a49029901bd6366",
+  "sealed": "6b85727ab01d73a674fee8648928a8509d1c81dbbbb57f7a3e8593e1d1da1d20",
+  "starts": [
+   406,
+   914,
+   1622,
+   1815
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "5e92fcd4b647b7b8b02503bba752d0de37632b1b538a5038c33645b74662044a",
+    "start": 151128040,
+    "stop": 152766440
+   },
+   {
+    "digest": "1d0c2ab7eb6952f0790d3ba71ef2dea35a8d7b3f1071caad38ad13b1681173f1",
+    "start": 187500520,
+    "stop": 189138920
+   },
+   {
+    "digest": "6b53ebd7b9e702ab90e51bad62195ae66425c3ccb7216b17ef59d9c83a0c52d2",
+    "start": 238421992,
+    "stop": 240060392
+   },
+   {
+    "digest": "c8c05ee25a346e09b1ea2ba9b3258db6c613d57bcce477571dfc07454e323299",
+    "start": 256968680,
+    "stop": 258607080
+   }
+  ],
+  "column": "observed",
+  "digest": "9cced695c2b94528abc370761c7cb73b4d427bd46d07711383c2e1b0572c7324",
+  "group": "test",
+  "id": "20NH3_1.1.h5",
+  "key": "Real0_013",
+  "location": {
+   "byte": 131139560,
+   "length": 524552392,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "fa0fc959c7f369d60c5bb936db8e11e1cc3cacab6c4e821cb9086cd89f2b766d",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00003-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "d892d1c6fab44bc09505b32469aca38fdcbc39bf66d5a854763a819820b28b5d",
+  "sealed": "a1417c82d536882e8dcbf16f604b119a60d088959b5fa3d30133d70f8d309bd1",
+  "starts": [
+   305,
+   860,
+   1637,
+   1920
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "46a7c942cbcf373d821a4c16b4da69bc866ce5b74e2e0b3088aa45800f1e5d34",
+    "start": 275515368,
+    "stop": 277153768
+   },
+   {
+    "digest": "dbe2fa1b762189912c065a43ac9efe51992777f49cfb22177951201cb7ab41c6",
+    "start": 305399784,
+    "stop": 307038184
+   },
+   {
+    "digest": "ccf6863d02e2d5384a93b524f422b8624cf1414e656fbf9291417a89761c1a18",
+    "start": 333449192,
+    "stop": 335087592
+   },
+   {
+    "digest": "f066799956ed34622ecf317b628d774c9178cff236814b0c450132bc27ac2f66",
+    "start": 374671336,
+    "stop": 376309736
+   }
+  ],
+  "column": "observed",
+  "digest": "3d6ae339e5aeb419020b130b42cec35ae7acf61001061da14c1931f6a4ef1eee",
+  "group": "test",
+  "id": "20NH3_1.2.h5",
+  "key": "Real0_014",
+  "location": {
+   "byte": 262277096,
+   "length": 524552392,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "fa0fc959c7f369d60c5bb936db8e11e1cc3cacab6c4e821cb9086cd89f2b766d",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00003-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "adc44e0ff1e54bac1b524d1f06dacb3c2d7c5dcdc3675b6fce3c1dee8e38801f",
+  "sealed": "7d27956c060cbfa3ba51fabf32aa8914be6ea44e26e34bcf9bc1fd7c95e843d1",
+  "starts": [
+   202,
+   658,
+   1086,
+   1715
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "2bf8a73d08016a6bb4dcd51a26000a331de8776b39421e9165e709c7a2a28f2b",
+    "start": 433194984,
+    "stop": 434833384
+   },
+   {
+    "digest": "854e3b5b4ba9fcac3952b1de9a86593138b866ae90ca6c8f94380caa4a4f1a6d",
+    "start": 439617512,
+    "stop": 441255912
+   },
+   {
+    "digest": "d77f674288ddba73ff0680f19773e68e1978db1ccd903e00b65b9e415b8a48d6",
+    "start": 486082536,
+    "stop": 487720936
+   },
+   {
+    "digest": "ad59f6874a6b2171d467e3a81b89e747d6e9a93ab719ba740b8a2d9986c26409",
+    "start": 492636136,
+    "stop": 494274536
+   }
+  ],
+  "column": "observed",
+  "digest": "956d49bd89a4bc96789549d43fbcae6c0667ceb58a29081d9fa0024b673425b8",
+  "group": "test",
+  "id": "20NH3_1.25.h5",
+  "key": "Real0_015",
+  "location": {
+   "byte": 393414632,
+   "length": 524552392,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "fa0fc959c7f369d60c5bb936db8e11e1cc3cacab6c4e821cb9086cd89f2b766d",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00003-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "3ea425683891dc4d8edb1f99babfddef51cdafb51555a438c58df249dad831d1",
+  "sealed": "05efed155747c4a82626e2ac512b7aa22a1002a5e8a7f2993ca46420911d2ac6",
+  "starts": [
+   607,
+   705,
+   1414,
+   1514
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "cc0c5a3b92e2d4d14094ee3d9c8d1472a31d867faed984f994bed0b7921bf6e6",
+    "start": 92669936,
+    "stop": 94308336
+   },
+   {
+    "digest": "9f6f428d6c63e1570898bf933fc74209a84f1447dd6698dbdf4fa7c155334438",
+    "start": 95094768,
+    "stop": 96733168
+   },
+   {
+    "digest": "dbe3a80fdf31897abcfdf2abd4db8844b28178469442e602f0c6166a1f9acb92",
+    "start": 97191920,
+    "stop": 98830320
+   },
+   {
+    "digest": "23f67b6c1817adb65c43d390f08e2732853a7af8e294e6ee66954743bcd025f1",
+    "start": 99158000,
+    "stop": 100796400
+   }
+  ],
+  "column": "observed",
+  "digest": "ef9e206860ab0354cc5290e1202f95f0e4b40d0dcae969424e4fa35fd832a5ec",
+  "group": "test",
+  "id": "20NH3_1.3.h5",
+  "key": "Real0_016",
+  "location": {
+   "byte": 2032,
+   "length": 524552640,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "d3c270c8be876660716a9a0363c72b41c57982e21069a93a1efd8d6c56b3d6c4",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "807dbc227db2437501dbdca3c3be5cbfcd5faabdc0e49ceb8099255f48ee5328",
+   "shard": "combustion/hf_dataset/real/data-00004-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "3cbd981333af6a889d6cbbdc0400aa62e599a35319c7736bb8fd3bfb65f151a0",
+  "sealed": "643f81e4ba738ba1cd7a8e38a7ec8145ac70d87ec9aa88b5c554a90c52af0251",
+  "starts": [
+   1414,
+   1451,
+   1483,
+   1513
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "c607bf6dc8b7ea3cdd4bf9193dc9a4ef80424dbd791f67e2d1fe39f339292106",
+    "start": 131139568,
+    "stop": 132777968
+   },
+   {
+    "digest": "cba3078be37834101ecd5cafe907251c2167f046d2d79f1eaed048e6166051b7",
+    "start": 148506608,
+    "stop": 150145008
+   },
+   {
+    "digest": "13a4086d672ac486c1daa25b23adfe392632cfa9a2bb4c350111fd1f30db675c",
+    "start": 186058736,
+    "stop": 187697136
+   },
+   {
+    "digest": "76c3966c322481f8238a71eeb0838c210174139d156516d5c0c772f60e13388a",
+    "start": 256706544,
+    "stop": 258344944
+   }
+  ],
+  "column": "observed",
+  "digest": "3e02737be000ec75cbfaee6f99842aa8474fb34f274fd0016d6dfd95fbf57ce9",
+  "group": "test",
+  "id": "20NH3_1.h5",
+  "key": "Real0_017",
+  "location": {
+   "byte": 131139568,
+   "length": 524552640,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "d3c270c8be876660716a9a0363c72b41c57982e21069a93a1efd8d6c56b3d6c4",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "807dbc227db2437501dbdca3c3be5cbfcd5faabdc0e49ceb8099255f48ee5328",
+   "shard": "combustion/hf_dataset/real/data-00004-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "5cb94174df61e41e932a039d9a3d149474464cfa5f14be9ba89e1cfdbb86e0be",
+  "sealed": "612324be792a13f4dcdc3f6595b6327ca247d13870e4d8724bf55732ae0dec3f",
+  "starts": [
+   0,
+   265,
+   838,
+   1916
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "7cd1fcb636a0ae6f972af895284c07b9116c89b81f21d673b68cf9e55f085eef",
+    "start": 301991920,
+    "stop": 303630320
+   },
+   {
+    "digest": "9eb814750ca7451af601a37443151829e613d46e1cc37a5c0694c8d7abeec320",
+    "start": 303761392,
+    "stop": 305399792
+   },
+   {
+    "digest": "9dfc9bab695638ce99bdb7fd6970399e37ee67f1df2ddf19b9536d45f75951c5",
+    "start": 305399792,
+    "stop": 307038192
+   },
+   {
+    "digest": "4987ae4936e7c1bf69f29d27374baf5919fa119b6891ee9e650b659439f56bca",
+    "start": 307103728,
+    "stop": 308742128
+   }
+  ],
+  "column": "observed",
+  "digest": "3ced874cb683f87648198e78e69f3acecbfd4e81d510bd3106738b9f77a404ab",
+  "group": "test",
+  "id": "40NH3_0.85.h5",
+  "key": "Real0_018",
+  "location": {
+   "byte": 262277104,
+   "length": 524552640,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "d3c270c8be876660716a9a0363c72b41c57982e21069a93a1efd8d6c56b3d6c4",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "807dbc227db2437501dbdca3c3be5cbfcd5faabdc0e49ceb8099255f48ee5328",
+   "shard": "combustion/hf_dataset/real/data-00004-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "12fa41113fb7bdd1d3d7bf0ee4892c5a978c761263e2c7e90ba4c3782dabe6d5",
+  "sealed": "fa998fb17b2ed774df5a364ff6032680575d95da9e639e2c0bc8d535f85c41fd",
+  "starts": [
+   606,
+   633,
+   658,
+   684
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "47f622b8776ddf6df94714739deeb0346b4b2dc0aeafe1533f10a5d9148022ad",
+    "start": 393414640,
+    "stop": 395053040
+   },
+   {
+    "digest": "330d3e1a8a72f2405dad429204b569d26c0e5d5ff1a19337d2280d01c85d1f3a",
+    "start": 444008432,
+    "stop": 445646832
+   },
+   {
+    "digest": "a9d7bc090b554f66f02f8f8857c80454dfc0c7c95e0a68c8e382b79bd11c77a6",
+    "start": 493619184,
+    "stop": 495257584
+   },
+   {
+    "digest": "064088589be44409bf851f074c7527e61be3772ffd0b967b9e29b0b4bc1d5843",
+    "start": 505874416,
+    "stop": 507512816
+   }
+  ],
+  "column": "observed",
+  "digest": "201aed5d720b328e6992b8c921f972db9102265592e9e777b4d74cfb3c6dac08",
+  "group": "test",
+  "id": "40NH3_0.9.h5",
+  "key": "Real0_019",
+  "location": {
+   "byte": 393414640,
+   "length": 524552640,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "d3c270c8be876660716a9a0363c72b41c57982e21069a93a1efd8d6c56b3d6c4",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "807dbc227db2437501dbdca3c3be5cbfcd5faabdc0e49ceb8099255f48ee5328",
+   "shard": "combustion/hf_dataset/real/data-00004-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "12f018d4d2bc9714320abf57ad4c928836f7c11ccb5848968c27fcfe0894ffa2",
+  "sealed": "acc3db7c29551e15a7b4cd3c23c91d6761ca69abd7b165d50939e5a2975d9874",
+  "starts": [
+   0,
+   772,
+   1529,
+   1716
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "7a94bc276d77933265d77b50b1a2b7204b95c2ab39605ddc55d6384969b77186",
+    "start": 112527344,
+    "stop": 114165744
+   },
+   {
+    "digest": "4d4bb06eb80501a302379c262ddf6db7625090ec105464f7c82ced4e88375529",
+    "start": 114362352,
+    "stop": 116000752
+   },
+   {
+    "digest": "d19e852c92e023583e3d5db69d4f6eba99106fa6b3445044991b8f7d61b30bfa",
+    "start": 116983792,
+    "stop": 118622192
+   },
+   {
+    "digest": "7a1b609fbaf6804bc88b5b5f359dd7c7e1d2298be5f2d6a2fae02b4c0604576e",
+    "start": 119080944,
+    "stop": 120719344
+   }
+  ],
+  "column": "observed",
+  "digest": "84a4989e45dff317a0207465eede09b955b611eba4dca5dedddbd69e8fb9140f",
+  "group": "test",
+  "id": "40NH3_1.1.h5",
+  "key": "Real0_020",
+  "location": {
+   "byte": 2032,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "552eac894b97af54acc849a3dff61dbb702457db3d2d81d735195caf4a76dc96",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00005-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "9be62232a1faa01dad43b321cadaab24548646bb3662199fa9d13e416e3286cd",
+  "sealed": "6bb1aefaea2273702775819ec6ff249cfa212aba8df63875e60d596472e73f41",
+  "starts": [
+   1717,
+   1745,
+   1785,
+   1817
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "67da1ce128e52833c2c4d7ba126097499bd54b50fee59b893a9e4d58afd13611",
+    "start": 157616112,
+    "stop": 159254512
+   },
+   {
+    "digest": "7767589207b664be3fada0d875c7f8627a74a659836b6a4f8608c191ce82a981",
+    "start": 162203632,
+    "stop": 163842032
+   },
+   {
+    "digest": "300432f5d8c1baa93c466ee8ad67eb96490e7866321b671c9d428d035b9110fa",
+    "start": 206571504,
+    "stop": 208209904
+   },
+   {
+    "digest": "d9760690bb9ecae2378efbcf80db32ab59534658bc32ca0d3a2cc3b8a13169a4",
+    "start": 210503664,
+    "stop": 212142064
+   }
+  ],
+  "column": "observed",
+  "digest": "8fdc51f9585b7c73ad8df458a5cc3386c027898dd7080a129edc1f4d4d12e2ae",
+  "group": "test",
+  "id": "40NH3_1.15.h5",
+  "key": "Real0_021",
+  "location": {
+   "byte": 131139568,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "552eac894b97af54acc849a3dff61dbb702457db3d2d81d735195caf4a76dc96",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00005-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "7a7df85777222c2041c25c64c33e5537ae4591ba3892c30fdba3aaa342782686",
+  "sealed": "d8a7be92b9d70da160441033df6b3bf0389fc400461b0b7564e71a1f3f470f47",
+  "starts": [
+   404,
+   474,
+   1151,
+   1211
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "9c3f63c8ac2b826421fd07226cad7d76ddca8d12fbe9743a8d0132b0705d0cfb",
+    "start": 282200048,
+    "stop": 283838448
+   },
+   {
+    "digest": "fcd82762c8885a8dfa419b9124124cb3df8a1d5c6535759199b1d27c720814bd",
+    "start": 292947952,
+    "stop": 294586352
+   },
+   {
+    "digest": "28fa482a58c291f1bf3bb7ea1a8c282be4eeded6c538820e9174da758240916d",
+    "start": 310446064,
+    "stop": 312084464
+   },
+   {
+    "digest": "53a68773f5885f66ca97fe85cdffcce46f9f2ee6b5b6159caa1eb74af86e2ca9",
+    "start": 361498608,
+    "stop": 363137008
+   }
+  ],
+  "column": "observed",
+  "digest": "d7fe0e3321f5f998320a68b17e6364793b47f53edd84dd50118263394c2162ad",
+  "group": "test",
+  "id": "40NH3_1.2.h5",
+  "key": "Real0_022",
+  "location": {
+   "byte": 262277104,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "552eac894b97af54acc849a3dff61dbb702457db3d2d81d735195caf4a76dc96",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00005-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "71cfa0fcc1ca5422df9aafe4dfa824027e111c0f9d4732360bb5b20580d50549",
+  "sealed": "b1a0aedc43dfdb76021bac333f278403fcba876d411a0b0a5e87737324afc48a",
+  "starts": [
+   304,
+   468,
+   735,
+   1514
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "2f882a390e31a0087f907ad3b9a4b0a5f0c7fa4e3fbd7d29b57806aeeddf88b7",
+    "start": 466225136,
+    "stop": 467863536
+   },
+   {
+    "digest": "216a31c1d7c3dd64d21817cf7627303d6f1c372943f6ca08de60d7a8bdc901a5",
+    "start": 472713200,
+    "stop": 474351600
+   },
+   {
+    "digest": "29573a76dae9b3434c2d908b5131bc12c4feb5621de86df6b7d26c6b0ddfb8c0",
+    "start": 491915248,
+    "stop": 493553648
+   },
+   {
+    "digest": "f98653799c1caf232235135d3d339d21a60feb2fa3ab23b411bc39da3a671b24",
+    "start": 499255280,
+    "stop": 500893680
+   }
+  ],
+  "column": "observed",
+  "digest": "fb28555fc94a75c88363f5c43b78f8410b17f8a141e66b8af533857f1a566d1c",
+  "group": "test",
+  "id": "40NH3_1.h5",
+  "key": "Real0_023",
+  "location": {
+   "byte": 393414640,
+   "length": 524552400,
+   "offsets": "209a024d920ec7c6e5f14a03f45488c0ab3019719e1a73d4511f5e526eb5f0c7",
+   "prefix": "552eac894b97af54acc849a3dff61dbb702457db3d2d81d735195caf4a76dc96",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00005-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "c4477f437690132117234d94e2b7923facba32abe08318a15db66927b063070c",
+  "sealed": "0d2985e03e8fceedb62fdd3ed32ef203d32133511eb61f0be92dbbf40ffb01db",
+  "starts": [
+   1111,
+   1210,
+   1503,
+   1615
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "3d7fcd15852dd64f619c9e7cc3f1c5ea75e3ce0ee207694f5e080681e9dbba34",
+    "start": 19859424,
+    "stop": 21497824
+   },
+   {
+    "digest": "2c70fe7be511ec7460095a211a70771c885fc7ad75c6629699ba2a1e88d77c56",
+    "start": 45942752,
+    "stop": 47581152
+   },
+   {
+    "digest": "a5fa6dfc75fc736fab814b13fff098d51169a12505004f2f2dfd2a5be3dc4026",
+    "start": 91752416,
+    "stop": 93390816
+   },
+   {
+    "digest": "8a829430d277ae375da2e9f76b1b813c3458e1321bbd732c273318be43c85f47",
+    "start": 125896672,
+    "stop": 127535072
+   }
+  ],
+  "column": "observed",
+  "digest": "68c64285992a6af5f1ffe1898e2a22a02b8c133ab4262248edb137790bf0a882",
+  "group": "test",
+  "id": "60NH3_0.95.h5",
+  "key": "Real0_024",
+  "location": {
+   "byte": 2016,
+   "length": 393414824,
+   "offsets": "28009e059479e365e38a73f1d9576d26fedfa80cdf7fbcb368e3d78a4b3cff00",
+   "prefix": "7540a36f23ea90353a53a5f8711aae69e0cdd1c5ca3364dbe52aaf8befa28e5f",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00006-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "e2f22eadb5d68fc0263e1fe563a7588de9b4539e88df950f2a01928e0ebde704",
+  "sealed": "979b080e50e8feaf92861084d644442a0fa2afd20b5ad1d3e373817b4a31c894",
+  "starts": [
+   303,
+   701,
+   1400,
+   1921
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "7c8469b8d23b8cb49b46738e3595a8ce4f44d84ef35625352cc4228832d016cf",
+    "start": 144508896,
+    "stop": 146147296
+   },
+   {
+    "digest": "8bafa19acac4bc59b88b5dccbb8878de1a613fbf4f7dc86c251dc95a3298158f",
+    "start": 150931424,
+    "stop": 152569824
+   },
+   {
+    "digest": "9794fc5f71699ab1a9da0eed56f3807336eecd864eaa7a520d6c6df306b4269f",
+    "start": 250480608,
+    "stop": 252119008
+   },
+   {
+    "digest": "9aaac07fcc908e3f38f37087765d6ccda3fdf33821e3b04fb179072a0309459e",
+    "start": 256903136,
+    "stop": 258541536
+   }
+  ],
+  "column": "observed",
+  "digest": "30278adaff97d7e9052453d088378fe8106b80efb466eeb641cf99f1b2b588c1",
+  "group": "test",
+  "id": "80NH3_0.9.h5",
+  "key": "Real0_025",
+  "location": {
+   "byte": 131139552,
+   "length": 393414824,
+   "offsets": "28009e059479e365e38a73f1d9576d26fedfa80cdf7fbcb368e3d78a4b3cff00",
+   "prefix": "7540a36f23ea90353a53a5f8711aae69e0cdd1c5ca3364dbe52aaf8befa28e5f",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00006-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "9ff05e5f94fc6c955d46c498f4ee76f2f1e30efc9d3cc10f4ca2c118867b6891",
+  "sealed": "1fd53617bca1252b0cd0f06b4ac729e58e41f67b024d37f93d12eb7576f2e386",
+  "starts": [
+   204,
+   302,
+   1821,
+   1919
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "ebdd357f7ba491bfee7c0dd2e8e20b3e8c735e525353eb95778e2a8815e0cc0a",
+    "start": 361695200,
+    "stop": 363333600
+   },
+   {
+    "digest": "d86c43b2ba7fd33c565046985fdebd05b8b734ecd7b34135a94ef32339f7be2b",
+    "start": 364054496,
+    "stop": 365692896
+   },
+   {
+    "digest": "7d7c3047240666527769f07b3ed22fa969d7a57d0a776432a0d61fb828689778",
+    "start": 365889504,
+    "stop": 367527904
+   },
+   {
+    "digest": "99b474c0d60e4208f31621ded9531af0bdadaa035b4ccb74d2c752b62dcff967",
+    "start": 367921120,
+    "stop": 369559520
+   }
+  ],
+  "column": "observed",
+  "digest": "0debd051d34afc9dd5be68f072bcb7a8a5ca8899fdcaba67f85472a3be446d77",
+  "group": "test",
+  "id": "80NH3_1.05.h5",
+  "key": "Real0_026",
+  "location": {
+   "byte": 262277088,
+   "length": 393414824,
+   "offsets": "28009e059479e365e38a73f1d9576d26fedfa80cdf7fbcb368e3d78a4b3cff00",
+   "prefix": "7540a36f23ea90353a53a5f8711aae69e0cdd1c5ca3364dbe52aaf8befa28e5f",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "b464c4cfdeeab0eaad98018636fd53b9e768a05735de156abf5b7f027e360a2d",
+   "shard": "combustion/hf_dataset/real/data-00006-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "be25b9c5c1442a6722d72d8c0acbab7ee35683cbeff93b36e75a8e8da16aaaa9",
+  "sealed": "f6f3d0e8d01a7cf171f4a70a711607e38ec1b58257aab6ba8ac6603b5663a362",
+  "starts": [
+   1517,
+   1553,
+   1581,
+   1612
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "9e1730f7124a52032b89cc75d7d129de68a1ece1aba841c7d508033cdb05ad3c",
+    "start": 13305800,
+    "stop": 14944200
+   },
+   {
+    "digest": "cb7ef86fbc81f77192741b43e9bbfad228365071d5ea60192597262c2365da64",
+    "start": 34867144,
+    "stop": 36505544
+   },
+   {
+    "digest": "0c9b611ca2d21be019145010a8ba8d32cb755591904dcf0c8ac136155526c874",
+    "start": 63834056,
+    "stop": 65472456
+   },
+   {
+    "digest": "d059d7d73d80e129bb0fb82ed3a6b875bb23940f775768c8f95ed7f8da5dad99",
+    "start": 125896648,
+    "stop": 127535048
+   }
+  ],
+  "column": "observed",
+  "digest": "24b831eb71df34d5920a12306b5502312b5637d4be3945f9d76b5b6159bbc543",
+  "group": "test",
+  "id": "80NH3_1.15.h5",
+  "key": "Real0_027",
+  "location": {
+   "byte": 1992,
+   "length": 393480336,
+   "offsets": "e4f4eb23933ba0573b193339d31bda29fd0d47110392df6723a667a9ac820bae",
+   "prefix": "a189b1fd6160fc5486f31832c3f67a8ef58c3e3c946f8fb530246b65b9769109",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "107ba6a630ced40e18d7c79f39934536cf5e947ada5e86b465e379268aaeccf5",
+   "shard": "combustion/hf_dataset/real/data-00007-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "65a461994c627002d543fceaed2414ec3bfe901e736bd91c30376a1da39cb7db",
+  "sealed": "7efe837f190feacd5d275a9e0490bc3a8a539c85e0cc2a800dfcf453b13c925c",
+  "starts": [
+   203,
+   532,
+   974,
+   1921
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "86de1e98cf4a02a61b4e783f7655549996f4726773cb318b50c9eb1a15c58913",
+    "start": 144377800,
+    "stop": 146016200
+   },
+   {
+    "digest": "b4d6f80ac2ed9e7be84a028bb7bc4f5b0261ff9fc945d1773b231df74f8d6b49",
+    "start": 165283784,
+    "stop": 166922184
+   },
+   {
+    "digest": "d8d5511ddfda928f1b73cae08f1483e5362dbd1cefddb900347ec2a6825b51f5",
+    "start": 171313096,
+    "stop": 172951496
+   },
+   {
+    "digest": "2482f47b5742b72d7ffc3b479a99504e025c486fc02769c3bf8defe1d85f500e",
+    "start": 256968648,
+    "stop": 258607048
+   }
+  ],
+  "column": "observed",
+  "digest": "ace52c2faf2097d231926617de39d368630e2e7f6b8633ddd3a2169c70283218",
+  "group": "test",
+  "id": "80NH3_1.2.h5",
+  "key": "Real0_028",
+  "location": {
+   "byte": 131139528,
+   "length": 393480336,
+   "offsets": "e4f4eb23933ba0573b193339d31bda29fd0d47110392df6723a667a9ac820bae",
+   "prefix": "a189b1fd6160fc5486f31832c3f67a8ef58c3e3c946f8fb530246b65b9769109",
+   "shape": [
+    2002,
+    128,
+    128
+   ],
+   "shapes": "107ba6a630ced40e18d7c79f39934536cf5e947ada5e86b465e379268aaeccf5",
+   "shard": "combustion/hf_dataset/real/data-00007-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "1535651ca7cdbbdfcf71357980bd84eeef303101b255d698b46e98e9d6571496",
+  "sealed": "9a5cf552d030e17ffe7f455c88251d8fc76b4135db933b7820f3dd32a1ce58f0",
+  "starts": [
+   202,
+   521,
+   613,
+   1920
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "5adbe508e8546cd0893ce0b81cb9e0ad2d02d716d65e2058c83bee41eac67dff",
+    "start": 262473672,
+    "stop": 264112072
+   },
+   {
+    "digest": "382851583e0a60b0d67001937c49d81c7c5fb07712531b68b2866be3c2903046",
+    "start": 299108296,
+    "stop": 300746696
+   },
+   {
+    "digest": "00211569bc3bc9a14267d6a7f55d36fda7f17be0fce58a30e325d5d3c5c9b88c",
+    "start": 376440776,
+    "stop": 378079176
+   },
+   {
+    "digest": "67ab2ffcb4dd02cb174eb9004a3e4d711feea6bcd1638ffa6e68cb27276b1c91",
+    "start": 388040648,
+    "stop": 389679048
+   }
+  ],
+  "column": "observed",
+  "digest": "43bd02152cbe5548364c394e488b4a08c95c61407efacd14f2a2338fbb62f09a",
+  "group": "test",
+  "id": "80NH3_1.25.h5",
+  "key": "Real0_029",
+  "location": {
+   "byte": 262342600,
+   "length": 393480336,
+   "offsets": "e4f4eb23933ba0573b193339d31bda29fd0d47110392df6723a667a9ac820bae",
+   "prefix": "a189b1fd6160fc5486f31832c3f67a8ef58c3e3c946f8fb530246b65b9769109",
+   "shape": [
+    2001,
+    128,
+    128
+   ],
+   "shapes": "107ba6a630ced40e18d7c79f39934536cf5e947ada5e86b465e379268aaeccf5",
+   "shard": "combustion/hf_dataset/real/data-00007-of-00008.arrow"
+  },
+  "n": 180,
+  "observed": "e6669188e3445ba8a81839ef1c8e789279cc74dddd31681093ed2bc7c3b206fc",
+  "sealed": "3d1196ed700f0dd85147e96651d560f618e35452dcde92d8c315e482f6dc9ed0",
+  "starts": [
+   2,
+   561,
+   1741,
+   1918
+  ],
+  "task": "combustion"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "9296c0eb3acf0545f5c9b5c45a1b7397d06e1007407cbb1568058cf07004262e",
+    "start": 393546304,
+    "stop": 394365504
+   },
+   {
+    "digest": "c1f3aafa85998c41dd82e9231ffaee6a49340e5a1d233e5e3cbdb6275140162c",
+    "start": 435489344,
+    "stop": 436308544
+   },
+   {
+    "digest": "194ea7d0819d0ca348a8ebe1e595a477563726e1eb1ff57040c97bac3a202231",
+    "start": 481364544,
+    "stop": 482183744
+   },
+   {
+    "digest": "d7e4d3f51120e201aa1195c4533c176c5cb602834cc293d02779b27b007dfae7",
+    "start": 516753984,
+    "stop": 517573184
+   }
+  ],
+  "column": "v",
+  "digest": "492708c7bdfcf68b73d22bcd04aa87df64d5431bdd97c25866d1e60bedda2814",
+  "group": "out",
+  "id": "11062.h5",
+  "key": "Real1_000",
+  "location": {
+   "byte": 392235584,
+   "length": 784794696,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "124db69f83e9cd12d832059d66e13b4b8c12ccb46de7ac0b3a1cc599baaa3fa5",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00005-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "ecdb5cd575878cf4d3c1efb4432379f13b531e5be2001055de7e3c723a404c8c",
+  "sealed": "0d0e68104ac6d1128495b66e5fe76ceb516bf80d93148d6fd25eea1f07cbc021",
+  "starts": [
+   40,
+   1320,
+   2720,
+   3800
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "3c9c2d51cb743c6e20e7336eb5c38292a224b1310119c80433306a920929762a",
+    "start": 261491248,
+    "stop": 262310448
+   },
+   {
+    "digest": "5f383920a2ce38af680fa8e944163c7f79bfae81e98dfb70561c94c41eba9ded",
+    "start": 303434288,
+    "stop": 304253488
+   },
+   {
+    "digest": "f884d3f454da219058fbc6651b7f2bd678daf06ed8398a2b80af918c23ed0d5a",
+    "start": 347343408,
+    "stop": 348162608
+   },
+   {
+    "digest": "85305081b28468c8020b56b56052094bff096f22d3e0270c1fe134145315e69c",
+    "start": 389286448,
+    "stop": 390105648
+   }
+  ],
+  "column": "v",
+  "digest": "1753352b05e088ccf3e668a8dbb155d339c77d97c0951f531cbed67cbac842a6",
+  "group": "out",
+  "id": "11156.h5",
+  "key": "Real1_001",
+  "location": {
+   "byte": 261491248,
+   "length": 784794680,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "bc85fc7c65aacc4c5f802a5cf61348e33a18b39f82154510f6a4f0549f69b9a1",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00006-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "1e501ee0fd51a723b5a03e315761e5dd73f5208dd835d313d5b864bf4915bba8",
+  "sealed": "4055a44fcb941af529dec3fecf3529e5ccd77b2add36268e6017a6e2660bc318",
+  "starts": [
+   0,
+   1280,
+   2620,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "0ccc75fccffe84dc6c2c9c40a2785db7369e737eb93c4fda2c1015f80930207e",
+    "start": 392235568,
+    "stop": 393054768
+   },
+   {
+    "digest": "ead82ab8634bc4ee8bb3ad2ba6e7460135551a1209c0d744fa8ccedd150ba55a",
+    "start": 433523248,
+    "stop": 434342448
+   },
+   {
+    "digest": "fb0ed18549e95caeedff985d7240073778d1e8f3aeeea1cbfb168977c2515742",
+    "start": 479398448,
+    "stop": 480217648
+   },
+   {
+    "digest": "cd0b1979daf333ce039c9e015691b5560304f758a752632e41ebd14a218cf581",
+    "start": 520030768,
+    "stop": 520849968
+   }
+  ],
+  "column": "v",
+  "digest": "b06241bef8af3e012f3d2402313c8889b07fb18f573a24ebdb766e0d07d3efd8",
+  "group": "out",
+  "id": "11250.h5",
+  "key": "Real1_002",
+  "location": {
+   "byte": 392235568,
+   "length": 784794680,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "bc85fc7c65aacc4c5f802a5cf61348e33a18b39f82154510f6a4f0549f69b9a1",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00006-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "d163d15d063ba0d1661f36afe5db549fc5980d95826bbbc6e6d2e7cdc29cad29",
+  "sealed": "7005a953a151de763ea8d8787c6dd8da867dad10f6419d1a591e2997ec356de6",
+  "starts": [
+   0,
+   1260,
+   2660,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "da3c087cdbf4dca223dc0cf913418a27ed5b9b3b70e498d93e7fe70e9757d683",
+    "start": 261491232,
+    "stop": 262310432
+   },
+   {
+    "digest": "fc5fc91ce7a409921f8f6359621f7119d71e4fef82a691c30b85b6e7cf89d616",
+    "start": 299502112,
+    "stop": 300321312
+   },
+   {
+    "digest": "2dbd12b1502eee1f447cd71e8056c072db842001f9d7434154b065e5a9f49b73",
+    "start": 340134432,
+    "stop": 340953632
+   },
+   {
+    "digest": "e5e6749d7148fa62a828c35048b835bab782a9b04a608ed55ee7a7870acc6fc1",
+    "start": 387320352,
+    "stop": 388139552
+   }
+  ],
+  "column": "v",
+  "digest": "7ee0f6e53d0b12eb831dbe99bc94a1d677f120d361d13954415ff3004d99b014",
+  "group": "out",
+  "id": "11343.h5",
+  "key": "Real1_003",
+  "location": {
+   "byte": 261491232,
+   "length": 784794632,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "d8fdfa9c11d4217589d8d4f4f92e19ecaa1d0caa14450cba40140112ac810c15",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00007-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "1d472b3cae484b633bd844431a5c294deaca0b068a39f6633f29e9aa3acc8b0e",
+  "sealed": "96222dcdae641dea9a0c3d97216378ec1bae4888ba72701a4497933c28cee754",
+  "starts": [
+   0,
+   1160,
+   2400,
+   3840
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "a369a05e3c9ec95dfd76f0731f522563709246e40c889b3cf30283709d124624",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "516b94c29b33051825db1303976e633a4b439a221665309ee7f88c6b145ff146",
+    "start": 435489360,
+    "stop": 436308560
+   },
+   {
+    "digest": "b450605c23f14dbbbd66f5f890bdef4e8555966e6fb1f565009a79e79a7e52df",
+    "start": 472844880,
+    "stop": 473664080
+   },
+   {
+    "digest": "684a1bd16efcea11a7b1ab1a5bf7c722f4c3550bc1600f4f6b9bc6e680369e0d",
+    "start": 518720080,
+    "stop": 519539280
+   }
+  ],
+  "column": "v",
+  "digest": "d3cb9b4af5bb557b52cf09e365f37bda11680aacec329ac96d661b45f8bc9899",
+  "group": "out",
+  "id": "11625.h5",
+  "key": "Real1_004",
+  "location": {
+   "byte": 392235600,
+   "length": 784795160,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "6168efedff240772473d30d4d339fa071d78e653cc0fef50f6f0687ab971847e",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "1e25f14c026acd1ba1bcc062f18fb1bbb6c6c5c5b99bef32584ea834bf741ea4",
+   "shard": "cylinder/hf_dataset/real/data-00008-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "9a6dbb2fbf74c09cca0682e3113f8bfe4726d3d7a093621f82f05a14a6408002",
+  "sealed": "24ec79561ac4c6c9387598e3e6749cf4f86d9184c0273421baa6b909aef10f60",
+  "starts": [
+   0,
+   1320,
+   2460,
+   3860
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "359bdd55163592638a65df42515d50971f08e1516e2aa4d6296fb33083bb7092",
+    "start": 262146640,
+    "stop": 262965840
+   },
+   {
+    "digest": "e6a0cbbe4f6bd37ec97dcb32bda3bd5433a938a88facc82fcc9b01f16de24479",
+    "start": 305400400,
+    "stop": 306219600
+   },
+   {
+    "digest": "831f0b5b410444ec87668227f4ffbe784aebccfd533f9eabd5995ca763d187fd",
+    "start": 346688080,
+    "stop": 347507280
+   },
+   {
+    "digest": "d8fee12493d6e7ad093cc0d9f8d7cd06d3ff581bf8253866a116f75dd0bfb858",
+    "start": 388631120,
+    "stop": 389450320
+   }
+  ],
+  "column": "v",
+  "digest": "c88c889c95fe234046d26537646b98c8d989cf3cf42ea3e1b2df63b7d3d1daab",
+  "group": "out",
+  "id": "11718.h5",
+  "key": "Real1_005",
+  "location": {
+   "byte": 261491280,
+   "length": 784794712,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "4f8be1b28497546ed693becd4eed85999397efd41f253ba684cea05b471edc53",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00009-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "d92b9894b64c7c8021b7c7fcccabcdbcd66a7ba610ff48713ce39ea5d60ddec2",
+  "sealed": "ba61dfa3e7119001ba18a4f77aad8bcea6ce321ab96ef7e243391b01fae9d41a",
+  "starts": [
+   20,
+   1340,
+   2600,
+   3880
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "5b401398037a9646141424c5e615245406efec6d2ee9f47f12c6cf4267a19c84",
+    "start": 261491280,
+    "stop": 262310480
+   },
+   {
+    "digest": "c07ac885b2f1f41f4ae1ef18277a9844466b2a25c05cd23823a4f31d5d52c293",
+    "start": 302123600,
+    "stop": 302942800
+   },
+   {
+    "digest": "dbcdbcbb702ccb85f4d38f698736b5fb505e8a20ae2e19f1c37483cb657f1f55",
+    "start": 349309520,
+    "stop": 350128720
+   },
+   {
+    "digest": "cb1e709f31b9bf785c59694d93f009d88d318ceb39200cb1943dfca09502840f",
+    "start": 389286480,
+    "stop": 390105680
+   }
+  ],
+  "column": "v",
+  "digest": "b9bb279a339c58605fb5c3585449846df7978f90e9e736c3120b225256db163d",
+  "group": "out",
+  "id": "1781.h5",
+  "key": "Real1_006",
+  "location": {
+   "byte": 261491280,
+   "length": 784794712,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "554a493e9c27ccc35cbd558d35f2c649b4c4e568502e8915ecce12b03f874591",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00010-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "023a91f35d0b6c88b61379f76317709936d708426f784e2b00f4a7e88720e4e9",
+  "sealed": "ef56857c399924034006779b446dace4266cb291187bd461a06b03e2e7259c05",
+  "starts": [
+   0,
+   1240,
+   2680,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "b3a86f37889b8abf2c7b603fae0e6e6386f0f2a65031250b9f9bfc5c1d3cfa88",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "1906d825680da387a94a612bce4e4f0f8944e7b872cb9b89ded68e9fcd31267d",
+    "start": 433523280,
+    "stop": 434342480
+   },
+   {
+    "digest": "7e817c5a342465b84c0217a361eab4afe92be2bcf459b00f04e1040548a2cb11",
+    "start": 481364560,
+    "stop": 482183760
+   },
+   {
+    "digest": "b1bd15071c7ad8da7d0797755c8157f23352f801feeb5da5aec68cbeb7b269ec",
+    "start": 520030800,
+    "stop": 520850000
+   }
+  ],
+  "column": "v",
+  "digest": "7f2960edfaf60d004eb95262d31fdda17ff9b75896d4dd25fd98474581d929ce",
+  "group": "out",
+  "id": "1875.h5",
+  "key": "Real1_007",
+  "location": {
+   "byte": 392235600,
+   "length": 784794712,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "554a493e9c27ccc35cbd558d35f2c649b4c4e568502e8915ecce12b03f874591",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00010-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "4ac014d43e8b5e8d383e76d492338a894e9e20f2699de2052ba937d0998657b6",
+  "sealed": "617c94e1b27488fc97f4e3f11deefc24c59e27f3d2c095fd51d1ea7ee0335598",
+  "starts": [
+   0,
+   1260,
+   2720,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "fcc2d647c0f597acdc15fca2769deb45adf2b7702631973e918e072622c66f1a",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "fb7d6b588492d53c8fdbff31fba3425624ee1a731c11e725c280b707dc7b6767",
+    "start": 436800080,
+    "stop": 437619280
+   },
+   {
+    "digest": "aaf5b581e7c7c52a55be7b14c3ec617a7831a6d86e728e7c1efd3d6fd39df516",
+    "start": 474155600,
+    "stop": 474974800
+   },
+   {
+    "digest": "ae98cfce8583476091b7cf66e2f4ef6834886a1d32065d533420dca7f5f9f8df",
+    "start": 518720080,
+    "stop": 519539280
+   }
+  ],
+  "column": "v",
+  "digest": "f3c6da8cf15064455604b87800710b30089b3a803de2891ed1cd7c968e19b53b",
+  "group": "out",
+  "id": "2156.h5",
+  "key": "Real1_008",
+  "location": {
+   "byte": 392235600,
+   "length": 784794712,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "e8c0fb6dc511a7d5266148ce559b57b22f5020da578a0158a9ff85e64234ab63",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00011-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "333515bf9b000ca92e3043e8b8fec04c6c42e3178a661cd60d5efabaafa91108",
+  "sealed": "49c7566248dc6d55fdc97c931d827eec6ac38722e8146c269a43d28de9e32b52",
+  "starts": [
+   0,
+   1360,
+   2500,
+   3860
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "70882d47f3ef3e952349354768aef8e64b46173cae2c5e63d8fba91e2bb791b3",
+    "start": 392235592,
+    "stop": 393054792
+   },
+   {
+    "digest": "10d0742abb362044fce7240574c8dc3c624feb6485836e1bbe7c7847e76b6ec9",
+    "start": 434833992,
+    "stop": 435653192
+   },
+   {
+    "digest": "455647cfe544564810f62aa2baaa5f0058e6eb84991e55f3c63d8a7ff0c0f6fa",
+    "start": 476121672,
+    "stop": 476940872
+   },
+   {
+    "digest": "24757d5590b1c39a6a37334175b3de164992663072fd4dd8ea67efc899992e37",
+    "start": 519375432,
+    "stop": 520194632
+   }
+  ],
+  "column": "v",
+  "digest": "26ae5433c4ba32bc8713df22ba002b501e3d4d3a969957a9eefe2d1b6e5c7b4a",
+  "group": "out",
+  "id": "2531.h5",
+  "key": "Real1_009",
+  "location": {
+   "byte": 392235592,
+   "length": 784794704,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "6e9cfc1f337001a0ab11a403297fc4942b430de648318959cf12b4e29078fe59",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00013-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "0693f3cc8dc15ee5728f83367060c5fde43bd15a303d1d73b2bc415af15f2894",
+  "sealed": "f7fe73daa49a2bc48b2642730acb61e141820b58b8c22a13ab74bf37edef53c1",
+  "starts": [
+   0,
+   1300,
+   2560,
+   3880
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "57029b5b39bf426cff01970d41d43a96a3c7513614ac2072cc6062ccc8ecc108",
+    "start": 262146640,
+    "stop": 262965840
+   },
+   {
+    "digest": "32a3be7cba11b9f602c83d88decc0b67eb7467edb1a6aad130cd3424047d13bf",
+    "start": 302123600,
+    "stop": 302942800
+   },
+   {
+    "digest": "9b5c68dfb36870208a1f12bb01fefa3467d2a718fee9d6299f130c82d5e3401e",
+    "start": 342755920,
+    "stop": 343575120
+   },
+   {
+    "digest": "0644debb07698f48d115dcecdb19cfd6a5a8079277b7e2841c89659adfb59d2d",
+    "start": 388631120,
+    "stop": 389450320
+   }
+  ],
+  "column": "v",
+  "digest": "d5650759b3cdf3f8a9f2024fe27524a90fc7ef4eb585b257f8aa879d30ff1330",
+  "group": "in",
+  "id": "3093.h5",
+  "key": "Real1_010",
+  "location": {
+   "byte": 261491280,
+   "length": 784795160,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "41b6d1df9936895c44175e7a96182b55924119045a64b7370323f5ad12a0a25a",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "1e25f14c026acd1ba1bcc062f18fb1bbb6c6c5c5b99bef32584ea834bf741ea4",
+   "shard": "cylinder/hf_dataset/real/data-00016-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "7879abffe6922e0a03c5421a2d2f3e3f22d4305e217fc521bc88ee171c750d55",
+  "sealed": "d1b044b7b6368714d17893d183f46aee3100d6ea1201cf1125460b4142d621c0",
+  "starts": [
+   20,
+   1240,
+   2480,
+   3880
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "33a98e3c54a5bdd56c42a243c07a90e0787bb0c1103c58ca9b6e2838193dc960",
+    "start": 523799376,
+    "stop": 524618576
+   },
+   {
+    "digest": "c0dd17af0daf70380e7d135af032d5df77dd1bd7c12ba58f7f0da106cff49817",
+    "start": 561810256,
+    "stop": 562629456
+   },
+   {
+    "digest": "5ab494b1d083b4cad186845ec483f7c109afc9a1f1c445d4c2724052934c8c1b",
+    "start": 602442576,
+    "stop": 603261776
+   },
+   {
+    "digest": "caecbf98b9d625dc6c4f5c5cde1b95dbe26c4a27c856879d2adfba8dd0f370f2",
+    "start": 650939216,
+    "stop": 651758416
+   }
+  ],
+  "column": "v",
+  "digest": "39a70bef0336c11c28dcacff05658af9cfc133126654100a9e45bed535294ece",
+  "group": "in",
+  "id": "3656.h5",
+  "key": "Real1_011",
+  "location": {
+   "byte": 523144016,
+   "length": 784795768,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "ba9fe0d6e5f7e14c618159aa0ba617726c30d1b30b478016f81404b94752421f",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "3aa42b028770319aaaef5b0d1b63da0eef2a2312d1976832d2541728afdddf26",
+   "shard": "cylinder/hf_dataset/real/data-00018-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "195ce8561ef5bcdfaa55cb3c9a7a2541d4937b2a4ac86dd1fba423df13bdba21",
+  "sealed": "aac68e56d4fe325eb651a190f901abadba281b75a60f209e5f2d31738f6b4c30",
+  "starts": [
+   20,
+   1180,
+   2420,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "27633c7aacaabb58af3d3d3e804dd5eef8e574592c886dd4b5e710d844ae734f",
+    "start": 134679096,
+    "stop": 135498296
+   },
+   {
+    "digest": "a7d8a4364c534df1bac07fd02cbe69e6aab22bc46f52e8d6a35b8c5b22a99b22",
+    "start": 174000696,
+    "stop": 174819896
+   },
+   {
+    "digest": "c50e99a1d67db89371b2abeb9145869e06a902036659875ab3d7fea3cb5c29be",
+    "start": 216599096,
+    "stop": 217418296
+   },
+   {
+    "digest": "49492fcdd1c6f2b4a2cb1669d41f46096c2ee58b9628d3c1413d9a7158ebbc9d",
+    "start": 258542136,
+    "stop": 259361336
+   }
+  ],
+  "column": "v",
+  "digest": "393dc6c90ae8e1625a5a7353bfa12cad7cf5fba27764d2215668111043248c79",
+  "group": "in",
+  "id": "4125.h5",
+  "key": "Real1_012",
+  "location": {
+   "byte": 130746936,
+   "length": 392398688,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "57e56c086a9cab20593c12f590e022573cd8dd20485ad27178058f04af708fe7",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00022-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "c88dbe64522ba7e0181a7611cfae8a2bd852088c88f74e8aede1ee53b8e167c8",
+  "sealed": "9e70a59d00e2f478999b556f0c7db023a808a2cc2bfb88e8e239151489d5625c",
+  "starts": [
+   120,
+   1320,
+   2620,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "a48f6b34f735d3724ea622f044ec664c77f3800a7a88f1a5f02b2a48d1f1ec8e",
+    "start": 133368376,
+    "stop": 134187576
+   },
+   {
+    "digest": "9bbec05f66c9b8942d70f1a8461ab8acee64e3d87157ab3d04bf1066596c03d8",
+    "start": 175311416,
+    "stop": 176130616
+   },
+   {
+    "digest": "7060505e345f13ad40857f193ced542b1fedad00f86222f92ecb705f73170ad6",
+    "start": 215288376,
+    "stop": 216107576
+   },
+   {
+    "digest": "320c3cde606e344dbd84c8ff29a54c6ca982cef6701a41ef1c93e50ff04151f6",
+    "start": 254609976,
+    "stop": 255429176
+   }
+  ],
+  "column": "v",
+  "digest": "277719b830607880fe37c9fc269b998625582b865184a5642e960f7718ec0042",
+  "group": "in",
+  "id": "4968.h5",
+  "key": "Real1_013",
+  "location": {
+   "byte": 130746936,
+   "length": 392398688,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "ab207c90a530670e19c7800f0e2f40e107c0ea2d497133e83e30fdd804704b90",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00031-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "2d809c73b659733f86abeeb275fa083888af67bdd8e2845e9a18466a5dbd404f",
+  "sealed": "fd8e1123c3135d681d053cfe1208beaf2ee95ffcdf9e4a7916f8b885024a3dfb",
+  "starts": [
+   80,
+   1360,
+   2580,
+   3780
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "ba912f993157a06a14a2da4af3cb6889380d688afb9d1f9fa2c13ae783691001",
+    "start": 130746936,
+    "stop": 131566136
+   },
+   {
+    "digest": "8b0ca241536fcdd8ebc641f88b2bf3973d34efbca307d8d2a53dac20b52e89b4",
+    "start": 172689976,
+    "stop": 173509176
+   },
+   {
+    "digest": "0fd6dfa96f8b4dbaeadb1f763e9fff1de8164194c5e4c503411f736231c77257",
+    "start": 210045496,
+    "stop": 210864696
+   },
+   {
+    "digest": "7e65c8fcdf0ea2b01655d5e4bac8cb57a17112fb94092dcd7c304a5c220d95dc",
+    "start": 258542136,
+    "stop": 259361336
+   }
+  ],
+  "column": "v",
+  "digest": "7514704beb9c20a21bfceac7dcef2a99cdec8013a828561ee4a9f701eeb88fd0",
+  "group": "in",
+  "id": "5062.h5",
+  "key": "Real1_014",
+  "location": {
+   "byte": 130746936,
+   "length": 392398688,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "4c92753e02d6978732a7d54a8af0f3c6485ee471a5bc6e02e16a6b8ff1bccef8",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00032-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "fd6116490786c7b9c3b1f976d834fd07d7fe997b4373aaddd5604286afb8451d",
+  "sealed": "ebda5e281b6e9ca6eded995a72b9cf80299a1195fd191de67fa2313ed483c4d1",
+  "starts": [
+   0,
+   1280,
+   2420,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "d82a610c1d733b7367ed8692efc29593d9cf249516b190f98a72749ee7fe51af",
+    "start": 130746936,
+    "stop": 131566136
+   },
+   {
+    "digest": "82ee5ff668b3d58d476682fbd0b91997d4f53a60fc4504e2edddbbb5a191ed39",
+    "start": 179898936,
+    "stop": 180718136
+   },
+   {
+    "digest": "c6cf9e96f9a4fbc86a77f7c3aa552e0493a229255c79e4bf029168ac40119408",
+    "start": 218565176,
+    "stop": 219384376
+   },
+   {
+    "digest": "2e65bbe716ae8c5bc1986df3d068b1098e1829646e8ba33fe7328514cf366a97",
+    "start": 257231416,
+    "stop": 258050616
+   }
+  ],
+  "column": "v",
+  "digest": "26be056b96066cf162cef454e61452f5c522d03775e4eebb593c6abe93c8918b",
+  "group": "in",
+  "id": "5156.h5",
+  "key": "Real1_015",
+  "location": {
+   "byte": 130746936,
+   "length": 392398688,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "355c348a604e228197c99cbaff0602df44d24a65a6e76d0b3b7732d623eec513",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00033-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "18c9b28682749b6f360cab33e0cb52bc1c3656d70301076284b3fb7532794ce8",
+  "sealed": "587ca109e1b47fa40f4461dd343ecd035717aba18183fd3d37b333556843313a",
+  "starts": [
+   0,
+   1500,
+   2680,
+   3860
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "42c90fd44dd91d10d4352c4eb4336a3d10a9fe5f8dfc5e14e5681617167daea5",
+    "start": 130746936,
+    "stop": 131566136
+   },
+   {
+    "digest": "1cd9a3e50d7c35862ab651cdf5137cfba67254332e3f71dd561f32cf60f658f5",
+    "start": 165481016,
+    "stop": 166300216
+   },
+   {
+    "digest": "41ba03691c6a5e2f9bcd15daadacb4b3145a012dd54d10c8fe58c981583094d7",
+    "start": 207424056,
+    "stop": 208243256
+   },
+   {
+    "digest": "59eb27b90c08648df9ac43e6fc0c8464b64d3721878c2862525b385cf41b1838",
+    "start": 258542136,
+    "stop": 259361336
+   }
+  ],
+  "column": "v",
+  "digest": "1f796c3f9fd0964531ecbc7ec10af540ffea0179292eb9b2d23ac85cfd7c25aa",
+  "group": "in",
+  "id": "5906.h5",
+  "key": "Real1_016",
+  "location": {
+   "byte": 130746936,
+   "length": 392398688,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "a75c6f7a162ef2bee0da328b63b1683ce7b75ebdff660a53a0cb4c16fafefc72",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00039-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "a1f3c13daa0e9f9dad2ad58311058a81bf723d960dafee13fe65a714fc5461c5",
+  "sealed": "d77181730ac490d10eb844c34d65afc14b4bf560b6a6238d55c8b442d57dc0e7",
+  "starts": [
+   0,
+   1060,
+   2340,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "49b34680166fd473f567b8b3631b69549465a9f00bcc8eee3a5253f12bf5b129",
+    "start": 130746936,
+    "stop": 131566136
+   },
+   {
+    "digest": "cc2203fd8d20471b4af25202ca4958cc974552cd67bcc54c4c9100e5ff94a00d",
+    "start": 168757816,
+    "stop": 169577016
+   },
+   {
+    "digest": "2ba29174f643ea0f54504643af6d0daf42d856b2b8ca27a581fcbb21b7d217a0",
+    "start": 212666936,
+    "stop": 213486136
+   },
+   {
+    "digest": "4c9f51abcd2c4f657c92d9cb631867ae2f1aaeb76314dd372301ce3c3c70addf",
+    "start": 257231416,
+    "stop": 258050616
+   }
+  ],
+  "column": "v",
+  "digest": "d74a9b1d1547e6b51c4166e8dfec3568d570e70d8ce9560c5c8530096409c39d",
+  "group": "in",
+  "id": "7031.h5",
+  "key": "Real1_017",
+  "location": {
+   "byte": 130746936,
+   "length": 392398688,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "3d965cde72d671a1ef41bfb8750b50b457a12e4dc3c3b86008460907304d6af8",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00046-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "34d4b619bd2b7d0af79f42062e575e7d5a989e795f3e3ad1ee75247bb7362d5a",
+  "sealed": "f945a20d311d855e6e00861f624e188663dc41a5f039815e938f1767e11c964b",
+  "starts": [
+   0,
+   1160,
+   2500,
+   3860
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "a3063ae7e21ed5223cebf46b37bf81322bfa964e8321bae7204acab9fbbff7be",
+    "start": 132713000,
+    "stop": 133532200
+   },
+   {
+    "digest": "c325a36e5105e99bbe03802e3eff4961c8c16e7f889d80d5f50a101e74e50d4f",
+    "start": 175311400,
+    "stop": 176130600
+   },
+   {
+    "digest": "e6deb98b17252049a7aff9f2038dd7d8a38763b4a29aeb4fa2c759679d5c6df4",
+    "start": 212666920,
+    "stop": 213486120
+   },
+   {
+    "digest": "f86f1ffa46e2e4f68651bcb04ef4b15491334601c649b54ed5c67b5067687640",
+    "start": 258542120,
+    "stop": 259361320
+   }
+  ],
+  "column": "v",
+  "digest": "3aa66eb9810a8b4d2edee0625ba0fdacca14dd0c8119d9dd248b129082eece34",
+  "group": "in",
+  "id": "8437.h5",
+  "key": "Real1_018",
+  "location": {
+   "byte": 130746920,
+   "length": 392398672,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "497193a7dce144733de18a13ef502200643d234138f9bedc1912822b81daa61a",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00057-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "c70fc66b6c2d62f32cc74beb9577e9a225cb9df48f4d90b2bba54019b44a80fe",
+  "sealed": "ab1cca3fcceeb472e32bfb1338eb9d920722085375b0c0dd8574d8eb01f3df30",
+  "starts": [
+   60,
+   1360,
+   2500,
+   3900
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "145c7877ec4431091a365443ac7e033e9d0bb905777e899e1e5b64eee2336fe6",
+    "start": 130746896,
+    "stop": 131566096
+   },
+   {
+    "digest": "1980867be99db494f1f4b57c3eeed8a7e38853d57fd43000757e029af5ea731a",
+    "start": 174656016,
+    "stop": 175475216
+   },
+   {
+    "digest": "57b5ff693efb671b8e9cb9db906cb7f631e877e631d33723f8abcac892c9717b",
+    "start": 210045456,
+    "stop": 210864656
+   },
+   {
+    "digest": "a9cd3f6d0d1ffe939fcf7e1a51a08f5392d305fb6071b6110f5a7600e925862e",
+    "start": 257886736,
+    "stop": 258705936
+   }
+  ],
+  "column": "v",
+  "digest": "46acc5ed6e7c9340ae2b2bf0be59646ad22ab8a68f02c018aaee2581f6f74a25",
+  "group": "in",
+  "id": "9656.h5",
+  "key": "Real1_019",
+  "location": {
+   "byte": 130746896,
+   "length": 392398648,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "f5f293b6eb683cdc06b9e0c5e09602b1a0254c2c33b5064b6f8b8d356c638f58",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "cylinder/hf_dataset/real/data-00070-of-00073.arrow"
+  },
+  "n": 180,
+  "observed": "c10e19f284837e3a994fa1788a95b4e7468f2306071e71a048894d776936af0b",
+  "sealed": "8c4ab9ea7304668fbbe0d61b7c6cef8d711225ba3be5854dec9f29e8467cc24a",
+  "starts": [
+   0,
+   1340,
+   2420,
+   3880
+  ],
+  "task": "cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "56e2068e1f274ee9945c070db8a8d930f4684cb42749d503cfb4561c66ec179e",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "28f9023beceaeaccf8c1bab37e1258f57d171a3b8c07601faa5de4f8317bc4fd",
+    "start": 426969680,
+    "stop": 427788880
+   },
+   {
+    "digest": "c9b814bca64dbfe90de117c3c49fa9d77b4d8744fda45d055c8b7578db1fb6c8",
+    "start": 470878800,
+    "stop": 471698000
+   },
+   {
+    "digest": "89b15527b57702e06001591b4f0ee1cd1f5b4639a431c1321323c1d9712d4cca",
+    "start": 520030800,
+    "stop": 520850000
+   }
+  ],
+  "column": "v",
+  "digest": "77d68d923bfd08bd389bf9268f022eeced5e85bffc3b4b99f95597dd4deadc53",
+  "group": "out",
+  "id": "1781_0.6.h5",
+  "key": "Real2_000",
+  "location": {
+   "byte": 392235600,
+   "length": 523306536,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "61ac16fbb52696bb4b8c87f43ebe1153749bd845d68b91962ecd4a1cc147d5dc",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "1e25f14c026acd1ba1bcc062f18fb1bbb6c6c5c5b99bef32584ea834bf741ea4",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00000-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "6eaea5fa186c085482f4f0823fa322948ed4bcff550ef35f9f6761ef4a0ee565",
+  "sealed": "e781e47c3a30ae3c97b60b9f913fdd76526090310d2972f42b319003d9fd8460",
+  "starts": [
+   0,
+   1060,
+   2400,
+   3900
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "c34925deaeac69e5952ed0760ed6e0b20afd88be05cec8e4a4f8d9dd56a3b6a1",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "08664cead4683034029eb5764829d7e8a58ac7bd3d71abe26829b3f0b49a9605",
+    "start": 438110800,
+    "stop": 438930000
+   },
+   {
+    "digest": "6508f47d865bb8963a7b28d2f839602a435ed673b2d32fa5dbfa8e5ee6603817",
+    "start": 477432400,
+    "stop": 478251600
+   },
+   {
+    "digest": "49c1af4d200f32c801694cd9dc5758a76526298592b40121bcb0e6608fea889c",
+    "start": 520686160,
+    "stop": 521505360
+   }
+  ],
+  "column": "v",
+  "digest": "ec596a62a84b37855478778851503d6a64cb5cbdb57497174f0aac8e46e37c3a",
+  "group": "out",
+  "id": "1781_0.8.h5",
+  "key": "Real2_001",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "57b7f296f9d634c9004e3aca97f225146f2666cf578c69a1ba18f18d3a5d2885",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00001-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "98ebfacb6197674a4e7801cc74ca141754c99bad1cdc2865e3ebe63e4a254a8e",
+  "sealed": "b686da426a0dd0ca39abfbee1eeb5ca5fbaa7868d14f559eae734da29cda922f",
+  "starts": [
+   0,
+   1400,
+   2600,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "5c9ceae0f68fad12b4d8bf77ebc58ed72a61990871ab727fbeb14f14980ad0b6",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "15bae60b3a4e54327d534cffedca9207f436a13bc74154e83ca05374f3065dc1",
+    "start": 445975120,
+    "stop": 446794320
+   },
+   {
+    "digest": "76ac4f31c2a6f2a5c38ad1c1fcc34379f2a1d83c083f446cbe31667e05f7f545",
+    "start": 483330640,
+    "stop": 484149840
+   },
+   {
+    "digest": "a39981c3837047f423dd0074c579f2a464a540509f776e56b27b07b98f31b78c",
+    "start": 520686160,
+    "stop": 521505360
+   }
+  ],
+  "column": "v",
+  "digest": "df7d3d23701677071e29c4fbb8881bc19a849f0d07d398b9a4c73910dbdaf75a",
+  "group": "out",
+  "id": "1781_1.0.h5",
+  "key": "Real2_002",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "be6e5159f736bade5fe900f241cd490f5e52d4c6cdbd1ff04f3368bbfe6b2b54",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00002-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "d9c38dacaeeb853ff634ae623e081b2809b1630d04535eebb8d016edc341117d",
+  "sealed": "2a50414fabd378f830a34331d9bd9106422d3151cb1abe0a5171f5a0ca7d0ea5",
+  "starts": [
+   0,
+   1640,
+   2780,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "4ef368912efcdd19960aab4268d11839a8bb95afe2567eeecb4650cbd321cdc9",
+    "start": 263457360,
+    "stop": 264276560
+   },
+   {
+    "digest": "74766195c208a478de4eeb33094f4394203b07b469e2b87715e7ebecf8defc22",
+    "start": 306055760,
+    "stop": 306874960
+   },
+   {
+    "digest": "af0011865626e3fcccfbdb4ff9495642953561dc1e90298b0793539f769d7841",
+    "start": 342755920,
+    "stop": 343575120
+   },
+   {
+    "digest": "bf6387237da7e1156ea0caf829704bfaea59683d0a0ae9b22eca0605bea73f79",
+    "start": 389941840,
+    "stop": 390761040
+   }
+  ],
+  "column": "v",
+  "digest": "c41ec6da547c028dbaf66e7931ad31e7bc04f9d682417a504ecb41db4b593b08",
+  "group": "out",
+  "id": "1781_1.1.h5",
+  "key": "Real2_003",
+  "location": {
+   "byte": 261491280,
+   "length": 523306048,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "39e9f7e904eb284a606e155eb54ce648ea41134c6b6cbc0ccb583cd25253cd12",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00003-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "18eea8b976d507a9e4ea03682d76b3343895170eacada69264503eb9be76ccd7",
+  "sealed": "0ab57145ce0efb31f3b690cdcc4a327dbf7434e20ca2662ea282cf620118bf3b",
+  "starts": [
+   60,
+   1360,
+   2480,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "f8001ca3acdc38a861f0354ef385d8c82fe610fadcc7e44fe52465328bb78364",
+    "start": 261491280,
+    "stop": 262310480
+   },
+   {
+    "digest": "a863cad37eece6e09240995f7376982af296af2f177b98ee7e5bbf34338bfa4a",
+    "start": 294914640,
+    "stop": 295733840
+   },
+   {
+    "digest": "790348e8c38685c91dff086d2c7385163965dd2b8f7705305210ff5cf8a9d731",
+    "start": 340134480,
+    "stop": 340953680
+   },
+   {
+    "digest": "296c1a680dae5ed8c9f0c767f62ee881a2c0c5e25fbe39bef69931df3a8ff8be",
+    "start": 387320400,
+    "stop": 388139600
+   }
+  ],
+  "column": "v",
+  "digest": "8bc340691d63d407ad82b8ee255d716702027367ac4156a1f557fa9b7654af8d",
+  "group": "out",
+  "id": "1781_1.3.h5",
+  "key": "Real2_004",
+  "location": {
+   "byte": 261491280,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "071246293987be8e79c35607af6768228e76b61c75c145de557d16b7437aadf7",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00004-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "f4b0111f292a22343996ca0edbfaa2ff21419428a17166d3b9f665bccd3b8b2d",
+  "sealed": "ecaf90746a99f42ace7fd6d23d7bb1e454670a5066ccbc8cb43ecf8954e59af8",
+  "starts": [
+   0,
+   1020,
+   2400,
+   3840
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "3a0198b522317306e0a940a7015a985c56b46fd59ab69d5a6487cad7217c0d4e",
+    "start": 262146616,
+    "stop": 262965816
+   },
+   {
+    "digest": "bd557170c584d749f46f83f41fc734d96c90a97dfb895dd77b8e8c8ec9e3e0a1",
+    "start": 298191416,
+    "stop": 299010616
+   },
+   {
+    "digest": "2a7457ae0a67d45087a8fb4f5f77a70f6c34f33ee756bfcb60932763d8492c95",
+    "start": 340134456,
+    "stop": 340953656
+   },
+   {
+    "digest": "285f5f710cba40ad862c912118c85a4f3db4c8fc6e7adecc63d251a9e4de3e56",
+    "start": 389286456,
+    "stop": 390105656
+   }
+  ],
+  "column": "v",
+  "digest": "59947453d4cf1cd386be9017364a6a872d82777424a838fc5f17b1dcef0731ec",
+  "group": "in",
+  "id": "2625_1.0.h5",
+  "key": "Real2_005",
+  "location": {
+   "byte": 261491256,
+   "length": 523306024,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "9cd7d8caa895179274d47d21931f345ef1918cdefa8fbaf3230e498d42a4a333",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00007-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "c651ae1241c9cb6ddc7a037252aad77bc2d5808f7cfea46c70597d3416e7df6f",
+  "sealed": "e4e19994e33139f49c67f7d6f28a940d8e960c68d6b65493b9293e1fba85e49f",
+  "starts": [
+   20,
+   1120,
+   2400,
+   3900
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "85f951ea6a765d93e8ad72e852a9a4d399b3398328942cc61d9bfee0fe54ef94",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "9e3a595f71edb5a0809cda66e4699eeaf019b33261824ae61cc401c57b04bdaa",
+    "start": 432212560,
+    "stop": 433031760
+   },
+   {
+    "digest": "61de7bcd6d3c6a1e9887ac7cf8be75e8e55fda5554b227614510d8e2cf65b052",
+    "start": 481364560,
+    "stop": 482183760
+   },
+   {
+    "digest": "5afcf129437b5db9b07cd4ef5dfb1be95d1ff73b0080d5d98135e9eae63c0660",
+    "start": 519375440,
+    "stop": 520194640
+   }
+  ],
+  "column": "v",
+  "digest": "91bbac3968163640d12f456de6b117f536963d5c5e17bd29f792a10697536931",
+  "group": "out",
+  "id": "3562_0.5.h5",
+  "key": "Real2_006",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "288f3a0ec93b36c0d6532ad97a69a17a29e3f15050bae7a49064f8fca5b23fc0",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00009-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "0e0abd9a6ef981f1756c5f6939dc4b4775bf9875f27a26eba8c3611e92c5fa07",
+  "sealed": "1c580416f2377826b2cd623116e55267cb86cd0b88009279766b34778cee06ef",
+  "starts": [
+   0,
+   1220,
+   2720,
+   3880
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "202d99069aab05bfa5662f0ecea178a617bc6eebd61f65e90151849ab4eb596e",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "48cfd292de1943b5fc85d9741f83bd0fcd2f562b61a4288f70b47f7898a39b9f",
+    "start": 434834000,
+    "stop": 435653200
+   },
+   {
+    "digest": "9ba4a1f02501abd5beb205b799dc73fa3922c9ae43548182d4d7d4e4c8a50f0f",
+    "start": 478743120,
+    "stop": 479562320
+   },
+   {
+    "digest": "8664d5e4be6336b990d47f6b6e03a4bdcb9ffd1580d930c81f4e315677dc6bc8",
+    "start": 520030800,
+    "stop": 520850000
+   }
+  ],
+  "column": "v",
+  "digest": "a252e7d6a6bc4bb5b0158dcb6d061b6b7fc096393bfd40486d98d5eb54286e27",
+  "group": "in",
+  "id": "3562_0.9.h5",
+  "key": "Real2_007",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "f0625cb31aa4e19f97ede0d0c6a50f45050d7041db516b3178900a2e37bf5d20",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00011-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "774f9260b09d899ede54b345b6eff98684c0b5e30ecd089686b22ed6ad87c863",
+  "sealed": "46f75ad6bc701d8c7ac7891963b718e93c03c492aa70ccae76f7d73776a05bd0",
+  "starts": [
+   0,
+   1300,
+   2640,
+   3900
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "1b1c568d5450ca77038c17af38ded256c7c06224a9a4cccaf554a6ebf01944c5",
+    "start": 392890960,
+    "stop": 393710160
+   },
+   {
+    "digest": "5b9205b6d13c067f52da6bc3a116ac8848cf534e7cacc0411bdcca4705477c02",
+    "start": 437455440,
+    "stop": 438274640
+   },
+   {
+    "digest": "9d492c4c9f70f2a07e210fd90b0662f175deedea2db94689b19e9d9f8a6d8258",
+    "start": 481364560,
+    "stop": 482183760
+   },
+   {
+    "digest": "bf56b929115ba9be714236a4481b13ba3fce377cad35451018b9236129ff0ee8",
+    "start": 520030800,
+    "stop": 520850000
+   }
+  ],
+  "column": "v",
+  "digest": "531a90cc9bec5447fdc2fca3f2f17c115b0cdb4ecce50df3bf3a7a80aacbd675",
+  "group": "in",
+  "id": "3562_1.1.h5",
+  "key": "Real2_008",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "6a1624b58969e05f71a24a1e84b8b45e309f41635bfb5350ea05743db0915355",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00012-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "ca804b4eb9d498b6047f50be8ff97f1bdc9da0441d71535273a900c2bc04d9bf",
+  "sealed": "e4af8226988be92b3d045333fe7fb9c2a0f23805b8155a8080591336f8023f64",
+  "starts": [
+   20,
+   1380,
+   2720,
+   3900
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "eab72a62b04b6a51f6a11cb2ed69f2d0c8c957c1979ae2bae8ce5e1891a6693e",
+    "start": 392235576,
+    "stop": 393054776
+   },
+   {
+    "digest": "c7aaab45bb2795d6894fa38e31ce541263105df2eaff0320ffabf5944f26c9ee",
+    "start": 428935736,
+    "stop": 429754936
+   },
+   {
+    "digest": "c26f5c750f0a3f0e6fb50526141f9e6e6192051c43a6bf1718507043753fe736",
+    "start": 478087736,
+    "stop": 478906936
+   },
+   {
+    "digest": "54afc09d7a9e61bfb5d617f767d39b09684802d3af10abdfb2b58a8ed499006e",
+    "start": 520686136,
+    "stop": 521505336
+   }
+  ],
+  "column": "v",
+  "digest": "aa19f0fe7ad8f21b01b446742c94ba616e4d4976f85aa6ce5a8c3ebb70b772a3",
+  "group": "in",
+  "id": "4406_0.7.h5",
+  "key": "Real2_009",
+  "location": {
+   "byte": 392235576,
+   "length": 523306024,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "f0e7486660f8428386d9d8aab32762db30f2996061f34297ce8b0b3cb0c87b64",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00015-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "171dd77ae24a151bf43dc379333a46c8617ed932c8b1a3f357bdf5ede6a68397",
+  "sealed": "a12a13aaa6e5a9b410330ef409b92aff6e7e5d003f6994cf8dfb233a8ef5ec7a",
+  "starts": [
+   0,
+   1120,
+   2620,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "fb857c55ece99360e00c33107f4d72f44be62d7d56b229fd5835320128059a3e",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "86feb1a29ab57bd76f844e288cefad51b71e726238aad5f6039386bbdb967e14",
+    "start": 430246480,
+    "stop": 431065680
+   },
+   {
+    "digest": "461544a11a2c95f73273bec4f6ee87fb275dc51e9ca7263386dd13b59898fdd0",
+    "start": 488573520,
+    "stop": 489392720
+   },
+   {
+    "digest": "173ee295522011cdfd967ac65159b5911362ebd263e77cad75160428eef84ddb",
+    "start": 520030800,
+    "stop": 520850000
+   }
+  ],
+  "column": "v",
+  "digest": "56a93a46f6b58ad0ef4da423a6f2caae9bd289f0c94b4f0b04362a5be9fcb511",
+  "group": "in",
+  "id": "6281_1.2.h5",
+  "key": "Real2_010",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "284b085efe445b3ccbb949698959653b3aca2c934f2d59986f30890b7ee36d6c",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00027-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "3698a2dac01d033037de8743d2d5fdfa433d2135352bf90a87df7ac5d065a2ad",
+  "sealed": "cb48b41b1157e0a71e3975b653da0755b73589d91eb99b47c7fa4d28107452ad",
+  "starts": [
+   0,
+   1160,
+   2940,
+   3900
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "ed7fc06547c518f00a791af0d3604f0ac6a69a5fd3f332a61507b7e72329d269",
+    "start": 261491280,
+    "stop": 262310480
+   },
+   {
+    "digest": "2a1de1cabb5ef3ad7dedcb1227f619ea7279b03a0af8f10b0cb2f6837f2575b6",
+    "start": 300157520,
+    "stop": 300976720
+   },
+   {
+    "digest": "d9bb0448fb0b0d419d89fd740210e0340784a0e8da92722783eb9e3f397ee057",
+    "start": 344722000,
+    "stop": 345541200
+   },
+   {
+    "digest": "ab62a927f4712a7db141404cc1deccab84701c2ae5b4488d46b6d08b0d0fb96f",
+    "start": 389941840,
+    "stop": 390761040
+   }
+  ],
+  "column": "v",
+  "digest": "f84757971f895b29eb160cd2c4b686d230bddfcdd3a1bbb08a2b37956994c045",
+  "group": "in",
+  "id": "7125_0.7.h5",
+  "key": "Real2_011",
+  "location": {
+   "byte": 261491280,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "2cf2ccec0f5aa5d1a36149836d8ea037f9f5b9d82497b406062b1fa076015d97",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00030-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "10d9404d6e6fa12cbb19163d9f7704adb182572cb19b9ff6f200f886a2b39099",
+  "sealed": "8c6136f70ce9b39b74960336a3681573a26a86d8dfa2963ca94768a9835a19ae",
+  "starts": [
+   0,
+   1180,
+   2540,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "9fab1f5e6d1399f3ded74a7efca94a5707f84a7137edeeee6a4793a9c0ea02b7",
+    "start": 392890960,
+    "stop": 393710160
+   },
+   {
+    "digest": "cf5552ae09aba860c563f55a2d64bcb1a13e91edb94091e82204af449c9c9aa0",
+    "start": 430901840,
+    "stop": 431721040
+   },
+   {
+    "digest": "d1f9e297bb7dc21c14f9b3fc76b0f80998e32ead8f8c0b3ae33216d5de5c4f60",
+    "start": 470878800,
+    "stop": 471698000
+   },
+   {
+    "digest": "36f4eec46b467be27d34cc88d4ffc0ab429b3004b9b42f0dd475b6744d666c68",
+    "start": 520030800,
+    "stop": 520850000
+   }
+  ],
+  "column": "v",
+  "digest": "a55cbc34b4f72f6f49b24d8f5ec2b74fa83d1ccffa214a25c490dd96d2667252",
+  "group": "in",
+  "id": "8062_0.7.h5",
+  "key": "Real2_012",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "5d49e4690dd2f271c6ee9a54207140134c7e3f2a4f8e61766a44148295d63139",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00034-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "4d9400b029a78c86bb77e4f6af94f02058af5fef79a38006c3519a6c7479b35d",
+  "sealed": "46e7d14a0668fe515bdb0912f243a222afcc70b5f04a06a15afeb8f6d338309f",
+  "starts": [
+   20,
+   1180,
+   2400,
+   3900
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "e69e5a688d15906e4bc9191b399df36fd2bc18deea857c44a9aaa27d1945a757",
+    "start": 392890960,
+    "stop": 393710160
+   },
+   {
+    "digest": "160e9eb65dc87b01fb5e92bf1421df04ae8ab62dfc20d09690e3cc0ff2794877",
+    "start": 442698320,
+    "stop": 443517520
+   },
+   {
+    "digest": "5616beb7883110117ebb793b15d7e578bc78b569f103c0b95b3ef10bda1662d4",
+    "start": 482675280,
+    "stop": 483494480
+   },
+   {
+    "digest": "791589bab9b69aff32a9b2b4d24d53b7449afd8b9d23a7310787bfc4092e6c24",
+    "start": 516754000,
+    "stop": 517573200
+   }
+  ],
+  "column": "v",
+  "digest": "2240e9ad79039c88b4e073f17686fd558575131481960a8b76d5626aa125840a",
+  "group": "in",
+  "id": "8062_0.9.h5",
+  "key": "Real2_013",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "6f7ef2f9151632e58ff576e1135f970a4d6717582917cb2f5f620c8001339700",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00035-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "ca9abec80ee103e4c19191a9aa73fb742417fa1d8db5e9dd351f7cbc18d681b8",
+  "sealed": "6ef52642e67aea520aafde4b3daa9e27dd1d9f4230becd11c9fc3eea6268421c",
+  "starts": [
+   20,
+   1540,
+   2760,
+   3800
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "62aa5337bfe9237ef27b589662531fcc43fcff48b132d74945fa4fdf11b5d469",
+    "start": 262802000,
+    "stop": 263621200
+   },
+   {
+    "digest": "2350fafa9784122190266a82b3dc71139f724a56d5fa895ee24d08d52ec29d99",
+    "start": 302778960,
+    "stop": 303598160
+   },
+   {
+    "digest": "e84e11c95789b3b1512d1b14b3c52cb2215d9c973cad41709d8dfecea6333ca9",
+    "start": 349964880,
+    "stop": 350784080
+   },
+   {
+    "digest": "9a7a1c15e95493f64bd0b7ce2499f2d21f48ae16d3465700a42443c2fc5a66fd",
+    "start": 389941840,
+    "stop": 390761040
+   }
+  ],
+  "column": "v",
+  "digest": "bf053dc3ac5cc5a1638a31595f011108ee6e2eab378d4999dfd0cbf9ad6ae443",
+  "group": "in",
+  "id": "8062_1.0.h5",
+  "key": "Real2_014",
+  "location": {
+   "byte": 261491280,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "6d8fe3402a309de7debd2644cdc2dfb7d1383d715196c8a18936d6f817c6fb81",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00036-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "c05c02561bace4a8c67b4891f6e8b4cf254d1bb8a4883f951cfef80a4791d1ab",
+  "sealed": "c10be4ed29df98e7c30dfdd9f407e59c9fe2ebefe9b5386b358a6c5f0ed143a3",
+  "starts": [
+   40,
+   1260,
+   2700,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "0b3e966af1e9018f8feedc30de7e761f33302c4f0932a8a6ba25c4d9e41a18b0",
+    "start": 392890960,
+    "stop": 393710160
+   },
+   {
+    "digest": "dc6ebb91aad1b8673622200392d45692987c1fb5e37cdd089957aa4b46566d83",
+    "start": 434178640,
+    "stop": 434997840
+   },
+   {
+    "digest": "4c863f8bc934291148c87b51b242dc55061fba43e3a5bf49768951d65ab9038f",
+    "start": 476777040,
+    "stop": 477596240
+   },
+   {
+    "digest": "1c16457b4d7f2e7596caa4b69786d2ddefd53370f72e504af2ad8f494afc4a23",
+    "start": 514132560,
+    "stop": 514951760
+   }
+  ],
+  "column": "v",
+  "digest": "42517b7f98a8891534f2185fefef545da783b50333fb90171ffcf7bf88375377",
+  "group": "in",
+  "id": "8062_1.1.h5",
+  "key": "Real2_015",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "6d8fe3402a309de7debd2644cdc2dfb7d1383d715196c8a18936d6f817c6fb81",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00036-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "857851e2e510da3f530de41b6d863318d7648082bbeff529d91e6d7c81c30370",
+  "sealed": "7f6f639b9b4b03b8252c3ace8258ba161e5bf92adc79e892d08e375472c4e3ba",
+  "starts": [
+   20,
+   1280,
+   2580,
+   3720
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "5a91f6219fdbd49735755799687814b086b7b29e768ae85b664926b36563e03d",
+    "start": 393546320,
+    "stop": 394365520
+   },
+   {
+    "digest": "6997b6ef645a1f8d60454f1a0ec20c9949494a2436e05997a506db1b1b644935",
+    "start": 427625040,
+    "stop": 428444240
+   },
+   {
+    "digest": "2fa0c2c19a11f1b1af31a82b036a692dcef688d9df07fc62e2d9e1034ac54a09",
+    "start": 482675280,
+    "stop": 483494480
+   },
+   {
+    "digest": "e85d65eacfbaae9966686796cd250a579177928f9b646d67933c5cd028b7beb5",
+    "start": 520030800,
+    "stop": 520850000
+   }
+  ],
+  "column": "v",
+  "digest": "ed3370c4f7579f3e0e5a7c3386af6ce68bba8ccd83bdb15b24dd5cc7494c5bd0",
+  "group": "out",
+  "id": "9000_0.5.h5",
+  "key": "Real2_016",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "4bbe9581225e98bcf46a020859c3ce4d556c1092dc9be6fb5fff10d3910b000c",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00038-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "95b4200b50358b7dd737d204ec5bd6caf40c2bf0c179cb1f530ba488fc6326dd",
+  "sealed": "2a85c0111de5385e706d767f7493d78e84e36d0930f40c3b88d0abcb600b22cc",
+  "starts": [
+   40,
+   1080,
+   2760,
+   3900
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "8bc9b8ec84cc2a2b5d7261709177b7e5fe864e1055877b8ce8cf8e4806a4951b",
+    "start": 392235600,
+    "stop": 393054800
+   },
+   {
+    "digest": "417afabdab8835920986fc288473e2f14fc0adce91bef8211d3a281ce26c41c2",
+    "start": 432212560,
+    "stop": 433031760
+   },
+   {
+    "digest": "58967c239b1cfd16361f7b885efe9ceb57b5e99cca31bc0ddec175e8bb051866",
+    "start": 478087760,
+    "stop": 478906960
+   },
+   {
+    "digest": "3a2ce5fbbb4b7bbbc101433b8fb21bf4c070913e0cceeae26c4ce247d55b5c71",
+    "start": 520686160,
+    "stop": 521505360
+   }
+  ],
+  "column": "v",
+  "digest": "7af2b2efc8310a19eef4e56a0fa312b71cf70a3c62f56a543cbbe71e9bf3bb26",
+  "group": "out",
+  "id": "9843_0.5.h5",
+  "key": "Real2_017",
+  "location": {
+   "byte": 392235600,
+   "length": 523306080,
+   "offsets": "fb3b7b8ae06095349ca938a08fa4b94dafb900188ac25c825af6e39ad559fe71",
+   "prefix": "3e93df9d2921583fd91bef270306fe2816fca9c0629b2c1d3358c159db344f1a",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00043-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "17a29fcb1e011b5f9dcdb4a1fe1ed8b585e5234b67590164ec487f75ad3cfcdb",
+  "sealed": "7562bf62d6da61e33519b064f3c2ae4f63d725174f806bd21cc8b152c8afc5b8",
+  "starts": [
+   0,
+   1220,
+   2620,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "085d43c8fcad33e45d20ad6382621278a2c0cb93e6f9b17121c39ed9d57b8dbe",
+    "start": 135334432,
+    "stop": 136153632
+   },
+   {
+    "digest": "3f7f54a9f4bd8ea8e76c3d8b37401ac992796cc1aa33acc320052af54bcd420f",
+    "start": 175311392,
+    "stop": 176130592
+   },
+   {
+    "digest": "9f51f9d3a6a59712ed365d42a7029a7ed872d1f80cd7b796d0c3edb7119f3b79",
+    "start": 213977632,
+    "stop": 214796832
+   },
+   {
+    "digest": "d7002f61ed02021a92980331da4ed657b25fbbf1e0b7e60b4a33ac4afddea2cd",
+    "start": 259197472,
+    "stop": 260016672
+   }
+  ],
+  "column": "v",
+  "digest": "f40fbeb5eb55bab66d06e9bf2d8d060e4ce957fba0656008e3deebaba0ef2953",
+  "group": "out",
+  "id": "9843_1.1.h5",
+  "key": "Real2_018",
+  "location": {
+   "byte": 130746912,
+   "length": 261654352,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "853fcf2e3184a246946b9863c2b7bbe5b3e5aca97b9e9c700b4de89cec4e6b70",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00048-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "f5cb118fa51c083177d3a84e6584c1a90e6849c123ed824c39f2f91afc994dad",
+  "sealed": "2f37b185a780648eafa6175151841be03f118ff9726a093a694d948d4de806c1",
+  "starts": [
+   140,
+   1360,
+   2540,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "9327b2e0a1470ac624fcfeb228a3346f185fe1b8d05984a7e656afc526731ea4",
+    "start": 131402256,
+    "stop": 132221456
+   },
+   {
+    "digest": "7239bb6f3f455086752e4a552993817835dd5d30722cfbebabce6ce64812fbd9",
+    "start": 172689936,
+    "stop": 173509136
+   },
+   {
+    "digest": "1548738dbbed4ece787898b128d1916ca5d02569391adaac86ca9ba071866cf8",
+    "start": 215288336,
+    "stop": 216107536
+   },
+   {
+    "digest": "6313c0d5f289d52be14391f6df0a7b66c06cd73e7a4a9e6eba2a95e32ac5b1bb",
+    "start": 259197456,
+    "stop": 260016656
+   }
+  ],
+  "column": "v",
+  "digest": "976d0c83473fe5109453cf390be71cc7b244c46eae0da751ea06eaa0441644db",
+  "group": "out",
+  "id": "9843_1.2.h5",
+  "key": "Real2_019",
+  "location": {
+   "byte": 130746896,
+   "length": 261654336,
+   "offsets": "70e222c521bd240d5329bd61af02a735117a620a7322876fde2b15a3d185b77a",
+   "prefix": "861e208ee253f00b68027f98216a572ccf0e57ffc40d95050569ffef6e0f1477",
+   "shape": [
+    3990,
+    64,
+    128
+   ],
+   "shapes": "91cf0c990f56aff3f52e5455d56112759281d492d1cebcf31b4d6b4c0a7735e2",
+   "shard": "controlled_cylinder/hf_dataset/real/data-00049-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "d319c8326bf420a5efbe12988574674bd51ec9f0579e054f0f7bc79f900f034d",
+  "sealed": "69bca692f1e0410e278d87579a77df2319ca699f36e03e4e559f79b46a4b8ca6",
+  "starts": [
+   20,
+   1280,
+   2580,
+   3920
+  ],
+  "task": "controlled_cylinder"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "eba89bbb5ca10faa3dc50d1485ebe02221e5af961bb6d08f89da201b4b328cfd",
+    "start": 286132792,
+    "stop": 287771192
+   },
+   {
+    "digest": "bc91e8897badebdf560f2ce0aed62fc315eaca6c8a94003de3afefb68d2e6af5",
+    "start": 331352632,
+    "stop": 332991032
+   },
+   {
+    "digest": "750f2e9dd95cd77b6a109f0e31e49657250ec8800d9d1fd0b266b7e313d4aac1",
+    "start": 381815352,
+    "stop": 383453752
+   },
+   {
+    "digest": "3be76617fe7a6599e8b2eff994ddaa427418b76b15f009bb58ae392807b52ab3",
+    "start": 423758392,
+    "stop": 425396792
+   }
+  ],
+  "column": "v",
+  "digest": "8375b4bf34eb4bb25bfc603b9a006c702b67dcd929a3cb090e5cc391cb904fd4",
+  "group": "out",
+  "id": "4091_20.8_0.8_1.h5",
+  "key": "Real3_000",
+  "location": {
+   "byte": 284822072,
+   "length": 854758240,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "54c4e3d56962d611c048ee0b6300544a442fd62bc7fa98b510bc7a6e323fe7b1",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "51d85e306e9f357b81302d3b089862c2a9a245e8c537ef7531b5d5cfcc004b3f",
+   "shard": "fsi/hf_dataset/real/data-00021-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "b6058a70b9a874ef73775ef2b7234e08258baf0f6b4159c82b283889e1618b88",
+  "sealed": "80968ca9a9e087ec63c1514b69345e902a43e72ac3703834a5f0a4603c4c5ff4",
+  "starts": [
+   20,
+   710,
+   1480,
+   2120
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "747878164dd7fa57ea6fbe0df6b8f13fdacd15065d2fe13b96fcb776c2464b2b",
+    "start": 284822072,
+    "stop": 286460472
+   },
+   {
+    "digest": "10719d4f4b4c5d55364c1be081dcfe1ff2137aedb2ea0ca11310831b3426daa2",
+    "start": 339216952,
+    "stop": 340855352
+   },
+   {
+    "digest": "dcf748c4209bc1c5b8b0dafa485782eb5a64c454a4bc522a10c0836a8e72227e",
+    "start": 379849272,
+    "stop": 381487672
+   },
+   {
+    "digest": "4ee5b649209cec814e99ce8c453856d5947f12005fe4419dd71576a0e2fab2ba",
+    "start": 423758392,
+    "stop": 425396792
+   }
+  ],
+  "column": "v",
+  "digest": "f95b700a0c7af0fb2e30aa47c6ef212392498a24d59b5189a8de3a60e5017a0a",
+  "group": "out",
+  "id": "4091_20.8_0.8_2.h5",
+  "key": "Real3_001",
+  "location": {
+   "byte": 284822072,
+   "length": 854758048,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "1dafca7895bba710c06cfef4822b417d82fc896299a33aa48bb2c6bc08c0b12b",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00022-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "59f28e5de5bf99fbb878449cca80fe71a04a2867e49b7dc8c3e056390414a0e0",
+  "sealed": "6ff5934791a2a1eb6f62a7f19461a1687ec877b3e4b8622e404789c77304407f",
+  "starts": [
+   0,
+   830,
+   1450,
+   2120
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "7b98c79f2a6690d5d043678069aa367c7a410585408c351058d972efb402d640",
+    "start": 285477432,
+    "stop": 287115832
+   },
+   {
+    "digest": "c036a34a975c0a565f017c7fbda6492a13ddd7f1f516971967cc187d2fa49476",
+    "start": 327420472,
+    "stop": 329058872
+   },
+   {
+    "digest": "5120fa7ac8ceb1d359ffcdd9ac73cea5d4ce9ab9c8c0a89f7b771f0c62ce2986",
+    "start": 377227832,
+    "stop": 378866232
+   },
+   {
+    "digest": "a445bbd7014d081b3997728414b318d936082ca4d12463daea2ef4f8159a70ea",
+    "start": 423103032,
+    "stop": 424741432
+   }
+  ],
+  "column": "v",
+  "digest": "453cf992755bb834cc11c100e416e9d9f9d919ee95818dba7cd8c0d1d1f92397",
+  "group": "out",
+  "id": "4091_20.8_0.8_3.h5",
+  "key": "Real3_002",
+  "location": {
+   "byte": 284822072,
+   "length": 854758048,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "51d91c9713339650a2fb9a6f9d7f9179b2f86b27501659e8b5fc66f8ec96cc0f",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00023-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "13844947befd4b3c0def0bf00206afcb55fcc110f1373966f06277bacca0a6be",
+  "sealed": "6f7c20c71afa1ebdfc106345607c9261cfaa9fa400784186f5f6edb43a84a636",
+  "starts": [
+   10,
+   650,
+   1410,
+   2110
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "c1607907e5c0e27031e0abe01f310b7911845a6d483f2077f61165a529881a32",
+    "start": 284822072,
+    "stop": 286460472
+   },
+   {
+    "digest": "21a18c8a6f21c8f98d6601345eaf27ad83ad3ad2d14b0ca845ad12fdbb2ad763",
+    "start": 332663352,
+    "stop": 334301752
+   },
+   {
+    "digest": "1edb8b89a18611fb266359a8f68eb02fa610e3e0879f0f58071ae1bd3d9e10a1",
+    "start": 370018872,
+    "stop": 371657272
+   },
+   {
+    "digest": "8af9c0421214f3d1eb37f88eab47b296a2818dbc1cf42797133dd1206cc96788",
+    "start": 423758392,
+    "stop": 425396792
+   }
+  ],
+  "column": "v",
+  "digest": "5ccf2046282f98b37ec89845469de23f43ee9f7b9b72532cbf48ad730dabab65",
+  "group": "out",
+  "id": "4636_18.2_0.8_1.h5",
+  "key": "Real3_003",
+  "location": {
+   "byte": 284822072,
+   "length": 854758048,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "71450eb21538e335c2b99fa85c2190b5ec44de45020f99548ab4035949712444",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00024-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "45c4552ae5ff4c45397cbb9f5ffbfb1c32355e59799e7070fa0367ff4eb0135f",
+  "sealed": "f790d0077cb4ac214ff3a985e8bb36184a07329ed92654f80d41223808287fce",
+  "starts": [
+   0,
+   730,
+   1300,
+   2120
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "b42880db3b009b6cc57ee6aba5ee1052b2d2cd5644e8360d15de03fa8f49b474",
+    "start": 286132784,
+    "stop": 287771184
+   },
+   {
+    "digest": "581749aee9ac8d3fdc99741f364b175161dccfa513fcc4ce44a7a35a6b58c830",
+    "start": 320211504,
+    "stop": 321849904
+   },
+   {
+    "digest": "4a35d45b3946efb9e81809f614d6ab21cc6507bf943aa49f92090c8b46509062",
+    "start": 377883184,
+    "stop": 379521584
+   },
+   {
+    "digest": "67bfea7348d241f2628c5eb54435564183cc8817b964ba2a96e17038b77b48ff",
+    "start": 421792304,
+    "stop": 423430704
+   }
+  ],
+  "column": "v",
+  "digest": "3ccbaf0ac98b612ef371cbbba448dc248ffb669d4ffbcc58436ce345a21562bb",
+  "group": "out",
+  "id": "4636_18.2_0.8_2.h5",
+  "key": "Real3_004",
+  "location": {
+   "byte": 284822064,
+   "length": 854758040,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "f6ebf275cab8df56b53132fa38b68a7f7161350b888585575f8a810677362a9d",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00025-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "ee1848dc7f195ba5dc35e439aac3316e069214b269479db1e1beb3961b9cf97c",
+  "sealed": "6271519b1467ab7ccd07e4f0ea77f683728698462840e7f250d8e430bbd5034e",
+  "starts": [
+   20,
+   540,
+   1420,
+   2090
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "a4180d33ae3ce1f41a236448c266d8285ca032c416fd5309639b7ea0e6b5a3d5",
+    "start": 288098848,
+    "stop": 289737248
+   },
+   {
+    "digest": "c815b101509911f363d82fa28b678d0b9958316e15f05e3a88da31cc3eb6be11",
+    "start": 334629408,
+    "stop": 336267808
+   },
+   {
+    "digest": "ed76cbaed154695f85e7e89a63cf4a38808b80a5b810d7268850c69d2543a8d6",
+    "start": 380504608,
+    "stop": 382143008
+   },
+   {
+    "digest": "ef609e1855748efe94a953e4d704acec5d2e2a7b3499f73b9f819eb185d94e65",
+    "start": 422447648,
+    "stop": 424086048
+   }
+  ],
+  "column": "v",
+  "digest": "be63a70a96d71f8e475e5a420fdb9fe9560ae4cf0a21593f8b46c332f04b8d66",
+  "group": "out",
+  "id": "4636_18.2_0.8_3.h5",
+  "key": "Real3_005",
+  "location": {
+   "byte": 284822048,
+   "length": 854758024,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "bb634cd1f48cf04b372f11476da735eaf65c0e096ddfb5e965f0f64a91cf10e3",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00026-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "33f42aba902852c3d9e19a14b76ed73197b0d1a2e5ad54ec8b6faf9431ee2e0e",
+  "sealed": "f7e98408b79bb3c5b8aec1dd6316eba84f117f1bf0afc5f4310d2a7bfb2ea900",
+  "starts": [
+   50,
+   760,
+   1460,
+   2100
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "a0c45366df54fa7039b5004643844019a0f55973310480d2743a2963c0e02f49",
+    "start": 285477392,
+    "stop": 287115792
+   },
+   {
+    "digest": "f312220e4854b0513646601b6e7f1bebd0f49718003e78f09bad33710081abba",
+    "start": 335284752,
+    "stop": 336923152
+   },
+   {
+    "digest": "f3693f9d71f44c1d877712d4b7fd8bf7836911e0e94d304ccb0d6b1eecf7a840",
+    "start": 379849232,
+    "stop": 381487632
+   },
+   {
+    "digest": "d862ef9c467fbac1b700f7cc69c5bf15bfa2704596e192da6900537bad28a7ae",
+    "start": 423758352,
+    "stop": 425396752
+   }
+  ],
+  "column": "v",
+  "digest": "972c37ea5478ed1c000749f6b784f5ec855f88ee973d86517357c8031b1dee01",
+  "group": "out",
+  "id": "5045_18.2_0.8_1.h5",
+  "key": "Real3_006",
+  "location": {
+   "byte": 284822032,
+   "length": 854757976,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "aeb4711346efba1a92a7edb2926f76712aeab5efd2238f078af37970bca41826",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00027-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "b0775fb28659d721d38577a3b56c18a6c18203fc758db50880554f802a839683",
+  "sealed": "27519574ed8cab77ca9783b26b85474d1fb64e11fd8683a5210595808d69f87a",
+  "starts": [
+   10,
+   770,
+   1450,
+   2120
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "ecfa49fed6a50b8068cd579a530dc5404cd300651e9d459eb8958936f9ecf86c",
+    "start": 284822072,
+    "stop": 286460472
+   },
+   {
+    "digest": "3cb1f639ec31f69d9dfd8e1f2b3a3baad60c76ce6cd42381de94e427f9634730",
+    "start": 326765112,
+    "stop": 328403512
+   },
+   {
+    "digest": "fa9e0cdb4acd07857bcae89dfd84c4857a5f87ea0a3ad63c3e0c156c92fc7ee2",
+    "start": 373295672,
+    "stop": 374934072
+   },
+   {
+    "digest": "b25a42c3309befcd3862b42fe7da6b63045d506f0224fc81b0eb553eee8ab659",
+    "start": 421792312,
+    "stop": 423430712
+   }
+  ],
+  "column": "v",
+  "digest": "06f6277c2b31107831be72dd82ed9d321e6de0e809f959ac5094ee82d450c150",
+  "group": "out",
+  "id": "5045_18.2_0.8_2.h5",
+  "key": "Real3_007",
+  "location": {
+   "byte": 284822072,
+   "length": 854758240,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "66dcba564f20396753f8470dd628ca77d7dcbc5c38a352dfc4721320b8708b3d",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "51d85e306e9f357b81302d3b089862c2a9a245e8c537ef7531b5d5cfcc004b3f",
+   "shard": "fsi/hf_dataset/real/data-00028-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "f98e53a3df8aad834f4fd3b8af9cf65de8c60fdebbc999ef7ecf4d1889d256a9",
+  "sealed": "ef84649a6c31af6f29b2957e1c07b512c4ddad429cfc3a663fe1b22ee05f8c18",
+  "starts": [
+   0,
+   640,
+   1350,
+   2090
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "af48d010d2a8e7c5e441491fc4e216eec55fdd25e0a5dba5e051fd63bf303130",
+    "start": 286132792,
+    "stop": 287771192
+   },
+   {
+    "digest": "ace6a60daeaf37ea47d23fb722e834d68c2e7a1d022557b2f9f8e36b7bf2b668",
+    "start": 329386552,
+    "stop": 331024952
+   },
+   {
+    "digest": "3c2b77c671a89d68b4350a68ae621ad26cf13aaf65ec417fe3e2c9e5e7e89edb",
+    "start": 377883192,
+    "stop": 379521592
+   },
+   {
+    "digest": "52ec5afb4a96b9a1d7c26ccbee0246fd8d235d829e65988af00621d0f11cb024",
+    "start": 423758392,
+    "stop": 425396792
+   }
+  ],
+  "column": "v",
+  "digest": "c0b595e009fd81d433f0fe676e3be2292a25bacad8db2659f87a74543bc7f880",
+  "group": "out",
+  "id": "5045_18.2_0.8_3.h5",
+  "key": "Real3_008",
+  "location": {
+   "byte": 284822072,
+   "length": 854758048,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "7937399a8d149ca2498f6aeac8c006c5b005cf0a1c5dde20b26b4dc52b224138",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00029-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "78db8ca4833c089fa7a9f9bec6751e88d43f89913639de23ad65f875f540de79",
+  "sealed": "e98b1b80238182d408876ad33a775976e571255f7521caafe606ed8c0e22d548",
+  "starts": [
+   20,
+   680,
+   1420,
+   2120
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "f1b625e78c88251a7cfaa6c12b2ac5afcaa3a85aed7458e438b45b1c5bf6e1fb",
+    "start": 284822048,
+    "stop": 286460448
+   },
+   {
+    "digest": "392454ddadfed975e9c752507b9436b14ef1d3e7d49133f36e280a56ee001977",
+    "start": 332663328,
+    "stop": 334301728
+   },
+   {
+    "digest": "096540063ba9fe88556ad1ea3fe23b5c24e9a6d8d9f072b3947f435a5ed7b24a",
+    "start": 381815328,
+    "stop": 383453728
+   },
+   {
+    "digest": "88ed4767ca332f31e9f05d8f99891a39afd89aebc67587e1e3f55b4aedc8ed41",
+    "start": 423103008,
+    "stop": 424741408
+   }
+  ],
+  "column": "v",
+  "digest": "0610ec61abb842a87fa718fb06e0af189167182d533ed0ca159c48effa8ec574",
+  "group": "out",
+  "id": "5318_18.2_0.8_1.h5",
+  "key": "Real3_009",
+  "location": {
+   "byte": 284822048,
+   "length": 854758024,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "3f426e8c603a659223d0f6756c8f0ba200437bdd5e6464b72b15c46296b53568",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00033-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "7c0a721d07fd5b71816e1f554dc6596315bcdfec5cfe59afb03ee16b26599e6c",
+  "sealed": "3c8d30c6a321f44dc9c1c06fc140e5113fa7eaff032de1f7983d8e0da395acf7",
+  "starts": [
+   0,
+   730,
+   1480,
+   2110
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "2143e1a8b9c800612decbb79c603f36b4daa69c3a4b20c65a6bbc1b42597bcd3",
+    "start": 286132752,
+    "stop": 287771152
+   },
+   {
+    "digest": "beec252eed047cae4ee180d290a031ca782f13476f39771e3c13541de42a8c89",
+    "start": 333318672,
+    "stop": 334957072
+   },
+   {
+    "digest": "47e87d8a80c6ea5dee3b13a04e6389129f1edd871807ca13fa1a0935987719a4",
+    "start": 381815312,
+    "stop": 383453712
+   },
+   {
+    "digest": "313902ecac5955bedde1557259b10495e80bc7add36140b6fbfaed41acf36f48",
+    "start": 423758352,
+    "stop": 425396752
+   }
+  ],
+  "column": "v",
+  "digest": "5f70d1f7eb7624e16102ca7d15c1e1d037b0598e24ee7faaebab8cb330c2ecdb",
+  "group": "out",
+  "id": "5318_18.2_0.8_2.h5",
+  "key": "Real3_010",
+  "location": {
+   "byte": 284822032,
+   "length": 854757976,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "26068c7fad454918cf00c7d8f7405500048b525bc28c3198fac8e2551e256be0",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "1288ed22aa2edad07179926dadcd74be373a0e152145fea858204914917de905",
+   "shard": "fsi/hf_dataset/real/data-00034-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "d0e5b648b269cde6f6cd088ef05e8c2ddbb52281a458b5be3c8c59e0d3baaadb",
+  "sealed": "c7cdb54c04d75168a3c32dc58fbbeafba767ff023733cbc5cc2cd1d0a38a69e7",
+  "starts": [
+   20,
+   740,
+   1480,
+   2120
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "becc976291bcf78f344a09ea8f4bf2e2878470451940d3a9fbcc67fea5d03087",
+    "start": 285477432,
+    "stop": 287115832
+   },
+   {
+    "digest": "3086b683ce9c6dcceddf1568f8e9d036a1dc050d8546396cffc5bf0a5a09b1a8",
+    "start": 335284792,
+    "stop": 336923192
+   },
+   {
+    "digest": "b966249f78477cad446f0eefe4c9b2bebc78d45221809cf5772a9806098c5499",
+    "start": 381159992,
+    "stop": 382798392
+   },
+   {
+    "digest": "bc404afe3f6daa05d8e185f23f0c5b7cbbf266ead8b80d8bf14ca8b84dcd897b",
+    "start": 422447672,
+    "stop": 424086072
+   }
+  ],
+  "column": "v",
+  "digest": "34ee73417c25c9c3f752df64ef37dfc32f00e1185efed91ba314d914e05d6488",
+  "group": "out",
+  "id": "5318_18.2_0.8_3.h5",
+  "key": "Real3_011",
+  "location": {
+   "byte": 284822072,
+   "length": 854758240,
+   "offsets": "ef0ad46dd62de5bdf89f4dc9b13a46663fb94020bad2510ab7c4594df297b2a6",
+   "prefix": "aeea9d8622646478b87c0c593eec3d6798da9f68304aca51186998dbb2cf60c0",
+   "shape": [
+    4346,
+    128,
+    128
+   ],
+   "shapes": "51d85e306e9f357b81302d3b089862c2a9a245e8c537ef7531b5d5cfcc004b3f",
+   "shard": "fsi/hf_dataset/real/data-00035-of-00051.arrow"
+  },
+  "n": 180,
+  "observed": "47f8a9a0e2af4eedeef66542d101066b2e339ec3e075180b6549cdf03444803f",
+  "sealed": "cb37216b93412484d2da7e0c34559a0c27cc20b2a32b0226b3b2a85c1210159c",
+  "starts": [
+   10,
+   770,
+   1470,
+   2100
+  ],
+  "task": "fsi"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "a5afc9d540dc5627824d00b3eef5a5b87a677da3ef7045dd88800795612f28cf",
+    "start": 538708528,
+    "stop": 541985328
+   },
+   {
+    "digest": "0edb96e2b454ca60efc2615075207822d36f4ad25cd398cf2256876fe19d79e5",
+    "start": 693373488,
+    "stop": 696650288
+   },
+   {
+    "digest": "45b66c225e774d41bbdb4044497a8d1704c26151f52ec086c29489b3ba5085da",
+    "start": 874252848,
+    "stop": 877529648
+   },
+   {
+    "digest": "e86b62dc9afaaa2d7bc214bdb5755f39cce238e1cd3dd55bf4cc7ce68fad52fc",
+    "start": 1034160688,
+    "stop": 1037437488
+   }
+  ],
+  "column": "v",
+  "digest": "61fda4d435c403d1da58755b11bd73f8505b2873d034efb35e7d6dbf4a304b05",
+  "group": "in",
+  "id": "10000_10.0.h5",
+  "key": "Real4_000",
+  "location": {
+   "byte": 522979888,
+   "length": 1046513504,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "e133a52b9e8a91fcf416a1a4e81e94d695b97c805e1f72abe4f91d506b51d5e8",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00001-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "c7fa829f5e1642c56f2d85d026c9999918d72473166d4b556c90f218f9b0ccc0",
+  "sealed": "0691b1d4910f602881ac1f47b3602f716bcc8950972dbaf9c678b5e6d2f49f3f",
+  "starts": [
+   120,
+   1300,
+   2680,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "3ec16a2bc40b92ab21c0ca7d294b1c7ff5e2346b06c7a99d8e883b0671c0ebe8",
+    "start": 525601312,
+    "stop": 528878112
+   },
+   {
+    "digest": "8aec7dbf1e8294d2833a8e262d2aee6765225066c3d2f4c6762807ed73143da2",
+    "start": 685509152,
+    "stop": 688785952
+   },
+   {
+    "digest": "9842d3dcd47da453d1208e4b857e51680bbbd198531fc556fb55d3bf98cfb5d9",
+    "start": 829688352,
+    "stop": 832965152
+   },
+   {
+    "digest": "829280a1e9b8275ef825059175f94da37713ed72eb30cf420227b8a23e37a82e",
+    "start": 1034160672,
+    "stop": 1037437472
+   }
+  ],
+  "column": "v",
+  "digest": "1df698026891992a6a7828fa4c205aaa3fdd77a9b8c8cbe53e762c4f5e33b69e",
+  "group": "in",
+  "id": "10781_10.0.h5",
+  "key": "Real4_001",
+  "location": {
+   "byte": 522979872,
+   "length": 1046513488,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "4de2985665b3b5232e73b66a17dba90375c5868ca1bf6100c2144a9d0718c00a",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00006-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "ab0bf1d25ab622ec093f0ac1f747b585bc2fc274ddd1d0a317d44533e5e6213d",
+  "sealed": "c075d81bfd92718e30cf54ab460c535da9d6853a5a6165e5bdd4347daa23f5e1",
+  "starts": [
+   20,
+   1240,
+   2340,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "86e650f14217eb12a02ac08b1002ea0555a060960a94f545d0fc170a374ccb7f",
+    "start": 522979872,
+    "stop": 526256672
+   },
+   {
+    "digest": "f05e8206b9a1f8e4c7ca181541e913ef985d043029797445531a6a9030e5655f",
+    "start": 693373472,
+    "stop": 696650272
+   },
+   {
+    "digest": "11155d5a71f1eff1b4d630dbc93304bd1081f60bb1548b691f0cab0e08bc5321",
+    "start": 863767072,
+    "stop": 867043872
+   },
+   {
+    "digest": "45d67b4897885ffd469e919801404914b98c6db6d1b0b25ff6a1f7beef9e1596",
+    "start": 1028917792,
+    "stop": 1032194592
+   }
+  ],
+  "column": "v",
+  "digest": "695c3fe88f1c84761c1f3ec3dfd4c498a4ee800b4e658591adf284b0d518635e",
+  "group": "out",
+  "id": "11562_0.0.h5",
+  "key": "Real4_002",
+  "location": {
+   "byte": 522979872,
+   "length": 1046513488,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "6ca93514b4b52490a9cbac0bd77c33a82388d00d9b7c98a1dd86fbc5ddf41d98",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00010-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "93b2bf0050295b069b3f45e3d3ce91cf7b8ee8c73c351eaa75b731a9214d706f",
+  "sealed": "750a6fc92051345895bc5a648b1e4cf718d95d09e3123b51d78d05fa42e31b0a",
+  "starts": [
+   0,
+   1300,
+   2600,
+   3860
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "060b709b6e0541113cb2fb7f71a673b43018a63ea1f410909c0ee84edaa869da",
+    "start": 528222744,
+    "stop": 531499544
+   },
+   {
+    "digest": "d51b89b8da58042a714ab46cbff8cee6c265886c42efdd9e55f9228fd38848c8",
+    "start": 703859224,
+    "stop": 707136024
+   },
+   {
+    "digest": "6d7a737e918a2ca76ae26e40a617d5f176a953aa09f38ab8839d104f05c5df43",
+    "start": 889981464,
+    "stop": 893258264
+   },
+   {
+    "digest": "0b2a4c42745beed89826904d6d1f17933a318c083d80e979d076c7c20b261cb6",
+    "start": 1034160664,
+    "stop": 1037437464
+   }
+  ],
+  "column": "v",
+  "digest": "92efd6a6fa33df082bd7948e1aa2f64cb51982e1f54950b9cff8d1d28be89abd",
+  "group": "in",
+  "id": "11562_10.0.h5",
+  "key": "Real4_003",
+  "location": {
+   "byte": 522979864,
+   "length": 1046513464,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "77e87040c640d21412c1cf224fa4b8351bec4dbf147446994667ce2f04fe3e4a",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "ea9e7e25c6bd077ec5e5e8eeef90707e0c95c48fa35b66810c9e23324ff25756",
+   "shard": "foil/hf_dataset/real/data-00011-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "4b27cf9849b3483712b3ba53713f916ea8b6f3222cbd088fd2339ee165125402",
+  "sealed": "bf513ace2c88dbf207d99f7941daa5075a3a7cb05ec922daef4119e8df1f6fb9",
+  "starts": [
+   40,
+   1380,
+   2800,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "a14055ccde9b935e799344f8f72bbf4d97b84ef0d934186b009e786946f62d9a",
+    "start": 522979864,
+    "stop": 526256664
+   },
+   {
+    "digest": "1ae34bf858a702825faa5f84b27a047cd5f1f8e2a7b1631da223a80292339ed3",
+    "start": 693373464,
+    "stop": 696650264
+   },
+   {
+    "digest": "a59d52b47246c7a7fbb1dcdbd74a5072f31f81c9692e781094bd33e0e613ea25",
+    "start": 879495704,
+    "stop": 882772504
+   },
+   {
+    "digest": "b266d330c89d4df14e1bdde56109efc72dae0ecd036c250f1990cebcad1abdfd",
+    "start": 1034160664,
+    "stop": 1037437464
+   }
+  ],
+  "column": "v",
+  "digest": "7f6a6dc9cd3ccab4473c7c6e3a824eafd69e1060fa67317c211997836a367f43",
+  "group": "out",
+  "id": "12343_0.0.h5",
+  "key": "Real4_004",
+  "location": {
+   "byte": 522979864,
+   "length": 1046513464,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "37e8e3b56daf54654d60d56ec3ffa61fa4a515abfa35cd94e81f605db72d4049",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "ea9e7e25c6bd077ec5e5e8eeef90707e0c95c48fa35b66810c9e23324ff25756",
+   "shard": "foil/hf_dataset/real/data-00015-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "c97629bd1222c3dc12b2865eb257a12d905661a048a81c791fb57424d63fa540",
+  "sealed": "c2175a093508312f113a1fb500af3c7dec996e5f20396ab23a3d6479504ecd5e",
+  "starts": [
+   0,
+   1300,
+   2720,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "ba27b231cf2384bb0a748012d0070f665689bbdcd5baa8ed33b576a9dd67d8a6",
+    "start": 522979896,
+    "stop": 526256696
+   },
+   {
+    "digest": "cfe44dadc362494cabc8380c5b48658f67aebd848f91f1a7e6bd112479c4b19b",
+    "start": 701237816,
+    "stop": 704514616
+   },
+   {
+    "digest": "fae539f4727b60f8272d31da8c64123141b6b384e06f5719921d9e01a27c5798",
+    "start": 869009976,
+    "stop": 872286776
+   },
+   {
+    "digest": "976af787c8c12a078c119e0e818b011db36b7f7f48b5601ae418b20a0be76579",
+    "start": 1034160696,
+    "stop": 1037437496
+   }
+  ],
+  "column": "v",
+  "digest": "562d9e7d5458021a37606b69fcaef11e6d57c69f1687da4acc7e5498aa9c3638",
+  "group": "in",
+  "id": "12343_10.0.h5",
+  "key": "Real4_005",
+  "location": {
+   "byte": 522979896,
+   "length": 1046513576,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "8785b6ed9bc843b6245ff457161d96a41ef8582b68d09d2252b4d950df858b15",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "545350e1653d184f4cb2e361c39107c8eb7b2a47526e7fe389c00c96a25f3eb3",
+   "shard": "foil/hf_dataset/real/data-00016-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "535d6594fd488c211759988abf6f5879ee9c022b846ed06cdaf258cc7b8c4982",
+  "sealed": "81a78ae0f4eb0f081231aefd447e45db589da69e9f928291f49e9933e79e8125",
+  "starts": [
+   0,
+   1360,
+   2640,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "efc13f1eac8c8a5c2c637a59f915c8849e336a032439d522d368e70d9070d296",
+    "start": 525601328,
+    "stop": 528878128
+   },
+   {
+    "digest": "b5e6c5f70a50e53e9e61fb10383c08b6ebe027c005f356b2534eaaf8425724ec",
+    "start": 669780528,
+    "stop": 673057328
+   },
+   {
+    "digest": "a73e5ca5125d5f2b7cb6825ccefcf12493a94ab2de4532f2e55b7d53fef43f00",
+    "start": 840174128,
+    "stop": 843450928
+   },
+   {
+    "digest": "9235e629ea866c7ad05316e6b23cd0f7899eb11b9f82a4a06bbfd3aed7d33816",
+    "start": 1028917808,
+    "stop": 1032194608
+   }
+  ],
+  "column": "v",
+  "digest": "4ea7141ed7127f40df7417cfa3f791f75aebb1fa0a69eac7988cdbb383f5dfc9",
+  "group": "out",
+  "id": "14687_20.0.h5",
+  "key": "Real4_006",
+  "location": {
+   "byte": 522979888,
+   "length": 1046513504,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "411e921d93231de1659107d1b263e1bae9b86d02d133cff1c6b3b595b9e6a57a",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00033-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "df2ada08ff81983942c8ef438e5a065863e2eded250da47646039b1196df7413",
+  "sealed": "c74871bbc4e249add9b9693db1356f601d28e0f6812ec13d5c6aee09d4014eab",
+  "starts": [
+   20,
+   1120,
+   2420,
+   3860
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "ff9a66909f6cfddd18cf9016790429c8f4e6c65885946bb595dd8cadbcd9d01b",
+    "start": 528222752,
+    "stop": 531499552
+   },
+   {
+    "digest": "b3880a4d2ae8d3c2dd8811951bec15f8c8b60aaf061c94857d6bcb1402c78a4d",
+    "start": 703859232,
+    "stop": 707136032
+   },
+   {
+    "digest": "b6822a2b45827726cc077d469c057c137029b3303d9ba12528f33f810cb99348",
+    "start": 900467232,
+    "stop": 903744032
+   },
+   {
+    "digest": "20731f43d47cc30657f5ce117c7b2418a8f9cdb4fa43db74f905676be54f295c",
+    "start": 1028917792,
+    "stop": 1032194592
+   }
+  ],
+  "column": "v",
+  "digest": "78422be7c9e99836dee8497edb76092aac9ee614115cab773ba0c1201cf2cc9f",
+  "group": "out",
+  "id": "15468_0.0.h5",
+  "key": "Real4_007",
+  "location": {
+   "byte": 522979872,
+   "length": 1046513488,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "608d3f433ef9eb52931fe366fc79b28143f31c0aa81cc1e9d1f6e473e34a23d5",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00034-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "46cbae1bfbc64ad301a55d240384d61a91577219a7a3bbce26ae01a078b5b545",
+  "sealed": "314bfe231ce3ca42e2f3f8edc80e2fd31e41f1406433726aa679bd3258234a59",
+  "starts": [
+   40,
+   1380,
+   2880,
+   3860
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "63637911fdb9c1a57c9a47986eab564eaf41f737d3114e30f0cc0b8bab4866b5",
+    "start": 522979896,
+    "stop": 526256696
+   },
+   {
+    "digest": "a7225b64bc7b9c1f46875dc065807f2355b129b3004eedc1e49007f83863bd1b",
+    "start": 698616376,
+    "stop": 701893176
+   },
+   {
+    "digest": "d0567132b2ce00d8018b6129291931aa25987713f616acebf8babf9bf38413b2",
+    "start": 876874296,
+    "stop": 880151096
+   },
+   {
+    "digest": "b082c7c49d5c700329e32975f4733a211b0a9328d5cc0dd223b3f331198cbad2",
+    "start": 1034160696,
+    "stop": 1037437496
+   }
+  ],
+  "column": "v",
+  "digest": "4f45ebd6e3537449b323e9e5f8b0cca4613d289a14464f1550f8bdc78b8854b6",
+  "group": "in",
+  "id": "16250_10.0.h5",
+  "key": "Real4_008",
+  "location": {
+   "byte": 522979896,
+   "length": 1046513576,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "e49ff59b3c752e4a3b0ae6b931806dd6f3ad9db62a0fb99bb23e28c44ee85c59",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "545350e1653d184f4cb2e361c39107c8eb7b2a47526e7fe389c00c96a25f3eb3",
+   "shard": "foil/hf_dataset/real/data-00040-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "300ccbef834c68a6b0accda07ad394eaf96784c665aeeeb733100c3461d6924c",
+  "sealed": "5257ad3ee74580e8277c5c661b540582afab71489ab09fbcc85ba1ddf4875f67",
+  "starts": [
+   0,
+   1340,
+   2700,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "2abc4bc102b592e667055b7dcb6a7a5d240a289c26c845c7fcd2fe7ac5b9c2cd",
+    "start": 522979888,
+    "stop": 526256688
+   },
+   {
+    "digest": "4a7cd97efb0a5d171626c610ccad730a4954fb90741dc34e4109daaf3346048a",
+    "start": 682887728,
+    "stop": 686164528
+   },
+   {
+    "digest": "66a6236ba75ccc7b0d96b5108d3adc7222b23449ec7a06bf229397e60eb29b41",
+    "start": 863767088,
+    "stop": 867043888
+   },
+   {
+    "digest": "f7762c892703415e17a3ef16c94a895564399e4960f90819a50a59a3de57876a",
+    "start": 1034160688,
+    "stop": 1037437488
+   }
+  ],
+  "column": "v",
+  "digest": "9d907f590969b1cf564465af2af26474764c3960b918ad305acfdb1758b4e374",
+  "group": "in",
+  "id": "17031_10.0.h5",
+  "key": "Real4_009",
+  "location": {
+   "byte": 522979888,
+   "length": 1046513504,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "6bdcbf7795a835171cdbcb6b8f7969eddc9461ae18ef32981082b751515483d7",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00045-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "10ecd603865dc7a6c85e509fb4b08753c0aabca170a164bdc773d5515e21f302",
+  "sealed": "17d2565fa5dd1c1083b5d718e8a09316aabd675c36a25445a7b77ed7ad992d66",
+  "starts": [
+   0,
+   1220,
+   2600,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "eda3e2e9b79c5e3107d3b7ad17b96398e3d345c0b1c49d3e53d759f3d7b4986b",
+    "start": 522979864,
+    "stop": 526256664
+   },
+   {
+    "digest": "d2214612eb159832c15a4a837a2cf2596b91f561399506e877344647f36638df",
+    "start": 677644824,
+    "stop": 680921624
+   },
+   {
+    "digest": "c249df95e949afc197613534a42a443f15d6d897d646d065c924fd662eff5115",
+    "start": 848038424,
+    "stop": 851315224
+   },
+   {
+    "digest": "4958c30d967854ad0da65b17b674bec0b61caaa517368259704a45dd1e2607ab",
+    "start": 1034160664,
+    "stop": 1037437464
+   }
+  ],
+  "column": "v",
+  "digest": "121f2d28169ebf4090d42decff46afff65433862af565593a91bc9c45d146cd5",
+  "group": "out",
+  "id": "17812_15.0.h5",
+  "key": "Real4_010",
+  "location": {
+   "byte": 522979864,
+   "length": 1046513464,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "f05c368d62c3e900afe09edd62a2887589d579073dfec6d7b4708a49fcbe1721",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "ea9e7e25c6bd077ec5e5e8eeef90707e0c95c48fa35b66810c9e23324ff25756",
+   "shard": "foil/hf_dataset/real/data-00051-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "8a0b1ea9503a6c4e8f14a1169eb031a63d2367725ed569a41a9141a5fe6dd330",
+  "sealed": "7b3ccc9ca67e12c4d35954852b2191f67eaf6bd763e0465913d0b08d81182a01",
+  "starts": [
+   0,
+   1180,
+   2480,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "d9322d6e97eb799b75da835c791884686fa537afc895aedd2eea328dd28aaa18",
+    "start": 522979864,
+    "stop": 526256664
+   },
+   {
+    "digest": "89f60e38c34e8709decae9fed952c3aa5053a115e4b47fbb134cea8fe1a952e6",
+    "start": 711723544,
+    "stop": 715000344
+   },
+   {
+    "digest": "5a0d74aa9541681a993dc8f8e929fe539ebc716ff316a545c048bfb0b7ffc8b6",
+    "start": 889981464,
+    "stop": 893258264
+   },
+   {
+    "digest": "0c053361ab04f736721845da4e808c599f2b25749d76213aae89464a1e29858c",
+    "start": 1034160664,
+    "stop": 1037437464
+   }
+  ],
+  "column": "v",
+  "digest": "8ae20fa99badad18d32bde0e7d00659e69dee8b47597da4ee7c393281c591c34",
+  "group": "out",
+  "id": "3750_0.0.h5",
+  "key": "Real4_011",
+  "location": {
+   "byte": 522979864,
+   "length": 1046513464,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "acd20ad35620b973acc96f09f5be5aeab9064046663ebb7a07925ad2c396b021",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "ea9e7e25c6bd077ec5e5e8eeef90707e0c95c48fa35b66810c9e23324ff25756",
+   "shard": "foil/hf_dataset/real/data-00059-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "f8f448fbe3a735a6ddd9e9768a15428cd4fcfa89842a5ebadfdcf63408796e57",
+  "sealed": "0b8dd33ce25d3533bc9b84f193e18009c8868e1b2870b69381dbe7018a80fca1",
+  "starts": [
+   0,
+   1440,
+   2800,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "6be7af37f9e2006e95444a4e911a575f7038b536885be77595bb31066c74fd4f",
+    "start": 522979896,
+    "stop": 526256696
+   },
+   {
+    "digest": "e77964a4d537e928ea9d385eb7747404f496366406e34fed6e9f0d30834e4c6a",
+    "start": 675023416,
+    "stop": 678300216
+   },
+   {
+    "digest": "f48b35334e29d0a16e54a3e3d1ef445994e6241a1bbda36cf35ec40f7f242e3f",
+    "start": 861145656,
+    "stop": 864422456
+   },
+   {
+    "digest": "febc050c7fa79db2939211c403fd564ecd8bf2b5b51a2154e8149c5e711af354",
+    "start": 1028917816,
+    "stop": 1032194616
+   }
+  ],
+  "column": "v",
+  "digest": "210c3baf31e00de1487f089a13a7364957667a578a0c9c528a7cdea88afae9a3",
+  "group": "in",
+  "id": "3750_10.0.h5",
+  "key": "Real4_012",
+  "location": {
+   "byte": 522979896,
+   "length": 1046513576,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "948aa26ccbf17ecde76978cf0aed9e0d8dc79a08faf1da5a006f82023c81cd90",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "545350e1653d184f4cb2e361c39107c8eb7b2a47526e7fe389c00c96a25f3eb3",
+   "shard": "foil/hf_dataset/real/data-00060-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "a418f7446dba12ab5a7d63646dfa7caed8dbda69a3a6acad1424049d00ec9cef",
+  "sealed": "9f9e80aa6a529398e38f90aa4ea8075a0a2d7c2760dddec389aa6f7d9ddd3f7b",
+  "starts": [
+   0,
+   1160,
+   2580,
+   3860
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "081a548a14662693fc9ecfe34eda426c026844d24307610f0c2f4c64191b1649",
+    "start": 522979888,
+    "stop": 526256688
+   },
+   {
+    "digest": "81eb05b460a7047ca5d9853032c2524193fe6e49372c09cb4e82d9888f83ac54",
+    "start": 735316528,
+    "stop": 738593328
+   },
+   {
+    "digest": "d047587c052eb75b90b61f573f428471353107a68f437d76badaf46169180d11",
+    "start": 897845808,
+    "stop": 901122608
+   },
+   {
+    "digest": "232ecf593e7b1e53bc92f0d88739ed0b0079daa8457bb3539c8b1b069435e8e3",
+    "start": 1034160688,
+    "stop": 1037437488
+   }
+  ],
+  "column": "v",
+  "digest": "7459a3238f707d14fe6e4f566ee08dcca7905f1bb5c20e96ba7aea3896d93c38",
+  "group": "out",
+  "id": "5312_0.0.h5",
+  "key": "Real4_013",
+  "location": {
+   "byte": 522979888,
+   "length": 1046513504,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "60cc053a76ca2aa5aefa16f098c0afc3043a6d22bf162a9b0e844a5bcf310b7c",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00069-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "b9e3dbfc19beefffe983bc2f4d1211cb39db7e71c5a8ec63da9175765451f07e",
+  "sealed": "821c9315f59bb874b01ca2ac62f4c221bbba2f072ecf3e4408a4abbcac00e952",
+  "starts": [
+   0,
+   1620,
+   2860,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "5f9c990e4af259ddae93da1c927a18a69a7dc9a11ac129d6de7a57a6affc6427",
+    "start": 522979880,
+    "stop": 526256680
+   },
+   {
+    "digest": "cc2034661744742ff82f651f4c6bd470f2d21f3ef8ebc77c0029fcd0463a921d",
+    "start": 735316520,
+    "stop": 738593320
+   },
+   {
+    "digest": "58fa37b5dcb6af9e102e2a144e3877a4c4dc567a11c214eef09098a4a57cb007",
+    "start": 884738600,
+    "stop": 888015400
+   },
+   {
+    "digest": "0f2b353603c0715d103df407f6e92b83c33538e3d483f866af0ccca7954d7605",
+    "start": 1034160680,
+    "stop": 1037437480
+   }
+  ],
+  "column": "v",
+  "digest": "17d7139a08cb6e3f716e3c78706fa09007ed53e8117e1f0985ee1cab7edd6ad3",
+  "group": "in",
+  "id": "5312_10.0.h5",
+  "key": "Real4_014",
+  "location": {
+   "byte": 522979880,
+   "length": 1046513496,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "70a297b137e4b2f77a61711300d2ad725dfad991e6c3556aa67ec30d3944e733",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00070-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "0830a471c99bc8ceb7851cd415478fbb0e6b3b3ee7c3f4f3797df9a45e57ba18",
+  "sealed": "d3dd114313b6f8e428629ff2dc896d84af61cff09347377870b4fba72f03a90d",
+  "starts": [
+   0,
+   1620,
+   2760,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "f2d0cddd880f06242903e97d2eb1f6cf1ea03477820eb380a728b8904b2a8e84",
+    "start": 525601336,
+    "stop": 528878136
+   },
+   {
+    "digest": "48d8ff200b7efc7b7dab8d3f8dde8609dce1e87ffe3fc3de57d26459dba47b4f",
+    "start": 682887736,
+    "stop": 686164536
+   },
+   {
+    "digest": "099a7ad60158ec57f6f34e379214dfba96475e046eff57362dca8565a6f33891",
+    "start": 858524216,
+    "stop": 861801016
+   },
+   {
+    "digest": "7832233a67f8bca81eeeda2b79541c45d068eac11bd08999b3db87b6db3219de",
+    "start": 1028917816,
+    "stop": 1032194616
+   }
+  ],
+  "column": "v",
+  "digest": "17f50c9d9027070a4a29818eb7f33ec61ff33841a24d62907a9aa618074da9e5",
+  "group": "out",
+  "id": "5312_20.0.h5",
+  "key": "Real4_015",
+  "location": {
+   "byte": 522979896,
+   "length": 1046513576,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "448bba65e849e007bbf7cc9592f5b688266a4fc9e29b762b309c6085e0abb88b",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "545350e1653d184f4cb2e361c39107c8eb7b2a47526e7fe389c00c96a25f3eb3",
+   "shard": "foil/hf_dataset/real/data-00072-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "dc60ae57b645fbe5d4a8361004a5f279d8ed85b41f8d9eab44c7f1f9c32cb4f2",
+  "sealed": "0f285731ed8420d3464ba471c9abe749309bf7d5f98d1633d7a9f2a973b988da",
+  "starts": [
+   20,
+   1220,
+   2560,
+   3860
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "3c1321561d203bb6671f3414d604d238b81160bce1a7171816da1271321a4c3f",
+    "start": 525601304,
+    "stop": 528878104
+   },
+   {
+    "digest": "ff760c2fadfdfd2e2a55e239540e4ec7cc001e62975089262b96e7d96909fb88",
+    "start": 693373464,
+    "stop": 696650264
+   },
+   {
+    "digest": "40e6dccc8bac42ad227617a4cd76a91e1e11254fa8153f028e91eb65aa98f11a",
+    "start": 863767064,
+    "stop": 867043864
+   },
+   {
+    "digest": "562678ad9f83afe9765a790bdaa168905ade2fea084fe558823ebf7709b7cfd3",
+    "start": 1034160664,
+    "stop": 1037437464
+   }
+  ],
+  "column": "v",
+  "digest": "151104f848ea9db6e61b90c7df5dd53bc5fed2928308d887f2709ba63ea738f9",
+  "group": "in",
+  "id": "6093_10.0.h5",
+  "key": "Real4_016",
+  "location": {
+   "byte": 522979864,
+   "length": 1046513464,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "eb957db3555c708c84e6af0d45a6bc92a91bfd9893680349e3be908d664f9ece",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "ea9e7e25c6bd077ec5e5e8eeef90707e0c95c48fa35b66810c9e23324ff25756",
+   "shard": "foil/hf_dataset/real/data-00075-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "b7c029fb0b4eee8bbd19999e06533e8bed83c6adbcea68f9a8cfaff55c0490b9",
+  "sealed": "cef7542c4d19e52163e3eba03f26bb49294254d779df53aa38c0dfeee13b5b3a",
+  "starts": [
+   20,
+   1300,
+   2600,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "e172c189dd9f93b0ec248346c1a15f0e19e15480bf2bfedf89ed7d0d008c7925",
+    "start": 522979896,
+    "stop": 526256696
+   },
+   {
+    "digest": "622c80cb6cfeb31af6fb6163785137881ad041fd3b88c7a640349387eec27c59",
+    "start": 706480696,
+    "stop": 709757496
+   },
+   {
+    "digest": "eaca498263346624f6d9f21319fcd5bfc913f5462c1fe5962864329caaf03e4d",
+    "start": 858524216,
+    "stop": 861801016
+   },
+   {
+    "digest": "5d3dcbfc11f65241ed5350a6eec878914859ff3bcc4a816261f608f77b02396f",
+    "start": 1034160696,
+    "stop": 1037437496
+   }
+  ],
+  "column": "v",
+  "digest": "2f02a038dd92bd226bb64f6cc5ff07718cbb75738ea2cab8d5df3022f58d8b2b",
+  "group": "in",
+  "id": "7656_10.0.h5",
+  "key": "Real4_017",
+  "location": {
+   "byte": 522979896,
+   "length": 1046513576,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "111ef8fcea3bc57fc84a0cacf783828734846f22724bb151d9d7333b323edbf6",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "545350e1653d184f4cb2e361c39107c8eb7b2a47526e7fe389c00c96a25f3eb3",
+   "shard": "foil/hf_dataset/real/data-00084-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "aea786cdbb665379bd80719e07005d36be1a8f4668a64d72a3b8391ef40c2c08",
+  "sealed": "0db9e345eec0ef1163ede6696eb4eec73b75851dd6f8a0044b416153d6fc4a38",
+  "starts": [
+   0,
+   1400,
+   2560,
+   3900
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "6ed1e90a613a836bfb7489642427b37b3b0a907d8f6ba2632e2efa496a121005",
+    "start": 522979888,
+    "stop": 526256688
+   },
+   {
+    "digest": "988a93e31d332426f3976576d21be8bde739097f3119b9aea256ae6d53962035",
+    "start": 698616368,
+    "stop": 701893168
+   },
+   {
+    "digest": "afdfe60cb95ad0e08a21a842fc39347b3dc9193336e965696af985d302cd4cc2",
+    "start": 876874288,
+    "stop": 880151088
+   },
+   {
+    "digest": "4c6216f75ef429a36b3371f964e8eb25dea1b49e4cd50a32fc19703458492e9c",
+    "start": 1031539248,
+    "stop": 1034816048
+   }
+  ],
+  "column": "v",
+  "digest": "d37a89b0a0c21975c98aeec8ba3105b47f95b232a56e4ab9a4077a45c9b7883c",
+  "group": "out",
+  "id": "9218_0.0.h5",
+  "key": "Real4_018",
+  "location": {
+   "byte": 522979888,
+   "length": 1046513504,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "a7f872292f522e79695999e5f306f3232e4194385cbcae096dc14a42b59b3460",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00093-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "715459b66b0b1f6e72b6c17a3eea1003b43c3ea34da15ebad1573e87dea932dd",
+  "sealed": "afb61c83959b52bc1c9878231a03865fa0b92a4f9b075efce5c359f7fe9c3050",
+  "starts": [
+   0,
+   1340,
+   2700,
+   3880
+  ],
+  "task": "foil"
+ },
+ {
+  "bounds": [
+   {
+    "digest": "ed1a6661829bfd11257e5fb77830a31acff6f5981393090767f0303d260411db",
+    "start": 522979856,
+    "stop": 526256656
+   },
+   {
+    "digest": "fb8b642cca26512f5c072867a3271d5530bd27c557a2e0c738b1efdb4822e681",
+    "start": 667159056,
+    "stop": 670435856
+   },
+   {
+    "digest": "01437daff33dc9b1855c78bb27d883fb45534015d69311700f26b30f68b7e9f2",
+    "start": 876874256,
+    "stop": 880151056
+   },
+   {
+    "digest": "1cdb5d93aaa32fadf332110a1d69e52890171059b743a74533904cf97fe86a78",
+    "start": 1026296336,
+    "stop": 1029573136
+   }
+  ],
+  "column": "v",
+  "digest": "7cee7439259eb12108880f011e170127e38fe555629370023e92886b698d529c",
+  "group": "out",
+  "id": "9218_20.0.h5",
+  "key": "Real4_019",
+  "location": {
+   "byte": 522979856,
+   "length": 1046513472,
+   "offsets": "618ffdfdd6bb6ddaea3a637433105510d9e7a1387b3f8cb3f25afa74eb897e84",
+   "prefix": "b0ca44139b03b5a5122efe82bf94d9235e826c86f9276078f762d64fd9c6954c",
+   "shape": [
+    3990,
+    128,
+    256
+   ],
+   "shapes": "36e85d73de7e445e6b541ca8e3d7835d5cc0672b1f18957d4318e30392acdc05",
+   "shard": "foil/hf_dataset/real/data-00096-of-00098.arrow"
+  },
+  "n": 180,
+  "observed": "442b757aa5bf4119d2b02aef9874f80ea9edf70f8ff517cbe16f30c175774550",
+  "sealed": "f0f63dd787cc4e31e5d4f969759b9c0ccada834a35e855121a168d1604852d1b",
+  "starts": [
+   0,
+   1100,
+   2700,
+   3840
+  ],
+  "task": "foil"
+ }
+]
