@@ -1,6 +1,6 @@
 """Two decisions, two four-site stencils each. Shared signed coordinates.
 
-First choose the time aperture (sites at t=-1) or spatial normal.
+First choose the time aperture (revisit sites measured at t=-1) or spatial normal.
 Then observe the first four reports before choosing between the
 other missing time stencil and the tangential extension.
 """
