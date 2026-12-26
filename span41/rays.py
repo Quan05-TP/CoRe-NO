@@ -77,8 +77,8 @@ def initialize(device="cuda",n=4096,degree=1,centers=(4.,16.,-8.,-20.),
     return q,Q,bank,keys,ridge
 
 
-def projected(y,h,q,Q,ridge,grad):
-    z=atom(h,q,grad)
+def projected(y,h,q,Q,ridge,grad,signal=atom):
+    z=signal(h,q,grad)
     v,t=z if grad else (z,None)
     g=normalize(v,Q)
     proj=(g*y[:,None]).sum(-1)
@@ -87,7 +87,7 @@ def projected(y,h,q,Q,ridge,grad):
     return product,a,t,g
 
 
-def refine(y,h0,q,Q,ridge,steps=6):
+def refine(y,h0,q,Q,ridge,steps=6,signal=atom):
     h=h0
     first=None
     lo=h[...,2:3].round().sub(.51)
@@ -95,7 +95,7 @@ def refine(y,h0,q,Q,ridge,steps=6):
     unit=q.new_tensor([.068,.068,.26,.007])
     eye=torch.eye(5,dtype=q.dtype,device=q.device)
     for j in range(steps):
-        score,a,t,g=projected(y,h,q,Q,ridge,True)
+        score,a,t,g=projected(y,h,q,Q,ridge,True,signal)
         if first is None:first=score
         dz=normalize(t.flatten(1,2),Q).reshape_as(t)
         jac=torch.cat([dz*(a[...,None,None]*unit[:,None]),g[...,None,:]],-2)
@@ -113,14 +113,15 @@ def refine(y,h0,q,Q,ridge,steps=6):
         uv.div_(uv.norm(dim=-1,keepdim=True).clamp_min(1.000001))
         u[...,2:3]=torch.maximum(lo,torch.minimum(hi,u[...,2:3]))
         u[...,3].clamp_(.00043,.15)
-        cur=projected(y,u,q,Q,ridge,False)[0]
+        cur=projected(y,u,q,Q,ridge,False,signal)[0]
         h=torch.where(((info==0)&(cur>=score))[...,None],u,h)
-    s,a,_,g=projected(y,h,q,Q,ridge,False)
+    s,a,_,g=projected(y,h,q,Q,ridge,False,signal)
     return h,s,a,s if first is None else first,g
 
 
 def trace(x,cache,keep=4,steps=6,positive=True):
-    q,Q,bank,index,ridge=cache
+    q,Q,bank,index,ridge=cache[:5]
+    signal=cache[5] if len(cache)>5 else atom
     x=x.double()
     detrend=normalize(x-x[:,:1],Q)
     scale=risk.rms(detrend)
@@ -129,8 +130,8 @@ def trace(x,cache,keep=4,steps=6,positive=True):
     idx=(similarity if positive else similarity.abs()).topk(keep,-1).indices
     i=torch.arange(len(bank),device=x.device)
     start=bank[i[None,:,None],idx].flatten(1,2)
-    h,s,a,init,g=refine(y,start,q[:75],Q,ridge,steps)
-    v=atom(h,q[75:])
+    h,s,a,init,g=refine(y,start,q[:75],Q,ridge,steps,signal)
+    v=signal(h,q[75:])
     p=(v[...,:16]-v[...,16:])*a[...,None]
     return p*scale[:,None],h,s/75.,a,init/75.,g,scale
 
@@ -147,7 +148,7 @@ def fitted(x,cache,keep=7,steps=9,positive=True):
     # No metadata enters the projection or restraint. A quadratic
     # trend may obscure tiny pulses. Use presence of temporal energy
     # as a separate diagnostic, not as part of the shape optimizer.
-    q,Q,bank,index,ridge=cache
+    q,Q,bank,index,ridge=cache[:5]
     p,h,s,a,init,g,scale=trace(x,cache,keep,steps,positive)
     eg=(a>0) if positive else (s>0)
     score=s*eg

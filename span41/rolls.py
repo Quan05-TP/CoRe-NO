@@ -9,7 +9,11 @@ import math
 import numpy as np
 from numpy.polynomial import chebyshev as C
 import torch
-from threadpoolctl import threadpool_limits
+try:
+    from threadpoolctl import threadpool_limits
+except ImportError:
+    # Workers launch with OMP/MKL/OPENBLAS_NUM_THREADS=1.
+    from contextlib import nullcontext as threadpool_limits
 from pulse38 import boussinesq as B
 from inverse29.generators import grid
 from escape30 import curriculum
