@@ -53,7 +53,7 @@ def summary(rows,models,metric="risk"):
         for key in models:
             x=vector(key)
             control=(key[0],"base")
-            if control not in models:control=models[0]
+            if control==key or control not in models:control=models[0]
             print(*key,*[f"{k:.5f}" for k in x.mean(0)],(x<vector(control)).sum(0).tolist(),flush=True)
 
 
