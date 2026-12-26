@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 from . import layout as L,measure as M,protocol as A,receipt as R
 
-CODE="__awaiting_prediction_package__"
-MASK="__awaiting_exterior_release__"
+CODE="496096568fbc5fcddb23caf0f08e842412df971e6643f885d19a98fce6e28f14"
+MASK="75d18e2f4260f53ee422fa44503e4fbb1dd4d49063611b0a7a0a0d55a235f1a2"
 INPUT=("commit.json","truth.npy","labels.npy","order.npy")+tuple(k+".npy"for k in A.LOCAL)
 OUTPUT=("trained","static","cal","basis","freq","perturb","rule","source")
 PROJECTIONS=("OrderDense.Native","OrderDense.Combined","OrderDense.Pedestal",
