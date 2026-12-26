@@ -1,4 +1,4 @@
-"""Two shared training limits for policies and fixed readers on 124416 cases."""
+"""Two shared training limits for policies and fixed readers on one common source bank."""
 from hashlib import sha256
 import time
 import numpy as np

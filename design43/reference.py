@@ -58,7 +58,7 @@ class Fixed(nn.Module):
         super().__init__()
         self.kind=kind
         self.enc=A.Encode()
-        self.reader,_=pilot.create(kind,bank(train))
+        self.reader,_=pilot.create(kind,None if train is None else bank(train))
         self.register_buffer("core",torch.as_tensor(guard.D.I.CORE.copy(),dtype=torch.long))
 
     def forward(self,a):

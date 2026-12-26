@@ -2,7 +2,14 @@
 from dataclasses import dataclass
 import numpy as np
 import torch
-from threadpoolctl import threadpool_limits
+try:
+    from threadpoolctl import threadpool_limits
+except ImportError:
+    class threadpool_limits:
+        @classmethod
+        def wrap(cls,limits):
+            # Runtime worker environment forces single-threaded BLAS.
+            return lambda fn:fn
 from . import laboratory as L
 
 
