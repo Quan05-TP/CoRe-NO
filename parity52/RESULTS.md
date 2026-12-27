@@ -76,6 +76,18 @@ against Fourier and 5.01% against Conv. These numbers only apply to this
 learning setup. Each reader gets the same measurements. Published
 full-field benchmarks have different training regimes and targets.
 
+To browse all 21 H50 and H52 panels with a **fixed** reference, run
+`python -B -m parity52.review comparison.html` from the repository root
+and open the resulting self-contained page locally. The Chinese reader
+uses the released CSV files. The top selector also covers H51 and the
+forecast tasks. The fixed-reference selector always compares H50 and H52
+at zero delay. Lift beats Trace, TraceJ0, FullAKR, DeltaAKR and Conv in
+21/21 mean comparisons at both clocks. Against DeepONet and Fourier the
+counts are 21/21 at equal time and 20/21 at equal steps. Eight conditions
+have one physical unit. The remaining 13 pass both clocks against each
+of these seven fixed procedures. The panels share sources and do not
+represent 21 independent systems.
+
 ## Distance, time and recoverability
 
 Increasing grid spacing simultaneously increases the hole's physical

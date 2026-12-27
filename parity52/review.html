@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外部观测重建 · H50 至 H52 对照表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#142f41;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1220px;margin:auto;padding:30px 22px}h1{margin:7px 0;font-size:clamp(22px,3vw,32px);line-height:1.4}p{margin:8px 0 16px;color:#415769}small{color:#536c7c}header>small{letter-spacing:1px;font-weight:700;color:#006d68}.box{border:1px solid #dce4ec;border-radius:14px;background:white;margin:17px 0;padding:18px}#selectors,.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#selectors{grid-template-columns:1.35fr 1fr 1fr 1.55fr}select{font:inherit;color:#12334a;width:100%;min-width:0;padding:7px;border:1px solid #b6c5d1;background:#fff;border-radius:6px;margin-top:4px}b{font-weight:650}.tiles{padding-top:14px;border-top:1px solid #dee7eb}.tiles b{display:block;font-size:26px}.good{color:#076a57}.bad{color:#a04520}.focus{font-weight:700}table{border-collapse:collapse;white-space:nowrap;font-size:14px;width:100%}td,th{text-align:right;padding:10px 8px;border-bottom:1px solid #e1e8ea}th{font-weight:600;color:#254760;background:#eff4f8}td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1;background:#fff}th:first-child{background:#eff4f8}tbody tr:hover td{background:#f2faf9}td small{display:block;font-size:12px}.wrap{overflow:auto}h2{font-size:18px;margin:0 0 10px}.tips{padding-left:19px}li{margin-bottom:8px}a{color:#125982}#why{color:#455c6b;margin:11px 0 15px}.wrap:focus{outline:2px solid teal}details{margin:10px 0}summary{cursor:pointer;font-weight:600}@media(max-width:860px){#selectors,.tiles{grid-template-columns:1fr 1fr}main{padding:16px 9px}.box{padding:13px}td,th{padding:9px 6px;font-size:13px}.tiles b{font-size:22px}}@media print{.wrap{overflow:visible}body{background:white}main{padding:0}.box{border:0;padding:0}td,th{font-size:10px;padding:5px 2px}td small{font-size:9px}tr{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><small>CoRe-NO　／　2026.12.27　／　H50 – H52</small>
+<h1>从外部观测恢复未测区域，优势有多大？</h1>
+<p>25 个外部位置，每个位置测 3 帧，用同样的 75 个标量恢复中心 16 点的有符号变化量。每个条件单独排名。正值代表我们的误差更低。</p></header>
+<section class="box">
+<div id="selectors">
+<label>实验对象<select id="stage"><option value="52">H52 · 新测试，冻结 Lift</option><option value="50">H50 · 原 17 项，Lift</option><option value="51">H51 · 新结构 Chrono</option></select></label>
+<label>训练预算<select id="clock"><option value="time">等时 135 秒</option><option value="fixed">等步 16,384 次</option></select></label>
+<label>任务<select id="lag"><option value="0">同步重建</option><option value="1">预测 1 步</option><option value="2">预测 2 步</option></select></label>
+<label>对照范围<select id="pool"></select></label>
+</div><div id="why"></div>
+<div class="tiles" id="tiles"></div>
+</section>
+<section class="box">
+<h2 id="comparison">逐项对照</h2>
+<div class="wrap" tabindex="0">
+<table aria-labelledby="comparison">
+<thead><tr><th>测试条件</th><th>总排名</th><th>胜过对照</th><th>比最强者</th><th>比第二名</th><th>比第二名的 95% 区间</th><th>比中位数</th><th>归一化误差</th></tr></thead>
+<tbody id="panels"></tbody></table>
+</div>
+<p id="note"></p>
+<small>“比第二名”指移除对照中排名第一的方法后，与剩下最好的方法比较。总排名包含候选模型，灰色小字标出被比较的方法。区间以百分比计，未作多重比较校正。</small>
+</section>
+<section class="box">
+<h2 id="namedTitle">固定一个对照，逐项看 Lift 的优劣</h2>
+<p>这里始终展示 H50 与 H52 的同步重建，独立于上方筛选。两轮的 Lift 使用同一组权重。</p>
+<label>从原 31 个对照中选择一个<select id="single"></select></label>
+<p id="count"></p>
+<details><summary>展开全部 21 个条件</summary>
+<div class="wrap" tabindex="0"><table aria-labelledby="namedTitle">
+<thead><tr><th>测试条件</th><th>批次</th><th>等时降幅</th><th>等步数降幅</th><th>两种预算稳定胜出</th></tr></thead>
+<tbody id="match"></tbody></table></div></details>
+</section>
+<section class="box"><h2>目前能下的结论</h2>
+<ul class="tips">
+<li><b>常规对照和等参数网络。</b> H52 四个新条件下，对原 31 项和 6 个近等参数网络合并后的最强者，Lift 的等时误差依次降低 2.28%、4.73%、1.19%、8.47%。按三个来源等权，平均下降 3.06%。37 项合并比较为事后补充分析。</li>
+<li><b>完整设计和自家简化版。</b> 预先指定的 43 个对照包括 6 个结构变体，最强对照是 NoProduct 或 EnergyOnly。Lift 对逐项最优的三来源等权误差高 0.15%，区间覆盖零。没有证据支持完整结构中所有乘积特征都不可缺少。</li>
+<li><b>最大空间跨度。</b> 夹杂介质和烟雾的归一化误差分别接近 0.993 和 0.997，接近始终预测零变化。相对合并 37 项的领先者，等时误差分别高 0.33% 和 0.22%。当前证据不能证明模型解决了远距离传播。</li>
+<li><b>独立性。</b> H50、H51 复用同一批 17 个测试条件。H52 的两种波动介质来自同一数据项目，另有一个浮力烟雾数据源和一个自建热对流模拟器。窗口数、种子数、通道数均不能当作独立物理系统数。</li>
+</ul>
+<details><summary>统计口径与复核方法</summary>
+<p>指标为每个窗口的 16 点均方根误差取平均，再除以始终预测零变化的平均误差。相对降幅为 100 ×（1 − 本方法误差 / 对照误差）。排名按全部样本计算，并列时按严格优于本方法的对照数加一计算。</p>
+<p>训练种子与独立物理单元共同配对重采样 10,000 次，每次重新确定第一、第二名。严格通过需要在两种预算下 8 个种子同向、95% 区间下限都大于零。只有一个独立物理单元的条件仅作描述。等时与等步数约束的是训练，不代表推理耗时或 FLOPs 完全相同。</p>
+</details><p>
+<a href="https://github.com/Quan05-TP/CoRe-NO/blob/2d16904/interior50/RESULTS.md">H50 报告</a>　·　
+<a href="https://github.com/Quan05-TP/CoRe-NO/blob/2d16904/chrono51/RESULTS.md">H51 报告</a>　·　
+<a href="https://github.com/Quan05-TP/CoRe-NO/blob/2d16904/parity52/RESULTS.md">H52 报告</a></p>
+</section></main>
+<script id="evidence" type="application/json"><!--INSERT--></script>
+<script id="named" type="application/json"><!--NAMED--></script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const data=JSON.parse(get("evidence").textContent);
+const roster={
+52:{same:"预设 43 项，含新变体",originalPlusSize:"原 31 项 + 6 个近等参数网络",h50:"仅原 31 项",size:"仅 6 个近等参数网络",variants:"全部 53 项，含回放"},
+50:{same:"预设 31 项",variants:"全部 41 项，含回放"},
+51:{same:"预设 33 项",refitLift:"改看重训 Lift，事后分析",variants:"全部 44 项，含回放"}
+};
+const notes={
+same:"该轮预先指定的对照组。此处额外报告第二名与中位数。",
+variants:"纳入消融和同一权重的不同输出方式。相近版本之间高度相关。",
+originalPlusSize:"合并原有 31 个对照和 6 个参数量差距在 3% 内的网络，作为补充分析。",
+h50:"在新测试对象上复查 H50 的 31 个同观测对照。",
+size:"单独考察网络规模。对照包括加宽、坐标主干、奇对称与门控组合。",
+refitLift:"此处将重训的 Lift 作为分析对象，Chrono 放入对照。H51 的原定候选仍为 Chrono。"
+};
+function updatePool(){
+  get("pool").innerHTML=Object.entries(roster[get("stage").value]).map(([id,t])=>'<option value="'+id+'">'+t+'</option>').join("");
+  draw();
+}
+const num=x=>x===null?"—":(x>0?"+":"")+x.toFixed(2)+"%";
+const tone=x=>x>0?"good":x<0?"bad":"";
+function draw(){
+ const s=get("stage").value,p=get("pool").value,c=get("clock").value,h=+get("lag").value;
+ const all=data.filter(r=>r.stage===+s&&r.pool===p&&r.delay===h);
+ const rows=all.filter(r=>r.clock===c),n=rows.length;
+ if(!n||all.length!==n*2)throw Error("Missing clock");
+ const stable=(r,key)=>all.filter(a=>r.panel===a.panel).every(a=>a[key+"PassClock"]===1);
+ get("why").textContent=notes[p];
+ get("comparison").textContent="H"+s+" · "+rows[0].method+" 与 "+rows[0].rivals+" 个对照";
+ const cards=[["胜过最强对照",r=>r.bestGain>0],["胜过第二名",r=>r.secondGain>0],["两种预算稳定胜过最强者",r=>stable(r,"best")],["两种预算稳定胜过第二名",r=>stable(r,"second")]];
+ get("tiles").innerHTML=cards.map(([label,test])=>'<div><small>'+label+'</small><b>'+rows.filter(test).length+' / '+n+'</b></div>').join("");
+ get("panels").innerHTML=rows.map(r=>{
+   const gain=k=>'<td class="'+tone(r[k+"Gain"])+'">'+num(r[k+"Gain"])+'<small>'+r[k]+'</small></td>';
+   const interval=r.secondLo===null?"单一记录":r.secondLo.toFixed(2)+" 至 "+r.secondHi.toFixed(2);
+   return '<tr><td>'+r.label+'<small>'+r.panel+' · '+r.units+' 个物理单元</small></td><td class="focus">'+r.rank+' / '+(r.rivals+1)+'</td><td>'+r.beaten+' / '+r.rivals+'</td>'+gain("best")+gain("second")+'<td>'+interval+'<small>'+r.secondWins+' / 8 种子胜出</small></td><td class="'+tone(r.medianGain)+'">'+num(r.medianGain)+'</td><td>'+r.risk.toFixed(4)+'</td></tr>';
+ }).join("");
+ get("note").textContent="本页 "+rows.filter(r=>r.medianGain>0).length+" / "+n+" 项优于对照中位数。"+rows.filter(r=>r.units===1).length+" 项仅有一个物理单元。归一化误差 1 表示与预测零变化持平。";
+}
+get("stage").onchange=updatePool;
+for(const id of ["clock","lag","pool"])get(id).onchange=draw;
+updatePool();
+const named=JSON.parse(get("named").textContent);
+const options=[...new Set(named.map(r=>r.method))].sort();
+get("single").innerHTML=options.map(k=>'<option value="'+k+'">'+k+'</option>').join("");
+get("single").value="DeltaAKR";
+function drawSingle(){
+ const selected=get("single").value;
+ const rows=named.filter(r=>r.method===selected);
+ if(rows.length!==21)throw Error("Missing panel");
+ const n=rows.filter(r=>r.replicated).length;
+ get("count").textContent="对 "+selected+"，Lift 等时胜出 "+rows.filter(r=>r.time>0).length+" / 21 项，等步数胜出 "+rows.filter(r=>r.fixed>0).length+" / 21 项。在有多个物理单元的 "+n+" 项中，"+rows.filter(r=>r.passed).length+" 项通过两种预算的稳定性检验。";
+ get("match").innerHTML=rows.map(r=>'<tr><td>'+r.label+'</td><td>H'+r.stage+'</td><td class="'+tone(r.time)+'">'+num(r.time)+'</td><td class="'+tone(r.fixed)+'">'+num(r.fixed)+'</td><td>'+(r.passed?"通过":r.replicated?"未通过":"单一记录")+'</td></tr>').join("");
+}
+get("single").onchange=drawSingle;
+drawSingle();
+</script>
+</body>
+</html>

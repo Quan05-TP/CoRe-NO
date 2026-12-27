@@ -4,10 +4,22 @@ from pathlib import Path
 from unittest import TestCase
 
 import numpy as np
-from . import analysis as S, ranks
+from . import analysis as S, ranks, review
 
 
 class RankTest(TestCase):
+    def test_single_baseline_tables(self):
+        roster = {S.IDS[j][1] for j in S.POOLS["h50"]}
+        self.assertEqual(set(review.REFERENCES), roster)
+        rows = review.named_comparisons()
+        self.assertEqual(len({(r["method"], r["panel"]) for r in rows}), 651)
+        self.assertEqual(len(review.read()), 630)
+        for name in roster:
+            cases = [r for r in rows if r["method"] == name]
+            self.assertEqual(len(cases), 21)
+            self.assertEqual(sum(r["replicated"] for r in cases), 13)
+            self.assertTrue(all(r["replicated"] or not r["passed"] for r in cases))
+
     def test_reselection_and_ties(self):
         # In the point estimate the first two controls tie. In alternate
         # seed rows a different pair wins. A fixed runner-up would fail.
