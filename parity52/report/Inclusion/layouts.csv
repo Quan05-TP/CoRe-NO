@@ -1,0 +1,7 @@
+archive,clock,delay,panel,layout,competitor,risk,ref,gain,wins,lo,hi,passClock
+Inclusion,fixed,0,Inclusion,Cross,Cross.NoProduct,0.6555801248,0.65549915803,-0.012351925868,1,-0.47402664731,0.19975875335,0
+Inclusion,fixed,1,Inclusion,Cross,Cross.NoProduct,0.67012555985,0.66980232048,-0.048258920635,3,-0.5535425103,0.18693253824,0
+Inclusion,fixed,2,Inclusion,Cross,Cross.NoProduct,0.70150401658,0.70009845892,-0.20076571349,0,-0.69716892481,0.01170168293,0
+Inclusion,time,0,Inclusion,Cross,Cross.NoProduct,0.64310189623,0.64149004886,-0.25126615298,1,-0.66347299329,0.084165451776,0
+Inclusion,time,1,Inclusion,Cross,Cross.NoProduct,0.6576978035,0.6559017793,-0.27382517665,1,-0.77027070659,0.063044027569,0
+Inclusion,time,2,Inclusion,Cross,Cross.NoProduct,0.68899272332,0.68754540939,-0.21050448624,2,-0.61920198546,0.13948345385,0

@@ -48,8 +48,11 @@ def paired(x,seeds,units):
     r[0]=r[1:FIRST].mean(0)
     if units is not None:
         assert seeds.shape==(DRAWS,s)and units.shape==(DRAWS,n)
-        weights=(seeds[:,:,None]*units[:,None,:]).astype(float)
-        r[FIRST:]=weights.reshape(-1,s*n)@x.transpose(0,2,1).reshape(s*n,m)/s
+        block=x.transpose(0,2,1).reshape(s*n,m)
+        for start in range(0,DRAWS,128):
+            stop=min(start+128,DRAWS)
+            weights=(seeds[start:stop,:,None]*units[start:stop,None,:]).astype(float)
+            r[FIRST+start:FIRST+stop]=weights.reshape(-1,s*n)@block/s
         np.testing.assert_allclose(r[FIRST:,ZERO],units@x[0,ZERO],rtol=1.e-11,atol=0.)
     assert (r[:,ZERO]>0).all()
     return r/r[:,ZERO,None]

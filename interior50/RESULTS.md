@@ -2,6 +2,17 @@
 
 [Commitment](PLAN.md) · [Reservation](RESERVE.md) · [Code](lift.py) · [Tables](report)
 
+**Follow-up on ranking.** The [ranking audit](report/ranking.csv) reselects
+the best and runner-up among the 31 designated references within every
+paired draw. At 135 s Lift beats their median in 17/17 panels and the
+runner-up in 15/17. At fixed steps these counts are 17/17 and 13/17.
+The same eight panels pass both budgets against the runner-up as against
+the leader. The plate result is large but comes from one physical unit.
+The four-room gain is small but repeatable. With all 41 alternatives
+the corresponding runner-up wins are 9/17 and 10/17, with no panel
+passing both budgets. See [H51](../chrono51/RESULTS.md) for a refit and
+[H52](../parity52/RESULTS.md) for a test on new trajectories.
+
 With 25 exterior locations and three observations at each, **Lift**
 reduces simultaneous reconstruction error on both reserved families
 under both training budgets. This conclusion is relative to the 31

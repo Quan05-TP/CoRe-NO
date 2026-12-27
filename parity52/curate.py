@@ -46,12 +46,16 @@ def one(root,name,idx,j,u,base,block,total,first,side):
     folder=root/name
     dest=folder/f"{idx}-{j}.npz"
     proof=dest.with_suffix(".json")
-    if proof.exists():
+    if proof.exists() and dest.exists():
         r=R.read(proof)
         assert r["url"]==u and r["base"]==base and r["digest"]==R.checksum(dest)
         return r
     raw=request(u,base,block,total)[0]
     data=request(u,base+first*block,7*block,total)[0]
+    if proof.exists():
+        prior_record=R.read(proof)
+        assert prior_record["url"]==u and prior_record["base"]==base
+        assert prior_record["initial"]==sha(raw) and prior_record["frames"]==sha(data)
     buf=np.frombuffer(data,"<f4"if side==256 else "<f8").reshape(1,7,side,side)
     w,g=extract(buf,side)
     assert w.shape==(1,36,5,len(SITES))
