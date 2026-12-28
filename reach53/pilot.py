@@ -29,6 +29,8 @@ def build(kind):
         return Relay(kind)
     from .recoverable import Resolve, TRIALS
     if kind in TRIALS:return Resolve(kind)
+    from .auxiliary import Latent,READOUT
+    if kind in READOUT:return Latent(kind)
     from .references import reference
     return reference(kind)
 
