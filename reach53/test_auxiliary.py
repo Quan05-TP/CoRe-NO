@@ -28,6 +28,28 @@ class Controls(unittest.TestCase):
         self.assertGreater(float(left.teacher[0].weight.grad.abs().max()),0.)
         self.assertEqual(float(right.teacher[0].weight.grad.abs().max()),0.)
 
+    def test_extra_reference(self):
+        import numpy as np
+        from .supplement_check import combine,compare_supplement,ACTIONS
+        from . import protocol as p
+        rng=np.random.default_rng(5323)
+        n=40
+        y=rng.normal(size=(n,16))
+        idx=np.column_stack([np.zeros(n),np.arange(n)]).astype(int)
+        pred={k:np.zeros((99,n,16))for k in READOUT}
+        order=np.zeros((4,6,n),dtype="u1")
+        paid=np.broadcast_to(y,(6,45,n,16))
+        q=combine(y,idx,"Planet",pred,order,paid)
+        self.assertEqual(q["unit"].shape,(2,10,40,3))
+        self.assertFalse(q["action"].any())
+        data=np.ones((6,44,len(ACTIONS),3))
+        data[:,:,ACTIONS.index("Endpoint")]=.9
+        out=compare_supplement(data,ACTIONS,p.DECISION,tuple(
+            q for q in p.POLICIES if q!=p.DECISION),CHOOSER)
+        a=out["comparisons"][p.DECISION]
+        self.assertGreater(a["original"]["full"]["point"],-1.e-6)
+        self.assertLess(a["augmented"]["full"]["point"],-10.)
+
     def test_additive_limit(self):
         a=torch.randn(48,3105)
         a[:,0]=torch.arange(48)%6
