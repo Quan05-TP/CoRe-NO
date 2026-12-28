@@ -10,6 +10,8 @@ from .frames import split
 
 
 def build(kind):
+    from .witness import NAMES as WITNESS,build as witness
+    if kind in WITNESS:return witness(kind)
     if kind in METHODS:
         return Reach(kind)
     from .continuation import Bridge, NAMES
