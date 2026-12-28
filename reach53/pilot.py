@@ -21,6 +21,9 @@ def build(kind):
     from .propagation import Path, NAMES as LAWS
     if kind in LAWS:
         return Path(kind)
+    from .transport import Transport, NAMES as COHERENT
+    if kind in COHERENT:
+        return Transport(kind)
     from .references import reference
     return reference(kind)
 
