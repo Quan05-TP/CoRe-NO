@@ -70,10 +70,10 @@ def store(root,name,k,unit,rows,proof):
         dict(panel=name,unit=unit,id=k,proof=proof,record=record))
 
 
-def fetch(root,name,f,j):
+def fetch(root,name,f,j,first_plume=16):
     if name=="Wave":u=k=j
     if name=="Gas":k=16*f.index+j-24;u=j
-    if name=="Plume":k=8*f.index+j-16;u=f.index
+    if name=="Plume":k=8*f.index+j-first_plume;u=f.index
     if name=="Thermal":k=2*f.index+j-34;u=f.index
     out=root/"proof"/f"{name}{k}.json"
     if out.exists():
@@ -127,23 +127,25 @@ def collect(root,mode,workers=6):
 
 
 class NewLayer(Layer):
-    def __init__(self,n,cases,device):
+    def __init__(self,n,cases,device,table=CASES,start_seed=7511931,stride=1951):
         super().__init__(n,cases,device)
+        self.start_seed=start_seed
+        self.stride=stride
         # Same grid and unknowns, with new coefficients and perturbations.
         def visc(ra,pr,*_):return np.array([np.sqrt(pr/ra),1/np.sqrt(pr*ra)])
-        ratio=np.stack([visc(*CASES[k])/visc(*parameters(k))for k in cases])
+        ratio=np.stack([visc(*table[k])/visc(*parameters(k))for k in cases])
         self.diff=self.diff*self.torch(ratio)[:,:,None,None]
         self.stiffness=(self.diff*self.mask).amax((1,2,3))*self.dt
         assert (self.stiffness<2.78).all()
 
     def initial(self):
-        a=np.stack([start(self.n,7511931+1951*i)for i in self.cases])
+        a=np.stack([start(self.n,self.start_seed+self.stride*i)for i in self.cases])
         return self.project(torch.fft.rfft2(self.torch(np.stack([np.zeros_like(a),a],1))))
 
 
 @torch.no_grad()
-def run_layer(n,cases,device):
-    sim=NewLayer(n,cases,device)
+def run_layer(n,cases,device,table=CASES,start_seed=7511931,stride=1951):
+    sim=NewLayer(n,cases,device,table,start_seed,stride)
     state=sim.initial()
     history=[]
     for j in range(max(TICKS)+1):
@@ -152,26 +154,26 @@ def run_layer(n,cases,device):
             for _ in range(10*n//96):state=sim.step(state)
     data,wall,tail=[torch.stack(y,1).cpu().numpy()for y in zip(*history)]
     for i,k in enumerate(cases):
-        ra,pr,_=CASES[k]
+        ra,pr,_=table[k]
         cfl=float(sim.peak[i]*sim.dt*n/2.)
         assert np.isfinite(data[i]).all() and wall[i].max()<1.e-9 and cfl<1.
         assert np.isfinite(tail[i]).all() and data[i].shape==(len(TICKS),96,49)
-        yield data[i],dict(case=k,size=n,ra=ra,pr=pr,seed=7511931+1951*k,
+        yield data[i],dict(case=k,size=n,ra=ra,pr=pr,seed=start_seed+stride*k,
                            peak_cfl=cfl,max_boundary=float(wall[i].max()),max_tail=float(tail[i].max()),
                            diffusion=float(sim.stiffness[i]),digest=sha(data[i].tobytes()))
 
 
-def thermal(root,device="cuda"):
+def thermal(root,device="cuda",**lattice):
     for i in range(0,48,12):
         if all((root/"proof"/f"Rolls{k}.json").exists()for k in range(i,i+12)):continue
-        for z,m in run_layer(96,range(i,i+12),device):
+        for z,m in run_layer(96,range(i,i+12),device,**lattice):
             k=m["case"]
             if k in REFINE:pack(root/f"coarse{k}.npz",u=z)
             features=arrays((x,np.arange(7)*dt,1,c,h) for x,dt,h,c in heat_windows(z))
             store(root,"Rolls",k,k//2,features,m)
         print("thermal",i+12,flush=True)
     if not all((root/f"refine{k}.json").exists()for k in REFINE):
-        for z,m in run_layer(192,REFINE,device):
+        for z,m in run_layer(192,REFINE,device,**lattice):
             k=m["case"]
             with np.load(root/f"coarse{k}.npz",allow_pickle=False)as archive:x=archive["u"]
             put(root/f"refine{k}.json",dict(fine=m,check=compare(x,z)))
@@ -191,11 +193,11 @@ def previous(work):
     return group
 
 
-def assemble(root):
-    old=previous(root.parent.parent)
+def assemble(root,panels_list=PANELS,counts=COUNTS,unit_counts=UNITS,window_counts=WINDOWS,old=None):
+    if old is None:old=previous(root.parent.parent)
     summary={}
     panels=root/"panels"
-    for name,count,units,windows in zip(PANELS,COUNTS,UNITS,WINDOWS):
+    for name,count,units,windows in zip(panels_list,counts,unit_counts,window_counts):
         rows=[]
         proof=[]
         for k in range(count):
