@@ -15,6 +15,9 @@ def build(kind):
     from .continuation import Bridge, NAMES
     if kind in NAMES:
         return Bridge(kind)
+    from .flow import Flow, NAMES as FLOW
+    if kind in FLOW:
+        return Flow(kind)
     from .propagation import Path, NAMES as LAWS
     if kind in LAWS:
         return Path(kind)

@@ -155,7 +155,7 @@ class Reach(Reader):
         supervise = (F.binary_cross_entropy_with_logits(odds, success) +
                      F.mse_loss(gain.tanh(), advantage) + .12*F.smooth_l1_loss(logvar, logerr))
         if ((self.kind in INTERNAL and not hasattr(self, "variant")) or self.kind == "FlatLoss"
-                or getattr(self, "variant", "") in ("BridgeFlat", "PathFlat")):
+                or getattr(self, "variant", "") in ("BridgeFlat", "PathFlat", "FlowLoss")):
             main = full.mean()
         else:
             yy = split(target)[1]
