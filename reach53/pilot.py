@@ -24,6 +24,9 @@ def build(kind):
     from .transport import Transport, NAMES as COHERENT
     if kind in COHERENT:
         return Transport(kind)
+    from .recovery import Relay, NAMES as RELAYS
+    if kind in RELAYS:
+        return Relay(kind)
     from .references import reference
     return reference(kind)
 
