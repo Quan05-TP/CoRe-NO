@@ -58,7 +58,7 @@ motivates the experiment without changing the earlier locked policies.
 
 The [source](span_source.py) uses 1,572,864 training windows, balanced
 between analytical and numerical draws. Each reader receives the same
-random delay per window. A second bank per slot of 147,456 draws
+random delay per window. A second bank per slot of 294,912 draws (32 blocks × 6 layouts × 2 generators × 128 fields × 6 windows)
 provides all five paired action losses to the selectors. The scale is
 the larger of exterior recent RMS change, 8% of the standard deviation of
 the two recent records and 0.0001. Realizations with nearly constant
