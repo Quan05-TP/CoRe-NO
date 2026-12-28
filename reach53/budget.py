@@ -79,7 +79,7 @@ def digest(x):
 
 
 def fit(kind,data,seed,lr=.00054,limit=SECONDS,steps=STEPS,batch=BATCH,
-        check=CHECK,weight=.36,ema=True,graph=True,stream=None,factory=build):
+        check=CHECK,weight=.36,ema=True,graph=True,stream=None,factory=build,loss_fn=common_loss):
     device=data.device
     graph=graph and device.type=="cuda"
     if graph and stream is None:
@@ -89,7 +89,7 @@ def fit(kind,data,seed,lr=.00054,limit=SECONDS,steps=STEPS,batch=BATCH,
         with torch.cuda.stream(s):
             try:
                 return fit(kind,data,seed,lr,limit,steps,batch,check,weight,ema,
-                           graph,s,factory)
+                           graph,s,factory,loss_fn)
             finally:current.wait_stream(s)
     assert steps%check==0 and check>=16
     if device.type=="cuda":torch.cuda.reset_peak_memory_stats()
@@ -112,7 +112,7 @@ def fit(kind,data,seed,lr=.00054,limit=SECONDS,steps=STEPS,batch=BATCH,
     setup=clock(device)-start
     def update():
         opt.zero_grad(set_to_none=True)
-        loss=common_loss(net,data.index_select(0,idx),weight)
+        loss=loss_fn(net,data.index_select(0,idx),weight)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(),2.)
         opt.step()
