@@ -88,6 +88,6 @@ def stack(group):
     ids=np.asarray([j for j,_ in group])
     data=np.concatenate([q.data for _,q in group])
     mask=np.concatenate([q.mask for _,q in group])
-    lead=np.repeat([q.lead for _,q in group],len(group[0][1].data))
+    lead=np.repeat(np.asarray([q.lead for _,q in group],dtype="i8"),len(group[0][1].data))
     assert data.shape==(len(lead),84)and mask.shape==(len(lead),75)
     return ids,data,mask,lead
