@@ -123,6 +123,14 @@ def compute(root,dest,paired=False):
         write(dest/"evidence"/name,src.read_bytes())
     study(root,dest,"span","spanout53a","timing53a",
           "bd3c6758d5891fccc35277ddf7e16e3060959073bf061562be1f2c4f889954e2",paired)
+    study(root,dest,"joint","jointout53a","joint53a",
+          "a419557c8e4ba80e9fa611af73bea9c4a321e6548baa6d66867b4063f350c12f",paired)
+    for name in ("Update","Direct"):
+        stats=root/"info53a"/(name+".csv")
+        data=csv_rows(stats)
+        assert len(data)==132 and all(z["reader"]==name for z in data)
+        assert all(np.isfinite(float(z["score"])) for z in data)
+        write(dest/"probes"/stats.name,stats.read_bytes())
     print("saved",dest,len(table))
 
 

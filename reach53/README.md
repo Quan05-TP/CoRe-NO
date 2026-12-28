@@ -2,10 +2,10 @@
 
 **[Independent results and limitations](RESULTS.md).** RelayPlain beat
 the 12 application controls at both training budgets. The full 47-rival
-test failed, as did the older-record acquisition test. The tables retain
+test failed, as did the older-record and [joint](JOINT_RESULTS.md) acquisition tests. The tables retain
 all primary comparators, without selecting a favorable reporting pool.
 
-[Run and reproduce](RUN.md) ·
+[Station outages](CUT_RUN.md) · [Run and reproduce](RUN.md) ·
 [Protocol](RESERVE.md) · [Scoring](READOUT.md) · [Methods](METHODS.md) ·
 [Development evidence](DEVELOPMENT.md) · [Acquisition supplement](AUXILIARY.md).
 
