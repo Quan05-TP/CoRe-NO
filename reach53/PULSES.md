@@ -51,3 +51,21 @@ reconstruction error and the number of signs exposed separately.
 The diagnostic sweep uses six layouts, three speeds and 112 template
 pairs per condition. Template draws can recur within each location
 stratum. We do not count 2,016 independent replications or transfer scores.
+
+
+### Out-of-distribution diagnostic
+
+The learned policy sees 69 measurements and metadata. No sign or
+location label enters its objective. Its auxiliary training targets
+are central responses and candidate values on virtual data only. Fit
+with five template speeds and evaluate at three other speeds, using
+all six layouts and separate templates. Repeat the evaluation with
+the broad signal removed, randomly decoupled, or contaminated by
+measurement noise (standard deviations 0.005 and 0.025 in field units).
+For a separate wider-pulse challenge with proposed width in [0.56, 1.02]
+and speeds 0.68 and 1.19, the rejection sampler could not populate the
+balanced location strata at gap four. For example, at speed 1.19 and
+step one no accepted template appeared in 200 batches of 8,192 draws.
+The wider comparison is restricted to gaps eight and fourteen before
+fitting any models to these examples. This support limitation is not
+a proof that the excluded wave class is empty.
