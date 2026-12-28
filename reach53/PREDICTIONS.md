@@ -38,3 +38,17 @@ The transfer test follows [SPAN_TEST](SPAN_TEST.md).
 |---|---|
 |Time manifest|cbe8a9203dda4d3d3734014e14a80f60ba6b73f5990c703366f01d3905cf0379|
 |Time predictions|bd3c6758d5891fccc35277ddf7e16e3060959073bf061562be1f2c4f889954e2|
+
+
+## Joint measurement study
+
+The 320 fits and all eight [joint commitments](array_blind.py) are
+complete. The 14 options remain counterfactual alternatives during
+auditing. Each deployed selector is limited to the [declared](ARRAY_TEST.md)
+48 common plus its chosen 27 measurements. This seal precedes transfer
+of the answer arrays for scoring.
+
+|Object|SHA-256|
+|---|---|
+|Joint manifest|cbdc2983aae8b0865a148bfb4c84ca58c41a89fd34928800c2655f842f48f68d|
+|Joint orders and predictions|a419557c8e4ba80e9fa611af73bea9c4a321e6548baa6d66867b4063f350c12f|
