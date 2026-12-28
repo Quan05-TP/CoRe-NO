@@ -24,3 +24,17 @@ active comparison. The plan includes a comparison to 47 alternatives
 per fixed-layout panel. This file contains no numerical outcomes on
 the reserved targets. The time and joint acquisition experiments have
 separate signatures and must be evaluated separately.
+
+
+## Older record study
+
+All 160 fits completed with eight paired lanes. The orders of all
+policies were written before consuming older measurements. The
+[blind prediction seal](span_blind.py) binding the four archives and
+all six readers was computed before loading independent target labels.
+The transfer test follows [SPAN_TEST](SPAN_TEST.md).
+
+|Object|SHA-256|
+|---|---|
+|Time manifest|cbe8a9203dda4d3d3734014e14a80f60ba6b73f5990c703366f01d3905cf0379|
+|Time predictions|bd3c6758d5891fccc35277ddf7e16e3060959073bf061562be1f2c4f889954e2|
