@@ -42,13 +42,15 @@ def validation(device, n=96, stage=3):
     return batches
 
 
-def pilot(models, out, steps=2048, seed=531018, device="cuda", n=768, parts=64, batch=96, graph=False):
+def pilot(models, out, steps=2048, seed=531018, device="cuda", n=768, parts=64, batch=96, graph=False,
+          source=None, lr=.00054, validation_set=None):
     torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     start = time.monotonic()
-    pool = torch.cat([bank(slot, parts, n, device, stage=2) for slot in range(4)])
-    val = validation(device)
+    pool = source if source is not None else torch.cat(
+        [bank(slot, parts, n, device, stage=2) for slot in range(4)])
+    val = validation_set if validation_set is not None else validation(device)
     draws = torch.randint(len(pool), (steps, batch),
                           generator=torch.Generator(device=device).manual_seed(seed), device=device)
     print("source", pool.shape, time.monotonic()-start, flush=True)
@@ -60,7 +62,7 @@ def pilot(models, out, steps=2048, seed=531018, device="cuda", n=768, parts=64, 
                 raise FileExistsError(str(path))
         torch.manual_seed(seed)
         net = build(kind).to(device)
-        opt = torch.optim.AdamW(net.parameters(), lr=.00054, fused=device == "cuda", capturable=graph)
+        opt = torch.optim.AdamW(net.parameters(), lr=lr, fused=device == "cuda", capturable=graph)
         t = time.monotonic()
         rows = []
         idx = torch.empty_like(draws[0])

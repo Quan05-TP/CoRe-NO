@@ -159,7 +159,7 @@ def pack(layout, obs, dy, dt, actions=None):
 
 
 @torch.no_grad()
-def bank(slot, parts=64, n=EXAMPLES, device="cuda", stage=0):
+def bank(slot, parts=64, n=EXAMPLES, device="cuda", stage=0, sampler=draw):
     """Disjoint shards. Same bank and minibatch indices for all readers."""
     import random
     assert 0 <= slot < 8 and stage in range(6)
@@ -180,7 +180,7 @@ def bank(slot, parts=64, n=EXAMPLES, device="cuda", stage=0):
             layout = chooser.choice(DEV)
         else:
             layout = ACTIVE[(i // 8 * 2 + slot + i % 8) % len(ACTIVE)]
-        o, y, d = draw(layout, n, k, base + i + 1, device)
+        o, y, d = sampler(layout, n, k, base + i + 1, device)
         a = torch.randint(len(PAIRS), (n,), generator=g, device=device) if i % 8 in (6, 7) else None
         rows.append(pack(layout, o, y, d, a))
     out = torch.cat(rows)
