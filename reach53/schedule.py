@@ -250,9 +250,10 @@ def prepare_data(root,slot):
             wait_for(bankdir/f"data_{stage}_{i}_8_{n}.json")
 
 
-def compare(root,slot,methods=SEARCH):
-    training=bank(root/"banks",3,count=64)
-    validation=primary_rows(held_source(root/"banks",4))
+def compare(root,slot,methods=SEARCH,source=None):
+    source=root if source is None else source
+    training=bank(source/"banks",3,count=64)
+    validation=primary_rows(held_source(source/"banks",4))
     bank_hash=digest(training)
     valid_hash=digest(validation)
     agenda=search_schedule(methods)[slot]
@@ -308,8 +309,9 @@ def pipeline(root,slot,methods):
     assert done==get(root/"rates.json")
 
 
-def train(root,slot,methods):
-    pool=bank(root/"banks",5)
+def train(root,slot,methods,source=None):
+    source=root if source is None else source
+    pool=bank(source/"banks",5)
     code=digest(pool)
     dest=root/"models"
     dest.mkdir(parents=True,exist_ok=True)

@@ -45,8 +45,12 @@ def purge():
 
 def common_loss(model,batch,weight=.36):
     # All readers have the same target and can select the same loss.
-    out,scale,conf=model.estimate(batch[:,:77])
     labels=batch[:,77:].reshape(-1,3,16)
+    if hasattr(model,"fitted_components"):
+        out,scale,conf,evaluated,extra=model.fitted_components(batch[:,:77],labels)
+    else:
+        out,scale,conf=model.estimate(batch[:,:77])
+        evaluated,extra=out,0.
     y,p=objective_pair(labels,out,scale)
     objective=risk(y,p)
     if weight:
@@ -54,13 +58,13 @@ def common_loss(model,batch,weight=.36):
         h=(yt.square().mean(-1)+.025).sqrt()
         spatial=risk(yt,pt)*(.5+.5/h)
         objective=(1.-weight)*objective+weight*spatial
-    total=objective.mean()
+    total=objective.mean()+extra
     if conf is not None:
         from .frames import bands
         from torch.nn import functional as F
         with torch.no_grad():
             y2=bands(labels/scale,model.public.unit)
-            e2=bands(labels/scale-out.detach(),model.public.unit)
+            e2=bands(labels/scale-evaluated.detach(),model.public.unit)
             logerr=(e2+1.e-6).log().clamp(-12.,9.)
             advantage=((y2-e2)/(y2+e2+1.e-5)).clamp(-1.,1.)
         odds,gain,logvar=conf.unbind(-1)

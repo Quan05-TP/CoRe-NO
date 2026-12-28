@@ -27,6 +27,8 @@ def build(kind):
     from .recovery import Relay, NAMES as RELAYS
     if kind in RELAYS:
         return Relay(kind)
+    from .recoverable import Resolve, TRIALS
+    if kind in TRIALS:return Resolve(kind)
     from .references import reference
     return reference(kind)
 
