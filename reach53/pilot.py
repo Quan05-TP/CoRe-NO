@@ -15,6 +15,9 @@ def build(kind):
     from .continuation import Bridge, NAMES
     if kind in NAMES:
         return Bridge(kind)
+    from .propagation import Path, NAMES as LAWS
+    if kind in LAWS:
+        return Path(kind)
     from .references import reference
     return reference(kind)
 
