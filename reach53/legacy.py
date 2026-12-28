@@ -13,16 +13,27 @@ from .small import old_state
 
 CODE="623b520137fe327ab423278c93d9d2ecc740654b31c03108deb188cb29251b9e"
 MODULE="671ec08a2bcb252d037ac2aa5473f19044e6fcca5b1e418117a22b445743aab6"
+DEPENDENCIES=(
+    "1e124f2d9eb42fde2c71a047368a46b928cc1b499f965349d4f1d1d7a640be31",
+    "6be457463821ef7e91898a24c6fa2320e9b33d0d5040e7e13bcb06ebbb6a3b10",
+    "5b062a40d5687c53dadac7d6f5c9e55b6cf091a07f578ad473c891a11d6dd5d4",
+    "4f74b2a30c8f538a150ed32256f7b42eb85c3d1f48bd1527f1c6b95f640d03f7",
+    "a38281a1e1b8cecb7b577db8012299694ad96e06694260f7a97575ca687dc2f8",
+)
 
 
 def reader(source):
     if source is not None:
-        assert stamp(source/"pins.sha256")==CODE
-        for line in (source/"pins.sha256").read_text().splitlines():
-            h,k=line.split("  ")
-            assert (source/k).resolve().is_relative_to(source.resolve())
-            assert stamp(source/k)==h
-        sys.path.insert(0,str(source.resolve()))
+        roots=[]
+        for key in (CODE,)+DEPENDENCIES:
+            src=source if key==CODE else source.parent/("src"+key[:10])
+            assert stamp(src/"pins.sha256")==key
+            for line in (src/"pins.sha256").read_text().splitlines():
+                h,k=line.split("  ")
+                assert (src/k).resolve().is_relative_to(src.resolve())
+                assert stamp(src/k)==h
+            roots.append(str(src.resolve()))
+        sys.path[:0]=roots
     from interval46 import geometry as g
     from interior50 import lift
     assert stamp(lift.__file__)==MODULE

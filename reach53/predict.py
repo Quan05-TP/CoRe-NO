@@ -111,6 +111,9 @@ def packaged(x,t,panel,device):
 
 @torch.no_grad()
 def read_batch(run,data,mask,lead,risk,batch=BATCH):
+    if hasattr(run,"graph"):
+        assert risk==run.risk and batch==run.batch
+        return run.run(data,mask,lead)
     ys=[]
     rs=[]
     for i in range(0,len(data),batch):
@@ -173,31 +176,39 @@ def calibrate(dest,slot,base,more,device):
 
 def evaluate(dest,slot,inputs,base,more,device="cuda"):
     mult=calibrate(dest,slot,base,more,device)
+    from .graph import Forward
+    cache={}
     for panel in p.NAMES:
         x,t,source=bundle(inputs,panel)
         start=clock(device)
-        packets=packaged(x,t,panel,device)
+        cache[panel]=(len(x),source,packaged(x,t,panel,device))
         print("prepared",panel,slot,len(x),round(clock(device)-start,3),flush=True)
-        for method in p.NEURAL:
-            root,w=record(base,more,method,slot)
-            for tick in p.MILESTONES:
+    for method in p.NEURAL:
+        root,w=record(base,more,method,slot)
+        start=clock(device)
+        for tick in p.MILESTONES:
+            run=None
+            for panel,(n,source,packets)in cache.items():
                 meta=dest/panel/f"{method}_{slot}_{tick}.json"
                 if already(meta,source):
                     assert get(meta)["weights"]==w
                     continue
                 a=clock(device)
-                net=restored(root,method,slot,tick,device)
-                ready=clock(device)
+                new=run is None
                 torch.cuda.reset_peak_memory_stats()
-                values,elapsed=fields(net,packets,len(x),device,mult.get((method,tick)))
+                if new:
+                    net=restored(root,method,slot,tick,device)
+                    run=Forward(net,method in RISK)
+                    del net
+                ready=clock(device)
+                values,elapsed=fields(run,packets,n,device,mult.get((method,tick)))
                 peak=torch.cuda.max_memory_allocated()
                 store(meta,source,values,slot=slot,method=method,tick=tick,weights=w,
                       setup=ready-a,seconds=elapsed,batch=BATCH,peak=peak,
-                      rows=len(p.CELLS)*len(x),total=clock(device)-a)
-                del values,net
-            print("predicted",slot,panel,method,round(clock(device)-start,2),flush=True)
-        del packets
-        purge()
+                      rows=len(p.CELLS)*n,total=clock(device)-a,graph=True,initialized=new)
+                del values
+            del run
+        print("predicted",slot,method,round(clock(device)-start,2),flush=True)
 
 
 def main(args):

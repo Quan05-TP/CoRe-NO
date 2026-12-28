@@ -66,6 +66,20 @@ class TestPrediction(unittest.TestCase):
             after=ordered_packet(other,t,layout,act)
             self.assertTrue((np.sum(paid.data!=after.data,axis=1)==6).all())
 
+    @unittest.skipUnless(torch.cuda.is_available(),"CUDA graph test")
+    def test_replay(self):
+        from .graph import Forward
+        packs=packaged(self.x,self.t,self.panel,"cuda")
+        for method in ("Lift","RelayPlain","Resolve","FLRONet"):
+            net=build(method).to("cuda").eval()
+            tape=Forward(net,method in RISK)
+            m=[1.,1.,1.]if method in RISK else None
+            orig,_=fields(net,packs,len(self.x),"cuda",m)
+            replay,_=fields(tape,packs,len(self.x),"cuda",m)
+            for k in orig:
+                np.testing.assert_allclose(orig[k],replay[k],rtol=1.e-5,atol=1.e-6)
+            del tape,net
+
     def test_integrity(self):
         with TemporaryDirectory()as d:
             m=Path(d)/"result.json"

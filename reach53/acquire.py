@@ -129,6 +129,7 @@ def populate(net,x,t,selector,device):
 
 
 def replay(dest,slot,inputs,base,device):
+    from .graph import Forward
     proof=dest/f"order_seal{slot}.json"
     signatures=get(proof)
     for panel in p.NAMES:
@@ -145,11 +146,13 @@ def replay(dest,slot,inputs,base,device):
                 q=get(key)
                 assert q["weights"]==w and q["seal"]==stamp(proof)
                 continue
-            net=restored(base,method,slot,tick,device)
+            a=clock(device)
+            net=Forward(restored(base,method,slot,tick,device),False)
             start=clock(device)
             table,cost,err=populate(net,x,t,selector,device)
             store(key,source,dict(table=table),seal=stamp(proof),weights=w,
-                  tick=tick,method=method,seconds=cost,max_error=err,total=clock(device)-start)
+                  tick=tick,method=method,seconds=cost,max_error=err,total=clock(device)-start,
+                  setup=start-a,batch=BATCH,graph=True)
             del table,net
             print("paid",slot,panel,method,tick,round(clock(device)-start,2),flush=True)
 
