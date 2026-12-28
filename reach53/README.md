@@ -1,0 +1,26 @@
+# H53 | Exterior measurements and interior spatial changes
+
+**In development. No confirmatory outcomes yet.** [H52](../parity52/RESULTS.md)
+is development evidence. See the [geometry](geometry.py) and [observation
+interface](purchase.py). Run `python -m unittest reach53.test_geometry` from the
+repository root. Public inputs to a reconstruction are purchased scalar values,
+a validity mask, relative grid coordinates and sample times. The model receives
+no equation, source name, trajectory identifier, interior anchor or material map.
+
+* The primary contrast is the signed last native increment on a central
+  4 by 4 square. Subtract the patch mean to score spatial structure, and
+  keep the full increment as a co-constraint. Separate simultaneous measurement
+  from forecasts with last exterior time one and two native ticks earlier.
+* Hold the center and pitch fixed. Move the inner row on each side to gaps
+  4, 8 and 14 target pitches. The back row stays 16 pitches from the target.
+  Change lateral spacing and time step separately. Evaluate a staggered layout
+  absent from the training set, missing sites, noise, and 15 by 5 histories.
+  A separate configuration exactly recovers the H50 Cross layout.
+* For a retrospective decision read 23 sites at three times, choose two of
+  ten eligible additional sites together, then obtain their three values.
+  There are 45 actions. Action zero produces the original 25-site observation.
+  Never expose alternative outcomes to the policy. This is an archived-sensor
+  query, not a claim about placing real-time sensors retrospectively.
+* A prediction of low loss indicates expected recovery under a distribution.
+  An exact equivalence class in a controlled experiment can establish
+  non-uniqueness under specified assumptions. Report these separately.
