@@ -95,6 +95,13 @@ class Field(Reader):
         dt = packet[:, 76:77, None]
         tau = (t[:, 1:2, None]+1.) * self.hist[None, None]
         tq = self.lead[None, :, None].expand(b, -1, 5)
+        if packet.shape[1]==84:
+            # Intervals are dimensionless multiples of the per-window
+            # native clock. The last observed tick is the time origin.
+            dticks=packet[:,77:81]*(t[:,1:2]+1.)
+            tau=torch.cat([-dticks.flip(1).cumsum(1).flip(1),dticks[:,:1]*0.],1)[:,None]
+            leads=packet[:,82:84]
+            tq=torch.cat([leads[:,:1]*0.,leads.cumsum(1)],1)[:,:,None].expand(-1,-1,5)
         delta = tq - tau
         theta = (delta * dt)[..., None] * self.freq
         features = torch.cat([theta.cos(), theta.sin(), delta[..., None]/8.,

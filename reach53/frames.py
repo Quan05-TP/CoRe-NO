@@ -90,6 +90,10 @@ class Public(nn.Module):
         x = a / unit
         dm = m[:, 1:] * m[:, :-1]
         delta = torch.diff(x, dim=1) * dm
+        if packet.shape[1]==84:
+            # Local secant rates at the actual observation gaps. No
+            # interpolation or resampling of the measured field.
+            delta=delta/packet[:,77:81,None]
         energy = (delta * delta).sum((1, 2), True) / dm.sum((1, 2), True).clamp_min(1.)
         rate = torch.ones_like(energy) if last else (energy + .000004).sqrt()
         z = torch.cat([x, delta / rate], 1)
@@ -151,6 +155,8 @@ class Reader(nn.Module):
 
     def forward(self, packet, valid=None):
         out, gain, _ = self.estimate(packet, valid)
+        if packet.shape[1]==84:
+            gain=gain*packet[:,81:84,None]
         return out * gain
 
     def loss(self, batch):
