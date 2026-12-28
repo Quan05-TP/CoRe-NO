@@ -1,6 +1,10 @@
 # H53 | Exterior measurements and interior spatial changes
 
-**In development. No confirmatory outcomes yet.** [H52](../parity52/RESULTS.md)
+**Independent evaluation in progress.** [Run and reproduce](RUN.md) ·
+[Protocol](RESERVE.md) · [Scoring](READOUT.md) · [Methods](METHODS.md) ·
+[Development evidence](DEVELOPMENT.md) · [Acquisition supplement](AUXILIARY.md).
+
+[H52](../parity52/RESULTS.md)
 is development evidence. See the [geometry](geometry.py) and [observation
 interface](purchase.py). Run `python -m unittest reach53.test_geometry` from the
 repository root. Public inputs to a reconstruction are purchased scalar values,
