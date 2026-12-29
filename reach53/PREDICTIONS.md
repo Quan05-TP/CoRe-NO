@@ -112,3 +112,17 @@ The [gradient scale test](SCALE_TEST.md) locks forecasts from all 78 methods on 
 |---|---|
 |Scale manifest|953dafddd437d1c05a7f7edca0affab0e4c7acd66e31fdba3d47f7e6c753e03a|
 |Scale predictions|93fa8c299802242a4d03c3cfee0707685543e5a73ebb77c77c627889dac40917|
+
+
+## Exterior observation decisions
+
+The [APERTURE extension](APERTURE_HOLDOUT.md) uses only 27 readings for the decision. The following hashes commit to pilot-only choices and risk forecasts from all policies before reader access to the remaining 48 measurements. Retain all 583 records. The Thermal panel has only 50 distinct starts among 175 records, of which 60 match previous starts. This disqualifies a clean five-panel replication. No repeated response block was detected. The four other panels have no detected collisions against the available manifests. Keep a four-panel sensitivity analysis, always beside the full test.
+
+|Object|SHA-256|
+|---|---|
+|Split|a70a03703fceda91998925f78f1adaa2ec1d57e489a3babf20ffabc52620f1c6|
+|Pilots|a9c612f3d0c1ee2b77d2301f685a609d026d31612c0933e4da7d9f5d2895c959|
+|256 fit costs|104df78ecf235721818a90d8b16d56a757f0d847fe9d25fee4876b8d3b43b10d|
+|Orders|ebcdf44bee9ba1a5f7c7427d3791502385d045e141dc7749217fea48a072f9a1|
+
+Compare Both to every other policy, six constants, a source optimum per gap, twelve posterior covariance rules, and exact uniform and frequency-matched assignment. Count every decision rule with Chord. Compare Chord against the other 15 learned readers, six stationary kernels, Trace, TraceJ0 and six reference predictors at the same measured positions. All comparisons use the last native increment. Retain the complete comparison including numerically weak methods.

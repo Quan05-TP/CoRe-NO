@@ -3,10 +3,10 @@ from pathlib import Path
 from collections import Counter
 from .archive import get,put,stamp
 from .catalogue import NAMES
-from .curate import jobs,PUBLIC
 
 
 def identifiers():
+    from .curate import jobs
     from continuum25.scatter import prior
     old=set(prior())
     for name,fam,ch in [("Interface","discontinuous",10),("Inclusion","inclusions",26),
@@ -37,6 +37,7 @@ def prior_hashes(work):
 
 
 def check(work,panels):
+    from .curate import PUBLIC
     prev=prior_hashes(work)
     results={}
     current={}

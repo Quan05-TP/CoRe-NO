@@ -1,0 +1,123 @@
+"""Curator phase. Never import a learned model here."""
+import sys
+from collections import Counter
+from pathlib import Path
+import numpy as np
+from . import archive as ar
+from .aperture import GAPS,N,COMMON,PRICE,contract,start
+from .horizon_data import PANELS,COUNTS,UNITS,WINDOWS,SAMPLES,inventory,work
+from .overlap import prior_hashes
+
+
+def identity(meta):
+    if "url" in meta:
+        # Drop the revision in case two manifests reference the same file by different commits.
+        k=meta.get("row",meta.get("episode"))
+        if k is not None:return ("file",meta["url"].rsplit("/",1)[-1],int(k))
+    if "seed" in meta:return ("seed",int(meta["seed"]))
+
+
+def history(previous):
+    smoke,pressure=prior_hashes(previous)
+    seen=smoke|pressure
+    items=set()
+    blocks=set()
+    sources={}
+    for f in sorted((previous/"h53").glob("*/panels/*Sources.json")):
+        rows=ar.get(f)
+        sources[f.parent.parent.name+"/"+f.name]=dict(sha=ar.stamp(f),records=len(rows))
+        for q in rows:
+            a=q.get("proof",q)
+            if "initial" in a:seen.add(a["initial"])
+            if identity(a) is not None:items.add(identity(a))
+            for k in ("block","frames","digest"):
+                if isinstance(a.get(k),str):blocks.add(a[k])
+    assert len(sources)>=30 and len(seen)>4000
+    return seen,items,blocks,sources
+
+
+def separate(x,dt):
+    t=contract()
+    assert x.ndim==2 and x.shape[1]==len(t["union"]) and len(dt)==len(x)
+    assert np.isfinite(x).all()and np.isfinite(dt).all()and dt.min()>0
+    obs=np.stack([np.column_stack([start(x,g),np.full(len(x),j),dt])for j,g in enumerate(GAPS)]).astype("f")
+    rest=np.stack([x[:,ix[:,COMMON:]]for ix in t["index"]])
+    assert obs.shape==(3,len(x),COMMON+2)and rest.shape==(3,len(x),N,PRICE)
+    for j,ix in enumerate(t["index"]):
+        assert (ix[:,:COMMON]==ix[:1,:COMMON]).all()
+        for k in range(N):
+            q=np.concatenate((obs[j,:,:COMMON],rest[j,:,k]),1)
+            assert np.array_equal(x[:,ix[k]],q) and len(np.unique(ix[k]))==COMMON+PRICE
+    return obs,rest
+
+
+def check(root,p,i,mapping):
+    r=ar.get(root/"proof"/f"{p}{i}.json")
+    assert r["panel"]==p and r["index"]==i
+    d=r["info"]
+    if p=="Rolls":
+        ra,pr,_=SAMPLES[i]
+        assert (d["case"],d["ra"],d["pr"],d["seed"],r["unit"])==(i,ra,pr,13579111+1867*i,i//2)
+        assert d["size"]==96 and d["peak_cfl"]<1 and d["max_boundary"]<1.e-9
+    else:
+        f,j,k=mapping[p,i]
+        assert (d["url"],d["row"],d["first"],r["unit"])==(f.url,j,f.first,k)
+        assert d["head"]==ar.stamp(root/"headers"/(f.tag+".json"))
+        begin=f.offset+f.frame*f.nt*j
+        runs=d["ranges"]
+        assert runs[0]==[begin,f.frame,d["initial"]]
+        off=begin+f.first*f.frame
+        for a,n,digest in runs[1:]:
+            assert a==off and n>0 and not n%f.frame and len(digest)==64
+            off+=n
+        assert off==begin+(f.first+7)*f.frame
+    t=ar.load(root/"records"/f"{p}{i}.npz",r["record"])
+    n=r["n"]
+    assert t["y"].shape==(n,16)and all(np.isfinite(v).all()and len(v)==n for v in t.values())
+    for name,val in (("unit",r["unit"]),("row",d.get("row",i)),("record",i)):
+        t[name]=np.full(n,val,dtype="i2")
+    return r,t
+
+
+def split(root,previous,pilot,options,answers,audit):
+    seen,items,blocks,sources=history(previous)
+    mapping={(f.panel,i):(f,j,k)for f in inventory()for i,j,k in work(f)}
+    keys=("initial","id","block")
+    allkeys={k:[]for k in keys}
+    record={}
+    pilot_only={}
+    hashes=dict(initial=len(seen),id=len(items),block=len(blocks))
+    for p,n,units,windows in zip(PANELS,COUNTS,UNITS,WINDOWS):
+        rows,data=zip(*(check(root,p,i,mapping)for i in range(n)))
+        x={k:np.concatenate([q[k]for q in data])for k in data[0]}
+        assert len(x["y"])==windows and np.array_equal(np.unique(x["unit"]),np.arange(units))
+        d=[r["info"]for r in rows]
+        duplicate={}
+        for k,prior in zip(keys,(seen,items,blocks)):
+            z=[identity(a)if k=="id"else a[k]for a in d]
+            assert None not in z
+            duplicate[k]=dict(distinct=len(set(z)),prior=sum(a in prior for a in z),max=max(Counter(z).values()))
+            allkeys[k].extend(z)
+        obs,rest=separate(x.pop("pool"),x["dt"])
+        file=p+".npz"
+        v=ar.pack(pilot/file,x=obs)
+        w=ar.pack(options/file,x=rest)
+        b=ar.pack(answers/file,**x)
+        ar.put(audit/(p+"Sources.json"),rows)
+        pilot_only[p]=v
+        record[p]=dict(pilot=v,extra=w,answer=b,records=n,units=units,windows=windows,
+                       clock_error=float(x["clock_error"].max()),duplicates=duplicate,
+                       provenance=ar.stamp(audit/(p+"Sources.json")))
+        print(p,n,windows,duplicate,flush=True)
+    collision={k:len(a)-len(set(a))for k,a in allkeys.items()}
+    eligible=not any(collision.values())and not any(q["prior"] for r in record.values()for q in r["duplicates"].values())
+    mesh={str(i):ar.get(root/f"refine{i}.json")for i in (2,42)}
+    sizes={k:max(r[2]/max(r[3],1.e-20)for r in q["check"]["increments"])for k,q in mesh.items()}
+    ar.put(audit/"mesh.json",mesh)
+    ar.put(pilot/"pilot.json",pilot_only)
+    ar.put(audit/"manifest.json",dict(panels=record,eligible=eligible,prior=hashes,sources=sources,
+           mesh=sizes,mesh_hash=ar.stamp(audit/"mesh.json"),collisions=collision,pilot=ar.stamp(pilot/"pilot.json")))
+    print("split",ar.stamp(audit/"manifest.json"),eligible,hashes,collision,sizes,flush=True)
+
+
+if __name__=="__main__":split(*map(Path,sys.argv[1:]))
