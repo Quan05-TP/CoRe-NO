@@ -104,3 +104,14 @@ bash "$ROOT6/infer60/run_flow.sh" "$RUN" 0 report63 "$SEAL63"
 ~~~
 
 Timing and GPU reductions can vary with system load or library version. Never substitute a new independently timed run for the original study without updating all related commitments and preserving the original results. The prior aliases flagged in [LINEAGE](LINEAGE.md) remain relevant to the earlier panels. For H63, [RESERVE63](RESERVE63.md) lists the one earlier split explicitly cross-hashed during input preparation. The checks cannot detect physical dependence between generators or masked versions of the same trajectory.
+
+## Secondary clock and support checks
+
+Run the following after the auxiliary probe, independently of the held-out tests. The second command runs on one host after all eight lanes finish. Its historical observations are from H53 development. Its constructed cases use 640 fields per seed and stratum. They use one checkpoint per seed at the time-limited endpoint. These are **diagnostic**, separate from the pre-registered transfer comparisons.
+
+~~~bash
+bash "$ROOT6/infer60/run_flow.sh" "$RUN" "$RANK" recovery63
+PYTHONPATH="$ROOT6" CUDA_VISIBLE_DEVICES="" python -Bu -m infer60.collect63 "$RUN"
+~~~
+
+The second experiment generates from a common spatial wavenumber magnitude and a shared temporal rate in each field. It uses a single common noise realization for each measured address across layouts. Cases across noise levels and temporal rates share the random directions and complex amplitudes within a seed. Within every group, the diagnostic frequency test is absolute error below 0.002 radians per tick measured on the pilot. A spatial miss means the RMS reconstruction error exceeds 75% of the centered target RMS. The joint indicator is computed relative to *all* cases, before conditioning. It is not the conditional miss rate. The matched design is the expected loss under the overall location mix for that order, clock, noise level and seed, applied independently of the realization. The short and long wavelength subsets retain that same marginal distribution. This is a mechanism test. It cannot identify which cause explains a particular measured pressure error.

@@ -34,7 +34,7 @@ case $stage in
       confirm61) exec python -Bu -m infer60.verify61 compare 0 . ;;
     esac ;;
   predict61|predict62|score61|score62|predict63|score63) [[ $key =~ ^[0-9a-f]{64}$ ]] ;;
-  input61|probe61|order61|input62|test62|train62|order62|probe62|input63|order63|probe63) ;;
+  input61|probe61|order61|input62|test62|train62|order62|probe62|input63|order63|probe63|recovery63) ;;
   *) echo "Unknown stage $stage" >&2; exit 2 ;;
 esac
 
@@ -90,6 +90,7 @@ work() {
     input63) lane fetch63a steward63 ;;
     order63) lane orders63a orders63 ;;
     probe63) lane probe63a probe63 ;;
+    recovery63) lane recovery63a recovery63 ;;
     input62) lane fetch62b volume ;;
     test62) lane brute62a test_innovation ;;
     train62)
