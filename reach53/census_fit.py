@@ -34,6 +34,7 @@ def train(home,slot,root,methods=ALL,factory=build,objective=loss,prior="field55
     assert slot in range(8)and torch.cuda.device_count()==1 and "A800"in torch.cuda.get_device_name()
     await_fit(root/prior/f"lane{slot}.log",slot,timeout=38000)
     torch.cuda.set_per_process_memory_fraction(.53)
+    (home/"fit").mkdir(parents=True,exist_ok=True)
     seed=SEEDS[slot]
     data,key,plan=sample(root,seed)
     opts=dict(lr=LR,batch=128,factory=factory,loss_fn=objective)
