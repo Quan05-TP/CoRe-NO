@@ -70,11 +70,11 @@ def store(root,name,k,unit,rows,proof):
         dict(panel=name,unit=unit,id=k,proof=proof,record=record))
 
 
-def fetch(root,name,f,j,first_plume=16):
-    if name=="Wave":u=k=j
+def fetch(root,name,f,j,first_plume=16,first_thermal=34):
+    if name in ("Wave","Scatter"):u=k=j
     if name=="Gas":k=16*f.index+j-24;u=j
     if name=="Plume":k=8*f.index+j-first_plume;u=f.index
-    if name=="Thermal":k=2*f.index+j-34;u=f.index
+    if name=="Thermal":k=2*f.index+j-first_thermal;u=f.index
     out=root/"proof"/f"{name}{k}.json"
     if out.exists():
         z=get(out)
@@ -96,7 +96,7 @@ def fetch(root,name,f,j,first_plume=16):
     shape=(512,512)if name=="Gas"else GRIDS[f.panel]
     x=np.frombuffer(raw,f.dtype).reshape(7,*shape)
     def views():
-        for p in ((1,3,6)if name in ("Wave","Gas") else (1,3)):
+        for p in ((1,3,6)if name in ("Wave","Scatter","Gas") else (1,3)):
             if name=="Gas":c=centers("Euler",p)
             else:
                 def axis(d):
@@ -193,7 +193,8 @@ def previous(work):
     return group
 
 
-def assemble(root,panels_list=PANELS,counts=COUNTS,unit_counts=UNITS,window_counts=WINDOWS,old=None):
+def assemble(root,panels_list=PANELS,counts=COUNTS,unit_counts=UNITS,window_counts=WINDOWS,old=None,
+             split=None):
     if old is None:old=previous(root.parent.parent)
     summary={}
     panels=root/"panels"
@@ -215,9 +216,10 @@ def assemble(root,panels_list=PANELS,counts=COUNTS,unit_counts=UNITS,window_coun
         assert d["y"].shape==(windows,16)
         put(panels/(name+"Sources.json"),proof)
         targets=pack(panels/(name+"Answer.npz"),target=d.pop("y"))
-        public=pack(panels/(name+"Public.npz"),**d)
+        if split is not None:public,extra=split(panels,name,d)
+        else:public,extra=pack(panels/(name+"Public.npz"),**d),{}
         row=dict(windows=windows,units=units,records=count,public=public,targets=targets,
-                 sources=stamp(panels/(name+"Sources.json")))
+                 sources=stamp(panels/(name+"Sources.json")),**extra)
         if name=="Rolls":
             assert len(set(y["proof"]["digest"]for y in proof))==count
             for metric in ("peak_cfl","max_boundary","max_tail","diffusion"):
