@@ -99,7 +99,8 @@ arm receives the same 524,288 rows, four seeds, batch size 128,
 learning rate 0.00054 and common loss (0.8 centered, 0.2 full).
 The source sample order and data digests are checked across readers.
 Two checkpoints per optimizer path, 50 s including setup and 8,192
-updates, local training only. No target tuning. The best **observed**
+updates on the A800 runs. An interrupted earlier run on a different device
+is excluded in full. No target tuning. The best **observed**
 layout or method here is exploratory.
 
 ## Reproduction
@@ -111,8 +112,9 @@ contains the development manifest. All files under OUT are aggregate.
 python -m reach53.rim_fields public HOME H52
 python -m reach53.rim_fields thermal HOME cpu
 python -m reach53.rim_invert HOME/panels OUT
-python -m reach53.rim_source HOME/source
-python -m reach53.rim_screen train HOME
-python -m reach53.rim_screen export HOME OUT
+# S runs from 0 to 7, one visible A800 per worker. PREVIOUS contains the
+# eight completed upstream lane logs. All workers share the same HOME.
+python -m reach53.rim_gpu HOME S PREVIOUS
+python -m reach53.rim_gpu HOME report OUT
 python -m unittest reach53.test_rim reach53.test_rim_reader
 ```

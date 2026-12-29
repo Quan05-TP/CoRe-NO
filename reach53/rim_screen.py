@@ -59,7 +59,7 @@ def evaluate(net,states,panels):
     return values
 
 
-def train(home):
+def train(home,slot=None):
     configure()
     torch.cuda.set_per_process_memory_fraction(.39)
     out=home/"fit"
@@ -71,8 +71,10 @@ def train(home):
     opts=dict(lr=.00054,batch=128,factory=build,loss_fn=objective)
     warm=fit("BlendRim",data,631361,limit=7.,steps=128,**opts)
     del warm
-    for seed in SEEDS:
-        for name in order(seed):
+    if slot is not None:assert slot in range(8)
+    for j,seed in enumerate(SEEDS):
+        names=order(seed) if slot is None else [order(seed)[slot]]
+        for name in names:
             purge()
             f=out/f"{name}{seed}.json"
             t=f.with_suffix(".pt")
