@@ -92,3 +92,13 @@ The second [two-action](FORK_TEST.md) commitment links every reader prediction f
 |---|---|
 |Fork orders|15b990b4712020e610bad3d23aff0dee4d47a7ceaa30ab943c2c789fce176dd0|
 |Fork predictions|bd2b7f817eed338189b46f4a3d44d3841c9855fefd57c47bdb1ab1915dccebbd|
+
+
+## Separating means from spatial contrasts
+
+This [extension](CENTER_TEST.md) fixes the predictions of 70 readers on three new cohorts. It covers both budgets, eight paired seeds for every learned method, and all six analytical controls. The answers are still withheld.
+
+|Object|SHA-256|
+|---|---|
+|Center manifest|ddfd6884dec260468799d110940d8f8e03ae3329ea4386b2855ecb1a133c6fa9|
+|Center predictions|93520e291e66a7f4825afa1c0f5296201d332bf14877f1e8c1e63e6c9a25a225|
