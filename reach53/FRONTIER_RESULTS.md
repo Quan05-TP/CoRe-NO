@@ -1,5 +1,7 @@
 # Frontier | Where does the recovery signal end?
 
+**[Trajectory history correction](LINEAGE.md).** All 300 acoustic trajectories had been selected earlier in the project. Treat this as a retrospective comparison.
+
 **The primary test failed.** At a distance of 14 grid steps, Resolvent with Exchange ranked 8th and 9th among 38 readers under the two training budgets. It beat the local TraceJ0 and adaptive kernel implementations on both budgets. It lost to the best alternative for each of the five panels. The decision rule also lost to a single, fixed sampling pattern on average. These observations limit the scope of the reconstruction and acquisition claims.
 
 [Protocol](FRONTIER_TEST.md) · [Decision theory](FRONTIER_METHOD.md) · [Eligibility and gates](report/frontier/decision.json) · [Shared alternatives](report/frontier/shared.csv) · [Training cost](report/frontier/costs.csv)
@@ -8,7 +10,7 @@
 
 Estimate the last signed time increment in a central 4 × 4 patch from exterior measurements only. The model selects one of six purchases from 27 pilot scalars, then receives the chosen 48 scalars. The reconstruction task uses 75 in total. The criterion measures spatial variation after removing the patch mean. The uncentered increment is checked separately. No test family identity, pitch, equation or internal measurement is given. The scores do not establish recovery of the initial state or of unmeasured trajectories at arbitrary times.
 
-Data include 300 acoustic pressure trajectories from The Well, 160 passive scalar trajectories from PDEArena and 48 new, numerically simulated convection trajectories. These are 508 held trajectories and 13,956 windows at each distance. The five panels represent **three** weighted families. The task is a custom extraction. The PDEArena rows come from public training files withheld from this experiment's fitting. The simulation is a controlled test. None of these numbers is an official leaderboard result. The data checks passed, including overlap checks and two convection resolution comparisons. The earlier [APERTURE result](APERTURE_RESULTS.md) retains its separate duplicate-start warning.
+Data include 300 acoustic pressure trajectories from The Well, 160 passive scalar trajectories from PDEArena and 48 new, numerically simulated convection trajectories. These are 508 evaluation trajectories and 13,956 windows at each distance. The five panels represent **three** weighted families. The task is a custom extraction. The PDEArena rows come from public training files withheld from this experiment's fitting. The simulation is a controlled test. None of these numbers is an official leaderboard result. The original history checks and the two convection resolution comparisons passed. The expanded history check failed. The earlier [APERTURE result](APERTURE_RESULTS.md) retains its separate duplicate-start warning.
 
 The protocol was committed in `f7a444f` before field retrieval. The [split](report/frontier/proof/manifest.json), [purchase choices](report/frontier/proof/locked.json) and [forecasts](report/frontier/proof/sealed.json) were recorded in `9da4a51`, `54e3625` and `0bb3132` before scoring. The same team controlled the pipeline. The hashes record ordering and integrity, with no independent party administering the test.
 

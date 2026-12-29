@@ -1,5 +1,7 @@
 # Does a learned choice justify a third measurement?
 
+**[History correction](LINEAGE.md).** Inclusions validation chunk 32 was in the earlier trajectory ledger.
+
 After receiving 25 observations at times −2 and 0, a policy spent the remaining 25 readings at −1 (Mid) or −4 (Past). The two options were held back until the [orders](report/evidence/forkOrders.json) were committed. Both branches were then evaluated and [predictions](report/evidence/fork.json) committed before releasing the answers. See the [protocol](FORK_TEST.md) and [results](report/fork/).
 
 The primary comparison used Leverage with RelayPlain as the policy's source reader and deployed reader. We evaluated the deepest distance (14) with pressure and Rolls weighted equally. The two acoustic panels share the pressure weight. Thermal was supplementary. Positive gain means lower centered error. Intervals below use 10,000 paired cluster and seed draws.

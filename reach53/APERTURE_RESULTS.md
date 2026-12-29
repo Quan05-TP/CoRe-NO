@@ -1,5 +1,7 @@
 # Can a pilot select a better use of the next 48 measurements?
 
+**[Trajectory history correction](LINEAGE.md).** Earlier selections include at least 160 of the 200 acoustic episodes.
+
 **The registered test failed.** The distant spatial reader lost against the strongest alternatives and the pilot did not show a repeatable advantage over using its own purchase frequencies without looking at the values. All [predictions](PREDICTIONS.md) and [observation decisions](report/apertureheld/proof/locked.json) were frozen before scoring. The [protocol](APERTURE_HOLDOUT.md) fixes the primary gap and cohorts. The [full decision](report/apertureheld/decision.json) is negative.
 
 ## At the primary distance of 14

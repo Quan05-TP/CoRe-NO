@@ -1,5 +1,7 @@
 # Separating mean and spatial variation in a learned reconstruction
 
+**[History correction](LINEAGE.md).** Inclusions validation chunk 33 was in the earlier trajectory ledger.
+
 [Protocol](CENTER_TEST.md) · [Run](CENTER_RUN.md) · [Pre-answer ledger](report/evidence/center.json) · [Scores and contrasts](report/center/)
 
 All three panels met the input requirements. PartitionFocus failed the performance and mechanism criteria. No panel passed the joint requirements. The same eight paired seeds were used in both training budgets. Positive percentages denote reductions in normalized centered error. The macro statistic gives Scatter, Rolls and Plume equal weight.

@@ -1,12 +1,14 @@
 # H53 | Exterior measurements and interior spatial changes
 
-**[Independent results and limitations](RESULTS.md).** RelayPlain beat
+**[Acoustic trajectory audit](LINEAGE.md).** Frontier and several extensions reused earlier acoustic episodes. These results are retrospective. No new-holdout claim applies to those comparisons.
+
+**[Primary results and limitations](RESULTS.md).** RelayPlain beat
 the 12 application controls at both training budgets. The full 47-rival
 test failed, as did the older-record and [joint](JOINT_RESULTS.md) acquisition tests. The tables retain
 all primary comparators, without selecting a favorable reporting pool.
 
 [Distance and decision results](APERTURE_RESULTS.md) · [Frontier results](FRONTIER_RESULTS.md) ·
-[Disjoint calibration](DISJOINT.md) · [New cohort](FRONTIER_TEST.md) · [Reproduce Frontier](FRONTIER_RUN.md) ·
+[Disjoint calibration](DISJOINT.md) · [Original cohort plan](FRONTIER_TEST.md) · [Reproduce Frontier](FRONTIER_RUN.md) ·
 [Station outages](CUT_RUN.md) · [Run and reproduce](RUN.md) ·
 [Protocol](RESERVE.md) · [Scoring](READOUT.md) · [Methods](METHODS.md) ·
 [Development evidence](DEVELOPMENT.md) · [Acquisition supplement](AUXILIARY.md).
