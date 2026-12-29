@@ -1,6 +1,6 @@
 """Prospective acquisition steward. Write only on the research filesystem."""
-from concurrent.futures import ThreadPoolExecutor,as_completed
-import sys,time,itertools,os,io
+from concurrent.futures import ThreadPoolExecutor,ProcessPoolExecutor,as_completed
+import sys,time,itertools,fcntl
 from pathlib import Path
 import numpy as np
 import requests,h5py
@@ -48,6 +48,7 @@ class Public(Continued):
     def __init__(self,home,p,i,url):
         self.prefix=home/"range62a"/f"{p}{i:03d}"
         self.url=url
+        self.shared=home/"index62a"/p if p in PLANE else None
         self.chunks={}
         self.pos=0
         self.memo={}
@@ -77,6 +78,30 @@ class Public(Continued):
         self.head=a.read_bytes()
         assert d["url"]==url and ar.sha(self.head)==d["sha"]
         self.chunks["0:65536"]=d["sha"]
+
+    def part(self,pos,n):
+        if self.shared is None or n!=131072 or pos%65536:
+            return super().part(pos,n)
+        # Only HDF5 index pages from the identical pinned file can be
+        # shared. Synchronized by page, separate from sample storage.
+        self.shared.mkdir(exist_ok=True,parents=True)
+        previous=self.prefix
+        try:
+            self.prefix=self.shared
+            with (self.shared/f"lock{pos}").open("ab")as f:
+                fcntl.flock(f,fcntl.LOCK_EX)
+                return super().part(pos,n)
+        finally:
+            self.prefix=previous
+
+    def readinto(self,b):
+        # Use HDF5's native hyperslab index. Low-level enumeration can walk
+        # every preceding chunk under the process-global HDF5 lock.
+        if len(b)<=65536:return super().readinto(b)
+        start=self.pos
+        self.pos+=len(b)
+        b[:]=self.segment(start,len(b))
+        return len(b)
 
     def segment(self,start,n):
         return b"".join(self.part(start+i,min(n-i,MAX_PART))for i in range(0,n,MAX_PART))
@@ -126,18 +151,9 @@ def blocks(source,p,i):
             assert d.shape==(n,21,c,128,128)and d.dtype.str=="<f4"
             assert d.chunks==(1,1,c,128,128) and d.compression is None
             r=n-128+i
-            mem=c*128*128*4
             for e,start in enumerate((4,10)):
-                seq=[d.id.get_chunk_info_by_coord((r,t,0,0,0))for t in range(start,start+6)]
-                assert all(q.size==mem and q.filter_mask==0 for q in seq)
-                blocks_=[]
-                for q in seq:
-                    pos=q.byte_offset
-                    if blocks_ and pos==sum(blocks_[-1]):
-                        blocks_[-1][1]+=mem
-                    else:blocks_.append([pos,mem])
-                payload=b"".join(source.segment(*q)for q in blocks_)
-                a=np.frombuffer(payload,dtype=d.dtype).reshape(6,c,128,128)[:,0]
+                a=d[r,start:start+6,0,:,:]
+                assert a.shape==(6,128,128)
                 labels.append(dict(row=r,time=start,digest=ar.sha(a.tobytes())))
                 out.extend(emit(a,p,i,r,e,-1))
         shape=d.shape
@@ -197,22 +213,30 @@ def seal(home):
     print("seal",ar.stamp(f),len(hashes),"duplicates",len(duplicates),flush=True)
 
 
+def acquire(home,p,i,url):
+    for it in range(3):
+        try:
+            item(home,p,i,url)
+            return
+        except (OSError,RuntimeError)as exc:
+            print("retry",p,i,it,type(exc).__name__,flush=True)
+            if it==2:raise
+
+
 def collect(home,dest,slot):
-    def acquire(p,i,url):
-        for it in range(3):
-            try:
-                item(home,p,i,url)
-                return
-            except (OSError,RuntimeError)as exc:
-                print("retry",p,i,it,type(exc).__name__,flush=True)
-                if it==2:raise
     with ThreadPoolExecutor(4)as pool:
         urls=dict(zip(NAMES,pool.map(catalog,NAMES)))
+    with ProcessPoolExecutor(4)as pool:
         calls={}
-        for p in ("Cooling","Euler","Supernova","Shear","MHD"):
+        def work(p,i):
+            job=pool.submit(acquire,home,p,i,urls[p][i if p in VOLUME else 0])
+            calls[job]=(p,i)
+        for p in ("Euler","Shear","MHD"):
+            work(p,slot)
+        for p in ("Cooling","Supernova","MHD","Euler","Shear"):
             for i in range(slot,UNITS[p],8):
-                job=pool.submit(acquire,p,i,urls[p][i if p in VOLUME else 0])
-                calls[job]=(p,i)
+                if p in ("Euler","Shear","MHD")and i==slot:continue
+                work(p,i)
         issues=[]
         for f in as_completed(calls):
             p,i=calls[f]
