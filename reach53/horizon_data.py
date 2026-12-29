@@ -122,6 +122,14 @@ class Metadata(io.RawIOBase):
 
 
 def continuous_time(t):
+    # Short viscoelastic test files contain cadence 1 or 4 and repeated times.
+    if len(t)==20:
+        step=np.median(np.diff(t))
+        assert step>0.
+        choices=[k for k in sorted(range(14),key=lambda k:(abs(k-7),k))
+                 if np.max(np.abs(np.diff(t[k:k+7])/step-1.))<.01]
+        if not choices:raise ValueError("no regular short segment")
+        return choices[0]
     # Use only the clock. Prefer a complete 7-frame segment near the middle.
     choices=[k for k in sorted(range(10,45),key=lambda k:(abs(k-24),k))
              if np.max(np.abs(np.diff(t[k:k+7])-1.))<.01]
@@ -145,7 +153,7 @@ def header(root,f):
             assert t.shape==(f.rows,f.nt) and np.all(t==t[:1])
             t=t[0]
             b=table["buo_y"][:]
-            target=.5 if f.key=="test/u"else float(SMOKE[f.pos].split("_")[-1])
+            target=.5 if f.key in ("test/u","valid/u")else float(SMOKE[f.pos].split("_")[-1])
             assert (b==b.flat[0]).all()and round(float(b.flat[0]),5)==target
         else:t=h["dimensions/time"][:]
         if f.panel=="Elastic":

@@ -1,0 +1,16 @@
+# Fresh replication on a waveguide and two transport settings
+
+The [Census](CENSUS.md) aggregate narrowly ranked first among shared readers but failed its tests. Performance was concentrated at the shortest pitch in two acoustic geometries. Maze underperformed zero and all prior models were weak in Plume. We reserve a fresh evaluation of three nearby tasks plus a descriptive stress test. Only metadata and time coordinates have been consulted for these rows. Case eligibility and initialization hashes must be checked on every row. Same-family holdouts and a new physical family are different questions.
+
+## Data commitment
+
+[Exact cases](path_data.py) · [Extraction](horizon_data.py) · [Thermal solver](horizon_thermal.py)
+
+* **Maze** uses all 100 trajectories from The Well pressure maze, train chunk 11, frames 94–100. Earlier records include chunk 10. Group by episode. There are 2,700 windows per distance.
+* **Plume** uses rows 16–23 from each of 20 fixed PDEArena NavierStokes-2D validation files at 0.5, frames 5–11. Group by file. There are 2,400 windows per distance.
+* **Rolls** uses 24 new pairs of Rayleigh and Prandtl numbers with two new starts per pair at the same 96 grid, including refinement of cases 2 and 42. Keep the 5% maximum relative discrepancy requirement. This is parameter transfer under a shared solver prior. Group by parameter pair, giving 3,456 windows per distance.
+* **Elastic** uses the first segment of each of five other viscoelastic pressure files in The Well test archive. Use the earliest tie for the seven frames closest to start 7 with six positive steps within 1% of median cadence. The two 60-frame train files from Census are excluded. Five independent file labels do not establish independence of the underlying trajectories. Report 180 windows per distance descriptively. This task family has been seen in evaluation, so do not call it a newly discovered physical system.
+
+Collect 313 records with 8,736 windows per distance in total. Report all panels. Retain the public clock, 27+48 scalar purchase, observation layouts, 4 by 4 interior patch and native increment. Gap 14 remains primary. Gap 4, gap 8 and their pooled result with gap 14 are secondary. As in Census, the scale label in Rolls is temporal spacing. It is spatial pitch in the other three panels. A numerical value of 1 on the centered metric means zero-increment performance. Check against the previous manifests including Census. Any failed or duplicated record disqualifies a fresh test. No replacement of selected files or physical systems based on errors is allowed.
+
+The waveguide, smoke and thermal parameter shift receive equal weight. The fourth panel only enters a separate equal-family sensitivity. This excludes previously exhausted medium geometries from the fresh test. It does not supersede the six-panel study. Eight paired seeds, same combined reader bank and one random purchase per training row, 78 seconds and 16,384 updates, external observations only. Use [the same gate](CENSUS_METHOD.md), 10,000 paired cluster draws, seed 19058131 and supplementary comparisons to all previously scored spatial controls that use this acquisition. Register the method before revealing pilots, the decisions before acquisition and the predictions before scoring. The same team controls these file-based commitments.
