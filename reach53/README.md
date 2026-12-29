@@ -5,6 +5,7 @@ the 12 application controls at both training budgets. The full 47-rival
 test failed, as did the older-record and [joint](JOINT_RESULTS.md) acquisition tests. The tables retain
 all primary comparators, without selecting a favorable reporting pool.
 
+[Distance and decision results](APERTURE_RESULTS.md) · [New cohort](FRONTIER_TEST.md) ·
 [Station outages](CUT_RUN.md) · [Run and reproduce](RUN.md) ·
 [Protocol](RESERVE.md) · [Scoring](READOUT.md) · [Methods](METHODS.md) ·
 [Development evidence](DEVELOPMENT.md) · [Acquisition supplement](AUXILIARY.md).
