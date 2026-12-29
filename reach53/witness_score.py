@@ -192,7 +192,7 @@ def assess(contrasts,eligible):
 
 def costs(train,base,more,blind,extension=None):
     names=NEURAL if extension is None else extension[1].NEURAL
-    past=NEURAL[:42] if extension is None else NEURAL
+    past=NEURAL[:42] if extension is None else NEURAL+tuple(k for _,group in extension[2:] for k in group)
     for k in names:
         home=root(train,base,more,k,extension)
         for stage,files in (("search",(home/"search"/(label(k,r,lr)+".json")for r in TUNESEEDS for lr in RATES)),

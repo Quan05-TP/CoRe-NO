@@ -18,7 +18,10 @@ from .cut_blind import src_key
 
 
 def root(train,base,more,k,extension=None):
-    if extension is not None and k in extension[1].ARMS:return extension[0]
+    if extension is not None:
+        if k in extension[1].ARMS:return extension[0]
+        for home,arms in extension[2:]:
+            if k in arms:return home
     return train if k in NAMES else more if k in TRIALS else base
 
 
@@ -103,7 +106,9 @@ def search_record(train,base,more,extension=None):
     rates={}
     hashes={}
     banks_by_stage=[(base,SEARCH),(more,TRIALS),(train,NAMES)]
-    if extension is not None:banks_by_stage.append((extension[0],extension[1].ARMS))
+    if extension is not None:
+        banks_by_stage.extend(extension[2:])
+        banks_by_stage.append((extension[0],extension[1].ARMS))
     for home,names in banks_by_stage:
         choice=seal_search(home,names,save=False)
         assert choice==get(home/"rates.json")

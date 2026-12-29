@@ -10,6 +10,8 @@ from .frames import split
 
 
 def build(kind):
+    from .wavelength import ARMS as SCALE,Wavelength
+    if kind in SCALE:return Wavelength(kind)
     from .center import ARMS as FOCUS,build as focus
     if kind in FOCUS:return focus(kind)
     from .witness import NAMES as WITNESS,build as witness
