@@ -1,0 +1,29 @@
+# Path experiment specification
+
+[Case registration](PATH.md) · [Reader](path_operator.py) · [Policy](path_policy.py) · [Evaluation](path_study.py) · [Paired tests](horizon_stats.py)
+
+One follow-up motivated by Census. The nominations are **FieldStep** for recovery and **CrossGain** for acquisition under both budgets. The reader fits and policy training use simulations. Outcomes, pilots and purchases for the new trajectories have not been used to design these methods. The same research group controls all stages. This is an internal replication on new records within familiar families. The spatial and clock conventions follow [Census](CENSUS_METHOD.md).
+
+## Direction, amplitude and the flat alternative
+
+Let H be the 15-dimensional zero-mean subspace of a 4 by 4 patch, with inner product equal to mean elementwise product. The last increment, centered within the patch, is Y. Conditional on paid measurements X, the first-order condition for minimizing expected norm error on H involves E[(q−Y)/‖q−Y‖ | X], with a subgradient at coincidences. This is generally different from regressing the conditional mean, selecting one plane or predicting a confidence scalar.
+
+FieldStep fits a convex function of q conditional on X. Its backbone predicts the mean and an initial signed spatial contrast b, combining eight oriented views of the paid data. It also predicts four unconstrained, aligned residuals in H. Their supports are b plus the respective residual. A fifth support is the flat patch. Positive normalized masses p and scales r complete the function
+
+$$F(q|X) = \sum_j p_j \sqrt{\|q-c_j\|^2+r_j^2}.$$
+
+With $w_j=p_j/\sqrt{\|q-c_j\|^2+r_j^2}$, take three updates to $\sum_j w_j c_j/\sum_j w_j$. Concavity of the square root gives a tangent upper bound quadratic in the next query, tight at the current one. Minimizing that bound decreases F by at least half the sum of weights times the squared step, in exact arithmetic. This descent property refers only to the learned function. It provides no accuracy or calibration guarantee on a new system. The five supports need not represent true modes. Each conditional prediction is still confined to a small learned convex hull.
+
+In normalized units, train the gradient against the spatial sign smoothed at 0.003, at five detached queries 0, b, q, 1.6b and 2q−b, where q is the final prediction. These queries depend on the network. They are detached for the probe term and carry no labels. Equal weights on initial and final task losses (80% centered, 20% full), plus 0.12 times sign loss. Only simulation labels enter these losses. Report removal of the sign term, one update, weighted averaging, a collinear restriction, fixed spreads, removal of the temporal skip, and the backbone alone. These are matched training-budget controls.
+
+## What to observe
+
+For each simulation, freeze the reader and measure errors $e_i$ under each of six legal 48-scalar purchases. The policy input is only the common 27 readings, gap code and public cadence. Combine pilot Gram features with a sign-symmetric network applied to the ordered pilot, its differences and second difference. Predict centered utility $u_i=\mathrm{mean}(e)-e_i$ directly and through every pair $d_{ij}=e_j-e_i$. Fit the latter with sign cross-entropy weighted by absolute difference, and squared loss on absolute difference. At the conditional population optimum of both heads, the signed probability imbalance times mean absolute difference equals the expected gain in raw error. Zero-weight pairs have zero target gain.
+
+With the oriented incidence matrix B (rows +1 at i and −1 at j), $B^T B=6I-11^T$. Recover zero-sum potentials by projecting predicted gains through $B^T/6$. Average these with direct utilities before argmax. A secondary weighted odds head ranks residual risk relative to a flat reconstruction. No confidence labels, simulated strata or unpaid readings enter deployment. Examine removal of one utility estimator, either representation, cadence, a disagreement penalty, and selecting by estimated absolute swing. Older pairwise policies already use the complete graph. The change here is the physical error estimand, its second estimator, and pilot conditioning.
+
+## Fixed comparisons
+
+* Use [the Census budget and gate](CENSUS_METHOD.md). Use the same 1,658,880 simulation examples as before for all trained readers. Reuse all 36 previously frozen readers including spatial controls, with the same source, action, seed and sample-order checks as the eight new methods. Compare **58 readers** including 14 analytic methods on identical purchases, separately under CrossGain and Even. Include controls and ablations in the envelope. Group the 50 older methods and report the narrower prelisted ExternalAndKernel group as a secondary comparison.
+* Freeze FieldStep separately for each budget and seed. Train **24 policies**, including all 16 controls from Census, on identical paired outcomes over 1,290,240 separate simulations. Include all fixed, pilot-based, source and random controls. Recompute the matched-frequency reference per draw. Exclude hindsight from ranking. Acquisition effects are conditional on this reader. Generating six labels per row is an extra cost shared by trainable policies. A fixed layout avoids it. Reader time and policy time are separate, with no assertion of equal total cost against static methods.
+* Score the centered pooled norm ratio at distance 14, followed by full-field safety, using 10,000 paired cluster draws with seed 19058131. Equal weight to Maze, Plume and Rolls. Report each panel, the two public primary families, all four families including descriptive Elastic, other distances, and pooled distances. The gate and all three required views remain unchanged. No selection using replication errors or substitution of a favorable sensitivity for the registered endpoint.

@@ -52,3 +52,44 @@ class PathTests(unittest.TestCase):
             else:
                 ids = [i for f in d.inventory() if f.panel == p for i, _, _ in d.work(f)]
                 self.assertEqual(sorted(ids), list(range(n)))
+
+
+class DecisionTests(unittest.TestCase):
+    def test_paths(self):
+        from . import path_policy as policy, path_study as study
+        from .frontier_policy import OFFSET, L, N
+        self.assertEqual(len(study.DESIGN.readers), 58)
+        self.assertEqual(len(set(study.DESIGN.readers)), 58)
+        self.assertEqual(len(set(policy.POLICY)), 24)
+        p, _ = measurements()
+        q = torch.cat((p[:, :27], p[:, 75:76]//6, p[:, 76:77]), 1)
+        z = torch.rand(len(q), OFFSET+L+N)
+        z[:, :29] = q
+        z[:, 29] = torch.arange(len(q))%4
+        mirror = q.clone()
+        mirror[:, :27] *= -1
+        group = {}
+        for name in policy.POLICY:
+            net = policy.build(name)
+            group[name] = net
+            value, risk = net.scores(q)
+            self.assertEqual(value.shape, (len(q), N))
+            if name in policy.NEW:
+                torch.testing.assert_close(net.scores(mirror)[0], value)
+            loss = policy.objective(net, z)
+            self.assertTrue(torch.isfinite(loss))
+            loss.backward()
+            self.assertTrue(all(t.grad is not None and torch.isfinite(t.grad).all()
+                                for t in net.parameters()))
+        acts, risk = policy.decide(group, q, torch.arange(3))
+        self.assertEqual(risk.shape, (len(q), len(policy.POLICY), N))
+        self.assertTrue(((acts >= 0) & (acts < N)).all())
+
+    def test_consistency(self):
+        from . import path_policy as policy
+        net = policy.build("CrossGain").double()
+        error = torch.rand(19, 6, dtype=torch.double)
+        centered = error.mean(-1, True) - error
+        gains = centered @ net.edges.T
+        torch.testing.assert_close(gains @ net.edges / 6, centered)
+        torch.testing.assert_close(gains, (-error) @ net.edges.T)
