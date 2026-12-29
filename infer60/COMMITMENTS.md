@@ -9,3 +9,11 @@ The original reservation was made at ff0b36f. The nominee was committed at 4c7f4
 ## Input audit
 
 The split includes the 640 specified two-dimensional records and 400 Maxwell examples in 16 files. Across 1,040 records the full initial arrays and the chosen blocks each had 1,040 distinct hashes. No failed download was substituted. The optional per-simulation Seed attribute was unavailable in all five panels (the reader recorded unknown). We use frame and block hashes for the bytewise identity check, not that attribute for provenance. Different bytes do not establish independent simulation starts or rule out shared random streams. For paired inference resample the same row addresses across the five panels as planned. Use file clusters on Maxwell.
+
+## Locked choices
+
+The pilot lock for 42 readers, 37 choices, two budgets, and eight paired seeds is `bd2d1d1b90e8b5c5f0b1aecf7a612a08231f6f7acad12315d14a7c14cb13f349` (orders60a/locked.json). The 512-fit training ledger has SHA-256 `99fd71c782a32ce3afb9b92557c9e4e20f0cf75a3e92b7b12a0fcc578818f87c`. This commitment precedes replay on the optional blocks.
+
+## Separate companion inventory
+
+Reservation 5931b32 yielded 384 records, split61a/manifest.json SHA-256 `f74d42f7361991aa78abd58223305683230a1082261de45b162946bf57a127b9`. The input steward flagged 192 initial or block matches. Freeze this inventory pending a separate audit before making any claim of independence. No companion labels, purchases or pilot statistics were used to obtain the H60 lock.
