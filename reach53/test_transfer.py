@@ -44,3 +44,14 @@ class TestArchive(unittest.TestCase):
         with self.assertRaises(ValueError):f.readinto(b)
         self.assertEqual(f.seek(-3,2),82)
         with self.assertRaises(ValueError):f.readinto(b)
+
+    def test_hdf5_driver(self):
+        import h5py
+        import io
+        buffer=io.BytesIO()
+        with h5py.File(buffer,"w")as archive:
+            archive["solution"]=np.arange(12)
+        raw=buffer.getvalue()
+        wrapper=d.Bytes(len(raw),{0:raw})
+        with h5py.File(wrapper,"r")as archive:
+            np.testing.assert_array_equal(archive["solution"][:],np.arange(12))

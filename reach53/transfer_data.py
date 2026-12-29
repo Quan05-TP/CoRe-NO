@@ -239,12 +239,18 @@ def check_index(root,d):
     return data,values["offsets"],ar.stamp(path)
 
 
-class Bytes:
+class Bytes(io.RawIOBase):
     """Only verified metadata and the eight requested complete chunks are addressable."""
     def __init__(self,size,data):
         self.size=size
         self.data=data
         self.pos=0
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
 
     def seek(self,offset,whence=0):
         self.pos=(0,self.pos,self.size)[whence]+offset
@@ -283,12 +289,19 @@ def regions(positions,unit):
         yield begin,last+unit-begin
 
 
-def acquire(d,positions):
+def acquire(d,positions,cache=None):
     size=65536*d.channels
     data={}
     reads=[]
     for pos,n in regions(positions,size):
-        b=hd.read(d,pos,n,retries=3)
+        f = cache/(str(pos)+"_"+str(n)+".dat") if cache else None
+        if f is not None and f.is_file():
+            b = f.read_bytes()
+        else:
+            b=hd.read(d,pos,n,retries=3)
+            if f is not None:
+                ar.write(f,b)
+        assert len(b)==n
         reads.append([pos,n,ar.sha(b)])
         for start in positions:
             if pos<=start and start+size<=pos+n:
@@ -304,7 +317,7 @@ def capture(root,d,i,indices):
     j=fixed_at(i,d)
     info, offsets, head = indices
     positions=offsets[i]
-    fields, ranges = acquire(d,positions)
+    fields, ranges = acquire(d,positions,root/'bytes'/d.panel)
     chunks=[]
     frames=[]
     with h5py.File(Bytes(d.size,{**info,**fields}),"r") as f:
@@ -327,7 +340,9 @@ def retrieve(root,slot):
     for d in TASKS[slot::2]:
         index=meta(root,d)
         print("index",d.panel,len(index[0]),index[2],flush=True)
-        todo=list(range(COUNT))
+        capture(root,d,0,index)
+        print("validated first row",d.panel,flush=True)
+        todo=list(range(1,COUNT))
         for attempt in range(4):
             failed=[]
             with ThreadPoolExecutor(5) as pool:
