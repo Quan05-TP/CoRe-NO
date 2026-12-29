@@ -154,6 +154,8 @@ def compute(root,dest,paired=False):
     orders=root/"audit"/"forkblind53a"/"locked.json"
     assert stamp(orders)==get(dest/"evidence"/"fork.json")["locked"]=="15b990b4712020e610bad3d23aff0dee4d47a7ceaa30ab943c2c789fce176dd0"
     write(dest/"evidence"/"forkOrders.json",orders.read_bytes())
+    study(root,dest,"center","centerout53a","centerblind53a",
+          "93520e291e66a7f4825afa1c0f5296201d332bf14877f1e8c1e63e6c9a25a225",paired)
     for name in ("Update","Direct"):
         stats=root/"info53a"/(name+".csv")
         data=csv_rows(stats)
