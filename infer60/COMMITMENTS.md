@@ -19,3 +19,7 @@ The pilot lock for 42 readers, 37 choices, two budgets, and eight paired seeds i
 Reservation 5931b32 yielded 384 records, split61a/manifest.json SHA-256 `f74d42f7361991aa78abd58223305683230a1082261de45b162946bf57a127b9`. The input steward flagged 192 initial or block matches. Freeze this inventory pending a separate audit before making any claim of independence. No companion labels, purchases or pilot statistics were used to obtain the H60 lock.
 
 The [overlap investigation](LINEAGE.md) found that 96 records match the original diffusion-labelled panel. Count only 288 as new. No rows were replaced. The correction is recorded before scoring.
+
+## Sealed H60 forecasts
+
+The SHA-256 of fore60a/sealed.json is `aff2dd446052723bcb94848d84a316a9a5eb02b92b2b0301243483d74ef8e663`. The integrity check covered all 2,772 forecasts, including 448 neural checkpoint replays on six panels and 14 analytic methods on the same six panels. It checked the full pilot and purchase file digests and the weight references against the locked decisions. This commitment precedes opening the scoring stage.
