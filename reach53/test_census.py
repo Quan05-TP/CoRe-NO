@@ -183,3 +183,21 @@ class EffectTest(unittest.TestCase):
         z[..., 0] += .003
         with self.assertRaises(AssertionError):
             e.allocations(raw, r, z)
+
+
+class ZeroReference(unittest.TestCase):
+    def test_mixed_roundoff_only(self):
+        from . import census_effects as e
+        y = np.array([.7, .1, 0., 1.e-16])
+        a = np.zeros((2, 3, 4, 10, len(e.METHODS)))
+        v = a[..., e.METHODS.index("Zero")]
+        v[...] = y[None, None, :, None]
+        v[..., 7:9] *= 1. + 2*np.finfo(float).eps
+        self.assertGreater(e.check_zero(a, y), 0.)
+        v[0, 0, 0, 1] += 1.e-16
+        with self.assertRaises(AssertionError):
+            e.check_zero(a, y)
+        v[0, 0, 0, 1] = .7
+        v[0, 0, 2, 7] += 1.e-23
+        with self.assertRaises(AssertionError):
+            e.check_zero(a, y)

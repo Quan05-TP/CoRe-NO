@@ -38,6 +38,20 @@ def allocations(raw, rate, audited):
     return a
 
 
+def check_zero(a, y):
+    # The six individual losses, the selected one and their minimum are
+    # exact. Summing six rounded floats or frequencies is not a bitwise
+    # identity. Only the two expectations allow ordinary roundoff.
+    z = a[..., METHODS.index("Zero")]
+    expected = np.broadcast_to(y[None, None, :, None], z.shape)
+    for k in (0, 1, 2, 3, 4, 5, 6, 9):
+        np.testing.assert_array_equal(z[..., k], expected[..., k])
+    eps = np.finfo(np.float64).eps
+    np.testing.assert_allclose(z[..., 7:9], expected[..., 7:9], atol=0., rtol=16*eps)
+    diff = np.abs(z[..., 7:9]-expected[..., 7:9])
+    return float((diff / np.maximum(expected[..., 7:9], np.finfo(np.float64).tiny)).max())
+
+
 def sample(root, p, tick, keep, seal):
     items = []
     for i in range(8):
@@ -52,7 +66,7 @@ def sample(root, p, tick, keep, seal):
         del z
     r, f, w = map(np.stack, zip(*items))
     a = allocations(r, f, w)
-    assert np.array_equal(a[..., METHODS.index("Zero")], np.broadcast_to(y[None, None, :, None], a.shape[:4]))
+    print("zero_roundoff", p, check_zero(a, y), flush=True)
     return a, f, y, units
 
 
