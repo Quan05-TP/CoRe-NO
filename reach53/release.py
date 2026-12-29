@@ -127,6 +127,13 @@ def compute(root,dest,paired=False):
           "a419557c8e4ba80e9fa611af73bea9c4a321e6548baa6d66867b4063f350c12f",paired)
     study(root,dest,"cut","cutout53a","cutblind53a",
           "cd1223b1f58e6d1bd902c3b65000c66b34c80fa6b772fddfd52a8251df43518a",paired)
+    study(root,dest,"witness","proofout53a","proofblind53a",
+          "320756df8551256e3be0ce10d8ccf3bd39608f715dbec41614d030e7b4653afb",paired)
+    study(root,dest,"fork","forkout53a","forkblind53a",
+          "bd2b7f817eed338189b46f4a3d44d3841c9855fefd57c47bdb1ab1915dccebbd",paired)
+    orders=root/"audit"/"forkblind53a"/"locked.json"
+    assert stamp(orders)==get(dest/"evidence"/"fork.json")["locked"]=="15b990b4712020e610bad3d23aff0dee4d47a7ceaa30ab943c2c789fce176dd0"
+    write(dest/"evidence"/"forkOrders.json",orders.read_bytes())
     for name in ("Update","Direct"):
         stats=root/"info53a"/(name+".csv")
         data=csv_rows(stats)
