@@ -150,3 +150,8 @@ The [reservation](FRONTIER_TEST.md) in f7a444f precedes field retrieval. The 508
 ## Frontier action commitment
 
 All eight training seeds now have both reader and decision checkpoints. Eleven learned rules, six fixed rules, one aggregate source rule and twelve covariance rules have frozen assignments. Uniform and frequency-matched values will be integrated analytically, and hindsight is diagnostic. Before releasing any 48-value options, the SHA-256 of the complete action ledger is `00d6654a8f720ddac9303bf6bc7f947b86f20bd7e4a6d5ed9fc3e622dea9dbf6`.
+
+
+## Frontier prediction commitment
+
+All 1,990 arrays across the 24 learned readers, 14 deterministic alternatives and five cohorts passed the integrity checks. Forecasts are conditional on a single packet per action. Before reading the held increments, the SHA-256 of the complete prediction ledger is `06b040759770f734d0856625225eb4a32454791d748348342dc05f28b6ee4cce`.
