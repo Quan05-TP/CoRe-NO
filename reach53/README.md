@@ -1,5 +1,7 @@
 # H53 | Exterior measurements and interior spatial changes
 
+**Census** adds a separate cohort checked against the expanded history, six panels, two training clocks, and a conditional estimate of recoverable spatial components. [Protocol](CENSUS.md) · [Method](CENSUS_METHOD.md) · [Reproduction](CENSUS_RUN.md) · [Error decomposition](CENSUS_AUDIT.md) · [Supplementary controls](CENSUS_CONTROLS.md).
+
 **[Acoustic trajectory audit](LINEAGE.md).** Frontier and several extensions reused earlier acoustic episodes. These results are retrospective. No new-holdout claim applies to those comparisons.
 
 **[Primary results and limitations](RESULTS.md).** RelayPlain beat
