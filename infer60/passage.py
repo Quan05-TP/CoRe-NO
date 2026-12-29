@@ -238,7 +238,10 @@ def estimate(x,view,full):
     # Predict the largest norm gain guaranteed by the assumed posterior
     # second moment when a deterministic fallback is available.
     family=torch.stack([p[:,full.idx==i].sum(1)for i in range(len(FAMILIES))],1)
+    lower=(p*norm(centered_mu-z[:,None])).sum(1)
+    upper=(p*((centered_mu-z[:,None]).square().mean(-1)+var).sqrt()).sum(1)
     return dict(center=z,spatial=centered(mu),target=mu,linear=instant,mode=mode,
+        lower=lower,upper=upper,
         warm=warm,scale=scale,within=spread(W),between=spread(B),law=family,
         concentration=p.square().sum(1),before=stats[:,4],after=stats[:,0],
         best=stats[:,1])
