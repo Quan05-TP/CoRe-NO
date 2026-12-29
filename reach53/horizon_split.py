@@ -66,16 +66,20 @@ def check(root,p,i,mapping,samples=SAMPLES,start=(13579111,1867)):
         assert d["size"]==96 and d["peak_cfl"]<1 and d["max_boundary"]<1.e-9
     else:
         f,j,k=mapping[p,i]
-        assert (d["url"],d["row"],d["first"],r["unit"])==(f.url,j,f.first,k)
+        first=f.first
+        if p=="Elastic":
+            from .horizon_data import continuous_time
+            first=continuous_time(ar.get(root/"headers"/(f.tag+".json"))["clock"][j])
+        assert (d["url"],d["row"],d["first"],r["unit"])==(f.url,j,first,k)
         assert d["head"]==ar.stamp(root/"headers"/(f.tag+".json"))
         begin=f.offset+f.frame*f.nt*j
         runs=d["ranges"]
         assert runs[0]==[begin,f.frame,d["initial"]]
-        off=begin+f.first*f.frame
+        off=begin+first*f.frame
         for a,n,digest in runs[1:]:
             assert a==off and n>0 and not n%f.frame and len(digest)==64
             off+=n
-        assert off==begin+(f.first+7)*f.frame
+        assert off==begin+(first+7)*f.frame
     t=ar.load(root/"records"/f"{p}{i}.npz",r["record"])
     n=r["n"]
     assert t["y"].shape==(n,16)and all(np.isfinite(v).all()and len(v)==n for v in t.values())
@@ -86,7 +90,7 @@ def check(root,p,i,mapping,samples=SAMPLES,start=(13579111,1867)):
 
 def split(root,previous,pilot,options,answers,audit,
           survey=(PANELS,COUNTS,UNITS,WINDOWS,SAMPLES,inventory,work),
-          past=None,start=(13579111,1867)):
+          past=None,start=(13579111,1867),audit_extension=None):
     panels,counts,groups,totals,samples,files,assign=survey
     seen,items,blocks,sources=history(previous,past is not None)
     if past is not None:
@@ -102,6 +106,7 @@ def split(root,previous,pilot,options,answers,audit,
                 items.add(identity(old_row,True))
                 blocks.add(old_row["block"])
             sources["aperture/"+p]=dict(sha=ar.stamp(f),records=len(s))
+    if audit_extension is not None:audit_extension(seen,items,blocks,sources)
     mapping={(f.panel,i):(f,j,k)for f in files()for i,j,k in assign(f)}
     keys=("initial","id","block")
     allkeys={k:[]for k in keys}

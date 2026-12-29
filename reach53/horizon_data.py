@@ -121,6 +121,14 @@ class Metadata(io.RawIOBase):
         return n
 
 
+def continuous_time(t):
+    # Use only the clock. Prefer a complete 7-frame segment near the middle.
+    choices=[k for k in sorted(range(10,45),key=lambda k:(abs(k-24),k))
+             if np.max(np.abs(np.diff(t[k:k+7])-1.))<.01]
+    if not choices:raise ValueError("no regular seven-frame interval")
+    return choices[0]
+
+
 def header(root,f):
     p=root/"headers"/(f.tag+".json")
     if p.exists():
@@ -132,13 +140,18 @@ def header(root,f):
         assert z.shape==(f.rows,f.nt,f.h,f.w) and z.dtype.str==f.dtype
         assert z.id.get_offset()==f.offset and not z.chunks
         if f.panel=="Plume":
-            t=h["train/t"][:]
-            assert t.shape==(32,56) and np.all(t==t[:1])
+            table=h[f.key.split("/")[0]]
+            t=table["t"][:]
+            assert t.shape==(f.rows,f.nt) and np.all(t==t[:1])
             t=t[0]
-            b=h["train/buo_y"][:]
-            assert (b==b.flat[0]).all()and round(float(b.flat[0]),5)==float(SMOKE[f.pos].split("_")[-1])
+            b=table["buo_y"][:]
+            target=.5 if f.key=="test/u"else float(SMOKE[f.pos].split("_")[-1])
+            assert (b==b.flat[0]).all()and round(float(b.flat[0]),5)==target
         else:t=h["dimensions/time"][:]
-        assert t.shape==(f.nt,)and np.all(np.diff(t)>0)
+        if f.panel=="Elastic":
+            assert t.shape==(f.rows,f.nt)and np.isfinite(t).all()
+            for a in t:continuous_time(a)
+        else:assert t.shape==(f.nt,)and np.all(np.diff(t)>0)
     archive.put(p,dict(file=asdict(f),clock=t.tolist(),head=archive.sha(s.head),
             meta=[[a,n,archive.sha(q)]for (a,n),q in sorted(s.extra.items())]))
 
@@ -189,6 +202,9 @@ def collect(root,f,i,j,cluster):
     base=f.offset+f.frame*f.nt*j
     ranges=[]
     def span(s,n):
+        if n*f.frame>2097152:
+            assert n>1
+            return span(s,n//2)+span(s+n//2,n-n//2)
         pos=base+s*f.frame
         try:data=read(f,pos,n*f.frame,retries=4)
         except OSError:
@@ -197,17 +213,22 @@ def collect(root,f,i,j,cluster):
         ranges.append([pos,len(data),archive.sha(data)])
         return data
     initial=archive.sha(span(0,1))
-    b=span(f.first,7)
+    clock=np.asarray(z["clock"])
+    if f.panel=="Elastic":
+        clock=clock[j]
+        first=continuous_time(clock)
+    else:first=f.first
+    b=span(first,7)
     y=np.frombuffer(b,dtype=f.dtype).reshape(7,f.h,f.w)
-    t=np.asarray(z["clock"])[f.first:f.first+7]
+    t=clock[first:first+7]
     assert np.isfinite(y).all()
     def windows():
-        for scale in ((1,3,6)if f.panel in ("Scatter","Maze","Jump")else (1,3)):
+        for scale in ((1,3,6)if f.panel in ("Scatter","Maze","Jump","Elastic")else (1,3)):
             def positions(k):return (k//4,k*3//4)if 18*scale<=k//4 else (k//2,)
             centers=list(itertools.product(positions(f.h),positions(f.w)))
             for j0 in range(3):
                 yield extract(y[j0:j0+5],t[j0:j0+5],centers,scale,scale)
-    save(root,f.panel,i,cluster,dict(url=f.url,row=j,first=f.first,initial=initial,
+    save(root,f.panel,i,cluster,dict(url=f.url,row=j,first=first,initial=initial,
          block=archive.sha(b),ranges=ranges,head=archive.stamp(p)),merge(windows()))
 
 
