@@ -132,3 +132,54 @@ class PolicyTest(unittest.TestCase):
         self.assertTrue((a==b).all())
         torch.testing.assert_close(r,t)
         self.assertTrue((b[:,16:22]==torch.arange(6)).all())
+
+
+class AuditTest(unittest.TestCase):
+    def test_nested_signed(self):
+        from . import census_audit as a
+        from . import horizon_stats as hs
+        from .census_study import PRNG,PANELS,UNITS
+        grid=c.query_grid().double()
+        p,y=measurements()
+        net=c.Census("Census")
+        with torch.no_grad():
+            v=a.extract(net,p)
+            self.assertEqual(v.shape,(36,35))
+            s=a.describe(y.double(),v.double(),net(p).double(),grid)
+        self.assertTrue(torch.isfinite(s).all())
+        z=c.centered(y.double())
+        d=a.envelope(z,-z,grid)
+        self.assertTrue((d["signed"]<1.e-12).all())
+        torch.testing.assert_close(d["positive"],a.norm(z))
+        w=a.envelope(z,torch.zeros_like(z),grid)
+        torch.testing.assert_close(w["grid"],a.norm(z))
+        torch.testing.assert_close(w["signed"],a.norm(z))
+        totals=a.condensed(s,np.arange(len(s))%2,2,2)
+        plan=hs.design(53,PRNG,count=8,sizes=dict(zip(PANELS,UNITS)))
+        q=a.summarize([totals]*8,plan,"Elastic",device="cpu")
+        self.assertTrue(np.isfinite(q).all())
+        self.assertEqual(len(q),62)
+        self.assertTrue(len(list(a.export(q,"Elastic","time",14,"Even")))>20)
+
+
+class EffectTest(unittest.TestCase):
+    def test_realized_value(self):
+        from . import census_effects as e
+        from . import horizon_stats as hs
+        rng = np.random.default_rng(4)
+        b = hs.design(53, e.PRNG, count=8, sizes=dict(Elastic=2))
+        raw = rng.random((8, 3, 9, 6, len(e.METHODS)))
+        r = np.eye(6)[rng.integers(0, 6, raw.shape[:3])]
+        x = raw[..., 0]
+        z = np.zeros(x.shape[:3]+(len(e.POLICIES),))
+        z[..., [e.POLICIES.index(k) for k in e.ACTIONS]] = np.concatenate(
+            ((x*r).sum(3, keepdims=True), x, x.mean(3, keepdims=True),
+             (x*r.mean(2, keepdims=True)).sum(3, keepdims=True), x.min(3, keepdims=True)), axis=3)
+        a = e.allocations(raw, r, z)
+        s = e.summarize(b, "Elastic", a, r, np.ones(9), np.arange(9)%2, device="cpu")
+        lines = list(e.export("Elastic", "fixed", "all", s))
+        self.assertEqual(len(lines), 9*len(e.METHODS))
+        self.assertAlmostEqual(float(s[0, 0, 0]), float((x*r).sum(3).mean()))
+        z[..., 0] += .003
+        with self.assertRaises(AssertionError):
+            e.allocations(raw, r, z)
