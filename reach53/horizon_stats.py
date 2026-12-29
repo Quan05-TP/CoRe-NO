@@ -124,7 +124,7 @@ def rule_names_for_tests():return CHOICES[len(ORDERS):]
 
 
 def combined(a,families=FAMILIES,contrast=CONTRAST):
-    assert a.shape[0]==5
+    assert contrast and all(np.shape(w)==(a.shape[0],) for w in contrast.values())
     terms=[a]
     for group in families.values():terms.append(a[list(group)].mean(0,keepdims=True))
     for w in contrast.values():
