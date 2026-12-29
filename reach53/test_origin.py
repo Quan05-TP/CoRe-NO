@@ -50,3 +50,43 @@ class Tests(unittest.TestCase):
                 continue
             rows = [i for f in d.inventory() if panel==f.panel for i, _, _ in d.work(f)]
             self.assertEqual(sorted(rows), list(range(n)))
+
+
+class DecisionTests(unittest.TestCase):
+    def test_paths(self):
+        from . import origin_policy as policy, origin_study as study
+        from .frontier_policy import OFFSET, L, N
+        self.assertEqual(len(study.DESIGN.readers), 66)
+        self.assertEqual(len(set(study.DESIGN.readers)), 66)
+        self.assertEqual(len(set(policy.POLICY)), 32)
+        p, _ = measurements()
+        q = torch.cat((p[:, :27], p[:, 75:76]//6, p[:, 76:77]), 1)
+        z = torch.rand(len(q), OFFSET+L+N)
+        z[:, :29] = q
+        z[:, 29] = torch.arange(len(q))%4
+        mirror = q.clone()
+        mirror[:, :27] *= -1
+        group = {}
+        for name in policy.POLICY:
+            net = policy.build(name)
+            group[name] = net
+            value, risk = net.scores(q)
+            self.assertEqual(value.shape, (len(q), N))
+            if name in policy.NEW:
+                torch.testing.assert_close(net.scores(mirror)[0], value)
+            loss = policy.objective(net, z)
+            self.assertTrue(torch.isfinite(loss))
+            loss.backward()
+            self.assertTrue(all(t.grad is not None and torch.isfinite(t.grad).all()
+                                for t in net.parameters()))
+        acts, risk = policy.decide(group, q, torch.arange(3))
+        self.assertEqual(risk.shape, (len(q), len(policy.POLICY), N))
+        self.assertTrue(((acts >= 0) & (acts < N)).all())
+
+    def test_counterfactual(self):
+        from .origin_policy import supervision
+        err = torch.rand(54, 6)
+        floor, better, worse = supervision(err, False).unbind(1)
+        torch.testing.assert_close(floor[:, :1] - floor, better-worse)
+        self.assertTrue((floor.amin(-1) == 0.).all())
+        torch.testing.assert_close(supervision(err, False), supervision(err+5., False))
