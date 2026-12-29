@@ -1,5 +1,7 @@
 # H60 | Transfer to held-out dynamics under one observation budget
 
+> **Archive correction.** The fourth stem hyp has diffusion metadata and shares 96 records with diff. Read the [pre-score investigation](LINEAGE.md) before interpreting the originally reserved table below. Keep the recorded addresses and all rows.
+
 This is a prospective follow-up to [H53](../reach53/H53_ZH.md). No old outcome becomes a new test. We inspected archive and HDF5 metadata, the observation operator, and the earlier papers' code. Selection below precedes downloading the fields from these archives. Confirm transfer for these named equations and implementations only. Family names are known to the study designer. No training or tuning on those simulations, no governing coefficients or target-family IDs at inference. No target domain statistics, fitting across queries, or answer-dependent record replacement. One unknown record per call. Archive aliases and repeated initials must be reported. Any failure of a required archive leaves the test incomplete.
 
 ## Data to be held out
