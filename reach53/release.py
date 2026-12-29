@@ -156,6 +156,8 @@ def compute(root,dest,paired=False):
     write(dest/"evidence"/"forkOrders.json",orders.read_bytes())
     study(root,dest,"center","centerout53a","centerblind53a",
           "93520e291e66a7f4825afa1c0f5296201d332bf14877f1e8c1e63e6c9a25a225",paired)
+    study(root,dest,"scaleheld","scaleout53a","scaleblind53a",
+          "93fa8c299802242a4d03c3cfee0707685543e5a73ebb77c77c627889dac40917",paired)
     for name in ("Update","Direct"):
         stats=root/"info53a"/(name+".csv")
         data=csv_rows(stats)
