@@ -66,3 +66,88 @@ first run each had a short warmup. A repeat may use separate invocations
 for controls and Compass. The second local run uses randomized order,
 four new optimization seeds, and the same source rows and old panels.
 It tests seed sensitivity only.
+
+
+## Repeating the screen
+
+The follow-up takes four new seeds and eight configurations on the
+same four **development** panels. None of the twenty earlier fits are
+included in the means. Order was shuffled within seed. The release has
+[all runs](report/scale/replicates.csv), [input, order and weight hashes](report/scale/repeats.json)
+and [the distance-14 breakdown](report/scale/repeated_intervals.csv).
+Each macro uses equal panel weights. Time and updates refer to 50 s
+and 8,192 updates on the same local RTX 4060 trajectory.
+
+|Method|Time|Time at 14|Updates|Updates at 14|
+|---|---:|---:|---:|---:|
+|RelayPlain|0.884596|0.969411|0.894694|0.974322|
+|NoProductFocus|0.881291|0.971145|0.889235|0.974547|
+|UnitLength|0.881524|0.971295|0.889274|0.974961|
+|EdgeOnly|0.873311|0.968077|0.878920|0.969246|
+|NoContrast|0.873551|0.968809|0.877869|0.968991|
+|FixedLoss|0.875087|0.966760|0.881987|0.968861|
+|HalfWeight|0.872802|0.968324|0.876767|0.968103|
+|Wavelength|0.873450|0.969169|0.876951|0.967938|
+
+Choose the lower error per panel after averaging seeds. Wavelength gains
+0.858% and 1.350% over the better of RelayPlain and NoProductFocus at
+the two budgets. Each seed also wins in a within-seed comparison.
+At 14 the gains are 0.025% (two of four seeds) and 0.611% (four of four).
+Including the other five controls reverses the comparison to −0.118%
+and −0.043% overall and −0.344% and −0.038% at 14. All four seed
+contrasts are negative against this larger envelope in every setting.
+
+The full errors on all layouts, restricted to Wavelength and RelayPlain,
+were 0.79514 versus 0.80727 on time and 0.80118 versus 0.81917 on updates.
+The spatial findings depend on the sampling scale. At gap 14 pressure
+and pitch 1, the change from RelayPlain to Wavelength was 0.75503 to
+0.69872 at equal time. At pitch 3 the respective errors were 0.99688
+and 0.99697. Both exceeded 1 at pitch 6. On temperature at the shortest
+interval, 0.95588 **increased** to 0.97654, with a similar regression at
+equal updates. This is evidence for scale-aware inputs on a subset of
+the data. It does not isolate the proposed output multiplier or establish
+a uniform recovery law. The [prospective test](SCALE_TEST.md) retains
+the original nominee.
+
+```sh
+python -m reach53.scale_repeat train REPEATS DATA REPORT
+python -m reach53.scale_repeat report REPEATS DATA REPORT cuda
+python -m reach53.branch_dev REPEATS DATA REPORT cuda
+```
+
+REPEATS is a sibling of the first training folder, to reuse the exact
+source bank. The two report commands also accept cpu as the last argument.
+All follow-up comparisons are on a previously scored set.
+
+
+## Decision opportunity
+
+The [audit](report/scale/opportunity.csv) includes all three gaps and
+three frozen readers. There are four admissible actions within a gap.
+The order is tight Mid, tight Past, wide Mid, wide Past. Readers keep
+three frames and 25 stations. Mid reads −2, −1, 0 and Past reads −4,
+−2, 0. The two layouts at each spacing are the original clean inputs,
+with no change in information or reader training.
+
+The table gives Wavelength at gap 14, time checkpoint. Fixed is the
+best constant layout chosen after scoring separately per seed and panel,
+then averaged. Time chooses the better constant spacing and uses the
+true answer to vary the time step per window. Space does the converse.
+Both is the minimum loss of all four outcomes in each window. The last
+three columns all require the hidden answer and are **unattainable
+controls** for ordinary deployment. The same caveat applies to per-seed
+target-based choice of a constant.
+
+|Panel|Fixed|Time|Space|Both|
+|---|---:|---:|---:|---:|
+|Wave|0.924963|0.895575|0.898455|0.871018|
+|Rolls|0.923177|0.848336|0.877477|0.810389|
+|Plume|1.000147|0.994781|0.995206|0.990387|
+|Gas|0.998439|0.983282|0.983452|0.970724|
+
+At this distance, even freely choosing among all four layouts could
+reduce pressure error by at most 5.83% on this reader and temperature
+error by 12.22%. The analogous ceiling on smoke is below one percent.
+These ceilings conflate unpredictable error with the value of a decision.
+Only an out-of-sample policy that cannot see the answers can show how
+much of the opportunity is accessible.
