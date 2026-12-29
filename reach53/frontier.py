@@ -149,6 +149,10 @@ class Ray(Chord):
 def objective(net,batch,weight=.36):
     y=batch[:,-17:-1]
     p=choose(batch[:,:-1],batch[:,-1].long())
+    return scored(net,p,y)
+
+
+def scored(net,p,y):
     dc,b,score,unit=net.path(p)
     a,z=objective_pair(y,dc+b,unit)
     err=risk(centered(a),centered(z))
