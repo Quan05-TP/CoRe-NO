@@ -94,7 +94,7 @@ class Chord(nn.Module):
         op=self.directions.index_select(0,code)
         h=torch.bmm(c,op)
         leading,dtime,trans=h.split((150,75,150),-1)
-        if self.name=="SelfScale":v=scale(dtime[:,0])
+        if self.name=="SelfScale" or getattr(self,"scale_paid",False):v=scale(dtime[:,0])
         dtime=dtime/v[:,None]
         trans=trans/v[:,None]
         k=scale(leading,.02)
