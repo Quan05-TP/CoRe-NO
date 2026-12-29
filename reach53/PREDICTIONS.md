@@ -135,3 +135,13 @@ All 1,350 arrays passed shape, finiteness and file-digest checks before opening 
 |Object|SHA-256|
 |---|---|
 |APERTURE predictions|485cee5f1d832c0c556c450ff5bc1159ecac20894c71f4d6623f68195a2e880f|
+
+
+## Frontier trajectory commitment
+
+The [reservation](FRONTIER_TEST.md) in f7a444f precedes field retrieval. The 508 records have distinct starting arrays, IDs and seven-frame hashes or controlled-trace hashes. No direct match was found against available prior manifests, including APERTURE. The scan compared 5,626 prior initial hashes and 4,038 prior record and block identifiers. Use of new rows from familiar files and families does not establish transfer to unseen equations. On the two mesh checks the maximum increment discrepancies were 0.0000352 and 0.006357. All 13,956 windows are retained. Only the initial 27 scalar values and geometry are eligible at the decision step. The next 48 remain unavailable to the decision maker.
+
+| Object | SHA-256 |
+| --- | --- |
+| Frontier partition | 8a9b2f31b32bfa80c6075281d5686c7300b472fd2c41fcf3eaa2e3e073440dae |
+| Pilot manifest | c6773ef17f48f45270eb6d4dbec5aa3c7b9ea80a4f274acaf2822304c0665134 |
