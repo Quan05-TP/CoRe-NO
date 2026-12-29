@@ -98,7 +98,7 @@ def assess(data,net,heads,device="cuda"):
     return [dict(**i,**dict(zip(fields,v))) for i,v in zip(index,all_values)]
 
 
-def heads(home,slot,name,tick,cal,net,m):
+def heads(home,slot,name,tick,cal,net,m,warmup=2.):
     where=home/tick/name/str(slot)
     where.mkdir(parents=True,exist_ok=True)
     seed=728140+slot*123
@@ -110,7 +110,12 @@ def heads(home,slot,name,tick,cal,net,m):
     assert m["source"]!=digest(cal)
     print("prepared",name,tick,prep,key,flush=True)
     params=dict(factory=Support,loss_fn=loss,lr=LR)
-    fit(ARMS[0],trial,92314,limit=2.,steps=128,**params)
+    if warmup is None:
+        # This pass does not contribute weights, gradients, steps or wall time
+        # to any scored arm. A slow graph initialization cannot invalidate it.
+        from .warmup import prime
+        prime(ARMS[0],trial,92314,**params)
+    else:fit(ARMS[0],trial,92314,limit=warmup,steps=128,**params)
     result={}
     draw=None
     for kind in balanced(ARMS,slot):

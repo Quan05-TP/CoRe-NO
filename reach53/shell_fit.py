@@ -36,23 +36,24 @@ def training(root,stage):
 def method(name):return Shell(name)if name in MOMENTS else build(name)
 
 
-def run(home,slot,root):
+def run(home,slot,root,arms=ARMS,build_model=method,criterion=loss,prior=None):
     configure()
     assert slot in range(8)and torch.cuda.device_count()==1 and "A800"in torch.cuda.get_device_name()
     for i in range(8):await_fit(root/"medium55a"/f"lane{i}.log",i,timeout=13000)
+    if prior:await_fit(root/prior/f"lane{slot}.log",slot,timeout=18000)
     torch.cuda.set_per_process_memory_fraction(.57)
     data=prepare(training(root,0),SEEDS[slot])
     dev=released(root)
     stamp=digest(data)
     draw=None
-    fit(REF[0],data,20871,limit=10.,steps=128,factory=method,loss_fn=loss)
-    jobs=balanced(ARMS,slot)
+    fit(arms[0],data,20871,limit=10.,steps=128,factory=build_model,loss_fn=criterion)
+    jobs=balanced(arms,slot)
     for name in jobs:
         path=home/f"{name}_{slot}.json"
         purge()
         if not path.exists():
             net,stats,states=fit(name,data,SEEDS[slot],lr=LR,batch=128,limit=LIMIT,steps=STEPS,
-                                 factory=method,loss_fn=loss)
+                                 factory=build_model,loss_fn=criterion)
             ar.put(path,dict(stats=stats,slot=slot,seed=SEEDS[slot],source=stamp,
                              file=snapshot(path.with_suffix(".pt"),states)))
             del net,states
@@ -63,7 +64,7 @@ def run(home,slot,root):
         assert proof["stats"]["draw"]==draw
         result=[]
         for tick in CLOCKS:
-            net=restore(method(name),path,tick)
+            net=restore(build_model(name),path,tick)
             result.extend(dict(slot=slot,clock=tick,lead=name,**r)for r in assess(dev,net,{}))
             del net
         fn=path.with_suffix(".csv")
@@ -73,12 +74,12 @@ def run(home,slot,root):
     print("end",slot,flush=True)
 
 
-def collect(home):
+def collect(home,arms=ARMS):
     data=[]
     paths=[]
     for i in range(8):
         await_fit(home/f"lane{i}.log",i,timeout=18000)
-        for name in ARMS:
+        for name in arms:
             tag=f"{name}_{i}"
             k=ar.get(home/("score_"+tag+".json"))
             data.extend(table(home,tag,k["sha"]))

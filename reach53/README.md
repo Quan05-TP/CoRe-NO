@@ -8,6 +8,7 @@ test failed, as did the older-record and [joint](JOINT_RESULTS.md) acquisition t
 all primary comparators, without selecting a favorable reporting pool.
 
 [Distance and decision results](APERTURE_RESULTS.md) · [Frontier results](FRONTIER_RESULTS.md) ·
+[Spatial tests and acquisition](MEDIUM.md) · [Directional risk](POLAR.md) ·
 [Disjoint calibration](DISJOINT.md) · [Original cohort plan](FRONTIER_TEST.md) · [Reproduce Frontier](FRONTIER_RUN.md) ·
 [Station outages](CUT_RUN.md) · [Run and reproduce](RUN.md) ·
 [Protocol](RESERVE.md) · [Scoring](READOUT.md) · [Methods](METHODS.md) ·
