@@ -41,3 +41,7 @@ The exploratory [attribution table](diagnosis/breakdown.csv) only concerns earli
 ## Separate acoustic and thermal transfer inputs
 
 [Reservation](RESERVE63.md) at 9ecc056. Input manifest split63a/manifest.json SHA-256 `53bf72066bdad6269a12096d14b450585d68b67b26e12fcad9381564260bd4f0`. All 335 file or trajectory units arrived on the cluster, including a range retry on the same fixed addresses. The 367 simulation rows contributed 734 distinct selected scalar block digests with zero matches to the 1,220 flow blocks. This checks exact byte reuse only. The pressure, saturated and subcooled boiling, flowing boiling, curved Riemann, vortex sheet, and separate merger stress yield 6,144, 1,680, 1,680, 1,200, 3,072, 3,072 and 960 queries, respectively. No new pilot packet has yet reached a method.
+
+## Frozen purchases on the five flow archives
+
+The lock for the 27-scalar choices (orders62a/lock.json) is `207c900060061f364c90276ce4cd1a982dc29bc73f5a054877a1166433330152`. The 992-fit ledger (orders62a/budget.csv) has SHA-256 `894d76ee6f3507a4dcfc9a6dc7a8dfa5bad9d943acf7bed1cba141c5bf509ae2`. The 40 independently fitted readers use identical actions, source digests, and index schedules within seed slots. Legacy choices and 24 refitted objectives per endpoint are retained. The evidence covers all 44,376 queries and 66 policies under both clocks. This commitment precedes processing of the optional packets by any reader on these panels.
