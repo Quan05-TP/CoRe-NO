@@ -74,7 +74,7 @@ def run(home,dest,slot,names,boot=False):
     folder.mkdir(exist_ok=True,parents=True)
     seed=SEEDS[slot]
     data,key,acts=prepare(home,seed)
-    assert torch.isfinite(data).all() and data.shape[1]==93
+    assert torch.isfinite(data).all() and data.shape[1]==93 and data.dtype==torch.float32
     print("ready",slot,len(data),key,acts,flush=True)
     opts=dict(factory=model,loss_fn=objective,lr=LR,batch=128)
     fit(names[0],data,619707,limit=12.,steps=128,**opts)

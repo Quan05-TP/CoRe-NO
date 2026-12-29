@@ -122,7 +122,7 @@ def verify(home,stage,slot):
 def bank(home,stage,slots=range(8)):
     xs = [torch.from_numpy(np.load(verify(home,stage,i),allow_pickle=False)).cuda()
           for i in slots]
-    return torch.cat(xs)
+    return torch.cat(xs).float()
 
 
 def study(home,stage):
@@ -132,7 +132,7 @@ def study(home,stage):
         role = {1:2,2:1,3:3}[stage]
         previous = torch.cat([disjoint_source.bank(home/"src55a",role),
                               medium_source.bank(home/"medium55a",role)])
-    return torch.cat([previous,bank(home,stage)])
+    return torch.cat([previous,bank(home,stage)]).float()
 
 
 def prepare(home,seed):

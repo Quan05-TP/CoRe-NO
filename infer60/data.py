@@ -5,6 +5,7 @@ from pathlib import Path
 import io, itertools, sys, time
 import h5py
 import requests
+from urllib3.exceptions import HTTPError as TransportError
 import numpy as np
 from reach53 import archive as ar
 from reach53.aperture import design, GAPS, CORE
@@ -34,12 +35,11 @@ class Ranges(io.RawIOBase):
         self.chunks={}
         self.memo={}
         self.head=self.part(0,65536)
-        self.total=0
 
     def part(self,pos,n):
         assert 1<=n<=MAX_PART and 0<=pos<=self.size-n
         end=pos+n-1
-        for it in range(7):
+        for it in range(9):
             try:
                 host="huggingface.co" if it in (2,5) else "hf-mirror.com"
                 u="https://"+host+"/datasets/"+self.url
@@ -53,8 +53,8 @@ class Ranges(io.RawIOBase):
                     if len(v)!=n:raise OSError("short read")
                 self.chunks[f"{pos}:{n}"]=ar.sha(v)
                 return v
-            except (requests.RequestException,ValueError,RuntimeError,OSError,IOError) as exc:
-                if it==6:raise OSError((self.url,pos,n,type(exc).__name__)) from None
+            except (requests.RequestException,ValueError,RuntimeError,OSError,TransportError) as exc:
+                if it==8:raise OSError((self.url,pos,n,type(exc).__name__)) from None
                 time.sleep(min(12.,1.6**it))
         raise AssertionError
 
