@@ -1,4 +1,4 @@
-# Reproducing the second and third tests
+# Reproducing H61, H62 and H63
 
 Use the paired A800 configuration in [RUN](RUN.md). Retain the shared H60 source banks, 512 training records, checkpoints, decision lock and split inventory. The study also uses the fixed historical and synthetic probes from the H60 diagnostic stage. Run the phases in order. A command using RANK runs simultaneously on both hosts, with rank 0 on one and rank 1 on the other. A literal 0 denotes a single host. Keep the shell in the repository root. The wrappers are for Linux on the compute cluster. The package is independent of remote access and has no credentials.
 
@@ -67,3 +67,40 @@ bash "$ROOT4/infer60/run_flow.sh" "$RUN" 0 report62 "$SEAL62"
 ~~~
 
 The probe can also run after each corresponding lane has completed its orders, while the global pilot lock is under review. The probe lacks any of the H62 pilot, purchase or answer arrays. The scoring stage sums errors by file or trajectory and reweights those units and seeds together. Its separate direct computation uses a one-hot action matrix instead of indexed reductions. The reporting stage reconciles both results before creating the final ZIP. Only the allowlisted experiment summaries and integrity records are released. Full trajectories, checkpoints, predictions, deployment scripts and access details remain outside that archive.
+
+## Acoustic and thermal transfer
+
+Continue with those same training records. The two-wave controls run on the cluster. The synthetic integration harness uses a pinned Gradient checkpoint on GPU and zeros on CPU. Neither control opens any new observational file. Keep the control tables, even where a method fails. Use a separate absolute ROOT5 and ROOT6. Execute on both hosts where RANK is used. Publish each new release digest before the next information stage. The field steward can run during H62 training. The pilot stage needs H62's lock, not any H62 labels.
+
+~~~bash
+export ROOT5=/path/to/new/src5
+export ROOT6=/path/to/new/src6
+# In one shell from ROOT4
+python -Bu "$ROOT4/infer60/rebind.py" "$RUN" "$ROOT5" prior62="$SPLIT62" \
+  lock62="$LOCK62" budget62="$BUDGET62"
+bash "$ROOT5/infer60/run_flow.sh" "$RUN" "$RANK" input63
+# Publish SPLIT63 from fetch63a/lane0.log before selecting pilot actions
+python -Bu "$ROOT5/infer60/rebind.py" "$RUN" "$ROOT6" split63="$SPLIT63"
+(
+  cd "$RUN"
+  export PYTHONPATH="$ROOT6"
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+  mkdir -p identities63a bundletest63a review63b review63bgpu
+  CUDA_VISIBLE_DEVICES="" python -Bu -m infer60.test_wave63 identities63a cpu
+  CUDA_VISIBLE_DEVICES="" python -Bu -m infer60.test_bundle63 bundletest63a 112 6142435 cpu
+  CUDA_VISIBLE_DEVICES="" python -Bu -m infer60.integration63 review63b cpu 64
+  CUDA_VISIBLE_DEVICES=3 python -Bu -m infer60.integration63 review63bgpu cuda 192
+)
+bash "$ROOT6/infer60/run_flow.sh" "$RUN" "$RANK" order63
+bash "$ROOT6/infer60/run_flow.sh" "$RUN" 0 lock63
+# Publish LOCK63 and compare the budget SHA-256 to BUDGET62
+# Optional diagnostic on older tasks. Keep this separate from the main endpoints.
+bash "$ROOT6/infer60/run_flow.sh" "$RUN" "$RANK" probe63
+bash "$ROOT6/infer60/run_flow.sh" "$RUN" "$RANK" predict63 "$LOCK63"
+bash "$ROOT6/infer60/run_flow.sh" "$RUN" 0 seal63 "$LOCK63"
+# Publish SEAL63 before reading any targets in the scoring routines
+bash "$ROOT6/infer60/run_flow.sh" "$RUN" "$RANK" score63 "$SEAL63"
+bash "$ROOT6/infer60/run_flow.sh" "$RUN" 0 report63 "$SEAL63"
+~~~
+
+Timing and GPU reductions can vary with system load or library version. Never substitute a new independently timed run for the original study without updating all related commitments and preserving the original results. The prior aliases flagged in [LINEAGE](LINEAGE.md) remain relevant to the earlier panels. For H63, [RESERVE63](RESERVE63.md) lists the one earlier split explicitly cross-hashed during input preparation. The checks cannot detect physical dependence between generators or masked versions of the same trajectory.

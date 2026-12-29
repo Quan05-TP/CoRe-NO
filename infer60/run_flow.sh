@@ -16,7 +16,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_TH
 cd -- "$root"
 
 case $stage in
-  lock61|lock62|seal61|seal62|report61|report62|confirm61)
+  lock61|lock62|seal61|seal62|report61|report62|lock63|seal63|report63|confirm61)
     [[ $rank == 0 ]]
     if [[ $stage != lock* && $stage != confirm61 ]]; then
       [[ $key =~ ^[0-9a-f]{64}$ ]]
@@ -28,10 +28,13 @@ case $stage in
       seal62) exec python -Bu -m infer60.forecast62 seal 0 . "$key" ;;
       report61) exec python -Bu -m infer60.report61 . "$key" ;;
       report62) exec python -Bu -m infer60.report62 . "$key" ;;
+      lock63) exec python -Bu -m infer60.orders63 lock 0 . ;;
+      seal63) exec python -Bu -m infer60.forecast63 seal 0 . "$key" ;;
+      report63) exec python -Bu -m infer60.report63 . "$key" ;;
       confirm61) exec python -Bu -m infer60.verify61 compare 0 . ;;
     esac ;;
-  predict61|predict62|score61|score62) [[ $key =~ ^[0-9a-f]{64}$ ]] ;;
-  input61|probe61|order61|input62|test62|train62|order62|probe62) ;;
+  predict61|predict62|score61|score62|predict63|score63) [[ $key =~ ^[0-9a-f]{64}$ ]] ;;
+  input61|probe61|order61|input62|test62|train62|order62|probe62|input63|order63|probe63) ;;
   *) echo "Unknown stage $stage" >&2; exit 2 ;;
 esac
 
@@ -48,7 +51,9 @@ lane() {
     echo "Check active or incomplete stage $log before restart" >&2
     return 3
   fi
-  CUDA_VISIBLE_DEVICES=$d flock -n "$folder/lane$j.lock" \
+  local selected=$d
+  if [[ $folder == linear* || $folder == ref61a ]]; then selected="";fi
+  CUDA_VISIBLE_DEVICES=$selected flock -n "$folder/lane$j.lock" \
     python -Bu -m "infer60.$module" "$folder" "$j" . "$@" >>"$log" 2>&1 || return $?
   grep -qE "^$keep( |$)" "$log"
 }
@@ -82,6 +87,9 @@ work() {
       barrier outcome61a
       lane stats61a inference61 "$key"
       lane check61a verify61 ;;
+    input63) lane fetch63a steward63 ;;
+    order63) lane orders63a orders63 ;;
+    probe63) lane probe63a probe63 ;;
     input62) lane fetch62b volume ;;
     test62) lane brute62a test_innovation ;;
     train62)
@@ -89,17 +97,19 @@ work() {
       lane purchase62a acquire62 ;;
     order62) lane orders62a orders62 ;;
     probe62) lane probe62a probe62 ;;
-    predict62)
-      lane linear62a forecast62 "$key" &
+    predict62|predict63)
+      local gen=${stage#predict}
+      lane "linear${gen}a" "forecast${gen}" "$key" &
       p=$!
-      lane forecast62a forecast62 "$key" || rc=$?
+      lane "forecast${gen}a" "forecast${gen}" "$key" || rc=$?
       wait "$p" || rc=$?
       return "$rc" ;;
-    score62)
-      lane reduce62a reduce62 "$key"
-      barrier reduce62a
-      lane stats62a inference62 "$key"
-      lane check62a verify62 "$key" ;;
+    score62|score63)
+      local gen=${stage#score}
+      lane "reduce${gen}a" "reduce${gen}" "$key"
+      barrier "reduce${gen}a"
+      lane "stats${gen}a" "inference${gen}" "$key"
+      lane "check${gen}a" "verify${gen}" "$key" ;;
   esac
 }
 ids=()
