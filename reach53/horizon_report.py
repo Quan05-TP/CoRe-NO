@@ -124,7 +124,7 @@ def development(root):
 
 def run(root,out,*,tag="53a",seal=SEAL,split=SPLIT,lock=LOCK,seed=PRNG,
         methods=READERS,picks=PICKS,policies=POLICIES,panels=PANELS,
-        families=FAMILIES,expected=256,include_dev=True):
+        families=FAMILIES,expected=256,include_dev=True,public_groups=None):
     r=root/("reduce"+tag)
     d=root/("risk"+tag)
     m=root/("split"+tag)/"manifest.json"
@@ -171,6 +171,12 @@ def run(root,out,*,tag="53a",seal=SEAL,split=SPLIT,lock=LOCK,seed=PRNG,
     if include_dev:report["development"]=list(development(root))
     for k,v in report.items():rows(out/(k+".csv"),v)
     verdict=combine(checks,meta["eligible"],families=families)
+    if public_groups is not None:
+        assert set(public_groups).issubset(families)
+        for test in verdict["tests"].values():
+            test["stable_public"]=sorted(set(test["stable"]).intersection(public_groups))
+            test["both"]=test["both"]and len(test["stable_public"])>=2
+        verdict["success"]=verdict["eligible"]and all(v["both"]for v in verdict["tests"].values())
     files={k:ar.stamp(out/(k+".csv"))for k in report}
     ar.put(out/"decision.json",dict(**verdict,files=files,seal=seal,split=split,lock=lock,
                      tests_used=[ar.stamp(d/str(i)/"ledger.json")for i in range(8)]))

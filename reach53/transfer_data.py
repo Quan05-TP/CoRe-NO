@@ -22,6 +22,7 @@ class Task:
     channels: int
     first: int
     size: int
+    offset: int = 0
 
     @property
     def url(self):
@@ -74,7 +75,8 @@ def identity(d, row):
 
 def fixed_at(i, d):
     assert 0 <= i < COUNT
-    return d.rows - COUNT + i
+    assert d.offset in (0,96)
+    return d.rows - COUNT - d.offset + i
 
 
 def prior(home, previous, public, private):
@@ -101,15 +103,19 @@ def prior(home, previous, public, private):
     return seen, items, blocks, sources
 
 
-def partition(home, previous, public, private):
+def partition(home, previous, public, private, tag='58a',audit_dir='split58a',offset=0):
+    from dataclasses import replace
+    assert (tag,audit_dir,offset) in (('58a','split58a',0),('59g','snapshot59a',96))
     history = prior(home, previous, public, private)
     keys = ("initial","id","block")
     hashes = {k:len(s) for k,s in zip(keys,history)}
     allkeys = {k:[] for k in keys}
-    root = home/"field58a"
-    pilot, options, answers, audit = (home/(s+"58a") for s in ("pilot","extra","answer","split"))
+    root = home/("field"+tag)
+    pilot, options, answers = (home/(s+tag) for s in ("pilot","extra","answer"))
+    audit = home/audit_dir
     record, pilots = {}, {}
-    for d in TASKS:
+    for task in TASKS:
+        d = replace(task,offset=offset)
         p = d.panel
         h = ar.stamp(root/"headers"/(p+".json"))
         rows, data = [], []
@@ -167,7 +173,7 @@ def leaf(d, header, lookup):
     root = header.index(b"TREE\x01")
     assert root == (6888 if rank==4 else 7515)
     lower = (fixed_at(0,d),0)
-    upper = (d.rows,0)
+    upper = (d.rows-d.offset,0)
     found = {}
 
     def node(b, depth):
@@ -335,9 +341,11 @@ def capture(root,d,i,indices):
             windows(a[1:]))
 
 
-def retrieve(root,slot):
+def retrieve(root,slot,offset=0):
+    from dataclasses import replace
     assert slot in (0,1)
-    for d in TASKS[slot::2]:
+    for task in TASKS[slot::2]:
+        d=replace(task,offset=offset)
         index=meta(root,d)
         print("index",d.panel,len(index[0]),index[2],flush=True)
         capture(root,d,0,index)
