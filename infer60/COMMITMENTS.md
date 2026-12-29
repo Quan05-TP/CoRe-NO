@@ -23,3 +23,7 @@ The [overlap investigation](LINEAGE.md) found that 96 records match the original
 ## Sealed H60 forecasts
 
 The SHA-256 of fore60a/sealed.json is `aff2dd446052723bcb94848d84a316a9a5eb02b92b2b0301243483d74ef8e663`. The integrity check covered all 2,772 forecasts, including 448 neural checkpoint replays on six panels and 14 analytic methods on the same six panels. It checked the full pilot and purchase file digests and the weight references against the locked decisions. This commitment precedes opening the scoring stage.
+
+## Companion choices
+
+[Final choices and rules](DECISION61.md) are frozen at 16d542c. The SHA-256 of orders61a/lock.json is `8298d4b2f92d7252f9e372869fa290dad47605d751af456bf1da858bc7546594`. It includes 41 choices over each of the four registered panels with eight paired seeds and two clocks. All four new policies selected the same actions for a given row across seeds and clocks. The input manifest, stage-one cross-checks of all weights and observations, and separate acknowledgement of the diffusion overlap precede access to the optional blocks.
