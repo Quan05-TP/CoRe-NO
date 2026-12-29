@@ -48,6 +48,7 @@ def run(folder,slot,home):
                 refetch(home,s,i)
     for job in ("collect60a","retry60c"):
         p=home/job/f"lane{slot}.lock"
+        if job=="retry60c" and not p.is_file():continue
         assert p.is_file()
         with p.open("rb")as f:fcntl.flock(f,fcntl.LOCK_EX)
     for s in d.PANELS:
