@@ -1,5 +1,7 @@
 # H53 | Exterior measurements and interior spatial changes
 
+**[Origin results](ORIGIN_RESULTS.md)** show second place of 66 on the three-system average, little public spatial skill, and no reliable purchase benefit. [Study](ORIGIN.md) · [Theory and implementation](ORIGIN_METHOD.md) · [Commands](ORIGIN_RUN.md) · [Three-cohort fixed sampling check](REPEAT.md) · [Frozen PDEGym transfer design](TRANSFER.md).
+
 **[Path follow-up](PATH_RESULTS.md)** tests a learned spatial median and a pilot acquisition policy on 313 further records. [Data](PATH.md) · [Method](PATH_METHOD.md) · [Diagnostics](PATH_AUDIT.md) · [Run](PATH_RUN.md).
 
 **[Census results](CENSUS_RESULTS.md)** show first place on the registered shared-reader average at gap 14, an effective tie with Coupled, six losses to panel specialists and a failed acquisition test. The full gate failed.
