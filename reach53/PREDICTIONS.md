@@ -82,3 +82,13 @@ The [two-action experiment](FORK_TEST.md) fixes all decisions from the common pa
 |---|---|
 |Fork manifest|30a9787b3d7b98f9fde25a81e9379640f671fb702e9ab92878c0d9e5f43d22ae|
 |Fork orders|15b990b4712020e610bad3d23aff0dee4d47a7ceaa30ab943c2c789fce176dd0|
+
+
+## Purchased readings
+
+The second [two-action](FORK_TEST.md) commitment links every reader prediction for the two alternatives to the order digest above. Only the action previously chosen counts for each policy. The held answers are still withheld.
+
+|Object|SHA-256|
+|---|---|
+|Fork orders|15b990b4712020e610bad3d23aff0dee4d47a7ceaa30ab943c2c789fce176dd0|
+|Fork predictions|bd2b7f817eed338189b46f4a3d44d3841c9855fefd57c47bdb1ab1915dccebbd|
