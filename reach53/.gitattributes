@@ -1,2 +1,3 @@
 report/**/*.csv text eol=lf
 report/**/*.json text eol=lf
+report/**/*.txt text eol=lf

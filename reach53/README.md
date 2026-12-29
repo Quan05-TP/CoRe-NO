@@ -1,5 +1,7 @@
 # H53 | Exterior measurements and interior spatial changes
 
+[中文结果与研究边界](H53_ZH.md)
+
 **[Seven-panel results](TRANSPORT_RESULTS.md)** show a 5–6% reduction in distant spatial error against AKR and Trace, second of 74 by shared-model mean, and a failed specialist and acquisition test. The [wave controls](WAVE_SUPPORT.md) isolate ambiguity, missed purchases and failures to decode useful readings. [All tables](report/gradient/) · [Protocol](TRANSPORT.md) · [Run](TRANSPORT_RUN.md).
 
 [What the observations identify](IDENTIFIABILITY.md) explains the two-world bound, what a better candidate could recover and how to separate targeted acquisition from simply changing how often each action is chosen.
