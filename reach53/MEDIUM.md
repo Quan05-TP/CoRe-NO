@@ -54,3 +54,16 @@ With the earlier [disjoint run](DISJOINT.md) complete, launch eight slots 0 thro
 | gain55a | reach53.medium_check | HOME SLOT ROOT |
 
 The last two workers of the Shell trial needed a longer unscored warm-up after startup exceeded three seconds. The archived scores use the same 50 seconds and 12,288 updates on every GPU. The later gain study moved the discarded warm-up to a fixed number of batches after a similar startup failure. The scored calibrator budgets remain 12 seconds and 8,192 updates. Reported budgets exclude the common generation of training arrays, preparation of policy supervision and the external calibration pass.
+
+
+## Separate gain training
+
+On the expanded population we trained 448 additional calibrators. The same 1,290,240 simulated windows from stage 1 were packed by seed and passed through each frozen proposal. These calibrators have an extra 12 seconds or 8,192 updates each, plus proposal inference. Rows are distant errors on the Even layout, in the same order of budgets as above. Both SignedRoot and SplitRoot use the same bounded monotone derivative model. They differ in how they fit it. Both use a single multiplier for all centered modes.
+
+| Proposal | No adjustment | SignedRoot squared loss | SplitRoot soft label loss |
+| --- | ---: | ---: | ---: |
+| SignedMLP | 0.962619 / 0.966320 | 0.961218 / 0.965406 | 0.961242 / 0.965363 |
+| Neighbor | 0.962629 / 0.966773 | 0.961200 / 0.965703 | 0.961226 / 0.965626 |
+| SelfScale | 0.963005 / 0.967465 | 0.961220 / 0.966195 | 0.961312 / 0.966160 |
+
+The time-budget difference between the three SignedRoot entries is only 0.000020. Gains over the input proposal do not establish superiority at equal cost. Maze and Plume remain above one for the three SplitRoot readers. See the [panel scores](report/disjoint/gain55a/scores.csv) and [receipt](report/disjoint/gain55a/summary.json).
