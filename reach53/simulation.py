@@ -223,7 +223,7 @@ def observe(array, layout, repetitions, seed, active):
     return torch.cat([a,code.float(),dt,dy.flatten(2)],2).reshape(-1,125)
 
 
-def chunk(slot,stage,i,count=128,side=128,device="cuda"):
+def chunk(slot,stage,i,count=128,side=128,device="cuda",transform=None):
     assert 0<=slot<8 and 0<=i<1000 and 0<=stage<20
     seed=790000000+stage*1000000+100000*slot+i*90
     rng=random.Random(seed)
@@ -237,6 +237,7 @@ def chunk(slot,stage,i,count=128,side=128,device="cuda"):
         a=solver.active(rng.choice([4,7,10,14,19]),rng.randrange(28,76))
     if not torch.isfinite(a).all() or a.abs().amax()>100.:
         raise ArithmeticError(("unstable",slot,i,seed))
+    if transform is not None:return transform(a,rng,seed,slot,i)
     out=[]
     for j in range(16):
         if j<6:
