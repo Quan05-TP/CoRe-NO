@@ -102,3 +102,13 @@ This [extension](CENTER_TEST.md) fixes the predictions of 70 readers on three ne
 |---|---|
 |Center manifest|ddfd6884dec260468799d110940d8f8e03ae3329ea4386b2855ecb1a133c6fa9|
 |Center predictions|93520e291e66a7f4825afa1c0f5296201d332bf14877f1e8c1e63e6c9a25a225|
+
+
+## Exterior gradient scales
+
+The [gradient scale test](SCALE_TEST.md) locks forecasts from all 78 methods on five panels. The initial-array audit in [the run notes](SCALE_RUN.md) precludes a clean five-panel claim. The digest was recorded before answer transfer.
+
+|Object|SHA-256|
+|---|---|
+|Scale manifest|953dafddd437d1c05a7f7edca0affab0e4c7acd66e31fdba3d47f7e6c753e03a|
+|Scale predictions|93fa8c299802242a4d03c3cfee0707685543e5a73ebb77c77c627889dac40917|
