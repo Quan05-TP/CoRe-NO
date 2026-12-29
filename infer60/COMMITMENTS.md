@@ -17,3 +17,5 @@ The pilot lock for 42 readers, 37 choices, two budgets, and eight paired seeds i
 ## Separate companion inventory
 
 Reservation 5931b32 yielded 384 records, split61a/manifest.json SHA-256 `f74d42f7361991aa78abd58223305683230a1082261de45b162946bf57a127b9`. The input steward flagged 192 initial or block matches. Freeze this inventory pending a separate audit before making any claim of independence. No companion labels, purchases or pilot statistics were used to obtain the H60 lock.
+
+The [overlap investigation](LINEAGE.md) found that 96 records match the original diffusion-labelled panel. Count only 288 as new. No rows were replaced. The correction is recorded before scoring.
