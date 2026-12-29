@@ -45,3 +45,11 @@ The exploratory [attribution table](diagnosis/breakdown.csv) only concerns earli
 ## Frozen purchases on the five flow archives
 
 The lock for the 27-scalar choices (orders62a/lock.json) is `207c900060061f364c90276ce4cd1a982dc29bc73f5a054877a1166433330152`. The 992-fit ledger (orders62a/budget.csv) has SHA-256 `894d76ee6f3507a4dcfc9a6dc7a8dfa5bad9d943acf7bed1cba141c5bf509ae2`. The 40 independently fitted readers use identical actions, source digests, and index schedules within seed slots. Legacy choices and 24 refitted objectives per endpoint are retained. The evidence covers all 44,376 queries and 66 policies under both clocks. This commitment precedes processing of the optional packets by any reader on these panels.
+
+## H62 prediction seal
+
+All 3,230 prediction payloads were verified on shared storage before label-side scoring. SHA-256 of forecast62a/sealed.json is `af331d9aded2c1c40bd02c7d7516cc4e67a2ef77181c963ab3f72489404ff239` and that of the timing ledger is `5e7d9734c3b009529a4bfe5f60c6c828a30173dcd1232aa9dd37d62180120163`. Analytic controls reuse one prediction per placement and panel across seed slots.
+
+## H63 paid designs
+
+Method commitment 112d3b1. The SHA-256 of orders63a/lock.json is `3d7393056252ab390d7ee7bb06d5650e4d7e9ba28d05ca279a8ac9c46ed6a5ba`. All 17,808 packets have actions bound for the 72 selectors, eight paired seeds and two clocks. The budget digest agrees byte for byte with H62. Old application and controlled ambiguity diagnostics have no access to transfer outcomes. This commitment precedes processing of the optional packets on H63.
