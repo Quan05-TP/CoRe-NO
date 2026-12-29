@@ -126,3 +126,12 @@ The [APERTURE extension](APERTURE_HOLDOUT.md) uses only 27 readings for the deci
 |Orders|ebcdf44bee9ba1a5f7c7427d3791502385d045e141dc7749217fea48a072f9a1|
 
 Compare Both to every other policy, six constants, a source optimum per gap, twelve posterior covariance rules, and exact uniform and frequency-matched assignment. Count every decision rule with Chord. Compare Chord against the other 15 learned readers, six stationary kernels, Trace, TraceJ0 and six reference predictors at the same measured positions. All comparisons use the last native increment. Retain the complete comparison including numerically weak methods.
+
+
+## Exterior reconstruction commitment
+
+All 1,350 arrays passed shape, finiteness and file-digest checks before opening the scoring phase. The 16 learned readers use eight seeds and two budgets. Another 14 deterministic comparisons use the same purchases on all five panels. Each of the 14 is evaluated once and paired with the appropriate paid locations in each seed. Trace and TraceJ0 use the actual integer time lags and the most recent increment. All methods operate on grid indices. A comparison of fixed and adaptive measurements uses the same Chord weights.
+
+|Object|SHA-256|
+|---|---|
+|APERTURE predictions|485cee5f1d832c0c556c450ff5bc1159ecac20894c71f4d6623f68195a2e880f|
