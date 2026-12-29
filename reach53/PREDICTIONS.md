@@ -52,3 +52,13 @@ of the answer arrays for scoring.
 |---|---|
 |Joint manifest|cbdc2983aae8b0865a148bfb4c84ca58c41a89fd34928800c2655f842f48f68d|
 |Joint orders and predictions|a419557c8e4ba80e9fa611af73bea9c4a321e6548baa6d66867b4063f350c12f|
+
+
+## Station outages
+
+All 364 fits have completed. This digest binds the eight seed ledgers and five analytical prediction records of the [outage experiment](CUT_TEST.md) before its held responses go to the scoring node.
+
+|Object|SHA-256|
+|---|---|
+|Cut manifest|5be8320d458f3e5a3d25f3e48ac31ccb085efd41c4669f34d90d389faae7839d|
+|Cut predictions|cd1223b1f58e6d1bd902c3b65000c66b34c80fa6b772fddfd52a8251df43518a|
