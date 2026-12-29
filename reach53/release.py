@@ -125,6 +125,8 @@ def compute(root,dest,paired=False):
           "bd3c6758d5891fccc35277ddf7e16e3060959073bf061562be1f2c4f889954e2",paired)
     study(root,dest,"joint","jointout53a","joint53a",
           "a419557c8e4ba80e9fa611af73bea9c4a321e6548baa6d66867b4063f350c12f",paired)
+    study(root,dest,"cut","cutout53a","cutblind53a",
+          "cd1223b1f58e6d1bd902c3b65000c66b34c80fa6b772fddfd52a8251df43518a",paired)
     for name in ("Update","Direct"):
         stats=root/"info53a"/(name+".csv")
         data=csv_rows(stats)
