@@ -51,3 +51,22 @@ are unchanged. This analysis trades parameter grouping for grouping by
 initial value. The four initial values in Active make precision estimates
 particularly uncertain. No grouping removes all dependence. Absence of
 an entry in earlier inventories is not proof of independence.
+
+
+## Measured data checks
+
+The manifest digest is
+`953dafddd437d1c05a7f7edca0affab0e4c7acd66e31fdba3d47f7e6c753e03a`.
+There are 452 records, 5,972 windows and 71,664 window-layout pairs.
+All 100 pressure starts are distinct and differ from the 2,727 starts
+in the accessible comparison inventory. All 160 smoke starts are distinct
+and differ from all 1,576 starts in its inventory. Each of the two new
+public panels had no such inventory here. Their counts of previously
+checked starts are zero. Treat different validation IDs as a narrower
+claim than independent source data.
+
+The 48 free-slip runs have maximum CFL 0.28849, wall departure below
+3.0e−16 and maximum tail statistic below 0.000144. For coarse grid 96
+against 192, the largest relative RMS discrepancy on the increment was
+0.00000335 or less in case 2 and 0.00736 or less in case 42. Only these
+two runs have a refinement check.
