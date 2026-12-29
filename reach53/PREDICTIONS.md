@@ -72,3 +72,13 @@ The [innovation test](WITNESS_TEST.md) binds four new panels, including a planar
 |---|---|
 |Witness manifest|97964f06ee33e5ccb08113a56f943ff9f45645a99c83a0005fb1c480a7a8d33c|
 |Witness predictions|320756df8551256e3be0ce10d8ccf3bd39608f715dbec41614d030e7b4653afb|
+
+
+## Measurement order
+
+The [two-action experiment](FORK_TEST.md) fixes all decisions from the common packet before the optional packets become available. Predictions and responses are still separate.
+
+|Object|SHA-256|
+|---|---|
+|Fork manifest|30a9787b3d7b98f9fde25a81e9379640f671fb702e9ab92878c0d9e5f43d22ae|
+|Fork orders|15b990b4712020e610bad3d23aff0dee4d47a7ceaa30ab943c2c789fce176dd0|
