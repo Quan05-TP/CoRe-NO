@@ -31,3 +31,9 @@ The SHA-256 of fore60a/sealed.json is `aff2dd446052723bcb94848d84a316a9a5eb02b92
 ## Companion prediction seal
 
 The SHA-256 of forecast61a/sealed.json is `e4bacd2dd586478d946ac58118171aeb96b6d636644eeb4bfb6a07738ebc5ac9`. All 448 neural checkpoint replays, their ten companion variants on Gradient, and 24 blocks of analytic references passed the prediction inventory checks. The seal covers 1,816 file entries and 2,768 prediction arrays. This commitment precedes access to scoring answers.
+
+## Independent flow archives
+
+[Reservation](RESERVE62.md) at 7da5e16. Input manifest split62a/manifest.json SHA-256 `861d4e38c0bf5b5a01b956d4411aa06ea9208279f31608139308adb594a1a9c5`. Checked 330 input units. The 1,220 selected scalar blocks from 610 simulation rows all have distinct byte digests. This includes 10 MHD, 74 supernova and 270 cooling simulation rows clustered into 10, 37 and 27 files respectively. The 256 two-dimensional trajectories are clustered individually. Total 44,376 queries. The first acquisition used a slow all-chunk index routine. The [updated reader](volume.py) visits the same rows by direct hyperslab, sharing pinned metadata. Resumed validated blocks are retained. No files were substituted. The archive can now be used in a new commitment sequence. No pilot or answer used for model selection.
+
+The exploratory [attribution table](diagnosis/breakdown.csv) only concerns earlier, already open benchmarks. Its SHA-256 is `f8040d5383e128e7c64794e599fbffaae74a48aed3fecb27fe25861cd8c42a16`.
