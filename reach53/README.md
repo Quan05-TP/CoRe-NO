@@ -1,5 +1,7 @@
 # H53 | Exterior measurements and interior spatial changes
 
+[What the observations identify](IDENTIFIABILITY.md) explains the two-world bound, what a better candidate could recover and how to separate targeted acquisition from simply changing how often each action is chosen.
+
 **[Frozen transfer](TRANSFER_RESULTS.md)** on four public PDEGym archives shows a reliable gain over AKR but losses to the best shared reader and the panel-wise envelope. [Seven-panel replication](TRANSPORT.md) · [Staged runners](TRANSPORT_RUN.md).
 
 **[Origin results](ORIGIN_RESULTS.md)** show second place of 66 on the three-system average, little public spatial skill, and no reliable purchase benefit. [Study](ORIGIN.md) · [Theory and implementation](ORIGIN_METHOD.md) · [Commands](ORIGIN_RUN.md) · [Three-cohort fixed sampling check](REPEAT.md) · [Frozen PDEGym transfer design](TRANSFER.md).
