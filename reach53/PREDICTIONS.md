@@ -62,3 +62,13 @@ All 364 fits have completed. This digest binds the eight seed ledgers and five a
 |---|---|
 |Cut manifest|5be8320d458f3e5a3d25f3e48ac31ccb085efd41c4669f34d90d389faae7839d|
 |Cut predictions|cd1223b1f58e6d1bd902c3b65000c66b34c80fa6b772fddfd52a8251df43518a|
+
+
+## External innovations
+
+The [innovation test](WITNESS_TEST.md) binds four new panels, including a planar cross section of a 3-D instability. The digest covers both checkpoints of the frozen and newly fitted readers and all analytical controls before the answer transfer.
+
+|Object|SHA-256|
+|---|---|
+|Witness manifest|97964f06ee33e5ccb08113a56f943ff9f45645a99c83a0005fb1c480a7a8d33c|
+|Witness predictions|320756df8551256e3be0ce10d8ccf3bd39608f715dbec41614d030e7b4653afb|
