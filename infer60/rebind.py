@@ -18,6 +18,7 @@ FILES = {
     "split61": ("split61a/manifest.json", "prospect.py", 'REGISTER="'),
     "seal61": ("forecast61a/sealed.json", "verify61.py", 'SEAL="'),
     "split62": ("split62a/manifest.json", "ledger62.py", 'REGISTER="'),
+    "prior62": ("split62a/manifest.json", "steward63.py", 'assert previous=="'),
 }
 
 
