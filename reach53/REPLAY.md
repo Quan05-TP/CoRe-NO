@@ -63,3 +63,27 @@ or a redesign of the priors.
 Both reducers need the original paired archives. A new run using
 different hardware or random draws must bind its own recorded digests.
 Keep the original record and checksums intact.
+
+
+## Unequal sampling on the Planet panel
+
+Keep the trained 42 neural predictors and six stationary predictors fixed.
+Use all 12 primary layouts on Planet. Preserve each observed scalar reading,
+mask, mean native interval, lag and grid coordinate. Change only the ratios
+of intervals to their nominal values. The measured arm must reproduce
+each originally recorded model and seed on the four spatial subsets with
+absolute normalized risk discrepancy less than 0.00001. Prediction uses
+no interior reference. Use one CPU process, eight independent GPU lanes
+and one reducer after they finish.
+
+```bash
+python -Bu -m reach53.planet_clock PRED cpu held53a
+python -Bu -m reach53.planet_clock PRED S PREVIOUS held53a fit53a fit53b
+python -Bu -m reach53.planet_clock OUT report PRED answers53a results53a
+```
+
+The reported change is nominal minus measured normalized error. Positive
+values indicate a benefit of using the actual relative durations. The
+paired interval over seeds and initial states is descriptive. This
+sensitivity analysis does not simulate collecting a different trajectory
+at exactly regular times.
