@@ -45,7 +45,7 @@ def compress(a,idx,n):
     return out
 
 
-def reduce(dest,blind,src,ans,panel,tick):
+def reduce(dest,blind,src,ans,panel,tick,methods=METHODS):
     meta=get(src/"manifest.json")[panel]
     f=ans/(panel+"Answer.npz")
     assert stamp(f)==meta["targets"]
@@ -58,8 +58,8 @@ def reduce(dest,blind,src,ans,panel,tick):
     size=len(units)
     assert size==(45 if panel=="Interface3D"else meta["units"])
     assert np.array_equal(units,np.arange(45))if panel=="Interface3D"else True
-    data=np.empty((8,len(METHODS),size,len(GAPS),len(MOMENTS)),dtype="d")
-    for j,k in enumerate(METHODS):
+    data=np.empty((8,len(methods),size,len(GAPS),len(MOMENTS)),dtype="d")
+    for j,k in enumerate(methods):
         for s in range(1 if k in KINDS else 8):
             if k in KINDS:
                 base=blind/"cpu"
@@ -91,13 +91,13 @@ def safe(a,b):
     return float(a/b)if b>0 else None
 
 
-def diagnostics(d,tick,tag,panel):
+def diagnostics(d,tick,tag,panel,methods=METHODS):
     total=d.sum((0,2))
-    zero=total[METHODS.index("Zero"),:2]
+    zero=total[methods.index("Zero"),:2]
     assert (zero>0).all()and np.all(total[:,2]==total[0,2])
     risks=total[:,:2]/zero
     per=d.sum(2)[:,:,0]*len(SEEDS)/zero[0]
-    for j,k in enumerate(METHODS):
+    for j,k in enumerate(methods):
         _,_,yy,xx,xy=total[j]
         yield dict(tick=tick,subset=tag,panel=panel,method=k,
                    rank=1+int((risks[:,0]<risks[j,0]).sum()),spatial=risks[j,0],full=risks[j,1],
@@ -105,25 +105,25 @@ def diagnostics(d,tick,tag,panel):
                    **{str(s):z for s,z in zip(SEEDS,per[:,j])})
 
 
-def results(plan,panel,d):
-    target=d[0,METHODS.index("Zero"),:,:2]
-    assert np.array_equal(d[:,METHODS.index("Zero"),:,:2],np.broadcast_to(target,(len(SEEDS),)+target.shape))
+def results(plan,panel,d,methods=METHODS):
+    target=d[0,methods.index("Zero"),:,:2]
+    assert np.array_equal(d[:,methods.index("Zero"),:,:2],np.broadcast_to(target,(len(SEEDS),)+target.shape))
     z=panel_risks(plan,panel,d[...,:2],target)
     assert np.isfinite(z).all()
     return z
 
 
-def contrast(x,tick,tag,mode,nominee=NOMINEE,rivals=RIVALS):
+def contrast(x,tick,tag,mode,nominee=NOMINEE,rivals=RIVALS,methods=METHODS,panels=PANELS):
     # x [panel, 1+seeds+replicates, reader, norm]. Each draw includes a new
     # per-panel minimizer, independently for full and spatial risk.
-    a=x[:,:,METHODS.index(nominee)]
+    a=x[:,:,methods.index(nominee)]
     for name,choices in rivals.items():
-        indices=[METHODS.index(k)for k in choices]
+        indices=[methods.index(k)for k in choices]
         group=np.take(x,indices,axis=2)
         b=group.min(2)
         winners=np.argmin(group[:,0],axis=1)
         assert (b>0).all()
-        for i,p in enumerate(PANELS+("Macro",)):
+        for i,p in enumerate(panels+("Macro",)):
             if p=="Macro":
                 u,v=a.mean(0),b.mean(0)
                 winner=lambda j:"|".join(choices[r]for r in winners[:,j])
@@ -142,10 +142,10 @@ def contrast(x,tick,tag,mode,nominee=NOMINEE,rivals=RIVALS):
                        lo_full=lower,hi_full=upper,passed=bool(low>0 and wins>=6 and upper<=1.01))
 
 
-def macro(data,tick,tag):
+def macro(data,tick,tag,methods=METHODS):
     x=data[:,:9].mean(0)
     risk=x[0,:,0]
-    for j,k in enumerate(METHODS):
+    for j,k in enumerate(methods):
         yield dict(tick=tick,subset=tag,panel="Macro",method=k,rank=1+int((risk<risk[j]).sum()),
                    spatial=risk[j],full=x[0,j,1],cosine=None,amplitude=None,
                    **{str(s):z for s,z in zip(SEEDS,x[1:,j,0])})
@@ -190,9 +190,11 @@ def assess(contrasts,eligible):
                 passed=bool(passed),mechanism=bool(mechanism),joint=bool(passed and mechanism))
 
 
-def costs(train,base,more,blind):
-    for k in NEURAL:
-        home=root(train,base,more,k)
+def costs(train,base,more,blind,extension=None):
+    names=NEURAL if extension is None else extension[1].NEURAL
+    past=NEURAL[:42] if extension is None else NEURAL
+    for k in names:
+        home=root(train,base,more,k,extension)
         for stage,files in (("search",(home/"search"/(label(k,r,lr)+".json")for r in TUNESEEDS for lr in RATES)),
                             ("train",(home/"models"/f"{k}_{i}.json" for i in range(8)))):
             for f in files:
@@ -207,7 +209,7 @@ def costs(train,base,more,blind):
                                parameters=s["parameters"],peak=s["peak_bytes"],training_s=s["seconds"],
                                updates=s["used"][tick][0],elapsed=s["used"][tick][1],inference_us=us,
                                data=info["training"],draw=s["draw"],eval_s=info.get("evaluation"),
-                               historical=k in NEURAL[:42])
+                               historical=k in past)
 
 
 def run(dest,blind,train,src,base,more,ans,key):

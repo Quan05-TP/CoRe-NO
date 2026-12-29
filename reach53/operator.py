@@ -74,10 +74,13 @@ class Reach(Reader):
                                  persistent=False)
         self.error = dense(2*d + 18, 160, 27)
 
+    def combine(self, charts, logits):
+        return (logits.softmax(1) * charts).sum(1)
+
     def directional(self, z, m, code, time):
         p = self.public
         if self.kind == "NoOrder":
-            # Retain symmetric mean / extrema only. Use no time differences
+            # Retain the temporal mean and third central moment. Use no time differences
             # in either the inputs or the normalizer (see estimate).
             n = m.sum(1, True).clamp_min(1.)
             raw = z[:, :5]
@@ -102,8 +105,7 @@ class Reach(Reader):
         full = self.free(w) + self.local(a * (1. + e.tanh()))
         charts = p.undo(full.view(len(z), 8, 3, 16))
         if self.direct:
-            weight = p.undo(self.score(e).view_as(charts)).softmax(1)
-            y = (weight * charts).sum(1)
+            y = self.combine(charts, p.undo(self.score(e).view_as(charts)))
         else:
             # Learn DC/slopes independently of the high-pass residual.
             low = self.low(w).view(len(z), 8, 3, 3) @ p.unit[:, :3].T

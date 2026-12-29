@@ -52,13 +52,17 @@ def common_loss(model,batch,weight=.36):
         out,scale,conf=model.estimate(batch[:,:77])
         evaluated,extra=out,0.
     y,p=objective_pair(labels,out,scale)
-    objective=risk(y,p)
-    if weight:
-        yt,pt=split(y)[1],split(p)[1]
-        h=(yt.square().mean(-1)+.025).sqrt()
-        spatial=risk(yt,pt)*(.5+.5/h)
-        objective=(1.-weight)*objective+weight*spatial
-    total=objective.mean()+extra
+    if hasattr(model,"focus"):
+        from .center import focused
+        total=focused(y,p,model.focus,weight)+extra
+    else:
+        objective=risk(y,p)
+        if weight:
+            yt,pt=split(y)[1],split(p)[1]
+            h=(yt.square().mean(-1)+.025).sqrt()
+            spatial=risk(yt,pt)*(.5+.5/h)
+            objective=(1.-weight)*objective+weight*spatial
+        total=objective.mean()+extra
     if conf is not None:
         from .frames import bands
         from torch.nn import functional as F
