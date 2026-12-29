@@ -101,7 +101,27 @@ def study(root,dest,label,folder,run,signature,paired=False):
         write(dest/label/f.name,f.read_bytes())
 
 
+def replay(root,dest):
+    for folder,label,required in [
+        ("replayout53a","later",{"scores","checks","contrasts"}),
+        ("tracedata53a","trace",{"scores","costs","contrasts"}),
+        ("clockout53a","clock",{"durations"})]:
+        path=root/folder
+        info=path/"analysis.json"
+        audit=get(info)
+        assert audit["record"]==stamp(root/"results53a"/"record.json")
+        assert audit["signature"]==H and audit["retrospective"] is True
+        assert set(audit["tables"])==required
+        folder_out=dest/"replay"/label
+        for name,h in audit["tables"].items():
+            table=path/(name+".csv")
+            assert stamp(table)==h
+            write(folder_out/table.name,table.read_bytes())
+        write(folder_out/info.name,info.read_bytes())
+
+
 def compute(root,dest,paired=False):
+    replay(root,dest)
     main,aux=require(root,paired)
     table=rankings(main)
     record(dest/"ranking.csv",table)
