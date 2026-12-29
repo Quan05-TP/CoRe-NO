@@ -22,3 +22,18 @@ A retrospective diagnostic on the **earlier** results used exterior finite diffe
 Slack uses the two triangle slacks between the same simulated target and the predictions made after two alternative purchases. It learns 30 conditional nonnegative means and then projects the 15 signed differences onto six utilities. This preserves the units of the measured loss and cancels any additive error shared by the actions. No alternative outcomes enter inference. Compare to the earlier Exchange, Fraction, Reserve, CrossGain and Floor rules, among others. The new component is the paired nonnegative prediction target, with a common motion constraint and complete-graph projection. The triangle bound and projection by themselves are standard and already appeared in earlier rounds.
 
 The family-wise weights, samples and confidence gates above apply without changes. A failed replication remains part of the record, even if a new comparator is stronger.
+
+
+## Post-seal attribution plan
+
+Keep this analysis separate from the primary tests. After the predictions are fixed, replay the unchanged Gradient checkpoints in the original batch order. Require agreement with every sealed prediction. The prediction can be decomposed into the centered plane $p$, the centered learned fallback $f$ from the same checkpoint, and zero, with nonnegative weights $c,r,1-c-r$. Let $L(v)$ denote the per-window RMS distance from the centered truth $y$. Then
+
+$$
+L(0)-L(cp+rf) = c[L(0)-L(p)] + r[L(0)-L(f)] + J,
+$$
+
+where $J=cL(p)+rL(f)+(1-c-r)L(0)-L(cp+rf)$ is nonnegative by convexity, up to rounding in the final packet. A positive $J$ can result from cancellation. It does not establish that the switch identified the right component.
+
+Compute the exact closest point in the triangle with vertices $0,p,f$ by checking the three line segments and the orthogonal projection onto the plane whenever it is feasible. Near-singular projections fall back to edges. This is a diagnostic that knows the answer. It can quantify the available headroom within two learned or constructed directions on each realized case. A large error even with that privilege diagnoses a candidate-space limitation. A large gap between realized error and the triangle bound does **not** imply a better selector can infer the optimal coefficients from the pilot.
+
+Also report signed switch contributions for $c$ above and below one half, and the difference from a hard assignment with the same overall selection frequency. The latter covariance at the population level may include between-panel and between-seed effects and uses an unweighted rate for the hard switch. The [per-reader acquisition replay](gradient_effects.py) separately computes action frequencies *within* each seed, gap, panel and bootstrap draw. Compare the observed advantage against Even with the advantage caused solely by a different frequency mix. Pair all confidence draws as in the main report. No diagnostic can replace the chosen prediction, selector, controls, or primary endpoint.

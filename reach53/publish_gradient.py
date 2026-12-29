@@ -4,7 +4,7 @@ import argparse
 from .publish_sealed import digest, read
 
 
-def check(source, out, receipt):
+def check(source, out, receipt, *, audit=None, effects=None):
     copies = {}
 
     def keep(f, expected, name=None):
@@ -50,6 +50,17 @@ def check(source, out, receipt):
     for p, record in split["panels"].items():
         proof("split", p + "Sources.json", record["provenance"])
     sets("risk59a", decision["tests_used"])
+    if audit:
+        d = source / "span59a"
+        m = keep(d / "summary.json", audit, "audit/summary.json")
+        assert m["seal"] == decision["seal"] and (m["draws"], m["prng"]) == (10000, 9104298)
+        for k in ("scores", "span"):
+            keep(d / (k + ".csv"), m["files"][k], "audit/" + k + ".csv")
+    if effects:
+        d = source / "effects59a"
+        m = keep(d / "audit.json", effects, "audit/audit.json")
+        assert m["seal"] == decision["seal"] and (m["draws"], m["prng"]) == (10000, 9104298)
+        keep(d / "values.csv", m["effects"], "audit/values.csv")
     for name, original in copies.items():
         dest = out / name
         assert dest.resolve().is_relative_to(out.resolve())
@@ -66,4 +77,6 @@ if __name__ == "__main__":
     cli.add_argument("source", type=Path)
     cli.add_argument("out", type=Path)
     cli.add_argument("receipt")
+    for option in ("audit", "effects"):
+        cli.add_argument("--" + option)
     check(**vars(cli.parse_args()))
