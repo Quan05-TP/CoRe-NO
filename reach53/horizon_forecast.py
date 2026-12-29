@@ -1,4 +1,5 @@
 """Read paid packets using the committed selectors and weights. No target path."""
+from dataclasses import dataclass
 from pathlib import Path
 import time,sys,io
 import numpy as np
@@ -20,6 +21,22 @@ LINEAR=KINDS+MANIFOLD+("Trace","TraceJ0")
 READERS=ALL+LINEAR
 
 
+@dataclass(frozen=True)
+class Study:
+    panels:tuple
+    windows:tuple
+    models:tuple
+    choices:tuple
+    policies:tuple
+    load:object
+
+    @property
+    def readers(self):return self.models+LINEAR
+
+
+STANDARD=Study(PANELS,WINDOWS,ALL,ORDERS,POLICY,reader)
+
+
 def packet(pilot,block,j,action):
     # Each call is stateless. One pilot and one action only. No identifier or sample index.
     assert pilot.ndim==2 and pilot.shape[1]==COMMON+2
@@ -29,16 +46,16 @@ def packet(pilot,block,j,action):
     return make_packet(x,action,GAPS[j],pilot[:,-1])
 
 
-def confirm(folder,pilot,key):
+def confirm(folder,pilot,key,study=STANDARD):
     assert ar.stamp(folder/"locked.json")==key
     m=ar.get(folder/"locked.json")
-    assert ar.stamp(pilot/"pilot.json")==m["pilot"]and m["readers"]==list(ALL)
-    assert m["orders"]==list(ORDERS)and m["policies"]==list(POLICY)
+    assert ar.stamp(pilot/"pilot.json")==m["pilot"]and m["readers"]==list(study.models)
+    assert m["orders"]==list(study.choices)and m["policies"]==list(study.policies)
     return m
 
 
-def inputs(pilot,extras,panel):
-    a=get_pilot(pilot,panel)
+def inputs(pilot,extras,panel,study=STANDARD):
+    a=get_pilot(pilot,panel,study.panels,study.windows)
     h=ar.stamp(extras/(panel+".npz"))
     t=ar.load(extras/(panel+".npz"),h)
     assert set(t)=={"x"}
@@ -63,45 +80,45 @@ def save(path,y):
     return ar.sha(v)
 
 
-def file(root,slot,tick,name,p):
+def file(root,slot,tick,name,p,study=STANDARD):
     if name in LINEAR:return root/"reference"/(p+"_"+name+".npy")
-    assert name in ALL and tick in CLOCKS
+    assert name in study.models and tick in CLOCKS
     return root/tick/str(slot)/(p+"_"+name+".npy")
 
 
-def shape(p):return (len(GAPS),WINDOWS[PANELS.index(p)],N,16)
+def shape(p,study=STANDARD):return (len(GAPS),study.windows[study.panels.index(p)],N,16)
 
 
 @torch.no_grad()
-def run(dest,slot,orders,key,pilot,extras,home):
+def run(dest,slot,orders,key,pilot,extras,home,study=STANDARD):
     configure()
     assert slot in range(8)and torch.cuda.device_count()==1 and "A800"in torch.cuda.get_device_name()
     torch.cuda.set_per_process_memory_fraction(.48)
-    info=confirm(orders,pilot,key)["runs"][slot]
+    info=confirm(orders,pilot,key,study)["runs"][slot]
     assert info["slot"]==slot
     records={}
     panels={}
-    for p in PANELS:
-        a,b,h=inputs(pilot,extras,p)
+    for p in study.panels:
+        a,b,h=inputs(pilot,extras,p,study)
         panels[p]=torch.from_numpy(packets(a,b)).cuda()
         records[p]=h
     for tick in CLOCKS:
-        assert info["stage"][tick]["files"]==verify(orders/tick/str(slot))
-        for name in ALL[slot:]+ALL[:slot]:
+        assert info["stage"][tick]["files"]==verify(orders/tick/str(slot),False,study.panels,study.windows,study.choices,study.policies)
+        for name in study.models[slot:]+study.models[:slot]:
             out=dest/tick/str(slot)/(name+".json")
             start=clock("cuda")
-            net,m=reader(home,name,slot,tick)
+            net,m=study.load(home,name,slot,tick)
             assert info["reader"][name]["file"]==m["file"]
             if out.exists():
                 q=ar.get(out)
                 assert q["reader"]==m["file"]and q["order"]==key and q["input"]==records
-                assert all(q["outputs"][p]==ar.stamp(file(dest,slot,tick,name,p))for p in PANELS)
+                assert all(q["outputs"][p]==ar.stamp(file(dest,slot,tick,name,p,study))for p in study.panels)
                 del net
                 continue
             got={}
             for p,d in panels.items():
-                r=torch.cat([net(x)for x in d.split(768)]).cpu().numpy().reshape(shape(p))
-                got[p]=save(file(dest,slot,tick,name,p),r)
+                r=torch.cat([net(x)for x in d.split(768)]).cpu().numpy().reshape(shape(p,study))
+                got[p]=save(file(dest,slot,tick,name,p,study),r)
             elapsed=clock("cuda")-start
             ar.put(out,dict(slot=slot,name=name,clock=tick,reader=m["file"],order=key,
                             input=records,outputs=got,seconds=elapsed))
@@ -183,12 +200,12 @@ def references(v,plan):
     return out
 
 
-def linear(dest,idx,orders,key,pilot,extras):
+def linear(dest,idx,orders,key,pilot,extras,study=STANDARD):
     configure()
-    confirm(orders,pilot,key)
-    p=PANELS[idx]
-    a,b,h=inputs(pilot,extras,p)
-    z={name:np.empty(shape(p),dtype="f")for name in LINEAR}
+    confirm(orders,pilot,key,study)
+    p=study.panels[idx]
+    a,b,h=inputs(pilot,extras,p,study)
+    z={name:np.empty(shape(p,study),dtype="f")for name in LINEAR}
     start=time.monotonic()
     for j,g in enumerate(GAPS):
         for k,plan in enumerate(design(g)):
@@ -200,37 +217,37 @@ def linear(dest,idx,orders,key,pilot,extras):
     print("end",idx,flush=True)
 
 
-def seal(dest,orders,key,pilot,extras,manifest):
-    rec=confirm(orders,pilot,key)
+def seal(dest,orders,key,pilot,extras,manifest,study=STANDARD):
+    rec=confirm(orders,pilot,key,study)
     splits=ar.get(manifest)
     assert splits["pilot"]==rec["pilot"]
-    expected={p:splits["panels"][p]["extra"]for p in PANELS}
-    assert expected=={p:ar.stamp(extras/(p+".npz"))for p in PANELS}
+    expected={p:splits["panels"][p]["extra"]for p in study.panels}
+    assert expected=={p:ar.stamp(extras/(p+".npz"))for p in study.panels}
     items={}
     def add(slot,tick,name,p,h):
-        path=file(dest,slot,tick,name,p)
+        path=file(dest,slot,tick,name,p,study)
         a=np.load(path,mmap_mode="r",allow_pickle=False)
-        assert a.shape==shape(p)and a.dtype==np.float32 and np.isfinite(a).all()
+        assert a.shape==shape(p,study)and a.dtype==np.float32 and np.isfinite(a).all()
         label=path.relative_to(dest).as_posix()
         assert label not in items and ar.stamp(path)==h
         items[label]=h
     for i in range(8):
         await_fit(dest/f"lane{i}.log",i,timeout=18000)
         for tick in CLOCKS:
-            for name in ALL:
+            for name in study.models:
                 q=ar.get(dest/tick/str(i)/(name+".json"))
                 assert (q["slot"],q["name"],q["clock"],q["order"])==(i,name,tick,key)
                 assert q["reader"]==rec["runs"][i]["reader"][name]["file"]and q["input"]==expected
-                for p in PANELS:add(i,tick,name,p,q["outputs"][p])
+                for p in study.panels:add(i,tick,name,p,q["outputs"][p])
         print("validated",i,len(items),flush=True)
-    for idx,p in enumerate(PANELS):
+    for idx,p in enumerate(study.panels):
         await_fit(dest/f"linear{idx}.log",idx,timeout=18000)
         q=ar.get(dest/"reference"/(p+".json"))
         assert (q["order"],q["panel"],q["input"])==(key,p,expected[p])
         for name in LINEAR:add(0,"",name,p,q["outputs"][name])
-    assert len(items)==len(PANELS)*(len(LINEAR)+16*len(ALL))
+    assert len(items)==len(study.panels)*(len(LINEAR)+16*len(study.models))
     ar.put(dest/"sealed.json",dict(locked=key,split=ar.stamp(manifest),files=items,
-                                   sensors=NAMES,readers=READERS,windows=WINDOWS))
+                                   sensors=NAMES,readers=study.readers,windows=study.windows))
     print("sealed",len(items),ar.stamp(dest/"sealed.json"),flush=True)
 
 

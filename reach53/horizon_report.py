@@ -122,14 +122,16 @@ def development(root):
                            seeds=len(seeds),**mean(part,("spatial","full","first","cosine","amplitude")))
 
 
-def run(root,out):
-    r=root/"reduce53a"
-    d=root/"risk53a"
-    m=root/"split53a"/"manifest.json"
-    assert ar.stamp(m)==SPLIT
+def run(root,out,*,tag="53a",seal=SEAL,split=SPLIT,lock=LOCK,seed=PRNG,
+        methods=READERS,picks=PICKS,policies=POLICIES,panels=PANELS,
+        families=FAMILIES,expected=256,include_dev=True):
+    r=root/("reduce"+tag)
+    d=root/("risk"+tag)
+    m=root/("split"+tag)/"manifest.json"
+    assert ar.stamp(m)==split
     meta=ar.get(m)
-    assert ar.stamp(root/"fore53a"/"sealed.json")==SEAL
-    assert ar.stamp(root/"orders53a"/"locked.json")==LOCK
+    assert ar.stamp(root/("fore"+tag)/"sealed.json")==seal
+    assert ar.stamp(root/("orders"+tag)/"locked.json")==lock
     ledgers=[]
     scores=[]
     checks=[]
@@ -137,7 +139,7 @@ def run(root,out):
         f=d/str(i)
         z=ar.get(f/"ledger.json")
         assert (z["clock"],z["tag"],z["draws"],z["seed"],z["seal"])==(
-                 CLOCKS[i//4],SETS[i%4],DRAWS,PRNG,SEAL)
+                 CLOCKS[i//4],SETS[i%4],DRAWS,seed,seal)
         ledgers.append(z)
         scores.extend(table(f,"scores",z["scores"]))
         checks.extend(table(f,"comparisons",z["comparisons"]))
@@ -150,14 +152,14 @@ def run(root,out):
             entry=ar.get(f/"unit.json")
             cov.extend(table(f,"coverage",entry["coverage"]))
             freq.extend(table(f,"counts",entry["counts"]))
-        for p in PANELS:
-            values,proof=load(r,p,t)
+        for p in panels:
+            values,proof=load(r,p,t,seal,policies)
             assert all(v["slots"][p]==proof for v in ledgers if v["clock"]==t)
-            modes.extend(geometry(values,p,t))
+            modes.extend(geometry(values,p,t,methods,picks))
             print(t,p,len(modes),flush=True)
             del values
-    cost=table(root/"orders53a","costs",ar.get(root/"orders53a"/"locked.json")["training"])
-    assert len(cost)==256
+    cost=table(root/("orders"+tag),"costs",ar.get(root/("orders"+tag)/"locked.json")["training"])
+    assert len(cost)==expected
     totals=[]
     for label,part in grouped(cost,("stage","reader_tick","method")):
         assert len(part)==8
@@ -165,11 +167,12 @@ def run(root,out):
                  **mean(part,("params","time_updates","time_seconds","fixed_updates",
                               "fixed_seconds","path_seconds","trial_seconds"))))
     report=dict(geometry=modes,coverage=list(coverage(cov)),counts=list(counts(freq)),
-                shared=list(shared(scores)),costs=totals,development=list(development(root)))
+                shared=list(shared(scores,readers=methods,policies=policies)),costs=totals)
+    if include_dev:report["development"]=list(development(root))
     for k,v in report.items():rows(out/(k+".csv"),v)
-    verdict=combine(checks,meta["eligible"])
+    verdict=combine(checks,meta["eligible"],families=families)
     files={k:ar.stamp(out/(k+".csv"))for k in report}
-    ar.put(out/"decision.json",dict(**verdict,files=files,seal=SEAL,split=SPLIT,lock=LOCK,
+    ar.put(out/"decision.json",dict(**verdict,files=files,seal=seal,split=split,lock=lock,
                      tests_used=[ar.stamp(d/str(i)/"ledger.json")for i in range(8)]))
     print("end",verdict["success"],ar.stamp(out/"decision.json"),flush=True)
 

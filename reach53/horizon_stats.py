@@ -22,13 +22,13 @@ SETS=("gap14","all","gap4","gap8")
 PRIMARY=("file","row","initial")
 
 
-def load(root,p,tick):
+def load(root,p,tick,seal=SEAL,policies=POLICIES):
     data=[]
     proof=[]
     for k in range(8):
         folder=root/tick/str(k)
         m=ar.get(folder/"unit.json")
-        assert m["seal"]==SEAL
+        assert m["seal"]==seal
         data.append(ar.load(folder/(p+".npz"),m["cost"][p]))
         proof.append(m["cost"][p])
     a={k:np.stack([d[k]for d in data])for k in data[0]}
@@ -36,7 +36,7 @@ def load(root,p,tick):
         assert (a[k]==a[k][:1]).all()
         a[k]=a[k][0]
     assert np.array_equal(a["reader"][:,:,:,0,0],a["policy"][:,:,:,0])
-    assert np.array_equal(a["reader"][:,:,:,1,0],a["policy"][:,:,:,POLICIES.index("Even")])
+    assert np.array_equal(a["reader"][:,:,:,1,0],a["policy"][:,:,:,policies.index("Even")])
     return a,proof
 
 
@@ -70,7 +70,7 @@ def collapse(x,ids,which):
     return group(a,ids),y,aux
 
 
-def risk(plan,p,parts,gaps,device,block=1024):
+def risk(plan,p,parts,gaps,device,block=1024,policies=POLICIES):
     # a [seed, unit, gap, method, norm]. Keep frequencies conditional on gap and seed.
     a,y,aux=parts
     assert np.all(y>=0.)and len(y)==plan.panels[p].shape[1]
@@ -96,7 +96,7 @@ def risk(plan,p,parts,gaps,device,block=1024):
             weights=weights/weights.sum(3,True)
             summed=(b@r).reshape(h,s,len(gaps),N,2)
             matched=(weights[...,None]*summed).sum(3).mean(2)
-            loss[:,POLICIES.index("Matched")]=(x[:,:,None]*matched).sum(1)
+            loss[:,policies.index("Matched")]=(x[:,:,None]*matched).sum(1)
         z.append(loss/(b@den)[:,None])
     z=torch.cat(z).cpu().numpy()
     assert np.isfinite(z).all()
@@ -106,15 +106,15 @@ def risk(plan,p,parts,gaps,device,block=1024):
     return z
 
 
-def comparison(which):
+def comparison(which,policies=POLICIES,actions=POLICY,readers=READERS,trainable=ALL):
     if which=="decision":
-        allref=POLICIES[1:-1]
-        scores={"Envelope":allref,"Learned":POLICY[1:],"Constants":NAMES,
+        allref=policies[1:-1]
+        scores={"Envelope":allref,"Learned":actions[1:],"Constants":NAMES,
                 "Posterior":rule_names_for_tests()}
-        orders=POLICIES
+        orders=policies
     else:
-        orders=READERS
-        scores={"Envelope":READERS[1:],"Learned":ALL[1:],"Standard":("DeepONet","Senseiver",
+        orders=readers
+        scores={"Envelope":readers[1:],"Learned":trainable[1:],"Standard":("DeepONet","Senseiver",
                 "Position","SHRED","AKR","TraceJ0","LawMean","Adaptive")}
     scores.update({k:(k,)for k in orders[1:]})
     return orders,scores
@@ -123,11 +123,11 @@ def comparison(which):
 def rule_names_for_tests():return CHOICES[len(ORDERS):]
 
 
-def combined(a):
+def combined(a,families=FAMILIES,contrast=CONTRAST):
     assert a.shape[0]==5
     terms=[a]
-    for group in FAMILIES.values():terms.append(a[list(group)].mean(0,keepdims=True))
-    for w in CONTRAST.values():
+    for group in families.values():terms.append(a[list(group)].mean(0,keepdims=True))
+    for w in contrast.values():
         terms.append((w.reshape((-1,)+(1,)*(a.ndim-1))*a).sum(0,keepdims=True))
     return np.concatenate(terms)
 
@@ -137,14 +137,14 @@ def interval(a):
     return np.quantile(a[:,9:],[.025,.975],axis=1)
 
 
-def summary(x,which):
+def summary(x,which,compare=comparison,panels=PANELS,families=FAMILIES,contrast=CONTRAST):
     # Strongest control selected independently per panel, metric, seed and bootstrap.
-    names,ref=comparison(which)
-    primary=combined(x[:,:,0])
+    names,ref=compare(which)
+    primary=combined(x[:,:,0],families,contrast)
     for label,group in ref.items():
         ids=[names.index(k)for k in group]
         y=np.take(x,ids,axis=2)
-        b=combined(y.min(2))
+        b=combined(y.min(2),families,contrast)
         ids=np.argmin(y[:,0],axis=1)
         assert (b>0).all()
         gain=100.*(1.-primary[:,:,0]/b[:,:,0])
@@ -152,8 +152,8 @@ def summary(x,which):
         lo,hi=interval(gain)
         inf,sup=interval(ratio)
         wins=(gain[:,1:9]>0).sum(1)
-        for j,p in enumerate(SOURCES):
-            cells=[j]if j<len(PANELS)else FAMILIES[p]if p in FAMILIES else np.flatnonzero(CONTRAST[p])
+        for j,p in enumerate(tuple(panels)+tuple(families)+tuple(contrast)):
+            cells=[j]if j<len(panels)else families[p]if p in families else np.flatnonzero(contrast[p])
             winner=lambda k:"|".join(group[ids[i,k]]for i in cells)
             a=primary[j,0]
             yield dict(panel=p,method=names[0],reference=label,best=winner(0),full_best=winner(1),
@@ -162,40 +162,41 @@ def summary(x,which):
                        lo_full=inf[j],hi_full=sup[j],passed=bool(lo[j]>0 and wins[j]>=6 and sup[j]<=1.01))
 
 
-def scores(x,which):
-    names=comparison(which)[0]
+def scores(x,which,compare=comparison,panels=PANELS,families=FAMILIES,contrast=CONTRAST):
+    names=compare(which)[0]
     n=len(names)-(which=="decision")
-    for p,a in zip(SOURCES,combined(x[:,:9])):
+    for p,a in zip(tuple(panels)+tuple(families)+tuple(contrast),combined(x[:,:9],families,contrast)):
         for j,name in enumerate(names):
             yield dict(panel=p,method=name,rank=None if j>=n else 1+int((a[0,:n,0]<a[0,j,0]).sum()),
                        spatial=a[0,j,0],full=a[0,j,1],
                        **{"seed"+str(k):a[k+1,j,0]for k in range(8)})
 
 
-def run(dest,slot,root,curation):
+def run(dest,slot,root,curation,*,seal=SEAL,split=SPLIT,compare=comparison,panels=PANELS,
+        families=FAMILIES,contrast=CONTRAST,seed=PRNG,modes=PRIMARY,units=UNITS,policies=POLICIES):
     configure()
     assert slot in range(8)and torch.cuda.device_count()==1 and "A800"in torch.cuda.get_device_name()
-    assert ar.stamp(curation/"manifest.json")==SPLIT
+    assert ar.stamp(curation/"manifest.json")==split
     for i in range(8):await_fit(root/f"lane{i}.log",i,timeout=4500)
     tick=CLOCKS[slot//4]
     tag=SETS[slot%4]
     gaps=[GAPS.index(int(tag[3:]))]if tag!="all"else list(range(3))
     x={}
     proof={}
-    for p in PANELS:x[p],proof[p]=load(root,p,tick)
+    for p in panels:x[p],proof[p]=load(root,p,tick,seal,policies)
     main=[]
     contrasts=[]
-    for mode in PRIMARY if tag in ("gap14","all")else ("file",):
-        ids={p:membership(x[p],p,mode,curation)for p in PANELS}
+    for mode in modes if tag in ("gap14","all")else ("file",):
+        ids={p:membership(x[p],p,mode,curation)for p in panels}
         sizes={p:int(max(k)+1)for p,k in ids.items()}
-        if mode=="file":assert tuple(sizes.values())==UNITS
-        plan=design(DRAWS,PRNG,count=8,sizes=sizes)
+        if mode=="file":assert tuple(sizes.values())==units
+        plan=design(DRAWS,seed,count=8,sizes=sizes)
         for which in VIEWS:
-            data=np.stack([risk(plan,p,collapse(x[p],ids[p],which),gaps,"cuda")for p in PANELS])
+            data=np.stack([risk(plan,p,collapse(x[p],ids[p],which),gaps,"cuda",policies=policies)for p in panels])
             meta=dict(tick=tick,subset=tag,view=which)
             if mode=="file":
-                main.extend(dict(**meta,**r)for r in scores(data,which))
-            line=list(summary(data,which))
+                main.extend(dict(**meta,**r)for r in scores(data,which,compare,panels,families,contrast))
+            line=list(summary(data,which,compare,panels,families,contrast))
             if mode!="file":line=[r for r in line if r["reference"]in ("Matched","Envelope","Learned","Constants")]
             contrasts.extend(dict(**meta,cluster=mode,**r)for r in line)
             a=next(r for r in line if r["panel"]=="Macro"and r["reference"]=="Envelope")
@@ -203,7 +204,7 @@ def run(dest,slot,root,curation):
     folder=dest/str(slot)
     rows(folder/"scores.csv",main)
     rows(folder/"comparisons.csv",contrasts)
-    ar.put(folder/"ledger.json",dict(seal=SEAL,slots=proof,clock=tick,tag=tag,draws=DRAWS,seed=PRNG,
+    ar.put(folder/"ledger.json",dict(seal=seal,slots=proof,clock=tick,tag=tag,draws=DRAWS,seed=seed,
                                     scores=ar.stamp(folder/"scores.csv"),comparisons=ar.stamp(folder/"comparisons.csv")))
     print("end",slot,flush=True)
 

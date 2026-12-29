@@ -202,7 +202,7 @@ def collect(root,f,i,j,cluster):
     t=np.asarray(z["clock"])[f.first:f.first+7]
     assert np.isfinite(y).all()
     def windows():
-        for scale in ((1,3,6)if f.panel in ("Scatter","Maze")else (1,3)):
+        for scale in ((1,3,6)if f.panel in ("Scatter","Maze","Jump")else (1,3)):
             def positions(k):return (k//4,k*3//4)if 18*scale<=k//4 else (k//2,)
             centers=list(itertools.product(positions(f.h),positions(f.w)))
             for j0 in range(3):
@@ -211,7 +211,7 @@ def collect(root,f,i,j,cluster):
          block=archive.sha(b),ranges=ranges,head=archive.stamp(p)),merge(windows()))
 
 
-def download(root,slot):
+def download(root,slot,inventory=inventory,work=work):
     # Parallelize metadata and target retrieval separately. Never change a failed row.
     assert slot in (0,1)
     for mode in ("header","field"):

@@ -9,15 +9,20 @@ from .horizon_data import PANELS,COUNTS,UNITS,WINDOWS,SAMPLES,inventory,work
 from .overlap import prior_hashes
 
 
-def identity(meta):
+def identity(meta,distinct=False):
     if "url" in meta:
         # Drop the revision in case two manifests reference the same file by different commits.
         k=meta.get("row",meta.get("episode"))
-        if k is not None:return ("file",meta["url"].rsplit("/",1)[-1],int(k))
+        if k is not None:
+            base=meta["url"].rsplit("/",1)[-1]
+            if distinct:
+                for sub in ("train","valid","test"):
+                    if "/data/"+sub+"/"in meta["url"]:base=sub+"/"+base
+            return ("file",base,int(k))
     if "seed" in meta:return ("seed",int(meta["seed"]))
 
 
-def history(previous):
+def history(previous,distinct=False):
     smoke,pressure=prior_hashes(previous)
     seen=smoke|pressure
     items=set()
@@ -29,7 +34,7 @@ def history(previous):
         for q in rows:
             a=q.get("proof",q)
             if "initial" in a:seen.add(a["initial"])
-            if identity(a) is not None:items.add(identity(a))
+            if identity(a,distinct) is not None:items.add(identity(a,distinct))
             for k in ("block","frames","digest"):
                 if isinstance(a.get(k),str):blocks.add(a[k])
     assert len(sources)>=30 and len(seen)>4000
@@ -51,13 +56,13 @@ def separate(x,dt):
     return obs,rest
 
 
-def check(root,p,i,mapping):
+def check(root,p,i,mapping,samples=SAMPLES,start=(13579111,1867)):
     r=ar.get(root/"proof"/f"{p}{i}.json")
     assert r["panel"]==p and r["index"]==i
     d=r["info"]
     if p=="Rolls":
-        ra,pr,_=SAMPLES[i]
-        assert (d["case"],d["ra"],d["pr"],d["seed"],r["unit"])==(i,ra,pr,13579111+1867*i,i//2)
+        ra,pr,_=samples[i]
+        assert (d["case"],d["ra"],d["pr"],d["seed"],r["unit"])==(i,ra,pr,start[0]+start[1]*i,i//2)
         assert d["size"]==96 and d["peak_cfl"]<1 and d["max_boundary"]<1.e-9
     else:
         f,j,k=mapping[p,i]
@@ -79,22 +84,38 @@ def check(root,p,i,mapping):
     return r,t
 
 
-def split(root,previous,pilot,options,answers,audit):
-    seen,items,blocks,sources=history(previous)
-    mapping={(f.panel,i):(f,j,k)for f in inventory()for i,j,k in work(f)}
+def split(root,previous,pilot,options,answers,audit,
+          survey=(PANELS,COUNTS,UNITS,WINDOWS,SAMPLES,inventory,work),
+          past=None,start=(13579111,1867)):
+    panels,counts,groups,totals,samples,files,assign=survey
+    seen,items,blocks,sources=history(previous,past is not None)
+    if past is not None:
+        old=ar.get(past/"manifest.json")
+        for p,m in old["panels"].items():
+            f=past/(p+"Sources.json")
+            assert ar.stamp(f)==m["provenance"]
+            s=ar.get(f)
+            assert len(s)==m["records"]
+            for z in s:
+                old_row=z["info"]
+                seen.add(old_row["initial"])
+                items.add(identity(old_row,True))
+                blocks.add(old_row["block"])
+            sources["aperture/"+p]=dict(sha=ar.stamp(f),records=len(s))
+    mapping={(f.panel,i):(f,j,k)for f in files()for i,j,k in assign(f)}
     keys=("initial","id","block")
     allkeys={k:[]for k in keys}
     record={}
     pilot_only={}
     hashes=dict(initial=len(seen),id=len(items),block=len(blocks))
-    for p,n,units,windows in zip(PANELS,COUNTS,UNITS,WINDOWS):
-        rows,data=zip(*(check(root,p,i,mapping)for i in range(n)))
+    for p,n,units,windows in zip(panels,counts,groups,totals):
+        rows,data=zip(*(check(root,p,i,mapping,samples,start)for i in range(n)))
         x={k:np.concatenate([q[k]for q in data])for k in data[0]}
         assert len(x["y"])==windows and np.array_equal(np.unique(x["unit"]),np.arange(units))
         d=[r["info"]for r in rows]
         duplicate={}
         for k,prior in zip(keys,(seen,items,blocks)):
-            z=[identity(a)if k=="id"else a[k]for a in d]
+            z=[identity(a,past is not None)if k=="id"else a[k]for a in d]
             assert None not in z
             duplicate[k]=dict(distinct=len(set(z)),prior=sum(a in prior for a in z),max=max(Counter(z).values()))
             allkeys[k].extend(z)
@@ -113,6 +134,7 @@ def split(root,previous,pilot,options,answers,audit):
     eligible=not any(collision.values())and not any(q["prior"] for r in record.values()for q in r["duplicates"].values())
     mesh={str(i):ar.get(root/f"refine{i}.json")for i in (2,42)}
     sizes={k:max(r[2]/max(r[3],1.e-20)for r in q["check"]["increments"])for k,q in mesh.items()}
+    if past is not None:eligible=eligible and max(sizes.values())<.05
     ar.put(audit/"mesh.json",mesh)
     ar.put(pilot/"pilot.json",pilot_only)
     ar.put(audit/"manifest.json",dict(panels=record,eligible=eligible,prior=hashes,sources=sources,

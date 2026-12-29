@@ -21,43 +21,44 @@ def rule_names():
                  for b in ("Fraction","Energy"))
 
 
-def get_pilot(folder,p):
+def get_pilot(folder,p,panels=PANELS,windows=WINDOWS):
     a=ar.get(folder/"pilot.json")
     data=ar.load(folder/(p+".npz"),a[p])
     assert set(data)=={"x"}
     x=data["x"]
-    assert x.shape==(3,WINDOWS[PANELS.index(p)],COMMON+2)and np.isfinite(x).all()
+    assert x.shape==(3,windows[panels.index(p)],COMMON+2)and np.isfinite(x).all()
     assert np.all(x[:,:,COMMON]==np.arange(3)[:,None])and (x[:,:,-1]>0.).all()
     return x
 
 
-def run(folder,slot,pilot,fits):
+def run(folder,slot,pilot,fits,panels=PANELS,windows=WINDOWS,
+        choose=decide,models_for=policies,actions=ORDERS,methods=POLICY):
     configure()
     assert slot in range(8)and torch.cuda.device_count()==1 and "A800"in torch.cuda.get_device_name()
     await_fit(fits/f"lane{slot}.log",slot,timeout=24000)
     torch.cuda.set_per_process_memory_fraction(.30)
-    data={p:torch.from_numpy(get_pilot(pilot,p)).cuda()for p in PANELS}
+    data={p:torch.from_numpy(get_pilot(pilot,p,panels,windows)).cuda()for p in panels}
     for tick in CLOCKS:
         start=clock("cuda")
-        models,prior=policies(fits,slot,tick)
+        models,prior=models_for(fits,slot,tick)
         files={}
         for p,x in data.items():
             g,n,d=x.shape
-            idx,risk=decide(models,x.reshape(-1,d),prior)
-            idx=idx.reshape(g,n,len(ORDERS)).cpu().numpy().astype("u1")
-            risk=risk.reshape(g,n,len(POLICY),N).cpu().numpy()
+            idx,risk=choose(models,x.reshape(-1,d),prior)
+            idx=idx.reshape(g,n,len(actions)).cpu().numpy().astype("u1")
+            risk=risk.reshape(g,n,len(methods),N).cpu().numpy()
             assert idx.max()<N and (risk>=0).all()
-            assert (idx[:,:,len(POLICY):len(POLICY)+N]==np.arange(N)).all()
+            assert (idx[:,:,len(methods):len(methods)+N]==np.arange(N)).all()
             files[p]=ar.pack(folder/tick/str(slot)/(p+".npz"),choice=idx,risk=risk)
         print("decision",tick,slot,round(clock("cuda")-start,4),flush=True)
         ar.put(folder/tick/str(slot)/"orders.json",files)
     print("end",slot,flush=True)
 
 
-def variance(folder,pilot):
+def variance(folder,pilot,panels=PANELS,windows=WINDOWS):
     # The posterior depends on the pilot and a library calculated on the coordinates.
-    first={p:get_pilot(pilot,p)for p in PANELS}
-    result={p:[]for p in PANELS}
+    first={p:get_pilot(pilot,p,panels,windows)for p in panels}
+    result={p:[]for p in panels}
     for j,g in enumerate(GAPS):
         plans=design(g)
         base=law(plans[0,:COMMON])
@@ -80,37 +81,40 @@ def costs(s,stage,tick,slot,trial,file):
                 batch=s["batch"],draw=s["draw"],weight_sha=file)
 
 
-def verify(folder,base=False):
+def verify(folder,base=False,panels=PANELS,windows=WINDOWS,orders=ORDERS,methods=POLICY):
     q=ar.get(folder/"orders.json")
-    assert set(q)==set(PANELS)
-    for p,n in zip(PANELS,WINDOWS):
+    assert set(q)==set(panels)
+    for p,n in zip(panels,windows):
         packet=ar.load(folder/(p+".npz"),q[p])
         k=packet["choice"]
-        d=len(rule_names()if base else ORDERS)
+        d=len(rule_names()if base else orders)
         assert k.dtype==np.uint8 and k.shape==(3,n,d)and k.max()<N
         if not base:
             r=packet["risk"]
-            assert r.shape==(3,n,len(POLICY),N) and np.isfinite(r).all()and r.min()>=0
-            assert (k[:,:,len(POLICY):-1]==np.arange(N)).all()
+            assert r.shape==(3,n,len(methods),N) and np.isfinite(r).all()and r.min()>=0
+            assert (k[:,:,len(methods):-1]==np.arange(N)).all()
     return q
 
 
-def lock(folder,pilot,home,fits):
-    variance(folder,pilot)
-    meta=dict(orders=ORDERS,policies=POLICY,variance=rule_names(),readers=ALL,
-              pilot=ar.stamp(pilot/"pilot.json"),rule=verify(folder/"variance",True))
+def lock(folder,pilot,home,fits,*,panels=PANELS,windows=WINDOWS,readers=ALL,seeds=SEEDS,
+         actions=ORDERS,methods=POLICY,loader=load_record,seed_for=policy_seed,nrows=393216,
+         path_for=lambda root,name,slot:root/"fit"/f"{name}_{slot}.json"):
+    variance(folder,pilot,panels,windows)
+    def check(f,base=False):return verify(f,base,panels,windows,actions,methods)
+    meta=dict(orders=actions,policies=methods,variance=rule_names(),readers=readers,
+              pilot=ar.stamp(pilot/"pilot.json"),rule=check(folder/"variance",True))
     cost=[]
     receipts=[]
     sources=set()
     trials=set()
-    for slot,seed in enumerate(SEEDS):
+    for slot,seed in enumerate(seeds):
         await_fit(folder/f"lane{slot}.log",slot,timeout=24000)
         records={}
         draws=set()
         plans=set()
-        for name in ALL:
-            f=home/"fit"/f"{name}_{slot}.json"
-            m=load_record(f,name,slot,seed,True)
+        for name in readers:
+            f=path_for(home,name,slot)
+            m=loader(f,name,slot,seed,True)
             sources.add(m["source"])
             draws.add(m["stats"]["draw"])
             plans.add(m["actions"])
@@ -121,23 +125,23 @@ def lock(folder,pilot,home,fits):
         for tick in CLOCKS:
             q=fits/tick/str(slot)
             info=ar.get(q/"source.json")
-            assert info["reader"]==records["Chord"]["file"] and info["rows"]==393216
+            assert info["reader"]==records[readers[0]]["file"] and info["rows"]==nrows
             assert info["clock"]==tick and len(info["source_rule"])==3
             trials.add(info["source"])
             digests={}
-            seeds=set()
-            for name in POLICY:
+            seed_draws=set()
+            for name in methods:
                 f=q/(name+".json")
-                m=load_record(f,name,slot,policy_seed(slot),False)
+                m=loader(f,name,slot,seed_for(slot),False)
                 assert m["trial"]==info["trial"]
                 digests[name]=dict(meta=ar.stamp(f),file=m["file"])
-                seeds.add(m["stats"]["draw"])
+                seed_draws.add(m["stats"]["draw"])
                 cost.append(costs(m["stats"],"choice",tick,slot,info["seconds"],m["file"]))
-            assert len(seeds)==1
-            stages[tick]=dict(policies=digests,source=info,files=verify(folder/tick/str(slot)))
+            assert len(seed_draws)==1
+            stages[tick]=dict(policies=digests,source=info,files=check(folder/tick/str(slot)))
         receipts.append(dict(slot=slot,reader=records,actions=plans.pop(),stage=stages))
     assert len(sources)==len(trials)==1 and sources.isdisjoint(trials)
-    assert len(cost)==256
+    assert len(cost)==8*(len(readers)+2*len(methods))
     rows(folder/"costs.csv",cost)
     ar.put(folder/"locked.json",dict(**meta,runs=receipts,source=sources.pop(),
                                     training=ar.stamp(folder/"costs.csv")))
