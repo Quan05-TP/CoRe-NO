@@ -15,7 +15,7 @@ Run the tests on the compute host. For each phase run the same line on both rank
 ```sh
 python -Bu -m unittest reach53.test_transfer reach53.test_transfer_run \
     reach53.test_gradient reach53.test_gradient_policy \
-    reach53.test_gradient_audit reach53.test_gradient_run
+    reach53.test_gradient_audit reach53.test_gradient_run reach53.test_wave_support
 
 # Use transfer for the first study. After all four phases, use gradient
 # in the same root with a new set of commitments.
@@ -41,3 +41,43 @@ python -Bu -m reach53.publish_gradient "$RUN" "$DEST/gradient" "$DECISION" \
 ```
 
 The Gradient forecast manifest contains 6,818 files, seven times (60 trained readers × 8 seeds × 2 checkpoints + 14 analytic references). The cost manifest contains 480 + 576 records. Both studies use data-level, order-level and output-level checks. These are internal integrity controls. The same team has access to the storage volume. No external blinding authority is implied.
+
+
+## Optional, post-outcome checks
+
+These checks require access to the shared compute volume. The independent NumPy replay reads all sealed fields, but never trains a model. Save the replay output in a new log. Run the omission check with one visible GPU and one BLAS thread. Run each wave stage on two four-card nodes as below. RANK denotes the node index. The parent process that collects data can run on either node after both nodes finish.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+# Once, on rank zero
+python -Bu -m reach53.replay_gradient "$RUN" "$DECISION" >"$RUN/brief59a/replay2.log"
+CUDA_VISIBLE_DEVICES=0 python -Bu -m reach53.gradient_influence "$RUN" "$DECISION"
+
+# On both nodes, first for the wave support experiment
+module=reach53.wave_support
+parent="$DECISION"
+mkdir -p "$RUN/pulse59a"
+for i in 0 1 2 3
+do
+    slot=$((4*RANK+i))
+    CUDA_VISIBLE_DEVICES="$i" python -Bu -m "$module" "$RUN" "$slot" "$parent" >"$RUN/pulse59a/lane$slot.log" 2>&1 &
+done
+wait
+# Once, on rank zero
+python -Bu -m "$module" "$RUN" collect "$parent"
+WAVE=$(sha256sum "$RUN/pulse59a/proof.json" | cut -d' ' -f1)
+
+# On both nodes, using WAVE from rank zero
+mkdir -p "$RUN/known59a"
+for i in 0 1 2 3
+do
+    slot=$((4*RANK+i))
+    CUDA_VISIBLE_DEVICES="$i" python -Bu -m reach53.wave_decode "$RUN" "$slot" "$WAVE" >"$RUN/known59a/lane$slot.log" 2>&1 &
+done
+wait
+# Once, on rank zero
+python -Bu -m reach53.wave_decode "$RUN" collect "$WAVE"
+```
+
+For a complete verified copy use the original Gradient publishing command with four more options. Supply `--influence` with the hash of influence59a/proof.json, `--wave` with WAVE, `--decode` with the hash of known59a/proof.json and `--replay` with the hash of brief59a/replay2.log. Use a fresh copy of the compute workspace for a new run. These supplemental diagnostics do not affect the primary decision.

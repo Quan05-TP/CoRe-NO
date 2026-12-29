@@ -4,7 +4,7 @@ import argparse
 from .publish_sealed import digest, read
 
 
-def check(source, out, receipt, *, audit=None, effects=None):
+def check(source, out, receipt, *, audit=None, effects=None, influence=None, wave=None, decode=None, replay=None):
     copies = {}
 
     def keep(f, expected, name=None):
@@ -61,6 +61,27 @@ def check(source, out, receipt, *, audit=None, effects=None):
         m = keep(d / "audit.json", effects, "audit/audit.json")
         assert m["seal"] == decision["seal"] and (m["draws"], m["prng"]) == (10000, 9104298)
         keep(d / "values.csv", m["effects"], "audit/values.csv")
+    if influence:
+        d = source / "influence59a"
+        m = keep(d / "proof.json", influence, "influence/proof.json")
+        assert m["decision"] == receipt
+        for k in ("sensitivity", "pipeline"):
+            keep(d / (k + ".csv"), m[k], "influence/" + k + ".csv")
+    if wave:
+        d = source / "pulse59a"
+        m = keep(d / "proof.json", wave, "waves/proof.json")
+        assert m["decision"] == receipt
+        for k in ("templates", "seeds", "results"):
+            keep(d / (k + ".csv"), m["files"][k], "waves/" + k + ".csv")
+    if decode:
+        assert wave
+        d = source / "known59a"
+        m = keep(d / "proof.json", decode, "waves/decoder.json")
+        assert m["parent"] == wave
+        for k in ("summary", "costs"):
+            keep(d / (k + ".csv"), m["files"][k], "waves/" + k + ".csv")
+    if replay:
+        keep(base / "replay2.log", replay, "audit/point_check.txt")
     for name, original in copies.items():
         dest = out / name
         assert dest.resolve().is_relative_to(out.resolve())
@@ -77,6 +98,6 @@ if __name__ == "__main__":
     cli.add_argument("source", type=Path)
     cli.add_argument("out", type=Path)
     cli.add_argument("receipt")
-    for option in ("audit", "effects"):
+    for option in ("audit", "effects", "influence", "wave", "decode", "replay"):
         cli.add_argument("--" + option)
     check(**vars(cli.parse_args()))
