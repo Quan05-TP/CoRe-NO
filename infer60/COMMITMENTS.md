@@ -195,3 +195,7 @@ predict69b/seal.json has SHA-256 `1bad7c4aa80b294fca92880cb7cbc41af5ba20babb96ed
 ## H69 prediction commitment
 
 response69a/seal.json SHA-256 `0c25ead97748477af835d9159d82ac128ca1580cbcc13c38803c501f1ab183ee` binds all 128 response blocks and the purchase hash above. The linked carryforecast69a/sealed.json is `12da939146205a84fd309b0922a15704537a514699adb2d7f5d57dbc629efbf2`. The cost log hash is `bd5b715c0b424db7fee6986d0d1bcf47b851d68279e7e9cceffa3404de3bec92`. No official H69 truth scores were released before this commitment. The CPU checker directory correction in 63d932f affects scoring only.
+
+## H70 input commitment
+
+holdout70a/inventory.json SHA-256 `4771e77cd87ccfd8a69b0cff3008ac11aeca4c534ac837e19d2711bfed639bcc` links 72 material-dependent trajectories and both published test temperature sequences. The direct cluster downloads have public.json SHA-256 `b00c88ac7fb531a30c083af50f8068d2d4487a26c593b634fb243451b8b0d156`. The solver and observation plan are fixed at 5e3251e. Seismic and Geometry contain 3,888 and 396 windows per distance. The current choices have not been executed on these records. All earlier public outcomes, including H69 and the repeated H69B validations, count as development evidence.
