@@ -129,3 +129,7 @@ The SHA-256 of forecast66a/sealed.json, covering all 3,684 prediction payloads, 
 ## H66 outcome release
 
 After faac64c the two hosts reduced all sealed outcomes. The complete aggregate ZIP SHA-256 is `1d1b036d3d0ab355774144dca6d2d42300125b7aee46bcf3cbba6d8ede20fcd7`. The [summary manifest](field/manifest.json) covers the released archive contents. The SHA-256 of [337,248 independent CPU checks](field/confirmation.csv) is `fc250290b194536aab2104fd6a4ef48c22fcf273f7a00f863d78cc86993f6587`. Both distance gates failed.
+
+## H66 conditional-prior release
+
+The full known-prior enumeration and evaluation archive is `77755c5b6ee6fc55042e55776d4378b8610c9989a53d04dd5a00bcba60c2ed1c`. The [file manifest](front/manifest.json) includes all eight fitted samples under both clocks. This uses the earlier public policy hash without additional fitting.

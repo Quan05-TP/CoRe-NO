@@ -57,3 +57,23 @@ bash "$SRC/infer60/run_front66.sh" "$RUN" evaluate "$LOCK66"
 ~~~
 
 [Prior integration](front66.py) · [held weights and paired comparisons](front_read66.py). For any learned reader and policy, subtract the conditional optimum under that policy from measured risk to quantify final reading error. Subtract the prior optimum from that conditional optimum to quantify selection error. Both are excesses in the same loss units. Matched draws for a learned policy use its own slot-specific probabilities. The CPU audit uses all unique packets without sampling, in batches of up to 256. Its numerical inference may differ slightly from GPU inference.
+
+## Blind-to-this-prior source-trained reader
+
+These are [aggregated results](front/summary.csv) over eight paired initializations. This is a mechanistic example exactly inside the set of assumed directions and velocities. It does not constitute another independent physical system. Neither the prior-specific optimal layout nor the optimal decoder acts as a parity baseline in the public-field test.
+
+| Gap 14, quantity | Time budget | Fixed updates |
+|---|---:|---:|
+| Interleave with Intercept | 0.757585 | 0.758892 |
+| Optimal decoder on the same Intercept purchases | 0.644670 | 0.649834 |
+| Excess from selection relative to the known optimal pair | 0.097193 | 0.102357 |
+| Additional excess from decoding | 0.112916 | 0.109058 |
+| Interleave under a frequency-matched random layout | 0.756966 | 0.757952 |
+| Interleave under the fixed Long layout | 0.726976 | 0.724594 |
+| Interleave with the known-prior optimal design | 0.699054 | 0.694881 |
+| NoFront with Intercept | 0.966295 | 0.970602 |
+| H53 Gradient with Intercept | 0.967798 | 0.985187 |
+| H65 ProfileMedian with Intercept | 0.964907 | 0.963608 |
+| Trace with Intercept | 1.001631 | 1.001584 |
+
+Explicit order-based decoding helps substantially for these aligned discontinuities. The selector still loses to the fixed Long purchase, and the gap to the best prior-informed decoder remains large even under the prior-optimal design. A difference in optimal decoding costs is a property of an observation experiment. A particular imperfect decoder may realize a different gain. At gap 4 the learned combination has risk 0.564166 / 0.558184 and the frequency-matched comparator 0.563161 / 0.559255. Changing the clock changes the direction of the latter comparison. See [per-seed values](front/paired.csv) and the [main physical evaluation](field/outcome.json).
