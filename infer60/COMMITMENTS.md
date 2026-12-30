@@ -107,3 +107,7 @@ All 3,888 prediction payloads were checked against the committed decisions befor
 ## H65 outcome
 
 The final H65 summary ZIP has SHA-256 `175866d5a5e2af73294cf27df421aa08ad3e63f1c2aa6bc1576f7624e1a262c7`. The independent CPU reconciliation CSV has SHA-256 `68783419c259f38a406e3ed5d6892f784dfc7a2250ea51e5a586fed95717c9c5`. All 358,784 comparisons passed numerical verification. Neither distance passed the statistical criteria. See [outcome](independent/outcome.json) and [manifest](independent/manifest.json).
+
+## H67 data reservation
+
+The catalog of 83 checked archive files on cluster storage has manifest SHA-256 `eea2dec7988488ba12759f5944746d85f6fd159ab8434db62afbd54778c5630e`. This digest covers one inventory per archive with the file-wise original hashes. The [sampling rules](RESERVE67.md) separate packet-only, history-augmented, and intervention experiments. No H66 outcomes or H67 field examples have been used for these choices.
