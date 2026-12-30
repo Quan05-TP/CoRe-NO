@@ -199,3 +199,7 @@ response69a/seal.json SHA-256 `0c25ead97748477af835d9159d82ac128ca1580cbcc13c388
 ## H70 input commitment
 
 holdout70a/inventory.json SHA-256 `4771e77cd87ccfd8a69b0cff3008ac11aeca4c534ac837e19d2711bfed639bcc` links 72 material-dependent trajectories and both published test temperature sequences. The direct cluster downloads have public.json SHA-256 `b00c88ac7fb531a30c083af50f8068d2d4487a26c593b634fb243451b8b0d156`. The solver and observation plan are fixed at 5e3251e. Seismic and Geometry contain 3,888 and 396 windows per distance. The current choices have not been executed on these records. All earlier public outcomes, including H69 and the repeated H69B validations, count as development evidence.
+
+## H70 purchase commitment
+
+orders70a/seal.json SHA-256 `f44a6aedeb137f7ac72c9534b1d6220997ae6ba6efe3fcda0e842d5a6741dc8d` links 256 decision records and the complete input inventory. The 336 fits in fits.csv have digest `63b29f9852aed3aa673ed8316d8bd52471faa93ce25dcf0246453c76498525fb`. The two clocks for the first-stage readers use a single fit each. Every choice from the 99 acquisition policies is frozen before giving readers the optional current measurements on the new panels. The policy code is in 11b55c7 and the tests and execution driver are in 0a867ba.
