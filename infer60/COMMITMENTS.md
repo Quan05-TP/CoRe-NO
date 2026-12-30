@@ -203,3 +203,7 @@ holdout70a/inventory.json SHA-256 `4771e77cd87ccfd8a69b0cff3008ac11aeca4c534ac83
 ## H70 purchase commitment
 
 orders70a/seal.json SHA-256 `f44a6aedeb137f7ac72c9534b1d6220997ae6ba6efe3fcda0e842d5a6741dc8d` links 256 decision records and the complete input inventory. The 336 fits in fits.csv have digest `63b29f9852aed3aa673ed8316d8bd52471faa93ce25dcf0246453c76498525fb`. The two clocks for the first-stage readers use a single fit each. Every choice from the 99 acquisition policies is frozen before giving readers the optional current measurements on the new panels. The policy code is in 11b55c7 and the tests and execution driver are in 0a867ba.
+
+## H70 prediction commitment
+
+read70a/seal.json SHA-256 `531e3bdd520a0adb042d08e439c961eefaf7fd625a0818ef4a69bd165ca6f684` binds every 226-reader comparison, 256 new forecast blocks and 48 analytic reference blocks to the purchase commitment above. The associated cost.csv has digest `debe0609a3e611d184da0c7be0d73b270d0a82c7b92f5a2eec64af4ff7df6f89`. The nominated predictions have not been scored on the new panels at this point. No legacy outcome is treated as independent evidence.
