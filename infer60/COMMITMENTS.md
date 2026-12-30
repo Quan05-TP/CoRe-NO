@@ -69,3 +69,7 @@ The transfer archive SHA-256 is `d4073571966ec25f9999e102774172fcb0df8a3c2470695
 ## H65 dataset seal
 
 [Registered addresses](RESERVE65.md) at f5d013f, extraction and explicit zero-window exception at 7a57f79. The SHA-256 of split65a/manifest.json is `e175a30f009862eecc4fddd4411b0529a14bf7574245c615fddd13a31bce13ab`. Pulse, Ferro, Dendrite and Storm have 9,000, 10,800, 3,600 and 3,366 openings respectively per distance. No pilots opened by a method. Pilot, optional measurements, and target arrays have separate digests.
+
+## H64 retrospective diagnostics
+
+The [decomposition](decomposition/) archive has SHA-256 `a7877bd22bbd74c2337ac688ededb484771004425d8f98e7afbe52a637af800b`. The 24 main combinations agree with the earlier reports within 2.22e-16. These analyses are made after scoring H62 and H63 and describe the restricted class of changes to those specific predictions.
