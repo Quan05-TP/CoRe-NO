@@ -303,3 +303,7 @@ The new instrument address book `panels74/foil/inventory.json` is frozen with di
 ## H74 foil acquisition
 
 The foil acquisition record at `test74/foil/buy/seal.json` has SHA-256 `0b88c03fbdf9aceb860dd64c732cf1b3e38eb500650fd0d8e09147c845646291`. Current optional readings have not yet been passed to any reader. The nominations and controls are in fae3114.
+
+## H74 foil prediction
+
+The foil prediction record at `test74/foil/read/seal.json` has SHA-256 `f4403790ba45160407ebb1e1e58be4be01f23c834203b3a2e04c07393b6d7b24`. All 38 readers on the three new placements and the 27 deterministic strategies precede scoring. The nominations and controls are in fae3114.
