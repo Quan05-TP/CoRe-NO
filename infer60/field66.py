@@ -57,8 +57,14 @@ def pull(root,key,urls):
     meta=f.with_suffix(f.suffix+".json")
     if not meta.is_file():
         body=web(urls)
-        ar.write(f,body)
-        ar.put(meta,dict(name=key,sha=ar.sha(body)))
+        # The two Zarr descriptors and a time chunk are shared by all
+        # eight workers. Serialize publication, then verify byte agreement.
+        import fcntl
+        f.parent.mkdir(exist_ok=True,parents=True)
+        with f.with_name(f.name+".lock").open("a")as guard:
+            fcntl.flock(guard,fcntl.LOCK_EX)
+            ar.write(f,body)
+            ar.put(meta,dict(name=key,sha=ar.sha(body)))
     doc=ar.get(meta)
     assert doc["name"]==key and ar.stamp(f)==doc["sha"]
     return f.read_bytes(),doc["sha"]
