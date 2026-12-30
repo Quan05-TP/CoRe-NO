@@ -211,3 +211,7 @@ read70a/seal.json SHA-256 `531e3bdd520a0adb042d08e439c961eefaf7fd625a0818ef4a69b
 ## H71 input commitment
 
 split71a/inventory.json SHA-256 `ae5f784564dffdcb3fb0750008932e7c1ae9d30668355e0c98080506fdc2c0b1` binds the raw file hashes, eligibility, time steps and separated roles for the six records in RESERVE71.md. The comparison code in 1b4a411 uses frozen H70 weights. Historical readers were smoke-tested on one previous Geometry site before this commitment. The measured pilot, exterior and optional records have not been used by a predictor.
+
+## H71 purchase commitment
+
+order71a/seal.json SHA-256 `4e1a0efc31b051b07d084ac3ca09e58e890636bba80ac6f977e227cfeab1ceba` covers 64 purchase blocks, the exact frozen H70 weights and the input record above. No reader has yet been evaluated on the current optional observations.
