@@ -7,7 +7,7 @@ from paid values, and reproduce every score contribution for every unit.
 from pathlib import Path
 import sys
 import numpy as np
-from .ledger69 import (COUNTS,MODEL,STRATEGY,NAMES,SLOTS,PANELS,INDEPENDENT,ar,TICKS,GAPS,
+from .ledger69 import (COUNTS,MODEL,STRATEGY,NAMES,SLOTS,PANELS,ar,TICKS,GAPS,
             split,sealed,tag,N,ORD,FORE,TRAINED,PRIMARY,LINEAR,RUNS,RED,table,HISTORY,plans)
 from .support69 import READOUT,EXPOSURES
 from .adapt68 import METHODS
@@ -154,5 +154,5 @@ def run(home,dest,slot,key):
 
 if __name__=="__main__":
     job,i,root,key=sys.argv[1:]
-    assert job==INDEPENDENT
+    assert job==b.AUDIT
     run(Path(root),Path(job),int(i),key)

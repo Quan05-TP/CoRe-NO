@@ -21,7 +21,7 @@ ORD="carryorders69a"
 FORE="carryforecast69a"
 REF="carrylinear69a"
 RED="reduce69a"
-INDEPENDENT="audit69a"
+INDEPENDENT="independent69a"
 STATS="stats69a"
 REPORT="report69a"
 LINEAR=tuple("KernelLawMean" if k=="LawMean"else k for k in ORIGINAL_LINEAR)

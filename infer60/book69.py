@@ -11,7 +11,7 @@ from .ledger69 import (REGISTER,ORD,FORE,REF,PANELS,RUNS,TICKS,GRID,COUNTS,GAPS,
 PURCHASE="orders69a"
 FORECAST="response69a"
 RED="reduce69a"
-AUDIT="independent69a"
+AUDIT=inherited.INDEPENDENT
 STATS="stats69a"
 REPORT="report69a"
 CORE=adapt.HEADS
