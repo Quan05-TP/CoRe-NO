@@ -191,3 +191,7 @@ orders69a/lock.json has SHA-256 `290ca91a31bae406f54a6c38609268ee078176daddab688
 ## H69B development prediction commitment
 
 predict69b/seal.json has SHA-256 `1bad7c4aa80b294fca92880cb7cbc41af5ba20babb96ed839cfdd9602f744935`. All 64 prediction blocks and 24 analytic controls are linked to the frozen development orders. No development answers have been used for scoring at this point. This replay does not vote on any H69 endpoint.
+
+## H69 prediction commitment
+
+response69a/seal.json SHA-256 `0c25ead97748477af835d9159d82ac128ca1580cbcc13c38803c501f1ab183ee` binds all 128 response blocks and the purchase hash above. The linked carryforecast69a/sealed.json is `12da939146205a84fd309b0922a15704537a514699adb2d7f5d57dbc629efbf2`. The cost log hash is `bd5b715c0b424db7fee6986d0d1bcf47b851d68279e7e9cceffa3404de3bec92`. No official H69 truth scores were released before this commitment. The CPU checker directory correction in 63d932f affects scoring only.
