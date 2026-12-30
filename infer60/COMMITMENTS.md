@@ -153,3 +153,7 @@ The shared manifest split68a/manifest.json has SHA-256 `42d87330c7eb71a612a18c32
 ## H67 table delivery and retrospective attribution
 
 The [score manifest](exterior/manifest.json) matches the previously committed archive. The separate [reader and purchase attribution release](contributions67/manifest.json) has ZIP SHA-256 `f69d8fb20891d6f1779c9e9202db76bd7ad6881b688a184d68a519f86916963c`. It uses the H67 prediction seal and no new fits. [Method and scope](SWAP68.md).
+
+## H68 address-only studies
+
+[Population and finite sign comparisons](geometry68/manifest.json) have ZIP SHA-256 `71b2ddee170815c30a85937ff0bf263e36e7a447d58124da09b4f0103dd22b1c`. [Comparison of optimal sets](tradeoff68/manifest.json) has ZIP SHA-256 `2db4f0bab5066ed03d99d5c3c886f3d4bbcad49b56bab789fb4780b32c4705bc`. The comparison of optima followed inspection of the rank and finite solutions. These are deterministic geometry calculations on both gaps with no archive values. The historical mask used in the registered data comparison is unchanged. Before any scored fit began, the CUDA graph warmup required the equivalent column indexing in aba887b.
