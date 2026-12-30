@@ -20,7 +20,7 @@ case "$stage" in
     export CUDA_VISIBLE_DEVICES=""
     case "$stage" in
       checks)
-        for mod in test_grid67 test_transfer67 test_history67 test_adapt67 test_pipeline67; do
+        for mod in test_grid67 test_transfer67 test_history67 test_adapt67 test_pipeline67 test_score67 test_release67; do
           python -Bu -m "infer60.$mod" cpu
         done ;;
       inputs) python -Bu -m infer60.slice67 split67a 0 . ;;
@@ -79,7 +79,10 @@ worker() {
       # Use the original sealed H66 reader checkpoints for both levels of comparison.
       run_phase reader67a match67
       run_phase design67a learn67
-      if [[ $stage == train ]]; then run_phase orders67a orders67; fi ;;
+      if [[ $stage == train ]]; then
+        barrier exterior67a
+        run_phase orders67a orders67
+      fi ;;
     queue)
       # Run support on CPUs while this slot finishes source training.
       run_phase exterior67a support67
@@ -93,7 +96,7 @@ worker() {
       done
       barrier exterior67a
       run_phase orders67a orders67 ;;
-    order) run_phase orders67a orders67 ;;
+    order) barrier exterior67a; run_phase orders67a orders67 ;;
     predict)
       run_phase linear67a forecast67 "$stamp" &
       sub=$!
