@@ -65,3 +65,7 @@ All 4522 prediction payloads were verified on shared storage before label-side s
 ## H63 scoring and independent reconciliation
 
 The transfer archive SHA-256 is `d4073571966ec25f9999e102774172fcb0df8a3c2470695e4f3ba56e44275957`. Independent reconstruction of all 138,952 pairs of scores agreed within 3.91e-14. Its confirmation file has digest `5da3e8d029b7bd11283ee2560b09479d02221ea50280ac721e7d430763a79181`. Both primary and broader success tests failed. All scored readers, decisions and pairings remain in [transfer](transfer/). The subsequent error decomposition is retrospective.
+
+## H65 dataset seal
+
+[Registered addresses](RESERVE65.md) at f5d013f, extraction and explicit zero-window exception at 7a57f79. The SHA-256 of split65a/manifest.json is `e175a30f009862eecc4fddd4411b0529a14bf7574245c615fddd13a31bce13ab`. Pulse, Ferro, Dendrite and Storm have 9,000, 10,800, 3,600 and 3,366 openings respectively per distance. No pilots opened by a method. Pilot, optional measurements, and target arrays have separate digests.
