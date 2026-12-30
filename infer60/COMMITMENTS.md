@@ -275,3 +275,7 @@ The dev prediction record at `test74/dev/read/seal.json` has SHA-256 `6a54867c57
 ## H73 5 micron foil instrument inventory
 
 The sealed 5um instrument SHA-256 `786c33ed4236a73be34409e6f2662f94e0a65eee632ed597f595d7785dacd70b` includes all three cases 04, 07, 10, each with all 36 groups at both gaps and both strides prior to any purchases or forecasts.
+
+## H75 two numerical inventories
+
+All 288 realizations in `checks75a/4/inventory.json` passed the prescribed numerical checks and are committed by `27bc7def6750b037dce0986b8ebd2d0bda28bfcdb66b541656e3044c48e54239`. The maximum relative level checks are 7.87e-15 for Surface and 7.14e-6 for Shear. No forecast, placement or label score on this inventory has been used for development.
