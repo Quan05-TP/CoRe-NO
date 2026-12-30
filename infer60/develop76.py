@@ -30,7 +30,7 @@ def run(home,i,root):
                 for j in range(3):
                     q=torch.cat((x,v[:,:,j]),-1)
                     base=c.fe.anchor.h53(read[0][0],q,g,j)
-                    out=c.lift(g,j,hist,q,base,read[1])
+                    out=c.recover(g,j,h,hist,q,base,read[1],read[0][0])
                     z.append(out)
                     assert out.isfinite().all()
                     if g==14 and t=="fixed"and i==k:
@@ -76,8 +76,8 @@ def collect(root):
         assert all(all(r[k]==v for k,v in info.items())for r in group)
         avg={k:float(np.mean([float(x[k])for x in group]))for k in c.NEW}
         rows.append(dict(**info,**avg))
-        if info["gap"]=="14"and info["clock"]=="fixed"and info["policy"]in ("Resolve","Exterior","Design"):
-            print(*list(info.values())[2:],*[round(avg[k],6)for k in c.NEW],flush=True)
+        if info["gap"]=="14"and info["clock"]=="fixed"and info["policy"]in ("Resolve","GlobalLaw","Design"):
+            print(*list(info.values())[2:],*[round(avg[k],6)for k in (*c.NEW[:6],"Measured","Blend")],flush=True)
     table(root/"dev.csv",rows)
     print("verified",len(rows))
 

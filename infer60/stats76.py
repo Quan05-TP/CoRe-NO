@@ -77,7 +77,10 @@ def selection(view):
         comp["Paired"]=tuple(x+"+"+y for x,y in product(c.train.MODELS,c.ORDERS))[1:]
         comp["FixedLayout"]=tuple(x+"+"+y for x,y in product(c.READERS,c.l.LAYOUTS))
         comp["Prior"]=tuple(x+"+"+y for x,y in product(c.old.READERS,c.old.ACTIONS))
-        refs=("Revisit+Dense","Revisit+Along0","Revisit+Along1","Revisit+Optimistic",
+        refs=("BlendHalf+Along0","BlendHalf+Along1","BlendHalf+Dense","BlendHalf+Resolve",
+              "BlendHalf+Design","BlendHalf+Optimistic","H53+GlobalLaw","AKR+GlobalLaw",
+              "Trace+GlobalLaw","Blend+GlobalLaw","Measured+GlobalLaw","Stratum+Along0","Stratum+Along1","Stratum+Dense","Stratum+Optimistic",
+              "Stratum+Design","Stratum+GlobalLaw","Revisit+Resolve","Revisit+Dense","Revisit+Along0","Revisit+Along1","Revisit+Optimistic",
               "Blend+Design","Measured+LocalLaw","Ambient+Exterior","H53+Resolve",
               "AKR+Resolve","Trace+Resolve","Recover+Price","Average+Along1","Median+Along0",
               "Recover+Dense","Recover+Known","Recover+Affine","Spectrum+Price",

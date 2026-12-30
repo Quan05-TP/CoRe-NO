@@ -7,7 +7,7 @@ from .registry import ar,table,SLOTS
 from .report69 import archive
 from .timing74 import estimate
 
-ROOT="cost76a"
+ROOT="cost76d"
 
 
 def one(g,j,history,q,reader,policy):
@@ -19,24 +19,33 @@ def one(g,j,history,q,reader,policy):
         return c.arbitrate(h,c.a.actions(g,h,pilot)[0])[...,0].argmin(-1)
     def design(h):
         return policy[1]["Design"](c.fe.pilot(g,h,pilot)[0])[0].argmin(-1)
-    def read(h):
+    def rigid(h):
         field=c.a.features(g,h,j,v)[0]
         y=base.h53(anchor,v,g,j)
-        return c.assemble(h,j,field,y,[field[...,0,:]])[...,0,:]
+        before=c.fe.pilot(g,h,pilot)[0]
+        x,u,_=c.fe.packet(g,h,before,j,v,y)
+        blend=reader[1]["Blend"](x[:,0])[0].double()[:,None,:]*u
+        return c.band76.project(g,j,history,anchor,field,y,blend)[...,0,:]
+    def read(h):
+        before=c.fe.pilot(g,h,pilot)[0]
+        x,u,raw=c.fe.packet(g,h,before,j,v,base.h53(anchor,v,g,j))
+        blend=reader[1]["Blend"](x[:,0])[0].double()[:,None,:]*u
+        return .5*blend+.5*raw[...,2,:]
     def learned(h):
         before=c.fe.pilot(g,h,pilot)[0]
         x,u,_=c.fe.packet(g,h,before,j,v,base.h53(anchor,v,g,j))
         return reader[1]["Blend"](x[:,0])[0].double()[:,None,:]*u
-    re=c.lift(g,j,hist,v,base.h53(anchor,v,g,j),reader[1])
+    re=c.recover(g,j,history,hist,v,base.h53(anchor,v,g,j),reader[1],anchor)
     out=c.order(g,hist,pilot,policy[1])
     torch.testing.assert_close(read(hist),re[:,:,0])
+    torch.testing.assert_close(rigid(hist),re[:,:,c.NEW.index("Stratum")])
     torch.testing.assert_close(learned(hist),re[:,:,c.NEW.index("Blend")])
     torch.testing.assert_close(order(hist),out[...,0].argmin(-1))
     torch.testing.assert_close(design(hist),out[...,c.ORDERS.index("Design")].argmin(-1).flatten())
-    yield estimate("PastReplay",lambda:c.a.summarize(g,history))
+    yield estimate("PastReplay",lambda:c.a.summarize(g,history)[1])
     yield estimate("H53",lambda:base.h53(anchor,v,g,j))
     yield estimate("AKR",lambda:base.akr(v,g,j))
-    for key,fn in (("Revisit",read),("Resolve",order),("Design",design),("Blend",learned)):
+    for key,fn in (("Stratum",rigid),("GlobalLaw",order),("BlendHalf",read),("Design",design),("Blend",learned)):
         yield estimate(key+"Cached",lambda:fn(hist))
         yield estimate(key,lambda:fn(c.a.summarize(g,history)))
 
@@ -56,7 +65,7 @@ def run(home,i):
             for a in range(3):
                 rows=[dict(slot=i,tick=t,gap=g,batch=n,layout=a,source=token,**r)
                       for r in one(g,a,h[:n],q[:n],reader,policy)]
-                assert len(rows)==11
+                assert len(rows)==13
                 out+=rows
                 print("complete",i,g,n,a,flush=True)
     ar.put(home/ROOT/f"{i}.json",out)
@@ -66,7 +75,7 @@ def run(home,i):
 def collect(home):
     dest=home/ROOT/"tables"
     rows=[row for i in SLOTS for row in ar.get(home/ROOT/f"{i}.json")]
-    assert len(rows)==len(SLOTS)*12*11
+    assert len(rows)==len(SLOTS)*12*13
     table(dest/"latency.csv",rows)
     groups=sorted(set((r["method"],r["gap"],r["batch"],r["layout"])for r in rows))
     summary=[]

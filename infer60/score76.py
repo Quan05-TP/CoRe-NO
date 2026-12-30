@@ -77,7 +77,11 @@ def diagnose(ctx,f,y,a,errors,signals,risk,controls):
     z=norm(center(y))
     i=torch.arange(n,device=f.device)[:,None]
     w=torch.arange(t,device=f.device)
-    for mode,rule in (("Revisit","Resolve"),("Measured","Resolve"),("Ambient","Resolve"),
+    for mode,rule in (("BlendHalf","GlobalLaw"),("Blend","GlobalLaw"),("Measured","GlobalLaw"),
+                      ("Stratum","GlobalLaw"),("H53","GlobalLaw"),("Trace","GlobalLaw"),("AKR","GlobalLaw"),
+                      ("Average","GlobalLaw"),("Recover","GlobalLaw"),("NoBase","GlobalLaw"),
+                      ("Stratum","Resolve"),("FastBand","Resolve"),("SafeBand","Resolve"),
+                      ("SoftBand","Resolve"),("Revisit","Resolve"),("Measured","Resolve"),("Ambient","Resolve"),
                       ("Discount","Resolve"),("Offset","Resolve"),("PastGain","Resolve"),
                       ("Blend","Design"),("Blend","Resolve"),("NoBase","Resolve"),
                       ("H53","Resolve"),("AKR","Resolve"),("Trace","Resolve"),
@@ -108,7 +112,7 @@ def diagnose(ctx,f,y,a,errors,signals,risk,controls):
             d.append(dict(info,component=kind,cost=frac(norm(q-r).sum(),den),
                        signed=frac((q*r).sum(),q.square().sum().sqrt()*r.square().sum().sqrt()),
                        size=frac(norm(q).sum(),den),mass=frac(den,z.sum())))
-        if mode=="Revisit":
+        if mode=="BlendHalf":
             conf=signals[i,w,j]
             for kk,name in enumerate(c.conf.REFERENCES):
                 ref=errors[i,w,j,c.READERS.index(name),0]
@@ -212,7 +216,7 @@ def collect(home,group,key):
                 points=[float(r["cost"])for r in vals if r["reader"]==k and r["policy"]==a]
                 assert len(points)==8
                 return round(np.mean(points),6)
-            print(group,p,t,*[mean(k,"Resolve")for k in ("Revisit","H53","AKR","Trace")],
+            print(group,p,t,*[mean(k,"GlobalLaw")for k in ("BlendHalf","H53","AKR","Trace")],
                           mean("Shared","Direction"),
                           *[mean(k,"Price")for k in ("Recover","H53","AKR","Trace")],flush=True)
     print("verified",group,key,flush=True)

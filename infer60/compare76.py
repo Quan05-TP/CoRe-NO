@@ -2,17 +2,17 @@
 from types import SimpleNamespace
 import numpy as np
 import torch
-from . import compare75 as old, feature76 as fe, bridge76 as a, learn76 as nn
+from . import compare75 as old, feature76 as fe, bridge76 as a, learn76 as nn, band76
 from .compare75 import p,h,l,bayes,baseline,RANDOM,conf
 from .registry import TICKS
 
-NEW=("Revisit","Measured","Ambient","Offset","Discount","PastGain","BlendHalf")+nn.MODELS
-ORDERS=("Resolve","Exterior","LocalLaw","GlobalLaw","Optimistic","Midpoint","EnvelopeRisk")+nn.ACTIONS
+NEW=("BlendHalf","Stratum","SoftBand","FastBand","SafeBand","Revisit","Measured","Ambient","Offset","Discount","PastGain")+nn.MODELS
+ORDERS=("GlobalLaw","Resolve","Exterior","LocalLaw","Optimistic","Midpoint","EnvelopeRisk")+nn.ACTIONS
 train=SimpleNamespace(MODELS=NEW,ACTIONS=ORDERS+old.train.ACTIONS)
 READERS=NEW+old.READERS
 ACTIONS=ORDERS+old.ACTIONS
 FIXED=tuple(ACTIONS.index(z)for z in l.LAYOUTS)
-assert len(READERS)==len(set(READERS))==64
+assert len(READERS)==len(set(READERS))==68
 assert len(ACTIONS)==len(set(ACTIONS))==48
 
 
@@ -54,7 +54,7 @@ def arbitrate(hist,u):
     alpha=(.025+.35*noise)/(.055+.35*noise+gap)
     price=torch.lerp(replay.clamp(.0,2.),low,alpha)
     conservative=torch.maximum(replay.clamp(.0,2.),low)
-    return torch.stack((price,combo,replay,high,low,mid,conservative),-1)
+    return torch.stack((high,price,combo,replay,low,mid,conservative),-1)
 
 
 def order(g,hist,free,nets):
@@ -101,11 +101,17 @@ def lift(g,j,hist,v,anchor,nets):
     return assemble(hist,j,raw,anchor,y)
 
 
+def recover(g,j,history,hist,v,base,nets,anchor):
+    y=lift(g,j,hist,v,base,nets)
+    band=band76.project(g,j,history,anchor,a.features(g,hist,j,v)[0],base,y[...,7,:])
+    return torch.cat((y[...,6:7,:],band,y[...,:6,:],y[...,7:,:]),-2)
+
+
 def read(g,j,history,v,model,legacy):
     ref,nets=model
     prev,extra=old.read(g,j,history,v,ref,legacy)
     anchor=prev[...,old.READERS.index("H53"),:]
-    z=lift(g,j,a.summarize(g,history),v,anchor,nets)
+    z=recover(g,j,history,a.summarize(g,history),v,anchor,nets,ref[0])
     references=[prev[...,old.READERS.index(k),:]for k in conf.REFERENCES]
     win=conf.probability(g,j,old.shell.fit(g,history),v,z[...,0,:],references)
     return torch.cat((z,prev),-2),torch.cat((win,extra),-1)
