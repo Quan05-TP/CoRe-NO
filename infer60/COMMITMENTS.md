@@ -179,3 +179,7 @@ Split split69a/manifest.json SHA-256 `9be34d10c29073f6f9bc23e810055c6ab37a876aac
 ## H69B development replay input commitment
 
 The frozen validation subset in RESERVE69B.md (35ff024) yielded 55 distinct raw segment hashes. The inventory has SHA-256 `71d9ee58217122c51b28ff3b9bff1518851bae5f555b474faa69882f8138a799`. Hashes cover byte ranges of pressure and buoyancy after matching the pinned header, size and HDF5 layout. This is a repeat of previously used archives. It is excluded from H69 inference. Freeze 33 new readers, 54 older network readers, 14 analytic readers and 38 choices, including six fixed layouts. H69B has no role in selecting H69 models or observations.
+
+## H69B purchase commitment
+
+The 64 development decisions tables have joint SHA-256 `86a11f0fd425a9471342040f49d10e520e8aa0b8c5f433e01a82458ffb84ab6e` (buy69b/seal.json), with all names, model digests, 38 choices and the previous inventory. The initial precision check halted before optional values. After 49c0d16 all eight CPU lanes finished with all pilots included. The main H69 purchase and statistics use the originally frozen implementation.
