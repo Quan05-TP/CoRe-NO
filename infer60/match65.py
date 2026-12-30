@@ -48,7 +48,9 @@ def run(home,dest,slot,methods):
     fit.prepare=transport65.prepare
     fit.model=factory
     fit.run(home,dest,slot,methods)
-    for k in methods:verify(home,slot,k,methods[0])
+    # Gradient always belongs to comparison65a. The first item of the
+    # fresh family exists only in reader65a and cannot be its own control.
+    for k in methods:verify(home,slot,k)
     print("verified",slot,len(methods),flush=True)
 
 
