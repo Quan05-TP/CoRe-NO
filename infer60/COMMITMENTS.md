@@ -111,3 +111,7 @@ The final H65 summary ZIP has SHA-256 `175866d5a5e2af73294cf27df421aa08ad3e63f1c
 ## H67 data reservation
 
 The catalog of 83 checked archive files on cluster storage has manifest SHA-256 `eea2dec7988488ba12759f5944746d85f6fd159ab8434db62afbd54778c5630e`. This digest covers one inventory per archive with the file-wise original hashes. The [sampling rules](RESERVE67.md) separate packet-only, history-augmented, and intervention experiments. No H66 outcomes or H67 field examples have been used for these choices.
+
+## H66 policy commitment
+
+All 560 reader and policy records, including 240 prior-reader receipts, were checked. All 96 entries for the 45 deployable strategies were verified before releasing optional observations. The SHA-256 of orders66a/locked.json is `0d6f2fb41eeccb94c3945c9c9e497db6e539916bbecb900068cb019b1382f081`. The SHA-256 of the training receipt table is `a8f526c2ba6600fce391ad98b3059a978d579d2fd721fe29eb6a9222ccb2671f`.
