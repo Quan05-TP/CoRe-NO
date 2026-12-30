@@ -125,3 +125,7 @@ Source training is isolated from these arrays. Eight random seeds, fixed data an
 ## H66 sealed predictions
 
 The SHA-256 of forecast66a/sealed.json, covering all 3,684 prediction payloads, is `4fcaeb369243925c74250b8e23ce1d701be85b5d08054a73b6c0d731c1043f54`. The SHA-256 of the latency ledger is `45c3415ed3b3b2a8c59c83182263728e7785f0089a0927d0a5f99ea0909225ce`.
+
+## H66 outcome release
+
+After faac64c the two hosts reduced all sealed outcomes. The complete aggregate ZIP SHA-256 is `1d1b036d3d0ab355774144dca6d2d42300125b7aee46bcf3cbba6d8ede20fcd7`. The [summary manifest](field/manifest.json) covers the released archive contents. The SHA-256 of [337,248 independent CPU checks](field/confirmation.csv) is `fc250290b194536aab2104fd6a4ef48c22fcf273f7a00f863d78cc86993f6587`. Both distance gates failed.
