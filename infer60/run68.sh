@@ -20,7 +20,7 @@ case "$stage" in
     export CUDA_VISIBLE_DEVICES=""
     case "$stage" in
       checks)
-        for mod in test_minimax68 test_select68 test_layer68 test_adapt68 test_pipeline68 test_score68 test_release68; do
+        for mod in test_minimax68 test_select68 test_layer68 test_adapt68 test_pipeline68 test_score68 test_release68 test_serve68; do
           python -Bu -m "infer60.$mod" cpu
         done ;;
       inputs)
@@ -35,7 +35,7 @@ case "$stage" in
     esac
     exit 0 ;;
   predict|score) [[ $stamp =~ ^[a-f0-9]{64}$ ]] ;;
-  support|fit|order|train|queue) ;;
+  support|fit|order|train|queue|latency) ;;
   *) echo "Unknown stage $stage" >&2; exit 2 ;;
 esac
 
@@ -75,6 +75,7 @@ worker() {
   local card=$1 slot=$((rank*4+$1)) sub
   case "$stage" in
     support) run_phase exterior68a support68 ;;
+    latency) run_phase serving68a deploycost68 ;;
     train|fit)
       # Use the original sealed H67 reader checkpoints for both levels of comparison.
       run_phase reader68a match68
