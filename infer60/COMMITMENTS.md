@@ -227,3 +227,7 @@ split72a/inventory.json SHA-256 `e3a52967b7f9a89fb90d3dbacb983eecc57d205bed5e380
 ## H72 observation commitment
 
 order72a/seal.json SHA-256 `92d9b3d5711d5d95e6e3db57c8e3100d21d516b3680c9e62eaf27afe36702190` binds the 64 choices files, 115 acquisition strategies, all model weights and fixed input ledger to the H72 protocol in dc8b2d9. No current optional value has been read by the estimators.
+
+## H72 prediction commitment
+
+read72a/seal.json SHA-256 `62b9e7f85fd8ec4d8b79372ff9170449f81efa007121dd383fc65339396fd02f` fixes the predictions, risk outputs, training references and six conditionally evaluated purchases on both systems, both gaps and both training clocks before scoring.
