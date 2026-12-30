@@ -345,3 +345,9 @@ Both physical simulations passed qualification after changing only the reference
 Generators registered at e25619a. Alfven and Plate passed numerical qualification on all 288 trajectories, maximum relative field error below 6e−12, positive energy error below 3.34e−15 and absolute mean error below 3.78e−17 before conversion to float32. Only these checks and the inventory digest were inspected.
 
 - `checks78a/1/inventory.json` SHA-256 `275f6755e21060a1482341b560045f6aaaa8e3ccdffbe6dc1f5409d821a3665e`
+
+## H78 · purchase manifest
+
+[Protocol](CONTRACT78.md) and estimator at f520190. This commits all 62 deterministic strategies before optional-packet replay. The manifest includes 8 paired seeds, both clocks and both gaps.
+
+- `test78/field/buy/seal.json` SHA-256 `7cb8e789ef792f836322f5634ce73e679f812b9220ddb9e37a9c53ca7b4ae815`
