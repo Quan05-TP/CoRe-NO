@@ -287,3 +287,7 @@ The `stage73/5um/buy/seal.json` SHA-256 digest is `0c8cd07c013efb058a3417a13538d
 ## H73 5um prediction
 
 The `stage73/5um/read/seal.json` SHA-256 digest is `a6b2c0cc228c0ec6d6035af534286fe61c008a07dfd4d16e35630b2a672c319a`. It binds 192 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. The weights, six layout replays, analytical controls and audit outputs are frozen before scoring.
+
+## H75 field acquisition
+
+The field acquisition record at `test75/field/buy/seal.json` has SHA-256 `993a2935a2d1bde59f184c0cd8c2ed3a2cca6070a6d07dc284173c9ef7961212`. Current optional readings have not yet been passed to any reader. The nominations and controls are in CONTRACT75.md.
