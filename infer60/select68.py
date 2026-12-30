@@ -117,7 +117,9 @@ class Field(nn.Module):
         base=.45*loss(z["first"])+.55*loss(z["x"])+.045*nll+.15*angular
         aux=(z["grad"]-score).square().mean(1)
         weights=torch.cat((z["width"]*inv,wins,frac),1)
-        out=z["raw"][:,[0,4,5]]
+        # Keep the target columns in the same order without constructing
+        # an index tensor on the host during a CUDA graph capture.
+        out=torch.cat((z["raw"][:,:1],z["raw"][:,4:6]),-1)
         quality=F.binary_cross_entropy_with_logits(out,weights.clamp(0.,1.),reduction="none")
         h=(aux+.6*quality[:,0])*(0. if self.variant=="NoScoreLoss" else .06)
         yc,guess=objective_pair(y,z["estimate"],scale)
