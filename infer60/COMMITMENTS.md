@@ -165,3 +165,13 @@ The order manifest orders68a/locked.json has SHA-256 `56e63c79048b363d02b24f485a
 ## H68 prediction commitment
 
 SHA-256 for forecast68a/sealed.json is `91da0d6e032f4674f33b28d794d05c027dc81d115da2143015c6fbede7baa40e`. The 5,220 packet files and 96 historical files follow 796384f. The timing tables for responses and history calculations respectively have SHA-256 `cec63d1c811b7b762b024ee286e887624d530b45700f144a7277467e3c183d56` and `a39ca64599e54b96c447425678719456507838ae8af235cfb51d197eb0ff20ce`. No comparison with held-out answers has been made.
+
+## H68 scoring, independent checks and costs
+
+After 7a829f3, the two cluster hosts scored the three registered panels and repeated every point reduction on CPU. The comparison ZIP has SHA-256 `051bd9474842901f204a96beb83ed7ce74b54a4b0868f045d57e38609f822d6c`. The 1,525,440 independent checks have SHA-256 `ebbd8a46380426c9868e331d18689088e977aa13821bee308c687fc1366f3d9f`. The maximum absolute discrepancy is below 9e-16. Neither track passed at either gap. Both the full joint grid and the isolated decision test failed.
+
+The swaps archive has SHA-256 `6facbe1dbc06dbf23aea463ce0b7b11811a3b1673106457b6b77791b2eb7eb7f`. The first post-score attribution launch ran before the reduction receipts existed and exited before computing comparisons. The rerun used all eight completed receipts. After the scoring kernels ended all eight lanes independently checked cached inference and measured device-resident service on synthetic inputs. That archive has SHA-256 `86004b47b8a877505af34c7aa5491b8663e75937c30fbeec92989ca0f46e5438`. The H69 archive selection was fixed at d1c1c59, and its input verification code at 6d2464e. H68 results are development evidence for subsequent algorithm design.
+
+## H69 input commitment
+
+Split split69a/manifest.json SHA-256 `9be34d10c29073f6f9bc23e810055c6ab37a876aac694c4c3e9973fb0600e749`. The two A800 nodes retrieved the fixed records directly to their shared volume. Each query is independent at inference and each hole has its own paid exterior history. The extraction has 150 unique trajectory hashes and 10,620 windows at each of two distances. The Heat inventory has SHA-256 `c9a1ed573406580271037d3b8abfee152c4007a629c9103f9cf1a3c0f9dfa231`, Wave `e02206b94c05da0a4e4c566333de2ce97e3534acc43dae81d0be29ce7f346459`, Reaction `e06ee862a6cb6476a5617eb7272abcfd656d161b22c017abac545cf158b4bc04`, Vortex `975fe7a30a2ddbd253cc56a5ef3c00c23319dc1690bfd6c71d2c7c209c1984c7`. Only five distinct initial states occur in the 60 Reaction trajectories. Both parameter and initial-state grouping must be reported. No H69 pilot or exterior record has been passed to an estimator. A separate method commitment will precede such use.
