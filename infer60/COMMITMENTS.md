@@ -99,3 +99,7 @@ All 416 source fitting receipts were checked against the registered table. All 1
 ## H66 field inputs
 
 No H65 scores are available at this point. The SHA-256 of `split66a/manifest.json` is `ef13e3c780a4c39ca3d665f821ddb15831726cc5aa774c1c2e40d6457067ce58`. This manifest binds the source records and separate pilots, optional measurements and hidden responses at both distances. Drop retained 3,200 windows in 32 trajectories. Air retained 3,600 windows in 24 quarters. Ocean retained 2,016 and skipped 1,584 missing windows in 24 quarters. The two Earth products share the same calendar. One worker encountered a race when publishing identical shared Zarr metadata and was resumed before merging the eight shards. The final SHA-256 of the complete pressure simulation file agrees with the reserved upstream value. No predictions, outcomes or held-out pilot values were consulted for this acquisition check.
+
+## H65 predicted responses
+
+All 3,888 prediction payloads were checked against the committed decisions before the first forecast join to target labels. The SHA-256 of forecast65a/sealed.json is `92991a73c37f0d7018eecc8e0934a76081377f9bed8f6d83f59e248c39923704`. The SHA-256 of the timing ledger is `a6b161e54cbc54ee36eae75fa2426439c3059767841541ff612a31ed4b4732e0`.
