@@ -91,3 +91,7 @@ The [uncoded-tracer](UNCODED65.md) archive has SHA-256 `cb6f77913a7018920b597969
 ## H65 paid tracer update
 
 The [paired tracer archive](paths/) has SHA-256 `af89ac97a05e1f813833c9a8fe29f586fbb4c48f76f6cee323059746f3aa423e`. It was generated on the cluster with the correction at cd3d6fb. The [check and failure](UPDATE65.md) describe the version change. No transfer results were used to revise it.
+
+## H65 pilot decisions
+
+All 416 source fitting receipts were checked against the registered table. All 128 decision entries covering 8 seed slots, both clocks and distances, four panels, and all 40 selectors were checked before opening extra observations. The SHA-256 of orders65a/locked.json is `100fa2252096cb2d9c47f1c85bcb29cb9a9597403b74e77f6cefe3aae81c3585`. The SHA-256 of the training ledger is `3df5cb1f8b55788898991e09541f025e45bf3cef2d35fbcfdb23f62a9133fbfe`.
