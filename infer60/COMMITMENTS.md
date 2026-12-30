@@ -95,3 +95,7 @@ The [paired tracer archive](paths/) has SHA-256 `af89ac97a05e1f813833c9a8fe29f58
 ## H65 pilot decisions
 
 All 416 source fitting receipts were checked against the registered table. All 128 decision entries covering 8 seed slots, both clocks and distances, four panels, and all 40 selectors were checked before opening extra observations. The SHA-256 of orders65a/locked.json is `100fa2252096cb2d9c47f1c85bcb29cb9a9597403b74e77f6cefe3aae81c3585`. The SHA-256 of the training ledger is `3df5cb1f8b55788898991e09541f025e45bf3cef2d35fbcfdb23f62a9133fbfe`.
+
+## H66 field inputs
+
+No H65 scores are available at this point. The SHA-256 of `split66a/manifest.json` is `ef13e3c780a4c39ca3d665f821ddb15831726cc5aa774c1c2e40d6457067ce58`. This manifest binds the source records and separate pilots, optional measurements and hidden responses at both distances. Drop retained 3,200 windows in 32 trajectories. Air retained 3,600 windows in 24 quarters. Ocean retained 2,016 and skipped 1,584 missing windows in 24 quarters. The two Earth products share the same calendar. One worker encountered a race when publishing identical shared Zarr metadata and was resumed before merging the eight shards. The final SHA-256 of the complete pressure simulation file agrees with the reserved upstream value. No predictions, outcomes or held-out pilot values were consulted for this acquisition check.
