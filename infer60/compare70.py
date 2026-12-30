@@ -71,14 +71,26 @@ def controls(g,device):
 @torch.no_grad()
 def previous(home,key,p,g,x,y,values,studies,state,subset=None):
     """Each branch is a separate policy intervention on the same row."""
+    support=sup.check(home,p,g)
+    if subset is not None:support={k:v[subset]for k,v in support.items()}
+    def observe(a):
+        doc=control(home,p,g,a,key)
+        m=ar.load(refpath(home,p,g,a),doc["sha"])["field"]
+        if subset is not None:m=m.reshape(-1,STEPS[p],len(LINEAR),16)[subset].reshape(-1,len(LINEAR),16)
+        return m
+    return evaluate(g,x,y,values,studies,state,support,observe)
+
+
+@torch.no_grad()
+def evaluate(g,x,y,values,studies,state,sources,observe):
+    """Reuse the identical learned and analytic comparators on another archive."""
+    support=dict(sources)
     nets,heads,archive=studies
     h69,_=read.predict(g,x,y,values,nets,heads,measure=False,packer=r.packet)
     z,u=zip(*(r.packet(values[:,:,a].contiguous(),g,a)for a in range(6)))
     packets=torch.stack(z,2).flatten(0,1)
     scale=torch.stack(u,2).flatten(0,1).double()
     fields={}
-    support=sup.check(home,p,g)
-    if subset is not None:support={k:v[subset]for k,v in support.items()}
     for k,net in archive.items():
         if callable(getattr(net,"geometry",None)):net.geometry(g,None)
         out=f.runnet(net,packets)
@@ -89,12 +101,7 @@ def previous(home,key,p,g,x,y,values,studies,state,subset=None):
             derivatives,_,_=f.corrections(packets,out,*state)
             fields.update({n:d*scale.cpu().numpy()for n,d in derivatives.items()})
     assert set(support)==set(h.ext.ANCHORS)and PRIMARY in support
-    ref=[]
-    for a in range(6):
-        doc=control(home,p,g,a,key)
-        m=ar.load(refpath(home,p,g,a),doc["sha"])["field"]
-        if subset is not None:m=m.reshape(-1,STEPS[p],len(LINEAR),16)[subset].reshape(-1,len(LINEAR),16)
-        ref.append(m)
+    ref=[observe(a)for a in range(6)]
     for k,v in zip(LINEAR,np.stack(ref,1).transpose(2,0,1,3)):fields[k]=v
     assert set(fields)==set(MODEL)
     v=values.cpu().numpy()
