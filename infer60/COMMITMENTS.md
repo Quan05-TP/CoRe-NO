@@ -207,3 +207,7 @@ orders70a/seal.json SHA-256 `f44a6aedeb137f7ac72c9534b1d6220997ae6ba6efe3fcda0e8
 ## H70 prediction commitment
 
 read70a/seal.json SHA-256 `531e3bdd520a0adb042d08e439c961eefaf7fd625a0818ef4a69bd165ca6f684` binds every 226-reader comparison, 256 new forecast blocks and 48 analytic reference blocks to the purchase commitment above. The associated cost.csv has digest `debe0609a3e611d184da0c7be0d73b270d0a82c7b92f5a2eec64af4ff7df6f89`. The nominated predictions have not been scored on the new panels at this point. No legacy outcome is treated as independent evidence.
+
+## H71 input commitment
+
+split71a/inventory.json SHA-256 `ae5f784564dffdcb3fb0750008932e7c1ae9d30668355e0c98080506fdc2c0b1` binds the raw file hashes, eligibility, time steps and separated roles for the six records in RESERVE71.md. The comparison code in 1b4a411 uses frozen H70 weights. Historical readers were smoke-tested on one previous Geometry site before this commitment. The measured pilot, exterior and optional records have not been used by a predictor.
