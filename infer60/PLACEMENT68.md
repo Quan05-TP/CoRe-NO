@@ -37,3 +37,24 @@ Two disjoint five-frame windows suffice to compute whether each of the required 
 Choose a missing unsigned lag $h$ at a fixed price. On the integer lattice compare real zero-mean Gaussian worlds with spectra $1\pm2\rho\cos(h^\top\omega)$ under normalized Haar measure, $\rho=0.45$. Each spectrum is bounded below by 0.1. Both worlds have identical exterior covariances and exactly the same Gaussian law at all measured exterior sites of the baseline. Each also has the same law on a fresh purchased packet. Let $B_h$ be the centered, signed cross-covariance coefficient of the missing lag. Conditional means given a centered fresh packet $X$ are $\pm\rho B_hX$ because the covariance of the centered input is the projection itself. Their expected squared separation in RMS units is $4\rho^2\|B_h\|_F^2/16$. Every reader ignorant of the sign has average squared **excess** over the sign-informed oracle at least $\rho^2\|B_h\|_F^2/16$, attained by zero. This follows by pointwise completion of a square and holds even for nonlinear rules. Dividing by average truth energy $30/16$ gives the normalized squared ambiguity number in the table. Pick the single lag maximizing this witness, treating an empty missing list separately. A zero witness excludes this explanation for failure under the model. It cannot certify a good reconstruction.
 
 The original H68 score uses the unsquared RMS loss. No numerical squared-loss witness here is a lower bound of the same size for that score. All physical conclusions still require the actual registered trial. The relationship between covariance sampling and sparse designs has a substantial history, including [Romero, López-Valcarce and Leus](https://arxiv.org/abs/1311.0737). The distinguishing issue here is the much smaller space of **responses** that must be predictable, and the fixed cost of measurements outside an unobserved hole.
+
+## Exact excess for the unsquared norm
+
+[Second calculation](norm_gap68.py). For every layout retain the lag maximizing the preceding *squared* witness and use it for both losses. Also check the packet alone before the earlier union is included. At both gaps every target-input spatial displacement is longer in maximum norm than the side length minus one of the output square. Thus the selected lag never occurs between two response sites. Write $P=I-\mathbf1\mathbf1^\top/16$. The unconditional covariance of the centered change is $2P$ in both worlds. The conditional covariance is identical in them as well,
+$$
+V=2P-\rho^2 B_hB_h^\top .
+$$
+With equal prior signs the two conditional means are opposites with equal weights, so the whole conditional distribution is centrally symmetric around zero. Zero minimizes the unsquared loss by symmetry and convexity. Because the resulting loss is the same in each world, the Bayes lower bound is attained for the minimax problem. Given the sign, the centered conditional normal makes its own mean optimal. Revealing the sign is thus worth exactly
+$$
+1-\frac{E\|N(0,V)\|_2}{E\|N(0,2P)\|_2}
+$$
+of the aggregate truth scale under the physical experiment's unsquared scoring convention. The same value is an unavoidable minimax *excess* against an oracle that knows the sign. It applies in a fully specified population example only. It is not the full minimax risk over all admissible covariance functions.
+
+We check this ratio two ways. On the 15-dimensional subspace let $\lambda_i$ be the positive eigenvalues of $V$. For $Q=\sum_i\lambda_i Z_i^2$ with independent standard normal $Z_i$, integration by parts gives
+$$
+E\sqrt{Q}=\frac{1}{2\sqrt\pi}\int_0^\infty
+ \frac{1-\prod_i(1+2t\lambda_i)^{-1/2}}{t^{3/2}}\,dt.
+$$
+Substitute $t=(u/(1-u))^2$ for one-dimensional quadrature. Independently split the standard normal into radius and uniform direction. The radius cancels in the ratio. The squared directional coordinates $D$ have Dirichlet parameters all $1/2$. Put $s_i=1-\lambda_i/2$ and $U=s^\top D$. The ratio reduction is $1-E\sqrt{1-U}$. The coefficients $c_k$ in $1-\sqrt{1-z}$ for $k\ge 1$ are positive and sum to one. The generating function $\prod_i(1-s_i t)^{-1/2}$ has coefficient $(15/2)_k E[U^k]/k!$ with rising factorial notation. After $K$ terms the residual lies between zero and $(1-\sum_{k\le K}c_k)\max_i s_i^{K+1}$. This bounds truncation at the mathematical eigenvalues. The implementation allows for numerical roundoff in eigensolutions and quadrature.
+
+When the table gives a minimum charge it is **additional to the full input bank** and identifies this one lag in the population. It does not buy perfect knowledge of that covariance from a finite history. The control does not refit or rerank any public-system estimator.
