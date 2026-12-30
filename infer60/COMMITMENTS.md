@@ -291,3 +291,7 @@ The `stage73/5um/read/seal.json` SHA-256 digest is `a6b2c0cc228c0ec6d6035af53428
 ## H75 field acquisition
 
 The field acquisition record at `test75/field/buy/seal.json` has SHA-256 `993a2935a2d1bde59f184c0cd8c2ed3a2cca6070a6d07dc284173c9ef7961212`. Current optional readings have not yet been passed to any reader. The nominations and controls are in CONTRACT75.md.
+
+## H75 field prediction
+
+The field prediction record at `test75/field/read/seal.json` has SHA-256 `a4c7b0e120afa2ea9bb090a81518db54d2a42cd7298e2146ff31c7566435e236`. All 53 readers on the three placements and the 37 deterministic strategies precede scoring. The nominations and controls are in CONTRACT75.md.
