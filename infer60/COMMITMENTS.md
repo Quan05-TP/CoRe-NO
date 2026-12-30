@@ -235,3 +235,7 @@ read72a/seal.json SHA-256 `62b9e7f85fd8ec4d8b79372ff9170449f81efa007121dd383fc65
 ## H73 Guided instrument inventory
 
 The H73 Guided split `split73a/Guided.json` was sealed as `9cecb502d5b8df761785014c3ed00adfbb6b03b1c5d8d84bb0c0d6f2a96e86e6` on the cluster. It includes 36 center-blocks at each rate with 61 and 13 query times respectively. The input, label and exclusion manifests are committed by digest. See [reserve plan](RESERVE73.md). Only the split generator and integrity checks have run on this record. No estimator has used its readings.
+
+## H73 10 µm foil instrument inventory
+
+The sealed `split73a/10um.json` is `9fe63330bd6c72a69c2aff594e930324f2bc0d3d973f31484790e06a2511e809`. All three temperature segments from case 06 passed the archive and shape checks. All 36 site-quarters were retained at both gaps with 372 native or 20 subsampled queries each. No estimator has accessed this temperature record. The paired protocol in 7789ed5 is fixed for all instrument families.
