@@ -1,0 +1,1 @@
+{"cost": 48, "fixture": true, "noise": [0.5, 1.0, 2.0], "normalization": "per pair response RMS", "offsets": [14, 4], "slopes": [[1, 0], [0, 1], [1, 1], [1, -1]], "speeds": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "window": 32}
