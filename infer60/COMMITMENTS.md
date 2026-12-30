@@ -283,3 +283,7 @@ All 288 realizations in `checks75a/4/inventory.json` passed the prescribed numer
 ## H73 5um acquisition
 
 The `stage73/5um/buy/seal.json` SHA-256 digest is `0c8cd07c013efb058a3417a13538da808d22ff356fcb44978435e247c2c283a7`. It binds 192 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. No current optional measurements have yet been used by the readers.
+
+## H73 5um prediction
+
+The `stage73/5um/read/seal.json` SHA-256 digest is `a6b2c0cc228c0ec6d6035af534286fe61c008a07dfd4d16e35630b2a672c319a`. It binds 192 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. The weights, six layout replays, analytical controls and audit outputs are frozen before scoring.
