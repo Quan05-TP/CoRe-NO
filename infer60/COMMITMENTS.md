@@ -215,3 +215,7 @@ split71a/inventory.json SHA-256 `ae5f784564dffdcb3fb0750008932e7c1ae9d30668355e0
 ## H71 purchase commitment
 
 order71a/seal.json SHA-256 `4e1a0efc31b051b07d084ac3ca09e58e890636bba80ac6f977e227cfeab1ceba` covers 64 purchase blocks, the exact frozen H70 weights and the input record above. No reader has yet been evaluated on the current optional observations.
+
+## H71 prediction commitment
+
+read71a/seal.json SHA-256 `01dc65b99309373f6eaffcec5f54eb884392370ed2e702efc5eb485d5074615a` binds 64 prediction blocks and 24 analytic files to the signed purchases. Register before scoring.
