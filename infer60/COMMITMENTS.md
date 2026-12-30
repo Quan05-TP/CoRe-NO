@@ -183,3 +183,11 @@ The frozen validation subset in RESERVE69B.md (35ff024) yielded 55 distinct raw 
 ## H69B purchase commitment
 
 The 64 development decisions tables have joint SHA-256 `86a11f0fd425a9471342040f49d10e520e8aa0b8c5f433e01a82458ffb84ab6e` (buy69b/seal.json), with all names, model digests, 38 choices and the previous inventory. The initial precision check halted before optional values. After 49c0d16 all eight CPU lanes finished with all pilots included. The main H69 purchase and statistics use the originally frozen implementation.
+
+## H69 purchase commitment
+
+orders69a/lock.json has SHA-256 `290ca91a31bae406f54a6c38609268ee078176daddab688414a6c6565de9b7ac`. Its linked carryorders69a/locked.json has SHA-256 `1ed9b5bce8f596dfbba8cc2760547def4e3c77e850b96b0665f3c43fc98ec8bf`. The 416 new and 656 retained receipts, 85 rules, 202 readers, and all eight slots are fixed. New training receipts have digest `0812eae47886c27ba172364ed8a3d69323c2fe66d3e1e578c730c7740253347a`. These decisions precede the release of current optional measurements. Prediction uses the b1f9b2e archive without any changes to scale or method.
+
+## H69B development prediction commitment
+
+predict69b/seal.json has SHA-256 `1bad7c4aa80b294fca92880cb7cbc41af5ba20babb96ed839cfdd9602f744935`. All 64 prediction blocks and 24 analytic controls are linked to the frozen development orders. No development answers have been used for scoring at this point. This replay does not vote on any H69 endpoint.
