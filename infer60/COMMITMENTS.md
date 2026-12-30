@@ -157,3 +157,7 @@ The [score manifest](exterior/manifest.json) matches the previously committed ar
 ## H68 address-only studies
 
 [Population and finite sign comparisons](geometry68/manifest.json) have ZIP SHA-256 `71b2ddee170815c30a85937ff0bf263e36e7a447d58124da09b4f0103dd22b1c`. [Comparison of optimal sets](tradeoff68/manifest.json) has ZIP SHA-256 `2db4f0bab5066ed03d99d5c3c886f3d4bbcad49b56bab789fb4780b32c4705bc`. The comparison of optima followed inspection of the rank and finite solutions. These are deterministic geometry calculations on both gaps with no archive values. The historical mask used in the registered data comparison is unchanged. Before any scored fit began, the CUDA graph warmup required the equivalent column indexing in aba887b.
+
+## H68 purchase commitment
+
+The order manifest orders68a/locked.json has SHA-256 `56e63c79048b363d02b24f485ae9b083cbc0aadedb8e3945084ca4469460722f`. It binds all 96 purchase blocks, 656 model receipts and the corresponding support runs to the six frozen inventory entries. The training ledger has SHA-256 `7efc4703e3799f0de36bc0671ffe244279e2206a57ff3c77f50de9ffe55cf7c0`. Only the common pilot and the separately priced exterior record were used for purchases. No new optional packet has yet been submitted to the readers. Responses remain withheld.
