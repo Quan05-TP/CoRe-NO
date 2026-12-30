@@ -333,3 +333,9 @@ Both physical simulations passed qualification after changing only the reference
 [Protocol](CONTRACT77.md) and estimator at 78d3fe3. This commits all 55 deterministic strategies before optional-packet replay. The manifest includes 8 paired seeds, both clocks and both gaps.
 
 - `test77/field/buy/seal.json` SHA-256 `b526bd8de240e5c5172d788d535f360c96262b22e8d17dea80eb0bdd086c3674`
+
+## H77 · forecast manifest
+
+[Protocol](CONTRACT77.md) and estimator at 78d3fe3. This commits all 83 readers on each layout before response scoring. The manifest includes 8 paired seeds, both clocks and both gaps.
+
+- `test77/field/read/seal.json` SHA-256 `19a3476792f2b5ec6506d1f96c9a8abbe2bb6b62d7c8f8c145f297e83daf2325`
