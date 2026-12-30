@@ -63,7 +63,7 @@ def conditioned(v,p,hit,sizes,layout):
     return rate,covered,max(count),sum(rates)/len(v)
 
 
-def shared(hit,sizes,seconds=120.,return_sites=False):
+def shared(hit,sizes,seconds=120.,return_sites=False,price=PRICE):
     # A certificate for a single shared 48-address layout. Optimize weighted
     # maximum coverage with binary addresses and continuous pair indicators.
     # Also retain a safe upper bound on attainable covered mass at timeout.
@@ -78,13 +78,13 @@ def shared(hit,sizes,seconds=120.,return_sites=False):
     objective=np.concatenate((np.zeros(n),-sizes[ids]))
     cost=csr_matrix(np.r_[np.ones(n),np.zeros(m)][None])
     lhs=vstack([cost,hstack([-a,eye(m)])]).tocsc()
-    rhs=np.r_[PRICE,np.zeros(m)]
+    rhs=np.r_[price,np.zeros(m)]
     r=milp(objective,integrality=np.r_[np.ones(n),np.zeros(m)],bounds=Bounds(0.,1.),
            constraints=LinearConstraint(lhs,-np.inf,rhs),
            options=dict(time_limit=seconds,mip_rel_gap=1.e-8,disp=False,threads=1))
     assert r.x is not None and r.status in (0,1)
     decision=r.x[:n]>.5
-    assert decision.sum()<=PRICE
+    assert decision.sum()<=price
     found=(a@decision)>0
     attained=sizes[ids][found].sum()
     assert abs(r.fun+attained)<1.e-5

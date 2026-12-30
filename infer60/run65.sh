@@ -11,11 +11,11 @@ stage=$3
 stamp="${4:-}"
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
 [[ $rank == 0 || $rank == 1 ]]
-export PYTHONPATH="$repo"
+export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 cd -- "$run"
 case "$stage" in
-  checks|identity|placement|tracer|lock|seal|report)
+  checks|identity|placement|tracer|pathcheck|pathreport|lock|seal|report)
     [[ $rank == 0 ]]
     export CUDA_VISIBLE_DEVICES=""
     case "$stage" in
@@ -26,6 +26,8 @@ case "$stage" in
       identity) python -Bu -m infer60.identities65 . ;;
       placement) python -Bu -m infer60.coverage65 . ;;
       tracer) python -Bu -m infer60.uncoded65 . ;;
+      pathcheck) python -Bu -m infer60.paths65 smoke 0 . ;;
+      pathreport) python -Bu -m infer60.paths65 report 0 . ;;
       lock) python -Bu -m infer60.orders65 lock 0 . ;;
       seal)
         [[ $stamp =~ ^[a-f0-9]{64}$ ]]
@@ -36,7 +38,7 @@ case "$stage" in
     esac
     exit 0 ;;
   predict|score) [[ $stamp =~ ^[a-f0-9]{64}$ ]] ;;
-  input|fit|order|train) ;;
+  input|fit|order|train|paths) ;;
   *) echo "Unknown stage $stage" >&2; exit 2 ;;
 esac
 
@@ -76,6 +78,7 @@ barrier() {
 worker() {
   local card=$1 slot=$((rank*4+$1)) sub
   case "$stage" in
+    paths) run_phase paths65a paths65 ;;
     input) run_phase reserve65a deposit65 ;;
     train|fit)
       run_phase comparison65a match65
