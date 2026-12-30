@@ -259,3 +259,7 @@ The `stage73/10um/read/seal.json` SHA-256 digest is `28146b0883a7233f750d4178062
 ## H74 numerical inventories
 
 Before any scoring, the 288 independent initial conditions, numerical diagnostics and paired gaps are committed by `checks74a/24/inventory.json` with SHA-256 `5ff43ac1610f22dc271cc6bf98c37544375f3c41edb019dee992c18fed283932`. Both systems passed the original checks at 24 substeps. Maximum level discrepancy at half the step was 0.001442 on Sine and 0.000001086 on Phase. These are checks of the numerical solution, not reconstruction results.
+
+## H74 field acquisition
+
+The field acquisition record at `test74/field/buy/seal.json` has SHA-256 `5c1aa5d7b85a575ace953f706c76d181d76304a90efa20192ae88a9d1558fa08`. Current optional readings have not yet been passed to any reader. The nominations and controls are in fae3114.
