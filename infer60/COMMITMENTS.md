@@ -311,3 +311,11 @@ The foil prediction record at `test74/foil/read/seal.json` has SHA-256 `f4403790
 ## H76 · Inventory before scoring
 
 Both physical simulations passed qualification after changing only the reference method for Exchange. The original three numerical failures and the 13 identical batches are in [the two checks](qualification76/). The simulation inventory in `checks76b/1/inventory.json` is `8cc0e57d76998874bebec321ca5e8a37fbb44327bbb0df49af54e878aa588a7e`. The two public data inventories in `books76a/external.json` and `books76a/replay.json` are `0648a4926ce3978185ecc61faa4290da709d99ec13ed7f833cf6bd2037b494b2` and `ef93ae59c559a3e35194a8d0769445673fb859152b395d29a16e2e243e912cfa`. Their common 113-entry archive manifest in `cache76a/inventory.json` is `6701c887a8eda6e237e08e641299fdae991e202249a8a5a18dc29dfc85164eaa`. See [reservation](RESERVE76.md). No current observation policy, response or test score from H76 was used to set this list.
+
+## H76 · Three purchase manifests
+
+[Protocol](CONTRACT76.md) and estimation code at f0677cb. These commit all 48 deterministic strategies before optional-packet replay. Each manifest includes 8 paired seeds, both clocks and both gaps.
+
+- `test76/field/buy/seal.json` SHA-256 `6fd79de32f48589f2df08f5131cc9452a715e9e3dc718d3a9280abff4aa0637a`
+- `test76/external/buy/seal.json` SHA-256 `f6f441afc51f6b98dbb7df2f725701d426643b80be308f0d62770848ec366d26`
+- `test76/replay/buy/seal.json` SHA-256 `7bc49f202f15da98d57af3ae6ee69fd9b758c9407b75a7ee6e85f73d2aa01f59`
