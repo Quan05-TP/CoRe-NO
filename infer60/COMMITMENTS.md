@@ -363,3 +363,9 @@ Generators registered at e25619a. Alfven and Plate passed numerical qualificatio
 [Generator registration](RESERVE79.md) at 0306fe9. Eight batches per system, each with 18 trajectories. The first Cattaneo reference used an incompatible 3×3 identity in a 2×2 matrix series. The corrected series uses the actual matrix dimension. All eight earlier ZK records were identical including their data file hashes on regeneration. Largest relative propagation difference 1.06e−12 or less on either generator. No replacement of initial samples.
 
 - `checks79b/1/inventory.json` SHA-256 `ac4094e38147a0d6b6f5706b390e4d130eeef612d9ff2971e05791f33f217f89`
+
+## H79 · purchase manifest
+
+[Protocol](CONTRACT79.md) and estimator at dac6730. This commits all 68 deterministic strategies before optional-packet replay. The manifest includes 8 paired seeds, both clocks and both gaps.
+
+- `test79/field/buy/seal.json` SHA-256 `666fce9d0c1a07178091a9adaff1a15407a5de8267dcf0d81f54426e85aab462`
