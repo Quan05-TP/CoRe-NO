@@ -319,3 +319,11 @@ Both physical simulations passed qualification after changing only the reference
 - `test76/field/buy/seal.json` SHA-256 `6fd79de32f48589f2df08f5131cc9452a715e9e3dc718d3a9280abff4aa0637a`
 - `test76/external/buy/seal.json` SHA-256 `f6f441afc51f6b98dbb7df2f725701d426643b80be308f0d62770848ec366d26`
 - `test76/replay/buy/seal.json` SHA-256 `7bc49f202f15da98d57af3ae6ee69fd9b758c9407b75a7ee6e85f73d2aa01f59`
+
+## H76 · Three forecast manifests
+
+[Protocol](CONTRACT76.md) and estimation code at f0677cb. These commit all 68 readers on each layout before response scoring. Each manifest includes 8 paired seeds, both clocks and both gaps.
+
+- `test76/field/read/seal.json` SHA-256 `4271f20c53ec1d17a646b772de93c5f9d44cac50ee402a4cafa9398cba28d4ef`
+- `test76/external/read/seal.json` SHA-256 `0d619949f33b1d8f53e17ed1da530587e9a342e562fb965a5ff8e8df8fc940b8`
+- `test76/replay/read/seal.json` SHA-256 `c22a785a7ddec4d396eb7f455a7fad88ad885ab16d42f231c99b1364531f25f0`
