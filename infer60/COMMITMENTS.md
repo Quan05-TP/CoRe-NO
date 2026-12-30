@@ -327,3 +327,9 @@ Both physical simulations passed qualification after changing only the reference
 - `test76/field/read/seal.json` SHA-256 `4271f20c53ec1d17a646b772de93c5f9d44cac50ee402a4cafa9398cba28d4ef`
 - `test76/external/read/seal.json` SHA-256 `0d619949f33b1d8f53e17ed1da530587e9a342e562fb965a5ff8e8df8fc940b8`
 - `test76/replay/read/seal.json` SHA-256 `c22a785a7ddec4d396eb7f455a7fad88ad885ab16d42f231c99b1364531f25f0`
+
+## H77 · purchase manifest
+
+[Protocol](CONTRACT77.md) and estimator at 78d3fe3. This commits all 55 deterministic strategies before optional-packet replay. The manifest includes 8 paired seeds, both clocks and both gaps.
+
+- `test77/field/buy/seal.json` SHA-256 `b526bd8de240e5c5172d788d535f360c96262b22e8d17dea80eb0bdd086c3674`
