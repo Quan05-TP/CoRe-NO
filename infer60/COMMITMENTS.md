@@ -161,3 +161,7 @@ The [score manifest](exterior/manifest.json) matches the previously committed ar
 ## H68 purchase commitment
 
 The order manifest orders68a/locked.json has SHA-256 `56e63c79048b363d02b24f485ae9b083cbc0aadedb8e3945084ca4469460722f`. It binds all 96 purchase blocks, 656 model receipts and the corresponding support runs to the six frozen inventory entries. The training ledger has SHA-256 `7efc4703e3799f0de36bc0671ffe244279e2206a57ff3c77f50de9ffe55cf7c0`. Only the common pilot and the separately priced exterior record were used for purchases. No new optional packet has yet been submitted to the readers. Responses remain withheld.
+
+## H68 prediction commitment
+
+SHA-256 for forecast68a/sealed.json is `91da0d6e032f4674f33b28d794d05c027dc81d115da2143015c6fbede7baa40e`. The 5,220 packet files and 96 historical files follow 796384f. The timing tables for responses and history calculations respectively have SHA-256 `cec63d1c811b7b762b024ee286e887624d530b45700f144a7277467e3c183d56` and `a39ca64599e54b96c447425678719456507838ae8af235cfb51d197eb0ff20ce`. No comparison with held-out answers has been made.
