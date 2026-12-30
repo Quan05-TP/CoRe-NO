@@ -86,9 +86,9 @@ case "$job" in
         fi
         ;;
     timing)
-        lanes timing76 cost76d gpu
-        barrier cost76d
-        if [[ $NODE == 0 ]];then py timing76 cost76d collect .;fi
+        lanes timing76 cost76e gpu
+        barrier cost76e
+        if [[ $NODE == 0 ]];then py timing76 cost76e collect .;fi
         ;;
     buy|read|score|stats)
         data=${1:?field, external or replay}

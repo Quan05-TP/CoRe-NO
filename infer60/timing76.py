@@ -7,7 +7,7 @@ from .registry import ar,table,SLOTS
 from .report69 import archive
 from .timing74 import estimate
 
-ROOT="cost76d"
+ROOT="cost76e"
 
 
 def one(g,j,history,q,reader,policy):
