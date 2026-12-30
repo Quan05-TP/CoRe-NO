@@ -164,8 +164,18 @@ def combine(home,keys):
         print(key,len(rows),flush=True)
         table(root/(key+".csv"),rows)
     ar.put(root/"outcome.json",summary)
-    files=[k+".csv"for k in sorted(data)]+["outcome.json"]
-    archive(home,root,files,"results73_")
+    # Avoid a single large relay transfer. Keep a separate signed manifest
+    # for each clock and for the compact analysis tables.
+    groups={"results73_":[],"pairs73fixed_":[],"pairs73time_":[]}
+    for k in sorted(data):
+        group="pairs73"+k.split("_")[1]+"_" if k.startswith("pairs_")else "results73_"
+        groups[group].append(k+".csv")
+    groups["results73_"].append("outcome.json")
+    for prefix,files in groups.items():
+        dst=root/prefix.rstrip("_")
+        for name in files:
+            ar.write(dst/name,(root/name).read_bytes())
+        archive(home,dst,files,prefix)
     print("primary",summary["pass"],"checks",summary["crosschecked"],flush=True)
 
 
