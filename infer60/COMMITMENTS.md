@@ -339,3 +339,9 @@ Both physical simulations passed qualification after changing only the reference
 [Protocol](CONTRACT77.md) and estimator at 78d3fe3. This commits all 83 readers on each layout before response scoring. The manifest includes 8 paired seeds, both clocks and both gaps.
 
 - `test77/field/read/seal.json` SHA-256 `19a3476792f2b5ec6506d1f96c9a8abbe2bb6b62d7c8f8c145f297e83daf2325`
+
+## H78 · Two additional coupled systems
+
+Generators registered at e25619a. Alfven and Plate passed numerical qualification on all 288 trajectories, maximum relative field error below 6e−12, positive energy error below 3.34e−15 and absolute mean error below 3.78e−17 before conversion to float32. Only these checks and the inventory digest were inspected.
+
+- `checks78a/1/inventory.json` SHA-256 `275f6755e21060a1482341b560045f6aaaa8e3ccdffbe6dc1f5409d821a3665e`
