@@ -83,6 +83,7 @@ def combine(home,key):
         assert receipt["maximum"]<audit70.TOL
         rows=list(read(q,receipt["sha"]))
         assert len(rows)==32 and sum(int(r["points"])for r in rows)==receipt["points"]
+        assert sum(int(r["scale_points"])for r in rows)==receipt["scaled"]
         merged["checks"].extend(rows)
     for i,(tick,g,scheme) in enumerate(st.JOBS):
         root=home/b.STATS/str(i)
@@ -106,7 +107,11 @@ def combine(home,key):
             merged[kind].extend(rows)
     assert len(merged["checks"])==256 and len(merged["direction"])==len(merged["evidence"])==256
     n=sum(int(r["points"])for r in merged["checks"])
-    assert n==256*(len(b.ACTIONS)*len(b.READERS)+len(b.ALL))
+    extra=sum(int(r["scale_points"])for r in merged["checks"])
+    stress=[r for r in merged["checks"]if int(r["scale_points"])]
+    assert all(r["panel"]=="Scatter" and int(r["original"])==0 and
+               int(r["scale_points"])==len(b.ACTIONS) for r in stress)
+    assert n+extra==256*(len(b.ACTIONS)*len(b.READERS)+len(b.ALL))
     delta=max(max(float(r["max_score"]),float(r["max_unit"]))for r in merged["checks"])
     assert delta<audit70.TOL
     brief=[r for r in merged["effects"] if r["view"]in st.VIEWS and r["scheme"]==st.SCHEMES[0]]
@@ -127,11 +132,16 @@ def combine(home,key):
                    price={str(g):b.prices("Cavity",g)for g in GAPS})
     ar.put(dst/"proof.json",inventory)
     ar.put(dst/"outcome.json",dict(primary=outcome["14"]["passed"],secondary=outcome["4"]["passed"],
-               tests=outcome,comparisons=n,maximum=delta))
+               tests=outcome,comparisons=n+extra,original_accepted=n,
+               original_all=not bool(stress),maximum_ordinary=delta,secondary_precision=extra,
+               max_original=max(max(float(r[k])for k in ("raw_score","raw_unit"))for r in merged["checks"]),
+               max_longdouble_relative=max((max(float(r[k])for k in ("cpu_rel","gpu_rel"))
+                                          for r in stress),default=0.),
+               scope="Shuffled history DropPair on old Scatter only. Original disagreement retained."))
     for k,rows in merged.items():
         assert rows
         table(dst/(k+".csv"),rows)
-    print("checks",n,delta,"gates",outcome["14"]["passed"],outcome["4"]["passed"],flush=True)
+    print("checks",n,"additional",extra,delta,"gates",outcome["14"]["passed"],outcome["4"]["passed"],flush=True)
     return dst,["outcome.json","proof.json"]+[k+".csv"for k in merged]
 
 
