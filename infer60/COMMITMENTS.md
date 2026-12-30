@@ -357,3 +357,9 @@ Generators registered at e25619a. Alfven and Plate passed numerical qualificatio
 [Protocol](CONTRACT78.md) and estimator at f520190. This commits all 93 readers on each layout before response scoring. The manifest includes 8 paired seeds, both clocks and both gaps.
 
 - `test78/field/read/seal.json` SHA-256 `7f2740a2c55ea049ab02bae8aba241df42d1b164ace14a75ac313ffc1ec91712`
+
+## H79 · generated inputs
+
+[Generator registration](RESERVE79.md) at 0306fe9. Eight batches per system, each with 18 trajectories. The first Cattaneo reference used an incompatible 3×3 identity in a 2×2 matrix series. The corrected series uses the actual matrix dimension. All eight earlier ZK records were identical including their data file hashes on regeneration. Largest relative propagation difference 1.06e−12 or less on either generator. No replacement of initial samples.
+
+- `checks79b/1/inventory.json` SHA-256 `ac4094e38147a0d6b6f5706b390e4d130eeef612d9ff2971e05791f33f217f89`
