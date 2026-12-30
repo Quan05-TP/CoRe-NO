@@ -141,3 +141,7 @@ The selected layouts, plus their historical support estimates where eligible, ar
 ## H67 sealed predictions
 
 The prediction manifest forecast67a/sealed.json has SHA-256 `947bc9b1bcfcbde47de4bce7b603e9327635ffb1d733994b757b345c0755656a`. The 7,420 packet files and 128 exterior-adaptation files follow the purchase commitment at 44fb51f. SHA-256 for packet timing is `ff6a15b09d75c7413a9b72bd55ea1796cb68fc42011c9c5ed7ef638ba1f7a766`. Adaptation timing is `f8d35aa4e342cd38d6c846d132c5070c161f779659e59c4a68a6b8de80d8695a`. Results and target diagnostics remain unopened.
+
+## H67 outcome release
+
+After df63693 the two cluster hosts opened the registered answers, reduced the joint and marginal risks, and reproduced the scores using a second CPU implementation. The ZIP of summaries has SHA-256 `c4d3dad493680c532b5eb7dcf98eccb38fb5684767c37d6387a448b2a10b35da`. SHA-256 for confirmation.csv (1,602,080 comparisons) is `fdcd3518b9599abfc561c1ae3d808941dc750bc88b991640a0b2c9abc3d57387`. Maximum absolute point-score discrepancy was below 2.85e-15. Neither distance passed in either observation experiment. The score release is recorded separately from the upload of the summary tables.
