@@ -15,7 +15,7 @@ from .deploycost68 import profile,distribution,COUNT
 from .report69 import archive
 from .fit import sequence
 
-RUN="serving70a"
+RUN="serving70b"
 READERS=("MeanShell","Gradient","SelfScale","MaskedFNO","ScoreField","Recenter")
 HEADS=("NoPast","Direct","RawMLP","Tangent","NoSlope","NoField","AKR")
 POLICIES=("RegretField","Selection","DirectCost","PilotMLP","NoProxy")
@@ -85,7 +85,10 @@ def measure(slot,bases,heads,policies,device,batches=BATCH,reuse=REUSE,reps=COUN
                     assert v.shape==(n,j,16) and torch.isfinite(v).all()
                     if k=="NoPast":
                         full=predict(k,bases,heads,g,a,x,y,q,False)
-                        torch.testing.assert_close(v,full)
+                        # History rows change batch size and may change float32 reduction order.
+                        # Retain the maximum discrepancy for every fast path.
+                        print("fast_check",slot,g,n,j,float((v-full).abs().max()),flush=True)
+                        torch.testing.assert_close(v,full,rtol=3.e-5,atol=1.e-4)
                     timed("reader",k,fn)
                 print("serving",slot,g,n,j,len(records),flush=True)
     return records

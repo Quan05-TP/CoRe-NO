@@ -108,7 +108,7 @@ worker() {
       barrier reduce70a
       run_phase stats70a statistics70 "$stamp"
       wait "$sub" ;;
-    latency) run_phase serving70a serving70 ;;
+    latency) run_phase serving70b serving70 ;;
   esac
 }
 pid=()
