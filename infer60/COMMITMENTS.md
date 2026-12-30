@@ -115,3 +115,9 @@ The catalog of 83 checked archive files on cluster storage has manifest SHA-256 
 ## H66 policy commitment
 
 All 560 reader and policy records, including 240 prior-reader receipts, were checked. All 96 entries for the 45 deployable strategies were verified before releasing optional observations. The SHA-256 of orders66a/locked.json is `0d6f2fb41eeccb94c3945c9c9e497db6e539916bbecb900068cb019b1382f081`. The SHA-256 of the training receipt table is `a8f526c2ba6600fce391ad98b3059a978d579d2fd721fe29eb6a9222ccb2671f`.
+
+## H67 measurements and source-only network fits
+
+The untouched archive manifest is `eea2dec7988488ba12759f5944746d85f6fd159ab8434db62afbd54778c5630e`. Acquisition and shape rules were committed in 76067fc. The measurement inventory SHA-256 is `795e232c6aa574c983a6f0f80c2eb4ae50d63a50b95ac2c528c32670d3355ad3` for `split67a/manifest.json`. All 10 condition inventories, external-only address isolation and expected counts passed on the cluster. There are 10,098 query packets at each of two distance settings, including 720 from the smaller Source grid. The 64 alternatives per context are separate proxy patches. The unique additional charge per hole is 11,776 for Sphere, 11,216 for Channel and 11,680 for both Wake and Accretion at the largest gap. At gap 4 it is 9,024 on Sphere and 8,928 on the other three. Source has no history evaluation.
+
+Source training is isolated from these arrays. Eight random seeds, fixed data and purchase draws, the 165-second and 32,768-step checkpoints for readers and the 60-second and 16,384-step checkpoints for policies match the preceding study. CrossFace and MarginalValue are the nominated packet methods. Their claims require a separate unblinding of predictions after publication of the decision and estimator lists. Neither a translated record nor the new target packets have been used for model selection.
