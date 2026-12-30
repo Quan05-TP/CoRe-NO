@@ -307,3 +307,7 @@ The foil acquisition record at `test74/foil/buy/seal.json` has SHA-256 `0b88c03f
 ## H74 foil prediction
 
 The foil prediction record at `test74/foil/read/seal.json` has SHA-256 `f4403790ba45160407ebb1e1e58be4be01f23c834203b3a2e04c07393b6d7b24`. All 38 readers on the three new placements and the 27 deterministic strategies precede scoring. The nominations and controls are in fae3114.
+
+## H76 · Inventory before scoring
+
+Both physical simulations passed qualification after changing only the reference method for Exchange. The original three numerical failures and the 13 identical batches are in [the two checks](qualification76/). The simulation inventory in `checks76b/1/inventory.json` is `8cc0e57d76998874bebec321ca5e8a37fbb44327bbb0df49af54e878aa588a7e`. The two public data inventories in `books76a/external.json` and `books76a/replay.json` are `0648a4926ce3978185ecc61faa4290da709d99ec13ed7f833cf6bd2037b494b2` and `ef93ae59c559a3e35194a8d0769445673fb859152b395d29a16e2e243e912cfa`. Their common 113-entry archive manifest in `cache76a/inventory.json` is `6701c887a8eda6e237e08e641299fdae991e202249a8a5a18dc29dfc85164eaa`. See [reservation](RESERVE76.md). No current observation policy, response or test score from H76 was used to set this list.
