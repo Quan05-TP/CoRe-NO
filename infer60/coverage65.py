@@ -63,7 +63,7 @@ def conditioned(v,p,hit,sizes,layout):
     return rate,covered,max(count),sum(rates)/len(v)
 
 
-def shared(hit,sizes,seconds=120.):
+def shared(hit,sizes,seconds=120.,return_sites=False):
     # A certificate for a single shared 48-address layout. Optimize weighted
     # maximum coverage with binary addresses and continuous pair indicators.
     # Also retain a safe upper bound on attainable covered mass at timeout.
@@ -91,6 +91,9 @@ def shared(hit,sizes,seconds=120.):
     lower=1.+float(r.mip_dual_bound)/sizes.sum()
     risk=1.-attained/sizes.sum()
     assert lower<=risk+1.e-8
+    if return_sites:
+        assert abs(risk-lower)<1.e-7
+        return np.asarray(list(hit))[decision]
     return dict(status=int(r.status),fixed_count=int(decision.sum()),
            fixed_risk=float(risk),fixed_lower=float(lower),coverage=int(found.sum()),
            options=n,certified=int(abs(risk-lower)<1.e-7))
