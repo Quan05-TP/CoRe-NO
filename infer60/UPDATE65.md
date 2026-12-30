@@ -34,3 +34,25 @@ $$
   \|Rz\|^2-\min_{s\in\{-1,1\}}\|R(z-sd)\|^2=2|d^\top Rz|-d^\top R d.
 $$
 Choose the largest strictly positive reduction over all pilot-invisible, intercepted centers. A center not intercepted by any reading leaves the background fit unchanged and its sign unknowable. In that case use zero for the sign contribution. The likelihood includes the full 75 readings. This finite profiling rule is exact for the least-squares objective *given the shortlist*, including the selected sign. It does not establish Bayesian optimality, unique latent velocity, a generalization bound or performance outside this family.
+
+
+## Results on the simulation cluster
+
+[Every error and velocity diagnostic](paths/paths.csv) · [paired velocity resampling](paths/contrasts.csv) · [timing](paths/timing.csv)
+
+The final smoke check passed on both gaps after the correction. All full exact-condition cases also passed the previously derived intercept and missed-event identities under both decoders. For each of 7,004 and 6,876 velocity-center combinations at the two gaps, the test includes two independent tracer draws and both signs. In the table below every fixed competitor can use the revised decoder too. A gain is 100 times one minus the ratio of the Split loss to the competitor loss. The brackets span the 2.5 and 97.5 percentiles under velocity reweighting.
+
+| Gap | Tracer | Split loss | Recovered velocity | Intercept | Gain over best of four fixed designs | Gain over permuted Split |
+|---|---|---:|---:|---:|---:|---:|
+| 14 | Exact | 0.62746 | 100% | 37.81% | 35.48% [32.69, 38.22] | 36.03% |
+| 14 | Noise 0.001 | 0.62747 | 100% | 37.81% | 35.48% [32.69, 38.22] | 36.21% |
+| 14 | Noise 0.01 | 0.63375 | 99.65% | 37.32% | 34.85% [32.11, 37.54] | 35.64% |
+| 14 | Noise 0.01 with sinusoid | 0.69584 | 87.69% | 34.79% | 28.67% [26.40, 30.89] | 29.43% |
+| 4 | Exact | 0.01755 | 100% | 98.78% | 98.03% [96.57, 99.29] | 98.17% |
+| 4 | Noise 0.001 | 0.01766 | 100% | 98.77% | 98.02% [96.57, 99.27] | 98.14% |
+| 4 | Noise 0.01 | 0.16826 | 98.78% | 85.22% | 81.85% [80.23, 83.38] | 82.19% |
+| 4 | Noise 0.01 with sinusoid | 0.36735 | 89.64% | 75.59% | 60.86% [59.48, 62.22] | 61.46% |
+
+At gap 14 and noise 0.01, Calibration gets the velocity exactly right **99.91%** of the time, yet intercepts only **0.80%** of events. Its loss is 0.99158. Posterior maximizes trajectory coverage without reserving calibration sites. It intercepts **37.66%** and reaches loss 0.64301. Split sacrifices a few hits for more accurate decoding. It reduces the error contribution from intercepted cases from 0.01407 to 0.00152, but missed events still contribute 0.63224. Using Split instead of Posterior gains 1.44% at gap 14 and 59.31% at gap 4. Under the **same Split addresses**, updating after payment improves on the pilot-only velocity by 34.06% and 83.66% for these two gaps. The original decoder costs less. The gain against the assigned-permutation control holds with the same inference code and multiset of addresses.
+
+These are favorable results on a specific observation game with a known parametric transport class. Their scale is conditioned by the unit impulse, prescribed support, shared velocity, bounded integer lattice and the enlarged set of addresses. A posterior conditional on a completely different physical prior may be wrong even when a projected speed is correct. No percentage here transfers to the H65 leaderboard.

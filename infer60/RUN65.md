@@ -53,3 +53,15 @@ bash "$SRC/infer60/run65.sh" "$RUN" 0 report "$SEAL65"
 ~~~
 
 The release pack has a per-file manifest and a complete ZIP digest. It contains no model inputs, target arrays, credentials or machine paths. Inspect outcome.json, brief.csv, effects.csv and ranks.csv first. The pairwise bootstrap, per-arm controls, per-seed results, calibration bins, planner frequencies, influence, timing ledger and every audit receipt are provided to make failures as visible as wins. The synthetic pipeline check uses a fresh temporary directory on the cluster, artificial scores and only 17 draws. Its diagnostics are unrelated to the actual transfer results. The conditional advection examples are a separate mechanism test, excluded from the three-panel macro and all transfer claims.
+
+## Separate finite transport test
+
+Run these steps on the cluster. The final command requires all eight lanes to have finished. Omit this supplemental experiment for a pure transfer reproduction.
+
+~~~bash
+bash "$SRC/infer60/run65.sh" "$RUN" 0 pathcheck
+CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -Bu -m infer60.paths65 paths65a "$SLOT" "$RUN"
+bash "$SRC/infer60/run65.sh" "$RUN" 0 pathreport
+~~~
+
+Use one slot from 0 to 7 per process with the repository on PYTHONPATH. The reported run used these CPU workers. On a free two-host GPU allocation, the middle command can instead be replaced by the paths stage with the appropriate host rank. GPU profiling and linear-system tie-breaking can differ.

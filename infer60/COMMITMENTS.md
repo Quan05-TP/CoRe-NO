@@ -87,3 +87,7 @@ The six-layout [advection archive](advection/) has SHA-256 `4ca903140f2f47fa5b07
 The first reader job used its own first model name as a comparison lookup in the wrong directory, **after** the training loop completed. The correction was published at f2bf8d2 and the one-off resume procedure at ce9a44f. It rechecked each of the 8 × 30 original model receipts against Gradient, retained every weight and then allowed the original policy plan to continue. No training result was selected or replaced. The separate full-pipeline artificial test at a3a252b exercised both gaps with 17 artificial resamples and 358,784 verified metric pairs, with maximum score error 1.69 × 10⁻¹⁵. It used no study inputs.
 
 The [uncoded-tracer](UNCODED65.md) archive has SHA-256 `cb6f77913a7018920b5979693481a826e38ac63cdbb5170ae01f74ba05624b6f`. This numerical example replaces the affine speed tag with an unknown tracer, and is separate from all transfer claims. A follow-up on new draws was registered at a3a252b.
+
+## H65 paid tracer update
+
+The [paired tracer archive](paths/) has SHA-256 `af89ac97a05e1f813833c9a8fe29f586fbb4c48f76f6cee323059746f3aa423e`. It was generated on the cluster with the correction at cd3d6fb. The [check and failure](UPDATE65.md) describe the version change. No transfer results were used to revise it.
