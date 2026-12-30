@@ -81,3 +81,9 @@ The [contract](CONTRACT65.md) and literal pass criteria were pushed at 0595283 b
 ## Supplemental finite-prior examples
 
 The six-layout [advection archive](advection/) has SHA-256 `4ca903140f2f47fa5b0742379527b5e525d6f6590aa9d76e5339c6138f5c996a`. The unrestricted-address [optimization archive](placement/) has SHA-256 `fa947577a7a7c861b36bb7ab5714e459c3e82c6343ad8f18e195cb2ade6f8776`. Each contains simulation summaries only. The second analysis was added after seeing the six-layout coverage counts. Both precede access to transfer pilots. These are known-prior diagnostics with no target measurements or trained model.
+
+## H65 receipt recovery, synthetic test and uncoded tracers
+
+The first reader job used its own first model name as a comparison lookup in the wrong directory, **after** the training loop completed. The correction was published at f2bf8d2 and the one-off resume procedure at ce9a44f. It rechecked each of the 8 × 30 original model receipts against Gradient, retained every weight and then allowed the original policy plan to continue. No training result was selected or replaced. The separate full-pipeline artificial test at a3a252b exercised both gaps with 17 artificial resamples and 358,784 verified metric pairs, with maximum score error 1.69 × 10⁻¹⁵. It used no study inputs.
+
+The [uncoded-tracer](UNCODED65.md) archive has SHA-256 `cb6f77913a7018920b5979693481a826e38ac63cdbb5170ae01f74ba05624b6f`. This numerical example replaces the affine speed tag with an unknown tracer, and is separate from all transfer claims. A follow-up on new draws was registered at a3a252b.
