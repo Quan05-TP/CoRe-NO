@@ -118,7 +118,7 @@ def run(home,slot):
                      torch=str(torch.__version__),records=rows))
 
 
-def collect(home):
+def collect(home,report_dir="service69a",prefix="latency69_"):
     records=[]
     hashes={}
     for slot in b.SLOTS:
@@ -129,7 +129,7 @@ def collect(home):
         hashes[slot]=ar.stamp(path)
         records.extend(d["records"])
     detail,agg=summary(records,8,len(b.GAPS)*len(BATCH)*len(REUSE),COUNT)
-    dst=home/"service69a"
+    dst=home/report_dir
     dst.mkdir(exist_ok=True)
     table(dst/"measured.csv",detail)
     table(dst/"amortized.csv",agg)
@@ -139,7 +139,7 @@ def collect(home):
     for r in agg:
         if r["gap"]==14 and r["holes"]==32 and r["queries"]==14:
             print(r["name"],round(r["median_ms"],5))
-    archive(home,dst,["measured.csv","amortized.csv","proof.json"],"latency69_")
+    archive(home,dst,["measured.csv","amortized.csv","proof.json"],prefix)
 
 
 if __name__=="__main__":
