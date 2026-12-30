@@ -133,3 +133,7 @@ After faac64c the two hosts reduced all sealed outcomes. The complete aggregate 
 ## H66 conditional-prior release
 
 The full known-prior enumeration and evaluation archive is `77755c5b6ee6fc55042e55776d4378b8610c9989a53d04dd5a00bcba60c2ed1c`. The [file manifest](front/manifest.json) includes all eight fitted samples under both clocks. This uses the earlier public policy hash without additional fitting.
+
+## H67 locked purchases
+
+The selected layouts, plus their historical support estimates where eligible, are committed in orders67a/locked.json. Its SHA-256 is `0a4c43a5f83a934452e9096a867710d617434e45234e3261f876f3afd35202b2`. Preregistered in fabf8b9 with paired comparison code in f21da8e. All 576 source fits were checked before locking 160 choice blocks. The SHA-256 of the training ledger is `7e74dcab6dfaadffd76a2d0a5d67f554ec6a12bbf42fcf53a03882b77747ce91`. The historical support ledger is `bbbb9a5f364a91e840316c0a6c913d9f668c6f8ae757c70705a80b1773e29868`. No query response or optional reading has entered a choice.
