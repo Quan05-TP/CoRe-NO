@@ -219,3 +219,7 @@ order71a/seal.json SHA-256 `4e1a0efc31b051b07d084ac3ca09e58e890636bba80ac6f977e2
 ## H71 prediction commitment
 
 read71a/seal.json SHA-256 `01dc65b99309373f6eaffcec5f54eb884392370ed2e702efc5eb485d5074615a` binds 64 prediction blocks and 24 analytic files to the signed purchases. Register before scoring.
+
+## H72 input commitment
+
+split72a/inventory.json SHA-256 `e3a52967b7f9a89fb90d3dbacb983eecc57d205bed5e38035956774d019ed083` binds the two generators, 288 trajectories, the diagnostics and four observation roles. Code 7b920fb. The largest temporal refinement discrepancies were 6.37e-5 for density and 1.66e-9 for the streamfunction (rounded up). No evaluation or tuning on these outputs has begun.
