@@ -243,3 +243,7 @@ The sealed `split73a/10um.json` is `9fe63330bd6c72a69c2aff594e930324f2bc0d3d973f
 ## H73 Guided acquisition
 
 The `stage73/Guided/buy/seal.json` SHA-256 digest is `ef1a694cc7d14741646521cf021a1ee8fe30fe76c4ac90b301c2d777da4fd783`. It binds 64 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. No current optional measurements have yet been used by the readers.
+
+## H73 10um acquisition
+
+The `stage73/10um/buy/seal.json` SHA-256 digest is `21e1086d257a0bbef1f056c51e54df54eec59d3a9f3f18b5409c263bff98fbcc`. It binds 64 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. No current optional measurements have yet been used by the readers.
