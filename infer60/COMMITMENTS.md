@@ -103,3 +103,7 @@ No H65 scores are available at this point. The SHA-256 of `split66a/manifest.jso
 ## H65 predicted responses
 
 All 3,888 prediction payloads were checked against the committed decisions before the first forecast join to target labels. The SHA-256 of forecast65a/sealed.json is `92991a73c37f0d7018eecc8e0934a76081377f9bed8f6d83f59e248c39923704`. The SHA-256 of the timing ledger is `a6b161e54cbc54ee36eae75fa2426439c3059767841541ff612a31ed4b4732e0`.
+
+## H65 outcome
+
+The final H65 summary ZIP has SHA-256 `175866d5a5e2af73294cf27df421aa08ad3e63f1c2aa6bc1576f7624e1a262c7`. The independent CPU reconciliation CSV has SHA-256 `68783419c259f38a406e3ed5d6892f784dfc7a2250ea51e5a586fed95717c9c5`. All 358,784 comparisons passed numerical verification. Neither distance passed the statistical criteria. See [outcome](independent/outcome.json) and [manifest](independent/manifest.json).
