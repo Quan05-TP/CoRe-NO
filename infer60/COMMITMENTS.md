@@ -255,3 +255,7 @@ The `stage73/Guided/read/seal.json` SHA-256 digest is `9f3b2be1687c8e0bae053bde4
 ## H73 10um prediction
 
 The `stage73/10um/read/seal.json` SHA-256 digest is `28146b0883a7233f750d41780629280789ca060c9ca7f28b15ac53da166856b1`. It binds 64 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. The weights, six layout replays, analytical controls and audit outputs are frozen before scoring.
+
+## H74 numerical inventories
+
+Before any scoring, the 288 independent initial conditions, numerical diagnostics and paired gaps are committed by `checks74a/24/inventory.json` with SHA-256 `5ff43ac1610f22dc271cc6bf98c37544375f3c41edb019dee992c18fed283932`. Both systems passed the original checks at 24 substeps. Maximum level discrepancy at half the step was 0.001442 on Sine and 0.000001086 on Phase. These are checks of the numerical solution, not reconstruction results.
