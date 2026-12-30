@@ -107,3 +107,11 @@ if __name__=="__main__":
     for p,g in plans():
         for c in centers(p):queries(p,g,c)
         print(p,g,len(centers(p))*len(GRID[p][2]),prices(p,g))
+
+
+MAIN=PANELS
+RUNS={"Dispersive":150,"Shock":20,"Cavity":30}
+
+
+def tally(p):
+    return RUNS[p]*len(centers(p))*len(GRID[p][2])
