@@ -295,3 +295,7 @@ The field acquisition record at `test75/field/buy/seal.json` has SHA-256 `993a29
 ## H75 field prediction
 
 The field prediction record at `test75/field/read/seal.json` has SHA-256 `a4c7b0e120afa2ea9bb090a81518db54d2a42cd7298e2146ff31c7566435e236`. All 53 readers on the three placements and the 37 deterministic strategies precede scoring. The nominations and controls are in CONTRACT75.md.
+
+## H74 heated foil transfer inventory
+
+The new instrument address book `panels74/foil/inventory.json` is frozen with digest `52c1ae616ad670dbfd83c1e96a408beda7bbf9b964cb569a9140736157bb0fee`. All matching geometry controls are separate from H73.
