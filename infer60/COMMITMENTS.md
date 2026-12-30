@@ -299,3 +299,7 @@ The field prediction record at `test75/field/read/seal.json` has SHA-256 `a4c7b0
 ## H74 heated foil transfer inventory
 
 The new instrument address book `panels74/foil/inventory.json` is frozen with digest `52c1ae616ad670dbfd83c1e96a408beda7bbf9b964cb569a9140736157bb0fee`. All matching geometry controls are separate from H73.
+
+## H74 foil acquisition
+
+The foil acquisition record at `test74/foil/buy/seal.json` has SHA-256 `0b88c03fbdf9aceb860dd64c732cf1b3e38eb500650fd0d8e09147c845646291`. Current optional readings have not yet been passed to any reader. The nominations and controls are in fae3114.
