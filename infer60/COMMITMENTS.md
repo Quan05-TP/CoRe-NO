@@ -137,3 +137,7 @@ The full known-prior enumeration and evaluation archive is `77755c5b6ee6fc55042e
 ## H67 locked purchases
 
 The selected layouts, plus their historical support estimates where eligible, are committed in orders67a/locked.json. Its SHA-256 is `0a4c43a5f83a934452e9096a867710d617434e45234e3261f876f3afd35202b2`. Preregistered in fabf8b9 with paired comparison code in f21da8e. All 576 source fits were checked before locking 160 choice blocks. The SHA-256 of the training ledger is `7e74dcab6dfaadffd76a2d0a5d67f554ec6a12bbf42fcf53a03882b77747ce91`. The historical support ledger is `bbbb9a5f364a91e840316c0a6c913d9f668c6f8ae757c70705a80b1773e29868`. No query response or optional reading has entered a choice.
+
+## H67 sealed predictions
+
+The prediction manifest forecast67a/sealed.json has SHA-256 `947bc9b1bcfcbde47de4bce7b603e9327635ffb1d733994b757b345c0755656a`. The 7,420 packet files and 128 exterior-adaptation files follow the purchase commitment at 44fb51f. SHA-256 for packet timing is `ff6a15b09d75c7413a9b72bd55ea1796cb68fc42011c9c5ed7ef638ba1f7a766`. Adaptation timing is `f8d35aa4e342cd38d6c846d132c5070c161f779659e59c4a68a6b8de80d8695a`. Results and target diagnostics remain unopened.
