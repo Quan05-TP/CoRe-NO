@@ -61,6 +61,15 @@ case "$job" in
         barrier "number74_$count"
         if [[ $NODE == 0 ]];then py solve74 "number74_$count" collect . "$count";fi
         ;;
+    inspect)
+        lanes inspect73 inspect73a gpu
+        barrier inspect73a
+        ;;
+    shock)
+        lanes shock74 shock74a gpu
+        barrier shock74a
+        if [[ $NODE == 0 ]];then py shock74 shock74a collect .;fi
+        ;;
     dev|foil)
         if [[ "$job" == foil ]];then
             [[ ${1:-} =~ ^[a-f0-9]{64}$ ]]
@@ -104,5 +113,5 @@ case "$job" in
             if [[ $job == stats ]];then py report74 . "$data" "$key";fi
         fi
         ;;
-    *) echo 'smoke train field dev foil buy read score stats timing'; exit 2 ;;
+    *) echo 'smoke train field inspect shock dev foil buy read score stats timing'; exit 2 ;;
 esac
