@@ -8,8 +8,8 @@ from .book69 import ar,design,meta,data
 
 
 @torch.no_grad()
-def forward(net,values,g,a):
-    z,scale=b.pack(values,g,a)
+def forward(net,values,g,a,packer=b.pack):
+    z,scale=packer(values,g,a)
     x=z.flatten(0,1)
     y=torch.cat([net(r) for r in x.contiguous().split(256)])
     return y.reshape(*z.shape[:2],16)*scale,z
@@ -39,16 +39,16 @@ def interventions(g,a,x,y,q,z,p,models,feature,u):
     return value
 
 
-def simplex(g,a,x,y,q,p,net):
+def simplex(g,a,x,y,q,p,net,packer=b.pack):
     """Cross-validated nonnegative stacking with the *new* frozen anchor."""
-    anchor=forward(net,x,g,a)[0]
+    anchor=forward(net,x,g,a,packer)[0]
     fit=ridge.Bank(x.double(),b.layout(b.PANELS[0],g)[a])
     w,_=old.proposed(fit,y.double(),anchor.double())
     return old.response(fit,q.double(),y.double(),anchor.double(),p.double(),w)
 
 
 @torch.no_grad()
-def predict(g,x,y,q,networks,models,measure=True):
+def predict(g,x,y,q,networks,models,measure=True,packer=b.pack):
     assert q.ndim==4 and q.shape[-2:]==(6,75)
     values=[]
     details=[]
@@ -64,7 +64,7 @@ def predict(g,x,y,q,networks,models,measure=True):
         timer=lambda:clock(device) if measure else 0.
         for k,method in zip(b.SOLVERS,b.bank.MODELS):
             t=timer()
-            raw[k],z=forward(networks[method],v,g,a)
+            raw[k],z=forward(networks[method],v,g,a,packer)
             duration[k]=timer()-t
         p=raw["Fit"+meta.BASE]
         t=timer()
@@ -74,7 +74,7 @@ def predict(g,x,y,q,networks,models,measure=True):
         extra=interventions(g,a,history,y,v,z,p,models,features,u)
         duration["interventions"]=timer()-t
         t=timer()
-        extra["SimplexFit"]=simplex(g,a,history,y,v,p,networks[meta.BASE])
+        extra["SimplexFit"]=simplex(g,a,history,y,v,p,networks[meta.BASE],packer)
         duration["simplex"]=timer()-t
         assert set(extra)==set(b.ANALYTIC)
         vals={**raw,**extra,**sol}

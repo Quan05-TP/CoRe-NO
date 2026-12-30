@@ -57,10 +57,34 @@ def extra(home,inv,p,g,pilot):
     return v
 
 
+def units(x):
+    """Prefer a reversible power of two including for float32 subnormals.
+
+    At an extreme exponent spread, dividing by a number >1 can erase
+    low bits. Fall back to the unscaled raw packet only on those rows.
+    A scale below 2**-126 is raised to that value to stay normal.
+    """
+    assert x.dtype==np.float32 and x.shape[-1] in (27,75) and np.isfinite(x).all()
+    large=np.abs(x).max(-1,keepdims=True)
+    scale=np.ldexp(np.ones(large.shape,"d"),np.clip(np.frexp(large)[1],-126,126))
+    raw=(x/scale).astype("f")
+    scale[(raw*scale!=x).any(-1,keepdims=True)]=1.
+    result=(x/scale).astype("f")
+    assert np.isfinite(result).all()and np.array_equal(result*scale,x)
+    return result,scale
+
+
+def packet(v,g,a):
+    z,u=units(v.cpu().numpy())
+    tag=6*b.ADDRESS.index(g)+a
+    payload=np.concatenate((z,np.full_like(z[...,:1],tag),np.ones_like(z[...,:1])),-1)
+    return torch.tensor(payload,device=v.device),torch.tensor(u,device=v.device,dtype=v.dtype)
+
+
 def legacy(net,default,g,q):
     for model in net.values():
         if callable(getattr(model,"geometry",None)):model.geometry(g,None)
-    z=old.units(q.flatten(0,1).cpu().numpy())[0]
+    z=units(q.flatten(0,1).cpu().numpy())[0]
     u=torch.tensor(past.initial(z,g),device=q.device)
     return past.choose(net,default,u)[0].astype(np.uint8)
 
@@ -109,7 +133,7 @@ def reference(home,slot,key):
     for p,g,a in buckets[slot]:
         pilot=db.get(home,inv,p,g,"pilot")
         q=extra(home,inv,p,g,pilot)[:,:,a].reshape(-1,75)
-        v,scale=old.units(q)
+        v,scale=units(q)
         raw=references(v,db.grid.layout("Cavity",g)[a])
         assert tuple(raw)==old.ORIGINAL_LINEAR
         z=np.stack(list(raw.values()),1).astype("f")*scale[:,None]
@@ -144,8 +168,8 @@ def predict(home,slot,key,device):
                 pilot,x,y=arrays(home,inv,p,g,device)
                 q=extra(home,inv,p,g,pilot.cpu().numpy())
                 v=torch.tensor(q,device=device)
-                val,_=read.predict(g,x,y,v,bases,heads,measure=False)
-                z,u=zip(*(b.pack(v[:,:,a].contiguous(),g,a)for a in range(6)))
+                val,_=read.predict(g,x,y,v,bases,heads,measure=False,packer=packet)
+                z,u=zip(*(packet(v[:,:,a].contiguous(),g,a)for a in range(6)))
                 packets=torch.stack(z,2).flatten(0,1)
                 scale=torch.stack(u,2).flatten(0,1).double()
                 oldfields=[]
