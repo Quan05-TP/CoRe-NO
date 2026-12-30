@@ -263,3 +263,7 @@ Before any scoring, the 288 independent initial conditions, numerical diagnostic
 ## H74 field acquisition
 
 The field acquisition record at `test74/field/buy/seal.json` has SHA-256 `5c1aa5d7b85a575ace953f706c76d181d76304a90efa20192ae88a9d1558fa08`. Current optional readings have not yet been passed to any reader. The nominations and controls are in fae3114.
+
+## H74 numerical prediction and development record acquisitions
+
+The numerical forecast archive `test74/field/read/seal.json` has SHA-256 `be96c6086a6974293e863992439f41f5c11f1df5d786f390334d1ce84e291f68` for both systems under fae3114, preceding any numerical evaluation. For the two already examined instruments, `panels74/dev/inventory.json` has digest `0e3b514fdaa4144eacf8db27610fe678e01754451fb9386c9f79f434c8b52db2` and `test74/dev/buy/seal.json` has digest `fff82f70007ff7de686dfbde9e267ad98e74c05e7d9f4eac98f86ecac3acbaf4`. Their results are exploratory.
