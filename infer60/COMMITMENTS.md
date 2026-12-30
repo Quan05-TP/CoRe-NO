@@ -145,3 +145,7 @@ The prediction manifest forecast67a/sealed.json has SHA-256 `947bc9b1bcfcbde47de
 ## H67 outcome release
 
 After df63693 the two cluster hosts opened the registered answers, reduced the joint and marginal risks, and reproduced the scores using a second CPU implementation. The ZIP of summaries has SHA-256 `c4d3dad493680c532b5eb7dcf98eccb38fb5684767c37d6387a448b2a10b35da`. SHA-256 for confirmation.csv (1,602,080 comparisons) is `fdcd3518b9599abfc561c1ae3d808941dc750bc88b991640a0b2c9abc3d57387`. Maximum absolute point-score discrepancy was below 2.85e-15. Neither distance passed in either observation experiment. The score release is recorded separately from the upload of the summary tables.
+
+## H68 blind input seal
+
+The shared manifest split68a/manifest.json has SHA-256 `42d87330c7eb71a612a18c320bc19cb4d593fd4ad6109ee423a4166a2a505a75`. The archives and extractions were specified in b732b73 and estimator nominations and gates in 2f50b7b. The two hosts began synthetic source fitting after checking the new reader and purchase objectives. No estimator has yet read a target archive's exterior support or pilot. The six entries cover 200 different complete array hashes and 11,160 query windows per gap. The 30 Cavity configurations share a single initial field. They form ten imposed-field groups for the additional sensitivity analysis. The inventory for Cavity has SHA-256 `963e5637d351ea6fd7f5d71b49351573b40502d2438d5733419626dfc3a47437`.
