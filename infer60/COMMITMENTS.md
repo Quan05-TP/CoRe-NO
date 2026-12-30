@@ -351,3 +351,9 @@ Generators registered at e25619a. Alfven and Plate passed numerical qualificatio
 [Protocol](CONTRACT78.md) and estimator at f520190. This commits all 62 deterministic strategies before optional-packet replay. The manifest includes 8 paired seeds, both clocks and both gaps.
 
 - `test78/field/buy/seal.json` SHA-256 `7cb8e789ef792f836322f5634ce73e679f812b9220ddb9e37a9c53ca7b4ae815`
+
+## H78 · forecast manifest
+
+[Protocol](CONTRACT78.md) and estimator at f520190. This commits all 93 readers on each layout before response scoring. The manifest includes 8 paired seeds, both clocks and both gaps.
+
+- `test78/field/read/seal.json` SHA-256 `7f2740a2c55ea049ab02bae8aba241df42d1b164ace14a75ac313ffc1ec91712`
