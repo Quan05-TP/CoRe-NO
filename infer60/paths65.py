@@ -220,19 +220,35 @@ class Planner:
         repeat[:,1:]=index[:,1:]==index[:,:-1]
         vel=self.velocity[index]
         pts=loc[:,None,:,:2]-loc[:,None,:,2:]*vel[:,:,None]
-        response=first[:,None,:2]-first[:,None,2:]*vel
-        in_core=((response>=-2)&(response<2)).all(-1)
-        matched=(response[:,:,None]==pts).all(-1)
-        allowed=in_core&(~matched[:,:,:COMMON].any(-1))
-        sign=detect[:,None]*allowed
-        proposed=matched.double()*sign[...,None]
+        # Eliminate the six smooth coefficients exactly for each hypothesis,
+        # including the null and both signs at all sixteen possible centers.
+        # D_j denotes the column of intercepted readings for center j.
+        # Its residualized norm and correlation determine the profile RSS.
         bmat=basis(pts)
-        # Compare each candidate on the same complete 75-vector. A bump
-        # predicted at two sites must be visible at both, with one sign.
-        clean=z[:,None,:]-proposed
-        slope=torch.linalg.solve(bmat.mT@bmat,bmat.mT@clean.unsqueeze(-1))
-        residual=clean-(bmat@slope)[...,0]
-        cost=residual.square().sum(-1)
+        gram=bmat.mT@bmat
+        z1=z[:,None,:,None]
+        base_solve=torch.linalg.solve(gram,bmat.mT@z1)
+        resid=z1-bmat@base_solve
+        null_cost=resid.square().sum(-2)[...,0]
+        inside=((pts>=-2)&(pts<2)).all(-1)
+        slot=(4*(pts[...,0]+2)+pts[...,1]+2).long().clamp(0,15)
+        d=torch.zeros((*slot.shape,16),device=z.device,dtype=z.dtype)
+        d.scatter_(-1,slot[...,None],inside[...,None].double())
+        counts=d.sum(-2)
+        allowed=(counts>0)&(~d[:,:,:COMMON].any(-2))
+        cross=bmat.mT@d
+        op=torch.linalg.solve(gram,cross)
+        # The minimizer for a fixed center has the sign of the partial
+        # correlation with the residual. Remove any pilot-visible bump.
+        corr=(d.mT@resid)[...,0]
+        energy=(counts-(op*cross).sum(-2)).clamp_min(0.)
+        reduction=(2.*corr.abs()-energy).masked_fill(~allowed,-torch.inf)
+        decrease,j=reduction.max(-1)
+        sign=corr.gather(-1,j[...,None])[...,0].sign()*(decrease>0.)
+        response=self.center[j]
+        adjust=op.gather(-1,j[...,None,None].expand(-1,-1,6,1))
+        slope=base_solve-sign[...,None,None]*adjust
+        cost=(null_cost-decrease.relu()).clamp_min(0.)
         cost=cost.masked_fill(repeat,torch.inf)
         j=cost.argmin(1)
         # A sharp estimate approximates the conditional median in the
@@ -344,7 +360,7 @@ def experiment(g,setting,device,smoke=False):
                     hit=purchased[ix]
                     found=unit.abs()>0
                     if kind=="exact":
-                        assert torch.all(correct) and torch.equal(found,hit)
+                        assert torch.all(correct) and torch.equal(found,hit),(k,j,sign,int((found!=hit).sum()),int((~correct).sum()),len(entries))
                         assert torch.allclose(risk,mass[ix]*(~hit),atol=1.e-8,rtol=0.)
                     entries.append(torch.stack((unit_norm(target[ix]),risk,correct,hit,
                               hit&found,(~hit)&found,correct&hit,hit*(risk),risk*(~hit)),1))
