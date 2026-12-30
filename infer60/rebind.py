@@ -22,6 +22,8 @@ FILES = {
     "lock62": ("orders62a/lock.json", "ledger63.py", 'BASE_LOCK="'),
     "budget62": ("orders62a/budget.csv", "ledger63.py", 'BUDGET="'),
     "prior62": ("split62a/manifest.json", "steward63.py", 'assert previous=="'),
+    "prior63": ("split63a/manifest.json", "deposit65.py", 'H63="'),
+    "split65": ("split65a/manifest.json", "ledger65.py", 'REGISTER="'),
 }
 
 
