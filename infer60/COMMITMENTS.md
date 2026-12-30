@@ -61,3 +61,7 @@ The H62 result archive has SHA-256 `115ed2a8937c7437f2ddec14f722ddfad978f1b8d27b
 ## H63 prediction seal
 
 All 4522 prediction payloads were verified on shared storage before label-side scoring. The SHA-256 of forecast63a/sealed.json is `fdb5b9df5282c34ab07c5adfbe64a99df59fbf6331b55996913b8ded2b8dd4b6` and that of the corresponding timing ledger is `1ec32b9411b0c3f3ad0b7de211175764560cd2bcb3b29abdea0fab97b583d3e7`. Analytic controls reuse one prediction per placement and panel across all seed slots. No new comparison was dropped.
+
+## H63 scoring and independent reconciliation
+
+The transfer archive SHA-256 is `d4073571966ec25f9999e102774172fcb0df8a3c2470695e4f3ba56e44275957`. Independent reconstruction of all 138,952 pairs of scores agreed within 3.91e-14. Its confirmation file has digest `5da3e8d029b7bd11283ee2560b09479d02221ea50280ac721e7d430763a79181`. Both primary and broader success tests failed. All scored readers, decisions and pairings remain in [transfer](transfer/). The subsequent error decomposition is retrospective.
