@@ -271,3 +271,7 @@ The numerical forecast archive `test74/field/read/seal.json` has SHA-256 `be96c6
 ## H74 dev prediction
 
 The dev prediction record at `test74/dev/read/seal.json` has SHA-256 `6a54867c57cf65b9c9c767234a85a0dc18a8fd1a9cff7230542ee4670ac73fc8`. All 38 readers on the three new placements and the 27 deterministic strategies precede scoring. The nominations and controls are in fae3114.
+
+## H73 5 micron foil instrument inventory
+
+The sealed 5um instrument SHA-256 `786c33ed4236a73be34409e6f2662f94e0a65eee632ed597f595d7785dacd70b` includes all three cases 04, 07, 10, each with all 36 groups at both gaps and both strides prior to any purchases or forecasts.
