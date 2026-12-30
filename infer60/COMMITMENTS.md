@@ -57,3 +57,7 @@ Method commitment 112d3b1. The SHA-256 of orders63a/lock.json is `3d7393056252ab
 ## H62 scoring reconciliation and supplemental records
 
 The H62 result archive has SHA-256 `115ed2a8937c7437f2ddec14f722ddfad978f1b8d27b8e9d351b9fc7c4e5e4c1`. All 75,856 reported pairs of scores were checked against the independent direct projection. The confirmation table has SHA-256 `dfc28374e7672f147ec5239b914735de6a753b6319f8783d3f2b5782c63bea8d`. The primary and broader tests both failed. See [flows](flows/) for the original tables and all competing methods. The separate mechanism checks archive `8843c1039bb6487a30813a425b4fb57a001d15a043196d0224f97c2a8312dce9` contains the H63 controlled wave, previously examined panel and paired-world tests, excluded from both formal scores.
+
+## H63 prediction seal
+
+All 4522 prediction payloads were verified on shared storage before label-side scoring. The SHA-256 of forecast63a/sealed.json is `fdb5b9df5282c34ab07c5adfbe64a99df59fbf6331b55996913b8ded2b8dd4b6` and that of the corresponding timing ledger is `1ec32b9411b0c3f3ad0b7de211175764560cd2bcb3b29abdea0fab97b583d3e7`. Analytic controls reuse one prediction per placement and panel across all seed slots. No new comparison was dropped.
