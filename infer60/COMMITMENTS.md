@@ -149,3 +149,7 @@ After df63693 the two cluster hosts opened the registered answers, reduced the j
 ## H68 blind input seal
 
 The shared manifest split68a/manifest.json has SHA-256 `42d87330c7eb71a612a18c320bc19cb4d593fd4ad6109ee423a4166a2a505a75`. The archives and extractions were specified in b732b73 and estimator nominations and gates in 2f50b7b. The two hosts began synthetic source fitting after checking the new reader and purchase objectives. No estimator has yet read a target archive's exterior support or pilot. The six entries cover 200 different complete array hashes and 11,160 query windows per gap. The 30 Cavity configurations share a single initial field. They form ten imposed-field groups for the additional sensitivity analysis. The inventory for Cavity has SHA-256 `963e5637d351ea6fd7f5d71b49351573b40502d2438d5733419626dfc3a47437`.
+
+## H67 table delivery and retrospective attribution
+
+The [score manifest](exterior/manifest.json) matches the previously committed archive. The separate [reader and purchase attribution release](contributions67/manifest.json) has ZIP SHA-256 `f69d8fb20891d6f1779c9e9202db76bd7ad6881b688a184d68a519f86916963c`. It uses the H67 prediction seal and no new fits. [Method and scope](SWAP68.md).
