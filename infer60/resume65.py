@@ -1,12 +1,14 @@
 """Resume a finished source family after a post-fit receipt lookup failure.
 
-Read-only for source files and logs. Runs the existing design and order
-commands only for lanes with no progress in the original downstream stages.
+Read-only for source files and logs. Run the existing design command only
+for lanes with no progress in the original downstream stages. Append its
+output to the design log. The previous order process still waits there for
+the true design completion signal. Do not launch a second order process.
 Use one CUDA_VISIBLE_DEVICES slot, holding its original advisory locks.
 """
 from pathlib import Path
 import sys
-from . import match65,select65,learn65,orders65,ledger65
+from . import match65,select65,learn65,ledger65
 from reach53 import archive as ar
 
 
@@ -38,7 +40,6 @@ def recover(home,dst,slot):
     print("receipts",slot,30,flush=True)
     learn65.run(home,home/learn65.DESIGN,slot)
     print("choices_verified",slot,flush=True)
-    orders65.run(home,home/ledger65.ORD,slot)
     print("recovered",slot,flush=True)
 
 
