@@ -89,3 +89,48 @@ $$
 provided $f$ uses an approximation with surrogate optimization gap at most $\epsilon_b$ on packet $W_b$. The last step uses $R_c^f\le R_b^f$ and the bound in Section 2. The distribution error and the numerical bound must be in the same physical units as the decision losses. If no purchase is informative, even the optimal $R_b^*$ may approach the risk of flat.
 
 The subset representation is redundant if only the Bayes action is needed. Direct conditional expected loss regression is also consistent. A possible empirical gain comes from the shared positive/negative evidence and rare joint failure patterns under finite samples and shift. This is the reason for the direct, win-rate, regret, exchange and tangent controls. The identities cannot establish a strict advantage over a consistent competitor with equivalent information.
+
+## 4. An exactly solvable transport example
+
+[Exhaustive calculation](identities65.py) · [summary](advection/ceiling.csv) · [all velocity strata](advection/velocity.csv)
+
+Consider the transport equation $u_t+v\cdot\nabla u=0$ on the plane. Let $v$ be a nonzero integer velocity with each component from $-10$ to $10$, let $c$ be one of the 16 interior lattice sites, and let $s$ be a uniform random sign. Use
+$$
+u(x,t)=\big((x_1-v_1 t)+23(x_2-v_2 t)\big)/512+s\phi(x-vt-c)
+$$
+for a smooth compactly supported bump with $\phi(0)=1$ and radius below one half cell. The first term is deliberately informative. It admits an exact velocity decoder under the assumed discrete prior, since the pilot reveals $v_1+23v_2$ by differencing two readings at the same station. Under this prior a single exterior time difference determines that bounded integer pair. General velocity estimation is harder. The plane contributes only a constant to the last increment and therefore disappears under centering.
+
+Choose $(v,c)$ uniformly among the 7,040 pairs before filtering. Analyze all pairs where no pilot station intercepts the bump. Both signs have exactly the same pilot. Conditional on this pilot, $v$ is known and $c$ is uniform over its retained sites. At an intercept the residual gives the sign and the known trajectory gives $c$. Without an intercept either sign is equally likely conditional on each remaining center, so the flat response is optimal by symmetry and the triangle inequality. Its risk at that center is the norm of the centered increment of the moving lattice bump. Consequently summing these missed norms for each action and minimizing **within each velocity** is the exact Bayes design for this experiment. The code verifies both signs by decoding the actual readings. The resulting normalized risks are:
+
+| Gap | Retained pairs | No possible detecting layout | Best fixed | Conditional design | Matched mix | Knows the center too |
+|---|---:|---:|---:|---:|---:|---:|
+| 14 | 7,004 | 6,844 | 0.99100 | 0.98426 | 0.99150 | 0.97751 |
+| 4 | 6,876 | 6,204 | 0.94504 | 0.92733 | 0.95309 | 0.90329 |
+
+At gap 14, even the exact six-layout policy can improve on the best fixed design by only 0.681%. This example distinguishes **information about transport** from **sufficient coverage of the trajectories that enter the target**. Its finite prior, specially constructed plane, spatially compact events and perfect samples make it an explanatory test. These numbers neither predict nor upper bound task performance on the registered transfer panels.
+
+## 5. Address freedom under exactly the same scalar count
+
+[Layout optimization](coverage65.py) · [Solver and coverage records](placement/placement.csv)
+
+Keep the pilot and charge 48 additional distinct measurements. Now admit any integer point where both coordinates are between $-18$ and $17$ and $\max_i|x_i+0.5|\ge g+1.5$. An admissible time is an integer lag from zero through $L$. The $L=4$ experiment only changes spatial and time addresses within the original time window. The longer histories expand the time window. A time-zero reading in this region cannot intercept a bump that is currently in the core. The target remains unchanged. This exercise assumes queryable historical fields, like the public archive replay. It does not establish that a field instrument can retrospectively choose its locations.
+
+For a known velocity $v$, a candidate $c$ can be intercepted precisely at $(c-kv,-k)$ for a permitted lag $k$. This gives a complete optimal policy for the finite prior. Purchase one feasible intercept per reachable center. At a fixed velocity distinct centers never require the same address to intercept them. At most 16 such purchases are required. Fill the other places to exactly 48 with distinct allowed addresses. The code checks both signs using all the readings. Equally likely opposite signs at any unreachable center prove the matching lower bound. The decision has no access to the true center or sign.
+
+The strongest **fixed** alternative on the very same address space is a weighted maximum coverage problem. Let $A_{ij}$ mark if address $j$ intercepts pair $i$, and $b_i$ be its true contrast norm. Solve
+$$
+\max_{z,d}\sum_i b_i d_i,\qquad d\le Az,\quad
+0\le d_i\le1,\quad z_j\in\{0,1\},\quad\sum_j z_j\le48.
+$$
+Zero-coverage locations can be dropped and later used for padding. The binary selector implies an optimal integral $d$ exists. The aggregate loss is one minus the covered fraction of norm mass. This comparison uses a solver with exact access to the specified prior and a common optimal post-measurement decoder. The reported primal and dual risk bounds agreed within $10^{-7}$ on every case.
+
+| Gap | History $L$ | Pairs reachable by at least one allowed address | Optimal fixed risk | Conditional risk | Relative reduction |
+|---|---:|---:|---:|---:|---:|
+| 14 | 4 | 2,648 of 7,004 | 0.97301 | 0.62781 | 35.48% |
+| 14 | 8 | 3,236 of 7,004 | 0.97301 | 0.53791 | 44.72% |
+| 14 | 20 | 3,416 of 7,004 | 0.97301 | 0.50432 | 48.17% |
+| 4 | 4 | 6,792 of 6,876 | 0.89007 | 0.01756 | 98.03% |
+| 4 | 8 | 6,876 of 6,876 | 0.89007 | 0 | 100% |
+| 4 | 20 | 6,876 of 6,876 | 0.89007 | 0 | 100% |
+
+The 35.48% result is a **known-prior comparison** in a purpose-built family with no observation noise. Both the physical velocity code and the finite compact support are unusually favorable. In particular the method uses a known prior to reconstruct each sign once intercepted. A learner would need to discover useful velocity directions and spatial support from incomplete observations in the presence of nuisance variation. This construction tests the significance of the action space. It is not a score for ProfileMedian or LayerValue, and it is not included in the independent transfer table.

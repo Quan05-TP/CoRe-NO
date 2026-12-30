@@ -77,3 +77,7 @@ The [decomposition](decomposition/) archive has SHA-256 `a7877bd22bbd74c2337ac68
 ## H65 method, scoring and independent checks
 
 The [contract](CONTRACT65.md) and literal pass criteria were pushed at 0595283 before any layout was chosen. The model and policy implementations are at 01d8945 and b5cf0b8. The potential response and score implementations are at b44b94d and 4c419c1. In a source-only CPU check at both distances, all 2,803 pairs of metrics per distance agreed within 3.54e-16 and an intentionally corrupted score was caught. The code retained both the analytic KernelLawMean and the learned LawMean after detecting a naming collision in a pre-evaluation check. The cluster bootstrap test exercises the difference between a common opponent and per-system selection. These tests contain no target examples.
+
+## Supplemental finite-prior examples
+
+The six-layout [advection archive](advection/) has SHA-256 `4ca903140f2f47fa5b0742379527b5e525d6f6590aa9d76e5339c6138f5c996a`. The unrestricted-address [optimization archive](placement/) has SHA-256 `fa947577a7a7c861b36bb7ab5714e459c3e82c6343ad8f18e195cb2ade6f8776`. Each contains simulation summaries only. The second analysis was added after seeing the six-layout coverage counts. Both precede access to transfer pilots. These are known-prior diagnostics with no target measurements or trained model.
