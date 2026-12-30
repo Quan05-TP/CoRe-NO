@@ -251,3 +251,7 @@ The `stage73/10um/buy/seal.json` SHA-256 digest is `21e1086d257a0bbef1f056c51e54
 ## H73 Guided prediction
 
 The `stage73/Guided/read/seal.json` SHA-256 digest is `9f3b2be1687c8e0bae053bde42037476170333cd5bdb44a0820a1390ea8cb04d`. It binds 64 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. The weights, six layout replays, analytical controls and audit outputs are frozen before scoring.
+
+## H73 10um prediction
+
+The `stage73/10um/read/seal.json` SHA-256 digest is `28146b0883a7233f750d41780629280789ca060c9ca7f28b15ac53da166856b1`. It binds 64 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. The weights, six layout replays, analytical controls and audit outputs are frozen before scoring.
