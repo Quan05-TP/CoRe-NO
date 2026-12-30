@@ -41,19 +41,19 @@ def groups(view):
     allnames=names(view)
     opts=dict(Envelope=tuple(x for x in allnames[1:]if x!="Oracle"))
     if view=="joint":
-        opts["Paired"]=tuple(x+"+"+y for x,y in product(c.LEARNED,c.TRAINED))[1:]
+        opts["Paired"]=tuple(x+"+"+y for x,y in product(c.PAIRED,c.POLICIES))[1:]
         opts["Legacy"]=tuple(x+"+"+y for x,y in product(d.prev.READERS,d.prev.ACTIONS))
         opts["Fixed"]=tuple(x+"+"+ACTIONS[k]for x in READERS for k in FIXED)
         refs=("H72Projection+H72Contrast","Tangent+RegretField","OldSelfScale+OldDense",
-              "OldAKR+OldBack","OldTrace+OldBack","H73NoRecord+H73Pilot","H73NoLaw+H73Direct")
+              "OldAKR+OldBack","OldTrace+OldBack","H73Gain+H73Experiment","H73NoRecord+H73Pilot","H73NoLaw+H73Direct")
     elif view=="decision":
-        opts["Paired"]=c.TRAINED[1:]
+        opts["Paired"]=c.POLICIES[1:]
         opts["Legacy"]=d.prev.ACTIONS
         opts["Fixed"]=tuple(ACTIONS[k]for k in FIXED)
         refs=(*c.SELECT[1:],"H72Contrast","RegretField","OldLowNoise","OldLowEnergy",
               *EXTRA[:-1])
     else:
-        opts["Paired"]=c.LEARNED[1:]
+        opts["Paired"]=c.PAIRED[1:]
         opts["Legacy"]=d.prev.READERS
         refs=(*c.NEW[1:],"H72Projection","H72NoPast","H72NoSpectrum","H72NoAudit",
               "Tangent","NoPast","OldSelfScale","OldGradient","OldNoDispersion","OldUnconditional",
@@ -131,7 +131,7 @@ def panel(z):
 
 
 def build(features,view,n,device):
-    # Compute bounded slices of the 33,411 combinations.
+    # Compute bounded slices of the 34,185 combinations.
     size=len(names(view))
     out=torch.empty(len(features),n,size,2,device=device,dtype=torch.double)
     for i,(a,v,d,match)in enumerate(features):

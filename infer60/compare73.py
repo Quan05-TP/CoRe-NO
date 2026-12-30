@@ -9,10 +9,14 @@ TRAINED=tuple("H73"+k for k in learn.RULES)
 HEUR=("TotalRisk","KnownLaw","WithinLaw","ChangeBound","PilotOnly","ProxyMean","ProxyWorst")
 RAW=("KrigingGPU","Kernel","Dynamic","Reweighted")
 CHECKS=("EqualBlend","HalfUpdate","DoubleUpdate","Trust","Suppress","Swap","FlatMemory")
-NEW=LEARNED+RAW+CHECKS
-SELECT=TRAINED+HEUR
+CHECKED=("CheckGain","CheckDirect","CheckNoLaw","CheckNoWitness","PermitGain","EvidenceGain")
+NEW=CHECKED+LEARNED+RAW+CHECKS
+ORIGINAL=TRAINED+HEUR
+SELECT=("WithinLaw",)+tuple(k for k in ORIGINAL if k!="WithinLaw")
+PAIRED=CHECKED[:4]+LEARNED
+POLICIES=SELECT[:1]+TRAINED
 EVIDENCE=2*r.K+5
-AUDIT=EVIDENCE+6
+AUDIT=EVIDENCE+10
 FORECAST=5+6
 
 
@@ -60,10 +64,27 @@ def decisions(g,pil,x,y,h0,past,nets):
         stack.append(vec.argmin(-1,True).expand(-1,pil.size(1)).flatten())
     assert len(stack)==len(SELECT)
     audit=torch.cat((best[0][...,None],best[1],cost.flatten(0,1)),-1)
-    return torch.stack(stack,1).byte(),audit
+    return torch.stack([stack[ORIGINAL.index(k)]for k in SELECT],1).byte(),audit
 
 
-def predict(g,a,q,x,y,h0,past,net,nets,check=True):
+def exposure(g,a,x,p,h0):
+    pilot=r.phy.bank(g,-1,p.device)
+    paid=r.phy.bank(g,a,p.device)
+    free=pilot.evidence(p[...,:27])[1]
+    full=paid.evidence(p)[1]
+    def tilt(z):
+        return (paid.lp+z+h0).logsumexp(-1)-(paid.lp+z).logsumexp(-1)
+    ratio=tilt(full)-tilt(free)
+    u,h,_=r.e.pilot(x)
+    v,t,_=r.e.pilot(p)
+    distance=(t[:,:,None]-h[:,None]).abs().clamp_max(4.).mean(-1)
+    distance=distance+.1*(v.log()-u.log().transpose(1,2)).abs().clamp_max(6.)
+    match=((.55-distance.amin(-1))*7.).sigmoid()
+    hold=(.35+.6*ratio).sigmoid()
+    return torch.stack((match*hold,match,hold,ratio),-1).flatten(0,1)
+
+
+def predict(g,a,q,x,y,h0,past,net,nets):
     z,u=r.after(g,a,x,y,q,h0,past,net)
     n=z.size(0)*z.size(1)
     f=z.flatten(0,1)
@@ -93,10 +114,15 @@ def predict(g,a,q,x,y,h0,past,net,nets,check=True):
             a0.copy_(a0.roll(2,2))
         return nets["Gain"](d)[0].double()*u
     extras.extend((variant(False),variant(True)))
-    audit=torch.cat((diagnostics,r.size(anchor)[:,None],r.size(incr)[:,None],
+    controls=exposure(g,a,x,q,h0)
+    guarded=[]
+    for k,j in (("Gain",0),("Direct",0),("NoLaw",0),("NoWitness",0),("Gain",1),("Gain",2)):
+        raw=result[:,learn.HEADS.index(k)]
+        guarded.append(base+controls[:,j:j+1]*r.center(raw-base))
+    audit=torch.cat((diagnostics,controls,r.size(anchor)[:,None],r.size(incr)[:,None],
                     u,f[:,r.BASIC+r.CROSS+r.PHASE-4:r.BASIC+r.CROSS+r.PHASE-1].double().sinh()),1)
     assert audit.shape==(n,AUDIT)
-    all_fields=torch.cat((result,torch.stack(extras,1)),1)
+    all_fields=torch.cat((torch.stack(guarded,1),result,torch.stack(extras,1)),1)
     assert all_fields.shape==(n,len(NEW),16)
     return all_fields,audit,base
 

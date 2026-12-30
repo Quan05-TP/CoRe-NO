@@ -17,7 +17,7 @@ READERS=c.NEW+prev.READERS
 ACTIONS=c.SELECT+prev.ACTIONS
 EXTRA=("Uniform","Matched","WithinHole","Oracle")
 FIXED=tuple(ACTIONS.index("Old"+k)for k in b.NAMES)
-assert len(set(READERS))==len(READERS)==259
+assert len(set(READERS))==len(READERS)==265
 assert len(set(ACTIONS))==len(ACTIONS)==129
 assert not set(ACTIONS)&set(EXTRA)
 
@@ -122,7 +122,8 @@ def validate(z,n,phase):
     if phase==ORDER:
         act=z["choice"]
         assert act.dtype==np.uint8 and act.shape==(n,len(ACTIONS)) and act.max()<6
-        assert np.array_equal(act[:,0],z["estimate"][:,:,0].argmin(-1))
+        assert np.array_equal(act[:,0],z["estimate"][:,:,7].argmin(-1))
+        assert np.array_equal(act[:,ACTIONS.index("H73Experiment")],z["estimate"][:,:,0].argmin(-1))
         assert (act[:,FIXED]==np.arange(6)).all()
         assert z["estimate"].shape==(n,6,c.FORECAST)
     else:

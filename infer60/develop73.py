@@ -10,15 +10,16 @@ from .report69 import archive
 
 REF=("SelfScale","Zero","NoDispersion","Unconditional")
 CONTROLS=("LowNoise","Uniform","Oracle")
-READ=c.NEW+REF
-RULES=c.SELECT+b.NAMES+CONTROLS
+# Keep the original retrospective grid, before adding the six gates.
+READ=c.NEW[len(c.CHECKED):]+REF
+RULES=c.ORIGINAL+b.NAMES+CONTROLS
 
 
 def batch(h,g,free,q,t,current,prior):
     x,y=b.data.gather(h,g)
     v=c.evaluate(g,x,y,current,pilot=free,paid=q)
-    obs=v["choice"].long()
-    field=v["field"]
+    obs=v["choice"][:,[c.SELECT.index(k)for k in c.ORIGINAL]].long()
+    field=v["field"][:,:,len(c.CHECKED):]
     a=v["base"]
     n=len(a)
     old=[]

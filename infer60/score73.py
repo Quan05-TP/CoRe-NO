@@ -72,7 +72,7 @@ def describe(ctx,field,y,a,err,info,state):
           captured=frac((uniform-ours).sum(),(uniform-lower).sum()))
     u,v=torch.triu_indices(6,6,offset=1,device=y.device)
     delta=loss[:,u]-loss[:,v]
-    for name,num in (("Policy",0),("Affine",5),("Known",6)):
+    for name,num in (("Policy",7),("Experiment",0),("Affine",5),("Known",6)):
         estimate=state[:,u,num]-state[:,v,num]
         good=(delta*estimate>0.).double()+.5*(estimate==0.).double()
         row["pair_"+name]=frac((good*(delta!=0.)).sum(),(delta!=0.).sum())
@@ -81,6 +81,8 @@ def describe(ctx,field,y,a,err,info,state):
     audit=info[i,j]
     for p,k in enumerate(c.r.CAND):row["weight_"+k]=float(audit[:,p].mean())
     row["strength"]=float(audit[:,c.r.K].mean())
+    for k,label in enumerate(("gate","match","hold","log_ratio")):
+        row[label]=float(audit[:,c.EVIDENCE+k].mean())
     row["variance_fraction"]=float(audit[:,-3].mean())
     row["ambiguity_fraction"]=float(audit[:,-2].mean())
     cert=audit[:,c.EVIDENCE-4:c.EVIDENCE]
