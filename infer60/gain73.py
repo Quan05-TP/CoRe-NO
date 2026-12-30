@@ -227,7 +227,7 @@ def run(home,i,role):
         root.mkdir(parents=True,exist_ok=True)
         rows,info=training(home,i,t,role)
         ar.put(root/"source.json",info)
-        fit(names[0],rows,SEED[j]+501,limit=1.5,steps=128,**opts)
+        fit(names[0],rows,SEED[j]+501,limit=6.,steps=128,**opts)
         for name in (names[0],*sequence(names[1:],i)):
             purge()
             f=root/(name+".json")
