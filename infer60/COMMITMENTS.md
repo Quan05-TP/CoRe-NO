@@ -279,3 +279,7 @@ The sealed 5um instrument SHA-256 `786c33ed4236a73be34409e6f2662f94e0a65eee632ed
 ## H75 two numerical inventories
 
 All 288 realizations in `checks75a/4/inventory.json` passed the prescribed numerical checks and are committed by `27bc7def6750b037dce0986b8ebd2d0bda28bfcdb66b541656e3044c48e54239`. The maximum relative level checks are 7.87e-15 for Surface and 7.14e-6 for Shear. No forecast, placement or label score on this inventory has been used for development.
+
+## H73 5um acquisition
+
+The `stage73/5um/buy/seal.json` SHA-256 digest is `0c8cd07c013efb058a3417a13538da808d22ff356fcb44978435e247c2c283a7`. It binds 192 blocks to their parent inventory and the 265 readers and 129 policies in protocol 7789ed5. No current optional measurements have yet been used by the readers.
