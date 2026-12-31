@@ -359,7 +359,7 @@ class Basis:
         mass=(weights[...,None]*rms(target[:,None]-earlier[:,:,None])[...,None]).sum(2).squeeze(-1)
         risk=(total_risk*reg).sqrt()/raw
         penalty=(total_risk*tol*test.clamp_min(1.)).sqrt()/raw
-        values=(*theta.unbind(-1),rms(res),valid,reg,self.lags[best],score,
+        values=(*theta[...,:3].unbind(-1),rms(res),valid,reg,self.lags[best],score,
                 relative,mass/raw,eta,diff,rms(ctr(x)),wt,
                 confidence,test,self.lags[K.argmin(-1)],K.amin(-1),item["fit"],risk,penalty,
                 (prior_risk*reg).sqrt()/raw,total_risk/prior_risk.clamp_min(EPS),
