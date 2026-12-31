@@ -5,7 +5,7 @@ group, model and seed. Files use the validated prediction reader. Do not
 open answers, and never poll for metrics when scheduling the next job.
 """
 from pathlib import Path
-import fcntl,sys,time,torch
+import sys,time,torch
 from . import apply110 as spec,packet96 as d,common96 as c,state105 as state
 from .registry import ar
 from reach53.budget import configure,clock
@@ -27,9 +27,12 @@ def run(home,i,kind):
         group,tag,g,n,t,sha=row
         target=d.path(root,group,tag,role)
         if d.done(target,spec.LOCK,sha):return
-        with open(log/("lease_"+role+tag),"a")as fh:
-            try:fcntl.flock(fh.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
-            except BlockingIOError:return
+        # GPFS hosts may expose different flock namespaces. An exclusive
+        # directory creation must instead succeed in the shared namespace.
+        lease=log/("claim_"+role+tag)
+        try:lease.mkdir()
+        except FileExistsError:return
+        try:
             if d.done(target,spec.LOCK,sha):return
             h,q=d.read(home,spec.LOCK,row,"cuda")
             print("begin",role,i,tag,n,t,round(time.monotonic()-start),flush=True)
@@ -44,8 +47,11 @@ def run(home,i,kind):
                 extra=dict(stage=role)
             sec=clock("cuda")-tt
             peak=torch.cuda.max_memory_allocated()
+            if d.done(target,spec.LOCK,sha):return
             d.write(target,spec.LOCK,sha,result,slot=i,seconds=sec,peak=peak,**extra)
             print("ready",role,i,tag,n,round(sec,2),round(time.monotonic()-start),flush=True)
+        finally:
+            lease.rmdir()
     if kind=="states":
         # Process large work units first. Each of the three independent
         # hypotheses has the same inputs and implementation as in H106.

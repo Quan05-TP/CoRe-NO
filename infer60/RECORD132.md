@@ -1,0 +1,7 @@
+# Operations record for the frozen H132 test
+
+The protocol, predictors and decision rules were locked at `ffadc934bc510f242b8c79d535ae0853b5db024b`. Independent public observations were first processed for prediction at 15:33 UTC on December 31. The SHA-256 decision and inventory checks ran first. The old H106 scoring answers are outside this new run.
+
+Two worker hosts acquired concurrent file locks for a common job. The write-once archive did not permit a different JSON timing record to replace an existing record. Several workers exited on their first conflicting entry. At 15:42 UTC, before the state fits started, the scheduler changed to atomic directory claims with a second verification before publication. The prior dispatch source was kept. Only the exited worker lanes were restarted. No model definition, data reader, measurement or scoring decision changed. The separate artifact digests and accounting of repeated work are checked independently. Elapsed stage sums cover successfully published artifacts, not the first failed attempts.
+
+The [scheduler](dispatch132.py) on the cluster has SHA-256 `b64fe7ef8c1c833b9fce54a7bb4629719df2a7455bf93560f4e00400e86d90ab` in LF form. The forecast lock will reference the original algorithm commit. New selection and forecast commitments will be appended before scoring.
