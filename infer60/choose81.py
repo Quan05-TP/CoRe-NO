@@ -115,5 +115,5 @@ def models(home,i,clock,key,device="cuda",directory=SELECTION,names=None):
 
 
 if __name__=="__main__":
-    job,path=sys.argv[1:]
-    build(Path(path),Path(job))
+    job,directory=sys.argv[1:]
+    build(Path(directory),Path(job))
