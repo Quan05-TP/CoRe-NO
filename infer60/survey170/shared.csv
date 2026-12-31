@@ -1,0 +1,7 @@
+left,right,initial,seeds,ids
+Heat,Reaction,0,0,0
+Heat,Burgers,0,0,0
+Heat,Navier,0,0,0
+Reaction,Burgers,0,0,0
+Reaction,Navier,0,0,0
+Burgers,Navier,0,0,0
