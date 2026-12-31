@@ -414,3 +414,10 @@ Nominal counts are 64 Forced, 64 Bump, 200 Actuated, 32 Shock and 10 Interface r
 
 * `release110a/inventory.json` SHA-256 `d7d4bd5430bc02ab9e7fca91d7d81e53512d47b26b09f12a91ef4077ea35ec37`.
 * `actions110a/decision.json` SHA-256 `4165197e77ace11f0e425908f2c0d4a60b32971bf6a68bd58531c2e660da9bf8`. A uniform Dense purchase is precomputed for all 12,840 requests. No new field observations have entered a reader. Freeze the separate protocol and code before inference.
+
+
+## H106 · All predictions sealed before scoring
+
+[Prospective protocol](PROTOCOL106.md) · [Manifest construction](seal107.py) · [Scoring](score108.sh)
+
+* `pred96a/seal107.json` SHA-256 `6d37dc114e4a2026d85987ecd91835cb1fcc012f2bd4ceeb4bce6f9fd7f7a3b1`. The record binds 3,384 files, the full roster of 533 outputs including the equality control, 36 panels, three clock conventions, all eight training slots and the same Dense decisions for 21,714 requests. The forecast revision was `8e2021429dddca9524fc0a1cd121d18cb19dd7cc`. The scoring program was committed in advance at `e84acd6`. This entry precedes opening any held-out answers for scoring. All observations and forecasts remain on the cluster.
