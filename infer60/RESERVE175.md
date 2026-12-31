@@ -1,0 +1,7 @@
+# H175 · Reserve the first shards for a corrective replication
+
+[Attribution and acquisition](RESERVE170.md) · [Public source at the same revision](https://huggingface.co/datasets/ru1ch3n/PDE-OBS/tree/3429d734ee4601d0d76ef014c2bb799fbb72cd63)
+
+The H173 responses have been opened. The solver accepted only heat requests at distance 14. For a separate replication after development on H173, take **all** rows of the complete first shard 00000 for all four periodic temporal equations, the same three regimes and smooth_grf, without filtering by target. Require 12 pinned digests and 200 recordings in each shard. Retain the publisher's labels for descriptive evaluation of the official test subset. Do not relabel the entire sample as the publisher's test. The generator and problems are familiar after H173. No new family or independent data source is claimed by this replication.
+
+Use the same centered hidden change and query frames 13 and 14, but only the prespecified primary distance 14. Keep the two optimization tracks and all 341 original controls and 57 existing additional predictions. Use the same measurements per request, 3,916 distinct scalar historical values and 75 separate current readings. Preserve all trials on the cluster. Freeze the new candidate and any decision before comparing new scores. A refusal to apply a correction is counted as the actual fallback, not as a missing record. Verify uniqueness against the previous reserve and keep any failures visible. This experiment follows a negative test, which stands unchanged.
