@@ -405,3 +405,12 @@ The six filesets give 288 runs, 864 views and 7,785 requests per gap. Dependence
 [The predeclared Dense geometry](RESERVE80.md) is now assigned uniformly for the public studies and for the independent analytic pairs. This [step](packet96.py) uses only the inventory counts and digests. No held-out field values enter the decisions. It locks 7,785 public requests and 3,072 analytic worlds at each gap, 21,714 decisions in total. Commit the readers and score specification separately before applying any reader.
 
 * `actions96a/decision.json` SHA-256 `ad865172ca5f8c2e18399c8cbf30b95d0dc4f3d70729b2ecc8fce382231afa12`.
+
+## H110 · Additional independent packet inventory
+
+[Prospective source choices](RESERVE110.md) · [Cluster extraction](prepare110.py) · [Uniform decision](apply110.py)
+
+Nominal counts are 64 Forced, 64 Bump, 200 Actuated, 32 Shock and 10 Interface records. There are 690 clipped unique views within records. Each gap has 6,420 requests and no repeated full observation arrays within panel. Actuated and Shock each contain only one distinct first scalar frame in float32. For Interface there are ten different first frames across five files, with possible dependence by row across files. Keep this secondary sample separate from the six H106 panels. All data processing and numerical verification took place on the cluster.
+
+* `release110a/inventory.json` SHA-256 `d7d4bd5430bc02ab9e7fca91d7d81e53512d47b26b09f12a91ef4077ea35ec37`.
+* `actions110a/decision.json` SHA-256 `4165197e77ace11f0e425908f2c0d4a60b32971bf6a68bd58531c2e660da9bf8`. A uniform Dense purchase is precomputed for all 12,840 requests. No new field observations have entered a reader. Freeze the separate protocol and code before inference.
