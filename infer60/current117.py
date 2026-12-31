@@ -45,8 +45,7 @@ def signed_fit(z,u,y,target,a,b,mask,penalty,odd,shrink):
     def moments(v):return (mask@prod(mid,v)).unflatten(2,(3,4))
     R=moments(.5*(left(u)+right(u)))
     S=moments(.5*(right(y)+odd*left(y)))
-    h=S.new_tensor([2.,1.,2./3.]).view(1,1,3,1,1)
-    S=S*h
+    S=torch.cat((2.*S[:,:,:1],S[:,:,1:2],(2./3.)*S[:,:,2:]),2)
     A=R.mean(3)
     B=S.mean(3)
     strength=power(A).mean(2,True)
