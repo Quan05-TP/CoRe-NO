@@ -98,7 +98,7 @@ def models(home,i,clk,key,device="cuda",dirname=SELECTION):
 
 
 if __name__=="__main__":
-    job,path,*mode=sys.argv[1:]
-    if mode==["base"]:select(Path(path),Path(job),n.ARMS,CLOCKS[:2])
-    elif mode==["long"]:select(Path(path),Path(job),e.ARMS,CLOCKS[:2])
-    else:select(Path(path),Path(job))
+    job,place,*mode=sys.argv[1:]
+    if mode==["base"]:select(Path(place),Path(job),n.ARMS,CLOCKS[:2])
+    elif mode==["long"]:select(Path(place),Path(job),e.ARMS,CLOCKS[:2])
+    else:select(Path(place),Path(job))
