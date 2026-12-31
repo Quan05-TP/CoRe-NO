@@ -1,8 +1,8 @@
-"""Collate the matched H81, H83 and H91 fits, controls and held-out diagnostics."""
+"""Collate the matched H81, H83, H91 and H111 fits, controls and held-out diagnostics."""
 from pathlib import Path
 import sys,csv
 import numpy as np
-from . import choose81 as s1,choose83 as s3,choose91 as s9
+from . import choose81 as s1,choose83 as s3,choose91 as s9,choose111 as s11
 from .registry import ar,table,SLOTS
 from .report69 import archive
 
@@ -12,8 +12,8 @@ def merge(files):
 
 
 def collect(home,root,key,version):
-    assert version in ("81","83","91")
-    choose={"81":s1,"83":s3,"91":s9}[version]
+    assert version in ("81","83","91","111")
+    choose={"81":s1,"83":s3,"91":s9,"111":s11}[version]
     prefix=home/choose.SELECTION
     model=ar.get(prefix/"weights.json")
     assert ar.stamp(prefix/"weights.json")==key
@@ -66,9 +66,9 @@ def collect(home,root,key,version):
     else:
         assert ar.stamp(prefix/"cache.csv")==model["cache"]
         refs.update(cache=prefix/"cache.csv")
-        if version=="91":
+        if version in ("91","111"):
             assert ar.stamp(prefix/"pairs.csv")==model["pairs"]
-            refs.update(pairs=prefix/"pairs.csv",checks=home/"sanity91a/checks.csv")
+            refs.update(pairs=prefix/"pairs.csv",checks=home/f"sanity{version}a/checks.csv")
     for k,f in refs.items():
         dest=root/(k+f.suffix)
         ar.write(dest,f.read_bytes())
