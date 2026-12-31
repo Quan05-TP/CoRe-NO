@@ -375,3 +375,20 @@ Generators registered at e25619a. Alfven and Plate passed numerical qualificatio
 [Protocol](CONTRACT79.md) and estimator at dac6730. This commits all 100 readers on each layout before response scoring. The manifest includes 8 paired seeds, both clocks and both gaps.
 
 - `test79/field/read/seal.json` SHA-256 `a29a99bced892b2659d6f1cded30ad1699eef62c6ce076afb333baf668952414`
+
+## H80 · public inventory
+
+[Predeclared public sources](RESERVE80.md) at f74c9d4. Every reserved file passed a size and SHA-256 check before extraction, including the pressure file containing 60 runs. No file replacement or dropped simulation. Recorded values and targets are in separate archives on the cluster. This manifest commits to their SHA-256 digests through the hash of each panel's metadata. No model received the held-out packets at this point. The Dry HDF5 compression filter required the local cluster installation documented in [prepare80.py](prepare80.py).
+
+| Panel | Files | Runs | Primary clusters | Views | Requests per view per gap |
+|---|---:|---:|---:|---:|---:|
+| Air | 1 | 60 | 60 | 180 | 10 |
+| Caps | 50 | 50 | 19 | 150 | 10 |
+| Cooling | 9 | 9 | 9 | 27 | 10 |
+| Dry | 16 | 16 | 6 | 48 | 10 |
+| Jets | 96 | 96 | 16 | 288 | 10 |
+| Phase | 57 | 57 | 4 | 171 | 5 |
+
+- `release80a/inventory.json` SHA-256 `feb4f8a9c1e11f9ba49f20aa9bf3fade843712caeca146f29d1b5b2a2b3fbeca`
+
+The six filesets give 288 runs, 864 views and 7,785 requests per gap. Dependence within a group remains material, especially with four Phase seeds. These are six public tests of the registered sensor task. Neither the number of independent PDE families nor the number of statistical replicates is 7,785.
