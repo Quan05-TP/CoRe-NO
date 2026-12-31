@@ -392,3 +392,9 @@ Generators registered at e25619a. Alfven and Plate passed numerical qualificatio
 - `release80a/inventory.json` SHA-256 `feb4f8a9c1e11f9ba49f20aa9bf3fade843712caeca146f29d1b5b2a2b3fbeca`
 
 The six filesets give 288 runs, 864 views and 7,785 requests per gap. Dependence within a group remains material, especially with four Phase seeds. These are six public tests of the registered sensor task. Neither the number of independent PDE families nor the number of statistical replicates is 7,785.
+
+
+## H83 source selection and H92 mechanism reserve
+
+* All 144 source fits passed the [ledger checks](choose83.py). The file `selected83a/weights.json` has SHA-256 `f11925d7a706557b4559e075ce9aa574f4273bac59b89fb4f43f34faf58740ca`.
+* [Final pairs](reserve92.py) consist of 128 random states per law, intervention and gap, 3,072 pairs in total. Each answer archive includes a permutation for unshuffling records. The order is unrelated to training and unavailable to the estimators. The two members within a pair share a bitwise identical current input. These are new draws of **known synthetic laws** with new seeds. They have no role in changing the readers or the budgets. A separate seal is required before scoring. The SHA-256 of `reserve92a/inventory.json` is `82dfca272de1952993e8c74d72c1c8e3bfc6c5ac6ee64e70785759ead3ffc161`.

@@ -2,7 +2,7 @@
 
 [Pair argument](RECOVERY90.md) · [Manifest](probes90/manifest.json) · [Complete macro table](probes90/macro.csv) · [Earlier development](DEVELOP81.md)
 
-Every result here was used for development. In particular the old public runs, the 576 constructed pairs, and the fitted source models used to process those pairs are outside the pending [public test](RESERVE80.md). This table cannot support statistical significance for any chosen model. The archive digest is `undefined`. No model or sensor was selected by holding out some queries from another view of the same new public file.
+Every result here was used for development. In particular the old public runs, the 576 constructed pairs, and the fitted source models used to process those pairs are outside the pending [public test](RESERVE80.md). This table cannot support statistical significance for any chosen model. The archive digest is `b00e1bcd22ac25c2112549a67b9202ef8c42389c20acf62385d47537d3077b32`. No model or sensor was selected by holding out some queries from another view of the same new public file.
 
 ## Spatial scale, fronts and alignment
 
