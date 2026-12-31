@@ -31,14 +31,20 @@ def posterior(B,resid,obs_count):
     return update,variance
 
 
-def solve(h,q,g,band,reg,period=128,mode="regular"):
-    geo=m.geometry(g,band,h.device,period)
+def solve(h,q,g,band,reg,period=128,mode="regular",compressed=False):
+    if compressed:
+        from . import short170
+        geo=short170.geometry(g,band,h.device,period)
+        clock=tuple(range(11,19))
+    else:
+        geo=m.geometry(g,band,h.device,period)
+        clock=m.CLOCK
     order,H,t,Q,dt,k,F,front=geo
     init=m.start(h,g)
     if mode=="cold":init=init*0.
     hold=m.fit(h,geo,init,False,12,reg)
     fit=m.fit(h,geo,hold["rate"],True,4,reg)
-    pred,d=m.project(h,q,g,geo,hold,fit,init,band)
+    pred,d=m.project(h,q,g,geo,hold,fit,init,band,clock)
     i,j,mid,packet=positions(q,g)
     z=fit["z"]
     amp=fit["amp"]
@@ -84,7 +90,7 @@ def solve(h,q,g,band,reg,period=128,mode="regular"):
     short=posterior(projected[...,33:,:],delta[...,33:],42)[0]
     raw=initial[...,75:]
     coherent=raw+adjust
-    wrong=(features[:,None,:,75:]@(amp[:,None]*torch.exp((110.-duration[...,None])*z[:,None]))[...,None]).real[...,0]
+    wrong=(features[:,None,:,75:]@(amp[:,None]*torch.exp((clock[0]+clock[-1]-4.-duration[...,None])*z[:,None]))[...,None]).real[...,0]
     noage=(features[:,:,75:]@amp[...,None]).real[...,0][:,None].expand_as(raw)
     vals=torch.stack((coherent,pred,power_only,raw+short,wrong,raw,(features[:,None,:,75:]@(c.abs()*torch.exp(1j*torch.arange(len(k),device=k.device,dtype=k.dtype)*2.399963))[...,None]).real[...,0],noage),3)
     vals=ctr(vals)
@@ -94,11 +100,11 @@ def solve(h,q,g,band,reg,period=128,mode="regular"):
     return vals*clip[...,None],d
 
 
-def build(h,q,g,bands=m.BANDS,reg=1.e-7,period=128,mode="regular"):
+def build(h,q,g,bands=m.BANDS,reg=1.e-7,period=128,mode="regular",compressed=False):
     rows=[]
     for b in bands:
         size=4 if b<=5 else 3 if b<=7 else 2
-        pieces=[solve(x,u,g,b,reg,period,mode)for x,u in zip(h.split(size),q.split(size))]
+        pieces=[solve(x,u,g,b,reg,period,mode,compressed)for x,u in zip(h.split(size),q.split(size))]
         rows.append(tuple(map(torch.cat,zip(*pieces))))
     v,t=[torch.cat(a,2)for a in zip(*rows)]
     assert v.shape[:2]==q.shape[:2] and v.shape[-2:]==(len(VAR),16)and t.shape[-1]==20

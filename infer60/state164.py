@@ -123,10 +123,10 @@ def fit(h,geom,init,full,steps,reg):
                 regularization=reg,X=L,unit=scale,off=off)
 
 
-def project(h,q,g,geom,held,full,start,band):
+def project(h,q,g,geom,held,full,start,band,clock_grid=CLOCK):
     order,H,t,Q,dt,k,F,front=geom
     z,amp=full["z"],full["amp"]
-    steps=torch.as_tensor(CLOCK,device=q.device,dtype=t.dtype)
+    steps=torch.as_tensor(clock_grid,device=q.device,dtype=t.dtype)
     phases=torch.exp(z[:,:,None]*steps[:,None])
     W=Q[:75]*torch.exp(z[:,:,None]*dt[:,None])
     obs=((amp[:,:,None]*phases)@W.transpose(-2,-1)).real+full["offset"][...,None,None]
