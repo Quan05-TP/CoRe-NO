@@ -22,6 +22,12 @@ def centers(a,b):
 
 
 def views(p,i,path):
+    if p=="Dry"and not h5py.h5z.filter_avail(32004):
+        # Registration is process-local. The other releases use native
+        # filters and need no changes to the training environment.
+        import hdf5plugin
+        if not h5py.h5z.filter_avail(32004):
+            raise RuntimeError("LZ4 filter required to decode the original Dry release")
     with h5py.File(path,"r")as h:
         if p=="Air":
             assert len(h)==60
