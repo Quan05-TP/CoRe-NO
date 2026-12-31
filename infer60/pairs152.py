@@ -70,7 +70,7 @@ def run(root,home,i):
         else:shadow=num
         digest=save(path,num=num,den=den,peak=peak,common=shadow)
         ar.put(path.with_suffix(".json"),dict(tag=tag,src=src,i=i,policy=policy,methods=NAMES,sha=digest))
-        print("ready",i,tag,round(time.time()-start,2),flush=True)
+        print("ready",i,tag,round(f.b.clock("cuda")-start,2),flush=True)
     print("end",i,flush=True)
 
 

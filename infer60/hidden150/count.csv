@@ -1,0 +1,9 @@
+panel,gap,records,requests,zero_shape,zero_full
+Wake,14,30,60,0,0
+Wake,4,30,60,0,0
+Layer,14,10,100,0,0
+Layer,4,10,100,0,0
+Vort,14,1200,1200,0,0
+Vort,4,1200,1200,0,0
+Ood,14,120,120,0,0
+Ood,4,120,120,0,0
