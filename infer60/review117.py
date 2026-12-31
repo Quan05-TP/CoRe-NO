@@ -52,10 +52,10 @@ def run(root,i,home,key,device,dirname,clocks):
     net=x.anchor.anchor(home,i,device)
     obj={k:tune.models(home,i,k,key,device,dirname)for k in clocks}
     for name,d,g,h,q,y in dev.studies(home,gaps=(14,4),device=device):
-        x,r=prepare(h,q,g,net)
+        payload,r=prepare(h,q,g,net)
         for clock,models in obj.items():
             labels=tuple(models)+ALT
-            pred=runset(models,x,r)
+            pred=runset(models,payload,r)
             assert pred.shape[-2]==len(labels) and pred.isfinite().all()
             f=root/f"{name}_{g}_{clock}_{i}.npz"
             sha=save(f,pred=pred.cpu().numpy())
