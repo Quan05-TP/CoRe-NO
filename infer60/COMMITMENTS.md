@@ -398,3 +398,10 @@ The six filesets give 288 runs, 864 views and 7,785 requests per gap. Dependence
 
 * All 144 source fits passed the [ledger checks](choose83.py). The file `selected83a/weights.json` has SHA-256 `f11925d7a706557b4559e075ce9aa574f4273bac59b89fb4f43f34faf58740ca`.
 * [Final pairs](reserve92.py) consist of 128 random states per law, intervention and gap, 3,072 pairs in total. Each answer archive includes a permutation for unshuffling records. The order is unrelated to training and unavailable to the estimators. The two members within a pair share a bitwise identical current input. These are new draws of **known synthetic laws** with new seeds. They have no role in changing the readers or the budgets. A separate seal is required before scoring. The SHA-256 of `reserve92a/inventory.json` is `82dfca272de1952993e8c74d72c1c8e3bfc6c5ac6ee64e70785759ead3ffc161`.
+
+
+## H96 · Common measurement decision
+
+[The predeclared Dense geometry](RESERVE80.md) is now assigned uniformly for the public studies and for the independent analytic pairs. This [step](packet96.py) uses only the inventory counts and digests. No held-out field values enter the decisions. It locks 7,785 public requests and 3,072 analytic worlds at each gap, 21,714 decisions in total. Commit the readers and score specification separately before applying any reader.
+
+* `actions96a/decision.json` SHA-256 `ad865172ca5f8c2e18399c8cbf30b95d0dc4f3d70729b2ecc8fce382231afa12`.
