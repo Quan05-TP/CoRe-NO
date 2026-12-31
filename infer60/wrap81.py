@@ -1,8 +1,8 @@
-"""Collate the matched H81, H83, H91, H111 and H113 fits, controls and held-out diagnostics."""
+"""Collate the matched H81, H83, H91, H111, H113, H117 and H118 fits, controls and held-out diagnostics."""
 from pathlib import Path
 import sys,csv
 import numpy as np
-from . import choose81 as s1,choose83 as s3,choose91 as s9,choose111 as s11,choose113 as s13
+from . import choose81 as s1,choose83 as s3,choose91 as s9,choose111 as s11,choose113 as s13,choose117 as s17,choose118 as s18
 from .registry import ar,table,SLOTS
 from .report69 import archive
 
@@ -12,8 +12,8 @@ def merge(files):
 
 
 def collect(home,root,key,version):
-    assert version in ("81","83","91","111","113")
-    choose={"81":s1,"83":s3,"91":s9,"111":s11,"113":s13}[version]
+    assert version in ("81","83","91","111","113","117","118")
+    choose={"81":s1,"83":s3,"91":s9,"111":s11,"113":s13,"117":s17,"118":s18}[version]
     prefix=home/choose.SELECTION
     model=ar.get(prefix/"weights.json")
     assert ar.stamp(prefix/"weights.json")==key
@@ -22,7 +22,7 @@ def collect(home,root,key,version):
     assert len(merge([prefix/"fits.csv"]))==len(choose.tr.ARMS)*3*6*8
     valid=home/f"valid{version}a"
     scores=merge([valid/f"score{i}.csv" for i in SLOTS])
-    n=16 if version=="81"else 6 if version=="113"else 12
+    n=16 if version=="81"else 6 if version in ("113","118")else 12
     assert len(scores)==8*n*3*12*2
     assert len({(r["gap"],r["slot"],r["clock"],r["arm"],r["panel"])for r in scores})==len(scores)
     assert len(list(valid.glob("*.json")))==8*3*12*2
@@ -66,9 +66,12 @@ def collect(home,root,key,version):
     else:
         assert ar.stamp(prefix/"cache.csv")==model["cache"]
         refs.update(cache=prefix/"cache.csv")
-        if version in ("91","111","113"):
+        if version in ("91","111","113","117","118"):
             assert ar.stamp(prefix/"pairs.csv")==model["pairs"]
             refs.update(pairs=prefix/"pairs.csv",checks=home/f"sanity{version}a/checks.csv")
+        if version in ("117","118"):
+            assert ar.stamp(prefix/"anchors.csv")==model["anchors"]
+            refs.update(anchors=prefix/"anchors.csv")
     for k,f in refs.items():
         dest=root/(k+f.suffix)
         ar.write(dest,f.read_bytes())
