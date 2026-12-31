@@ -1,0 +1,1 @@
+{"draws": 10000, "max_discrepancy": 2.353017485033317e-16, "mechanism": false, "models": 424, "panels": ["Transport", "Mixed", "Viscous", "High", "Fisher", "Gray", "Kolmogorov", "Chaotic"], "positive": [], "primary": "Lens160", "seal": "79303ac3b324c5f53b3278f28193e7f5fb75036757324464f808cf5ff31d59c8", "seed": 16116273, "success": false, "undefined_max": 0, "wins": []}

@@ -182,7 +182,7 @@ def boot(root,key,index,names):
             panel.append(ratio)
         tensors.append(torch.cat(panel))
     a=torch.stack(tensors,1)
-    inc=a.isfinite().all((1,2))
+    inc=a.isfinite().flatten(1).all(1)
     assert inc[0] and inc.sum()>1
     a=a[inc]
     macro=a.mean(1)
