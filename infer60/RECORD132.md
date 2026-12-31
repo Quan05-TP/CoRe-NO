@@ -9,3 +9,7 @@ The [scheduler](dispatch132.py) on the cluster has SHA-256 `b64fe7ef8c1c833b9fce
 ## Source selection
 
 At 15:56 UTC December 31 the H118 selector returned SHA-256 `731cdea77baec35382445f01d32deb46277ae55145c06ff30a5ca01cf2de20f9` for selected118a/weights.json. All 864 validation rows, file hashes for source inventory, paired rows, cache and frozen anchor were checked. The eight distinct training, validation, sampling, slot and seed tuples agree exactly with H117. No H118/H130 public forecasts existed when these hashes were compared. The [fixed protocol](PROTOCOL132.md) is unchanged.
+
+## Decision selection
+
+At 16:01 UTC December 31 the H130 fit and verification returned SHA-256 `93b965d3d2558ca5ea9d1708b101fde498b5f55bcb9fd7af63817f44c130719a` for adapt130a/weights.json. All 432 weights agree with the locked ledger. For each seed all 54 paths agree in parameter count (11,349), targets, scales, sampling probabilities, minibatch order, step size (.0027), batch size (192), updates (384) and exposed examples. The only gradient panels are the nine listed in the protocol. There were zero full or new public files at this verification. The H118 release follows [d22c89a](https://github.com/Quan05-TP/CoRe-NO/commit/d22c89aa48d89c6422f93cf13d63d72ba3b8d9bf).
