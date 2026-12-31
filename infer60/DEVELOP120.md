@@ -29,4 +29,4 @@ For each of four sides, withhold the four stations nearest its midpoint. Exclude
 
 The far ordering of movement versus stationarity is reversed between the two tasks. Changing only the direction of earlier motion has almost no effect. The reflection after fitting tests the signed current readout. On these development systems it has a larger effect than the historical direction. We exclude this direct propagation rule from the primary choices. All rows share the earlier [development limitations](DEVELOP107.md). The new public reserve does not enter any of them.
 
-[Summary hashes](probes120/manifest.json) and archive SHA-256 `undefined`.
+[Summary hashes](probes120/manifest.json) and archive SHA-256 `13f19f11c94320b8ee91fad37c1de3966bf6cec9e13cfe57203986a0a17d3c56`.
