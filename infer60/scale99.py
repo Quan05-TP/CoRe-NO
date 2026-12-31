@@ -20,6 +20,8 @@ D=torch.double
 
 
 class Warp:
+    fit_scale=True
+
     def spatial(self,j,rate,coords):
         k=self.k[j[:,None]]
         z=coords@k.transpose(-1,-2)
@@ -56,7 +58,7 @@ class Warp:
             J=(A@M).real
             T=J[...,:3]*coords[:,2:3]
             R=(J[...,3:]*coords[:,:2]).sum(-1,True)
-            J=torch.cat((T,R),-1)
+            J=torch.cat((T,R*float(self.fit_scale)),-1)
             J=J-J.mean(-2,True)
             U=J-P@solve(J)
             gram=m.transpose(U)@J

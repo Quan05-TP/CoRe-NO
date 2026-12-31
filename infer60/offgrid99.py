@@ -43,12 +43,12 @@ def draw(seed,law,gap,length,width):
     return y[:4060],y[4060:4135],y[-16:]-y[-32:-16],delay
 
 
-def infer(h,q,gap,dilated,anchors=w.ANCHORS):
+def infer(h,q,gap,dilated,anchors=w.ANCHORS,estimator=w.estimate):
     values=[]
     for pair in (False,True):
         for ell in anchors:
             if dilated:
-                z,v,L=w.estimate(h,q,gap,ell,pair)
+                z,v,L=estimator(h,q,gap,ell,pair)
             else:
                 z,v=(a.apply if pair else s.apply)(h,q,gap,ell)
                 L=h.new_full((len(h),),ell)
