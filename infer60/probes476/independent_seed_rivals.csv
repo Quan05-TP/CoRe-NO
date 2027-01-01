@@ -1,0 +1,9 @@
+study,budget,n,region,method,rival,wins,worst
+vessel,steps,200,whole,joint,gradient,3,0.0005199957189690879
+vessel,clock,200,whole,joint,gradient,3,0.00044777793696541834
+vessel,steps,116,whole,joint,gated,3,0.0004654062896177341
+vessel,clock,116,whole,joint,gradient,3,0.00029905149684865406
+snist,steps,150,whole,gap,wiener,0,-2.464354657804151
+snist,steps,150,deep,gap,wiener,0,-4.98964798199367
+snist,clock,150,whole,gap,wiener,0,-2.3496550856111327
+snist,clock,150,deep,gap,wiener,1,-4.118182361832822
