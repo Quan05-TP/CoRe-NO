@@ -18,7 +18,7 @@ def stage(root,home):
     ar.put(root/"source.json",dict(sha=sha,original=ar.stamp(src/"input.json"),pilot=list(d.P)))
 def fixed(pilot,raw):
     b=raw["basis"]
-    one=d.regions(pilot.device)
+    one=f.regions(pilot.device)
     weight=d.patches(pilot[:,0]).square().mean(-1)[:,0]
     w=weight+.05*weight.mean(1,keepdim=True)
     m=w[:,None,:]*one[None]
