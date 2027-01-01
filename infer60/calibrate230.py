@@ -5,7 +5,7 @@ the same ordered calibration pool and the same cluster-level score.
 """
 import torch,numpy as np,sys
 from pathlib import Path
-from . import simulate193 as s,simulate204 as v,dev224 as alt,bank228 as b
+from . import simulate193 as s,simulate204 as v,stabilize230 as alt,bank228 as b
 from . import predict201 as p,predict203 as c,predict209 as k,predict215 as w,predict223 as t,predict226 as m
 from .registry import ar,table,save
 from .report69 import archive
@@ -48,7 +48,7 @@ def bank(h,q,n):
     return x,errors
 
 
-def file(root,i,kind):return root/f"{kind}{i}.npz"
+def file(root,i,kind):return root/f"{kind}{i}.npz" if kind!="coarse"else root/f"upwind{i}.npz"
 
 
 @torch.no_grad()
@@ -58,6 +58,10 @@ def run(root,home,i):
         out=file(root,i,name)
         if out.with_suffix(".json").exists():continue
         tick=lambda:p.b.clock("cuda")
+        if name=="coarse":
+            check=alt.check(i)
+            print("check",check,flush=True)
+            ar.put(root/f"check{i}.json",check)
         t0=tick()
         h,q,y,n=inputs(i,name)
         t1=tick()
@@ -86,7 +90,8 @@ def seal(root,home):
             rows.append(item)
     table(root/"cost.csv",rows)
     print("pool",ar.stamp(root/"cost.csv"),"fail",sum(v["failed"]for v in rows))
-    archive(home,root,["cost.csv"],"pack230_")
+    table(root/"stability.csv",[ar.get(root/f"check{i}.json")for i in range(8)])
+    archive(home,root,["cost.csv","stability.csv"],"pack230_")
 
 
 def data(home,lock):
