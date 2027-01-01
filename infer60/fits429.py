@@ -13,7 +13,7 @@ STEPS=8600
 WALL=480.
 def jobs(slot):
     # Every worker sees all three seeds once per budget. The two budgets rotate nodes.
-    # Members of a pair switch positions at the next seed.
+    # The XOR schedule is a permutation of workers for each budget and seed.
     for j,seed in enumerate(SEEDS):
         for u in range(2):
             k=(u+(slot%2)+j)%2

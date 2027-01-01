@@ -19,6 +19,15 @@ class Model(Parent):
         self.risk=nn.Sequential(nn.Conv2d(96+32+8,64,1),Block(64),nn.Conv2d(64,2,1))
         self.risks=None
         self.geom=None
+    def forward(self,x,p,m):
+        # All eight estimators use the very same 10 x 10 decoder, including global.
+        a,c=encode(x,p,m)
+        h=self.pool(a,p,m)
+        glob=torch.cat((average(h,m),c),1)
+        f=self.spatial(h,p,m,glob).reshape(len(x),self.n,self.n,96)
+        g=self.global_head(glob)[:,None,None].expand(-1,self.n,self.n,-1)
+        z=self.volume(torch.cat((f,g),-1).permute(0,3,1,2))
+        return self.base(glob).float()[:,None,None,None]+z.float()
     def spatial(self,h,p,m,glob):
         b,s,d=h.shape
         if self.key=="global":
