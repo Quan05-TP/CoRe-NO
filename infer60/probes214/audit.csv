@@ -1,0 +1,17 @@
+grid,probe,residual,tolerance,passed
+0,eliminate,1.1102230246251565e-16,1e-11,1
+0,compensate,4.996003610813204e-16,1e-11,1
+0,delete_all_33,3.587796726378656e-12,1e-09,1
+64,kriging_weights,8.261616457616583e-08,2e-05,1
+64,contrast_variance,1.1656203717760465e-08,2e-05,1
+64,symbol_jacobian,9.55953283229979e-10,1e-07,1
+128,kriging_weights,3.665083898596322e-07,2e-05,1
+128,contrast_variance,1.2820987205319316e-08,2e-05,1
+128,symbol_jacobian,1.1510776007622306e-09,1e-07,1
+160,kriging_weights,5.197581284255293e-07,2e-05,1
+160,contrast_variance,1.0190608634947275e-08,2e-05,1
+160,symbol_jacobian,1.998609509886404e-09,1e-07,1
+128,replacement_kernel,0.0,1e-07,1
+128,replacement_linear,0.0,1e-07,1
+128,replacement_nonlinear,0.0,1e-07,1
+128,replacement_spectrum,0.0005784444722349846,1e-07,0
