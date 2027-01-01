@@ -125,7 +125,7 @@ def advance(u,theta,kind,nsteps,geom):
             # Use one clock per recording. Each trajectory stops independently.
             budget=torch.ones_like(c)
             speed=theta[:,1,None,None].clamp_min(1.e-6)
-            for it in range(120):
+            for it in range(252):
                 dt=torch.minimum(budget,.175/(speed*u.abs().amax((-2,-1),True).clamp_min(.001)))
                 v=fft(u)
                 a=deriv*fft(u.square())
