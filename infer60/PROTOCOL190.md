@@ -1,0 +1,9 @@
+# H189–190 · Apply the same inverse without seeing new scores
+
+[Reservation](RESERVE187.md) · [Geometry](GEOMETRY188.md) · [H185 candidate](predict185.py) · [Shared baselines](control189.py) · [Transfer](predict190.py)
+
+The 12 complete new tests have 200 recordings and two requests each. The 162 input comparisons with one another and the earlier H170 and H175 releases found no repeated initial fields, histories, current packets or combined inputs. These checks do not rule out all correlations. The first block of controls and the unchanged transfer predictions may be computed while testing the next engine. Keep these responses sealed until all planned predictive outputs on the twelve panels have a public digest. H186 is already open for diagnostics. None of its trajectories can be reused as independent evidence.
+
+Score Coupled185 without fitting to target labels. Evaluate all 86 previous outputs and the 341 initial columns from the earlier training campaign at the original source-time and update clocks. Full historical adaptation is retained. A linear algebra or assertion failure is isolated by halving the batch until a single failed trajectory can be logged and assigned zero response for both requests. System or hardware errors require investigation. Timeouts do not give permission to omit a recording. For the centered primary retain all trajectory pairs. Restore the shared level only for the corresponding secondary metric. Report failures and materially worse responses without trimming. Compare per spectrum, with medium the primary, and use whole-record, within-regime resampling and all training seeds as before. The new-source experiment is separate and will have its own geometry-aware prediction rules.
+
+Instrument SHA-256 `b040c979a4734eb45f8454829d747b08b0639a618c0210d58d9995a5eb1b7536`. Archive SHA-256 `009be1e0f83faebae3d078d8c2482576ba5492c184bed2c7a1e1b0f4a0ee10d8`.
