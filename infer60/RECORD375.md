@@ -1,0 +1,37 @@
+# H375 · A field decision under forcing ambiguity, before fitting public calibration observations
+
+[Dataset and outcome reservation](RESERVE370.md) · [Pinned receipts](probes370/files.csv) · [Stepper test](probes372/proof.csv) · [Interpolation test](probes374/check.csv)
+
+**Primary** is the posterior **field median** under a nominal-source atom and a continuous source alternative. Each target window has its own field metric and decision. The strongest same-prior control is the full posterior predictive **field mean**. This method is motivated by RMSE risk. A posterior over uncertain propagation and source parameters can be broad even when many field coordinates are tightly determined. A parameter point estimate does not in general solve the field prediction problem.
+
+## Input and physics
+
+Use all nontrivial observations at hours 1 through 72 in each of the 1,200 calibration trials. Time zero has the imposed noiseless 20 C value. Known recording noise is .25 or 1 K. No reference images, future temperatures, past fits, other trials, truth labels, truth grid or weather correction are estimator inputs. The public fields and published estimates remain separate until predictions are frozen. All methods share the same weather, prescribed load, interpolation, sensors and finite-volume bank. Estimate conductivity $k$ and boundary exchange $h$ continuously in the bounds of the public protocol. Write $b$ for ambient temperature shift and $a$ for the relative excess over the nominal winding power. The response has the exact affine form
+$$
+T_\eta^d(b,a)=20+F_\eta^d+b\,G_\eta^d+a\,H_\eta^d,\qquad \eta=(\log k,\log h).
+$$
+For each coefficient pair, backward Euler and separability in the two rectangular axes give independent decays in spectral coordinates. Within each hour, drives are weighted by powers of the decay. A discrete convolution accumulates hourly responses. The two end-face resistances add in series. Use bilinear interpolation between cell centers. The public winding profile is normalized to unit mean on each grid. Weather is interpolated linearly. The primary inverse uses **24 by 36 cells at 300 s**, distinct from the reference grid. Evaluate the companion 12 by 18 grid at 900 s, 32 by 48 at 150 s as a privileged discretization diagnostic, and 24 by 36 at 300 s using linear load interpolation instead of the known continuous formula. All four settings share a single fixed estimator design.
+
+Check the direct equation and energy residuals of the approximate implementation using fictitious parameter settings. In H372 the maximum difference from direct implicit integration was below $7\cdot10^{-12}$ K on the coarse grid. Validation on separate, unobserved coefficient pairs put the maximum discrepancy over the three response components below $5\cdot10^{-9}$ K. These checks refer to the solver and interpolant, not to the public reference fields. The authors' project repository was unavailable during development. The sub-hour interpolation is therefore an assumption.
+
+## Equal information and computational controls
+
+Use the same 18 by 18 Chebyshev grid, 324 forward solves per weather setting and numerical configuration. Generate sensor and field operators jointly. Every method has the same budget of response queries. Reuse a common set of calibration optimizations and posterior draws in each comparison. There is no extra simulation at decision time. A mean is cheaper to evaluate than a median. Report the additional decision operations and observed timings separately. This is equality of the physics and sample budget, not exact equality of wall time. Additional work that can change the conclusion must be reported.
+
+* Naive, ambient-only and free-source least squares use bounded continuous optimization. Include the authors' two published fits by their own archived scores, separately from new models. Compare the regularized free-source point estimator as well.
+* Use uniform priors in log conductivity and log exchange. Add weak zero-mean Gaussian penalties for $b$ and $a$ with scales 5 K and .20, truncated to [−10,10] and [−.5,.5]. The atom at $a=0$ has prior probability .5. These choices do not define a list of truth settings. All source-capable controls see the same bounds and nominal-source possibility. Also include the posterior using the free-source branch alone.
+* Draw a common importance sample for each of the two models from a mixture of multivariate normals about its regularized solution, covariance from the regularized local information, using scrambled Sobol points and no training on published temperatures. Account for proposal density, prior, support and likelihood in the weights. Use the two marginal likelihoods for the mixture. Include a model selection control. Record weight concentration for every fit. This is an approximation to a continuous posterior. It can miss separated modes.
+* For each of the three scored windows separately minimize estimated expected field RMSE by a fixed number of smoothed Weiszfeld updates in the shared response basis. Use normalized sensor noise in the likelihood. Compare with averaging those exact same predictions, the field median of the free-source branch and a single maximum-weight model. Keep all scores in original units.
+* Report identifiability conditional on candidate coverage. For fixed $\eta$, eliminate the ambient shift by residualizing the power response against the ambient response. A small residual implies that a large power change can be masked by a temperature shift. With all four unknowns, the local rank analysis must include derivatives with respect to both log coefficients. Evaluate whether posterior field spread tracks realized error. Never use held field values to tune a decision.
+
+## Risk and ambiguity
+
+For a fixed window let $Z$ be its vector of predicted temperatures and $d$ the number of entries. A decision minimizing $\mathbb E\|z-Z\|/\sqrt d$ is a geometric median. Minimizing the expected *squared* norm instead gives $\mathbb E Z$. For a discrete candidate law $w_i$ and positive smoothing $\epsilon$, a tangent majorizer of $\sqrt{\epsilon^2+\|z-Z_i\|^2/d}$ gives weights proportional to $w_i/\sqrt{\epsilon^2+\|z-Z_i\|^2/d}$. This is a descent step for the smoothed risk. It does not imply better realized accuracy, correct posterior coverage or superiority at squared risk. Test both the estimated gain and the actual gain.
+
+Suppose an admissible set of parameter differences obeys $\|J_s u\|\le e$ and $\|u\|\le r$, where the derivatives $J_s,J_t$ correspond to noise-normalized calibration data and physical target field. For $\lambda>0$,
+$$
+\|J_t u\| \le \|J_t (J_s^\top J_s+\lambda I)^{-1/2}\|_2\sqrt{e^2+\lambda r^2}.
+$$
+The inequality follows by inserting a positive square root and using the two constraints. It is exact for the fixed-coefficient affine response in $(b,a)$. For other parameters the linearized statement requires a bound on the neglected remainder to control the nonlinear error. For two indistinguishable admissible parameter settings, every single prediction has worst-case error at least half their target separation. Neither a small training residual nor a small posterior variance suffices without coverage.
+
+Freeze all trial-level predictions before evaluating the NPZ or the original score tables. Use [the paired scoring contract](RESERVE370.md). Primary selection is fixed even if a different estimator or a more expensive grid wins.
