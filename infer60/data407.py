@@ -45,12 +45,13 @@ def fetch(root,i):
         if i==0:
             for m in info:
                 f=m.filename
-                if 'prepro/train/'in f and f.endswith(".npy"):
+                if not f.startswith("dataset/"):continue
+                if 'prepro/train/'in f and f.endswith(".npy") and not Path(f).name.startswith("._"):
                     with z.open(m)as src:
                         version=np.lib.format.read_magic(src)
                         shape,order,dt=np.lib.format._read_array_header(src,version)
                         out[f]=[list(shape),order,str(dt),m.file_size]
-                if f.endswith(".json") and m.file_size<200000:
+                if f=="dataset/dataset_info.json" and m.file_size<200000:
                     obj=json.loads(z.read(f))
                     if isinstance(obj,dict):print(f,str(list(obj))[:500],flush=True)
         else:
