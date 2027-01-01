@@ -5,7 +5,7 @@ from .registry import ar,table,save
 from .report69 import archive
 from .mesh303 import tick
 from . import data413 as d,map414 as net
-ROOT="trial415a"
+ROOT="trial415b"
 @torch.no_grad()
 def evaluate(model,vals):
     rows=[]
@@ -31,7 +31,7 @@ def train(root,home,i):
     train=d.load(home,"train")
     val=d.batch(d.load(home,"val",1024))
     print("start",i,key,sum(p.numel()for p in model.parameters()),flush=True)
-    opt=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.005,fused=True)
+    opt=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.005,foreach=True)
     rng=torch.Generator(device="cuda").manual_seed(27724)
     t=tick();cost=0.;rows=[];steps=3000
     for j in range(1,steps+1):
