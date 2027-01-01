@@ -1,0 +1,5 @@
+panel,clock,count,error,zero,missing
+Pulse,fixed,1200,2.372103624370392e-16,0,0
+Remote,fixed,120,2.2415137992159546e-16,0,0
+Pulse,time,1200,2.372103624370392e-16,0,0
+Remote,time,120,2.2415137992159546e-16,0,0
