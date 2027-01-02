@@ -29,7 +29,7 @@ def predict(net,x,c,batch=16):
     return pred,risk,tick()-start
 
 def execute(root,slot,task,arm,seed,steps,seconds,width=64,depth=3,lr=.00058,batch=16,
-            coef=.005,risk=.0003):
+            coef=.005,risk=.0003,factory=Translation):
     assert bool(steps)^bool(seconds)
     torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32=False
@@ -53,7 +53,7 @@ def execute(root,slot,task,arm,seed,steps,seconds,width=64,depth=3,lr=.00058,bat
     ct,c1=candidates(home,task,'val')
     assert len(c)==len(x)==len(y) and len(ct)==len(xt)==len(yt)
     torch.manual_seed(seed)
-    net=Translation(arm,width,depth).cuda().to(memory_format=torch.channels_last)
+    net=factory(arm,width,depth).cuda().to(memory_format=torch.channels_last)
     g=torch.Generator(device=x.device).manual_seed(71*seed+1733)
     opt=torch.optim.AdamW(net.parameters(),lr=lr,weight_decay=.0005,betas=(.9,.98),foreach=True)
     t=tick()
