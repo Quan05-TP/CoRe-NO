@@ -13,6 +13,7 @@ from unroll515 import Pair,Inverse,Learned
 from structure514 import objectives
 from local517 import location
 from contrasts522 import Fusion,MODES
+from feedback528 import Feedback,KINDS
 CHANNELS.update(FIELDS)
 
 def metadata(d,kind,key,n):
@@ -42,9 +43,13 @@ def select(root,task,folder):
     return path
 
 def pack(path,kind,mode,scale=None):
-    if mode in MODES:
+    if mode in MODES or mode in KINDS:
         h=lookup(path,kind,list(FIELDS))
         v=metadata(path,kind,'aux',len(h))
+        if mode in KINDS:
+            m=metadata(path,kind,'measured',len(h))
+            if scale is None:scale=m.square().mean().sqrt().clamp_min(.00001)
+            return Pair(h,torch.cat((v,m),1)),h[:,2].float(),scale
         return Pair(h,v),h[:,2].float(),None
     keys=['uncal','auto']
     h=lookup(path,kind,keys)
@@ -60,7 +65,7 @@ def network(home,task,arm,width,depth,scale):
     elif arm=='learned':model=Learned()
     else:
         with torch.no_grad():op=fit(home,task,NF,.04,0)[0]
-        model=Inverse(op,arm,scale,width,depth)
+        model=(Feedback if arm in KINDS else Inverse)(op,arm,scale,width,depth)
     model=model.cuda()
     for mod in model.modules():
         if isinstance(mod,torch.nn.Conv2d):mod.to(memory_format=torch.channels_last)
@@ -78,7 +83,7 @@ def learn(model,x,y,seed,steps,seconds,batch,lr,uncertainty,coefficient):
         ids=torch.randint(len(y),(batch,),device=y.device,generator=g)
         opt.zero_grad(set_to_none=True)
         q,r=x[ids].float(),y[ids]
-        if isinstance(model,Fusion):obj,err,rr=model.loss(q,r,uncertainty,coefficient)
+        if isinstance(model,(Fusion,Feedback)):obj,err,rr=model.loss(q,r,uncertainty,coefficient)
         else:obj,err,rr=objectives(model(q),r,uncertainty)
         obj.backward()
         gn=torch.nn.utils.clip_grad_norm_(model.parameters(),.3)
@@ -126,6 +131,9 @@ def run(root,slot,arm,seed,steps,seconds,width=48,depth=2,lr=.00055,coefficient=
     net=network(here,task,arm,width,depth,scale)
     if isinstance(net,Inverse):
         residual=((x.v[:12]@net.op.P).reshape(-1,256,256)-x.x[:12,0].float()).norm()/x.x[:12,0].float().norm()
+        assert residual<.002,residual
+    if isinstance(net,Feedback):
+        residual=((x.v[:12,13:]@net.op.P).reshape(-1,256,256)-x.x[:12,12].float()).norm()/x.x[:12,12].float().norm()
         assert residual<.002,residual
     params=sum(p.numel()for p in net.parameters())
     init=tick()-st
