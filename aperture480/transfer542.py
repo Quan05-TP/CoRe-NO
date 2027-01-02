@@ -13,7 +13,7 @@ from feedback528 import Feedback,core_features
 from contrasts522 import components,image,cell
 from fit522 import fit,NF,run,pack,network
 
-STEER=('tangent','cross','protect','misalign','amplitude','timing','free-dual','pooled-protect',
+STEER=('tangent','cross','protect','misalign','amplitude','delay-only','free-dual','pooled-protect',
        'convex-pooled','convex-cross','convex-protect','convex-free')
 
 def normals(theta):
@@ -61,7 +61,7 @@ def residual(s,r,omega,mask,Q,mode):
             order=(torch.arange(32,device=Q.device)*11+5)%32
             Q=Q[order][:,order]
         dt=dt-Q@dt
-    if mode=='timing':dg=dg*0.
+    if mode=='delay-only':dg=dg*0.
     if mode=='amplitude':dt=dt*0.
     dg=dg-dg.mean(1,keepdim=True)
     # Relative corrections only. The tangent formula becomes unreliable

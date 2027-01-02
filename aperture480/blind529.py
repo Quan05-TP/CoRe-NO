@@ -14,7 +14,8 @@ from metrics526 import predicted_risk
 from challenge527 import CONDITIONS
 from contexts524 import get
 from bp525 import candidates
-from imaging525 import Translation
+from arcs543 import factory as image_factory
+from lag545 import read as pressure_input,factory as pressure_net
 from restoration import Image
 from contexts516 import Omni,ctx16,patch
 from sources import check
@@ -70,7 +71,7 @@ def process_raw(home,dst,rec,cfg,split):
     cache=select(home,task,bank)
     with np.load(cfg.with_suffix('.npz'),allow_pickle=False)as f:
         scale=None if 'scale' not in f.files else torch.from_numpy(f['scale']).cuda()
-    model=restore(network(home,task,arm,rec['width'],rec['depth'],scale),cfg.with_suffix('.pt'))
+    model=restore(pressure_net(home,task,arm,rec['width'],rec['depth'],scale),cfg.with_suffix('.pt'))
     times={}
     stamps={}
     for kind in kinds:
@@ -81,7 +82,7 @@ def process_raw(home,dst,rec,cfg,split):
             assert meta['split']==split and meta['kind']==kind
             if split=='test':assert 'wave' not in meta
             stamps[kind].append(sha(path))
-        x,cue,_=pack(cache,kind,arm,scale)
+        x,cue,_=pressure_input(cache,kind,arm,scale)
         assert len(x)==inp['n']
         start=tick()
         p=[]
@@ -121,7 +122,7 @@ def process_bp(home,dst,rec,cfg,split):
     else:
         z,inp['candidate_hash']=candidates(home,task,split)
         assert len(z)==len(x)
-        model=Translation(method,rec['width'],rec['depth'])
+        model=image_factory(method,rec['width'],rec['depth'])
     model=restore(model.cuda().to(memory_format=torch.channels_last),cfg.with_suffix('.pt'))
     step=6 if method=='omni16'else 16
     start=tick()

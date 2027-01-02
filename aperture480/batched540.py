@@ -17,6 +17,8 @@ from fit522 import MODES,KINDS,POLICIES,FIELDS,Pair,Feedback,Inverse,metadata,lo
 from metrics526 import predicted_risk
 from blind529 import fold_index,restore,load_verified,array,is_complete,launch
 from ledger529 import pieces
+from transfer542 import STEER,Steering,directions
+from lag545 import LAGS,Lag
 
 def shared_net(home,task,rec,cfg,op):
     arg=rec['arm']
@@ -26,9 +28,15 @@ def shared_net(home,task,rec,cfg,op):
     if arg in MODES or arg in POLICIES:
         assert scale is None
         model=network(home,task,arg,width,depth,None)
+    elif arg=='learned':
+        assert scale.shape==(1,NF*64) and torch.isfinite(scale).all() and scale.min()>0
+        model=network(home,task,arg,width,depth,None)
+        model.register_buffer('normfactor',scale,persistent=False)
     else:
         assert op is not None and scale is not None and scale.numel()==1 and scale.item()>0.
-        model=(Feedback if arg in KINDS else Inverse)(op,arg,scale,width,depth).cuda()
+        if arg in LAGS:model=Lag(op,arg,scale,width,depth).cuda()
+        elif arg in STEER:model=Steering(op,arg,scale,directions(home,task),width,depth).cuda()
+        else:model=(Feedback if arg in KINDS else Inverse)(op,arg,scale,width,depth).cuda()
         for mod in model.modules():
             if isinstance(mod,torch.nn.Conv2d):mod.to(memory_format=torch.channels_last)
     return restore(model,cfg.with_suffix('.pt'))
@@ -47,9 +55,10 @@ def inputs(cache,kind,split,n):
     assert h.shape==(n,20,256,256)and v.shape==(n,13)and m.shape==(n,64*NF)
     return h,v,m,stamps
 
-def bind(h,v,m,arm):
-    if arm in KINDS:return Pair(h,torch.cat((v,m),1))
+def bind(h,v,m,arm,model=None):
+    if arm in KINDS+STEER+LAGS:return Pair(h,torch.cat((v,m),1))
     if arm in MODES or arm in POLICIES:return Pair(h,v)
+    if arm=='learned':return (m/model.normfactor).clamp(-15.,15.)
     assert arm in ('lpd','plpd','modl','primal','corrected')
     return Pair(h[:,12:16],m)
 
@@ -84,7 +93,7 @@ def run_pressure(folder,specs,task,split):
     info=fold_index(home,task,split,'signal')
     kinds=CONDITIONS if split=='test' else REGIMES
     cache=select(home,task,'blind527' if split=='test' else 'candidate521')
-    required=any(r['arm'] not in MODES+POLICIES for _,r,_,_ in queue)
+    required=any(r['arm'] not in MODES+POLICIES+('learned',) for _,r,_,_ in queue)
     op=fit(home,task,NF,.04,0)[0] if required else None
     models=[shared_net(home,task,r,cfg,op)for _,r,cfg,_ in queue]
     stamps={}
@@ -100,7 +109,7 @@ def run_pressure(folder,specs,task,split):
         for s in range(len(queue)):
             j=(s+kinds.index(kind))%len(queue)
             spec,rec,cfg,dst=queue[j]
-            x=bind(h,v,m,rec['arm'])
+            x=bind(h,v,m,rec['arm'],models[j])
             pred,risk,times[j][kind]=predict(models[j],x)
             for arr,name in ((pred,kind+'_pred'),(risk,kind+'_risk')):
                 hashes[j][name+'.npy']=array(dst/name,arr)

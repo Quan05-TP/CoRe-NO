@@ -7,14 +7,16 @@ from profiles512 import REGIMES
 from effects import publish
 from stage import sha
 
-def grouping(home):
+def grouping(home,arc=False):
     rows=[]
-    for folder in ('bpgroup1','bpgroup2'):
+    folders=('arc1','arc2','arc3') if arc else ('bpgroup1','bpgroup2')
+    seed,steps=(380021,18500) if arc else (358147,21000)
+    for folder in folders:
         for p in sorted((home/folder).glob('*.json')):
             r=json.loads(p.read_bytes())
             task,arm=r['task'],r['arm']
             assert r['weights']==sha(p.with_suffix('.pt')) and r['outputs']==sha(p.with_suffix('.npz'))
-            assert r['seed']==358147 and r['steps']==21000 and r['batch']==16
+            assert r['seed']==seed and r['steps']==steps and r['batch']==16
             assert r['width']==64 and r['depth']==3 and r['coef']==.005
             cache=home/'cache'/task
             c=home/'linear524'/task
@@ -41,8 +43,9 @@ def grouping(home):
             entry.update(rmse=float(err),mae=float(mae))
             print('trial',task,arm,round(float(err),7),round(float(mae),7),round(r['train'],2),flush=True)
             rows.append(entry)
-    assert len(rows)==16 and len({(a['task'],a['arm'])for a in rows})==16
-    publish(home/'bpgroup2'/'all.csv',rows)
+    assert len(rows)==len({(a['task'],a['arm'])for a in rows})==8*len(folders)
+    assert all({a['task']for a in rows if a['arm']==r['arm']}=={'sv','sm','rs','rm'}for r in rows)
+    publish(home/folders[-1]/'all.csv',rows)
 
 def waves(home):
     rows=[]
@@ -80,6 +83,8 @@ def clocks(home):
 def main(home,name):
     if name=='waves':waves(home)
     elif name=='group':grouping(home)
+    elif name=='arc':grouping(home,True)
+    elif name=='steer':pressure(home,['steer1','steer2'],'steer2/all.csv',16,698453)
     elif name=='feed':pressure(home,['feed1','feed2'],'feed2/all.csv',16,494217)
     elif name=='wide':pressure(home,['widefit531'],'widefit531/all.csv',8,519703)
     elif name=='decisions':pressure(home,['dec1','dec2','benefit1','benefit2'],'dec2/all.csv',32,241789)
