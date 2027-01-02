@@ -147,7 +147,7 @@ def grid_search(home,folder,slot):
             assert err<.001,err
             op=Resolver(A,P,bias,w)
             v=op.data(Y[2048:])
-            report=eval_set(op,z[2048:],iters=(1,4,12,32))
+            report=eval_set(op,z[2048:],v,iters=(1,4,12,32))
             best=min(report,key=lambda z:z[-1])
             print('inverse',task,n,mode,rho,'min',best,round(tick()-t0,2),flush=True)
             for l1,j,q in report:rows.append(dict(n=n,mode=mode,rho=rho,l1=l1,step=j,error=q))
