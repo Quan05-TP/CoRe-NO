@@ -6,10 +6,10 @@ PIN = dict(omni=("olivierstam4/PA_OmniNet","2850c8554a794f7c00441285ea1bf2016246
 OMNI=["models/nn/"+f+".py" for f in ("layers","unet_backbone","vmap")]+["models/pairwise_conv_avg_model.py"]
 STEPS={"scd_ss32,vc":65000,"scd_ss32,ms":60000,"swfd_ss32,sc":55000,"swfd_ss32,ms":70000}
 
-def get(url):
+def get(url, raw=False):
     for i in range(5):
         try:
-            r=requests.get(url,timeout=(12,80))
+            r=requests.get(url,headers={'Accept':'application/vnd.github.raw+json'} if raw else {},timeout=(9,80))
             r.raise_for_status()
             return r.content
         except requests.RequestException:
@@ -29,7 +29,7 @@ def pull(out,k):
     def one(f):
         target=out/k/f
         target.parent.mkdir(exist_ok=True,parents=True)
-        data=target.read_bytes() if target.exists() else get(f"https://raw.githubusercontent.com/{repo}/{ref}/{f}")
+        data=target.read_bytes() if target.exists() else get(f"https://api.github.com/repos/{repo}/git/blobs/{meta[f]['sha']}",True)
         blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
         if len(data)!=meta[f]["size"] or blob!=meta[f]["sha"] or data.startswith(b"version https://git-lfs"):
             raise ValueError(f)

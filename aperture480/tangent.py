@@ -25,11 +25,12 @@ def tangent(s):
     return (torch.stack((phase,f),1).unsqueeze(2)*mask[None,None,:,:,None,None]).reshape(len(s),8,-1)
 
 @torch.no_grad()
-def prepare(home,full,B,mode):
+def prepare(home,full,B,mode,measured=None):
     cfg=bank441.config(home)["pick"]
     joint=r.Joint(home,cfg["kind"],cfg["mode"],make_gram=False)
-    waves=torch.cat((geo434.load(home)[1],geo434.load(home,"val")[1]))
+    waves=measured if measured is not None else torch.cat((geo434.load(home)[1],geo434.load(home,"val")[1]))
     if full:
+        assert measured is None
         waves=torch.cat((waves,visible445.load(home/visible445.ROOT)))
     pieces=[]
     for batch in waves.split(32):
@@ -91,12 +92,17 @@ class Operator(q.Decode):
             v=o/scale
         self.step=1./(1.1*scale)
         self.G*=self.step
-    def attach(self,E,F,c):
+    def attach(self,E,F,c,standard=None):
         self.E,self.F,self.c=E,F,c
         s=torch.cat([contrast(t) for t in E.split(24)])
         value=torch.log(s+1.e-7)
-        a=value[:2520].mean(dim=(0,2),keepdim=True)
-        b=value[:2520].std(dim=(0,2),keepdim=True).clamp_min(.01)
+        if standard is None:
+            assert len(value)>=2520
+            a=value[:2520].mean(dim=(0,2),keepdim=True)
+            b=value[:2520].std(dim=(0,2),keepdim=True).clamp_min(.01)
+        else:
+            a,b=standard
+        self.standard=(a,b)
         self.dynamic=((value-a)/b).clamp(-4.,4.)
         if self.key=='shuffled':
             # Shift each record itself. Never pair a validation example with a training example.
