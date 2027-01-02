@@ -21,6 +21,9 @@ def frame(n,device):
     return Q
 
 def subspace(mode,device):
+    if isinstance(mode,tuple):
+        assert len(mode)==2 and all(v.ndim==2 and v.size(1)==32 and v.device==device for v in mode)
+        return mode
     z=frame(32,device)
     if mode=='free':return z,z[1:]
     if mode=='slow':return z[:12],z[1:12]
