@@ -100,7 +100,7 @@ def learn(model,x,y,seed,steps,seconds,batch,lr,uncertainty,coefficient):
     return dict(steps=j,train=dt,lr=lr,batch=batch,uncertainty=uncertainty,coefficient=coefficient)
 
 def run(root,slot,arm,seed,steps,seconds,width=48,depth=2,lr=.00055,coefficient=.12,
-        batch=16,uncertainty=.018,folder='candidate521'):
+        batch=16,uncertainty=.018,folder='candidate521',loader=pack,factory=network):
     setting()
     task='sv' if slot<4 else 'sm'
     here=root.parent
@@ -123,12 +123,12 @@ def run(root,slot,arm,seed,steps,seconds,width=48,depth=2,lr=.00055,coefficient=
     print('loading',label,flush=True)
     torch.cuda.reset_peak_memory_stats()
     st=tick()
-    x,cue,scale=pack(path,'expanded',arm)
+    x,cue,scale=loader(path,'expanded',arm)
     del cue
     y=targets(here,task,'train')
     assert len(x)==len(y)==14000
     torch.manual_seed(seed)
-    net=network(here,task,arm,width,depth,scale)
+    net=factory(here,task,arm,width,depth,scale)
     if isinstance(net,Inverse):
         residual=((x.v[:12]@net.op.P).reshape(-1,256,256)-x.x[:12,0].float()).norm()/x.x[:12,0].float().norm()
         assert residual<.002,residual
@@ -150,7 +150,7 @@ def run(root,slot,arm,seed,steps,seconds,width=48,depth=2,lr=.00055,coefficient=
     stats={}
     if scale is not None:matrix['scale']=scale.cpu().numpy()
     for kind in REGIMES:
-        q,cue,_=pack(path,kind,arm,scale)
+        q,cue,_=loader(path,kind,arm,scale)
         metrics,dt=evaluate(net,q,y,cue)
         row={k:float(v.astype(float).mean())for k,v in metrics.items()}
         row['inference']=dt
