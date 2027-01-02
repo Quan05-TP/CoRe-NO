@@ -11,6 +11,7 @@ import torch
 import numpy as np
 from banks513 import NF,setting,SIZES,REGIMES,Profile,training_source
 from profiles512 import sample,SALT,disparity
+from challenge527 import perturb,CONDITIONS
 from profile_calibration import spectra
 from calcheck import fit
 from route518 import shape_features,weight,pack,clean_error
@@ -116,7 +117,9 @@ def write_shard(dst,src,split,j,kind,system,profile,op):
     ids=torch.arange(j,len(src),4,device=src.device)
     assert len(ids)==SIZES[split]//4
     assert (split=='train')==(kind=='expanded')
-    data=expand(src)[ids] if kind=='expanded' else sample(src[ids],ids,kind,SALT[split])
+    if split=='test':
+        data=perturb(src[ids],ids,kind,SALT[split])
+    else:data=expand(src)[ids] if kind=='expanded' else sample(src[ids],ids,kind,SALT[split])
     arrays={}
     for k,c in FIELDS.items():
         arrays[k]=np.lib.format.open_memmap(dst/(k+'.partial'),mode='w+',dtype='float16',
@@ -190,6 +193,8 @@ def execute(root,slot,test=False):
         setup=tick()-t
         print('trained',slot,stage,setup,flush=True)
         todo=('expanded',)if stage=='train'else REGIMES
+        if stage=='test':
+            todo=CONDITIONS
         for k in todo:
             d=local/k/str(j)
             rec=write_shard(d,x,stage,j,k,system,prof,op)
