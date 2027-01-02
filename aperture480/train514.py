@@ -23,6 +23,11 @@ def lookup(folder,kind,keys,wait=5400):
     out=None
     for j in range(4):
         d=folder/kind/str(j)
+        if not folder.is_absolute():
+            from local517 import location
+            local=location(folder.parent.parent)/folder.parent.name/folder.name/kind/str(j)
+            if (local/'done.json').is_file() and (local/'done.json').read_bytes()==(d/'done.json').read_bytes():
+                d=local
         p=d/'done.json'
         while not p.exists():
             if time.monotonic()>deadline:raise TimeoutError(str(p))
