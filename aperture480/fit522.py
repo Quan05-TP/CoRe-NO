@@ -14,6 +14,7 @@ from structure514 import objectives
 from local517 import location
 from contrasts522 import Fusion,MODES
 from feedback528 import Feedback,KINDS
+from decisions535 import POLICIES,Decision
 CHANNELS.update(FIELDS)
 
 def metadata(d,kind,key,n):
@@ -43,7 +44,7 @@ def select(root,task,folder):
     return path
 
 def pack(path,kind,mode,scale=None):
-    if mode in MODES or mode in KINDS:
+    if mode in MODES or mode in KINDS or mode in POLICIES:
         h=lookup(path,kind,list(FIELDS))
         v=metadata(path,kind,'aux',len(h))
         if mode in KINDS:
@@ -62,6 +63,7 @@ def pack(path,kind,mode,scale=None):
 
 def network(home,task,arm,width,depth,scale):
     if arm in MODES:model=Fusion(arm,width,depth)
+    elif arm in POLICIES:model=Decision(arm,width,depth)
     elif arm=='learned':model=Learned()
     else:
         with torch.no_grad():op=fit(home,task,NF,.04,0)[0]
