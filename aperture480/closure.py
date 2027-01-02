@@ -46,7 +46,7 @@ class Precision:
     def energy(self,Y):
         a=self.corr(Y)
         return (a*(a@self.Q)).sum(1)
-    def one(self,Y,dt,dg,mode='free',pen=(1.,10.),jac='exact'):
+    def one(self,Y,dt,dg,mode='free',pen=(1.,10.),jac='exact',geometry=False):
         # dt and dg are estimates of the forward perturbation. Differentiating
         # the inverse gain and phase gives opposite signs to forward nuisance.
         T,G=subspace(mode,Y.device)
@@ -80,6 +80,11 @@ class Precision:
         prec=x.new_tensor([pen[0],pen[1]/.08**2]).repeat(32)
         L=basis.T@(H@basis)+basis.T@(prec[:,None]*basis)
         L=.5*(L+L.transpose(1,2))
+        if geometry:
+            # Local GN curvature incl. prior, before any solver damping.
+            # Return a reduced basis in the original time/gain units.
+            assert jac=='gn'
+            return L,basis
         b=(g.flatten(1)+x*prec)@basis
         L.diagonal(dim1=1,dim2=2).add_(.004*L.diagonal(dim1=1,dim2=2).abs()+.002)
         if jac=='exact':
