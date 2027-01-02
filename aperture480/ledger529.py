@@ -68,10 +68,10 @@ def inspect(root,spec,rehash=True):
     assert n==rec['inputs']['n']==(5000 if task[0]=='s'else 14010)
     if track=='pressure':
         assert task in ('sv','sm')
+        from use552 import stamps
         expected=[k+'_'+s for k in CONDITIONS for s in ('pred','risk')]
         for kind in CONDITIONS:
-            f=home/'blind527'/task/kind
-            assert rec['transforms'][kind]==[sha(f/str(j)/'done.json')for j in range(4)]
+            assert rec['transforms'][kind]==stamps(home,task,r['bank'],kind,'test')
     else:
         expected=['bp_pred'] if 'method'in r else ['bp_pred','bp_risk']
     assert sorted(rec['predictions'])==sorted(k+'.npy'for k in expected)

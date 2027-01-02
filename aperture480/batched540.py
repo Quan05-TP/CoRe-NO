@@ -19,6 +19,7 @@ from blind529 import fold_index,restore,load_verified,array,is_complete,launch
 from ledger529 import pieces
 from transfer542 import STEER,Steering,directions
 from lag545 import LAGS,Lag
+from use552 import COMMON,VIEWS,added,stamps as calibration_stamps
 
 def shared_net(home,task,rec,cfg,op):
     arg=rec['arm']
@@ -85,7 +86,7 @@ def run_pressure(folder,specs,task,split):
         assert spec['track']=='pressure' and spec['token'].startswith(task+'_')
         assert spec['folder'].isidentifier()
         rec,cfg=load_verified(home/spec['folder'],spec['token'])
-        assert rec['bank']=='candidate521' and rec['weights']==spec['weights'] and rec['task']==task
+        assert rec['bank'] in (COMMON,*VIEWS) and rec['weights']==spec['weights'] and rec['task']==task
         dst=folder/spec['track']/spec['folder']/spec['token']
         dst.mkdir(parents=True,exist_ok=True)
         if not is_complete(dst,spec,split):queue.append((spec,rec,cfg,dst))
@@ -96,31 +97,41 @@ def run_pressure(folder,specs,task,split):
     required=any(r['arm'] not in MODES+POLICIES+('learned',) for _,r,_,_ in queue)
     op=fit(home,task,NF,.04,0)[0] if required else None
     models=[shared_net(home,task,r,cfg,op)for _,r,cfg,_ in queue]
-    stamps={}
+    stamps={view:{} for view in (COMMON,*VIEWS)if any(r['bank']==view for _,r,_,_ in queue)}
     times=[{} for _ in queue]
     hashes=[{} for _ in queue]
     loading={}
     init=tick()-start
     for kind in kinds:
         t=tick()
-        h,v,m,stamps[kind]=inputs(cache,kind,split,info['n'])
+        h,v,m,reference=inputs(cache,kind,split,info['n'])
         loading[kind]=tick()-t
         # Rotate the order deterministically to spread cold starts.
-        for s in range(len(queue)):
-            j=(s+kinds.index(kind))%len(queue)
-            spec,rec,cfg,dst=queue[j]
-            x=bind(h,v,m,rec['arm'],models[j])
-            pred,risk,times[j][kind]=predict(models[j],x)
-            for arr,name in ((pred,kind+'_pred'),(risk,kind+'_risk')):
-                hashes[j][name+'.npy']=array(dst/name,arr)
-            print('inference',spec['folder'],cfg.stem,kind,round(times[j][kind],3),flush=True)
-            del x,pred,risk,arr
+        for view in stamps:
+            stamps[view][kind]=calibration_stamps(home,task,view,kind,split)
+            assert stamps[view][kind][:4]==reference
+            if view!=COMMON:
+                t=tick()
+                a,m=added(home,task,kind,split,view,info['n'])
+                h[:,12:16].copy_(a)
+                del a
+                loading[view+'_'+kind]=tick()-t
+            for s in range(len(queue)):
+                j=(s+kinds.index(kind))%len(queue)
+                spec,rec,cfg,dst=queue[j]
+                if rec['bank']!=view:continue
+                x=bind(h,v,m,rec['arm'],models[j])
+                pred,risk,times[j][kind]=predict(models[j],x)
+                for arr,name in ((pred,kind+'_pred'),(risk,kind+'_risk')):
+                    hashes[j][name+'.npy']=array(dst/name,arr)
+                print('inference',spec['folder'],cfg.stem,kind,round(times[j][kind],3),flush=True)
+                del x,pred,risk,arr
         del h,v,m
     elapsed=tick()-start
     for i,(spec,rec,cfg,dst)in enumerate(queue):
         assert len(hashes[i])==2*len(kinds)
         put(dst/'done.json',dict(inputs=info,spec=spec,split=split,training_record=sha(cfg),
-            predictions=hashes[i],transforms=stamps,inference=times[i],
+            predictions=hashes[i],transforms=stamps[rec['bank']],inference=times[i],
             shared_time=dict(setup=init,read=loading,models=len(queue),wall=elapsed)))
         print('sealed',spec['folder'],cfg.stem,len(kinds),flush=True)
 

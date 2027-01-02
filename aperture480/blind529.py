@@ -62,12 +62,13 @@ def fold_index(home,task,split,field):
 
 @torch.no_grad()
 def process_raw(home,dst,rec,cfg,split):
+    from use552 import COMMON,added,stamps as provenance,replace
     task=rec['task']
     arm=rec['arm']
     assert task in ('sv','sm')
     inp=fold_index(home,task,split,'signal')
     kinds=REGIMES if split=='val'else CONDITIONS
-    bank=rec['bank'] if split=='val'else 'blind527'
+    bank=COMMON if split=='val'else 'blind527'
     cache=select(home,task,bank)
     with np.load(cfg.with_suffix('.npz'),allow_pickle=False)as f:
         scale=None if 'scale' not in f.files else torch.from_numpy(f['scale']).cuda()
@@ -83,6 +84,11 @@ def process_raw(home,dst,rec,cfg,split):
             if split=='test':assert 'wave' not in meta
             stamps[kind].append(sha(path))
         x,cue,_=pressure_input(cache,kind,arm,scale)
+        if rec['bank']!=COMMON:
+            alt,m=added(home,task,kind,split,rec['bank'],inp['n'])
+            x=replace(x.x,torch.cat((x.v[:,:13],m),1),alt)
+            stamps[kind]=provenance(home,task,rec['bank'],kind,split)
+            del m,alt
         assert len(x)==inp['n']
         start=tick()
         p=[]
