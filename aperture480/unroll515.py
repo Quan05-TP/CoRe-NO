@@ -82,7 +82,9 @@ class Pair:
     def __init__(self,x,v):
         self.x=x
         self.v=v
-        assert len(x)==len(v)
+        assert len(x)==len(v) and x.device==v.device
+        self.device=x.device
+    def __len__(self):return len(self.x)
     def __getitem__(self,idx):return Pair(self.x[idx],self.v[idx])
     def float(self):return self.x.float(),self.v.float()
     def split(self,n):

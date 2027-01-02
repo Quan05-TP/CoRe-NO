@@ -14,6 +14,15 @@ def check():
     hist=torch.rand(2,4,256,256)
     x=Pair(hist,v)
     args=x[torch.arange(2)].float()
+    assert x.device==targets.device and len(x)==len(targets)
+    import train514
+    import time
+    train514.tick=time.perf_counter
+    from train514 import learn,evaluate
+    demo=Inverse(op,'lpd',1.,8,2)
+    r=learn(demo,x,targets,32719,steps=2,batch=2)
+    metrics,_=evaluate(demo,x,targets,hist[:,2],batch=2)
+    assert r['steps']==2 and len(metrics['relative'])==2
     for arm in ('lpd','corrected','plpd','modl','primal','learned'):
         net=Learned(8)if arm=='learned' else Inverse(op,arm,1.,8,3)
         y=net(torch.randn(2,8*64) if arm=='learned' else args)
