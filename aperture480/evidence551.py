@@ -1,8 +1,8 @@
 """Estimate supported correction mechanisms from training observations only.
 
 Retain the original histories as common controls. Override the automatic
-proposal and its trajectory only. A separate, inference-only measurement
-selects the response on each row. Validation and withheld test references
+proposal and its trajectory only. A separate covariance scores competing
+corrections of the same observation. Validation and withheld test references
 are never opened by this module.
 """
 from pathlib import Path
@@ -24,13 +24,19 @@ from ambiguity513 import history
 from reliability import transform
 from distortion520 import Causal
 from spectral import tick
-from ledger529 import stable
 
 BANK='responses551'
 HELD='withheld551'
 LEVELS=('coarse','orbit','detached')
 VIEWS={'low551':'coarse','precise551':'orbit','fixed551':'detached'}
 PRIMARY='precise551'
+UNION='pooled553'
+UHELD='withheld553'
+UVIEW='union553'
+def source_for(view,blind):
+    if view==UVIEW:return UHELD if blind else UNION
+    assert view in VIEWS
+    return HELD if blind else BANK
 
 def filtered(y,net):
     z,detected,gain=net.correction(y,mode='all')
@@ -181,9 +187,9 @@ def shard(dst,task,stage,kind,context,model,net,op,src,aug,j,levels):
     return state
 
 @torch.no_grad()
-def execute(root,slot,blind=False,levels=LEVELS):
+def execute(root,slot,blind=False,levels=LEVELS,unified=False):
     setting()
-    assert root.name==(HELD if blind else BANK)
+    assert root.name==source_for(UVIEW if unified else PRIMARY,blind)
     assert set(levels)<=set(LEVELS)and 'orbit'in levels
     home=root.parent
     task='sv' if slot<4 else 'sm'
@@ -203,14 +209,17 @@ def execute(root,slot,blind=False,levels=LEVELS):
         assert len(x)==SIZES[split]
         fold=j if split=='train'else 4
         ids=torch.arange(len(train),device=train.device)%4!=fold
-        model=Orbit(train[ids],aug[ids],160)
+        if unified:
+            from pooled553 import Pooled
+            model=Pooled(train[ids],aug[ids],160)
+        else:model=Orbit(train[ids],aug[ids],160)
         net,h=frozen(home,task,fold)
         context=dict(fold=fold,donors=int(ids.sum()),df=model.df,geometry=fingerprint(model),filter=h)
         print('learned',task,context['df'],context['donors'],flush=True)
         if blind:
             # Require the same fitted projector ranks and controller as the
             # validation run. Floating eigenvectors need not be bit identical.
-            state=json.loads((home/BANK/task/'clean'/str(j)/'done.json').read_bytes())
+            state=json.loads((home/(UNION if unified else BANK)/task/'clean'/str(j)/'done.json').read_bytes())
             assert all(state['context'][k]==context[k]for k in ('df','fold','filter','donors'))
         setup=tick()-t0
         kinds=('expanded',) if split=='train'else (REGIMES if split=='val'else CONDITIONS)
@@ -226,11 +235,12 @@ def execute(root,slot,blind=False,levels=LEVELS):
         put(stamp,dict(task=task,slot=slot,levels=list(levels),operator=base,rows=rows,
                       seconds=tick()-start,peak=torch.cuda.max_memory_allocated()))
     if not blind:
-        for view in VIEWS:
-            if VIEWS[view]not in levels:continue
+        views={UVIEW:'orbit'}if unified else VIEWS
+        for view in views:
+            if views[view]not in levels:continue
             viewroot=home/view
             viewroot.mkdir(exist_ok=True)
-            put(viewroot/stamp.name,dict(source=sha(stamp),version=BANK,view=view,task=task,slot=slot))
+            put(viewroot/stamp.name,dict(source=sha(stamp),version=root.name,view=view,task=task,slot=slot))
     print('done',task,slot,round(tick()-start,3),flush=True)
 
 if __name__=='__main__':

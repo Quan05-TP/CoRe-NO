@@ -61,7 +61,10 @@ def validate(model,name,x,y,xv,yv,seed,batch):
     rmse=(pred-yv).square().mean((1,2)).sqrt()
     return pred,rmse,elapsed
 
-def run(root,task,name,slot,seed,seconds=0,steps=0,batch=16,early=False,lr=None,recipe='mse',wait=18000):
+def run(root,task,name,slot,seed,seconds=0,steps=0,batch=16,early=False,lr=None,recipe='mse',wait=18000,
+        charge_setup=False):
+    request=seconds
+    if charge_setup:assert seconds>0 and not steps
     assert bool(seconds)^bool(steps)
     torch.set_num_threads(1)
     torch.backends.cudnn.allow_tf32=True
@@ -78,6 +81,7 @@ def run(root,task,name,slot,seed,seconds=0,steps=0,batch=16,early=False,lr=None,
         r=json.loads(info.read_bytes())
         assert sha(dst)==r['weights'] and sha(predfile)==r['outputs']
         assert r['seconds']==seconds and r['limit']==steps and r['batch']==batch
+        assert r.get('charge_setup',False)==charge_setup
         return
     t0=tick()
     print('loading',label,time.time(),flush=True)
@@ -95,6 +99,9 @@ def run(root,task,name,slot,seed,seconds=0,steps=0,batch=16,early=False,lr=None,
     j=0
     elapsed=0.
     print('start',label,tuple(x.shape),nparam,t-t0,flush=True)
+    if charge_setup:
+        seconds=request-(t-t0)
+        assert seconds>5,(request,t-t0)
     while True:
         j+=1
         ids=torch.randint(len(x),(batch,),generator=rng,device=x.device)
@@ -123,7 +130,8 @@ def run(root,task,name,slot,seed,seconds=0,steps=0,batch=16,early=False,lr=None,
     pred,rmse,secs=validate(model,name,x,y,xv,yv,seed,batch)
     weights=store(dst,model)
     with predfile.open('xb') as f:np.savez(f,pred=pred.cpu().numpy(),rmse=rmse.cpu().numpy())
-    rec=dict(seed=seed,task=task,method=name,recipe=recipe,early=early,slot=slot,seconds=seconds,limit=steps,
+    rec=dict(seed=seed,task=task,method=name,recipe=recipe,early=early,slot=slot,seconds=request,limit=steps,
+        charge_setup=charge_setup,fit_limit=seconds,
         batch=batch,source=source,lr=base,train=elapsed,setup_including_wait=t-t0,inference=secs,
         steps=j,peak=torch.cuda.max_memory_allocated(),parameters=nparam,rmse=float(rmse.mean()),
         weights=weights,outputs=sha(predfile))

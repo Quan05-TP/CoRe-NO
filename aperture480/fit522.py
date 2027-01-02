@@ -64,7 +64,7 @@ def pack(path,kind,mode,scale=None):
 def network(home,task,arm,width,depth,scale):
     if arm in MODES:model=Fusion(arm,width,depth)
     elif arm in POLICIES:model=Decision(arm,width,depth)
-    elif arm=='learned':model=Learned()
+    elif arm in ('learned','rawnet'):model=Learned()
     else:
         with torch.no_grad():op=fit(home,task,NF,.04,0)[0]
         model=(Feedback if arm in KINDS else Inverse)(op,arm,scale,width,depth)
@@ -102,7 +102,9 @@ def learn(model,x,y,seed,steps,seconds,batch,lr,uncertainty,coefficient):
     return dict(steps=j,train=dt,lr=lr,batch=batch,uncertainty=uncertainty,coefficient=coefficient)
 
 def run(root,slot,arm,seed,steps,seconds,width=48,depth=2,lr=.00055,coefficient=.12,
-        batch=16,uncertainty=.018,folder='candidate521',loader=pack,factory=network):
+        batch=16,uncertainty=.018,folder='candidate521',loader=pack,factory=network,charge_setup=False):
+    request=seconds
+    if charge_setup:assert seconds>0 and not steps
     setting()
     task='sv' if slot<4 else 'sm'
     here=root.parent
@@ -113,6 +115,7 @@ def run(root,slot,arm,seed,steps,seconds,width=48,depth=2,lr=.00055,coefficient=
     if cfg.exists():
         rec=json.loads(cfg.read_bytes())
         assert rec['weights']==sha(weights)and rec['outputs']==sha(data)
+        assert rec.get('charge_setup',False)==charge_setup
         assert (rec['seconds'],rec['limit'],rec['width'],rec['depth'],rec['batch'],rec['lr'],
                 rec['uncertainty'],rec['coefficient'],rec['bank'])==(
                  seconds,steps,width,depth,batch,lr,uncertainty,coefficient,folder)
@@ -140,9 +143,13 @@ def run(root,slot,arm,seed,steps,seconds,width=48,depth=2,lr=.00055,coefficient=
     params=sum(p.numel()for p in net.parameters())
     init=tick()-st
     print('ready',label,params,round(init,2),flush=True)
+    if charge_setup:
+        seconds=request-init
+        assert seconds>5,(request,init)
     meta=learn(net,x,y,seed,steps,seconds,batch,lr,uncertainty,coefficient)
     meta.update(weights=save_model(weights,net),task=task,slot=slot,arm=arm,seed=seed,
-                seconds=seconds,limit=steps,width=width,depth=depth,setup=init,bank=folder,
+                seconds=request,limit=steps,width=width,depth=depth,setup=init,bank=folder,
+                charge_setup=charge_setup,fit_limit=seconds,
                 peak=torch.cuda.max_memory_allocated(),parameters=params)
     print('trained',label,meta['steps'],meta['train'],flush=True)
     del x,y

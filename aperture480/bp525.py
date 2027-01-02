@@ -29,7 +29,9 @@ def predict(net,x,c,batch=16):
     return pred,risk,tick()-start
 
 def execute(root,slot,task,arm,seed,steps,seconds,width=64,depth=3,lr=.00058,batch=16,
-            coef=.005,risk=.0003,factory=Translation):
+            coef=.005,risk=.0003,factory=Translation,charge_setup=False):
+    request=seconds
+    if charge_setup:assert seconds>0 and not steps
     assert bool(steps)^bool(seconds)
     torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32=False
@@ -42,6 +44,7 @@ def execute(root,slot,task,arm,seed,steps,seconds,width=64,depth=3,lr=.00058,bat
     if cfg.is_file():
         r=json.loads(cfg.read_bytes())
         assert sha(w)==r['weights'] and sha(v)==r['outputs']
+        assert r.get('charge_setup',False)==charge_setup
         assert (r['seed'],r['seconds'],r['limit'],r['batch'],r['width'],r['depth'],r['coef'],r['risk'],r['lr'])==(
                seed,seconds,steps,batch,width,depth,coef,risk,lr)
         return
@@ -58,6 +61,9 @@ def execute(root,slot,task,arm,seed,steps,seconds,width=64,depth=3,lr=.00058,bat
     opt=torch.optim.AdamW(net.parameters(),lr=lr,weight_decay=.0005,betas=(.9,.98),foreach=True)
     t=tick()
     print('ready',label,x.shape,round(t-st,3),flush=True)
+    if charge_setup:
+        seconds=request-(t-st)
+        assert seconds>5,(request,t-st)
     j=dt=0
     net.train()
     while True:
@@ -83,7 +89,8 @@ def execute(root,slot,task,arm,seed,steps,seconds,width=64,depth=3,lr=.00058,bat
     rmse=e.square().mean((1,2)).sqrt()
     with v.open('wb')as f:np.savez(f,pred=pred.cpu().numpy(),rmse=rmse.cpu().numpy())
     info=dict(task=task,arm=arm,seed=seed,slot=slot,parameters=sum(p.numel()for p in net.parameters()),
-              source=source,candidates=[c0,c1],steps=j,train=dt,seconds=seconds,limit=steps,setup=t-st,
+              source=source,candidates=[c0,c1],steps=j,train=dt,seconds=request,limit=steps,setup=t-st,
+              charge_setup=charge_setup,fit_limit=seconds,
               inference=wall,peak=torch.cuda.max_memory_allocated(),width=width,depth=depth,batch=batch,
               lr=lr,coef=coef,risk=risk,rmse=float(rmse.mean()),mae=float(e.abs().mean()),
               weights=store(w,net),outputs=sha(v))

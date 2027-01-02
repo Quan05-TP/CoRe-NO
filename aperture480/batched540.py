@@ -19,7 +19,7 @@ from blind529 import fold_index,restore,load_verified,array,is_complete,launch
 from ledger529 import pieces
 from transfer542 import STEER,Steering,directions
 from lag545 import LAGS,Lag
-from use552 import COMMON,VIEWS,added,stamps as calibration_stamps
+from use552 import COMMON,VIEWS,added,stamps as calibration_stamps,raw_observation
 
 def shared_net(home,task,rec,cfg,op):
     arg=rec['arm']
@@ -29,7 +29,7 @@ def shared_net(home,task,rec,cfg,op):
     if arg in MODES or arg in POLICIES:
         assert scale is None
         model=network(home,task,arg,width,depth,None)
-    elif arg=='learned':
+    elif arg in ('learned','rawnet'):
         assert scale.shape==(1,NF*64) and torch.isfinite(scale).all() and scale.min()>0
         model=network(home,task,arg,width,depth,None)
         model.register_buffer('normfactor',scale,persistent=False)
@@ -59,7 +59,7 @@ def inputs(cache,kind,split,n):
 def bind(h,v,m,arm,model=None):
     if arm in KINDS+STEER+LAGS:return Pair(h,torch.cat((v,m),1))
     if arm in MODES or arm in POLICIES:return Pair(h,v)
-    if arm=='learned':return (m/model.normfactor).clamp(-15.,15.)
+    if arm in ('learned','rawnet'):return (m/model.normfactor).clamp(-15.,15.)
     assert arm in ('lpd','plpd','modl','primal','corrected')
     return Pair(h[:,12:16],m)
 
@@ -94,7 +94,7 @@ def run_pressure(folder,specs,task,split):
     info=fold_index(home,task,split,'signal')
     kinds=CONDITIONS if split=='test' else REGIMES
     cache=select(home,task,'blind527' if split=='test' else 'candidate521')
-    required=any(r['arm'] not in MODES+POLICIES+('learned',) for _,r,_,_ in queue)
+    required=any(r['arm'] not in MODES+POLICIES+('learned','rawnet') for _,r,_,_ in queue)
     op=fit(home,task,NF,.04,0)[0] if required else None
     models=[shared_net(home,task,r,cfg,op)for _,r,cfg,_ in queue]
     stamps={view:{} for view in (COMMON,*VIEWS)if any(r['bank']==view for _,r,_,_ in queue)}
@@ -105,6 +105,7 @@ def run_pressure(folder,specs,task,split):
     for kind in kinds:
         t=tick()
         h,v,m,reference=inputs(cache,kind,split,info['n'])
+        raw=raw_observation(home,task,split,kind)if any(r['arm']=='rawnet'for _,r,_,_ in queue)else None
         loading[kind]=tick()-t
         # Rotate the order deterministically to spread cold starts.
         for view in stamps:
@@ -120,13 +121,13 @@ def run_pressure(folder,specs,task,split):
                 j=(s+kinds.index(kind))%len(queue)
                 spec,rec,cfg,dst=queue[j]
                 if rec['bank']!=view:continue
-                x=bind(h,v,m,rec['arm'],models[j])
+                x=bind(h,v,raw if rec['arm']=='rawnet'else m,rec['arm'],models[j])
                 pred,risk,times[j][kind]=predict(models[j],x)
                 for arr,name in ((pred,kind+'_pred'),(risk,kind+'_risk')):
                     hashes[j][name+'.npy']=array(dst/name,arr)
                 print('inference',spec['folder'],cfg.stem,kind,round(times[j][kind],3),flush=True)
                 del x,pred,risk,arr
-        del h,v,m
+        del h,v,m,raw
     elapsed=tick()-start
     for i,(spec,rec,cfg,dst)in enumerate(queue):
         assert len(hashes[i])==2*len(kinds)

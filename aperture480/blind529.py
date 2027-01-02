@@ -62,7 +62,7 @@ def fold_index(home,task,split,field):
 
 @torch.no_grad()
 def process_raw(home,dst,rec,cfg,split):
-    from use552 import COMMON,added,stamps as provenance,replace
+    from use552 import COMMON,added,stamps as provenance,replace,raw_observation
     task=rec['task']
     arm=rec['arm']
     assert task in ('sv','sm')
@@ -83,7 +83,11 @@ def process_raw(home,dst,rec,cfg,split):
             assert meta['split']==split and meta['kind']==kind
             if split=='test':assert 'wave' not in meta
             stamps[kind].append(sha(path))
-        x,cue,_=pressure_input(cache,kind,arm,scale)
+        if arm=='rawnet':
+            assert rec['bank']==COMMON
+            x=(raw_observation(home,task,split,kind)/scale).clamp(-15.,15.)
+            cue=None
+        else:x,cue,_=pressure_input(cache,kind,arm,scale)
         if rec['bank']!=COMMON:
             alt,m=added(home,task,kind,split,rec['bank'],inp['n'])
             x=replace(x.x,torch.cat((x.v[:,:13],m),1),alt)
