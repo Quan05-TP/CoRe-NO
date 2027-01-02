@@ -49,7 +49,8 @@ class Precision:
     def energy(self,Y):
         a=self.corr(Y)
         return (a*(a@self.Q)).sum(1)
-    def one(self,Y,dt,dg,mode='free',pen=(1.,10.),jac='exact',geometry=False):
+    def one(self,Y,dt,dg,mode='free',pen=(1.,10.),jac='exact',geometry=False,
+            damping=.004):
         # dt and dg are estimates of the forward perturbation. Differentiating
         # the inverse gain and phase gives opposite signs to forward nuisance.
         T,G=subspace(mode,Y.device)
@@ -89,7 +90,7 @@ class Precision:
             assert jac=='gn'
             return L,basis
         b=(g.flatten(1)+x*prec)@basis
-        L.diagonal(dim1=1,dim2=2).add_(.004*L.diagonal(dim1=1,dim2=2).abs()+.002)
+        L.diagonal(dim1=1,dim2=2).add_(damping*L.diagonal(dim1=1,dim2=2).abs()+.002)
         if jac=='exact':
             eigs,Q=torch.linalg.eigh(L)
             step=(Q@((Q.transpose(1,2)@b[...,None])/eigs.clamp_min(.15)[...,None]))[...,0]
